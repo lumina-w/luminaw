@@ -26,7 +26,7 @@ permissions: {}
 jobs:
   lumina-w:
     if: github.event.schedule == '0 11 * * *' || inputs.project == 'lumina-w'
-    uses: lumina-w/agents/.github/workflows/docs-sync.yml@v5
+    uses: lumina-w/agents/.github/workflows/docs-sync.yml@v6
     permissions:
       contents: write
       pull-requests: write
@@ -38,7 +38,7 @@ jobs:
 
   okroot:
     if: github.event.schedule == '0 12 * * *' || inputs.project == 'okroot'
-    uses: lumina-w/agents/.github/workflows/docs-sync.yml@v5
+    uses: lumina-w/agents/.github/workflows/docs-sync.yml@v6
     permissions:
       contents: write
       pull-requests: write
@@ -50,7 +50,7 @@ jobs:
 
   terracore:
     if: github.event.schedule == '0 13 * * *' || inputs.project == 'terracore'
-    uses: lumina-w/agents/.github/workflows/docs-sync.yml@v5
+    uses: lumina-w/agents/.github/workflows/docs-sync.yml@v6
     permissions:
       contents: write
       pull-requests: write
