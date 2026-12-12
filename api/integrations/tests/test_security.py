@@ -8,7 +8,7 @@ from django.test import override_settings
 from django.utils import timezone
 
 from integrations.alerts import alert
-from integrations.client import ProducerClient, ProducerError
+from integrations.client import ProducerError
 from integrations.models import AlertNotice, SyncRun, validate_https
 from integrations.scheduler import run_due
 from integrations.sync import refresh_meta

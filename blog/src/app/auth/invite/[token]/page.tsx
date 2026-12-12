@@ -15,7 +15,11 @@ import { hashToken } from '@/lib/tokens';
 // aparecer en canonical ni en hreflang.
 export async function generateMetadata(): Promise<Metadata> {
   const { t } = await getT();
-  return { title: t.auth.meta.invite.title, description: t.auth.meta.invite.description, robots: { index: false } };
+  return {
+    title: t.auth.meta.invite.title,
+    description: t.auth.meta.invite.description,
+    robots: { index: false },
+  };
 }
 
 export default async function InvitePage({ params }: { params: Promise<{ token: string }> }) {

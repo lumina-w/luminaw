@@ -31,7 +31,8 @@ export async function POST(request: NextRequest) {
   // Corta antes de leer el cuerpo si ya declara más de lo permitido.
   const declared = Number(request.headers.get('content-length'));
   const hardCap = Math.max(...Object.values(MAX_IMAGE_BYTES)) + 64 * 1024;
-  if (declared > hardCap) return jsonError(fmt(e.tooHeavy, { max: mb(MAX_IMAGE_BYTES.cover) }), 413);
+  if (declared > hardCap)
+    return jsonError(fmt(e.tooHeavy, { max: mb(MAX_IMAGE_BYTES.cover) }), 413);
 
   let form: FormData;
   try {

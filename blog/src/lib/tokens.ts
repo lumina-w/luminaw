@@ -34,7 +34,11 @@ export async function issueToken(purpose: TokenPurpose, email: string): Promise<
   await db.$transaction([
     db.verificationToken.deleteMany({ where: { identifier: id } }),
     db.verificationToken.create({
-      data: { identifier: id, token: hashToken(token), expires: new Date(Date.now() + TTL_MS[purpose]) },
+      data: {
+        identifier: id,
+        token: hashToken(token),
+        expires: new Date(Date.now() + TTL_MS[purpose]),
+      },
     }),
   ]);
   return token;
@@ -56,13 +60,17 @@ export async function consumeToken(purpose: TokenPurpose, token: string): Promis
 export async function peekToken(purpose: TokenPurpose, token: string): Promise<string | null> {
   if (!token) return null;
   const record = await db.verificationToken.findUnique({ where: { token: hashToken(token) } });
-  if (!record || !record.identifier.startsWith(`${purpose}:`) || record.expires < new Date()) return null;
+  if (!record || !record.identifier.startsWith(`${purpose}:`) || record.expires < new Date())
+    return null;
   return record.identifier.slice(purpose.length + 1);
 }
 
 /** Código corto alfanumérico (8 caracteres) para teclear desde un correo. */
 export function randomCode(): string {
-  return Array.from({ length: CODE_LENGTH }, () => CODE_ALPHABET[randomInt(CODE_ALPHABET.length)]).join('');
+  return Array.from(
+    { length: CODE_LENGTH },
+    () => CODE_ALPHABET[randomInt(CODE_ALPHABET.length)],
+  ).join('');
 }
 
 /** Ignora mayúsculas, espacios y guiones: "abcd-2345" y "ABCD2345" son el mismo código. */
@@ -82,17 +90,27 @@ export async function issueCode(purpose: TokenPurpose, email: string): Promise<s
   await db.$transaction([
     db.verificationToken.deleteMany({ where: { identifier: id } }),
     db.verificationToken.create({
-      data: { identifier: id, token: codeHash(email, code), expires: new Date(Date.now() + TTL_MS[purpose]) },
+      data: {
+        identifier: id,
+        token: codeHash(email, code),
+        expires: new Date(Date.now() + TTL_MS[purpose]),
+      },
     }),
   ]);
   return code;
 }
 
 /** true si el código es el vigente de `email` para ese propósito; lo consume. */
-export async function consumeCode(purpose: TokenPurpose, email: string, code: string): Promise<boolean> {
+export async function consumeCode(
+  purpose: TokenPurpose,
+  email: string,
+  code: string,
+): Promise<boolean> {
   if (normalizeCode(code).length !== CODE_LENGTH) return false;
   const record = await db.verificationToken.findUnique({
-    where: { identifier_token: { identifier: identifier(purpose, email), token: codeHash(email, code) } },
+    where: {
+      identifier_token: { identifier: identifier(purpose, email), token: codeHash(email, code) },
+    },
   });
   if (!record) return false;
   await db.verificationToken.deleteMany({ where: { token: record.token } });

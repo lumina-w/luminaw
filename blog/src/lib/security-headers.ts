@@ -19,7 +19,8 @@ export const STATIC_SECURITY_HEADERS: { key: string; value: string }[] = [
 ];
 
 /** CSP de respuestas que no son páginas (API, estáticos): no cargan nada. */
-export const LOCKED_CSP = "default-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'";
+export const LOCKED_CSP =
+  "default-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'";
 
 /**
  * CSP of `/api/docs` (Swagger UI, admin only). Same-origin files only, no CDN
@@ -73,7 +74,7 @@ export function buildCsp({ nonce, dev = false, preview = false }: CspOptions): s
     "img-src 'self' data: blob: https:",
     "media-src 'self' https:",
     `connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://www.google.com https://vitals.vercel-insights.com https://va.vercel-scripts.com${live}${preview ? ' wss://ws-us3.pusher.com' : ''}`,
-    preview ? "frame-src https://vercel.live" : "frame-src 'none'",
+    preview ? 'frame-src https://vercel.live' : "frame-src 'none'",
     "object-src 'none'",
     "base-uri 'self'",
     "form-action 'self'",

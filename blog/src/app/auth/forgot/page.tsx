@@ -8,7 +8,12 @@ import { getT } from '@/i18n/server';
 
 export async function generateMetadata(): Promise<Metadata> {
   const { t, locale } = await getT();
-  return { title: t.auth.meta.forgot.title, description: t.auth.meta.forgot.description, robots: { index: false }, ...localizedMetadata(locale, '/auth/forgot') };
+  return {
+    title: t.auth.meta.forgot.title,
+    description: t.auth.meta.forgot.description,
+    robots: { index: false },
+    ...localizedMetadata(locale, '/auth/forgot'),
+  };
 }
 
 export default async function ForgotPage() {

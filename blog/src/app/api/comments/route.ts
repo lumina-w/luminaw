@@ -16,11 +16,17 @@ export async function POST(request: NextRequest) {
   if (crossOrigin) return crossOrigin;
   const user = await apiUser();
   if (user instanceof NextResponse) return user;
-  const limited = await rateLimitedResponse(rulesFor('comment', LIMITS.comment, { userId: user.id }));
+  const limited = await rateLimitedResponse(
+    rulesFor('comment', LIMITS.comment, { userId: user.id }),
+  );
   if (limited) return limited;
 
   const { t } = await getT();
-  const { postId: requestedId, parentId, body } = await readJson<{ postId: string; parentId: string; body: string }>(request);
+  const {
+    postId: requestedId,
+    parentId,
+    body,
+  } = await readJson<{ postId: string; parentId: string; body: string }>(request);
   const text = typeof body === 'string' ? body.trim() : '';
   if (typeof requestedId !== 'string' || !text) return jsonError(t.post.errors.commentEmpty, 400);
   if (text.length > MAX_COMMENT_LENGTH) {
@@ -49,7 +55,9 @@ export async function POST(request: NextRequest) {
   }
 
   // La admin no se modera a sí misma.
-  const moderation = user.isAdmin ? { status: 'published' as const, reason: null } : moderateComment(text);
+  const moderation = user.isAdmin
+    ? { status: 'published' as const, reason: null }
+    : moderateComment(text);
 
   const comment = await db.comment.create({
     data: {

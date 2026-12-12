@@ -21,7 +21,7 @@ from integrations.models import (
     ActivityDaily, AlertNotice, CommercialEvent, ExternalAccount, MetricSnapshot, ProductCatalog, ProductProfile,
     ProductSource, SyncKind, SyncRun,
 )
-from integrations.sync import apply_event, iso, parse_profile, upsert_account
+from integrations.sync import apply_event, iso, parse_profile
 from marketing.models import Campaign, ChannelMetric, ContentItem, Keyword, SocialAccount
 from os_ui.models import Product
 from product_intel.models import RoadmapItem

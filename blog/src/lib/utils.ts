@@ -45,7 +45,8 @@ export function isValidEmail(email: string): boolean {
 
 /** Solo rutas internas como destino post-login: evita open redirects. */
 export function safeCallbackUrl(value: string | null | undefined, fallback = '/'): string {
-  if (!value || !value.startsWith('/') || value.startsWith('//') || value.startsWith('/\\')) return fallback;
+  if (!value || !value.startsWith('/') || value.startsWith('//') || value.startsWith('/\\'))
+    return fallback;
   return value;
 }
 

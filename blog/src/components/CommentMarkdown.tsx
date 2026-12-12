@@ -1,7 +1,20 @@
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 
-const COMMENT_ELEMENTS = ['p', 'em', 'strong', 'code', 'pre', 'a', 'ul', 'ol', 'li', 'blockquote', 'br', 'del'];
+const COMMENT_ELEMENTS = [
+  'p',
+  'em',
+  'strong',
+  'code',
+  'pre',
+  'a',
+  'ul',
+  'ol',
+  'li',
+  'blockquote',
+  'br',
+  'del',
+];
 
 /** Markdown ligero para comentarios: sin HTML, encabezados, imágenes ni tablas. */
 export function CommentMarkdown({ source }: { source: string }) {

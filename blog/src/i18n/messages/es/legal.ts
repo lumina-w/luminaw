@@ -17,7 +17,8 @@ export type LegalDoc = {
 const privacy: LegalDoc = {
   title: { before: 'Política de ', em: 'privacidad', after: '.' },
   metaTitle: 'Política de privacidad',
-  metaDescription: 'Qué datos guarda el blog de Lúmina W, para qué los usa y cómo puedes ejercer tus derechos.',
+  metaDescription:
+    'Qué datos guarda el blog de Lúmina W, para qué los usa y cómo puedes ejercer tus derechos.',
   intro:
     'Esta política explica qué datos personales trata el blog de {brand} (blog.luminaw.co), para qué los usa y cómo puedes ejercer tus derechos. Se rige por la Ley 1581 de 2012 y sus decretos reglamentarios, de Colombia.',
   sections: [
@@ -63,7 +64,9 @@ const privacy: LegalDoc = {
       id: 'proveedores',
       h: 'Con quién compartimos datos',
       blocks: [
-        { p: 'No vendemos tus datos. Usamos proveedores que los tratan por nuestra cuenta para que el blog funcione:' },
+        {
+          p: 'No vendemos tus datos. Usamos proveedores que los tratan por nuestra cuenta para que el blog funcione:',
+        },
         {
           ul: [
             '**Vercel:** hosting del sitio.',
@@ -141,7 +144,8 @@ const privacy: LegalDoc = {
 const terms: LegalDoc = {
   title: { before: 'Términos y ', em: 'condiciones', after: '.' },
   metaTitle: 'Términos y condiciones',
-  metaDescription: 'Reglas para usar el blog de Lúmina W: cuentas, publicación de posts, comentarios y moderación.',
+  metaDescription:
+    'Reglas para usar el blog de Lúmina W: cuentas, publicación de posts, comentarios y moderación.',
   intro:
     'Estos términos regulan el uso del blog de {brand} (blog.luminaw.co). Al crear una cuenta o usar el blog aceptas estas reglas y la [Política de privacidad](/privacy).',
   sections: [
@@ -231,7 +235,11 @@ const terms: LegalDoc = {
     {
       id: 'cambios',
       h: 'Cambios',
-      blocks: [{ p: 'Si estos términos cambian, publicaremos la nueva versión aquí con su fecha de actualización.' }],
+      blocks: [
+        {
+          p: 'Si estos términos cambian, publicaremos la nueva versión aquí con su fecha de actualización.',
+        },
+      ],
     },
     {
       id: 'ley',

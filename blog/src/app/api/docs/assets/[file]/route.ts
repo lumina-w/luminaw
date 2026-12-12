@@ -32,6 +32,10 @@ export async function GET(_request: Request, { params }: { params: Promise<{ fil
   if (!asset) return apiDocsNotFound();
   const body = asset.body ?? (await readFile(path.join(DIST_DIR, asset.dist!)));
   return new Response(body, {
-    headers: { 'Content-Type': asset.type, 'Cache-Control': 'private, no-store', 'X-Robots-Tag': 'noindex, nofollow' },
+    headers: {
+      'Content-Type': asset.type,
+      'Cache-Control': 'private, no-store',
+      'X-Robots-Tag': 'noindex, nofollow',
+    },
   });
 }

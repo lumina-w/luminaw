@@ -21,7 +21,10 @@ export type FormState = {
 };
 
 /** Mensaje de contraseña inválida en el idioma del request, o null si es válida. */
-function passwordProblem(password: string, t: Awaited<ReturnType<typeof getT>>['t']): string | null {
+function passwordProblem(
+  password: string,
+  t: Awaited<ReturnType<typeof getT>>['t'],
+): string | null {
   if (!passwordError(password)) return null;
   return password.length < PASSWORD_MIN
     ? fmt(t.auth.actions.passwordShort, { min: PASSWORD_MIN })
@@ -106,10 +109,23 @@ export async function registerAction(_prev: FormState, formData: FormData): Prom
     const user = existing
       ? await db.user.update({
           where: { id: existing.id },
-          data: { name, username, passwordHash, emailVerified: new Date(), failedLoginCount: 0, lockedUntil: null, locale },
+          data: {
+            name,
+            username,
+            passwordHash,
+            emailVerified: new Date(),
+            failedLoginCount: 0,
+            lockedUntil: null,
+            locale,
+          },
         })
-      : await db.user.create({ data: { name, username, email, passwordHash, emailVerified: new Date(), locale } });
-    await db.invitation.update({ where: { id: invitation.id }, data: { used: true, userId: user.id } });
+      : await db.user.create({
+          data: { name, username, email, passwordHash, emailVerified: new Date(), locale },
+        });
+    await db.invitation.update({
+      where: { id: invitation.id },
+      data: { used: true, userId: user.id },
+    });
     return { ok: true, email };
   }
 
@@ -124,7 +140,10 @@ export async function registerAction(_prev: FormState, formData: FormData): Prom
   // verificación exige la contraseña, así que quien no la conozca no puede
   // activar la cuenta de otra persona.
   if (existing) {
-    await db.user.update({ where: { id: existing.id }, data: { name, username, passwordHash, locale } });
+    await db.user.update({
+      where: { id: existing.id },
+      data: { name, username, passwordHash, locale },
+    });
   } else {
     await db.user.create({ data: { name, username, email, passwordHash, locale } });
   }
@@ -160,11 +179,17 @@ export async function verifyEmailAction(_prev: FormState, formData: FormData): P
   }
 
   await consumeToken('verify', token);
-  await db.user.update({ where: { id: user.id }, data: { emailVerified: user.emailVerified ?? new Date() } });
+  await db.user.update({
+    where: { id: user.id },
+    data: { emailVerified: user.emailVerified ?? new Date() },
+  });
   return { ok: true, email };
 }
 
-export async function resendVerificationAction(_prev: FormState, formData: FormData): Promise<FormState> {
+export async function resendVerificationAction(
+  _prev: FormState,
+  formData: FormData,
+): Promise<FormState> {
   const { t, locale } = await getT();
   const email = normalizeEmail(field(formData, 'email'));
   if (isValidEmail(email)) {
@@ -183,7 +208,10 @@ export async function resendVerificationAction(_prev: FormState, formData: FormD
   return { ok: true, message: t.auth.actions.genericSent };
 }
 
-export async function forgotPasswordAction(_prev: FormState, formData: FormData): Promise<FormState> {
+export async function forgotPasswordAction(
+  _prev: FormState,
+  formData: FormData,
+): Promise<FormState> {
   const { t, locale } = await getT();
   const email = normalizeEmail(field(formData, 'email'));
   if (!isValidEmail(email)) return { error: t.auth.actions.invalidEmail };
@@ -202,7 +230,10 @@ export async function forgotPasswordAction(_prev: FormState, formData: FormData)
   return { ok: true, message: t.auth.actions.genericSent };
 }
 
-export async function resetPasswordAction(_prev: FormState, formData: FormData): Promise<FormState> {
+export async function resetPasswordAction(
+  _prev: FormState,
+  formData: FormData,
+): Promise<FormState> {
   const { t } = await getT();
   const token = field(formData, 'token').slice(0, 200);
   const password = String(formData.get('password') ?? '');

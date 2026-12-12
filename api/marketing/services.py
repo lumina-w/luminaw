@@ -5,7 +5,6 @@ import hmac
 import json
 import logging
 from collections import defaultdict
-from datetime import timedelta
 from decimal import Decimal
 from urllib.parse import urlsplit
 

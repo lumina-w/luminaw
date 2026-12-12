@@ -38,7 +38,10 @@ export async function uniqueSlug(title: string, lang: Locale, excludeId?: string
   const base = slugify(title).slice(0, 80).replace(/-+$/, '') || 'post';
   let slug = base;
   for (let i = 2; ; i++) {
-    const existing = await db.post.findUnique({ where: { lang_slug: { lang, slug } }, select: { id: true } });
+    const existing = await db.post.findUnique({
+      where: { lang_slug: { lang, slug } },
+      select: { id: true },
+    });
     if (!existing || existing.id === excludeId) return slug;
     slug = `${base}-${i}`;
   }
@@ -64,10 +67,16 @@ export async function syncTranslation(sourceId: string): Promise<'translated' | 
   if (!LOCALES.includes(source.lang as Locale)) return 'skipped';
   const target = otherLocale(source.lang as Locale);
 
-  const existing = await db.post.findUnique({ where: { translationOfId_lang: { translationOfId: source.id, lang: target } } });
+  const existing = await db.post.findUnique({
+    where: { translationOfId_lang: { translationOfId: source.id, lang: target } },
+  });
 
   if (source.status !== 'published') {
-    if (existing) await db.post.update({ where: { id: existing.id }, data: { status: source.status === 'rejected' ? 'draft' : source.status } });
+    if (existing)
+      await db.post.update({
+        where: { id: existing.id },
+        data: { status: source.status === 'rejected' ? 'draft' : source.status },
+      });
     return 'skipped';
   }
   if (!translationEnabled()) return 'skipped';
@@ -95,7 +104,13 @@ export async function syncTranslation(sourceId: string): Promise<'translated' | 
     await db.post.update({ where: { id: existing.id }, data: shared });
   } else {
     await db.post.create({
-      data: { ...shared, lang: target, translationOfId: source.id, slug: await uniqueSlug(translated.title, target), createdAt: source.createdAt },
+      data: {
+        ...shared,
+        lang: target,
+        translationOfId: source.id,
+        slug: await uniqueSlug(translated.title, target),
+        createdAt: source.createdAt,
+      },
     });
   }
   return 'translated';

@@ -10,7 +10,10 @@ export function TrackedLink({
   params,
   onClick,
   ...props
-}: AnchorHTMLAttributes<HTMLAnchorElement> & { event: string; params?: Record<string, string | number> }) {
+}: AnchorHTMLAttributes<HTMLAnchorElement> & {
+  event: string;
+  params?: Record<string, string | number>;
+}) {
   return (
     <a
       {...props}

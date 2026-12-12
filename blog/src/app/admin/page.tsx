@@ -218,7 +218,9 @@ export default async function AdminPage() {
                         </p>
                         <div className="item__meta">
                           <span className="status status--pending">{a.comments.held}</span>
-                          {c.moderationReason && <span>{describeModerationReason(c.moderationReason, a.comments)}</span>}
+                          {c.moderationReason && (
+                            <span>{describeModerationReason(c.moderationReason, a.comments)}</span>
+                          )}
                           <span>
                             {a.comments.by}{' '}
                             <Link href={`/profile/${c.author.username}`}>{c.author.name}</Link>

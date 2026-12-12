@@ -20,7 +20,9 @@ export function Toc({ items }: { items: TocItem[] }) {
       (entries) => {
         const visible = entries
           .filter((e) => e.isIntersecting)
-          .sort((a, b) => (a.target as HTMLElement).offsetTop - (b.target as HTMLElement).offsetTop);
+          .sort(
+            (a, b) => (a.target as HTMLElement).offsetTop - (b.target as HTMLElement).offsetTop,
+          );
         if (visible.length) setActiveId(visible[0].target.id);
       },
       { rootMargin: '-100px 0px -65% 0px', threshold: 0 },
@@ -46,7 +48,10 @@ export function Toc({ items }: { items: TocItem[] }) {
                 e.preventDefault();
                 const el = document.getElementById(item.id);
                 if (el) {
-                  window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 80, behavior: 'smooth' });
+                  window.scrollTo({
+                    top: el.getBoundingClientRect().top + window.scrollY - 80,
+                    behavior: 'smooth',
+                  });
                   history.replaceState(null, '', `#${item.id}`);
                 }
               }}

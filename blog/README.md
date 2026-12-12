@@ -82,18 +82,18 @@ Abre `http://localhost:3000`. Todas las páginas consultan la base, así que sin
 
 ## Scripts
 
-| Comando | Acción |
-|---|---|
-| `npm run dev` | Servidor de desarrollo en `localhost:3000` |
-| `npm run build` | Build de producción (no toca la base) |
-| `npm run start` | Sirve el build de producción |
-| `npm run lint` | ESLint |
-| `npm test` | Tests unitarios (vitest) |
-| `npm run test:watch` | Vitest en modo watch |
-| `npx prisma generate` | Regenera el cliente de Prisma |
-| `npx prisma migrate dev --name <descripcion>` | Crea y aplica una migración en desarrollo |
-| `npx prisma migrate deploy` | Aplica las migraciones existentes |
-| `node prisma/import-posts.mjs` | Sincroniza `content/posts` con la base |
+| Comando                                       | Acción                                     |
+| --------------------------------------------- | ------------------------------------------ |
+| `npm run dev`                                 | Servidor de desarrollo en `localhost:3000` |
+| `npm run build`                               | Build de producción (no toca la base)      |
+| `npm run start`                               | Sirve el build de producción               |
+| `npm run lint`                                | ESLint                                     |
+| `npm test`                                    | Tests unitarios (vitest)                   |
+| `npm run test:watch`                          | Vitest en modo watch                       |
+| `npx prisma generate`                         | Regenera el cliente de Prisma              |
+| `npx prisma migrate dev --name <descripcion>` | Crea y aplica una migración en desarrollo  |
+| `npx prisma migrate deploy`                   | Aplica las migraciones existentes          |
+| `node prisma/import-posts.mjs`                | Sincroniza `content/posts` con la base     |
 
 `vercel-build` lo usa Vercel en lugar de `build`: ver
 [`docs/DEPLOY.md`](docs/DEPLOY.md).

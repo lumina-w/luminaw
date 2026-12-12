@@ -15,7 +15,10 @@ type Pending = { message: string; confirmLabel?: string; resolve: (ok: boolean) 
  * Reemplazo de `window.confirm` con la misma API de promesa: `const ok = await ask(...)`.
  * Aparece y se cierra con una transición suave, se cierra con Escape o al pulsar fuera.
  */
-export function useConfirm(): { ask: (message: string, confirmLabel?: string) => Promise<boolean>; dialog: ReactNode } {
+export function useConfirm(): {
+  ask: (message: string, confirmLabel?: string) => Promise<boolean>;
+  dialog: ReactNode;
+} {
   const t = useT().common.dialog;
   const [pending, setPending] = useState<Pending | null>(null);
   const [closing, setClosing] = useState(false);
@@ -62,7 +65,9 @@ export function useConfirm(): { ask: (message: string, confirmLabel?: string) =>
         return;
       }
       if (event.key !== 'Tab') return;
-      const focusable = Array.from(panelRef.current?.querySelectorAll<HTMLElement>('button:not([disabled])') ?? []);
+      const focusable = Array.from(
+        panelRef.current?.querySelectorAll<HTMLElement>('button:not([disabled])') ?? [],
+      );
       if (focusable.length === 0) return;
       const first = focusable[0];
       const last = focusable[focusable.length - 1];
@@ -82,8 +87,18 @@ export function useConfirm(): { ask: (message: string, confirmLabel?: string) =>
   const dialog =
     pending && typeof document !== 'undefined'
       ? createPortal(
-          <div className={`modal${closing ? ' modal--closing' : ''}`} onMouseDown={(e) => e.target === e.currentTarget && close(false)}>
-            <div ref={panelRef} className="modal__panel" role="alertdialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-message">
+          <div
+            className={`modal${closing ? ' modal--closing' : ''}`}
+            onMouseDown={(e) => e.target === e.currentTarget && close(false)}
+          >
+            <div
+              ref={panelRef}
+              className="modal__panel"
+              role="alertdialog"
+              aria-modal="true"
+              aria-labelledby="modal-title"
+              aria-describedby="modal-message"
+            >
               <div className="modal__brand">
                 <Image src="/brand/logo-mark.png" alt="" width={35} height={22} />
                 <span>{SITE.brand} · Blog</span>
@@ -95,7 +110,12 @@ export function useConfirm(): { ask: (message: string, confirmLabel?: string) =>
                 {pending.message}
               </p>
               <div className="modal__actions">
-                <button ref={cancelRef} type="button" className="btn-secondary btn-sm modal__cancel" onClick={() => close(false)}>
+                <button
+                  ref={cancelRef}
+                  type="button"
+                  className="btn-secondary btn-sm modal__cancel"
+                  onClick={() => close(false)}
+                >
                   {t.cancel}
                 </button>
                 <button type="button" className="btn-primary btn-sm" onClick={() => close(true)}>

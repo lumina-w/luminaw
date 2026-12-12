@@ -8,10 +8,18 @@ import { db } from '@/lib/db';
 import { isLocale } from '@/i18n/config';
 import { requireUser } from '@/lib/session';
 
-export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}): Promise<Metadata> {
   const { id } = await params;
   const { t, locale } = await getT();
-  return { title: t.editor.meta.editTitle, robots: { index: false }, ...localizedMetadata(locale, `/write/${id}`) };
+  return {
+    title: t.editor.meta.editTitle,
+    robots: { index: false },
+    ...localizedMetadata(locale, `/write/${id}`),
+  };
 }
 
 export default async function EditPage({ params }: { params: Promise<{ id: string }> }) {

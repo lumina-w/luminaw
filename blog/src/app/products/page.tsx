@@ -74,7 +74,11 @@ export default async function ProductsPage() {
                       target="_blank"
                       rel="noopener noreferrer"
                       event="product_cta_click"
-                      params={{ product: p.id, location: 'products_page', content_language: locale }}
+                      params={{
+                        product: p.id,
+                        location: 'products_page',
+                        content_language: locale,
+                      }}
                     >
                       {p.cta} <span aria-hidden="true">↗</span>
                       <span className="sr-only"> {p18n.newTab}</span>

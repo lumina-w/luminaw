@@ -78,7 +78,8 @@ export async function rejectPost(postId: string, formData: FormData) {
     type: 'post_rejected',
     referenceId: post.id,
     message: (t, locale) =>
-      fmt(t.postRejected, { title: localized.title(locale) }) + (note ? fmt(t.postRejectedNote, { note }) : ''),
+      fmt(t.postRejected, { title: localized.title(locale) }) +
+      (note ? fmt(t.postRejectedNote, { note }) : ''),
     link: `/write/${post.id}`,
   });
   // La traducción (si existe) deja de estar publicada junto con su original.
@@ -166,7 +167,9 @@ export async function retranslatePostAction(postId: string): Promise<FormState> 
   const admin = await requireAdminAction();
   const { t } = await getT();
   // Cada llamada gasta la API de Anthropic: tope por cuenta.
-  const blocked = await checkRateLimits(rulesFor('retranslate', LIMITS.retranslate, { userId: admin.id }));
+  const blocked = await checkRateLimits(
+    rulesFor('retranslate', LIMITS.retranslate, { userId: admin.id }),
+  );
   if (blocked) return { error: await rateLimitText(blocked) };
   const post = await db.post.findUnique({
     where: { id: postId },
@@ -338,9 +341,17 @@ export async function sendNewsletterAction(
 
   try {
     if (intent === 'test') {
-      const account = await db.user.findUnique({ where: { id: admin.id }, select: { locale: true } });
+      const account = await db.user.findUnique({
+        where: { id: admin.id },
+        select: { locale: true },
+      });
       const accountLocale = isLocale(account?.locale) ? account.locale : 'es';
-      await sendNewsletterTest(admin.email, subject, forTestSend(html, absoluteUrl('/', lang)), accountLocale);
+      await sendNewsletterTest(
+        admin.email,
+        subject,
+        forTestSend(html, absoluteUrl('/', lang)),
+        accountLocale,
+      );
       return { ok: true, message: fmt(t.admin.newsletter.testSent, { email: admin.email }) };
     }
 

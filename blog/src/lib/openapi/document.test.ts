@@ -25,7 +25,11 @@ function exportedMethods(source: string): string[] {
   for (const m of source.matchAll(/export\s+(?:const|let|var)\s+([A-Z]+)\s*=/g)) found.add(m[1]);
   for (const block of source.matchAll(/export\s*\{([^}]*)\}/g)) {
     for (const part of block[1].split(',')) {
-      const name = part.trim().split(/\s+as\s+/).pop()?.trim();
+      const name = part
+        .trim()
+        .split(/\s+as\s+/)
+        .pop()
+        ?.trim();
       if (name) found.add(name);
     }
   }
@@ -36,9 +40,19 @@ function handlers(): Handler[] {
   return routeFiles(API_DIR).map((file) => {
     const segments = path.relative(API_DIR, path.dirname(file)).split(path.sep).filter(Boolean);
     const catchAll = segments.some((s) => s.startsWith('[...') || s.startsWith('[[...'));
-    const kept = catchAll ? segments.slice(0, segments.findIndex((s) => s.includes('...'))) : segments;
+    const kept = catchAll
+      ? segments.slice(
+          0,
+          segments.findIndex((s) => s.includes('...')),
+        )
+      : segments;
     const apiPath = ['/api', ...kept.map((s) => s.replace(/^\[(.+)\]$/, '{$1}'))].join('/');
-    return { file: path.relative(API_DIR, file), path: apiPath, catchAll, methods: exportedMethods(readFileSync(file, 'utf8')) };
+    return {
+      file: path.relative(API_DIR, file),
+      path: apiPath,
+      catchAll,
+      methods: exportedMethods(readFileSync(file, 'utf8')),
+    };
   });
 }
 
@@ -76,7 +90,9 @@ describe('OpenAPI document drift', () => {
   });
 
   it('documents nothing that no route handler serves', () => {
-    const stale = documented.filter((d) => !servedBy(d.path, d.method)).map((d) => `${d.method} ${d.path}`);
+    const stale = documented
+      .filter((d) => !servedBy(d.path, d.method))
+      .map((d) => `${d.method} ${d.path}`);
     expect(stale, 'Remove these from src/lib/openapi/document.ts or add the handler').toEqual([]);
   });
 
@@ -92,7 +108,9 @@ describe('OpenAPI document drift', () => {
   });
 
   it('uses unique operation ids', () => {
-    const ids = Object.values(openApiDocument.paths).flatMap((item) => Object.values(item as PathItem).map((op) => op?.operationId));
+    const ids = Object.values(openApiDocument.paths).flatMap((item) =>
+      Object.values(item as PathItem).map((op) => op?.operationId),
+    );
     expect(new Set(ids).size).toBe(ids.length);
   });
 });

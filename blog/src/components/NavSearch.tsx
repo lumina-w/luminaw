@@ -68,7 +68,9 @@ export function NavSearch() {
     const timer = setTimeout(async () => {
       setLoading(true);
       try {
-        const res = await fetch(`/api/search?q=${encodeURIComponent(ql)}&limit=6`, { signal: controller.signal });
+        const res = await fetch(`/api/search?q=${encodeURIComponent(ql)}&limit=6`, {
+          signal: controller.signal,
+        });
         if (res.ok) setResults(await res.json());
       } catch {
         // búsqueda cancelada por una tecla nueva

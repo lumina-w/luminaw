@@ -27,15 +27,15 @@ inconsistencia entre un `.md` y el código, señálala en vez de asumir.
 
 ## Comandos
 
-| Comando | Acción |
-|---|---|
-| `npm run dev` | Servidor de desarrollo en `localhost:3000` |
-| `npm run build` | Build de producción |
-| `npm run start` | Sirve el build de producción |
-| `npm run lint` | ESLint |
-| `npm test` | Tests unitarios (vitest) |
-| `npx prisma generate` | Regenera el cliente de Prisma tras tocar `schema.prisma` |
-| `npx prisma migrate dev --name <descripcion>` | Crea y aplica una migración local |
+| Comando                                       | Acción                                                   |
+| --------------------------------------------- | -------------------------------------------------------- |
+| `npm run dev`                                 | Servidor de desarrollo en `localhost:3000`               |
+| `npm run build`                               | Build de producción                                      |
+| `npm run start`                               | Sirve el build de producción                             |
+| `npm run lint`                                | ESLint                                                   |
+| `npm test`                                    | Tests unitarios (vitest)                                 |
+| `npx prisma generate`                         | Regenera el cliente de Prisma tras tocar `schema.prisma` |
+| `npx prisma migrate dev --name <descripcion>` | Crea y aplica una migración local                        |
 
 Una tarea está terminada cuando `npm run build`, `npm run lint` y `npm test`
 pasan sin errores ni warnings. Córrelas siempre antes de dar algo por bueno. Los
@@ -89,11 +89,11 @@ El merge a `dev` lo hace `automerge-dev.yml` cuando los checks requeridos pasan;
 
 ### Deploy
 
-| Rama | Destino |
-|---|---|
-| `main` | Producción en Vercel (`blog.luminaw.co`) |
-| `stg` | Preview de staging en Vercel, si está configurado como entorno |
-| `dev` | Preview de integración en Vercel por cada push, si está configurado |
+| Rama   | Destino                                                             |
+| ------ | ------------------------------------------------------------------- |
+| `main` | Producción en Vercel (`blog.luminaw.co`)                            |
+| `stg`  | Preview de staging en Vercel, si está configurado como entorno      |
+| `dev`  | Preview de integración en Vercel por cada push, si está configurado |
 
 Vercel genera además un preview por cada PR abierto.
 
@@ -141,7 +141,7 @@ mecanismo de cada una están en [`docs/SECURITY.md`](docs/SECURITY.md).
 - Usa el alias `@/` (apunta a `src/`) en vez de rutas relativas.
 - No hagas push ni merge directo a `main`, `stg` ni `dev`.
 - No corras comandos destructivos (`rm -rf`, `git reset --hard`, `git push
-  --force`) sin confirmación explícita.
+--force`) sin confirmación explícita.
 
 ## Documentación
 
@@ -149,24 +149,24 @@ Cada PR actualiza los `.md` que su cambio toque y la línea
 `> Última actualización: AAAA-MM-DD` de cada uno. No repitas un dato entre
 archivos: vive en uno solo y los demás lo enlazan.
 
-| Si tu cambio toca | Actualiza |
-|---|---|
-| Rutas de `src/app`, capas, auth, publicación, newsletter, analítica | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) |
-| `prisma/schema.prisma`, migraciones, importador | [`docs/DATABASE.md`](docs/DATABASE.md) |
-| `src/app/api/**`, `actions.ts` | [`docs/API.md`](docs/API.md) |
-| Límites, cabeceras, CSP, permisos, dependencias | [`docs/SECURITY.md`](docs/SECURITY.md) |
-| Una variable de entorno (y `.env.local.example`) | [`docs/ENVIRONMENT.md`](docs/ENVIRONMENT.md) |
-| Workflows, ramas, `vercel-build`, checklist de producción | [`docs/DEPLOY.md`](docs/DEPLOY.md) |
-| Tests o forma de probar | [`docs/TESTING.md`](docs/TESTING.md) |
-| Versionado o proceso de release | [`docs/RELEASING.md`](docs/RELEASING.md) |
-| Cualquier cambio visible para quien usa el blog | [`docs/CHANGELOG.md`](docs/CHANGELOG.md) |
-| Metadata, sitemap, robots, `llms.txt`, feeds, JSON-LD | [`docs/SEO.md`](docs/SEO.md) |
-| Componentes interactivos, colores, foco | [`docs/ACCESSIBILITY.md`](docs/ACCESSIBILITY.md) |
-| Idiomas, rutas traducidas, textos | [`docs/I18N.md`](docs/I18N.md) |
-| `content/posts`, banners, imágenes de posts | [`docs/CONTENT.md`](docs/CONTENT.md) |
-| Tokens, componentes del design system | [`DESIGN.md`](DESIGN.md) |
-| Prioridades y lo pendiente | [`docs/roadmap.md`](docs/roadmap.md) |
-| Comandos, estructura, requisitos | [`README.md`](README.md) |
+| Si tu cambio toca                                                   | Actualiza                                        |
+| ------------------------------------------------------------------- | ------------------------------------------------ |
+| Rutas de `src/app`, capas, auth, publicación, newsletter, analítica | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)   |
+| `prisma/schema.prisma`, migraciones, importador                     | [`docs/DATABASE.md`](docs/DATABASE.md)           |
+| `src/app/api/**`, `actions.ts`                                      | [`docs/API.md`](docs/API.md)                     |
+| Límites, cabeceras, CSP, permisos, dependencias                     | [`docs/SECURITY.md`](docs/SECURITY.md)           |
+| Una variable de entorno (y `.env.local.example`)                    | [`docs/ENVIRONMENT.md`](docs/ENVIRONMENT.md)     |
+| Workflows, ramas, `vercel-build`, checklist de producción           | [`docs/DEPLOY.md`](docs/DEPLOY.md)               |
+| Tests o forma de probar                                             | [`docs/TESTING.md`](docs/TESTING.md)             |
+| Versionado o proceso de release                                     | [`docs/RELEASING.md`](docs/RELEASING.md)         |
+| Cualquier cambio visible para quien usa el blog                     | [`docs/CHANGELOG.md`](docs/CHANGELOG.md)         |
+| Metadata, sitemap, robots, `llms.txt`, feeds, JSON-LD               | [`docs/SEO.md`](docs/SEO.md)                     |
+| Componentes interactivos, colores, foco                             | [`docs/ACCESSIBILITY.md`](docs/ACCESSIBILITY.md) |
+| Idiomas, rutas traducidas, textos                                   | [`docs/I18N.md`](docs/I18N.md)                   |
+| `content/posts`, banners, imágenes de posts                         | [`docs/CONTENT.md`](docs/CONTENT.md)             |
+| Tokens, componentes del design system                               | [`DESIGN.md`](DESIGN.md)                         |
+| Prioridades y lo pendiente                                          | [`docs/roadmap.md`](docs/roadmap.md)             |
+| Comandos, estructura, requisitos                                    | [`README.md`](README.md)                         |
 
 ## Reparto con Codex
 

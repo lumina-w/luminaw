@@ -23,7 +23,15 @@ type Props = {
 };
 
 /** Filtro por categoría + "Últimos posts" + "Más en el archivo" del home. Todo por links: el filtro y la página viven en la URL. */
-export async function HomeFeed({ posts, total, counts, totalAll, activeCat, page, totalPages }: Props) {
+export async function HomeFeed({
+  posts,
+  total,
+  counts,
+  totalAll,
+  activeCat,
+  page,
+  totalPages,
+}: Props) {
   const { t } = await getT();
   const th = t.home.feed;
   const recent = posts.slice(0, 6);
@@ -54,7 +62,10 @@ export async function HomeFeed({ posts, total, counts, totalAll, activeCat, page
             </Link>
           ))}
           <div className="filterbar__right">
-            <Link className="chip plain" href={`/category/${activeCategory?.slug ?? CATEGORIES[0].slug}`}>
+            <Link
+              className="chip plain"
+              href={`/category/${activeCategory?.slug ?? CATEGORIES[0].slug}`}
+            >
               <IconArrowRight size={13} stroke={2} /> {th.viewCategory}
             </Link>
           </div>
@@ -83,7 +94,10 @@ export async function HomeFeed({ posts, total, counts, totalAll, activeCat, page
       </section>
 
       {more.length > 0 && (
-        <section className="section section--tight" style={{ borderTop: '1px solid var(--border-base)' }}>
+        <section
+          className="section section--tight"
+          style={{ borderTop: '1px solid var(--border-base)' }}
+        >
           <div className="container">
             <div className="sect-head">
               <div>
@@ -103,7 +117,12 @@ export async function HomeFeed({ posts, total, counts, totalAll, activeCat, page
       {totalPages > 1 && (
         <section className="section section--tight">
           <div className="container">
-            <Pagination basePath="/" params={{ category: catParam }} page={page} totalPages={totalPages} />
+            <Pagination
+              basePath="/"
+              params={{ category: catParam }}
+              page={page}
+              totalPages={totalPages}
+            />
           </div>
         </section>
       )}

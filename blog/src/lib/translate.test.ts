@@ -17,7 +17,12 @@ describe('parseTranslation', () => {
 
   it('trims fields to the post limits', () => {
     const result = parseTranslation(
-      JSON.stringify({ ...valid, title: 'x'.repeat(200), description: 'y'.repeat(400), tags: Array.from({ length: 12 }, (_, i) => `t${i}`) }),
+      JSON.stringify({
+        ...valid,
+        title: 'x'.repeat(200),
+        description: 'y'.repeat(400),
+        tags: Array.from({ length: 12 }, (_, i) => `t${i}`),
+      }),
     );
     expect(result.title).toHaveLength(160);
     expect(result.description).toHaveLength(300);
