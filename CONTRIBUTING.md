@@ -1,4 +1,4 @@
-# Contributing to luminaw-os-back
+# Contributing to luminaw
 
 ## Contents
 
