@@ -4,12 +4,7 @@ import Image from 'next/image';
 import { signOut } from 'next-auth/react';
 import { useEffect, useRef, useState } from 'react';
 
-import {
-  IconBell,
-  IconClose,
-  IconMenu,
-  IconPen,
-} from '@/components/icons';
+import { IconBell, IconClose, IconMenu, IconPen } from '@/components/icons';
 import { LanguageSwitch } from '@/components/LanguageSwitch';
 import { NavSearch } from '@/components/NavSearch';
 import { useMenu } from '@/components/useMenu';
@@ -91,11 +86,18 @@ export function Nav({ user, unread }: { user: NavUser | null; unread: number }) 
               {tn.home}
             </Link>
             {CATEGORIES.map((c) => (
-              <Link key={c.id} className={`nav__link ${isCategory(c.slug) ? 'active' : ''}`} href={`/category/${c.slug}`}>
+              <Link
+                key={c.id}
+                className={`nav__link ${isCategory(c.slug) ? 'active' : ''}`}
+                href={`/category/${c.slug}`}
+              >
                 {t.categories[c.id].name}
               </Link>
             ))}
-            <Link className={`nav__link ${pathname === '/products' ? 'active' : ''}`} href="/products">
+            <Link
+              className={`nav__link ${pathname === '/products' ? 'active' : ''}`}
+              href="/products"
+            >
               {tn.products}
             </Link>
           </nav>
@@ -110,12 +112,18 @@ export function Nav({ user, unread }: { user: NavUser | null; unread: number }) 
                 <Link
                   className="nav__icon-btn nav__cta-desktop"
                   href="/notifications"
-                  aria-label={unread > 0 ? fmt(tn.notificationsUnread, { n: unread }) : tn.notifications}
+                  aria-label={
+                    unread > 0 ? fmt(tn.notificationsUnread, { n: unread }) : tn.notifications
+                  }
                 >
                   <IconBell size={15} />
                   {unread > 0 && <span className="nav__badge">{unread > 99 ? '99+' : unread}</span>}
                 </Link>
-                <div className="nav__user nav__cta-desktop" ref={menu.rootRef} onKeyDown={menu.onKeyDown}>
+                <div
+                  className="nav__user nav__cta-desktop"
+                  ref={menu.rootRef}
+                  onKeyDown={menu.onKeyDown}
+                >
                   <button
                     ref={menu.triggerRef}
                     className="nav__avatar-btn"
@@ -127,13 +135,25 @@ export function Nav({ user, unread }: { user: NavUser | null; unread: number }) 
                   >
                     {user.avatar ? (
                       // eslint-disable-next-line @next/next/no-img-element
-                      <img src={user.avatar} alt="" width={32} height={32} decoding="async" referrerPolicy="no-referrer" />
+                      <img
+                        src={user.avatar}
+                        alt=""
+                        width={32}
+                        height={32}
+                        decoding="async"
+                        referrerPolicy="no-referrer"
+                      />
                     ) : (
                       user.initials
                     )}
                   </button>
                   {menu.open && (
-                    <div className="nav__menu" id="nav-account-menu" role="menu" aria-label={tn.accountMenu}>
+                    <div
+                      className="nav__menu"
+                      id="nav-account-menu"
+                      role="menu"
+                      aria-label={tn.accountMenu}
+                    >
                       <div className="nav__menu-head">
                         <div className="nav__menu-name">{user.name}</div>
                         <div className="nav__menu-user">@{user.username}</div>
@@ -193,7 +213,11 @@ export function Nav({ user, unread }: { user: NavUser | null; unread: number }) 
                   {tn.home}
                 </Link>
                 {CATEGORIES.map((c) => (
-                  <Link key={c.id} href={`/category/${c.slug}`} className={isCategory(c.slug) ? 'active' : ''}>
+                  <Link
+                    key={c.id}
+                    href={`/category/${c.slug}`}
+                    className={isCategory(c.slug) ? 'active' : ''}
+                  >
                     {t.categories[c.id].name}
                   </Link>
                 ))}

@@ -36,9 +36,7 @@ export function RegisterForm({ callbackUrl, invite }: Props) {
     return (
       <div className="auth__card">
         <FormNotice message={state.message} />
-        <p style={{ fontSize: '14px' }}>
-          {a.register.checkEmail}
-        </p>
+        <p style={{ fontSize: '14px' }}>{a.register.checkEmail}</p>
       </div>
     );
   }
@@ -51,7 +49,14 @@ export function RegisterForm({ callbackUrl, invite }: Props) {
         <label className="field__label" htmlFor="name">
           {a.fields.name}
         </label>
-        <input id="name" name="name" className="input" autoComplete="name" required maxLength={80} />
+        <input
+          id="name"
+          name="name"
+          className="input"
+          autoComplete="name"
+          required
+          maxLength={80}
+        />
       </div>
       <div className="field">
         <label className="field__label" htmlFor="username">

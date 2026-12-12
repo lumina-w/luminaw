@@ -18,9 +18,18 @@ const user = (isAdmin: boolean): CurrentUser => ({
   isAdmin,
 });
 
-const asset = (file: string) => getAsset(new Request(`http://localhost/api/docs/assets/${file}`), { params: Promise.resolve({ file }) });
+const asset = (file: string) =>
+  getAsset(new Request(`http://localhost/api/docs/assets/${file}`), {
+    params: Promise.resolve({ file }),
+  });
 
-const everyEndpoint = () => [getDocument(), getPage(), asset('swagger-ui.css'), asset('swagger-ui-bundle.js'), asset('init.js')];
+const everyEndpoint = () => [
+  getDocument(),
+  getPage(),
+  asset('swagger-ui.css'),
+  asset('swagger-ui-bundle.js'),
+  asset('init.js'),
+];
 
 describe('API reference access', () => {
   beforeEach(() => getCurrentUser.mockReset());
@@ -63,7 +72,14 @@ describe('API reference access', () => {
 
   it('serves only allow-listed asset names, even to the admin', async () => {
     getCurrentUser.mockResolvedValue(user(true));
-    for (const file of ['package.json', '../../package.json', 'index.html', 'toString', '__proto__']) {  // allow-parent-path: test input
+    for (const file of [
+      'package.json',
+      '../../package.json',
+      'index.html',
+      'toString',
+      '__proto__',
+    ]) {
+      // allow-parent-path: test input
       expect((await asset(file)).status).toBe(404);
     }
   });

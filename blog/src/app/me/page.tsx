@@ -18,7 +18,11 @@ import { versionsOf } from '@/lib/translations';
 
 export async function generateMetadata(): Promise<Metadata> {
   const { t, locale } = await getT();
-  return { title: t.account.meta.title, robots: { index: false }, ...localizedMetadata(locale, '/me') };
+  return {
+    title: t.account.meta.title,
+    robots: { index: false },
+    ...localizedMetadata(locale, '/me'),
+  };
 }
 
 const postLang = (lang: string) => (isLocale(lang) ? lang : 'es');
@@ -33,10 +37,22 @@ export default async function MePage({ searchParams }: { searchParams: SearchPar
   const [user, posts, favorites] = await Promise.all([
     db.user.findUniqueOrThrow({
       where: { id: current.id },
-      select: { name: true, username: true, headline: true, bio: true, avatar: true, links: true, passwordHash: true, locale: true },
+      select: {
+        name: true,
+        username: true,
+        headline: true,
+        bio: true,
+        avatar: true,
+        links: true,
+        passwordHash: true,
+        locale: true,
+      },
     }),
     // Solo los originales: las traducciones se editan desde su original.
-    db.post.findMany({ where: { authorId: current.id, translationOfId: null }, orderBy: { updatedAt: 'desc' } }),
+    db.post.findMany({
+      where: { authorId: current.id, translationOfId: null },
+      orderBy: { updatedAt: 'desc' },
+    }),
     db.favorite.findMany({
       where: { userId: current.id, post: { status: 'published' } },
       orderBy: { createdAt: 'desc' },
@@ -53,7 +69,10 @@ export default async function MePage({ searchParams }: { searchParams: SearchPar
     await Promise.all(
       posts
         .filter((p) => p.status === 'published')
-        .map(async (p) => [p.id, (await versionsOf(p)).filter((v) => v.status === 'published')] as const),
+        .map(
+          async (p) =>
+            [p.id, (await versionsOf(p)).filter((v) => v.status === 'published')] as const,
+        ),
     ),
   );
 
@@ -73,7 +92,10 @@ export default async function MePage({ searchParams }: { searchParams: SearchPar
             <span>
               <strong>{saved.length}</strong> {a.hero.saved}
             </span>
-            <Link href={`/profile/${user.username}`} style={{ textTransform: 'none', letterSpacing: 0 }}>
+            <Link
+              href={`/profile/${user.username}`}
+              style={{ textTransform: 'none', letterSpacing: 0 }}
+            >
               {a.hero.publicProfile}
             </Link>
           </div>
@@ -108,14 +130,23 @@ export default async function MePage({ searchParams }: { searchParams: SearchPar
                     {posts.map((p) => (
                       <div className="item" key={p.id}>
                         <div>
-                          <NextLink className="item__title" href={toPublicPath(`/posts/${p.slug}`, postLang(p.lang))}>
+                          <NextLink
+                            className="item__title"
+                            href={toPublicPath(`/posts/${p.slug}`, postLang(p.lang))}
+                          >
                             {p.title}
                           </NextLink>
                           <div className="item__meta">
-                            <span className={`status status--${p.status}`}>{(a.status as Record<string, string>)[p.status] ?? p.status}</span>
+                            <span className={`status status--${p.status}`}>
+                              {(a.status as Record<string, string>)[p.status] ?? p.status}
+                            </span>
                             <span>{categoryName(p.category, p.lang)}</span>
-                            <span>{fmt(a.myPosts.edited, { date: fmtDate(p.updatedAt, locale) })}</span>
-                            <span>{fmt(a.myPosts.language, { lang: LOCALE_LABEL[postLang(p.lang)] })}</span>
+                            <span>
+                              {fmt(a.myPosts.edited, { date: fmtDate(p.updatedAt, locale) })}
+                            </span>
+                            <span>
+                              {fmt(a.myPosts.language, { lang: LOCALE_LABEL[postLang(p.lang)] })}
+                            </span>
                           </div>
                           {(versions.get(p.id)?.length ?? 0) > 0 && (
                             <div className="item__meta">
@@ -125,13 +156,17 @@ export default async function MePage({ searchParams }: { searchParams: SearchPar
                                   className="comment__action plain"
                                   href={toPublicPath(`/posts/${v.slug}`, postLang(v.lang))}
                                 >
-                                  {fmt(a.myPosts.versions, { lang: LOCALE_LABEL[postLang(v.lang)] })}
+                                  {fmt(a.myPosts.versions, {
+                                    lang: LOCALE_LABEL[postLang(v.lang)],
+                                  })}
                                 </NextLink>
                               ))}
                             </div>
                           )}
                           {p.status === 'rejected' && p.reviewNote && (
-                            <p className="item__note">{fmt(a.myPosts.adminNote, { note: p.reviewNote })}</p>
+                            <p className="item__note">
+                              {fmt(a.myPosts.adminNote, { note: p.reviewNote })}
+                            </p>
                           )}
                         </div>
                         <div className="item__actions">

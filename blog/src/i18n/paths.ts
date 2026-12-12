@@ -65,14 +65,21 @@ function split(path: string) {
 
 function translateParam(param: Param, value: string, direction: 'toEs' | 'toInternal') {
   if (param !== 'category') return value;
-  return (direction === 'toEs' ? CATEGORY_SLUG_TO_ID.get(value) : CATEGORY_ID_TO_SLUG.get(value)) ?? value;
+  return (
+    (direction === 'toEs' ? CATEGORY_SLUG_TO_ID.get(value) : CATEGORY_ID_TO_SLUG.get(value)) ??
+    value
+  );
 }
 
 /**
  * Traduce los segmentos conocidos de una ruta; lo desconocido pasa igual.
  * `toPublic`: de interna a pública en `locale`; `toInternal`: al revés.
  */
-function mapSegments(segments: string[], direction: 'toPublic' | 'toInternal', locale: Locale): string[] {
+function mapSegments(
+  segments: string[],
+  direction: 'toPublic' | 'toInternal',
+  locale: Locale,
+): string[] {
   const out: string[] = [];
   let children: Record<string, Node> | undefined = TREE;
   let param: Param | undefined;
@@ -94,7 +101,13 @@ function mapSegments(segments: string[], direction: 'toPublic' | 'toInternal', l
       children = node.children;
       param = node.param;
     } else if (param) {
-      out.push(translateParam(param, segment, locale === 'es' && direction === 'toPublic' ? 'toEs' : 'toInternal'));
+      out.push(
+        translateParam(
+          param,
+          segment,
+          locale === 'es' && direction === 'toPublic' ? 'toEs' : 'toInternal',
+        ),
+      );
       afterParam = true;
     } else {
       out.push(segment);
@@ -130,11 +143,19 @@ export type ParsedPath = {
 export function parsePublicPath(pathname: string): ParsedPath {
   const { segments } = split(pathname);
   if (segments[0] === 'en') {
-    return { locale: 'en', internal: '/' + mapSegments(segments.slice(1), 'toInternal', 'en').join('/'), legacy: false };
+    return {
+      locale: 'en',
+      internal: '/' + mapSegments(segments.slice(1), 'toInternal', 'en').join('/'),
+      legacy: false,
+    };
   }
   const first = segments[0];
   if (first !== undefined && ES_NAMES.has(first)) {
-    return { locale: 'es', internal: '/' + mapSegments(segments, 'toInternal', 'es').join('/'), legacy: false };
+    return {
+      locale: 'es',
+      internal: '/' + mapSegments(segments, 'toInternal', 'es').join('/'),
+      legacy: false,
+    };
   }
   const legacy = first !== undefined && first in TREE && (TREE[first].es ?? first) !== first;
   return { locale: 'es', internal: '/' + segments.join('/'), legacy };

@@ -7,15 +7,18 @@ export const categories: typeof es = {
   },
   producto: {
     name: 'Product',
-    blurb: 'What we build at Lúmina W: TerraCore, OKroot and what comes next. Decisions, metrics and lessons.',
+    blurb:
+      'What we build at Lúmina W: TerraCore, OKroot and what comes next. Decisions, metrics and lessons.',
   },
   diseno: {
     name: 'Design',
-    blurb: 'Interfaces, design systems and user experience. What makes a product make sense without a manual.',
+    blurb:
+      'Interfaces, design systems and user experience. What makes a product make sense without a manual.',
   },
   desarrollo: {
     name: 'Development',
-    blurb: 'Full stack, backend and APIs. Technical decisions that age well and hold up in production.',
+    blurb:
+      'Full stack, backend and APIs. Technical decisions that age well and hold up in production.',
   },
   seguridad: {
     name: 'Security',

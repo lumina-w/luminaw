@@ -45,21 +45,23 @@ const nextConfig: NextConfig = {
       // `immutable`; un día en el navegador y una semana revalidando en la CDN.
       ...['images', 'videos', 'brand', 'icons'].map((dir) => ({
         source: `/${dir}/:path*`,
-        headers: [{ key: 'Cache-Control', value: 'public, max-age=86400, stale-while-revalidate=604800' }],
+        headers: [
+          { key: 'Cache-Control', value: 'public, max-age=86400, stale-while-revalidate=604800' },
+        ],
       })),
     ];
   },
   async redirects() {
     return Object.entries(LEGACY_POSTS).flatMap(([oldSlug, slug]) => [
       { source: `/${oldSlug}`, destination: `/articulos/${slug}`, permanent: true },
-      ...(oldSlug === slug ? [] : [{ source: `/posts/${oldSlug}`, destination: `/articulos/${slug}`, permanent: true }]),
+      ...(oldSlug === slug
+        ? []
+        : [{ source: `/posts/${oldSlug}`, destination: `/articulos/${slug}`, permanent: true }]),
     ]);
   },
   images: {
     remotePatterns: [
-      ...(supabaseHost
-        ? [{ protocol: 'https' as const, hostname: supabaseHost }]
-        : []),
+      ...(supabaseHost ? [{ protocol: 'https' as const, hostname: supabaseHost }] : []),
       { protocol: 'https', hostname: 'avatars.githubusercontent.com' },
       { protocol: 'https', hostname: 'lh3.googleusercontent.com' },
     ],

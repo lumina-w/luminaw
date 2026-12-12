@@ -35,7 +35,9 @@ export function xmlEscape(value: string): string {
 }
 
 export function buildFeed(channel: FeedChannel): string {
-  const dates = channel.items.map((i) => new Date(i.date).getTime()).filter((n) => Number.isFinite(n));
+  const dates = channel.items
+    .map((i) => new Date(i.date).getTime())
+    .filter((n) => Number.isFinite(n));
   const lastBuild = new Date(dates.length > 0 ? Math.max(...dates) : 0);
   const items = channel.items
     .map(

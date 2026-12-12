@@ -52,9 +52,14 @@ export default async function NotificationsPage() {
                 // `message` ya se guardó en el idioma de quien la recibe.
                 const text = n.message ?? fallback[n.type] ?? p.fallbackDefault;
                 return (
-                  <div key={n.id} className={`notif ${unreadIds.includes(n.id) ? '' : 'notif--read'}`}>
+                  <div
+                    key={n.id}
+                    className={`notif ${unreadIds.includes(n.id) ? '' : 'notif--read'}`}
+                  >
                     <span className="notif__dot" aria-hidden="true" />
-                    <p className="notif__text">{n.link ? <Link href={n.link}>{text}</Link> : text}</p>
+                    <p className="notif__text">
+                      {n.link ? <Link href={n.link}>{text}</Link> : text}
+                    </p>
                     <span className="notif__time">{fmtRelative(n.createdAt, locale)}</span>
                   </div>
                 );

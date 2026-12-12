@@ -11,7 +11,11 @@ if (url) process.env.DATABASE_URL = url;
 vi.mock('next/server', () => ({ after: (fn: () => unknown) => fn() }));
 vi.mock('@/lib/translate', () => ({
   translationEnabled: () => true,
-  translatePost: async (post: { title: string; description: string; body: string; tags: string[] }, from: string, to: string) => ({
+  translatePost: async (
+    post: { title: string; description: string; body: string; tags: string[] },
+    from: string,
+    to: string,
+  ) => ({
     title: `[${to}] ${post.title}`,
     description: `[${to}] ${post.description}`,
     body: `[${from}->${to}] ${post.body}`,
@@ -92,11 +96,18 @@ describe.skipIf(!url)('syncTranslation (database)', () => {
   it('uses the banner of the other language when the original has one, and the same cover otherwise', async () => {
     const same = await original(`${suffix}-cover-a`, { cover: '/images/a.webp' });
     await sync.syncTranslation(same.id);
-    expect((await db.post.findFirstOrThrow({ where: { translationOfId: same.id } })).cover).toBe('/images/a.webp');
+    expect((await db.post.findFirstOrThrow({ where: { translationOfId: same.id } })).cover).toBe(
+      '/images/a.webp',
+    );
 
-    const own = await original(`${suffix}-cover-b`, { cover: '/images/b-es.webp', coverTranslated: '/images/b-en.webp' });
+    const own = await original(`${suffix}-cover-b`, {
+      cover: '/images/b-es.webp',
+      coverTranslated: '/images/b-en.webp',
+    });
     await sync.syncTranslation(own.id);
-    expect((await db.post.findFirstOrThrow({ where: { translationOfId: own.id } })).cover).toBe('/images/b-en.webp');
+    expect((await db.post.findFirstOrThrow({ where: { translationOfId: own.id } })).cover).toBe(
+      '/images/b-en.webp',
+    );
   });
 
   it('hides the translation while the original is not published', async () => {
@@ -124,7 +135,9 @@ describe.skipIf(!url)('syncTranslation (database)', () => {
     const b = await original(`${suffix}-b`, { title: 'Mismo título' });
     await sync.syncTranslation(a.id);
     await sync.syncTranslation(b.id);
-    const slugs = (await db.post.findMany({ where: { translationOfId: { in: [a.id, b.id] } } })).map((p) => p.slug).sort();
+    const slugs = (await db.post.findMany({ where: { translationOfId: { in: [a.id, b.id] } } }))
+      .map((p) => p.slug)
+      .sort();
     expect(new Set(slugs).size).toBe(2);
 
     await db.post.delete({ where: { id: a.id } });

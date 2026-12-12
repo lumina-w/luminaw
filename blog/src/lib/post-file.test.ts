@@ -67,7 +67,10 @@ describe('parsePostFile', () => {
   });
 
   it('lee translationOf y replaces', () => {
-    const source = VALID.replace('tags:', 'translationOf: modulo-financiero\nreplaces: old-slug\ntags:');
+    const source = VALID.replace(
+      'tags:',
+      'translationOf: modulo-financiero\nreplaces: old-slug\ntags:',
+    );
     expect(parsed(source, 'financial-module.md', 'en')).toMatchObject({
       lang: 'en',
       translationOf: 'modulo-financiero',
@@ -77,11 +80,18 @@ describe('parsePostFile', () => {
 
   it('rechaza frontmatter ausente, categoría, fecha, portada, idioma y slug inválidos', () => {
     expect(errorsOf('sin frontmatter', 'a.md')).toHaveLength(1);
-    expect(errorsOf(VALID.replace('"producto"', '"otra"'), 'a.md')).toEqual([expect.stringContaining('category')]);
-    expect(errorsOf(VALID.replace('2026-10-05', '05/10/2026'), 'a.md')).toEqual([expect.stringContaining('date')]);
-    expect(errorsOf(VALID.replace('"/images/posts/modulo-financiero/cover.webp"', '"//x.com/a.png"'), 'a.md')).toEqual([
-      expect.stringContaining('cover'),
+    expect(errorsOf(VALID.replace('"producto"', '"otra"'), 'a.md')).toEqual([
+      expect.stringContaining('category'),
     ]);
+    expect(errorsOf(VALID.replace('2026-10-05', '05/10/2026'), 'a.md')).toEqual([
+      expect.stringContaining('date'),
+    ]);
+    expect(
+      errorsOf(
+        VALID.replace('"/images/posts/modulo-financiero/cover.webp"', '"//x.com/a.png"'),
+        'a.md',
+      ),
+    ).toEqual([expect.stringContaining('cover')]);
     expect(errorsOf(VALID, 'Mi Post.md')).toEqual([expect.stringContaining('slug')]);
     expect(errorsOf(VALID, 'a.md', 'fr')).toEqual([expect.stringContaining('idioma')]);
   });
@@ -94,7 +104,11 @@ describe('parsePostFile', () => {
 
 describe('validatePostSet', () => {
   const original = parsed(VALID, 'modulo-financiero.md');
-  const translation = parsed(VALID.replace('tags:', 'translationOf: modulo-financiero\ntags:'), 'financial-module.md', 'en');
+  const translation = parsed(
+    VALID.replace('tags:', 'translationOf: modulo-financiero\ntags:'),
+    'financial-module.md',
+    'en',
+  );
 
   it('acepta un original con su traducción', () => {
     expect(validatePostSet([original, translation])).toEqual([]);
@@ -104,20 +118,28 @@ describe('validatePostSet', () => {
     const noCover = { ...translation, cover: null };
     expect(validatePostSet([original, noCover])).toEqual([expect.stringContaining('portada')]);
     expect(validatePostSet([{ ...original, cover: null }, noCover])).toEqual([]);
-    expect(validatePostSet([original, { ...translation, cover: '/images/posts/modulo-financiero/cover-en.webp' }])).toEqual([]);
+    expect(
+      validatePostSet([
+        original,
+        { ...translation, cover: '/images/posts/modulo-financiero/cover-en.webp' },
+      ]),
+    ).toEqual([]);
   });
 
   it('rechaza una traducción sin original o con dos traducciones al mismo idioma', () => {
     expect(validatePostSet([translation])).toEqual([expect.stringContaining('no existe')]);
     const second = { ...translation, slug: 'other-slug' };
-    expect(validatePostSet([original, translation, second])).toEqual([expect.stringContaining('otra traducción')]);
+    expect(validatePostSet([original, translation, second])).toEqual([
+      expect.stringContaining('otra traducción'),
+    ]);
   });
 });
 
 describe('localAssets', () => {
   it('encuentra portada, imágenes Markdown y etiquetas HTML con ruta local', () => {
     const post = parsed(
-      VALID + '\n<video src="/videos/demo.mp4" controls></video>\n![Externa](https://example.com/a.png)\n',
+      VALID +
+        '\n<video src="/videos/demo.mp4" controls></video>\n![Externa](https://example.com/a.png)\n',
       'a-b.md',
     );
     expect(localAssets(post).sort()).toEqual([
@@ -160,7 +182,9 @@ describe('changesFor', () => {
   });
 
   it('vuelve a publicar un post que no está publicado y corrige la fecha', () => {
-    expect(changesFor({ ...existing, status: 'draft', publishedAt: new Date('2026-01-01') }, post)).toEqual({
+    expect(
+      changesFor({ ...existing, status: 'draft', publishedAt: new Date('2026-01-01') }, post),
+    ).toEqual({
       status: 'published',
       publishedAt: post.publishedAt,
     });
@@ -168,18 +192,25 @@ describe('changesFor', () => {
 
   it('no toca el destacado si el archivo no lo define', () => {
     expect(changesFor({ ...existing, featured: true }, post)).toBeNull();
-    expect(changesFor({ ...existing, featured: true }, { ...post, featured: false })).toEqual({ featured: false });
+    expect(changesFor({ ...existing, featured: true }, { ...post, featured: false })).toEqual({
+      featured: false,
+    });
   });
 
   it('enlaza la traducción con su original', () => {
     expect(changesFor(existing, post, 'original-id')).toEqual({ translationOfId: 'original-id' });
-    expect(changesFor({ ...existing, translationOfId: 'original-id' }, post, 'original-id')).toBeNull();
+    expect(
+      changesFor({ ...existing, translationOfId: 'original-id' }, post, 'original-id'),
+    ).toBeNull();
   });
 });
 
 describe('splitFrontmatter', () => {
   it('normaliza saltos de línea de Windows', () => {
-    expect(splitFrontmatter('---\r\ntitle: "x"\r\n---\r\nhola\r\n')).toEqual({ data: { title: 'x' }, body: 'hola\n' });
+    expect(splitFrontmatter('---\r\ntitle: "x"\r\n---\r\nhola\r\n')).toEqual({
+      data: { title: 'x' },
+      body: 'hola\n',
+    });
   });
 });
 
@@ -195,18 +226,29 @@ describe('constantes', () => {
 describe('content/posts', () => {
   const all = LOCALES.flatMap((lang) => {
     const dir = path.join(POSTS_DIR, lang);
-    return existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith('.md')).map((file) => ({ lang, file })) : [];
+    return existsSync(dir)
+      ? readdirSync(dir)
+          .filter((f) => f.endsWith('.md'))
+          .map((file) => ({ lang, file }))
+      : [];
   });
 
   it('cada archivo es válido, sus imágenes existen y las traducciones apuntan a un original', () => {
     const posts = [];
     for (const { lang, file } of all) {
-      const result = parsePostFile(readFileSync(path.join(POSTS_DIR, lang, file), 'utf8'), file, lang);
+      const result = parsePostFile(
+        readFileSync(path.join(POSTS_DIR, lang, file), 'utf8'),
+        file,
+        lang,
+      );
       expect(result.errors, `${lang}/${file}`).toBeUndefined();
       const post = result.post!;
       posts.push(post);
       for (const asset of localAssets(post)) {
-        expect(existsSync(path.join(ROOT, 'public', asset)), `${lang}/${file}: falta public${asset}`).toBe(true);
+        expect(
+          existsSync(path.join(ROOT, 'public', asset)),
+          `${lang}/${file}: falta public${asset}`,
+        ).toBe(true);
       }
     }
     expect(validatePostSet(posts)).toEqual([]);

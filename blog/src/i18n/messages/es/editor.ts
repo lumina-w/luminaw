@@ -15,7 +15,8 @@ export const editor = {
     pending: 'En revisión: la admin lo publicará cuando lo apruebe.',
     published:
       'Publicado. Si guardas cambios, el post sale del aire y vuelve a revisión hasta que la admin los apruebe.',
-    publishedAdmin: 'Publicado. "Publicar" guarda los cambios sin sacarlo del aire; "Guardar borrador" lo despublica.',
+    publishedAdmin:
+      'Publicado. "Publicar" guarda los cambios sin sacarlo del aire; "Guardar borrador" lo despublica.',
     rejected: 'Devuelto por la admin. Ajústalo y vuelve a enviarlo a revisión.',
     note: 'Nota:',
   },
@@ -47,7 +48,8 @@ export const editor = {
     contentAria: 'Contenido en Markdown',
     contentPlaceholder:
       '## Un subtítulo\n\nEscribe en Markdown: **negrita**, `código`, listas, tablas, imágenes y bloques de código.',
-    contentHint: 'Markdown con tablas (GFM). Los encabezados ## y ### arman la tabla de contenidos.',
+    contentHint:
+      'Markdown con tablas (GFM). Los encabezados ## y ### arman la tabla de contenidos.',
     insertImage: 'Insertar imagen',
     imageAlt: 'Descripción de la imagen',
     write: 'Escribir',

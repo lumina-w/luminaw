@@ -6,7 +6,9 @@ import { parsePublicPath, toPublicPath } from '@/i18n/paths';
 import { buildCsp, generateNonce } from '@/lib/security-headers';
 
 // Páginas del blog (no `/api`, `/_next` ni archivos con extensión; `feed.xml` sí).
-export const config = { matcher: ['/((?!api|_next|brand|images|videos|icons|.*\\..*).*)', '/feed.xml', '/en/feed.xml'] };
+export const config = {
+  matcher: ['/((?!api|_next|brand|images|videos|icons|.*\\..*).*)', '/feed.xml', '/en/feed.xml'],
+};
 
 const ONE_YEAR = 60 * 60 * 24 * 365;
 
@@ -72,7 +74,11 @@ export function middleware(request: NextRequest) {
   const response = NextResponse.rewrite(url, { request: { headers } });
   response.headers.set('Content-Security-Policy', csp);
   if (cookieLocale !== parsed.locale) {
-    response.cookies.set(LOCALE_COOKIE, parsed.locale, { path: '/', maxAge: ONE_YEAR, sameSite: 'lax' });
+    response.cookies.set(LOCALE_COOKIE, parsed.locale, {
+      path: '/',
+      maxAge: ONE_YEAR,
+      sameSite: 'lax',
+    });
   }
   return response;
 }

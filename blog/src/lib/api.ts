@@ -46,7 +46,9 @@ export function isSameOriginRequest({ method, origin, secFetchSite, hosts }: Ori
     } catch {
       return false;
     }
-    const allowed = hosts.flatMap((h) => (h ? h.split(',') : [])).map((h) => h.trim().toLowerCase());
+    const allowed = hosts
+      .flatMap((h) => (h ? h.split(',') : []))
+      .map((h) => h.trim().toLowerCase());
     return allowed.includes(originHost.toLowerCase());
   }
   return true;
@@ -64,7 +66,11 @@ export async function rejectCrossOrigin(request: Request): Promise<NextResponse 
     method: request.method,
     origin: request.headers.get('origin'),
     secFetchSite: request.headers.get('sec-fetch-site'),
-    hosts: [request.headers.get('x-forwarded-host'), request.headers.get('host'), new URL(request.url).host],
+    hosts: [
+      request.headers.get('x-forwarded-host'),
+      request.headers.get('host'),
+      new URL(request.url).host,
+    ],
   });
   return ok ? null : jsonError((await getT()).t.api.crossOrigin, 403);
 }

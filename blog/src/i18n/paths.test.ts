@@ -9,7 +9,9 @@ describe('toPublicPath', () => {
     expect(toPublicPath('/', 'es')).toBe('/');
     expect(toPublicPath('/posts/mi-post', 'es')).toBe('/articulos/mi-post');
     expect(toPublicPath('/category/product', 'es')).toBe('/categoria/producto');
-    expect(toPublicPath('/auth/signin?callbackUrl=%2Fwrite', 'es')).toBe('/acceso/iniciar-sesion?callbackUrl=%2Fwrite');
+    expect(toPublicPath('/auth/signin?callbackUrl=%2Fwrite', 'es')).toBe(
+      '/acceso/iniciar-sesion?callbackUrl=%2Fwrite',
+    );
     expect(toPublicPath('/admin/users', 'es')).toBe('/admin/usuarios');
     expect(toPublicPath('/products#terracore', 'es')).toBe('/productos#terracore');
   });
@@ -17,7 +19,11 @@ describe('toPublicPath', () => {
   it('names the account route in each language', () => {
     expect(toPublicPath('/me', 'es')).toBe('/cuenta');
     expect(toPublicPath('/me', 'en')).toBe('/en/account');
-    expect(parsePublicPath('/en/account')).toEqual({ locale: 'en', internal: '/me', legacy: false });
+    expect(parsePublicPath('/en/account')).toEqual({
+      locale: 'en',
+      internal: '/me',
+      legacy: false,
+    });
     expect(parsePublicPath('/cuenta')).toEqual({ locale: 'es', internal: '/me', legacy: false });
   });
 
@@ -38,16 +44,36 @@ describe('toPublicPath', () => {
 
 describe('parsePublicPath', () => {
   it('maps Spanish routes back to the internal ones', () => {
-    expect(parsePublicPath('/articulos/mi-post')).toEqual({ locale: 'es', internal: '/posts/mi-post', legacy: false });
-    expect(parsePublicPath('/categoria/producto')).toEqual({ locale: 'es', internal: '/category/product', legacy: false });
-    expect(parsePublicPath('/admin/usuarios')).toEqual({ locale: 'es', internal: '/admin/users', legacy: false });
+    expect(parsePublicPath('/articulos/mi-post')).toEqual({
+      locale: 'es',
+      internal: '/posts/mi-post',
+      legacy: false,
+    });
+    expect(parsePublicPath('/categoria/producto')).toEqual({
+      locale: 'es',
+      internal: '/category/product',
+      legacy: false,
+    });
+    expect(parsePublicPath('/admin/usuarios')).toEqual({
+      locale: 'es',
+      internal: '/admin/users',
+      legacy: false,
+    });
     expect(parsePublicPath('/')).toEqual({ locale: 'es', internal: '/', legacy: false });
-    expect(parsePublicPath('/feed.xml')).toEqual({ locale: 'es', internal: '/feed.xml', legacy: false });
+    expect(parsePublicPath('/feed.xml')).toEqual({
+      locale: 'es',
+      internal: '/feed.xml',
+      legacy: false,
+    });
   });
 
   it('strips /en and keeps the route as is', () => {
     expect(parsePublicPath('/en')).toEqual({ locale: 'en', internal: '/', legacy: false });
-    expect(parsePublicPath('/en/posts/my-post')).toEqual({ locale: 'en', internal: '/posts/my-post', legacy: false });
+    expect(parsePublicPath('/en/posts/my-post')).toEqual({
+      locale: 'en',
+      internal: '/posts/my-post',
+      legacy: false,
+    });
   });
 
   it('flags old English-at-root URLs so the middleware redirects them', () => {
@@ -58,9 +84,34 @@ describe('parsePublicPath', () => {
   });
 
   it('round trips every route in both languages', () => {
-    for (const internal of ['/', '/posts/x', '/category/ai', '/profile/u', '/search', '/write', '/write/id', '/me', '/notifications', '/privacy', '/terms', '/products', '/auth/signin', '/auth/register', '/auth/verify', '/auth/forgot', '/auth/reset', '/auth/invite/t', '/admin', '/admin/users']) {
+    for (const internal of [
+      '/',
+      '/posts/x',
+      '/category/ai',
+      '/profile/u',
+      '/search',
+      '/write',
+      '/write/id',
+      '/me',
+      '/notifications',
+      '/privacy',
+      '/terms',
+      '/products',
+      '/auth/signin',
+      '/auth/register',
+      '/auth/verify',
+      '/auth/forgot',
+      '/auth/reset',
+      '/auth/invite/t',
+      '/admin',
+      '/admin/users',
+    ]) {
       for (const locale of ['es', 'en'] as const) {
-        expect(parsePublicPath(toPublicPath(internal, locale))).toEqual({ locale, internal, legacy: false });
+        expect(parsePublicPath(toPublicPath(internal, locale))).toEqual({
+          locale,
+          internal,
+          legacy: false,
+        });
       }
     }
   });

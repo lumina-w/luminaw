@@ -43,5 +43,8 @@ export function coverFor(slug: string, category: string, featured = false): Cove
   if (featured) return { kind: 'geometric-w', palette: 'dark' };
   const kinds = KINDS_BY_CATEGORY[category] ?? [...COVER_KINDS];
   const h = hash(slug);
-  return { kind: kinds[h % kinds.length], palette: COVER_PALETTES[(h >>> 8) % COVER_PALETTES.length] };
+  return {
+    kind: kinds[h % kinds.length],
+    palette: COVER_PALETTES[(h >>> 8) % COVER_PALETTES.length],
+  };
 }

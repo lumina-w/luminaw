@@ -2,7 +2,14 @@
 
 import NextLink from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { createContext, useCallback, useContext, useMemo, type ComponentProps, type ReactNode } from 'react';
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useMemo,
+  type ComponentProps,
+  type ReactNode,
+} from 'react';
 
 import type { Locale } from '@/i18n/config';
 import type { ClientMessages } from '@/i18n/messages';
@@ -10,7 +17,15 @@ import { localizeHref, parsePublicPath, toPublicPath } from '@/i18n/paths';
 
 const LocaleContext = createContext<{ locale: Locale; t: ClientMessages } | null>(null);
 
-export function LocaleProvider({ locale, messages, children }: { locale: Locale; messages: ClientMessages; children: ReactNode }) {
+export function LocaleProvider({
+  locale,
+  messages,
+  children,
+}: {
+  locale: Locale;
+  messages: ClientMessages;
+  children: ReactNode;
+}) {
   const value = useMemo(() => ({ locale, t: messages }), [locale, messages]);
   return <LocaleContext.Provider value={value}>{children}</LocaleContext.Provider>;
 }
@@ -58,8 +73,10 @@ export function useLocalizedRouter() {
   return useMemo(
     () => ({
       ...router,
-      push: (href: string, options?: Parameters<typeof router.push>[1]) => router.push(localize(href), options),
-      replace: (href: string, options?: Parameters<typeof router.replace>[1]) => router.replace(localize(href), options),
+      push: (href: string, options?: Parameters<typeof router.push>[1]) =>
+        router.push(localize(href), options),
+      replace: (href: string, options?: Parameters<typeof router.replace>[1]) =>
+        router.replace(localize(href), options),
       prefetch: (href: string) => router.prefetch(localize(href)),
     }),
     [router, localize],

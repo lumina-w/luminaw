@@ -20,7 +20,12 @@ export const IMAGE_MIME: Record<ImageType, string> = {
   gif: 'image/gif',
 };
 
-export const IMAGE_EXTENSION: Record<ImageType, string> = { jpeg: 'jpg', png: 'png', webp: 'webp', gif: 'gif' };
+export const IMAGE_EXTENSION: Record<ImageType, string> = {
+  jpeg: 'jpg',
+  png: 'png',
+  webp: 'webp',
+  gif: 'gif',
+};
 
 export function parseImageKind(value: unknown): ImageKind | null {
   return IMAGE_KINDS.find((k) => k === value) ?? null;
@@ -46,6 +51,7 @@ export function detectImageType(bytes: Uint8Array): ImageType | null {
     return 'gif';
   }
   // RIFF....WEBP
-  if (startsWith(bytes, [0x52, 0x49, 0x46, 0x46]) && startsWith(bytes, [0x57, 0x45, 0x42, 0x50], 8)) return 'webp';
+  if (startsWith(bytes, [0x52, 0x49, 0x46, 0x46]) && startsWith(bytes, [0x57, 0x45, 0x42, 0x50], 8))
+    return 'webp';
   return null;
 }

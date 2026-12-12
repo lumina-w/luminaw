@@ -14,7 +14,9 @@ export function SearchBar({ initialQuery }: { initialQuery: string }) {
   useEffect(() => {
     if (q === initialQuery) return;
     const t = setTimeout(() => {
-      router.replace(q.trim() ? `/search?q=${encodeURIComponent(q.trim())}` : '/search', { scroll: false });
+      router.replace(q.trim() ? `/search?q=${encodeURIComponent(q.trim())}` : '/search', {
+        scroll: false,
+      });
     }, 250);
     return () => clearTimeout(t);
   }, [q, initialQuery, router]);

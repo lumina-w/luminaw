@@ -16,7 +16,13 @@ type Props = {
 };
 
 /* Arte geométrico por tipo, portado del prototipo (components.jsx > CoverArt). */
-export function CoverArt({ cover, image, alt = '', priority = false, sizes = '(min-width: 1000px) 33vw, (min-width: 720px) 50vw, 100vw' }: Props) {
+export function CoverArt({
+  cover,
+  image,
+  alt = '',
+  priority = false,
+  sizes = '(min-width: 1000px) 33vw, (min-width: 720px) 50vw, 100vw',
+}: Props) {
   const palette = cover.palette;
   const onDark = palette === 'dark' || palette === 'blue';
   const stroke = onDark ? 'rgba(255,255,255,0.18)' : 'rgba(15,15,18,0.12)';
@@ -27,7 +33,12 @@ export function CoverArt({ cover, image, alt = '', priority = false, sizes = '(m
   const inkInverse = onDark ? '#0f0f12' : '#fff';
 
   const svg = (children: ReactNode) => (
-    <svg className="cover__art" viewBox="0 0 600 480" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <svg
+      className="cover__art"
+      viewBox="0 0 600 480"
+      preserveAspectRatio="xMidYMid slice"
+      aria-hidden="true"
+    >
       {children}
     </svg>
   );
@@ -137,9 +148,15 @@ export function CoverArt({ cover, image, alt = '', priority = false, sizes = '(m
           <path d="M440 220 L380 280" />
         </g>
         <g fontFamily="ui-monospace, monospace" fontSize="11" fill={onDark ? '#a1a5ad' : '#5b5f66'}>
-          <text x="92" y="142">users</text>
-          <text x="372" y="142">accounts</text>
-          <text x="232" y="302">sessions</text>
+          <text x="92" y="142">
+            users
+          </text>
+          <text x="372" y="142">
+            accounts
+          </text>
+          <text x="232" y="302">
+            sessions
+          </text>
         </g>
       </>,
     ),
@@ -251,7 +268,14 @@ export function CoverArt({ cover, image, alt = '', priority = false, sizes = '(m
         {image ? (
           image.startsWith('/') && !image.startsWith('//') ? (
             // Portadas locales (public/images): next/image las sirve redimensionadas y en WebP/AVIF.
-            <Image className="cover__img" src={image} alt={alt} fill sizes={sizes} priority={priority} />
+            <Image
+              className="cover__img"
+              src={image}
+              alt={alt}
+              fill
+              sizes={sizes}
+              priority={priority}
+            />
           ) : (
             // Portadas subidas por autores: dominio arbitrario y tamaño
             // desconocido, next/image necesitaría ambos.

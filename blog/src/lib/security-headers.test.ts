@@ -1,6 +1,11 @@
 import { describe, expect, it } from 'vitest';
 
-import { buildCsp, generateNonce, LOCKED_CSP, STATIC_SECURITY_HEADERS } from '@/lib/security-headers';
+import {
+  buildCsp,
+  generateNonce,
+  LOCKED_CSP,
+  STATIC_SECURITY_HEADERS,
+} from '@/lib/security-headers';
 
 const directive = (csp: string, name: string) =>
   csp.split('; ').find((d) => d === name || d.startsWith(`${name} `)) ?? '';

@@ -8,7 +8,9 @@ import { clientIp, LIMITS, rulesFor } from '@/lib/rate-limit';
 import { searchWhere } from '@/lib/search';
 
 export async function GET(request: NextRequest) {
-  const limited = await rateLimitedResponse(rulesFor('search', LIMITS.search, { ip: clientIp(request.headers) }));
+  const limited = await rateLimitedResponse(
+    rulesFor('search', LIMITS.search, { ip: clientIp(request.headers) }),
+  );
   if (limited) return limited;
 
   const locale = await getLocale();
@@ -24,6 +26,10 @@ export async function GET(request: NextRequest) {
   });
 
   return NextResponse.json(
-    posts.map((p) => ({ slug: p.slug, title: p.title, categoryName: categoryName(p.category, locale) })),
+    posts.map((p) => ({
+      slug: p.slug,
+      title: p.title,
+      categoryName: categoryName(p.category, locale),
+    })),
   );
 }

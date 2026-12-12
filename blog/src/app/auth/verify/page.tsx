@@ -9,10 +9,19 @@ import { peekToken } from '@/lib/tokens';
 
 export async function generateMetadata(): Promise<Metadata> {
   const { t, locale } = await getT();
-  return { title: t.auth.meta.verify.title, description: t.auth.meta.verify.description, robots: { index: false }, ...localizedMetadata(locale, '/auth/verify') };
+  return {
+    title: t.auth.meta.verify.title,
+    description: t.auth.meta.verify.description,
+    robots: { index: false },
+    ...localizedMetadata(locale, '/auth/verify'),
+  };
 }
 
-export default async function VerifyPage({ searchParams }: { searchParams: Promise<{ token?: string }> }) {
+export default async function VerifyPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ token?: string }>;
+}) {
   const { t } = await getT();
   const a = t.auth;
   const token = (await searchParams).token ?? '';

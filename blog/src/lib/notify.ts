@@ -34,7 +34,10 @@ export async function notify(params: {
 }) {
   const recipients = [...new Set(params.userIds)].filter((id) => id && id !== params.actorId);
   if (recipients.length === 0) return;
-  const users = await db.user.findMany({ where: { id: { in: recipients } }, select: { id: true, locale: true } });
+  const users = await db.user.findMany({
+    where: { id: { in: recipients } },
+    select: { id: true, locale: true },
+  });
   await db.notification.createMany({
     data: users.map((user) => {
       const locale: Locale = isLocale(user.locale) ? user.locale : 'es';
