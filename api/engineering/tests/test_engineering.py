@@ -1,11 +1,10 @@
 from unittest import mock
 
 from django.test import override_settings
-from django.utils import timezone
 
 from commercial.tests.test_commercial import CommercialCycleBase
 from engineering import actions, services
-from engineering.models import ArchitectureProposal, Deployment, Release, StandardsResult, StandardsRule, TechDebt, TestSnapshot
+from engineering.models import ArchitectureProposal, Deployment, Release, StandardsResult, StandardsRule, TestSnapshot
 from hub import sync
 from hub.models import Dependency, Repository
 from hub.tests.test_hub import APP, FakeGitHub
@@ -84,7 +83,7 @@ class StandardsTests(PlatformBase):
         Dependency.objects.filter(repository=self.repo).update(version="3.0.0")
         services.check_standards(client_factory=self.factory)
         self.assertEqual(Alert.objects.filter(kind="standards", resolved_at=None).count(), 0)
-        self.assertEqual(self.client.get(f"/api/v1/engineering/history/").json()[0]["standards"], {"passed": 3, "failed": 0})
+        self.assertEqual(self.client.get("/api/v1/engineering/history/").json()[0]["standards"], {"passed": 3, "failed": 0})
 
     def test_a_rule_scoped_to_other_repositories_is_skipped(self):
         StandardsRule.objects.create(name="Only page", kind="file", path="README.md", repositories=["lumina-w/okroot-page"])

@@ -48,7 +48,9 @@ def technical_fixture():
 
 def catalog_fixture(slug):
     """A catalog shaped like mikairo-back's `/internal/catalog/v1` answers."""
-    item = lambda code, title: {"code": code, "title": localized(title, title), "description": localized("Descripcion", "Description")}
+    def item(code, title):
+        return {"code": code, "title": localized(title, title), "description": localized("Descripcion", "Description")}
+
     return {
         "/product": {
             "slug": slug, "name": "Mikairo", "availability": "beta", "waitlist_url": None,
