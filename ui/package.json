@@ -15,9 +15,9 @@
     "dark-mode",
     "lumina-w"
   ],
-  "homepage": "https://github.com/lumina-w/luminaw-os-back/tree/dev/ui#readme",
+  "homepage": "https://github.com/lumina-w/luminaw/tree/dev/ui#readme",
   "bugs": {
-    "url": "https://github.com/lumina-w/luminaw-os-back/issues"
+    "url": "https://github.com/lumina-w/luminaw/issues"
   },
   "author": {
     "name": "Lúmina W",
@@ -27,7 +27,7 @@
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/lumina-w/luminaw-os-back.git",
+    "url": "git+https://github.com/lumina-w/luminaw.git",
     "directory": "ui"
   },
   "type": "module",

@@ -50,7 +50,7 @@ jobs:
 
   # @luminaw/ui is never published to a registry: each ui release carries
   # the pnpm pack tarball that wavival-os and wavival.dev install
-  #   pnpm add https://github.com/lumina-w/luminaw-os-back/releases/download/ui-vX.Y.Z/luminaw-ui-X.Y.Z.tgz
+  #   pnpm add https://github.com/lumina-w/luminaw/releases/download/ui-vX.Y.Z/luminaw-ui-X.Y.Z.tgz
   # and the Storybook built from the same commit.
   ui-assets:
     needs: release

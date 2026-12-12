@@ -9,7 +9,7 @@ from which commit, and what is left for the owner at cutover.
 
 | Folder | Source repository | Ref | Imported commit | History kept |
 | --- | --- | --- | --- | --- |
-| `api/` | `lumina-w/luminaw-os-back` (this repo) | `dev` | `b722f3b` | full |
+| `api/` | `lumina-w/luminaw` (this repo, formerly `luminaw-os-back`) | `dev` | `b722f3b` | full |
 | `web/` | `lumina-w/luminaw-os-front` | `dev` | `c7eede3` | 665 commits, all since 2026-11-12 |
 | `ui/` | `lumina-w/w-ui` | `main` (`v3.10.0`) | `a0f9c61` | 623 commits since 2026-11-12 |
 | `page/` | `lumina-w/luminaw-page` | `dev` | `dcd2941` | 591 commits since 2026-11-12 |
@@ -73,13 +73,13 @@ lands on `main`: `api-v<api/pyproject.toml version>`, `web-v<web version>`,
    imported `dev` tips ship together with this PR.
 2. Re-sync the imported folders (above), then open the single PR.
 3. Branch protection: make `gate` (`ci.yml`) the only required check.
-4. Rename the repository to `luminaw` (`lumina-w/luminaw-os-back` redirects).
+4. Rename the repository to `luminaw` (`lumina-w/luminaw-os-back` redirects). Done 2026-12-12. Done 2026-12-12.
 5. GHCR: give this repository write access to `luminaw-api` and
    `luminaw-web`.
 6. Vercel: point the page, docs and blog projects at this repository, with
    root directories `page`, `docs` and `blog`.
 7. Push the baseline tags on the merge commit in `main` so the release
    flow counts from them.
-8. Close the open PRs of the source repositories (re-opening what is still
+8. Done 2026-12-12: the source repositories are archived. Still open: close the open PRs of the source repositories (re-opening what is still
    wanted here), archive them, and `npm deprecate @lumina-w/w-ui` pointing at
    the release tarball.

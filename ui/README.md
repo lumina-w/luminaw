@@ -32,7 +32,7 @@ React components of every Lúmina W-branded surface. It follows the
 | Repository                                              | Relationship                                        |
 | ------------------------------------------------------- | --------------------------------------------------- |
 | `luminaw-os-front`                                      | Consumes the components, tokens and styles          |
-| `luminaw-os-back`                                       | Django templates mirror the atoms with `styles.css` |
+| `luminaw` (`api/`)                                      | Django templates mirror the atoms with `styles.css` |
 | `luminaw-page`                                          | Consumes the package with the `lumina-w` brand      |
 | `blog-w`                                                | Consumes the package with the `lumina-w` brand      |
 | [`wavival.dev`](https://github.com/wavival/wavival.dev) | Consumes the package with the `wavival` brand       |
