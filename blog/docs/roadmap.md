@@ -5,6 +5,7 @@ Pending work on this repository. Each item says what is missing and who it depen
 ## Contents
 
 <!-- toc -->
+
 - [Needs the owner](#needs-the-owner)
 - [Production launch](#production-launch)
 - [Development](#development)
@@ -25,6 +26,7 @@ Pending work on this repository. Each item says what is missing and who it depen
   - [Documentation standard](#documentation-standard)
   - [Security testing](#security-testing)
   - [React design system](#react-design-system)
+
 <!-- tocstop -->
 
 ## Needs the owner

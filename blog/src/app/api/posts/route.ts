@@ -12,7 +12,10 @@ import { LIMITS, rulesFor } from '@/lib/rate-limit';
 export async function GET(request: NextRequest) {
   const { locale } = await getT();
   const total = await countPublishedPosts(locale);
-  const { skip, take } = paginate(total, parsePage(request.nextUrl.searchParams.get('page') ?? undefined));
+  const { skip, take } = paginate(
+    total,
+    parsePage(request.nextUrl.searchParams.get('page') ?? undefined),
+  );
   const posts = await getPublishedPosts(locale, {}, { skip, take });
   return NextResponse.json(posts, { headers: { 'X-Total-Count': String(total) } });
 }

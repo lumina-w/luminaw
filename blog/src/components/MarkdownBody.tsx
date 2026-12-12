@@ -16,7 +16,18 @@ const schema = {
   attributes: {
     ...defaultSchema.attributes,
     div: ['className'],
-    video: ['src', 'poster', 'controls', 'autoPlay', 'muted', 'loop', 'playsInline', 'preload', 'width', 'height'],
+    video: [
+      'src',
+      'poster',
+      'controls',
+      'autoPlay',
+      'muted',
+      'loop',
+      'playsInline',
+      'preload',
+      'width',
+      'height',
+    ],
     source: ['src', 'type'],
   },
 };
@@ -83,11 +94,22 @@ export function MarkdownBody({ source }: { source: string }) {
     // Imágenes de posts: dominio y tamaño arbitrarios, así que no pueden ser
     // next/image. Sin `alt` se tratan como decorativas (alt vacío).
     // eslint-disable-next-line @next/next/no-img-element
-    img: ({ src, alt }) => <img src={typeof src === 'string' ? src : undefined} alt={alt ?? ''} loading="lazy" decoding="async" />,
+    img: ({ src, alt }) => (
+      <img
+        src={typeof src === 'string' ? src : undefined}
+        alt={alt ?? ''}
+        loading="lazy"
+        decoding="async"
+      />
+    ),
   };
 
   return (
-    <ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeRaw, [rehypeSanitize, schema]]} components={components}>
+    <ReactMarkdown
+      remarkPlugins={[remarkGfm]}
+      rehypePlugins={[rehypeRaw, [rehypeSanitize, schema]]}
+      components={components}
+    >
       {source}
     </ReactMarkdown>
   );

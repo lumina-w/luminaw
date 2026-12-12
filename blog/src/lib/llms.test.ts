@@ -7,7 +7,9 @@ import { parsePublicPath, toPublicPath } from '@/i18n/paths';
 import { CATEGORIES } from '@/lib/categories';
 
 const text = readFileSync(path.join(process.cwd(), 'public/llms.txt'), 'utf8');
-const urls = [...text.matchAll(/https:\/\/blog\.luminaw\.co(\/[^\s)`]*)?/g)].map((m) => m[1] ?? '/');
+const urls = [...text.matchAll(/https:\/\/blog\.luminaw\.co(\/[^\s)`]*)?/g)].map(
+  (m) => m[1] ?? '/',
+);
 
 describe('public/llms.txt', () => {
   it('sigue el formato llms.txt: un H1 y un resumen en cita', () => {
@@ -16,7 +18,8 @@ describe('public/llms.txt', () => {
   });
 
   it('enlaza el sitemap, los dos feeds y robots.txt', () => {
-    for (const file of ['/sitemap.xml', '/feed.xml', '/en/feed.xml', '/robots.txt']) expect(urls).toContain(file);
+    for (const file of ['/sitemap.xml', '/feed.xml', '/en/feed.xml', '/robots.txt'])
+      expect(urls).toContain(file);
   });
 
   it('cada categoría aparece en español y en inglés con su ruta real', () => {

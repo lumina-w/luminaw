@@ -54,13 +54,17 @@ function dateParts(value: Date | string) {
 export function fmtDate(value: Date | string, locale: Locale = 'es'): string {
   const { day, month, year } = dateParts(value);
   const yy = String(year).slice(2);
-  return locale === 'en' ? `${MONTHS_SHORT.en[month]} ${day}, ${yy}` : `${day} ${MONTHS_SHORT.es[month]} ${yy}`;
+  return locale === 'en'
+    ? `${MONTHS_SHORT.en[month]} ${day}, ${yy}`
+    : `${day} ${MONTHS_SHORT.es[month]} ${yy}`;
 }
 
 /** "28 de abril, 2026" / "April 28, 2026" */
 export function fmtDateLong(value: Date | string, locale: Locale = 'es'): string {
   const { day, month, year } = dateParts(value);
-  return locale === 'en' ? `${MONTHS_LONG.en[month]} ${day}, ${year}` : `${day} de ${MONTHS_LONG.es[month]}, ${year}`;
+  return locale === 'en'
+    ? `${MONTHS_LONG.en[month]} ${day}, ${year}`
+    : `${day} de ${MONTHS_LONG.es[month]}, ${year}`;
 }
 
 export function yearOf(value: Date | string): number {
@@ -74,7 +78,11 @@ const relativeFormats: Record<Locale, Intl.RelativeTimeFormat> = {
 const NOW_LABEL: Record<Locale, string> = { es: 'ahora', en: 'now' };
 
 /** "hace 2 días", "ahora" / "2 days ago", "now" */
-export function fmtRelative(value: Date | string, locale: Locale = 'es', now: Date = new Date()): string {
+export function fmtRelative(
+  value: Date | string,
+  locale: Locale = 'es',
+  now: Date = new Date(),
+): string {
   const relative = relativeFormats[locale];
   const seconds = Math.round((new Date(value).getTime() - now.getTime()) / 1000);
   const abs = Math.abs(seconds);

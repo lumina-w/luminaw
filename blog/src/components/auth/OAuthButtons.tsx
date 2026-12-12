@@ -13,7 +13,13 @@ const ICONS: Record<string, typeof IconGoogle> = {
   linkedin: IconLinkedin,
 };
 
-export function OAuthButtons({ providers, callbackUrl }: { providers: OAuthProvider[]; callbackUrl: string }) {
+export function OAuthButtons({
+  providers,
+  callbackUrl,
+}: {
+  providers: OAuthProvider[];
+  callbackUrl: string;
+}) {
   const a = useT().auth;
   const localize = useLocalizePath();
   if (providers.length === 0) return null;

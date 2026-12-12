@@ -13,17 +13,29 @@ import { searchWhere } from '@/lib/search';
 
 export async function generateMetadata(): Promise<Metadata> {
   const { t, locale } = await getT();
-  return { title: t.home.meta.searchTitle, robots: { index: false }, ...localizedMetadata(locale, '/search') };
+  return {
+    title: t.home.meta.searchTitle,
+    robots: { index: false },
+    ...localizedMetadata(locale, '/search'),
+  };
 }
 
-export default async function SearchPage({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
+export default async function SearchPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ q?: string }>;
+}) {
   const { t, locale } = await getT();
   const ts = t.home.search;
   const q = ((await searchParams).q ?? '').slice(0, 100);
   const ql = q.trim();
   const results = ql
     ? (
-        await db.post.findMany({ where: { ...searchWhere(ql), lang: locale }, orderBy: { publishedAt: 'desc' }, include: summaryInclude })
+        await db.post.findMany({
+          where: { ...searchWhere(ql), lang: locale },
+          orderBy: { publishedAt: 'desc' },
+          include: summaryInclude,
+        })
       ).map(toSummary)
     : [];
 
@@ -72,10 +84,16 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
               >
                 {ts.noResults}
               </div>
-              <p style={{ marginTop: '12px', color: 'var(--text-muted)' }}>
-                {ts.noResultsHint}
-              </p>
-              <div style={{ display: 'flex', gap: '8px', justifyContent: 'center', marginTop: '24px', flexWrap: 'wrap' }}>
+              <p style={{ marginTop: '12px', color: 'var(--text-muted)' }}>{ts.noResultsHint}</p>
+              <div
+                style={{
+                  display: 'flex',
+                  gap: '8px',
+                  justifyContent: 'center',
+                  marginTop: '24px',
+                  flexWrap: 'wrap',
+                }}
+              >
                 {CATEGORIES.map((c) => (
                   <Link key={c.id} className="tag tag--ghost" href={`/category/${c.slug}`}>
                     {t.categories[c.id].name}
@@ -84,9 +102,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
               </div>
             </div>
           )}
-          {results.length > 0 && (
-            <h2 className="sr-only">{ts.resultsHeading}</h2>
-          )}
+          {results.length > 0 && <h2 className="sr-only">{ts.resultsHeading}</h2>}
           {results.length > 0 && (
             <div className="post-list">
               {results.map((p) => (

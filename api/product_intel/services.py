@@ -1,10 +1,9 @@
 """Product intelligence read from the replica (never from a producer) and from engineering history."""
 
 from collections import defaultdict
-from datetime import date, timedelta
+from datetime import timedelta
 from decimal import ROUND_HALF_UP, Decimal
 
-from django.db.models import Q
 from django.utils import timezone
 
 from engineering.models import Deployment, Release

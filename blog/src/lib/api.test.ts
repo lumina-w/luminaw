@@ -10,13 +10,23 @@ describe('isSameOriginRequest', () => {
   });
 
   it('accepts a matching Origin', () => {
-    expect(isSameOriginRequest({ method: 'POST', origin: 'https://blog.luminaw.co', hosts })).toBe(true);
-    expect(isSameOriginRequest({ method: 'DELETE', origin: 'http://localhost:3000', hosts: ['localhost:3000'] })).toBe(true);
+    expect(isSameOriginRequest({ method: 'POST', origin: 'https://blog.luminaw.co', hosts })).toBe(
+      true,
+    );
+    expect(
+      isSameOriginRequest({
+        method: 'DELETE',
+        origin: 'http://localhost:3000',
+        hosts: ['localhost:3000'],
+      }),
+    ).toBe(true);
   });
 
   it('rejects a different, null or malformed Origin', () => {
     expect(isSameOriginRequest({ method: 'POST', origin: 'https://evil.test', hosts })).toBe(false);
-    expect(isSameOriginRequest({ method: 'POST', origin: 'https://blog.luminaw.co.evil.test', hosts })).toBe(false);
+    expect(
+      isSameOriginRequest({ method: 'POST', origin: 'https://blog.luminaw.co.evil.test', hosts }),
+    ).toBe(false);
     expect(isSameOriginRequest({ method: 'PATCH', origin: 'null', hosts })).toBe(false);
     expect(isSameOriginRequest({ method: 'POST', origin: '', hosts })).toBe(false);
   });
@@ -33,6 +43,12 @@ describe('isSameOriginRequest', () => {
   });
 
   it('matches a forwarded host list', () => {
-    expect(isSameOriginRequest({ method: 'POST', origin: 'https://blog.luminaw.co', hosts: ['blog.luminaw.co, proxy.internal'] })).toBe(true);
+    expect(
+      isSameOriginRequest({
+        method: 'POST',
+        origin: 'https://blog.luminaw.co',
+        hosts: ['blog.luminaw.co, proxy.internal'],
+      }),
+    ).toBe(true);
   });
 });

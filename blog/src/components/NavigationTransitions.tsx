@@ -49,7 +49,8 @@ export function NavigationTransitions() {
       }
 
       const link = (event.target as Element | null)?.closest<HTMLAnchorElement>('a[href]');
-      if (!link || (link.target && link.target !== '_self') || link.hasAttribute('download')) return;
+      if (!link || (link.target && link.target !== '_self') || link.hasAttribute('download'))
+        return;
 
       const href = link.getAttribute('href');
       if (!href || href.startsWith('#')) return;
@@ -63,7 +64,11 @@ export function NavigationTransitions() {
         document.documentElement.classList.remove(NAVIGATING_CLASS);
       }, 500);
 
-      if (destination.pathname === window.location.pathname && destination.search === window.location.search) return;
+      if (
+        destination.pathname === window.location.pathname &&
+        destination.search === window.location.search
+      )
+        return;
 
       pending.current = true;
       window.clearTimeout(t.hide);

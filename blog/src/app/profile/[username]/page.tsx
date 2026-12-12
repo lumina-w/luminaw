@@ -16,7 +16,13 @@ import { absoluteUrl, getLocale, getT } from '@/i18n/server';
 import { db, publicAuthorSelect } from '@/lib/db';
 import { initials, yearOf } from '@/lib/format';
 import { getPublishedPosts } from '@/lib/posts';
-import { breadcrumbJsonLd, httpsUrlOrNull, IN_LANGUAGE, profilePageJsonLd, truncateDescription } from '@/lib/seo';
+import {
+  breadcrumbJsonLd,
+  httpsUrlOrNull,
+  IN_LANGUAGE,
+  profilePageJsonLd,
+  truncateDescription,
+} from '@/lib/seo';
 import { getCurrentUser } from '@/lib/session';
 
 type Links = { website?: string; linkedin?: string; github?: string; x?: string };
@@ -31,7 +37,9 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const { username } = await params;
   const [user, locale, { t }] = await Promise.all([getProfile(username), getLocale(), getT()]);
   if (!user) return { title: t.post.profileNotFoundTitle, robots: { index: false } };
-  const description = truncateDescription(user.bio ?? fmt(t.seo.authorFallback, { name: user.name }));
+  const description = truncateDescription(
+    user.bio ?? fmt(t.seo.authorFallback, { name: user.name }),
+  );
   const seo = localizedMetadata(locale, `/profile/${user.username}`);
   const image = httpsUrlOrNull(user.avatar);
   return {
@@ -66,7 +74,10 @@ export default async function ProfilePage({ params }: { params: Params }) {
   if (!user) notFound();
 
   // Solo los posts del idioma de la página: cada versión de un post es otra fila.
-  const [posts, viewer] = await Promise.all([getPublishedPosts(locale, { authorId: user.id }), getCurrentUser()]);
+  const [posts, viewer] = await Promise.all([
+    getPublishedPosts(locale, { authorId: user.id }),
+    getCurrentUser(),
+  ]);
   const isFollowing = viewer
     ? Boolean(
         await db.follow.findUnique({
@@ -109,7 +120,12 @@ export default async function ProfilePage({ params }: { params: Params }) {
           <div className="author-hero">
             <div>
               <div className="author-hero__head">
-                <Avatar name={user.name} initials={initials(user.name)} avatar={user.avatar} size="xl" />
+                <Avatar
+                  name={user.name}
+                  initials={initials(user.name)}
+                  avatar={user.avatar}
+                  size="xl"
+                />
                 <div>
                   <h1 className="author-hero__h">{user.name}</h1>
                   {user.headline && <div className="author-hero__role">{user.headline}</div>}
@@ -125,19 +141,34 @@ export default async function ProfilePage({ params }: { params: Params }) {
                   <FollowButton userId={user.id} initialFollowing={isFollowing} />
                 )}
                 {linkedin && (
-                  <a className="icon-btn plain" href={linkedin} target="_blank" rel="noopener noreferrer">
+                  <a
+                    className="icon-btn plain"
+                    href={linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
                     <IconLinkedin size={14} /> LinkedIn
                     <span className="sr-only"> ({t.common.newTab})</span>
                   </a>
                 )}
                 {github && (
-                  <a className="icon-btn plain" href={github} target="_blank" rel="noopener noreferrer">
+                  <a
+                    className="icon-btn plain"
+                    href={github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
                     <IconGithub size={14} /> GitHub
                     <span className="sr-only"> ({t.common.newTab})</span>
                   </a>
                 )}
                 {website && (
-                  <a className="icon-btn plain" href={website} target="_blank" rel="noopener noreferrer">
+                  <a
+                    className="icon-btn plain"
+                    href={website}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
                     <IconShare size={14} /> {tp.website}
                     <span className="sr-only"> ({t.common.newTab})</span>
                   </a>

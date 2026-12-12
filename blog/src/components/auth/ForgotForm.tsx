@@ -24,7 +24,14 @@ export function ForgotForm() {
         <label className="field__label" htmlFor="email">
           {a.fields.email}
         </label>
-        <input id="email" name="email" type="email" className="input" autoComplete="email" required />
+        <input
+          id="email"
+          name="email"
+          type="email"
+          className="input"
+          autoComplete="email"
+          required
+        />
       </div>
       <button type="submit" className="btn-primary btn-block" disabled={pending}>
         {pending ? a.forgot.submitting : a.forgot.submit}

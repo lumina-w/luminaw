@@ -57,10 +57,14 @@ export function parsePostInput(
   const coverTranslated = str(raw.coverTranslated);
   const coverHasText = raw.coverHasText === true;
   const tags = Array.isArray(raw.tags)
-    ? [...new Set(raw.tags.map(str).filter(Boolean).map((t) => t.replace(/^#/, '').slice(0, LIMITS.tag)))].slice(
-        0,
-        LIMITS.tags,
-      )
+    ? [
+        ...new Set(
+          raw.tags
+            .map(str)
+            .filter(Boolean)
+            .map((t) => t.replace(/^#/, '').slice(0, LIMITS.tag)),
+        ),
+      ].slice(0, LIMITS.tags)
     : [];
 
   if (title.length < 3) return { error: errors.titleShort };
@@ -83,7 +87,19 @@ export function parsePostInput(
     return { error: errors.coverNeedsBoth };
   }
 
-  return { data: { lang, title, description, body, category, tags, cover: cover || null, coverTranslated: coverTranslated || null, coverHasText } };
+  return {
+    data: {
+      lang,
+      title,
+      description,
+      body,
+      category,
+      tags,
+      cover: cover || null,
+      coverTranslated: coverTranslated || null,
+      coverHasText,
+    },
+  };
 }
 
 export function parseAction(value: unknown, user: CurrentUser): WriteAction | null {

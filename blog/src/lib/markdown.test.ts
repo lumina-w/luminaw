@@ -20,7 +20,9 @@ describe('headingId', () => {
 
 describe('extractToc', () => {
   it('lists h2 and h3 in order', () => {
-    const toc = extractToc('# Título\n\n## Uno\n\ntexto\n\n### Uno punto uno\n\n## Dos\n\n#### No entra');
+    const toc = extractToc(
+      '# Título\n\n## Uno\n\ntexto\n\n### Uno punto uno\n\n## Dos\n\n#### No entra',
+    );
     expect(toc).toEqual([
       { id: 'uno', text: 'Uno', level: 2 },
       { id: 'uno-punto-uno', text: 'Uno punto uno', level: 3 },
@@ -34,7 +36,9 @@ describe('extractToc', () => {
   });
 
   it('ignores headings inside code blocks', () => {
-    const toc = extractToc('## Real\n\n```bash\n## esto es un comentario\n```\n\n~~~\n## otro\n~~~\n\n## Otro real');
+    const toc = extractToc(
+      '## Real\n\n```bash\n## esto es un comentario\n```\n\n~~~\n## otro\n~~~\n\n## Otro real',
+    );
     expect(toc.map((t) => t.text)).toEqual(['Real', 'Otro real']);
   });
 });

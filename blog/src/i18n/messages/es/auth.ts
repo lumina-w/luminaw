@@ -22,9 +22,15 @@ export const auth = {
   meta: {
     signin: { title: 'Iniciar sesión', description: 'Inicia sesión en el blog de Lúmina W.' },
     register: { title: 'Crear cuenta', description: 'Crea tu cuenta en el blog de Lúmina W.' },
-    forgot: { title: 'Restablecer contraseña', description: 'Pide un link para elegir una nueva contraseña.' },
+    forgot: {
+      title: 'Restablecer contraseña',
+      description: 'Pide un link para elegir una nueva contraseña.',
+    },
     reset: { title: 'Nueva contraseña', description: 'Elige una nueva contraseña para tu cuenta.' },
-    verify: { title: 'Verificar correo', description: 'Confirma tu correo para activar tu cuenta.' },
+    verify: {
+      title: 'Verificar correo',
+      description: 'Confirma tu correo para activar tu cuenta.',
+    },
     invite: { title: 'Invitación', description: 'Crea tu cuenta con tu invitación al blog.' },
   },
   signin: {
@@ -38,16 +44,19 @@ export const auth = {
     submit: 'Iniciar sesión',
     submitting: 'Entrando…',
     resend: 'Reenviar correo de verificación',
-    passwordUpdatedSignedOut: 'Contraseña actualizada. Cerramos tus sesiones abiertas: inicia sesión de nuevo.',
+    passwordUpdatedSignedOut:
+      'Contraseña actualizada. Cerramos tus sesiones abiertas: inicia sesión de nuevo.',
     passwordUpdated: 'Contraseña actualizada. Ya puedes iniciar sesión.',
   },
   errors: {
     CredentialsSignin: 'Correo o contraseña incorrectos.',
     LOCKED: 'Demasiados intentos fallidos. Espera 15 minutos o restablece tu contraseña.',
-    RATE_LIMITED: 'Demasiados intentos desde tu conexión. Espera unos minutos e inténtalo de nuevo.',
+    RATE_LIMITED:
+      'Demasiados intentos desde tu conexión. Espera unos minutos e inténtalo de nuevo.',
     SUSPENDED: 'Tu cuenta está suspendida. Escríbenos si crees que es un error.',
     EMAIL_NOT_VERIFIED: 'Tu correo todavía no está verificado. Abre el link que te enviamos.',
-    AccessDenied: 'Tu cuenta de ese proveedor no tiene el correo verificado. Verifícalo allá o entra con otro método.',
+    AccessDenied:
+      'Tu cuenta de ese proveedor no tiene el correo verificado. Verifícalo allá o entra con otro método.',
     OAuthAccountNotLinked: 'Ese correo ya está vinculado a otro método de inicio de sesión.',
     OAuthCallback: 'No pudimos completar el inicio de sesión con ese proveedor. Intenta de nuevo.',
     Default: 'No pudimos iniciar sesión. Intenta de nuevo.',
@@ -64,7 +73,8 @@ export const auth = {
     submit: 'Crear cuenta',
     submitting: 'Creando cuenta…',
     signingIn: 'Entrando…',
-    checkEmail: 'Abre el link del correo y confirma tu contraseña para activar la cuenta. El link vence en 24 horas.',
+    checkEmail:
+      'Abre el link del correo y confirma tu contraseña para activar la cuenta. El link vence en 24 horas.',
   },
   forgot: {
     titleBefore: '¿Olvidaste tu',
@@ -111,16 +121,19 @@ export const auth = {
     sub: 'Crea tu cuenta para {email}. Tus posts pasan por revisión antes de publicarse.',
   },
   actions: {
-    genericSent: 'Si el correo es válido, te llegará un mensaje en unos minutos. Revisa también la carpeta de spam.',
+    genericSent:
+      'Si el correo es válido, te llegará un mensaje en unos minutos. Revisa también la carpeta de spam.',
     invalidInvitation: 'Esta invitación no es válida o ya expiró.',
     nameRequired: 'Escribe tu nombre.',
-    invalidUsername: 'El usuario debe tener entre 3 y 20 caracteres: minúsculas, números y guiones.',
+    invalidUsername:
+      'El usuario debe tener entre 3 y 20 caracteres: minúsculas, números y guiones.',
     invalidEmail: 'Escribe un correo válido.',
     passwordShort: 'La contraseña debe tener al menos {min} caracteres.',
     passwordLong: 'La contraseña es demasiado larga (máximo 72 bytes).',
     usernameTaken: 'Ese usuario ya está en uso.',
     accountExists: 'Ya existe una cuenta con este correo. Inicia sesión.',
-    verificationSendFailed: 'No pudimos enviar el correo de verificación. Intenta de nuevo en unos minutos.',
+    verificationSendFailed:
+      'No pudimos enviar el correo de verificación. Intenta de nuevo en unos minutos.',
     verificationSent: 'Te enviamos un correo a {email} para verificar tu cuenta.',
     verifyLinkInvalid: 'El link de verificación no es válido o ya venció.',
     passwordMismatchAccount: 'La contraseña no coincide con la de esta cuenta.',

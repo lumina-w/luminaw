@@ -9,13 +9,16 @@ import { isValidEmail, normalizeEmail } from '@/lib/utils';
 export async function POST(request: NextRequest) {
   const crossOrigin = await rejectCrossOrigin(request);
   if (crossOrigin) return crossOrigin;
-  const limited = await rateLimitedResponse(rulesFor('newsletter', LIMITS.newsletter, { ip: clientIp(request.headers) }));
+  const limited = await rateLimitedResponse(
+    rulesFor('newsletter', LIMITS.newsletter, { ip: clientIp(request.headers) }),
+  );
   if (limited) return limited;
 
   const { t, locale } = await getT();
   const body = (await request.json().catch(() => null)) as { email?: unknown } | null;
   const email = normalizeEmail(typeof body?.email === 'string' ? body.email : '');
-  if (!isValidEmail(email)) return NextResponse.json({ error: t.emails.api.invalidEmail }, { status: 400 });
+  if (!isValidEmail(email))
+    return NextResponse.json({ error: t.emails.api.invalidEmail }, { status: 400 });
 
   const result = await subscribeToNewsletter(email, locale);
   if (result === 'not_configured') {

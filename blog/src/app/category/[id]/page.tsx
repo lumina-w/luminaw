@@ -16,7 +16,13 @@ import { SITE_URL } from '@/lib/site';
 type Params = Promise<{ id: string }>;
 type SearchParams = Promise<{ page?: string; sort?: string }>;
 
-export async function generateMetadata({ params, searchParams }: { params: Params; searchParams: SearchParams }): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+  searchParams,
+}: {
+  params: Params;
+  searchParams: SearchParams;
+}): Promise<Metadata> {
   const { t, locale } = await getT();
   const cat = getCategoryBySlug((await params).id);
   if (!cat) return { title: t.home.meta.categoryNotFound, robots: { index: false } };
@@ -30,7 +36,13 @@ export async function generateMetadata({ params, searchParams }: { params: Param
   };
 }
 
-export default async function CategoryPage({ params, searchParams }: { params: Params; searchParams: SearchParams }) {
+export default async function CategoryPage({
+  params,
+  searchParams,
+}: {
+  params: Params;
+  searchParams: SearchParams;
+}) {
   const { t, locale } = await getT();
   const th = t.home.category;
   const cat = getCategoryBySlug((await params).id);
@@ -54,7 +66,9 @@ export default async function CategoryPage({ params, searchParams }: { params: P
             skip,
             take,
             orderBy:
-              sort === 'popular' ? [{ likes: { _count: 'desc' } }, { publishedAt: 'desc' }] : { publishedAt: 'desc' },
+              sort === 'popular'
+                ? [{ likes: { _count: 'desc' } }, { publishedAt: 'desc' }]
+                : { publishedAt: 'desc' },
           },
         );
 

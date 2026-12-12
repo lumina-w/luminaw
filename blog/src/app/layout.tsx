@@ -41,7 +41,11 @@ export async function generateMetadata(): Promise<Metadata> {
     metadataBase: new URL(SITE_URL),
     icons: { icon: '/brand/logo.ico' },
     alternates: {
-      types: { 'application/rss+xml': [{ url: absoluteUrl('/feed.xml', locale), title: `${SITE.name} · ${SITE.brand} (RSS)` }] },
+      types: {
+        'application/rss+xml': [
+          { url: absoluteUrl('/feed.xml', locale), title: `${SITE.name} · ${SITE.brand} (RSS)` },
+        ],
+      },
     },
     openGraph: {
       siteName: `${SITE.name} · ${SITE.brand}`,

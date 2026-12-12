@@ -15,7 +15,8 @@ export function VerifyForm({ token, email }: { token: string; email: string }) {
   const [password, setPassword] = useState('');
 
   useEffect(() => {
-    if (state.ok && state.email) signIn('credentials', { email: state.email, password, callbackUrl: localize('/') });
+    if (state.ok && state.email)
+      signIn('credentials', { email: state.email, password, callbackUrl: localize('/') });
   }, [state, password, localize]);
 
   return (

@@ -48,15 +48,15 @@ tocaron sin su decisión.
 
 No pasan:
 
-| Texto | Fondo | Contraste |
-|---|---|---|
-| `--text-faint` `#8a8e95` | `#fafafa` | 3,15 |
-| `--text-faint` `#8a8e95` | `#ffffff` | 3,29 |
-| `--accent-link` `#1e90ff` | `#fafafa` | 3,10 |
-| `--brand-blue` `#407bff` | `#fafafa` | 3,66 |
-| `--brand-blue` `#407bff` | `#ffffff` | 3,82 |
-| Blanco | `--brand-blue` `#407bff` | 3,82 |
-| `--text-faint` oscuro `#6b7280` | `#1b1f28` | 3,41 |
+| Texto                           | Fondo                    | Contraste |
+| ------------------------------- | ------------------------ | --------- |
+| `--text-faint` `#8a8e95`        | `#fafafa`                | 3,15      |
+| `--text-faint` `#8a8e95`        | `#ffffff`                | 3,29      |
+| `--accent-link` `#1e90ff`       | `#fafafa`                | 3,10      |
+| `--brand-blue` `#407bff`        | `#fafafa`                | 3,66      |
+| `--brand-blue` `#407bff`        | `#ffffff`                | 3,82      |
+| Blanco                          | `--brand-blue` `#407bff` | 3,82      |
+| `--text-faint` oscuro `#6b7280` | `#1b1f28`                | 3,41      |
 
 Pasan: `--text-primary` (18,3), `--text-muted` (6,15) y
 `--text-on-dark-muted` (6,68).

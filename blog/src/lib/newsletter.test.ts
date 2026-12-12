@@ -1,6 +1,12 @@
 import { describe, expect, it } from 'vitest';
 
-import { buildNewsletterHtml, forTestSend, newsletterListIdFor, newsletterNames, UNSUBSCRIBE_TAG } from '@/lib/newsletter';
+import {
+  buildNewsletterHtml,
+  forTestSend,
+  newsletterListIdFor,
+  newsletterNames,
+  UNSUBSCRIBE_TAG,
+} from '@/lib/newsletter';
 
 const post = {
   title: 'Cómo construimos <TerraCore>',
@@ -49,7 +55,9 @@ describe('buildNewsletterHtml', () => {
   it('solo pinta portadas https', () => {
     expect(buildNewsletterHtml(post)).toContain('<img src="https://cdn.example.com/cover.jpg"');
     expect(buildNewsletterHtml({ ...post, coverUrl: 'javascript:alert(1)' })).not.toContain('<img');
-    expect(buildNewsletterHtml({ ...post, coverUrl: 'http://cdn.example.com/a.jpg' })).not.toContain('<img');
+    expect(
+      buildNewsletterHtml({ ...post, coverUrl: 'http://cdn.example.com/a.jpg' }),
+    ).not.toContain('<img');
     expect(buildNewsletterHtml({ ...post, coverUrl: '/images/local.png' })).not.toContain('<img');
     expect(buildNewsletterHtml({ ...post, coverUrl: null })).not.toContain('<img');
   });

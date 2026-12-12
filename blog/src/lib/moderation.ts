@@ -12,7 +12,8 @@ export function describeModerationReason(
   texts: { reasonBlockedTerm: string; reasonTooManyLinks: string },
 ): string {
   if (reason === 'too_many_links') return texts.reasonTooManyLinks;
-  if (reason.startsWith('blocked_term:')) return fmt(texts.reasonBlockedTerm, { term: reason.slice('blocked_term:'.length) });
+  if (reason.startsWith('blocked_term:'))
+    return fmt(texts.reasonBlockedTerm, { term: reason.slice('blocked_term:'.length) });
   return reason;
 }
 
@@ -42,13 +43,19 @@ function escapeRegExp(value: string): string {
  */
 export function moderateComment(body: string): ModerationResult {
   for (const term of blockedTerms()) {
-    const wholeWord = new RegExp(`(?<![\\p{L}\\p{N}])${escapeRegExp(term)}(?![\\p{L}\\p{N}])`, 'iu');
+    const wholeWord = new RegExp(
+      `(?<![\\p{L}\\p{N}])${escapeRegExp(term)}(?![\\p{L}\\p{N}])`,
+      'iu',
+    );
     if (wholeWord.test(body)) return { status: 'pending', reason: `blocked_term:${term}` };
   }
 
   const linkCount = (body.match(/https?:\/\//gi) ?? []).length;
   const configured = Number(process.env.MODERATION_MAX_LINKS);
-  const maxLinks = Number.isFinite(configured) && process.env.MODERATION_MAX_LINKS ? configured : DEFAULT_MAX_LINKS;
+  const maxLinks =
+    Number.isFinite(configured) && process.env.MODERATION_MAX_LINKS
+      ? configured
+      : DEFAULT_MAX_LINKS;
   if (linkCount > maxLinks) return { status: 'pending', reason: 'too_many_links' };
 
   return { status: 'published', reason: null };

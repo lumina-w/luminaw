@@ -27,7 +27,10 @@ export const auth: typeof es = {
     forgot: { title: 'Reset password', description: 'Request a link to choose a new password.' },
     reset: { title: 'New password', description: 'Choose a new password for your account.' },
     verify: { title: 'Verify email', description: 'Confirm your email to activate your account.' },
-    invite: { title: 'Invitation', description: 'Create your account with your invitation to the blog.' },
+    invite: {
+      title: 'Invitation',
+      description: 'Create your account with your invitation to the blog.',
+    },
   },
   signin: {
     titleBefore: 'Sign',
@@ -49,7 +52,8 @@ export const auth: typeof es = {
     RATE_LIMITED: 'Too many attempts from your connection. Wait a few minutes and try again.',
     SUSPENDED: 'Your account is suspended. Write to us if you think this is a mistake.',
     EMAIL_NOT_VERIFIED: 'Your email is not verified yet. Open the link we sent you.',
-    AccessDenied: 'Your account with that provider does not have a verified email. Verify it there or use another method.',
+    AccessDenied:
+      'Your account with that provider does not have a verified email. Verify it there or use another method.',
     OAuthAccountNotLinked: 'That email is already linked to another sign-in method.',
     OAuthCallback: 'We could not complete the sign-in with that provider. Try again.',
     Default: 'We could not sign you in. Try again.',
@@ -66,7 +70,8 @@ export const auth: typeof es = {
     submit: 'Create account',
     submitting: 'Creating account…',
     signingIn: 'Signing in…',
-    checkEmail: 'Open the link in the email and confirm your password to activate the account. The link expires in 24 hours.',
+    checkEmail:
+      'Open the link in the email and confirm your password to activate the account. The link expires in 24 hours.',
   },
   forgot: {
     titleBefore: 'Forgot your',
@@ -104,7 +109,8 @@ export const auth: typeof es = {
   },
   invite: {
     invalidTitle: 'Invalid invitation.',
-    invalidSub: 'This invitation link was already used or has expired. You can create a regular account or ask for a new invitation.',
+    invalidSub:
+      'This invitation link was already used or has expired. You can create a regular account or ask for a new invitation.',
     createAccount: 'Create account',
     titleBefore: 'You were invited to the',
     titleEm: 'blog',
@@ -112,10 +118,12 @@ export const auth: typeof es = {
     sub: 'Create your account for {email}. Your posts are reviewed before they are published.',
   },
   actions: {
-    genericSent: 'If the email is valid, you will get a message in a few minutes. Check your spam folder too.',
+    genericSent:
+      'If the email is valid, you will get a message in a few minutes. Check your spam folder too.',
     invalidInvitation: 'This invitation is not valid or has expired.',
     nameRequired: 'Enter your name.',
-    invalidUsername: 'The username must be 3 to 20 characters: lowercase letters, numbers and hyphens.',
+    invalidUsername:
+      'The username must be 3 to 20 characters: lowercase letters, numbers and hyphens.',
     invalidEmail: 'Enter a valid email.',
     passwordShort: 'The password must be at least {min} characters long.',
     passwordLong: 'The password is too long (72 bytes maximum).',

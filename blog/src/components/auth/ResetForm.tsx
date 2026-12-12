@@ -41,7 +41,14 @@ export function ResetForm({ token }: { token: string }) {
         <label className="field__label" htmlFor="confirm">
           {a.fields.confirmPassword}
         </label>
-        <input id="confirm" name="confirm" type="password" className="input" autoComplete="new-password" required />
+        <input
+          id="confirm"
+          name="confirm"
+          type="password"
+          className="input"
+          autoComplete="new-password"
+          required
+        />
       </div>
       <button type="submit" className="btn-primary btn-block" disabled={pending || state.ok}>
         {pending ? a.reset.submitting : a.reset.submit}

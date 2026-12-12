@@ -44,7 +44,8 @@ export const emails: typeof es = {
   newsletter: {
     testPrefix: '[Test]',
     cta: 'Read the post',
-    footer: 'You are receiving this email because you subscribed to the {brand} blog. {brand} · {location}.',
+    footer:
+      'You are receiving this email because you subscribed to the {brand} blog. {brand} · {location}.',
     unsubscribe: 'Unsubscribe',
     campaignName: 'Blog W · {title}',
   },

@@ -15,7 +15,9 @@ export async function POST(request: NextRequest) {
   if (crossOrigin) return crossOrigin;
   const user = await apiUser();
   if (user instanceof NextResponse) return user;
-  const limited = await rateLimitedResponse(rulesFor('favorite', LIMITS.favorite, { userId: user.id }));
+  const limited = await rateLimitedResponse(
+    rulesFor('favorite', LIMITS.favorite, { userId: user.id }),
+  );
   if (limited) return limited;
 
   const { t } = await getT();
@@ -29,7 +31,9 @@ export async function POST(request: NextRequest) {
   // Los guardados viven en el post original, se pida la versión que se pida.
   const postId = interactionId(post);
 
-  const existing = await db.favorite.findUnique({ where: { userId_postId: { userId: user.id, postId } } });
+  const existing = await db.favorite.findUnique({
+    where: { userId_postId: { userId: user.id, postId } },
+  });
   if (existing) return NextResponse.json({ ok: true });
 
   const favorite = await db.favorite.create({ data: { postId, userId: user.id } });
@@ -66,7 +70,10 @@ export async function DELETE(request: NextRequest) {
   const { t } = await getT();
   const { postId: requestedId } = await readJson<{ postId: string }>(request);
   if (typeof requestedId !== 'string') return jsonError(t.post.errors.missingPost, 400);
-  const post = await db.post.findUnique({ where: { id: requestedId }, select: { id: true, translationOfId: true } });
+  const post = await db.post.findUnique({
+    where: { id: requestedId },
+    select: { id: true, translationOfId: true },
+  });
   const postId = post ? interactionId(post) : requestedId;
   await db.favorite.deleteMany({ where: { userId: user.id, postId } });
   return NextResponse.json({ ok: true });

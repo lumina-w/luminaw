@@ -30,3 +30,12 @@ jobs:
       working-directory: api
       python-version-file: api/.python-version
       uv-lock: true
+
+  audit-node:
+    uses: lumina-w/engineering-standards/.github/workflows/shared-security-audit-node.yml@v3.1.1
+    with:
+      runner-label: ubuntu-latest
+      package-manager: pnpm
+      node-version-file: .nvmrc
+      audit-level: high
+      blocking: true
