@@ -17,7 +17,8 @@ export const editor: typeof es = {
     pending: 'In review: the admin will publish it once approved.',
     published:
       'Published. If you save changes, the post goes offline and returns to review until the admin approves them.',
-    publishedAdmin: 'Published. "Publish" saves the changes without taking it offline; "Save draft" unpublishes it.',
+    publishedAdmin:
+      'Published. "Publish" saves the changes without taking it offline; "Save draft" unpublishes it.',
     rejected: 'Sent back by the admin. Adjust it and submit it for review again.',
     note: 'Note:',
   },
@@ -37,7 +38,8 @@ export const editor: typeof es = {
     coverPlaceholder: 'https://… or /images/…',
     coverUpload: 'Upload image',
     coverRemove: 'Remove',
-    coverHint: "JPG, PNG, WebP or GIF, up to 4 MB. Without a cover, the blog's geometric art is used.",
+    coverHint:
+      "JPG, PNG, WebP or GIF, up to 4 MB. Without a cover, the blog's geometric art is used.",
     coverHasText: 'The cover has text',
     coverHasTextHint:
       'If the image has text, check this box and upload the cover in Spanish and in English. If it has no text, leave it unchecked: the same image will be used in Spanish and in English.',

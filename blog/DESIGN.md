@@ -22,22 +22,22 @@ editorial").
 
 ## Color
 
-| Token | Hex | Uso |
-|---|---|---|
-| `--brand-blue` | `#407bff` | CTAs, links, chips, progreso de lectura |
-| `--brand-dark` | `#1b1f28` | Nav, footer, newsletter, bloques de código |
-| `--brand-light` | `#dee9ff` | Acento secundario sobre oscuro |
-| `--bg-page` | `#fafafa` | Fondo de página |
-| `--bg-card` | `#ffffff` | Tarjetas, formularios |
-| `--bg-soft` | `#f4f4f5` | Hover de tarjetas, chips, código en línea |
-| `--text-primary` | `#0f0f12` | Texto principal |
-| `--text-muted` | `#5b5f66` | Texto secundario |
-| `--text-faint` | `#8a8e95` | Metadatos, etiquetas mono |
-| `--accent-link` | `#1e90ff` | Links |
-| `--accent-hover` | `#1a7fe0` | Hover de links y botón primario |
-| `--border-base` | `#e6e6e8` | Bordes de 1px |
-| `--border-strong` | `#0f0f12` | Separadores editoriales, botón secundario |
-| `--border-dark` | `#2a2e36` | Bordes sobre `--brand-dark` |
+| Token             | Hex       | Uso                                        |
+| ----------------- | --------- | ------------------------------------------ |
+| `--brand-blue`    | `#407bff` | CTAs, links, chips, progreso de lectura    |
+| `--brand-dark`    | `#1b1f28` | Nav, footer, newsletter, bloques de código |
+| `--brand-light`   | `#dee9ff` | Acento secundario sobre oscuro             |
+| `--bg-page`       | `#fafafa` | Fondo de página                            |
+| `--bg-card`       | `#ffffff` | Tarjetas, formularios                      |
+| `--bg-soft`       | `#f4f4f5` | Hover de tarjetas, chips, código en línea  |
+| `--text-primary`  | `#0f0f12` | Texto principal                            |
+| `--text-muted`    | `#5b5f66` | Texto secundario                           |
+| `--text-faint`    | `#8a8e95` | Metadatos, etiquetas mono                  |
+| `--accent-link`   | `#1e90ff` | Links                                      |
+| `--accent-hover`  | `#1a7fe0` | Hover de links y botón primario            |
+| `--border-base`   | `#e6e6e8` | Bordes de 1px                              |
+| `--border-strong` | `#0f0f12` | Separadores editoriales, botón secundario  |
+| `--border-dark`   | `#2a2e36` | Bordes sobre `--brand-dark`                |
 
 Los tokens están en `:root` de `globals.css`; `.surface-dark` los redefine para
 las superficies oscuras. Un bloque `@theme` mínimo expone los colores y fuentes
@@ -68,35 +68,35 @@ Los héroes de home, categoría y artículo usan tamaños propios del prototipo.
 
 ## Componentes
 
-| Componente | Tipo | Notas |
-|---|---|---|
-| `Nav` | Client | Marca, categorías, búsqueda ⌘K, sesión (Iniciar sesión / Crear cuenta o Escribir, campana y menú de cuenta), menú móvil |
-| `Footer` | Server | Categorías, autores (los que tienen posts publicados), Lúmina W, contacto |
-| `PostCard`, `PostRow` | Client | Tarjeta del feed (la primera abarca 2 columnas) y fila del archivo |
-| `CoverArt` | Server | 12 artes SVG geométricos, o imagen real si el post tiene portada. El arte `grid` limita a 0 los `<rect>` de tamaño negativo del prototipo (mismo dibujo, sin errores de consola) |
-| `Byline`, `Avatar` | Client / Server | Iniciales sobre círculo, o foto |
-| `MarkdownBody` | Server | Cuerpo del post en Markdown, sanitizado; `.prose` le da estilo |
-| `Toc`, `ReadingProgress` | Client | Tabla de contenidos con scrollspy y barra de progreso |
-| `ArticleActions`, `ShareCard` | Client | Like, guardar, compartir (WhatsApp, Facebook, X, LinkedIn, Instagram vía menú nativo, copiar) |
-| `Comments` | Client | Hilos anidados hasta 4 niveles, Markdown ligero; inicia sesión para escribir. Un comentario retenido por la moderación lleva la etiqueta `.status--pending` "En revisión" y solo lo ven su autora y la admin |
-| `Newsletter` | Client | Banda oscura al pie de home, artículo, categoría y perfil |
-| `NavSearch`, `SearchBar` | Client | Búsqueda ⌘K en overlay con resultados en vivo (`NavSearch`) y barra de `/search` (`SearchBar`) |
-| `PostEditor` | Client | Editor en Markdown con vista previa; sube la portada y las imágenes del cuerpo con `ImageUpload` |
-| `ImageUpload` | Client | Botón que sube una imagen a `/api/upload` (`.btn-secondary.btn-sm`, o `.chip` en la barra del editor) |
-| `Pagination` | Server | Anterior / Siguiente con links reales y "Página X de Y" (`.pagination`, `.btn-secondary.btn-sm`). No estaba en el diseño: usa las primitivas existentes |
-| `LegalPage` | Server | Encabezado `.section-hero` + `.prose.prose--legal` (columna de 760px, sin la letra capital del artículo) |
-| `ConfirmDialog` | Client | Modal de confirmación (en lugar de `confirm()`), con foco atrapado y cierre con Esc. No estaba en el diseño: usa las primitivas existentes |
-| `Select` | Client | Desplegable propio (`.select__menu`) que reemplaza al `<select>` nativo; su valor viaja en un input oculto si lleva `name` |
-| `LanguageSwitch` | Client | Cambia entre español e inglés (nav y menú móvil). Es un enlace normal que guarda el idioma en la cookie `lang` |
-| `CookieConsent`, `CookiePreferences` | Client | Aviso de cookies de GA4 y enlace "Cookies" del footer para reabrirlo. Solo existen si hay `NEXT_PUBLIC_GA_MEASUREMENT_ID` |
-| `NavigationTransitions` | Client | Barra de carga entre rutas (`.is-navigating`), con retardo para no parpadear |
-| `useMenu` | Hook | Teclado de los menús desplegables (flechas, Inicio, Fin, Esc, Tab y clic fuera) |
-| `Toast` (`useToast`) | Client | Aviso breve del artículo, con región `aria-live` |
-| `FollowButton`, `DeletePostButton`, `TrackedLink` | Client | Seguir, borrar un post con confirmación y enlace externo que manda un evento a GA4 |
-| `HomeFeed`, `CategoryFeed` | Client | Feed del home y de las categorías con el filtro y el orden en la URL |
-| `AccountForms`, `AdminForms`, `components/auth/*` | Client | Formularios de cuenta, panel de la admin y acceso, sobre `useFormAction` |
-| `JsonLd` | Server | Datos estructurados (ver [`docs/SEO.md`](docs/SEO.md)) |
-| Enlace "Saltar al contenido" (`.skip-link`) | Server | Primer elemento del `<body>`; solo se ve al recibir foco. Lleva a `#main-content` |
+| Componente                                        | Tipo            | Notas                                                                                                                                                                                                        |
+| ------------------------------------------------- | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `Nav`                                             | Client          | Marca, categorías, búsqueda ⌘K, sesión (Iniciar sesión / Crear cuenta o Escribir, campana y menú de cuenta), menú móvil                                                                                      |
+| `Footer`                                          | Server          | Categorías, autores (los que tienen posts publicados), Lúmina W, contacto                                                                                                                                    |
+| `PostCard`, `PostRow`                             | Client          | Tarjeta del feed (la primera abarca 2 columnas) y fila del archivo                                                                                                                                           |
+| `CoverArt`                                        | Server          | 12 artes SVG geométricos, o imagen real si el post tiene portada. El arte `grid` limita a 0 los `<rect>` de tamaño negativo del prototipo (mismo dibujo, sin errores de consola)                             |
+| `Byline`, `Avatar`                                | Client / Server | Iniciales sobre círculo, o foto                                                                                                                                                                              |
+| `MarkdownBody`                                    | Server          | Cuerpo del post en Markdown, sanitizado; `.prose` le da estilo                                                                                                                                               |
+| `Toc`, `ReadingProgress`                          | Client          | Tabla de contenidos con scrollspy y barra de progreso                                                                                                                                                        |
+| `ArticleActions`, `ShareCard`                     | Client          | Like, guardar, compartir (WhatsApp, Facebook, X, LinkedIn, Instagram vía menú nativo, copiar)                                                                                                                |
+| `Comments`                                        | Client          | Hilos anidados hasta 4 niveles, Markdown ligero; inicia sesión para escribir. Un comentario retenido por la moderación lleva la etiqueta `.status--pending` "En revisión" y solo lo ven su autora y la admin |
+| `Newsletter`                                      | Client          | Banda oscura al pie de home, artículo, categoría y perfil                                                                                                                                                    |
+| `NavSearch`, `SearchBar`                          | Client          | Búsqueda ⌘K en overlay con resultados en vivo (`NavSearch`) y barra de `/search` (`SearchBar`)                                                                                                               |
+| `PostEditor`                                      | Client          | Editor en Markdown con vista previa; sube la portada y las imágenes del cuerpo con `ImageUpload`                                                                                                             |
+| `ImageUpload`                                     | Client          | Botón que sube una imagen a `/api/upload` (`.btn-secondary.btn-sm`, o `.chip` en la barra del editor)                                                                                                        |
+| `Pagination`                                      | Server          | Anterior / Siguiente con links reales y "Página X de Y" (`.pagination`, `.btn-secondary.btn-sm`). No estaba en el diseño: usa las primitivas existentes                                                      |
+| `LegalPage`                                       | Server          | Encabezado `.section-hero` + `.prose.prose--legal` (columna de 760px, sin la letra capital del artículo)                                                                                                     |
+| `ConfirmDialog`                                   | Client          | Modal de confirmación (en lugar de `confirm()`), con foco atrapado y cierre con Esc. No estaba en el diseño: usa las primitivas existentes                                                                   |
+| `Select`                                          | Client          | Desplegable propio (`.select__menu`) que reemplaza al `<select>` nativo; su valor viaja en un input oculto si lleva `name`                                                                                   |
+| `LanguageSwitch`                                  | Client          | Cambia entre español e inglés (nav y menú móvil). Es un enlace normal que guarda el idioma en la cookie `lang`                                                                                               |
+| `CookieConsent`, `CookiePreferences`              | Client          | Aviso de cookies de GA4 y enlace "Cookies" del footer para reabrirlo. Solo existen si hay `NEXT_PUBLIC_GA_MEASUREMENT_ID`                                                                                    |
+| `NavigationTransitions`                           | Client          | Barra de carga entre rutas (`.is-navigating`), con retardo para no parpadear                                                                                                                                 |
+| `useMenu`                                         | Hook            | Teclado de los menús desplegables (flechas, Inicio, Fin, Esc, Tab y clic fuera)                                                                                                                              |
+| `Toast` (`useToast`)                              | Client          | Aviso breve del artículo, con región `aria-live`                                                                                                                                                             |
+| `FollowButton`, `DeletePostButton`, `TrackedLink` | Client          | Seguir, borrar un post con confirmación y enlace externo que manda un evento a GA4                                                                                                                           |
+| `HomeFeed`, `CategoryFeed`                        | Client          | Feed del home y de las categorías con el filtro y el orden en la URL                                                                                                                                         |
+| `AccountForms`, `AdminForms`, `components/auth/*` | Client          | Formularios de cuenta, panel de la admin y acceso, sobre `useFormAction`                                                                                                                                     |
+| `JsonLd`                                          | Server          | Datos estructurados (ver [`docs/SEO.md`](docs/SEO.md))                                                                                                                                                       |
+| Enlace "Saltar al contenido" (`.skip-link`)       | Server          | Primer elemento del `<body>`; solo se ve al recibir foco. Lleva a `#main-content`                                                                                                                            |
 
 El filtro por categoría del home (`.filterbar .chip`) y el orden de las
 categorías son links (`<a class="chip">`), no botones: el estado vive en la URL

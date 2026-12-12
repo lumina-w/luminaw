@@ -12,22 +12,22 @@ Las páginas viven en `src/app` con nombres en inglés: la ruta interna. El
 middleware traduce lo que escribe el navegador a esa ruta interna (ver
 [`I18N.md`](I18N.md)). El mapa de segmentos está en `src/i18n/paths.ts`.
 
-| Ruta interna | URL en español | URL en inglés | Qué es |
-|---|---|---|---|
-| `/` | `/` | `/en` | Home: destacado, filtro por categoría y feed paginado |
-| `/posts/[slug]` | `/articulos/<slug>` | `/en/posts/<slug>` | Artículo |
-| `/category/[id]` | `/categoria/<id>` | `/en/category/<slug>` | Categoría |
-| `/profile/[username]` | `/perfil/<usuario>` | `/en/profile/<usuario>` | Autora, por `username` |
-| `/search` | `/buscar` | `/en/search` | Búsqueda (también ⌘K desde el nav) |
-| `/products` | `/productos` | `/en/products` | TerraCore y OKroot |
-| `/write`, `/write/[id]` | `/escribir`, `/escribir/<id>` | `/en/write` | Editor |
-| `/me` | `/cuenta` | `/en/account` | Cuenta: mis posts, guardados, perfil, contraseña |
-| `/notifications` | `/notificaciones` | `/en/notifications` | Notificaciones |
-| `/admin`, `/admin/users` | `/admin`, `/admin/usuarios` | `/en/admin`, `/en/admin/users` | Panel de la admin |
-| `/auth/*` | `/acceso/*` | `/en/auth/*` | `signin`, `register`, `verify`, `forgot`, `reset`, `invite/[token]` |
-| `/privacy`, `/terms` | `/privacidad`, `/terminos` | `/en/privacy`, `/en/terms` | Legales |
-| `/feed.xml`, `sitemap.ts`, `robots.ts` | igual | `/en/feed.xml` | Ver [`SEO.md`](SEO.md) |
-| `/api/*` | igual | igual | API routes, sin prefijo de idioma |
+| Ruta interna                           | URL en español                | URL en inglés                  | Qué es                                                              |
+| -------------------------------------- | ----------------------------- | ------------------------------ | ------------------------------------------------------------------- |
+| `/`                                    | `/`                           | `/en`                          | Home: destacado, filtro por categoría y feed paginado               |
+| `/posts/[slug]`                        | `/articulos/<slug>`           | `/en/posts/<slug>`             | Artículo                                                            |
+| `/category/[id]`                       | `/categoria/<id>`             | `/en/category/<slug>`          | Categoría                                                           |
+| `/profile/[username]`                  | `/perfil/<usuario>`           | `/en/profile/<usuario>`        | Autora, por `username`                                              |
+| `/search`                              | `/buscar`                     | `/en/search`                   | Búsqueda (también ⌘K desde el nav)                                  |
+| `/products`                            | `/productos`                  | `/en/products`                 | TerraCore y OKroot                                                  |
+| `/write`, `/write/[id]`                | `/escribir`, `/escribir/<id>` | `/en/write`                    | Editor                                                              |
+| `/me`                                  | `/cuenta`                     | `/en/account`                  | Cuenta: mis posts, guardados, perfil, contraseña                    |
+| `/notifications`                       | `/notificaciones`             | `/en/notifications`            | Notificaciones                                                      |
+| `/admin`, `/admin/users`               | `/admin`, `/admin/usuarios`   | `/en/admin`, `/en/admin/users` | Panel de la admin                                                   |
+| `/auth/*`                              | `/acceso/*`                   | `/en/auth/*`                   | `signin`, `register`, `verify`, `forgot`, `reset`, `invite/[token]` |
+| `/privacy`, `/terms`                   | `/privacidad`, `/terminos`    | `/en/privacy`, `/en/terms`     | Legales                                                             |
+| `/feed.xml`, `sitemap.ts`, `robots.ts` | igual                         | `/en/feed.xml`                 | Ver [`SEO.md`](SEO.md)                                              |
+| `/api/*`                               | igual                         | igual                          | API routes, sin prefijo de idioma                                   |
 
 Las categorías son `ia`, `producto`, `diseno`, `desarrollo` y `seguridad`
 (`src/lib/categories.ts`). En español la URL usa el id y en inglés el slug

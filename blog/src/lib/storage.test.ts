@@ -16,9 +16,11 @@ describe('isOwnAvatarUrl', () => {
   it('rejects other users, other kinds, other hosts and traversal', () => {
     expect(isOwnAvatarUrl(own('u2'), 'u1', SUPABASE)).toBe(false);
     expect(isOwnAvatarUrl(own('u1').replace('/avatar/', '/cover/'), 'u1', SUPABASE)).toBe(false);
-    expect(isOwnAvatarUrl(own('u1').replace('abc.supabase.co', 'evil.com'), 'u1', SUPABASE)).toBe(false);
+    expect(isOwnAvatarUrl(own('u1').replace('abc.supabase.co', 'evil.com'), 'u1', SUPABASE)).toBe(
+      false,
+    );
     expect(isOwnAvatarUrl(own('u1').replace('https:', 'http:'), 'u1', SUPABASE)).toBe(false);
-    expect(isOwnAvatarUrl(own('u1', `../u2/avatar/${uuid}.png`), 'u1', SUPABASE)).toBe(false);  // allow-parent-path: test input
+    expect(isOwnAvatarUrl(own('u1', `../u2/avatar/${uuid}.png`), 'u1', SUPABASE)).toBe(false); // allow-parent-path: test input
     expect(isOwnAvatarUrl(own('u1', `${uuid}.svg`), 'u1', SUPABASE)).toBe(false);
     expect(isOwnAvatarUrl(`${own('u1')}?x=1`, 'u1', SUPABASE)).toBe(false);
     expect(isOwnAvatarUrl('https://example.com/a.png', 'u1', SUPABASE)).toBe(false);

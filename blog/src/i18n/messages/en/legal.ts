@@ -221,7 +221,9 @@ const terms: LegalDoc = {
     {
       id: 'cambios',
       h: 'Changes',
-      blocks: [{ p: 'If these terms change, we will publish the new version here with its update date.' }],
+      blocks: [
+        { p: 'If these terms change, we will publish the new version here with its update date.' },
+      ],
     },
     {
       id: 'ley',

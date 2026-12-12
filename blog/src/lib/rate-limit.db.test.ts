@@ -50,7 +50,9 @@ describe.skipIf(!url)('consumeRateLimit (database)', () => {
 
   it('is atomic under concurrent calls', async () => {
     const key = `${prefix}concurrent`;
-    const results = await Promise.all(Array.from({ length: 25 }, () => consumeRateLimit(key, 5, 60_000)));
+    const results = await Promise.all(
+      Array.from({ length: 25 }, () => consumeRateLimit(key, 5, 60_000)),
+    );
     expect(results.filter((r) => r.allowed)).toHaveLength(5);
   });
 

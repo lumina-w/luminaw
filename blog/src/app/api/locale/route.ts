@@ -31,6 +31,10 @@ export async function GET(request: NextRequest) {
   const location = toPublicPath(`/posts/${target ? target.slug : slug}`, target ? to : from);
 
   const response = NextResponse.redirect(new URL(location, request.url), 307);
-  response.cookies.set(LOCALE_COOKIE, to, { path: '/', maxAge: 60 * 60 * 24 * 365, sameSite: 'lax' });
+  response.cookies.set(LOCALE_COOKIE, to, {
+    path: '/',
+    maxAge: 60 * 60 * 24 * 365,
+    sameSite: 'lax',
+  });
   return response;
 }

@@ -46,7 +46,7 @@ def write_stories(task, params):
     existing = list(project.stories.values_list("task__title", flat=True))
     prompt = (
         f"Client: {project.client.name}\nProject: {project.name}\n\nRequirements:\n{project.requirements}\n\n"
-        + (f"Stories already in the backlog (do not repeat them):\n" + "\n".join(f"- {title}" for title in existing) + "\n\n" if existing else "")
+        + ("Stories already in the backlog (do not repeat them):\n" + "\n".join(f"- {title}" for title in existing) + "\n\n" if existing else "")
         + "Write the user stories for the product backlog. Each one: a short title, a description in the form "
         "'As a ... I want ... so that ...', testable acceptance criteria, and points on the Fibonacci scale (1, 2, 3, 5, 8, 13)."
     )

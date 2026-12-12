@@ -2,7 +2,10 @@ import { describe, expect, it } from 'vitest';
 
 import { autoRedirectLocale } from '@/i18n/detect';
 
-function run(headers: Record<string, string>, over: Partial<Parameters<typeof autoRedirectLocale>[0]> = {}) {
+function run(
+  headers: Record<string, string>,
+  over: Partial<Parameters<typeof autoRedirectLocale>[0]> = {},
+) {
   const map = new Map(Object.entries(headers));
   return autoRedirectLocale({
     method: 'GET',
@@ -13,12 +16,18 @@ function run(headers: Record<string, string>, over: Partial<Parameters<typeof au
   });
 }
 
-const browser = { 'accept-language': 'en-US,en;q=0.9', 'sec-fetch-dest': 'document', 'user-agent': 'Mozilla/5.0 Chrome/120' };
+const browser = {
+  'accept-language': 'en-US,en;q=0.9',
+  'sec-fetch-dest': 'document',
+  'user-agent': 'Mozilla/5.0 Chrome/120',
+};
 
 describe('autoRedirectLocale', () => {
   it('sends an English browser on a Spanish page to English, and the other way round', () => {
     expect(run(browser)).toBe('en');
-    expect(run({ ...browser, 'accept-language': 'es-CO,es;q=0.9' }, { pathLocale: 'en' })).toBe('es');
+    expect(run({ ...browser, 'accept-language': 'es-CO,es;q=0.9' }, { pathLocale: 'en' })).toBe(
+      'es',
+    );
   });
 
   it('does nothing when the language already matches or the person chose one', () => {

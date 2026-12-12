@@ -8,11 +8,15 @@ describe('defaultSender', () => {
   });
 
   it('respeta las variables y descarta las vacías', () => {
-    expect(defaultSender({ BREVO_SENDER_NAME: 'Lúmina', BREVO_SENDER_EMAIL: 'hola@luminaw.co' })).toEqual({
+    expect(
+      defaultSender({ BREVO_SENDER_NAME: 'Lúmina', BREVO_SENDER_EMAIL: 'hola@luminaw.co' }),
+    ).toEqual({
       name: 'Lúmina',
       email: 'hola@luminaw.co',
     });
-    expect(defaultSender({ BREVO_SENDER_EMAIL: '  ', BREVO_SENDER_NAME: '' }).email).toBe('no-reply@luminaw.co');
+    expect(defaultSender({ BREVO_SENDER_EMAIL: '  ', BREVO_SENDER_NAME: '' }).email).toBe(
+      'no-reply@luminaw.co',
+    );
   });
 });
 
@@ -29,17 +33,25 @@ describe('newsletterSender', () => {
       BREVO_NEWSLETTER_SENDER_EMAIL: 'newsletter@luminaw.co',
       BREVO_NEWSLETTER_SENDER_NAME: 'Blog W Newsletter',
     };
-    expect(newsletterSender(env)).toEqual({ name: 'Blog W Newsletter', email: 'newsletter@luminaw.co' });
+    expect(newsletterSender(env)).toEqual({
+      name: 'Blog W Newsletter',
+      email: 'newsletter@luminaw.co',
+    });
     expect(defaultSender(env).email).toBe('no-reply@luminaw.co');
   });
 
   it('cada dato cae al general por separado', () => {
     expect(
-      newsletterSender({ BREVO_SENDER_NAME: 'General', BREVO_NEWSLETTER_SENDER_EMAIL: 'news@luminaw.co' }),
+      newsletterSender({
+        BREVO_SENDER_NAME: 'General',
+        BREVO_NEWSLETTER_SENDER_EMAIL: 'news@luminaw.co',
+      }),
     ).toEqual({
       name: 'General',
       email: 'news@luminaw.co',
     });
-    expect(newsletterSender({ BREVO_NEWSLETTER_SENDER_EMAIL: '   ' }).email).toBe('no-reply@luminaw.co');
+    expect(newsletterSender({ BREVO_NEWSLETTER_SENDER_EMAIL: '   ' }).email).toBe(
+      'no-reply@luminaw.co',
+    );
   });
 });

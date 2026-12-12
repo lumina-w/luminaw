@@ -44,7 +44,12 @@ describe('JSON-LD', () => {
   const base = { siteUrl: 'https://blog.example', mainSite: 'https://example' };
 
   it('Organization y WebSite se enlazan por @id y declaran SearchAction', () => {
-    const org = organizationJsonLd({ ...base, name: 'Org', description: 'd', logoUrl: 'https://blog.example/l.png' });
+    const org = organizationJsonLd({
+      ...base,
+      name: 'Org',
+      description: 'd',
+      logoUrl: 'https://blog.example/l.png',
+    });
     const site = websiteJsonLd({
       ...base,
       name: 'Blog',
@@ -85,9 +90,22 @@ describe('JSON-LD', () => {
       blogUrl: 'https://blog.example',
       publisherName: 'Org',
       logoUrl: 'https://blog.example/l.png',
-      translation: { url: 'https://blog.example/en/posts/x', inLanguage: 'en', isTranslation: false },
+      translation: {
+        url: 'https://blog.example/en/posts/x',
+        inLanguage: 'en',
+        isTranslation: false,
+      },
     });
-    for (const key of ['headline', 'image', 'datePublished', 'dateModified', 'author', 'publisher', 'inLanguage', 'mainEntityOfPage']) {
+    for (const key of [
+      'headline',
+      'image',
+      'datePublished',
+      'dateModified',
+      'author',
+      'publisher',
+      'inLanguage',
+      'mainEntityOfPage',
+    ]) {
       expect(ld).toHaveProperty(key);
     }
     expect(ld.keywords).toBe('a, b');
@@ -117,7 +135,12 @@ describe('JSON-LD', () => {
   });
 
   it('ProfilePage anida a la Person y omite campos vacíos', () => {
-    const ld = profilePageJsonLd({ url: 'https://a/perfil/ana', inLanguage: 'en', name: 'Ana', description: null }) as {
+    const ld = profilePageJsonLd({
+      url: 'https://a/perfil/ana',
+      inLanguage: 'en',
+      name: 'Ana',
+      description: null,
+    }) as {
       mainEntity: Record<string, unknown>;
     };
     expect(ld.mainEntity['@type']).toBe('Person');
@@ -145,7 +168,9 @@ describe('buildRobotsRules', () => {
   });
   it('nombra a los crawlers de IA con su propio grupo', () => {
     const ai = rules.find((r) => Array.isArray(r.userAgent));
-    expect(ai?.userAgent).toEqual(expect.arrayContaining(['GPTBot', 'ClaudeBot', 'PerplexityBot', 'Google-Extended']));
+    expect(ai?.userAgent).toEqual(
+      expect.arrayContaining(['GPTBot', 'ClaudeBot', 'PerplexityBot', 'Google-Extended']),
+    );
     expect(new Set(AI_CRAWLERS).size).toBe(AI_CRAWLERS.length);
   });
 });

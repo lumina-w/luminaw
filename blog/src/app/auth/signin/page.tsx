@@ -14,10 +14,21 @@ import { safeCallbackUrl } from '@/lib/utils';
 
 export async function generateMetadata(): Promise<Metadata> {
   const { t, locale } = await getT();
-  return { title: t.auth.meta.signin.title, description: t.auth.meta.signin.description, robots: { index: false }, ...localizedMetadata(locale, '/auth/signin') };
+  return {
+    title: t.auth.meta.signin.title,
+    description: t.auth.meta.signin.description,
+    robots: { index: false },
+    ...localizedMetadata(locale, '/auth/signin'),
+  };
 }
 
-type SearchParams = Promise<{ callbackUrl?: string; error?: string; email?: string; reset?: string; changed?: string }>;
+type SearchParams = Promise<{
+  callbackUrl?: string;
+  error?: string;
+  email?: string;
+  reset?: string;
+  changed?: string;
+}>;
 
 export default async function SignInPage({ searchParams }: { searchParams: SearchParams }) {
   const { t, locale } = await getT();
@@ -39,7 +50,9 @@ export default async function SignInPage({ searchParams }: { searchParams: Searc
       foot={
         <>
           {a.signin.noAccount}{' '}
-          <Link href={`/auth/register?callbackUrl=${encodeURIComponent(callbackUrl)}`}>{a.signin.createAccount}</Link>
+          <Link href={`/auth/register?callbackUrl=${encodeURIComponent(callbackUrl)}`}>
+            {a.signin.createAccount}
+          </Link>
         </>
       }
     >

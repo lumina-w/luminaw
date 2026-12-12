@@ -270,7 +270,7 @@ def _projects(ctx, opportunities, contracts):
     dev_agent, qa_agent, product_agent = _agent_user("Dev"), _agent_user("QA"), _agent_user("Product")
     won = [o for o in opportunities if o.stage == "won"]
     contract_by_opportunity = {c.opportunity_id: c for c in contracts if c.opportunity_id}
-    clients, products, services = ctx.clients, ctx.products, ctx.services
+    clients, services = ctx.clients, ctx.services
 
     specs = [
         (won[0] if won else None, clients[3], ClientProject.Status.ACTIVE, -75, 45, "Sistema de inventario multi-sede"),

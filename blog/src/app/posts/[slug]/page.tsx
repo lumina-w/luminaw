@@ -50,7 +50,10 @@ type CommentRow = Prisma.CommentGetPayload<{
  * Comentarios que ve quien mira: los publicados; además, la autora ve los suyos
  * retenidos y la admin ve todos los retenidos (para tener contexto al aprobar).
  */
-async function loadComments(postId: string, viewer: { id: string; isAdmin: boolean } | null): Promise<CommentRow[]> {
+async function loadComments(
+  postId: string,
+  viewer: { id: string; isAdmin: boolean } | null,
+): Promise<CommentRow[]> {
   const visible: Prisma.CommentWhereInput[] = [{ status: 'published' }];
   if (viewer?.isAdmin) visible.push({ status: 'pending' });
   else if (viewer) visible.push({ status: 'pending', authorId: viewer.id });
@@ -75,7 +78,8 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const [{ slug }, locale] = await Promise.all([params, getLocale()]);
   const { t } = await getT();
   const post = await getPost(locale, slug);
-  if (!post || post.status !== 'published') return { title: post ? post.title : t.post.notFoundTitle, robots: { index: false } };
+  if (!post || post.status !== 'published')
+    return { title: post ? post.title : t.post.notFoundTitle, robots: { index: false } };
   const paths = await getVersionPaths(post.id, post.translationOfId);
   const seo = localizedMetadata(locale, `/posts/${post.slug}`, paths);
   const image = post.cover ?? DEFAULT_OG_IMAGE;
@@ -98,7 +102,12 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
       // defecto se repite aquí cuando no hay portada.
       images: post.cover ? [{ url: image, alt: post.title }] : DEFAULT_OG_IMAGES,
     },
-    twitter: { card: 'summary_large_image', title: post.title, description: post.description, images: [image] },
+    twitter: {
+      card: 'summary_large_image',
+      title: post.title,
+      description: post.description,
+      images: [image],
+    },
   };
 }
 
@@ -136,7 +145,8 @@ export default async function PostPage({ params }: { params: Params }) {
   const postId = interactionId(post);
   const comments = isPublished ? await loadComments(postId, viewer) : [];
   // Borradores: solo el autor. En revisión o devueltos: autor y admin.
-  const canPreview = viewer && (viewer.id === post.authorId || (viewer.isAdmin && post.status !== 'draft'));
+  const canPreview =
+    viewer && (viewer.id === post.authorId || (viewer.isAdmin && post.status !== 'draft'));
   if (!isPublished && !canPreview) notFound();
 
   const summary = toSummary(post);
@@ -177,32 +187,47 @@ export default async function PostPage({ params }: { params: Params }) {
               articleSection: summary.categoryName,
               keywords: post.tags,
               wordCount: post.body.trim().split(/\s+/).length,
-              author: { name: post.author.name, url: absoluteUrl(`/profile/${post.author.username}`, locale) },
+              author: {
+                name: post.author.name,
+                url: absoluteUrl(`/profile/${post.author.username}`, locale),
+              },
               blogUrl: absoluteUrl('/', locale),
               publisherName: SITE.brand,
               logoUrl: `${SITE_URL}/brand/logo.webp`,
               translation: otherPath
-                ? { url: absoluteUrl(otherPath, otherLang), inLanguage: IN_LANGUAGE[otherLang], isTranslation: Boolean(post.translationOfId) }
+                ? {
+                    url: absoluteUrl(otherPath, otherLang),
+                    inLanguage: IN_LANGUAGE[otherLang],
+                    isTranslation: Boolean(post.translationOfId),
+                  }
                 : undefined,
             })}
           />
           <JsonLd
             data={breadcrumbJsonLd([
               { name: t.nav.home, url: absoluteUrl('/', locale) },
-              { name: summary.categoryName, url: absoluteUrl(`/category/${getCategory(post.category)?.slug ?? 'ai'}`, locale) },
+              {
+                name: summary.categoryName,
+                url: absoluteUrl(`/category/${getCategory(post.category)?.slug ?? 'ai'}`, locale),
+              },
               { name: post.title, url },
             ])}
           />
         </>
       )}
-      {publicPathEs && publicPathEn && <AlternateLinks links={{ es: publicPathEs, en: publicPathEn }} />}
+      {publicPathEs && publicPathEn && (
+        <AlternateLinks links={{ es: publicPathEs, en: publicPathEn }} />
+      )}
       <ReadingProgress />
       <header className="article__hero">
         <div className="container container--narrow">
           {!isPublished && (
             <div className="notice" style={{ marginBottom: '24px' }}>
-              <strong>{tp.previewLabel}</strong> {(tp.status as Record<string, string>)[post.status] ?? ''}
-              {post.status === 'rejected' && post.reviewNote && <> {fmt(tp.note, { note: post.reviewNote })}</>}{' '}
+              <strong>{tp.previewLabel}</strong>{' '}
+              {(tp.status as Record<string, string>)[post.status] ?? ''}
+              {post.status === 'rejected' && post.reviewNote && (
+                <> {fmt(tp.note, { note: post.reviewNote })}</>
+              )}{' '}
               {viewer?.id === post.authorId && <Link href={`/write/${postId}`}>{tp.edit}</Link>}
             </div>
           )}
@@ -224,7 +249,11 @@ export default async function PostPage({ params }: { params: Params }) {
               </span>
             )}
             <span className="meta">
-              <IconClock size={12} stroke={2} style={{ marginRight: '4px', verticalAlign: 'middle' }} />{' '}
+              <IconClock
+                size={12}
+                stroke={2}
+                style={{ marginRight: '4px', verticalAlign: 'middle' }}
+              />{' '}
               {fmt(tp.readTime, { n: summary.readMinutes })}
             </span>
           </div>
@@ -232,13 +261,21 @@ export default async function PostPage({ params }: { params: Params }) {
           <p className="article__lead">{post.description}</p>
           <div className="article__meta">
             <Byline author={summary.author} size="lg" />
-            {isPublished && <ArticleActions postId={postId} likes={summary.likes} title={post.title} url={url} />}
+            {isPublished && (
+              <ArticleActions postId={postId} likes={summary.likes} title={post.title} url={url} />
+            )}
           </div>
         </div>
       </header>
 
       <div className="article__cover">
-        <CoverArt cover={summary.coverArt} image={post.cover} alt={post.title} priority sizes="100vw" />
+        <CoverArt
+          cover={summary.coverArt}
+          image={post.cover}
+          alt={post.title}
+          priority
+          sizes="100vw"
+        />
       </div>
 
       <div className="container container--wide">
@@ -254,7 +291,11 @@ export default async function PostPage({ params }: { params: Params }) {
                 <hr />
                 <div className="prose-tags">
                   {post.tags.map((t) => (
-                    <Link key={t} className="tag tag--ghost" href={`/search?q=${encodeURIComponent(t)}`}>
+                    <Link
+                      key={t}
+                      className="tag tag--ghost"
+                      href={`/search?q=${encodeURIComponent(t)}`}
+                    >
                       #{t}
                     </Link>
                   ))}
@@ -266,7 +307,12 @@ export default async function PostPage({ params }: { params: Params }) {
           <aside className="article__author-col" aria-label={tp.aboutAuthor}>
             <div className="author-card">
               <div className="author-card__head">
-                <Avatar name={author.name} initials={summary.author.initials} avatar={author.avatar} size="lg" />
+                <Avatar
+                  name={author.name}
+                  initials={summary.author.initials}
+                  avatar={author.avatar}
+                  size="lg"
+                />
                 <div>
                   <div className="author-card__name">{author.name}</div>
                   {author.headline && <div className="author-card__role">{author.headline}</div>}
@@ -283,9 +329,21 @@ export default async function PostPage({ params }: { params: Params }) {
             {related.length > 0 && (
               <div className="share-card">
                 <div className="share-card__label">{tp.related}</div>
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '14px', marginTop: '8px' }}>
+                <div
+                  style={{
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: '14px',
+                    marginTop: '8px',
+                  }}
+                >
                   {related.map((r) => (
-                    <Link key={r.id} href={`/posts/${r.slug}`} className="plain" style={{ cursor: 'pointer' }}>
+                    <Link
+                      key={r.id}
+                      href={`/posts/${r.slug}`}
+                      className="plain"
+                      style={{ cursor: 'pointer' }}
+                    >
                       <div
                         style={{
                           fontFamily: 'ui-monospace, monospace',

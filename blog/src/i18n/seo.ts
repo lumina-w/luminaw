@@ -26,7 +26,9 @@ export function localizedMetadata(
 ): Required<Pick<Metadata, 'alternates' | 'openGraph' | 'twitter'>> & {
   openGraph: { url: string; locale: string; alternateLocale: string[] };
 } {
-  const versions = Object.fromEntries(LOCALES.map((l) => [l, paths[l] ?? (Object.keys(paths).length ? undefined : internalPath)]));
+  const versions = Object.fromEntries(
+    LOCALES.map((l) => [l, paths[l] ?? (Object.keys(paths).length ? undefined : internalPath)]),
+  );
   const languages: Record<string, string> = {};
   for (const l of LOCALES) {
     const path = versions[l];
@@ -41,7 +43,11 @@ export function localizedMetadata(
     alternates: {
       canonical: url,
       languages,
-      types: { 'application/rss+xml': [{ url: absoluteUrl('/feed.xml', locale), title: `${SITE.name} · ${SITE.brand} (RSS)` }] },
+      types: {
+        'application/rss+xml': [
+          { url: absoluteUrl('/feed.xml', locale), title: `${SITE.name} · ${SITE.brand} (RSS)` },
+        ],
+      },
     },
     openGraph: {
       url,

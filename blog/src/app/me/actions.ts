@@ -16,7 +16,9 @@ import { consumeCode, issueCode } from '@/lib/tokens';
 import { isValidUsername, normalizeUsername } from '@/lib/utils';
 
 function field(formData: FormData, name: string, max: number): string {
-  return String(formData.get(name) ?? '').trim().slice(0, max);
+  return String(formData.get(name) ?? '')
+    .trim()
+    .slice(0, max);
 }
 
 function optionalUrl(value: string): string | null | undefined {
@@ -29,14 +31,19 @@ function optionalUrl(value: string): string | null | undefined {
   }
 }
 
-export async function updateProfileAction(_prev: FormState, formData: FormData): Promise<FormState> {
+export async function updateProfileAction(
+  _prev: FormState,
+  formData: FormData,
+): Promise<FormState> {
   const { t } = await getT();
   const a = t.account.actions;
   const user = await getCurrentUser();
   if (!user) return { error: a.sessionExpired };
 
   // También frena sondear nombres de usuario ocupados (el mensaje no cambia).
-  const blocked = await checkRateLimits(rulesFor('updateProfile', LIMITS.updateProfile, { userId: user.id }));
+  const blocked = await checkRateLimits(
+    rulesFor('updateProfile', LIMITS.updateProfile, { userId: user.id }),
+  );
   if (blocked) return { error: await rateLimitText(blocked) };
 
   const name = field(formData, 'name', 80);
@@ -87,10 +94,15 @@ export async function sendPasswordCodeAction(): Promise<FormState> {
   const user = await getCurrentUser();
   if (!user) return { error: a.sessionExpired };
 
-  const blocked = await checkRateLimits(rulesFor('sendPasswordCode', LIMITS.sendPasswordCode, { userId: user.id }));
+  const blocked = await checkRateLimits(
+    rulesFor('sendPasswordCode', LIMITS.sendPasswordCode, { userId: user.id }),
+  );
   if (blocked) return { error: await rateLimitText(blocked) };
 
-  const record = await db.user.findUnique({ where: { id: user.id }, select: { passwordHash: true, email: true, locale: true } });
+  const record = await db.user.findUnique({
+    where: { id: user.id },
+    select: { passwordHash: true, email: true, locale: true },
+  });
   if (!record) return { error: a.sessionExpired };
   if (record.passwordHash) return { error: a.alreadyHasPassword };
 
@@ -107,19 +119,27 @@ export async function sendPasswordCodeAction(): Promise<FormState> {
   return { ok: true, message: fmt(a.codeSent, { email: record.email }) };
 }
 
-export async function changePasswordAction(_prev: FormState, formData: FormData): Promise<FormState> {
+export async function changePasswordAction(
+  _prev: FormState,
+  formData: FormData,
+): Promise<FormState> {
   const { t } = await getT();
   const a = t.account.actions;
   const user = await getCurrentUser();
   if (!user) return { error: a.sessionExpired };
 
-  const blocked = await checkRateLimits(rulesFor('changePassword', LIMITS.changePassword, { userId: user.id }));
+  const blocked = await checkRateLimits(
+    rulesFor('changePassword', LIMITS.changePassword, { userId: user.id }),
+  );
   if (blocked) return { error: await rateLimitText(blocked) };
 
   const current = String(formData.get('current') ?? '');
   const code = String(formData.get('code') ?? '');
   const next = String(formData.get('password') ?? '');
-  const record = await db.user.findUnique({ where: { id: user.id }, select: { passwordHash: true, email: true } });
+  const record = await db.user.findUnique({
+    where: { id: user.id },
+    select: { passwordHash: true, email: true },
+  });
   if (!record) return { error: a.sessionExpired };
 
   // Con contraseña se pide la actual; sin ella (Google, GitHub, LinkedIn), el

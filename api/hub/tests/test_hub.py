@@ -18,7 +18,7 @@ from hub.models import Dependency, Integration, PullRequest, Repository, Securit
 from integrations.models import ProductSource
 from os_ui.models import Product, PublishState
 from work import engine
-from work.models import Event, Run, Task
+from work.models import Event, Run
 
 User = get_user_model()
 JSON = "application/json"

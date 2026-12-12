@@ -1,3 +1,6 @@
+// A module, so the Window augmentation below is global.
+export {};
+
 declare global {
   interface Window {
     dataLayer: unknown[];

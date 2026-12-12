@@ -25,7 +25,9 @@ export type Operation = {
   responses: Record<string, Schema>;
 };
 
-export type PathItem = Partial<Record<'get' | 'post' | 'put' | 'patch' | 'delete' | 'head' | 'options', Operation>>;
+export type PathItem = Partial<
+  Record<'get' | 'post' | 'put' | 'patch' | 'delete' | 'head' | 'options', Operation>
+>;
 
 export type OpenApiDocument = {
   openapi: '3.1.0';
@@ -33,7 +35,11 @@ export type OpenApiDocument = {
   servers: { url: string; description: string }[];
   tags: { name: string; description: string }[];
   paths: Record<string, PathItem>;
-  components: { schemas: Record<string, Schema>; responses: Record<string, Schema>; securitySchemes: Record<string, Schema> };
+  components: {
+    schemas: Record<string, Schema>;
+    responses: Record<string, Schema>;
+    securitySchemes: Record<string, Schema>;
+  };
 };
 
 const PUBLIC: Operation['security'] = [];
@@ -41,16 +47,30 @@ const SESSION: Operation['security'] = [{ session: [] }];
 
 const ref = (name: string) => ({ $ref: `#/components/schemas/${name}` });
 const response = (name: string) => ({ $ref: `#/components/responses/${name}` });
-const json = (schema: Schema, description: string) => ({ description, content: { 'application/json': { schema } } });
-const jsonBody = (schema: Schema) => ({ required: true, content: { 'application/json': { schema } } });
+const json = (schema: Schema, description: string) => ({
+  description,
+  content: { 'application/json': { schema } },
+});
+const jsonBody = (schema: Schema) => ({
+  required: true,
+  content: { 'application/json': { schema } },
+});
 
 const ok = json(ref('Ok'), '`{ "ok": true }`.');
 const postIdBody = jsonBody({
   type: 'object',
   required: ['postId'],
-  properties: { postId: { type: 'string', description: 'Id of either language version of the post.' } },
+  properties: {
+    postId: { type: 'string', description: 'Id of either language version of the post.' },
+  },
 });
-const pathId = (name: string, description: string) => ({ name, in: 'path', required: true, schema: { type: 'string' }, description });
+const pathId = (name: string, description: string) => ({
+  name,
+  in: 'path',
+  required: true,
+  schema: { type: 'string' },
+  description,
+});
 
 /** Errors every mutating session route can return before running its own logic. */
 const mutationErrors = {
@@ -63,16 +83,30 @@ const postInput = {
   type: 'object',
   required: ['action', 'title', 'description', 'body', 'category'],
   properties: {
-    action: { type: 'string', enum: ['draft', 'submit', 'publish'], description: '`publish` is admin only; anyone else gets 400.' },
+    action: {
+      type: 'string',
+      enum: ['draft', 'submit', 'publish'],
+      description: '`publish` is admin only; anyone else gets 400.',
+    },
     title: { type: 'string', minLength: 3, maxLength: 160 },
     description: { type: 'string', minLength: 10, maxLength: 300 },
     body: { type: 'string', maxLength: 100000, description: 'Markdown.' },
-    lang: { type: 'string', enum: ['es', 'en'], description: 'Defaults to the request locale. Frozen once published.' },
+    lang: {
+      type: 'string',
+      enum: ['es', 'en'],
+      description: 'Defaults to the request locale. Frozen once published.',
+    },
     category: { type: 'string', enum: CATEGORY_IDS },
     tags: { type: 'array', maxItems: 8, items: { type: 'string', maxLength: 30 } },
     cover: { type: 'string', description: '`https://...` URL or `/path`.' },
-    coverTranslated: { type: 'string', description: 'Banner for the version in the other language.' },
-    coverHasText: { type: 'boolean', description: 'When true, `submit` and `publish` require `cover` and `coverTranslated`.' },
+    coverTranslated: {
+      type: 'string',
+      description: 'Banner for the version in the other language.',
+    },
+    coverHasText: {
+      type: 'boolean',
+      description: 'When true, `submit` and `publish` require `cover` and `coverTranslated`.',
+    },
   },
 };
 
@@ -103,7 +137,8 @@ const reaction = (noun: string, limit: string, notFound: boolean): PathItem => (
   },
 });
 
-const adminOnly = 'Admin only (the account with `ADMIN_EMAIL`). Anyone else, signed in or not, gets 404.';
+const adminOnly =
+  'Admin only (the account with `ADMIN_EMAIL`). Anyone else, signed in or not, gets 404.';
 
 export const openApiDocument: OpenApiDocument = {
   openapi: '3.1.0',
@@ -135,7 +170,8 @@ export const openApiDocument: OpenApiDocument = {
       get: {
         operationId: 'listPosts',
         summary: 'List published posts in the request locale',
-        description: 'Newest first, 12 per page. Locale from the `lang` cookie, else `Accept-Language`.',
+        description:
+          'Newest first, 12 per page. Locale from the `lang` cookie, else `Accept-Language`.',
         tags: ['Posts'],
         security: PUBLIC,
         parameters: [
@@ -150,15 +186,23 @@ export const openApiDocument: OpenApiDocument = {
         responses: {
           '200': {
             description: 'One page of posts.',
-            headers: { 'X-Total-Count': { schema: { type: 'integer' }, description: 'Published posts in that locale.' } },
-            content: { 'application/json': { schema: { type: 'array', items: ref('PostSummary') } } },
+            headers: {
+              'X-Total-Count': {
+                schema: { type: 'integer' },
+                description: 'Published posts in that locale.',
+              },
+            },
+            content: {
+              'application/json': { schema: { type: 'array', items: ref('PostSummary') } },
+            },
           },
         },
       },
       post: {
         operationId: 'createPost',
         summary: 'Create a post',
-        description: 'Any account. `submit` sends it to review and notifies the admin. Limit: 20 per hour per account, shared with PATCH.',
+        description:
+          'Any account. `submit` sends it to review and notifies the admin. Limit: 20 per hour per account, shared with PATCH.',
         tags: ['Posts'],
         security: SESSION,
         requestBody: jsonBody(postInput),
@@ -200,7 +244,8 @@ export const openApiDocument: OpenApiDocument = {
       post: {
         operationId: 'createComment',
         summary: 'Comment on a published post',
-        description: 'Automatic moderation may hold it (202). Admin comments are never held. Limit: 10 per hour per account.',
+        description:
+          'Automatic moderation may hold it (202). Admin comments are never held. Limit: 10 per hour per account.',
         tags: ['Comments'],
         security: SESSION,
         requestBody: jsonBody({
@@ -208,7 +253,10 @@ export const openApiDocument: OpenApiDocument = {
           required: ['postId', 'body'],
           properties: {
             postId: { type: 'string' },
-            parentId: { type: 'string', description: 'Published comment of the same post, to reply to it.' },
+            parentId: {
+              type: 'string',
+              description: 'Published comment of the same post, to reply to it.',
+            },
             body: { type: 'string', maxLength: 2000, description: 'Light Markdown.' },
           },
         }),
@@ -233,7 +281,11 @@ export const openApiDocument: OpenApiDocument = {
       },
     },
     '/api/likes': reaction('Like', 'Limit: 60 per hour per account.', true),
-    '/api/favorites': reaction('Favorite', 'The "Save" button. Notifies the author in the blog and by email. Limit: 30 per hour per account.', true),
+    '/api/favorites': reaction(
+      'Favorite',
+      'The "Save" button. Notifies the author in the blog and by email. Limit: 30 per hour per account.',
+      true,
+    ),
     '/api/follow/{userId}': {
       post: {
         operationId: 'followUser',
@@ -273,9 +325,15 @@ export const openApiDocument: OpenApiDocument = {
             in: 'query',
             required: false,
             schema: { type: 'string', maxLength: 100 },
-            description: 'Matches title, description, body, tags and author. Empty returns the 6 newest.',
+            description:
+              'Matches title, description, body, tags and author. Empty returns the 6 newest.',
           },
-          { name: 'limit', in: 'query', required: false, schema: { type: 'integer', default: 8, maximum: 20 } },
+          {
+            name: 'limit',
+            in: 'query',
+            required: false,
+            schema: { type: 'integer', default: 8, maximum: 20 },
+          },
         ],
         responses: {
           '200': json(
@@ -284,7 +342,11 @@ export const openApiDocument: OpenApiDocument = {
               items: {
                 type: 'object',
                 required: ['slug', 'title', 'categoryName'],
-                properties: { slug: { type: 'string' }, title: { type: 'string' }, categoryName: { type: 'string' } },
+                properties: {
+                  slug: { type: 'string' },
+                  title: { type: 'string' },
+                  categoryName: { type: 'string' },
+                },
               },
             },
             'Matches.',
@@ -301,12 +363,31 @@ export const openApiDocument: OpenApiDocument = {
         tags: ['Discovery'],
         security: PUBLIC,
         parameters: [
-          { name: 'to', in: 'query', required: true, schema: { type: 'string', enum: ['es', 'en'] } },
-          { name: 'from', in: 'query', required: true, schema: { type: 'string', enum: ['es', 'en'] } },
-          { name: 'slug', in: 'query', required: true, schema: { type: 'string', maxLength: 120 }, description: 'Post slug in `from`.' },
+          {
+            name: 'to',
+            in: 'query',
+            required: true,
+            schema: { type: 'string', enum: ['es', 'en'] },
+          },
+          {
+            name: 'from',
+            in: 'query',
+            required: true,
+            schema: { type: 'string', enum: ['es', 'en'] },
+          },
+          {
+            name: 'slug',
+            in: 'query',
+            required: true,
+            schema: { type: 'string', maxLength: 120 },
+            description: 'Post slug in `from`.',
+          },
         ],
         responses: {
-          '307': { description: 'To the published version in `to`, or back to the current post if there is none.' },
+          '307': {
+            description:
+              'To the published version in `to`, or back to the current post if there is none.',
+          },
           '400': json(ref('Error'), '`{"error":"Invalid parameters"}`.'),
         },
       },
@@ -318,7 +399,11 @@ export const openApiDocument: OpenApiDocument = {
         description: 'Public. Limit: 5 per hour per IP.',
         tags: ['Newsletter'],
         security: PUBLIC,
-        requestBody: jsonBody({ type: 'object', required: ['email'], properties: { email: { type: 'string', format: 'email' } } }),
+        requestBody: jsonBody({
+          type: 'object',
+          required: ['email'],
+          properties: { email: { type: 'string', format: 'email' } },
+        }),
         responses: {
           '200': ok,
           '400': response('BadRequest'),
@@ -357,7 +442,10 @@ export const openApiDocument: OpenApiDocument = {
             {
               type: 'object',
               required: ['url', 'contentType'],
-              properties: { url: { type: 'string', format: 'uri' }, contentType: { type: 'string' } },
+              properties: {
+                url: { type: 'string', format: 'uri' },
+                contentType: { type: 'string' },
+              },
             },
             'Stored.',
           ),
@@ -385,7 +473,9 @@ export const openApiDocument: OpenApiDocument = {
         summary: 'NextAuth CSRF token',
         tags: ['Auth'],
         security: PUBLIC,
-        responses: { '200': json({ type: 'object', properties: { csrfToken: { type: 'string' } } }, 'Token.') },
+        responses: {
+          '200': json({ type: 'object', properties: { csrfToken: { type: 'string' } } }, 'Token.'),
+        },
       },
     },
     '/api/auth/providers': {
@@ -405,7 +495,12 @@ export const openApiDocument: OpenApiDocument = {
         tags: ['Auth'],
         security: PUBLIC,
         parameters: [pathId('provider', '`credentials`, `google`, `github` or `linkedin`.')],
-        responses: { '302': { description: 'To the provider, or to `/auth/signin?error=<code>` (codes in docs/API.md).' } },
+        responses: {
+          '302': {
+            description:
+              'To the provider, or to `/auth/signin?error=<code>` (codes in docs/API.md).',
+          },
+        },
       },
     },
     '/api/auth/callback/{provider}': {
@@ -442,7 +537,10 @@ export const openApiDocument: OpenApiDocument = {
         description: adminOnly,
         tags: ['Developer'],
         security: SESSION,
-        responses: { '200': json({ type: 'object' }, 'OpenAPI 3.1 document.'), '404': { description: 'Not the admin.' } },
+        responses: {
+          '200': json({ type: 'object' }, 'OpenAPI 3.1 document.'),
+          '404': { description: 'Not the admin.' },
+        },
       },
     },
     '/api/docs': {
@@ -452,7 +550,10 @@ export const openApiDocument: OpenApiDocument = {
         description: adminOnly,
         tags: ['Developer'],
         security: SESSION,
-        responses: { '200': { description: 'HTML page.', content: { 'text/html': {} } }, '404': { description: 'Not the admin.' } },
+        responses: {
+          '200': { description: 'HTML page.', content: { 'text/html': {} } },
+          '404': { description: 'Not the admin.' },
+        },
       },
     },
     '/api/docs/assets/{file}': {
@@ -463,7 +564,10 @@ export const openApiDocument: OpenApiDocument = {
         tags: ['Developer'],
         security: SESSION,
         parameters: [pathId('file', '`swagger-ui.css`, `swagger-ui-bundle.js` or `init.js`.')],
-        responses: { '200': { description: 'CSS or JavaScript.' }, '404': { description: 'Not the admin, or unknown file.' } },
+        responses: {
+          '200': { description: 'CSS or JavaScript.' },
+          '404': { description: 'Not the admin, or unknown file.' },
+        },
       },
     },
   },
@@ -473,7 +577,8 @@ export const openApiDocument: OpenApiDocument = {
         type: 'apiKey',
         in: 'cookie',
         name: '__Secure-next-auth.session-token',
-        description: 'NextAuth JWT session cookie (`next-auth.session-token` over plain http in development).',
+        description:
+          'NextAuth JWT session cookie (`next-auth.session-token` over plain http in development).',
       },
     },
     schemas: {
@@ -491,7 +596,8 @@ export const openApiDocument: OpenApiDocument = {
       },
       PostSummary: {
         type: 'object',
-        description: '`id` is the original post id: both language versions share likes, saves and comments.',
+        description:
+          '`id` is the original post id: both language versions share likes, saves and comments.',
         properties: {
           id: { type: 'string' },
           slug: { type: 'string' },
@@ -506,7 +612,10 @@ export const openApiDocument: OpenApiDocument = {
           likes: { type: 'integer' },
           comments: { type: 'integer', description: 'Published comments only.' },
           featured: { type: 'boolean' },
-          author: { allOf: [ref('Author')], properties: { headline: { type: ['string', 'null'] } } },
+          author: {
+            allOf: [ref('Author')],
+            properties: { headline: { type: ['string', 'null'] } },
+          },
         },
       },
       PostWriteResult: {

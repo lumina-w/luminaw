@@ -23,7 +23,7 @@ de `lumina-w/dev-standards`. Aquí solo está lo propio de este repo.
 ## Cómo se hace un release
 
 1. Todo lo que entra en la versión ya está en `main`: se promueve `dev -> stg ->
-   main`, y el último paso lo hace la dueña.
+main`, y el último paso lo hace la dueña.
 2. Claude propone la versión y la sección del changelog: lista los PRs mergeados
    en `dev` desde el último tag y aplica la tabla del estándar. La dueña confirma.
 3. Un PR contra `dev` pasa `[Sin publicar]` a `[X.Y.Z] - AAAA-MM-DD`, deja una

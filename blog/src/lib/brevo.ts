@@ -14,7 +14,12 @@ const brevo = new BrevoClient({ apiKey });
 const SENDER = defaultSender();
 const NEWSLETTER_SENDER = newsletterSender();
 
-function layout(locale: Locale, title: string, body: string, cta?: { href: string; label: string }) {
+function layout(
+  locale: Locale,
+  title: string,
+  body: string,
+  cta?: { href: string; label: string },
+) {
   const t = messages[locale].emails.layout;
   const button = cta
     ? `<p style="margin:28px 0"><a href="${escapeHtml(cta.href)}" style="background:#407bff;color:#fff;padding:12px 20px;text-decoration:none;border-radius:2px;font-weight:500">${escapeHtml(cta.label)}</a></p>
@@ -38,7 +43,15 @@ async function send(to: string, subject: string, htmlContent: string, sender: Se
     // Sin API key (desarrollo local) no se envía nada: el link queda en la
     // consola del server para poder probar los flujos.
     if (process.env.NODE_ENV !== 'production') {
-      console.info(`[brevo:dev] Para ${to} · ${subject}\n${htmlContent.match(/href="([^"]+)"/)?.[1] ?? htmlContent.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()}`);
+      console.info(
+        `[brevo:dev] Para ${to} · ${subject}\n${
+          htmlContent.match(/href="([^"]+)"/)?.[1] ??
+          htmlContent
+            .replace(/<[^>]+>/g, ' ')
+            .replace(/\s+/g, ' ')
+            .trim()
+        }`,
+      );
       return;
     }
     throw new Error('BREVO_API_KEY no está configurada');
@@ -63,13 +76,21 @@ async function sendQuietly(to: string, subject: string, htmlContent: string) {
 export async function sendVerificationEmail(to: string, token: string, locale: Locale) {
   const t = messages[locale].emails.verify;
   const href = absoluteUrl(`/auth/verify?token=${encodeURIComponent(token)}`, locale);
-  await send(to, t.subject, layout(locale, t.title, `<p>${escapeHtml(t.body)}</p>`, { href, label: t.cta }));
+  await send(
+    to,
+    t.subject,
+    layout(locale, t.title, `<p>${escapeHtml(t.body)}</p>`, { href, label: t.cta }),
+  );
 }
 
 export async function sendPasswordResetEmail(to: string, token: string, locale: Locale) {
   const t = messages[locale].emails.reset;
   const href = absoluteUrl(`/auth/reset?token=${encodeURIComponent(token)}`, locale);
-  await send(to, t.subject, layout(locale, t.title, `<p>${escapeHtml(t.body)}</p>`, { href, label: t.cta }));
+  await send(
+    to,
+    t.subject,
+    layout(locale, t.title, `<p>${escapeHtml(t.body)}</p>`, { href, label: t.cta }),
+  );
 }
 
 export async function sendPasswordCodeEmail(to: string, code: string, locale: Locale) {
@@ -150,7 +171,9 @@ export async function sendFavoriteNotification(params: {
 /** ¿Hay API key y lista para suscribir y enviar la newsletter en ese idioma? Sin idioma: en alguno de los dos. */
 export function newsletterConfigured(locale?: Locale): boolean {
   if (!apiKey) return false;
-  return locale ? newsletterListIdFor(locale) !== null : LOCALES.some((l) => newsletterListIdFor(l) !== null);
+  return locale
+    ? newsletterListIdFor(locale) !== null
+    : LOCALES.some((l) => newsletterListIdFor(l) !== null);
 }
 
 /**
@@ -159,8 +182,18 @@ export function newsletterConfigured(locale?: Locale): boolean {
  * comprueba que ese remitente está aceptado.
  */
 /** Prueba al correo de la admin: el prefijo del asunto va en el idioma de su cuenta (`locale`). */
-export async function sendNewsletterTest(to: string, subject: string, html: string, locale: Locale) {
-  await send(to, `${messages[locale].emails.newsletter.testPrefix} ${subject}`, html, NEWSLETTER_SENDER);
+export async function sendNewsletterTest(
+  to: string,
+  subject: string,
+  html: string,
+  locale: Locale,
+) {
+  await send(
+    to,
+    `${messages[locale].emails.newsletter.testPrefix} ${subject}`,
+    html,
+    NEWSLETTER_SENDER,
+  );
 }
 
 /**
@@ -192,7 +225,10 @@ export async function sendNewsletterCampaign(params: {
 
 export type NewsletterResult = 'ok' | 'not_configured' | 'error';
 
-export async function subscribeToNewsletter(email: string, locale: Locale): Promise<NewsletterResult> {
+export async function subscribeToNewsletter(
+  email: string,
+  locale: Locale,
+): Promise<NewsletterResult> {
   const listId = newsletterListIdFor(locale);
   if (!apiKey || listId === null) return 'not_configured';
   try {

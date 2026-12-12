@@ -4,7 +4,7 @@
 
 Mecanismos de seguridad del blog, dónde viven en el código y qué riesgos están
 aceptados o pendientes. Las reglas cortas que debe respetar un agente están en
-la sección *Seguridad* de [`CLAUDE.md`](/CLAUDE.md).
+la sección _Seguridad_ de [`CLAUDE.md`](/CLAUDE.md).
 
 ## Permisos y sesión
 
@@ -57,28 +57,28 @@ Cada llamada es una sentencia SQL atómica (ventana fija). Al pasarse, la API
 responde `429` con `Retry-After`, y las pantallas muestran "Demasiados intentos.
 Vuelve a intentarlo en N minutos."
 
-| Acción (`LIMITS`) | Límite | Por | `failClosed` |
-|---|---|---|---|
-| `register` | 15 por hora; 3 por hora | IP; correo (no aplica con invitación) | sí |
-| `resendVerification` | 10 por hora; 3 por hora | IP; correo | sí |
-| `forgotPassword` | 10 por hora; 3 por hora | IP; correo | sí |
-| `verifyEmail` | 20 por hora; 10 por hora | IP; correo | sí |
-| `resetPassword` | 10 por hora | IP | sí |
-| `login` | 30 por 15 minutos | IP | sí |
-| `changePassword` | 10 por hora | cuenta | sí |
-| `sendPasswordCode` | 3 por hora | cuenta | sí |
-| `updateProfile` | 20 por hora | cuenta | no |
-| `newsletter` (suscripción) | 5 por hora | IP | no |
-| `search` | 120 por minuto | IP | no |
-| `comment` | 10 por hora | cuenta | no |
-| `like` | 60 por hora | cuenta | no |
-| `favorite` | 30 por hora | cuenta | no |
-| `follow` | 30 por hora | cuenta | no |
-| `post` (crear y editar) | 20 por hora | cuenta | no |
-| `remove` (DELETE de posts, comentarios, likes, guardados y follows) | 60 por hora | cuenta | no |
-| `upload` | 30 por hora | cuenta | no |
-| `newsletterSend` (pruebas y envíos de la admin) | 5 por hora | cuenta | no |
-| `retranslate` (cada una gasta la API de Anthropic) | 10 por hora | cuenta | no |
+| Acción (`LIMITS`)                                                   | Límite                   | Por                                   | `failClosed` |
+| ------------------------------------------------------------------- | ------------------------ | ------------------------------------- | ------------ |
+| `register`                                                          | 15 por hora; 3 por hora  | IP; correo (no aplica con invitación) | sí           |
+| `resendVerification`                                                | 10 por hora; 3 por hora  | IP; correo                            | sí           |
+| `forgotPassword`                                                    | 10 por hora; 3 por hora  | IP; correo                            | sí           |
+| `verifyEmail`                                                       | 20 por hora; 10 por hora | IP; correo                            | sí           |
+| `resetPassword`                                                     | 10 por hora              | IP                                    | sí           |
+| `login`                                                             | 30 por 15 minutos        | IP                                    | sí           |
+| `changePassword`                                                    | 10 por hora              | cuenta                                | sí           |
+| `sendPasswordCode`                                                  | 3 por hora               | cuenta                                | sí           |
+| `updateProfile`                                                     | 20 por hora              | cuenta                                | no           |
+| `newsletter` (suscripción)                                          | 5 por hora               | IP                                    | no           |
+| `search`                                                            | 120 por minuto           | IP                                    | no           |
+| `comment`                                                           | 10 por hora              | cuenta                                | no           |
+| `like`                                                              | 60 por hora              | cuenta                                | no           |
+| `favorite`                                                          | 30 por hora              | cuenta                                | no           |
+| `follow`                                                            | 30 por hora              | cuenta                                | no           |
+| `post` (crear y editar)                                             | 20 por hora              | cuenta                                | no           |
+| `remove` (DELETE de posts, comentarios, likes, guardados y follows) | 60 por hora              | cuenta                                | no           |
+| `upload`                                                            | 30 por hora              | cuenta                                | no           |
+| `newsletterSend` (pruebas y envíos de la admin)                     | 5 por hora               | cuenta                                | no           |
+| `retranslate` (cada una gasta la API de Anthropic)                  | 10 por hora              | cuenta                                | no           |
 
 El login tiene además el bloqueo de 15 minutos por cuenta tras 5 fallos.
 

@@ -66,11 +66,18 @@ export async function Footer({ authors }: { authors: AuthorSummary[] }) {
               {SITE.products.map((p) => (
                 <li key={p.name}>
                   <TrackedLink
-                    href={withUtm(p.href, { campaign: 'blog_footer', content: p.name.toLowerCase() })}
+                    href={withUtm(p.href, {
+                      campaign: 'blog_footer',
+                      content: p.name.toLowerCase(),
+                    })}
                     target="_blank"
                     rel="noopener noreferrer"
                     event="product_link_click"
-                    params={{ product: p.name.toLowerCase(), location: 'footer', content_language: locale }}
+                    params={{
+                      product: p.name.toLowerCase(),
+                      location: 'footer',
+                      content_language: locale,
+                    }}
                   >
                     {p.name} <span aria-hidden="true">↗</span>
                     <span className="sr-only"> ({t.common.newTab})</span>
@@ -100,7 +107,9 @@ export async function Footer({ authors }: { authors: AuthorSummary[] }) {
             © {SITE.brand} {new Date().getFullYear()} · {SITE.location}
           </span>
           <LanguageSwitch />
-          {process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim() && <CookiePreferences label={tf.cookies} />}
+          {process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim() && (
+            <CookiePreferences label={tf.cookies} />
+          )}
           <a href={`mailto:${SITE.email}`} style={{ color: 'inherit' }}>
             {SITE.email}
           </a>
