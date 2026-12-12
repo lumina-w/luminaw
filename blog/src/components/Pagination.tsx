@@ -19,7 +19,11 @@ export function Pagination({ basePath, params = {}, page, totalPages }: Props) {
   return (
     <nav className="pagination" aria-label={t.aria}>
       {page > 1 ? (
-        <Link className="btn-secondary btn-sm" rel="prev" href={pageHref(basePath, params, page - 1)}>
+        <Link
+          className="btn-secondary btn-sm"
+          rel="prev"
+          href={pageHref(basePath, params, page - 1)}
+        >
           {t.prev}
         </Link>
       ) : (
@@ -31,7 +35,11 @@ export function Pagination({ basePath, params = {}, page, totalPages }: Props) {
         {fmt(t.info, { page, total: totalPages })}
       </span>
       {page < totalPages ? (
-        <Link className="btn-secondary btn-sm" rel="next" href={pageHref(basePath, params, page + 1)}>
+        <Link
+          className="btn-secondary btn-sm"
+          rel="next"
+          href={pageHref(basePath, params, page + 1)}
+        >
           {t.next}
         </Link>
       ) : (

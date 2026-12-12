@@ -26,7 +26,11 @@ import { SITE, SITE_URL } from '@/lib/site';
 
 type SearchParams = Promise<{ page?: string; category?: string }>;
 
-export async function generateMetadata({ searchParams }: { searchParams: SearchParams }): Promise<Metadata> {
+export async function generateMetadata({
+  searchParams,
+}: {
+  searchParams: SearchParams;
+}): Promise<Metadata> {
   const { t, locale } = await getT();
   const params = await searchParams;
   const cat = getCategoryBySlug(params.category ?? '');
@@ -34,7 +38,11 @@ export async function generateMetadata({ searchParams }: { searchParams: SearchP
   // El home filtrado por categoría repite la página de esa categoría: su canonical es esa página.
   if (cat) {
     const copy = t.categories[cat.id];
-    return { title: copy.name, description: copy.blurb, ...localizedMetadata(locale, `/category/${cat.slug}${page > 1 ? `?page=${page}` : ''}`) };
+    return {
+      title: copy.name,
+      description: copy.blurb,
+      ...localizedMetadata(locale, `/category/${cat.slug}${page > 1 ? `?page=${page}` : ''}`),
+    };
   }
   return {
     ...(page > 1 && { title: fmt(t.seo.page, { page }) }),
@@ -65,7 +73,10 @@ export default async function HomePage({ searchParams }: { searchParams: SearchP
   const total = await countPublishedPosts(locale, where);
   const pageInfo = paginate(total, parsePage(params.page));
   if (pageInfo.outOfRange) notFound();
-  const posts = await getPublishedPosts(locale, where, { skip: pageInfo.skip, take: pageInfo.take });
+  const posts = await getPublishedPosts(locale, where, {
+    skip: pageInfo.skip,
+    take: pageInfo.take,
+  });
 
   return (
     <>
@@ -89,9 +100,7 @@ export default async function HomePage({ searchParams }: { searchParams: SearchP
           <h1 className="home-hero__h">
             {th.hero.title} <em>{th.hero.titleEm}</em>
           </h1>
-          <p className="home-hero__sub">
-            {th.hero.sub}
-          </p>
+          <p className="home-hero__sub">{th.hero.sub}</p>
           <div className="home-hero__bottom">
             <div className="home-hero__count">
               {totalAll}
@@ -116,8 +125,17 @@ export default async function HomePage({ searchParams }: { searchParams: SearchP
           {pageInfo.page === 1 && (
             <section className="featured">
               <div className="featured__grid">
-                <Link className="featured__cover" href={`/posts/${featured.slug}`} aria-label={featured.title}>
-                  <CoverArt cover={featured.coverArt} image={featured.cover} priority sizes="(min-width: 900px) 55vw, 100vw" />
+                <Link
+                  className="featured__cover"
+                  href={`/posts/${featured.slug}`}
+                  aria-label={featured.title}
+                >
+                  <CoverArt
+                    cover={featured.coverArt}
+                    image={featured.cover}
+                    priority
+                    sizes="(min-width: 900px) 55vw, 100vw"
+                  />
                 </Link>
                 <div className="featured__copy">
                   <div className="eyebrow-row" style={{ gap: '10px' }}>

@@ -58,17 +58,17 @@ replaces: slug-anterior
 ---
 ```
 
-| Campo | Requerido | Regla |
-|---|---|---|
-| `title` | sí | 3 a 160 caracteres |
-| `date` | sí | `AAAA-MM-DD` (se publica a las 12:00 de Colombia) o ISO con hora y zona. Es la fecha de publicación: usa la del día en que se crea el PR |
-| `description` | sí | 10 a 300 caracteres |
-| `category` | sí | `ia`, `producto`, `diseno`, `desarrollo` o `seguridad`. Una sola: la del tema principal |
-| `tags` | no | Hasta 8, de máximo 30 caracteres. `[a, b]` o `a, b`. Traducidos en la versión en inglés |
-| `cover` | no | El banner del post: URL `https://` o ruta local `/...`. Distinto en cada idioma (`cover-es.webp` y `cover-en.webp`); si un archivo lo tiene, el otro también. Sin portada se dibuja el arte geométrico (los tres posts migrados ya tienen la suya) |
-| `featured` | no | `true` o `false`. Si falta, una actualización no cambia el destacado |
-| `translationOf` | solo en la traducción | Slug del original, que debe existir en la otra carpeta |
-| `replaces` | no | Slug anterior de este post en la base: se renombra la fila existente (conserva likes y comentarios) en vez de crear otra. Se usó con los 3 posts del sitio anterior |
+| Campo           | Requerido             | Regla                                                                                                                                                                                                                                              |
+| --------------- | --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `title`         | sí                    | 3 a 160 caracteres                                                                                                                                                                                                                                 |
+| `date`          | sí                    | `AAAA-MM-DD` (se publica a las 12:00 de Colombia) o ISO con hora y zona. Es la fecha de publicación: usa la del día en que se crea el PR                                                                                                           |
+| `description`   | sí                    | 10 a 300 caracteres                                                                                                                                                                                                                                |
+| `category`      | sí                    | `ia`, `producto`, `diseno`, `desarrollo` o `seguridad`. Una sola: la del tema principal                                                                                                                                                            |
+| `tags`          | no                    | Hasta 8, de máximo 30 caracteres. `[a, b]` o `a, b`. Traducidos en la versión en inglés                                                                                                                                                            |
+| `cover`         | no                    | El banner del post: URL `https://` o ruta local `/...`. Distinto en cada idioma (`cover-es.webp` y `cover-en.webp`); si un archivo lo tiene, el otro también. Sin portada se dibuja el arte geométrico (los tres posts migrados ya tienen la suya) |
+| `featured`      | no                    | `true` o `false`. Si falta, una actualización no cambia el destacado                                                                                                                                                                               |
+| `translationOf` | solo en la traducción | Slug del original, que debe existir en la otra carpeta                                                                                                                                                                                             |
+| `replaces`      | no                    | Slug anterior de este post en la base: se renombra la fila existente (conserva likes y comentarios) en vez de crear otra. Se usó con los 3 posts del sitio anterior                                                                                |
 
 El slug es el nombre del archivo (`mi-post.md`): minúsculas, números y guiones.
 No lo cambies después de publicar (crearía otro post; para renombrar, usa
@@ -163,7 +163,7 @@ Guía editorial, no una regla que el código valide, para quien escriba posts
 - **Listas:** para pasos o enumeraciones cortas.
 - **Imágenes:** WebP optimizadas, con texto alternativo descriptivo, puestas
   justo después del párrafo que las introduce. Una imagen sin función no entra.
-- **Código:** bloques con el lenguaje indicado (```bash, ```ts).
+- **Código:** bloques con el lenguaje indicado (`bash, `ts).
 - **Cierre:** una sección final con la idea clave o el siguiente paso. Sin
   "en conclusión".
 - **Contenido público:** nada del modelo de negocio, precios, clientes ni

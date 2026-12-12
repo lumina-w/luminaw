@@ -14,4 +14,20 @@ import { emails } from '@/i18n/messages/en/emails';
 import { api } from '@/i18n/messages/en/api';
 import { notifications } from '@/i18n/messages/en/notifications';
 
-export const en = { common, seo, categories, nav, home, products, post, auth, account, editor, admin, legal, emails, api, notifications };
+export const en = {
+  common,
+  seo,
+  categories,
+  nav,
+  home,
+  products,
+  post,
+  auth,
+  account,
+  editor,
+  admin,
+  legal,
+  emails,
+  api,
+  notifications,
+};

@@ -7,7 +7,7 @@ from django.utils import timezone
 from engineering.tests.test_engineering import GITHUB, PlatformBase
 from hub.tests.test_hub import FakeGitHub
 from infra import checks, operations
-from infra.models import Alert, DeployRequest, DeployWorkflow, Resource, ResourceCheck, RestoreDrill
+from infra.models import Alert, DeployRequest, DeployWorkflow, Resource, ResourceCheck
 from infra.tests.test_platform import transport
 from orchestration.tests.test_orchestration import worker
 from work.models import Event, Task

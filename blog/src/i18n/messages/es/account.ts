@@ -9,7 +9,8 @@ export const account = {
     publicProfile: 'Ver mi perfil público ↗',
   },
   welcome: 'Tu cuenta está lista. Revisa tu usuario y completa tu perfil.',
-  submitted: 'Tu post quedó en revisión. Te llega una notificación cuando la admin lo apruebe o lo devuelva.',
+  submitted:
+    'Tu post quedó en revisión. Te llega una notificación cuando la admin lo apruebe o lo devuelva.',
   status: {
     draft: 'Borrador',
     pending: 'En revisión',
@@ -81,7 +82,8 @@ export const account = {
   actions: {
     sessionExpired: 'Tu sesión expiró. Vuelve a iniciar sesión.',
     nameRequired: 'Escribe tu nombre.',
-    usernameInvalid: 'El usuario debe tener entre 3 y 20 caracteres: minúsculas, números y guiones.',
+    usernameInvalid:
+      'El usuario debe tener entre 3 y 20 caracteres: minúsculas, números y guiones.',
     usernameTaken: 'Ese usuario ya está en uso.',
     avatarNotOwn: 'La foto debe ser una imagen que subas desde aquí.',
     linksInvalid: 'Los links deben ser URLs http(s) completas.',

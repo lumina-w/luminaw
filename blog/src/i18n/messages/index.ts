@@ -8,7 +8,17 @@ export type Messages = typeof es;
 export const messages: Record<Locale, Messages> = { es, en };
 
 /** Namespaces que viajan al navegador. Los demás (legal, correos, API...) solo se usan en el server. */
-export const CLIENT_NAMESPACES = ['common', 'categories', 'nav', 'home', 'post', 'auth', 'account', 'editor', 'admin'] as const;
+export const CLIENT_NAMESPACES = [
+  'common',
+  'categories',
+  'nav',
+  'home',
+  'post',
+  'auth',
+  'account',
+  'editor',
+  'admin',
+] as const;
 
 export type ClientMessages = Pick<Messages, (typeof CLIENT_NAMESPACES)[number]>;
 

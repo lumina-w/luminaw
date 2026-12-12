@@ -7,9 +7,19 @@ import { resendVerificationAction, type FormState } from '@/app/auth/actions';
 import { FormNotice } from '@/components/auth/FormNotice';
 import Link, { useLocalizePath, useT } from '@/i18n/client';
 
-type Props = { callbackUrl: string; initialEmail?: string; initialError?: string; initialMessage?: string };
+type Props = {
+  callbackUrl: string;
+  initialEmail?: string;
+  initialError?: string;
+  initialMessage?: string;
+};
 
-export function SignInForm({ callbackUrl, initialEmail = '', initialError, initialMessage }: Props) {
+export function SignInForm({
+  callbackUrl,
+  initialEmail = '',
+  initialError,
+  initialMessage,
+}: Props) {
   const a = useT().auth;
   const localize = useLocalizePath();
   const errors: Record<string, string> = a.errors;
@@ -20,13 +30,21 @@ export function SignInForm({ callbackUrl, initialEmail = '', initialError, initi
   );
   const [code, setCode] = useState<string | undefined>(initialError);
   const [pending, setPending] = useState(false);
-  const [resendState, resend, resending] = useActionState<FormState, FormData>(resendVerificationAction, {});
+  const [resendState, resend, resending] = useActionState<FormState, FormData>(
+    resendVerificationAction,
+    {},
+  );
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
     setPending(true);
     setError(undefined);
-    const res = await signIn('credentials', { email, password, redirect: false, callbackUrl: localize(callbackUrl) });
+    const res = await signIn('credentials', {
+      email,
+      password,
+      redirect: false,
+      callbackUrl: localize(callbackUrl),
+    });
     if (res?.ok && !res.error) {
       window.location.assign(res.url ?? localize(callbackUrl));
       return;
@@ -92,7 +110,11 @@ export function SignInForm({ callbackUrl, initialEmail = '', initialError, initi
             onChange={(e) => setPassword(e.target.value)}
           />
         </div>
-        <button type="submit" className="btn-primary btn-block" disabled={pending || !email || !password}>
+        <button
+          type="submit"
+          className="btn-primary btn-block"
+          disabled={pending || !email || !password}
+        >
           {pending ? a.signin.submitting : a.signin.submit}
         </button>
       </form>

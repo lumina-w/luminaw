@@ -12,7 +12,9 @@ describe('tokens', () => {
 
   it('hashes with SHA-256 hex, deterministically', () => {
     // Mismo valor que calcula la migración 20260929120000 en SQL.
-    expect(hashToken('abc')).toBe('ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad');
+    expect(hashToken('abc')).toBe(
+      'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad',
+    );
     expect(hashToken('abc')).toBe(hashToken('abc'));
     expect(hashToken('abc')).not.toBe(hashToken('abd'));
   });

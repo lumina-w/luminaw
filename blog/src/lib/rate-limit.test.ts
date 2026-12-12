@@ -7,7 +7,15 @@ vi.mock('@/lib/db', () => ({
   },
 }));
 
-import { checkRateLimits, clientIp, HOUR, LIMITS, MINUTE, rateLimitMessage, rulesFor } from '@/lib/rate-limit';
+import {
+  checkRateLimits,
+  clientIp,
+  HOUR,
+  LIMITS,
+  MINUTE,
+  rateLimitMessage,
+  rulesFor,
+} from '@/lib/rate-limit';
 
 describe('clientIp', () => {
   it('takes the first address of x-forwarded-for', () => {
@@ -31,7 +39,9 @@ describe('clientIp', () => {
     expect(a).toMatch(/^noip-/);
     expect(a).not.toBe(b);
     expect(a).not.toBe('unknown');
-    expect(clientIp(new Headers({ 'user-agent': 'Mozilla/5.0 A', 'accept-language': 'es' }))).toBe(a);
+    expect(clientIp(new Headers({ 'user-agent': 'Mozilla/5.0 A', 'accept-language': 'es' }))).toBe(
+      a,
+    );
   });
 
   it('reads the plain header objects NextAuth passes to authorize()', () => {
@@ -44,8 +54,12 @@ describe('clientIp', () => {
 describe('rateLimitMessage', () => {
   const now = new Date('2026-09-29T12:00:00.000Z');
   it('rounds up to whole minutes, minimum one', () => {
-    expect(rateLimitMessage({ resetAt: new Date(now.getTime() + 10 * 1000) }, 'es', now)).toContain('1 minuto.');
-    expect(rateLimitMessage({ resetAt: new Date(now.getTime() + 61 * 1000) }, 'es', now)).toContain('2 minutos.');
+    expect(rateLimitMessage({ resetAt: new Date(now.getTime() + 10 * 1000) }, 'es', now)).toContain(
+      '1 minuto.',
+    );
+    expect(rateLimitMessage({ resetAt: new Date(now.getTime() + 61 * 1000) }, 'es', now)).toContain(
+      '2 minutos.',
+    );
   });
 });
 
@@ -74,10 +88,26 @@ describe('fail-closed limits', () => {
   });
 
   it('marks the credential and token limits as fail-closed', () => {
-    for (const action of ['login', 'verifyEmail', 'resetPassword', 'register', 'forgotPassword', 'resendVerification', 'sendPasswordCode', 'changePassword'] as const) {
+    for (const action of [
+      'login',
+      'verifyEmail',
+      'resetPassword',
+      'register',
+      'forgotPassword',
+      'resendVerification',
+      'sendPasswordCode',
+      'changePassword',
+    ] as const) {
       expect(LIMITS[action].failClosed, action).toBe(true);
     }
-    for (const action of ['comment', 'like', 'search', 'remove', 'updateProfile', 'retranslate'] as const) {
+    for (const action of [
+      'comment',
+      'like',
+      'search',
+      'remove',
+      'updateProfile',
+      'retranslate',
+    ] as const) {
       expect('failClosed' in LIMITS[action], action).toBe(false);
     }
   });
@@ -90,7 +120,9 @@ describe('fail-closed limits', () => {
   });
 
   it('blocks when the database fails on a fail-closed rule', async () => {
-    const blocked = await checkRateLimits([{ key: 'login:ip:1.2.3.4', limit: 5, windowMs: MINUTE, failClosed: true }]);
+    const blocked = await checkRateLimits([
+      { key: 'login:ip:1.2.3.4', limit: 5, windowMs: MINUTE, failClosed: true },
+    ]);
     expect(blocked?.allowed).toBe(false);
     expect(blocked!.resetAt.getTime()).toBeGreaterThan(Date.now());
   });

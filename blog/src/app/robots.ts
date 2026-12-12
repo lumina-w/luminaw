@@ -12,7 +12,10 @@ const PRIVATE_PATHS = ['/admin', '/me', '/write', '/notifications', '/auth/', '/
 // Los crawlers de IA tienen su propio grupo (ver `AI_CRAWLERS`): el contenido
 // público se puede leer y citar; lo privado, no.
 export default function robots(): MetadataRoute.Robots {
-  const disallow = ['/api/', ...LOCALES.flatMap((locale) => PRIVATE_PATHS.map((path) => toPublicPath(path, locale)))];
+  const disallow = [
+    '/api/',
+    ...LOCALES.flatMap((locale) => PRIVATE_PATHS.map((path) => toPublicPath(path, locale))),
+  ];
   return {
     rules: buildRobotsRules(disallow),
     sitemap: `${SITE_URL}/sitemap.xml`,

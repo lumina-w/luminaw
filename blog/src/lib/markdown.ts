@@ -42,7 +42,11 @@ export function extractToc(markdown: string): TocItem[] {
     const base = headingId(text);
     const count = used.get(base) ?? 0;
     used.set(base, count + 1);
-    items.push({ id: count ? `${base}-${count + 1}` : base, text, level: match[1].length as 2 | 3 });
+    items.push({
+      id: count ? `${base}-${count + 1}` : base,
+      text,
+      level: match[1].length as 2 | 3,
+    });
   }
   return items;
 }

@@ -7,7 +7,11 @@ import { requireUser } from '@/lib/session';
 
 export async function generateMetadata(): Promise<Metadata> {
   const { t, locale } = await getT();
-  return { title: t.editor.meta.writeTitle, robots: { index: false }, ...localizedMetadata(locale, '/write') };
+  return {
+    title: t.editor.meta.writeTitle,
+    robots: { index: false },
+    ...localizedMetadata(locale, '/write'),
+  };
 }
 
 export default async function WritePage() {

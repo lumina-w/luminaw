@@ -17,12 +17,28 @@ type Params = { params: Promise<{ id: string }> };
 async function findEditable(id: string) {
   const row = await db.post.findUnique({
     where: { id },
-    select: { id: true, authorId: true, status: true, slug: true, lang: true, publishedAt: true, translationOfId: true },
+    select: {
+      id: true,
+      authorId: true,
+      status: true,
+      slug: true,
+      lang: true,
+      publishedAt: true,
+      translationOfId: true,
+    },
   });
   if (!row?.translationOfId) return row;
   return db.post.findUnique({
     where: { id: row.translationOfId },
-    select: { id: true, authorId: true, status: true, slug: true, lang: true, publishedAt: true, translationOfId: true },
+    select: {
+      id: true,
+      authorId: true,
+      status: true,
+      slug: true,
+      lang: true,
+      publishedAt: true,
+      translationOfId: true,
+    },
   });
 }
 

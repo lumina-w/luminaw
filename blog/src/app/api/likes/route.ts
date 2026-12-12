@@ -22,13 +22,22 @@ export async function POST(request: NextRequest) {
   if (typeof requestedId !== 'string') return jsonError(t.post.errors.missingPost, 400);
   const post = await db.post.findUnique({
     where: { id: requestedId },
-    select: { id: true, translationOfId: true, slug: true, title: true, authorId: true, status: true },
+    select: {
+      id: true,
+      translationOfId: true,
+      slug: true,
+      title: true,
+      authorId: true,
+      status: true,
+    },
   });
   if (!post || post.status !== 'published') return jsonError(t.post.errors.postNotFound, 404);
   // Los likes viven en el post original, se pida la versión que se pida.
   const postId = interactionId(post);
 
-  const existing = await db.like.findUnique({ where: { userId_postId: { userId: user.id, postId } } });
+  const existing = await db.like.findUnique({
+    where: { userId_postId: { userId: user.id, postId } },
+  });
   if (existing) return NextResponse.json({ ok: true });
 
   const like = await db.like.create({ data: { userId: user.id, postId } });
@@ -55,7 +64,10 @@ export async function DELETE(request: NextRequest) {
   const { t } = await getT();
   const { postId: requestedId } = await readJson<{ postId: string }>(request);
   if (typeof requestedId !== 'string') return jsonError(t.post.errors.missingPost, 400);
-  const post = await db.post.findUnique({ where: { id: requestedId }, select: { id: true, translationOfId: true } });
+  const post = await db.post.findUnique({
+    where: { id: requestedId },
+    select: { id: true, translationOfId: true },
+  });
   const postId = post ? interactionId(post) : requestedId;
   await db.like.deleteMany({ where: { userId: user.id, postId } });
   return NextResponse.json({ ok: true });

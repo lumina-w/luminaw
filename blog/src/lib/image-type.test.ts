@@ -23,7 +23,9 @@ describe('detectImageType', () => {
   });
 
   it('rechaza RIFF que no es WebP y archivos demasiado cortos', () => {
-    expect(detectImageType(pad([0x52, 0x49, 0x46, 0x46, 0, 0, 0, 0, 0x57, 0x41, 0x56, 0x45]))).toBeNull();
+    expect(
+      detectImageType(pad([0x52, 0x49, 0x46, 0x46, 0, 0, 0, 0, 0x57, 0x41, 0x56, 0x45])),
+    ).toBeNull();
     expect(detectImageType(new Uint8Array([0xff, 0xd8, 0xff]))).toBeNull();
     expect(detectImageType(new Uint8Array())).toBeNull();
   });
@@ -39,6 +41,7 @@ describe('parseImageKind y límites', () => {
   });
 
   it('los límites caben en el cuerpo máximo de una función de Vercel (4,5 MB)', () => {
-    for (const bytes of Object.values(MAX_IMAGE_BYTES)) expect(bytes).toBeLessThan(4.5 * 1024 * 1024);
+    for (const bytes of Object.values(MAX_IMAGE_BYTES))
+      expect(bytes).toBeLessThan(4.5 * 1024 * 1024);
   });
 });

@@ -15,7 +15,11 @@ type OptimizedImage = { bytes: Uint8Array; type: ImageType };
  * orientación EXIF, limita sus dimensiones y las guarda como WebP. Los GIF
  * se preservan porque convertirlos puede eliminar su animación.
  */
-export async function optimizeImage(bytes: Uint8Array, type: ImageType, kind: ImageKind): Promise<OptimizedImage> {
+export async function optimizeImage(
+  bytes: Uint8Array,
+  type: ImageType,
+  kind: ImageKind,
+): Promise<OptimizedImage> {
   if (type === 'gif') return { bytes, type };
 
   const output = await sharp(bytes, { limitInputPixels: 40_000_000 })

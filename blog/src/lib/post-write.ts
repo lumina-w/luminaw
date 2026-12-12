@@ -48,7 +48,9 @@ export async function updatePost(
   const now = new Date();
   const status = statusFor(action);
   // El slug se congela una vez publicado para no romper links compartidos.
-  const slug = existing.publishedAt ? existing.slug : await uniqueSlug(input.title, input.lang, existing.id);
+  const slug = existing.publishedAt
+    ? existing.slug
+    : await uniqueSlug(input.title, input.lang, existing.id);
   const post = await db.post.update({
     where: { id: existing.id },
     data: {

@@ -25,7 +25,9 @@ function pageEntries(
   locales: readonly Locale[] = LOCALES,
   lastModified: (locale: Locale) => Date | undefined = () => undefined,
 ): MetadataRoute.Sitemap {
-  const languages: Record<string, string> = Object.fromEntries(locales.map((l) => [l, absoluteUrl(internalPath, l)]));
+  const languages: Record<string, string> = Object.fromEntries(
+    locales.map((l) => [l, absoluteUrl(internalPath, l)]),
+  );
   if (locales.length > 1) languages['x-default'] = absoluteUrl(internalPath, 'es');
   return locales.map((l) => {
     const modified = lastModified(l);
@@ -42,7 +44,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [posts, authors] = await Promise.all([
     db.post.findMany({
       where: publishedWhere,
-      select: { id: true, lang: true, slug: true, category: true, updatedAt: true, translationOfId: true },
+      select: {
+        id: true,
+        lang: true,
+        slug: true,
+        category: true,
+        updatedAt: true,
+        translationOfId: true,
+      },
     }),
     db.user.findMany({
       where: { posts: { some: publishedWhere } },
@@ -70,7 +79,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         .map((v) => [v.lang, absoluteUrl(`/posts/${v.slug}`, v.lang as Locale)]),
     );
     const es = group.find((v) => v.lang === 'es');
-    if (Object.keys(languages).length > 1 && es) languages['x-default'] = absoluteUrl(`/posts/${es.slug}`, 'es');
+    if (Object.keys(languages).length > 1 && es)
+      languages['x-default'] = absoluteUrl(`/posts/${es.slug}`, 'es');
     const entry: Entry = {
       url: absoluteUrl(`/posts/${post.slug}`, post.lang as Locale),
       lastModified: post.updatedAt,
@@ -82,20 +92,36 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   // Última edición de los posts de cada idioma (y categoría): es lo que cambia en el listado.
   const newest = (lang: Locale, category?: string) =>
-    latestDate(posts.filter((p) => p.lang === lang && (!category || p.category === category)).map((p) => p.updatedAt));
+    latestDate(
+      posts
+        .filter((p) => p.lang === lang && (!category || p.category === category))
+        .map((p) => p.updatedAt),
+    );
 
   const authorEntries: MetadataRoute.Sitemap = authors.flatMap((a) => {
     const locales = LOCALES.filter((l) => a.posts.some((p) => p.lang === l));
-    return pageEntries(`/profile/${a.username}`, { changeFrequency: 'monthly', priority: 0.4 }, locales, () => a.updatedAt);
+    return pageEntries(
+      `/profile/${a.username}`,
+      { changeFrequency: 'monthly', priority: 0.4 },
+      locales,
+      () => a.updatedAt,
+    );
   });
 
   return [
     ...pageEntries('/', { changeFrequency: 'weekly', priority: 1 }, LOCALES, (l) => newest(l)),
     ...CATEGORIES.flatMap((c) =>
-      pageEntries(`/category/${c.slug}`, { changeFrequency: 'weekly', priority: 0.6 }, LOCALES, (l) => newest(l, c.id)),
+      pageEntries(
+        `/category/${c.slug}`,
+        { changeFrequency: 'weekly', priority: 0.6 },
+        LOCALES,
+        (l) => newest(l, c.id),
+      ),
     ),
     ...pageEntries('/products', { changeFrequency: 'monthly', priority: 0.5 }),
-    ...['/privacy', '/terms'].flatMap((path) => pageEntries(path, { changeFrequency: 'yearly', priority: 0.2 })),
+    ...['/privacy', '/terms'].flatMap((path) =>
+      pageEntries(path, { changeFrequency: 'yearly', priority: 0.2 }),
+    ),
     ...postEntries,
     ...authorEntries,
   ];

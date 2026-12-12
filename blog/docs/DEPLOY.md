@@ -4,7 +4,7 @@
 
 El blog se despliega en [Vercel](https://vercel.com), con la base en Supabase y
 el correo en Brevo. Las reglas que debe respetar un agente (rama de cada
-entorno, proceso de PR) están en la sección *Git* de [`CLAUDE.md`](/CLAUDE.md#git).
+entorno, proceso de PR) están en la sección _Git_ de [`CLAUDE.md`](/CLAUDE.md#git).
 
 ## Ramas y entornos
 

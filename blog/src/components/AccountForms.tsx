@@ -3,7 +3,11 @@
 import { signOut } from 'next-auth/react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
-import { changePasswordAction, sendPasswordCodeAction, updateProfileAction } from '@/app/me/actions';
+import {
+  changePasswordAction,
+  sendPasswordCodeAction,
+  updateProfileAction,
+} from '@/app/me/actions';
 import { LOCALES, LOCALE_LABEL, type Locale } from '@/i18n/config';
 import { useLocalizePath, useT } from '@/i18n/client';
 import { useToast } from '@/components/article/Toast';
@@ -37,7 +41,12 @@ export function ProfileForm({ profile }: { profile: Profile }) {
 
   const snapshot = useCallback(() => {
     if (!formRef.current) return '';
-    return JSON.stringify([...new FormData(formRef.current).entries()].map(([k, v]) => [k, typeof v === 'string' ? v : '']));
+    return JSON.stringify(
+      [...new FormData(formRef.current).entries()].map(([k, v]) => [
+        k,
+        typeof v === 'string' ? v : '',
+      ]),
+    );
   }, []);
   const recompute = useCallback(() => {
     if (baseline.current !== null) setDirty(snapshot() !== baseline.current);
@@ -80,7 +89,14 @@ export function ProfileForm({ profile }: { profile: Profile }) {
         <label className="field__label" htmlFor="name">
           {t.name}
         </label>
-        <input id="name" name="name" className="input" defaultValue={profile.name} required maxLength={80} />
+        <input
+          id="name"
+          name="name"
+          className="input"
+          defaultValue={profile.name}
+          required
+          maxLength={80}
+        />
       </div>
       <div className="field">
         <label className="field__label" htmlFor="username">
@@ -112,7 +128,14 @@ export function ProfileForm({ profile }: { profile: Profile }) {
         <label className="field__label" htmlFor="bio">
           {t.bio}
         </label>
-        <textarea id="bio" name="bio" className="input" rows={4} defaultValue={profile.bio ?? ''} maxLength={600} />
+        <textarea
+          id="bio"
+          name="bio"
+          className="input"
+          rows={4}
+          defaultValue={profile.bio ?? ''}
+          maxLength={600}
+        />
       </div>
       <div className="field">
         <span className="field__label">{t.photo}</span>

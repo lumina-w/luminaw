@@ -10,10 +10,19 @@ import { peekToken } from '@/lib/tokens';
 
 export async function generateMetadata(): Promise<Metadata> {
   const { t, locale } = await getT();
-  return { title: t.auth.meta.reset.title, description: t.auth.meta.reset.description, robots: { index: false }, ...localizedMetadata(locale, '/auth/reset') };
+  return {
+    title: t.auth.meta.reset.title,
+    description: t.auth.meta.reset.description,
+    robots: { index: false },
+    ...localizedMetadata(locale, '/auth/reset'),
+  };
 }
 
-export default async function ResetPage({ searchParams }: { searchParams: Promise<{ token?: string }> }) {
+export default async function ResetPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ token?: string }>;
+}) {
   const { t } = await getT();
   const a = t.auth;
   const token = (await searchParams).token ?? '';

@@ -64,7 +64,11 @@ export const LIMITS = {
  * contra `NOW() AT TIME ZONE 'UTC'` porque las columnas son `timestamp` sin
  * zona y Prisma las guarda en UTC.
  */
-export async function consumeRateLimit(key: string, limit: number, windowMs: number): Promise<RateLimitResult> {
+export async function consumeRateLimit(
+  key: string,
+  limit: number,
+  windowMs: number,
+): Promise<RateLimitResult> {
   const windowSeconds = windowMs / 1000;
   const rows = await db.$queryRaw<{ count: number; resetAt: Date }[]>`
     INSERT INTO "RateLimit" ("key", "count", "resetAt", "updatedAt")
@@ -108,7 +112,11 @@ export async function checkRateLimits(rules: RateLimitRule[]): Promise<RateLimit
     } catch (error) {
       console.error('[rate-limit] no se pudo consultar el límite', error);
       if (rule.failClosed) {
-        return { allowed: false, remaining: 0, resetAt: new Date(Date.now() + FAIL_CLOSED_RETRY_MS) };
+        return {
+          allowed: false,
+          remaining: 0,
+          resetAt: new Date(Date.now() + FAIL_CLOSED_RETRY_MS),
+        };
       }
       return null;
     }
@@ -119,7 +127,8 @@ export async function checkRateLimits(rules: RateLimitRule[]): Promise<RateLimit
 type HeaderBag = Headers | Record<string, string | string[] | undefined>;
 
 function readHeader(headers: HeaderBag, name: string): string | undefined {
-  if (typeof (headers as Headers).get === 'function') return (headers as Headers).get(name) ?? undefined;
+  if (typeof (headers as Headers).get === 'function')
+    return (headers as Headers).get(name) ?? undefined;
   const value = (headers as Record<string, string | string[] | undefined>)[name];
   return Array.isArray(value) ? value[0] : value;
 }
@@ -175,13 +184,28 @@ export function rulesFor(
   const rules: RateLimitRule[] = [];
   const failClosed = spec.failClosed ? { failClosed: true } : {};
   if (spec.perIp && ids.ip) {
-    rules.push({ key: `${action}:ip:${ids.ip}`, limit: spec.perIp[0], windowMs: spec.perIp[1], ...failClosed });
+    rules.push({
+      key: `${action}:ip:${ids.ip}`,
+      limit: spec.perIp[0],
+      windowMs: spec.perIp[1],
+      ...failClosed,
+    });
   }
   if (spec.perEmail && ids.email) {
-    rules.push({ key: `${action}:email:${ids.email}`, limit: spec.perEmail[0], windowMs: spec.perEmail[1], ...failClosed });
+    rules.push({
+      key: `${action}:email:${ids.email}`,
+      limit: spec.perEmail[0],
+      windowMs: spec.perEmail[1],
+      ...failClosed,
+    });
   }
   if (spec.perUser && ids.userId) {
-    rules.push({ key: `${action}:user:${ids.userId}`, limit: spec.perUser[0], windowMs: spec.perUser[1], ...failClosed });
+    rules.push({
+      key: `${action}:user:${ids.userId}`,
+      limit: spec.perUser[0],
+      windowMs: spec.perUser[1],
+      ...failClosed,
+    });
   }
   return rules;
 }

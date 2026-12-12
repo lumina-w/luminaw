@@ -28,9 +28,15 @@ export function pickLocale(header: string | null | undefined): Locale {
     .map((part, index) => {
       const [tag, ...params] = part.trim().split(';');
       const q = Number(params.find((p) => p.trim().startsWith('q='))?.split('=')[1] ?? 1);
-      return { primary: tag.trim().toLowerCase().split('-')[0], q: Number.isFinite(q) ? q : 0, index };
+      return {
+        primary: tag.trim().toLowerCase().split('-')[0],
+        q: Number.isFinite(q) ? q : 0,
+        index,
+      };
     })
     .filter((item) => item.q > 0)
     .sort((a, b) => b.q - a.q || a.index - b.index);
-  return ranked.find((item) => isLocale(item.primary))?.primary as Locale | undefined ?? DEFAULT_LOCALE;
+  return (
+    (ranked.find((item) => isLocale(item.primary))?.primary as Locale | undefined) ?? DEFAULT_LOCALE
+  );
 }

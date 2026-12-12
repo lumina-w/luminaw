@@ -9,7 +9,8 @@ describe('parsePage', () => {
   });
 
   it('cae a 1 con valores no válidos', () => {
-    for (const value of [undefined, '', '0', '-2', '1.5', 'abc', 'NaN']) expect(parsePage(value)).toBe(1);
+    for (const value of [undefined, '', '0', '-2', '1.5', 'abc', 'NaN'])
+      expect(parsePage(value)).toBe(1);
   });
 
   it('acota páginas absurdas', () => {
@@ -19,11 +20,23 @@ describe('parsePage', () => {
 
 describe('paginate', () => {
   it('calcula páginas y offset', () => {
-    expect(paginate(25, 2, 12)).toEqual({ page: 2, totalPages: 3, skip: 12, take: 12, outOfRange: false });
+    expect(paginate(25, 2, 12)).toEqual({
+      page: 2,
+      totalPages: 3,
+      skip: 12,
+      take: 12,
+      outOfRange: false,
+    });
   });
 
   it('una lista vacía tiene una página', () => {
-    expect(paginate(0, 1, 12)).toEqual({ page: 1, totalPages: 1, skip: 0, take: 12, outOfRange: false });
+    expect(paginate(0, 1, 12)).toEqual({
+      page: 1,
+      totalPages: 1,
+      skip: 0,
+      take: 12,
+      outOfRange: false,
+    });
   });
 
   it('el total exacto no crea una página de más', () => {

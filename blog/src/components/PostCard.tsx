@@ -8,7 +8,13 @@ import Link, { useLocalizedRouter, useT } from '@/i18n/client';
 import { getCategory } from '@/lib/categories';
 import type { PostSummary } from '@/lib/posts';
 
-export function PostCard({ post, size = 'default' }: { post: PostSummary; size?: 'default' | 'lg' }) {
+export function PostCard({
+  post,
+  size = 'default',
+}: {
+  post: PostSummary;
+  size?: 'default' | 'lg';
+}) {
   const router = useLocalizedRouter();
   const t = useT().home.card;
   const { bookmarks, toggleBookmark } = useViewer();
@@ -17,7 +23,10 @@ export function PostCard({ post, size = 'default' }: { post: PostSummary; size?:
   const categoryHref = `/category/${getCategory(post.category)?.slug ?? 'ai'}`;
 
   return (
-    <article className={`post-card ${size === 'lg' ? 'post-card--lg' : ''}`} onClick={() => router.push(href)}>
+    <article
+      className={`post-card ${size === 'lg' ? 'post-card--lg' : ''}`}
+      onClick={() => router.push(href)}
+    >
       <div className="post-card__cover">
         <CoverArt cover={post.coverArt} image={post.cover} />
       </div>
