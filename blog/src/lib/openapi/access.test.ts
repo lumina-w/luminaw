@@ -74,7 +74,7 @@ describe('API reference access', () => {
     getCurrentUser.mockResolvedValue(user(true));
     for (const file of [
       'package.json',
-      '../../package.json',
+      '../../package.json', // allow-parent-path: test input
       'index.html',
       'toString',
       '__proto__',

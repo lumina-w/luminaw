@@ -15,7 +15,7 @@ describe('githubProfileUrl', () => {
       'a-',
       'a/b',
       'a b',
-      '../x',
+      '../x', // allow-parent-path: test input
       'a'.repeat(40),
       42,
       undefined,
