@@ -8,6 +8,7 @@ Internal, commercial, and product-level documentation for TerraCore, moved here 
 - `business-model-*.md` and `brand-*.md` are protected: do not edit them automatically.
 - TerraCore's pending work lives in each TerraCore repository's `api/docs/roadmap.md`, not here.
 - `COORDINACION-REMEDIACION-*.md` are closed historical remediation records.
+- `security-audit-module-1-2026-11-25.md` is the module 1 security audit of the app (backend and front), written on 2026-11-25 in `terracore-back` and moved here; every finding in it is marked fixed.
 
 ## Daily docs sync
 
