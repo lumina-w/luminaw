@@ -95,15 +95,25 @@ def _alert_fields(kind, item):
 
 
 def sync_repository(client, data, now):
-    repo, _ = Repository.objects.update_or_create(
-        full_name=data["full_name"],
-        defaults={
-            "html_url": data["html_url"],
-            "default_branch": data.get("default_branch") or "main",
-            "private": data.get("private", True),
-            "archived": data.get("archived", False),
-        },
-    )
+    fields = {
+        "full_name": data["full_name"],
+        "github_id": data.get("id"),
+        "html_url": data["html_url"],
+        "default_branch": data.get("default_branch") or "main",
+        "private": data.get("private", True),
+        "archived": data.get("archived", False),
+    }
+    # A renamed repository keeps its id, so it keeps its row, product and
+    # history instead of leaving a stale row under the old name.
+    repo = (Repository.objects.filter(github_id=data["id"]).first() if data.get("id") else None) or Repository.objects.filter(
+        full_name=data["full_name"]
+    ).first()
+    if repo is None:
+        repo = Repository.objects.create(**fields)
+    else:
+        for field, value in fields.items():
+            setattr(repo, field, value)
+        repo.save(update_fields=list(fields))
     name = repo.full_name
     pulls = client.open_pulls(name)
     with transaction.atomic():
