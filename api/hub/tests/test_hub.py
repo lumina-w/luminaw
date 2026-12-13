@@ -382,3 +382,17 @@ class AgentCenterAPITests(APITestCaseBase):
             self.assertEqual(self.client.get(url).status_code, 403, url)
         self._make_user("viewer-center", "os-read-only")
         self.assertEqual(self.client.get("/api/v1/hub/alerts/").status_code, 200)
+
+
+class FollowRenameMigrationTests(TestCase):
+    def test_the_luminaw_rename_moves_the_old_row(self):
+        from importlib import import_module
+
+        from django.apps import apps
+
+        migration = import_module("hub.migrations.0005_follow_luminaw_rename")
+        product = Product.objects.create(name="Lumina OS", slug="lumina-os", description="x")
+        Repository.objects.create(full_name="lumina-w/luminaw-os-back", html_url="https://github.com/lumina-w/luminaw-os-back", product=product)
+        migration.follow_renames(apps, None)
+        repo = Repository.objects.get()
+        self.assertEqual((repo.full_name, repo.html_url, repo.product), ("lumina-w/luminaw", "https://github.com/lumina-w/luminaw", product))
