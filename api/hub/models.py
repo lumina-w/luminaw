@@ -80,6 +80,8 @@ class Repository(models.Model):
         PENDING = "pending", "Running"
         UNKNOWN = "unknown", "Unknown"
 
+    # GitHub's numeric id survives a rename or a transfer, the full name does not.
+    github_id = models.BigIntegerField(null=True, blank=True, unique=True)
     full_name = models.CharField(max_length=140, unique=True)
     html_url = models.URLField(max_length=300)
     default_branch = models.CharField(max_length=100, default="main")
