@@ -52,6 +52,7 @@ class FakeGitHub:
     def repositories(self):
         return [
             {
+                "id": 101,
                 "full_name": "lumina-w/okroot-back",
                 "html_url": "https://github.com/lumina-w/okroot-back",
                 "default_branch": "dev",
@@ -164,6 +165,20 @@ class SyncTests(TestCase):
         integration = Integration.objects.get(kind=Integration.Kind.GITHUB)
         self.assertEqual((integration.health, integration.rate_limit_remaining), ("ok", 4990))
         self.assertTrue(integration.activity.filter(action="sync", ok=True).exists())
+
+    def test_a_repository_stored_before_ids_learns_its_id_by_name(self):
+        product = Product.objects.create(name="OKroot", slug="okroot", description="x")
+        Repository.objects.create(full_name="lumina-w/okroot-back", html_url="https://github.com/lumina-w/okroot-back", product=product)
+        sync.sync_github(client_factory=FakeGitHub)
+        repo = Repository.objects.get()
+        self.assertEqual((repo.github_id, repo.product), (101, product))
+
+    def test_a_repository_renamed_on_github_is_followed_by_id(self):
+        product = Product.objects.create(name="OKroot", slug="okroot", description="x")
+        Repository.objects.create(github_id=101, full_name="lumina-w/okroot-old", html_url="https://github.com/lumina-w/okroot-old", product=product)
+        sync.sync_github(client_factory=FakeGitHub)
+        repo = Repository.objects.get()
+        self.assertEqual((repo.full_name, repo.html_url, repo.product), ("lumina-w/okroot-back", "https://github.com/lumina-w/okroot-back", product))
 
     @override_settings(GITHUB_APP_ID="")
     def test_unconfigured_github_is_reported_not_raised(self):
