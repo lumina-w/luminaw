@@ -243,3 +243,41 @@ class WhatsAppMessage(models.Model):
 
     def __str__(self):
         return f"{self.direction} {self.contact_id}"
+
+
+class CompanyConnection(models.Model):
+    """The Owner's designated business resource for one provider in the pilot."""
+
+    class Provider(models.TextChoices):
+        GMAIL = "gmail", "Gmail"
+        DRIVE = "drive", "Google Drive"
+
+    class Status(models.TextChoices):
+        AUTHORIZATION_REQUIRED = "authorization_required", "Authorization required"
+        PAUSED = "paused", "Paused"
+
+    provider = models.CharField(max_length=5, choices=Provider.choices, unique=True)
+    account_email = models.EmailField()
+    drive_folder_id = models.CharField(max_length=128, blank=True)
+    paused = models.BooleanField(default=False)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ["provider"]
+        constraints = [
+            models.CheckConstraint(
+                condition=(
+                    Q(provider="gmail", drive_folder_id="")
+                    | (Q(provider="drive") & ~Q(drive_folder_id=""))
+                ),
+                name="commercial_company_connection_provider_resource",
+            ),
+        ]
+
+    @property
+    def status(self):
+        return self.Status.PAUSED if self.paused else self.Status.AUTHORIZATION_REQUIRED
+
+    def __str__(self):
+        return self.get_provider_display()

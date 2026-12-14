@@ -39,6 +39,7 @@ from api.orchestration import approve_plan, briefings, compose_briefing, knowled
 from api.office import agent_messages, company_settings, executive_summary, office_floor, office_overview, roles_matrix
 from api.whatsapp import conversation_messages, conversation_takeover, conversations
 from api.commercial import ContractViewSet, DemoViewSet, ProposalTemplateViewSet, ProposalViewSet, commercial_summary, draft_proposal
+from api.company_connections import CompanyConnectionViewSet
 from api.projects import (
     ClientProjectViewSet,
     DeliverableViewSet,
@@ -126,6 +127,7 @@ router.register("commercial/templates", ProposalTemplateViewSet, basename="api-c
 router.register("commercial/proposals", ProposalViewSet, basename="api-commercial-proposal")
 router.register("commercial/contracts", ContractViewSet, basename="api-commercial-contract")
 router.register("commercial/demos", DemoViewSet, basename="api-commercial-demo")
+router.register("commercial/company-connections", CompanyConnectionViewSet, basename="api-company-connection")
 router.register("projects", ClientProjectViewSet, basename="api-project")
 router.register("project-members", MemberViewSet, basename="api-project-member")
 router.register("project-stories", StoryViewSet, basename="api-project-story")

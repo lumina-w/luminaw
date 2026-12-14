@@ -1560,6 +1560,100 @@ paths:
       responses:
         '204':
           description: No response body
+  /api/v1/commercial/company-connections/:
+    get:
+      operationId: commercial_company_connections_list
+      description: Configure a shared business source before authorizing access to
+        its data.
+      tags:
+      - commercial
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/CompanyConnection'
+          description: ''
+    post:
+      operationId: commercial_company_connections_create
+      description: Configure a shared business source before authorizing access to
+        its data.
+      tags:
+      - commercial
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CompanyConnection'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CompanyConnection'
+          description: ''
+  /api/v1/commercial/company-connections/{id}/:
+    get:
+      operationId: commercial_company_connections_retrieve
+      description: Configure a shared business source before authorizing access to
+        its data.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this company connection.
+        required: true
+      tags:
+      - commercial
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CompanyConnection'
+          description: ''
+    patch:
+      operationId: commercial_company_connections_partial_update
+      description: Configure a shared business source before authorizing access to
+        its data.
+      parameters:
+      - in: header
+        name: X-Base-Version
+        schema:
+          type: string
+        description: The last observed updated_at value.
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this company connection.
+        required: true
+      tags:
+      - commercial
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedCompanyConnectionPatch'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CompanyConnection'
+          description: ''
   /api/v1/commercial/contracts/:
     get:
       operationId: commercial_contracts_list
@@ -19441,6 +19535,62 @@ components:
           readOnly: true
       required:
       - updated_at
+    CompanyConnection:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        provider:
+          $ref: '#/components/schemas/CompanyConnectionProviderEnum'
+        account_email:
+          type: string
+          format: email
+          maxLength: 254
+        drive_folder_id:
+          oneOf:
+          - type: string
+            maxLength: 128
+            pattern: ^[A-Za-z0-9_-]+$
+          - type: string
+            maxLength: 0
+        paused:
+          type: boolean
+        status:
+          allOf:
+          - $ref: '#/components/schemas/CompanyConnectionStatusEnum'
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - account_email
+      - created_at
+      - id
+      - provider
+      - status
+      - updated_at
+    CompanyConnectionProviderEnum:
+      enum:
+      - gmail
+      - drive
+      type: string
+      description: |-
+        * `gmail` - Gmail
+        * `drive` - Google Drive
+    CompanyConnectionStatusEnum:
+      enum:
+      - authorization_required
+      - paused
+      type: string
+      description: |-
+        * `authorization_required` - Authorization required
+        * `paused` - Paused
     Complete:
       type: object
       properties:
@@ -23399,6 +23549,37 @@ components:
           nullable: true
           description: Monthly AI spend of every agent together; an alert opens at
             80%.
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+    PatchedCompanyConnectionPatch:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        account_email:
+          type: string
+          format: email
+          maxLength: 254
+        drive_folder_id:
+          oneOf:
+          - type: string
+            maxLength: 128
+            pattern: ^[A-Za-z0-9_-]+$
+          - type: string
+            maxLength: 0
+        paused:
+          type: boolean
+        status:
+          allOf:
+          - $ref: '#/components/schemas/CompanyConnectionStatusEnum'
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
         updated_at:
           type: string
           format: date-time
