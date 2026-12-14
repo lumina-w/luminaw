@@ -21772,12 +21772,15 @@ components:
       properties:
         gmail_status:
           type: string
+        meta_status:
+          $ref: '#/components/schemas/MetaStatusEnum'
         rows:
           type: array
           items:
             $ref: '#/components/schemas/InboxRow'
       required:
       - gmail_status
+      - meta_status
       - rows
     InboxRow:
       type: object
@@ -21825,6 +21828,9 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/Sender'
+        ad_id:
+          type: string
+          default: ''
       required:
       - at
       - channel
@@ -22797,6 +22803,14 @@ components:
           description: The customer's answer, recorded by the team.
       required:
       - body
+    MetaStatusEnum:
+      enum:
+      - configured
+      - disabled
+      type: string
+      description: |-
+        * `configured` - configured
+        * `disabled` - disabled
     MethodEnum:
       enum:
       - email

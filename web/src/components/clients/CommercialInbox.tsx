@@ -14,7 +14,7 @@ import {
 import { useLanguage } from '@/contexts/LanguageContext';
 import { ApiError, requestNow } from '@/lib/api';
 
-type Channel = 'web' | 'gmail' | 'whatsapp';
+type Channel = 'web' | 'gmail' | 'whatsapp' | 'meta';
 
 type Choice = { id: number; title: string };
 type Sender = { email: string; name: string; leads: Choice[] };
@@ -34,16 +34,18 @@ type InboxRow = {
   owner: string;
   next_action: string;
   senders: Sender[];
+  ad_id?: string;
 };
 
 type InboxData = {
   gmail_status: 'unregistered' | 'authorization_required' | 'connected' | 'paused' | 'error';
+  meta_status: 'configured' | 'disabled';
   rows: InboxRow[];
 };
 type Interest = { id: number; name: string; state: string };
 type Message = { id: number; direction: 'inbound' | 'outbound'; created_at: string; text: string };
 const endpoint = '/api/v1/commercial/inbox/';
-const channels = ['web', 'gmail', 'whatsapp'] as const;
+const channels = ['web', 'gmail', 'whatsapp', 'meta'] as const;
 
 export function CommercialInboxButton({
   leads,
@@ -139,8 +141,11 @@ function Inbox({
         <Text role="status">{copy.loading}</Text>
       ) : (
         <>
-          {filter !== 'web' && filter !== 'whatsapp' && data.gmail_status !== 'connected' && (
+          {(filter === 'all' || filter === 'gmail') && data.gmail_status !== 'connected' && (
             <Text tone="secondary">Gmail · {t.companyConnections.status[data.gmail_status]}</Text>
+          )}
+          {(filter === 'all' || filter === 'meta') && data.meta_status === 'disabled' && (
+            <Text tone="secondary">Meta Lead Ads · {copy.disabled}</Text>
           )}
           {rows.length === 0 && <Text>{copy.empty}</Text>}
           {rows.map((row) => (
@@ -154,7 +159,8 @@ function Inbox({
                 {row.title || t.clientSources.noSubject}
               </Heading>
               <Text tone="secondary">
-                {[format.format(new Date(row.at)), row.contact, row.interest, row.owner]
+                [format.format(new Date(row.at)), row.contact, row.interest, row.owner,
+                  row.ad_id ? `${copy.adReference} ${row.ad_id}` : '']
                   .filter(Boolean)
                   .join(' · ')}
               </Text>

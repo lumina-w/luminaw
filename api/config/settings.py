@@ -64,6 +64,13 @@ COMPANY_GOOGLE_CLIENTS = json.loads(os.environ.get("COMPANY_GOOGLE_CLIENTS", "{}
 COMPANY_GOOGLE_REDIRECT_URI = os.environ.get("COMPANY_GOOGLE_REDIRECT_URI", "")
 COMPANY_GOOGLE_GRANTS_DIR = os.environ.get("COMPANY_GOOGLE_GRANTS_DIR", "")
 
+META_LEAD_ADS_APP_SECRET = os.environ.get("META_LEAD_ADS_APP_SECRET", "").strip()
+META_LEAD_ADS_VERIFY_TOKEN = os.environ.get("META_LEAD_ADS_VERIFY_TOKEN", "").strip()
+META_LEAD_ADS_PAGE_ID = os.environ.get("META_LEAD_ADS_PAGE_ID", "").strip()
+META_LEAD_ADS_ACCESS_TOKEN = os.environ.get("META_LEAD_ADS_ACCESS_TOKEN", "").strip()
+META_LEAD_ADS_FORMS = json.loads(os.environ.get("META_LEAD_ADS_FORMS", "{}"))
+META_GRAPH_API_VERSION = os.environ.get("META_GRAPH_API_VERSION", "v27.0").strip()
+
 AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"},
     {"NAME": "django.contrib.auth.password_validation.MinimumLengthValidator", "OPTIONS": {"min_length": 12}},

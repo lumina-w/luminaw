@@ -9,7 +9,8 @@ from django.db.models import F, Max
 from django.db.models.functions import Lower
 
 from commercial.client_sources import available, gmail_record
-from commercial.models import CompanyConnection, GmailLeadSource, WhatsAppContact
+from commercial.meta_leads import configured as meta_leads_configured
+from commercial.models import CompanyConnection, GmailLeadSource, MetaLeadSource, WhatsAppContact
 from commercial.services import follow_up_ref
 from os_ui.models import Lead, Opportunity
 from work.models import Task
@@ -59,6 +60,17 @@ def whatsapp_rows():
             "id": str(contact.pk), "channel": "whatsapp", "title": str(contact),
             "contact": contact.company, "at": contact.last or contact.created_at, "lead_id": contact.lead_id,
             "handoff": contact.human_takeover, "opted_out": contact.opted_out_at is not None,
+        }
+
+
+def meta_rows():
+    sources = MetaLeadSource.objects.select_related("lead").order_by("-received_at", "-pk")[:LIMIT]
+    for source in sources:
+        lead = source.lead
+        yield {
+            "id": str(source.pk), "channel": "meta", "title": lead.company or lead.name,
+            "contact": lead.email, "at": source.received_at, "lead_id": lead.pk,
+            "ad_id": source.ad_id,
         }
 
 
@@ -122,9 +134,13 @@ def row_context(rows):
 
 def inbox():
     connection = CompanyConnection.objects.filter(provider=CompanyConnection.Provider.GMAIL).first()
-    rows = [*web_rows(), *whatsapp_rows()]
+    rows = [*web_rows(), *whatsapp_rows(), *meta_rows()]
     if connection and available(connection):
         rows.extend(gmail_rows(connection))
     row_context(rows)
     rows.sort(key=lambda row: (row["at"], row["channel"], row["id"]), reverse=True)
-    return {"gmail_status": connection.status if connection else "unregistered", "rows": rows}
+    return {
+        "gmail_status": connection.status if connection else "unregistered",
+        "meta_status": "configured" if meta_leads_configured() else "disabled",
+        "rows": rows,
+    }

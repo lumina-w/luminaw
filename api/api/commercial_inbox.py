@@ -45,10 +45,12 @@ class InboxRowSerializer(serializers.Serializer):
     owner = serializers.CharField(default="")
     next_action = serializers.CharField(default="")
     senders = SenderSerializer(many=True, default=list)
+    ad_id = serializers.CharField(default="")
 
 
 class InboxSerializer(serializers.Serializer):
     gmail_status = serializers.CharField()
+    meta_status = serializers.ChoiceField(choices=["configured", "disabled"])
     rows = InboxRowSerializer(many=True)
 
 

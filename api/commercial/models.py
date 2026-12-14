@@ -352,3 +352,35 @@ class GmailLeadSource(models.Model):
         constraints = [
             models.UniqueConstraint(fields=["account_email", "thread_id"], name="commercial_unique_gmail_lead_source"),
         ]
+
+
+class MetaLeadSource(models.Model):
+    """Provider identifiers and attribution retained for an imported Meta lead."""
+
+    page_id = models.CharField(max_length=64)
+    provider_lead_id = models.CharField(max_length=64)
+    form_id = models.CharField(max_length=64)
+    ad_id = models.CharField(max_length=64, blank=True)
+    lead = models.ForeignKey("os_ui.Lead", on_delete=models.CASCADE, related_name="meta_sources")
+    received_at = models.DateTimeField()
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=["page_id", "provider_lead_id"], name="commercial_unique_meta_lead_source"),
+        ]
+
+
+class MetaLeadEvent(models.Model):
+    """Minimal retryable webhook metadata; provider payloads are never retained."""
+
+    page_id = models.CharField(max_length=64)
+    provider_lead_id = models.CharField(max_length=64)
+    form_id = models.CharField(max_length=64)
+    ad_id = models.CharField(max_length=64, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    processed_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=["page_id", "provider_lead_id"], name="commercial_unique_meta_lead_event"),
+        ]

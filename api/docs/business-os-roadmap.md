@@ -174,6 +174,8 @@ Objective: run custom software projects for clients end to end, and know the com
 
 ### Stage 2.1. Complete commercial cycle
 
+**Inbound intake:** The Owner's Leads screen combines web forms, Bird WhatsApp, Gmail and Meta Lead Ads. Meta intake verifies webhook signatures, queues Page and lead identifiers for background processing, fetches approved form data through Graph API and deduplicates replays. Its credentials and form mapping remain empty by default. Pilot verification still requires Meta credentials, the HTTPS webhook subscription and a provider test lead. Google account checks from Phase 1.1 also remain pending.
+
 - Quotes and proposals (templates, versions, approval before sending), contracts with status and renewal dates, demos, conversions, renewals and upsells.
 - Commercial agent (level 1 to 2): drafts follow-ups and proposals; nothing is sent without approval.
 - Won opportunity creates a client project.
