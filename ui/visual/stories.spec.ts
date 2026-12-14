@@ -24,3 +24,15 @@ for (const theme of ['light', 'dark'] as const) {
     });
   }
 }
+
+// Forced colours (Windows high contrast) for the atoms, the states every component builds on:
+// a selected or checked state must still differ from its resting one.
+for (const { id } of stories.filter((story) => story.id.startsWith('atoms-'))) {
+  test(`${id} in forced colors`, async ({ page }) => {
+    await page.emulateMedia({ forcedColors: 'active' });
+    await page.goto(`/iframe.html?id=${id}&viewMode=story&globals=theme:light`);
+    await page.locator('#storybook-root > *').first().waitFor();
+    await page.evaluate(() => document.fonts.ready);
+    await expect(page).toHaveScreenshot(`forced-colors/${id}.png`, { fullPage: true });
+  });
+}

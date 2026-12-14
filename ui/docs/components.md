@@ -113,7 +113,12 @@ nobody has used yet is predictable. The roadmap lists the components still to al
   `onValueChange` (the native `onChange` on a form field); `open`, `defaultOpen` and
   `onOpenChange` on anything that opens.
 - A component takes `ref`, spreads the other native attributes on its one root element and
-  merges `className`.
+  merges `className`. A form control (`Input`, `Checkbox`, `Switch`, `Slider` and the rest)
+  renders a wrapper around its native control: `ref` and the native attributes reach the
+  control, which is what a form library binds to, and `className` styles the wrapper.
+- A widget with focus management is built on its Radix UI primitive: `Tooltip` on the Radix
+  tooltip and `Select` on the Radix select. Their lists and bubbles open in a portal, so no
+  scrolling container clips them.
 - `asChild` is the only way to change the element a component renders: the component puts
   its classes and props on its only child. There is no `as` prop.
 
@@ -288,11 +293,14 @@ grows vertically as text is entered. Its empty height is the responsive minimum 
 and error messages sit outside the field and do not change its size. Checkbox, radio, switch,
 choice chip and slider targets are at least 44px on desktop and 48px on mobile.
 
-`Select` is a styled list (ARIA select-only combobox), not the native picker: it opens with a fade
-and slide, rotates its caret, marks the selected option with a check, skips disabled options and
-works with arrows, Home, End, Enter, Space, Escape and Tab. `name` submits the value through a
-hidden input. Pass localized `emptyText` for when no option can be selected. When all options are
-disabled, the open menu shows that text; invalid fields show `ErrorText` below the control.
+`Select` is a styled list on the Radix select (ARIA select-only combobox), not the native
+picker: it opens in a portal as wide as the field, flips above it when there is no room below,
+rotates its caret, marks the selected option with a check and works with arrows, Home, End,
+typing, Enter, Space, Escape and Tab. A disabled option is skipped and shows its
+`disabledReason` under its label. `name` submits the value through a hidden input; `open`,
+`defaultOpen` and `onOpenChange` control the list. Pass localized `emptyText` for when no option
+can be selected. When all options are disabled, the open list shows that text; invalid fields
+show `ErrorText` below the control.
 
 Checkboxes and radios draw their own box and circle in the brand blue; the check and the dot scale
 in.
@@ -383,12 +391,15 @@ with `size="xl"` in profile editors instead of a `FileUpload`.
 
 ## Tooltip
 
-A short hint on hover and keyboard focus that fades in and out, stays while the pointer is on
-it and closes with Escape. `kind="label"` names an icon-only button for sighted users (the
-button already carries the same name, so the bubble is hidden from screen readers);
-`description` (default) adds a hint to a control that has a visible name. Never put links or
-actions inside; use a dropdown menu for those. Near a viewport edge the bubble slides inward and
-keeps 8px of margin, so it is never cut off and never widens the page, even while hidden.
+A short hint on hover and keyboard focus, on the Radix tooltip: it fades in and out, stays
+while the pointer is on it and closes with Escape. `kind="label"` names an icon-only button for
+sighted users (the button already carries the same name, so the bubble is hidden from screen
+readers); `description` (default) adds a hint to a control that has a visible name, through a
+hidden copy of the text that is always in the document, so the control is described whether
+the bubble is open or not. Never put links or actions inside; use a dropdown menu for those.
+The bubble opens in a portal, flips to the other side when there is no room and keeps 8px from
+the viewport edge. `open`, `defaultOpen` and `onOpenChange` control it; the child must take a
+`ref`, as every library control does.
 
 ## Skeleton
 

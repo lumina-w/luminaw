@@ -61,21 +61,26 @@ Done:
 - Sizes named `sm`, `md` and `lg` everywhere: `Button` (`compact` is `sm`), `Dialog`
   (`narrow` is `sm`), `Prose` (`compact` is `sm`) and `PageHeader` (`page` is `md`, `hero`
   is `lg`).
+- Atoms: every atom takes `ref` and its native attributes, `Tooltip` and `Select` run on
+  Radix primitives (with `open`, `defaultOpen` and `onOpenChange`), and every atom state stays
+  visible in forced colours.
 - Radius, typeface and weight roles (`radius-round`, `radius-compact`, `radius-mark`,
   `typeface-*`, `weight-*`): no component reads a primitive token, and the test allows none.
 
 Pending, in order:
 
-- `forced-colors: active`: only the focus outline is covered; each component whose state
-  relies on a background or a shadow gets a border or outline in system colours.
+- `forced-colors: active` for molecules, organisms and templates: the focus outline and the
+  atoms are covered (`test:visual` screenshots every atom story in forced colours); each
+  other component whose state relies on a background or a shadow gets a border or outline
+  in system colours.
 - Component API conventions (section 5), the rest of each layer. An audit on 2026-12-14
   counted 148 exported components:
   - Native element contract (`ref`, native attributes, `className` on one root): done for
-    the components listed in `tests/native-contract.test.tsx`; pending for about 4 atoms
-    (`HelperText`, `ErrorText`, `Tooltip`, `DisabledReason`) plus the form atoms' `ref`, 45
-    molecules, 44 organisms and 9 templates.
-  - Radix primitives under the widgets with focus management, today hand-built: `Select`,
-    `Dialog`, `DropdownMenu`, `DateInput`, `Tabs`, `Tooltip` and `ModuleSearch`.
+    every atom (`tests/native-contract.test.tsx`); pending for 45 molecules, 44 organisms
+    and 9 templates.
+  - Radix primitives under the widgets with focus management: `Tooltip` and `Select` are on
+    them; `Dialog`, `DropdownMenu`, `DateInput`, `Tabs` and `ModuleSearch` are still
+    hand-built.
   - Controlled and uncontrolled state (`value`, `defaultValue`, `onValueChange`; `open`,
     `defaultOpen`, `onOpenChange`) on every component with state; `Dialog` takes `open` and
     `onClose` only.

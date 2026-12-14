@@ -89,12 +89,11 @@ describe('section pieces', () => {
     const collapsed = screen.getByRole('link', { name: 'Marketing, Planned' });
     expect(collapsed).toHaveAttribute('aria-disabled', 'true');
     expect(collapsed).toHaveAccessibleDescription('Marketing: Arrives in Phase 5');
-    expect(collapsed.closest('li')!.querySelectorAll('.w-tooltip')).toHaveLength(1);
-    expect(
-      [...document.querySelectorAll('.w-tooltip__bubble')].filter((bubble) =>
-        bubble.textContent?.includes('Arrives in Phase 5'),
-      ),
-    ).toHaveLength(1);
+    collapsed.focus();
+    const bubbles = await screen.findAllByText('Marketing: Arrives in Phase 5', {
+      selector: '.w-tooltip__bubble',
+    });
+    expect(bubbles).toHaveLength(1);
   });
 
   it('shows item icons beside the text and collapsed tooltips on the right', async () => {
@@ -113,9 +112,9 @@ describe('section pieces', () => {
     const link = screen.getByRole('link', { name: 'Products' });
     expect(link.querySelector('.w-nav-link__label svg')).not.toBeNull();
     await user.click(screen.getByRole('button', { name: 'Collapse sidebar' }));
-    const bubble = document.body.querySelector(':scope > .w-tooltip__bubble--right');
-    expect(bubble).toHaveTextContent('Products');
-    expect(bubble).toHaveClass('w-tooltip__bubble--portal');
+    screen.getByRole('link', { name: 'Products' }).focus();
+    const bubble = await screen.findByText('Products', { selector: '.w-tooltip__bubble' });
+    expect(bubble).toHaveAttribute('data-side', 'right');
   });
 
   it('opens the first group by default and keeps only one group open', async () => {

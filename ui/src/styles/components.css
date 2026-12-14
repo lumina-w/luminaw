@@ -718,10 +718,10 @@
     text-align: left;
     cursor: pointer;
   }
-  .w-select__button[aria-expanded='true'] {
+  .w-select__button[data-state='open'] {
     border-color: var(--w-color-text-link);
   }
-  .w-select__button--placeholder {
+  .w-select__button[data-placeholder] {
     color: var(--w-color-text-secondary);
   }
   .w-select__value {
@@ -734,17 +734,15 @@
     color: var(--w-color-text-secondary);
     transition: transform var(--w-duration-base) var(--w-easing-standard);
   }
-  .w-select__button[aria-expanded='true'] .w-select__caret {
+  .w-select__button[data-state='open'] .w-select__caret {
     transform: rotate(180deg);
   }
+  /* Placed by the Radix select in a portal, as wide as its trigger. */
   .w-select__list {
-    position: absolute;
-    top: 100%;
-    right: 0;
-    left: 0;
     z-index: var(--w-z-index-overlay);
-    max-height: min(320px, 50dvh);
-    margin: var(--w-gap-2xs) 0 0;
+    box-sizing: border-box;
+    width: var(--radix-select-trigger-width);
+    max-height: min(320px, var(--radix-select-content-available-height));
     padding: var(--w-inset-2xs) 0;
     overflow-y: auto;
     border: var(--w-border-width-thin) solid var(--w-color-border-strong);
@@ -755,28 +753,16 @@
     font-family: var(--w-font-body-md-family);
     font-size: var(--w-font-body-md-size);
     line-height: 1.6;
-    opacity: 0;
-    translate: 0 calc(var(--w-offset-2xs) * -1);
-    visibility: hidden;
-    transition:
-      opacity var(--w-duration-base) var(--w-easing-exit),
-      translate var(--w-duration-base) var(--w-easing-exit),
-      visibility 0s linear var(--w-duration-base);
+    animation: w-select-in var(--w-duration-base) var(--w-easing-enter);
   }
-  .w-select__list--above {
-    top: auto;
-    bottom: 100%;
-    margin: 0 0 var(--w-gap-2xs);
-    translate: 0 var(--w-offset-2xs);
+  .w-select__list[data-side='top'] {
+    --_select-from: var(--w-offset-2xs);
   }
-  .w-select__list[data-open] {
-    opacity: 1;
-    translate: 0 0;
-    visibility: visible;
-    transition:
-      opacity var(--w-duration-base) var(--w-easing-enter),
-      translate var(--w-duration-base) var(--w-easing-enter),
-      visibility 0s;
+  @keyframes w-select-in {
+    from {
+      opacity: 0;
+      translate: 0 var(--_select-from, calc(var(--w-offset-2xs) * -1));
+    }
   }
   .w-select__option {
     display: flex;
@@ -786,20 +772,21 @@
     white-space: nowrap;
     gap: var(--w-gap-sm);
     padding: var(--w-inset-sm) var(--w-inset-field);
+    outline: none;
     cursor: pointer;
     transition:
       background-color var(--w-duration-fast) var(--w-easing-standard),
       color var(--w-duration-fast) var(--w-easing-standard);
   }
-  .w-select__option--active {
+  .w-select__option[data-highlighted] {
     background-color: var(--w-color-bg-subtle);
     color: var(--w-color-text-link);
   }
-  .w-select__option[aria-selected='true'] {
+  .w-select__option[data-state='checked'] {
     color: var(--w-color-text-link);
     font-weight: var(--w-weight-selected);
   }
-  .w-select__option[aria-disabled='true'] {
+  .w-select__option[data-disabled] {
     color: var(--w-color-text-secondary);
     opacity: var(--w-opacity-disabled);
     cursor: not-allowed;
@@ -1957,16 +1944,9 @@
     font-size: var(--w-font-body-sm-size);
     line-height: var(--w-font-body-sm-line-height);
   }
-  .w-tooltip {
-    position: relative;
+  /* The focusable wrapper of a disabled native control (DisabledReason). */
+  .w-disabled-trigger {
     display: inline-flex;
-  }
-  /* Full-width fields (inputs, selects, sliders) keep their width inside the wrapper. */
-  .w-tooltip--block {
-    display: grid;
-    width: 100%;
-    min-width: var(--w-size-input-min-width);
-    max-width: 100%;
   }
   .w-disabled-trigger--block {
     display: block;
@@ -1977,9 +1957,8 @@
     width: max-content;
     min-width: 100%;
   }
+  /* Placed by the Radix tooltip in a portal; it only fades in and out. */
   .w-tooltip__bubble {
-    position: absolute;
-    left: 50%;
     z-index: var(--w-z-index-overlay);
     width: max-content;
     max-width: 16rem;
@@ -1991,90 +1970,20 @@
     font-family: var(--w-font-caption-sm-family);
     font-size: var(--w-font-caption-sm-size);
     line-height: var(--w-font-caption-sm-line-height);
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-    translate: calc(-50% + var(--_tooltip-shift, 0px)) 0;
-    transition:
-      opacity var(--w-duration-fast) var(--w-easing-exit),
-      translate var(--w-duration-fast) var(--w-easing-exit),
-      visibility 0s linear var(--w-duration-fast);
+    animation: w-tooltip-in var(--w-duration-fast) var(--w-easing-enter);
   }
-  .w-tooltip__bubble--top {
-    bottom: calc(100% + var(--w-offset-xs));
-    translate: calc(-50% + var(--_tooltip-shift, 0px)) var(--w-offset-3xs);
+  .w-tooltip__bubble[data-state='closed'] {
+    animation: w-tooltip-out var(--w-duration-fast) var(--w-easing-exit);
   }
-  .w-tooltip__bubble--bottom {
-    top: calc(100% + var(--w-offset-xs));
-    translate: calc(-50% + var(--_tooltip-shift, 0px)) calc(var(--w-offset-3xs) * -1);
+  @keyframes w-tooltip-in {
+    from {
+      opacity: 0;
+    }
   }
-  .w-tooltip__bubble--right {
-    top: 50%;
-    left: calc(100% + var(--w-offset-xs));
-    translate: calc(var(--w-offset-3xs) * -1) -50%;
-  }
-  .w-tooltip__bubble--portal {
-    position: fixed;
-    bottom: auto;
-    translate: none;
-  }
-  .w-tooltip__bubble--portal[data-visible] {
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
-    translate: none;
-    transition:
-      opacity var(--w-duration-fast) var(--w-easing-enter),
-      visibility 0s;
-  }
-  .w-tooltip:is(:hover, :focus-within, [data-visible]):not([data-dismissed]) > .w-tooltip__bubble {
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
-    translate: calc(-50% + var(--_tooltip-shift, 0px)) 0;
-    transition:
-      opacity var(--w-duration-fast) var(--w-easing-enter),
-      translate var(--w-duration-fast) var(--w-easing-enter),
-      visibility 0s;
-  }
-
-  .w-tooltip:is(:hover, :focus-within, [data-visible]):not([data-dismissed])
-    > .w-tooltip__bubble--right {
-    translate: 0 -50%;
-  }
-
-  .w-tooltip[data-tooltip-kind='label']:has(.w-tooltip [aria-disabled='true'])
-    > .w-tooltip__bubble {
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-  }
-
-  /* Placed against the viewport from the coordinates Tooltip sets on show. */
-  .w-tooltip--fixed > .w-tooltip__bubble {
-    position: fixed;
-    left: var(--_tooltip-x);
-  }
-  .w-tooltip--fixed > .w-tooltip__bubble--top {
-    top: var(--_tooltip-y);
-    bottom: auto;
-    translate: -50% calc(-100% - var(--w-offset-xs) + var(--w-offset-3xs));
-  }
-  .w-tooltip--fixed > .w-tooltip__bubble--bottom {
-    top: calc(var(--_tooltip-y) + var(--w-offset-xs));
-  }
-  .w-tooltip--fixed:is(:hover, :focus-within, [data-visible]):not([data-dismissed])
-    > .w-tooltip__bubble--top {
-    translate: -50% calc(-100% - var(--w-offset-xs));
-  }
-  .w-tooltip--fixed > .w-tooltip__bubble--right {
-    top: var(--_tooltip-y);
-    left: calc(var(--_tooltip-x) + var(--w-offset-xs));
-    translate: calc(var(--w-offset-3xs) * -1) -50%;
-  }
-  .w-tooltip--fixed:is(:hover, :focus-within, [data-visible]):not([data-dismissed])
-    > .w-tooltip__bubble--right {
-    translate: 0 -50%;
+  @keyframes w-tooltip-out {
+    to {
+      opacity: 0;
+    }
   }
 
   .w-section-header,
@@ -3835,7 +3744,7 @@
   width: 100%;
   min-width: 100%;
 }
-.w-sidebar--collapsed .w-sidebar__group li > .w-tooltip {
+.w-sidebar--collapsed .w-sidebar__group li {
   display: flex;
   width: 100%;
 }
@@ -4251,7 +4160,7 @@
       grid-row: span 3;
       grid-template-rows: subgrid;
     }
-    .w-auth-inline > :last-child {
+    .w-auth-inline > :not(.w-field) {
       grid-column: 2;
       grid-row: 2;
     }
@@ -6425,6 +6334,86 @@
       max-width: var(--w-size-form-target);
       height: auto;
       aspect-ratio: 1;
+    }
+  }
+}
+
+/*
+ * Windows high contrast and other forced colours (design system standard, section 4): the
+ * browser replaces every fill with the page colour, so a state shown by a fill, a shadow or a
+ * colour alone would vanish. Selected states take the system highlight; shapes drawn only by
+ * a fill get a border or a system-colour fill of their own.
+ */
+@layer components {
+  @media (forced-colors: active) {
+    /* Selected, pressed, checked and current. */
+    .w-icon-button[aria-pressed='true'],
+    .w-chip--filter[aria-pressed='true'],
+    .w-choice-chip:has(:checked),
+    .w-tag[aria-current='page'],
+    .w-nav-link--pill[aria-current='page'],
+    .w-select__option[data-state='checked'] {
+      forced-color-adjust: none;
+      border-color: Highlight;
+      background-color: Highlight;
+      color: HighlightText;
+    }
+    .w-check__control:checked,
+    .w-switch__control:checked {
+      forced-color-adjust: none;
+      border-color: Highlight;
+      background-color: Highlight;
+    }
+    .w-check__control::before,
+    .w-switch__control::before {
+      forced-color-adjust: none;
+      background-color: CanvasText;
+    }
+    .w-check__control:checked::before,
+    .w-switch__control:checked::before {
+      background-color: HighlightText;
+    }
+    .w-nav-link--bar::after {
+      forced-color-adjust: none;
+      background-color: Highlight;
+    }
+    .w-select__option[data-highlighted] {
+      outline: var(--w-border-width-thick) solid Highlight;
+      outline-offset: calc(var(--w-border-width-thick) * -1);
+    }
+
+    /* Shapes drawn only by a fill. */
+    .w-button--primary,
+    .w-badge--solid,
+    .w-badge--subtle,
+    .w-tooltip__bubble,
+    .w-avatar,
+    .w-skeleton {
+      border: var(--w-border-width-thin) solid CanvasText;
+    }
+    .w-status-dot,
+    .w-status-badge__dot,
+    .w-marker--dot {
+      forced-color-adjust: none;
+      background-color: CanvasText;
+    }
+    .w-progress {
+      border: var(--w-border-width-thin) solid CanvasText;
+    }
+    .w-progress__fill {
+      forced-color-adjust: none;
+      background-color: Highlight;
+    }
+    .w-spinner {
+      forced-color-adjust: none;
+      border-color: CanvasText;
+      border-right-color: transparent;
+    }
+    .w-slider__control {
+      forced-color-adjust: none;
+      --w-color-border-strong: GrayText;
+      --w-color-action-primary: Highlight;
+      --w-color-bg-surface: Canvas;
     }
   }
 }
