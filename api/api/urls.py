@@ -6,6 +6,7 @@ from api import profile, recovery, views
 from api.agents import AgentViewSet
 from api.approvals import ApprovalViewSet
 from api.audit import ChangeRecordViewSet
+from api.client_sources import ClientSourceContactView, ClientSourceLinkView, ClientSourcesSearchView, ClientSourcesView
 from api.platform import (
     ChecklistViewSet,
     CredentialViewSet,
@@ -225,6 +226,10 @@ urlpatterns = [
     path("hub/catalog/", integrations_catalog, name="api-hub-catalog"),
     path("hooks/github/", github_webhook, name="api-hook-github"),
     path("work/catalog/", work_catalog, name="api-work-catalog"),
+    path("clients/<int:client_id>/source-records/", ClientSourcesView.as_view(), name="api-client-source-records"),
+    path("clients/<int:client_id>/source-records/search/", ClientSourcesSearchView.as_view(), name="api-client-source-search"),
+    path("clients/<int:client_id>/source-records/<int:link_id>/", ClientSourceLinkView.as_view(), name="api-client-source-link"),
+    path("clients/<int:client_id>/source-records/contacts/<int:contact_id>/", ClientSourceContactView.as_view(), name="api-client-source-contact"),
     path("commercial/summary/", commercial_summary, name="api-commercial-summary"),
     path("finance/overview/", overview, name="api-finance-overview"),
     path("finance/cash-flow/", cash_flow, name="api-finance-cash-flow"),

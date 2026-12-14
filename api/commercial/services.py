@@ -166,3 +166,8 @@ def renewal_reminders(today=None):
         publish("contract.renewal_due", source="commercial", instance=contract, object_type="contracts", product=contract.product, payload={"renewal_date": contract.renewal_date.isoformat(), "task": task.pk})
         created.append(task)
     return created
+
+
+
+def follow_up_ref(opportunity):
+    return f"followup:{opportunity.pk}:{opportunity.follow_up_date.isoformat()}"

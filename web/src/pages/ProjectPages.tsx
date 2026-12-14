@@ -1,3 +1,4 @@
+import { ClientSourcesButton } from '@/components/clients/ClientSourcesButton';
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import {
@@ -237,6 +238,9 @@ export function ProjectsPage() {
               </div>
             )}
             <Figures project={project} />
+            {owner && (
+              <ClientSourcesButton clientId={project.client} name={project.client_name} readOnly />
+            )}
           </>
         ),
       })}

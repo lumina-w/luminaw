@@ -1464,6 +1464,143 @@ paths:
               schema:
                 $ref: '#/components/schemas/Client'
           description: ''
+  /api/v1/clients/{client_id}/source-records/:
+    get:
+      operationId: clients_source_records_retrieve
+      parameters:
+      - in: path
+        name: client_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - commercial
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ClientSources'
+          description: ''
+    post:
+      operationId: clients_source_records_create
+      parameters:
+      - in: path
+        name: client_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - commercial
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SourceAssociation'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+        '409':
+          description: No response body
+  /api/v1/clients/{client_id}/source-records/{link_id}/:
+    delete:
+      operationId: clients_source_records_destroy
+      parameters:
+      - in: path
+        name: client_id
+        schema:
+          type: integer
+        required: true
+      - in: path
+        name: link_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - commercial
+      security:
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/clients/{client_id}/source-records/contacts/{contact_id}/:
+    put:
+      operationId: clients_source_records_contacts_update
+      parameters:
+      - in: path
+        name: client_id
+        schema:
+          type: integer
+        required: true
+      - in: path
+        name: contact_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - commercial
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ContactReview'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+    delete:
+      operationId: clients_source_records_contacts_destroy
+      parameters:
+      - in: path
+        name: client_id
+        schema:
+          type: integer
+        required: true
+      - in: path
+        name: contact_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - commercial
+      security:
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/clients/{client_id}/source-records/search/:
+    post:
+      operationId: clients_source_records_search_create
+      parameters:
+      - in: path
+        name: client_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - commercial
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SourceSearch'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ClientSources'
+          description: ''
   /api/v1/clients/{id}/:
     get:
       operationId: clients_retrieve
@@ -19469,6 +19606,25 @@ components:
         * `on_hold` - On hold
         * `done` - Done
         * `cancelled` - Cancelled
+    ClientSources:
+      type: object
+      properties:
+        sources:
+          type: array
+          items:
+            $ref: '#/components/schemas/SourceGroup'
+        contacts:
+          type: array
+          items:
+            $ref: '#/components/schemas/VerifiedContact'
+        next_action:
+          allOf:
+          - $ref: '#/components/schemas/NextAction'
+          nullable: true
+      required:
+      - contacts
+      - next_action
+      - sources
     CloseCancellation:
       type: object
       properties:
@@ -19742,6 +19898,14 @@ components:
       - created_at
       - id
       - name
+    ContactReview:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+      required:
+      - email
     Content:
       type: object
       properties:
@@ -22532,6 +22696,22 @@ components:
           nullable: true
       required:
       - sprint
+    NextAction:
+      type: object
+      properties:
+        title:
+          type: string
+        due_date:
+          type: string
+          format: date
+          nullable: true
+        task_id:
+          type: integer
+          nullable: true
+      required:
+      - due_date
+      - task_id
+      - title
     Objective:
       type: object
       properties:
@@ -28903,6 +29083,100 @@ components:
         * `x` - X
         * `tiktok` - TikTok
         * `youtube` - YouTube
+    SourceAssociation:
+      type: object
+      properties:
+        provider:
+          $ref: '#/components/schemas/CompanyConnectionProviderEnum'
+        account:
+          type: string
+          format: email
+        object_id:
+          type: string
+          maxLength: 255
+          pattern: ^[A-Za-z0-9_-]+$
+      required:
+      - account
+      - object_id
+      - provider
+    SourceGroup:
+      type: object
+      properties:
+        provider:
+          type: string
+        account:
+          type: string
+        status:
+          type: string
+        error:
+          type: string
+        stale:
+          type: boolean
+        linked:
+          type: array
+          items:
+            $ref: '#/components/schemas/SourceRecord'
+        candidates:
+          type: array
+          items:
+            $ref: '#/components/schemas/SourceRecord'
+        more:
+          type: boolean
+      required:
+      - account
+      - candidates
+      - error
+      - linked
+      - more
+      - provider
+      - stale
+      - status
+    SourceRecord:
+      type: object
+      properties:
+        object_id:
+          type: string
+        title:
+          type: string
+        activity:
+          type: string
+          format: date-time
+          nullable: true
+        participants:
+          type: array
+          items:
+            type: string
+            format: email
+        mime_type:
+          type: string
+        archived:
+          type: boolean
+        url:
+          type: string
+          format: uri
+        match:
+          type: string
+        link_id:
+          type: integer
+          nullable: true
+      required:
+      - activity
+      - archived
+      - link_id
+      - match
+      - mime_type
+      - object_id
+      - participants
+      - title
+      - url
+    SourceSearch:
+      type: object
+      properties:
+        query:
+          type: string
+          maxLength: 255
+      required:
+      - query
     Sprint:
       type: object
       properties:
@@ -30165,6 +30439,23 @@ components:
           maxLength: 1024
       required:
       - endpoint
+    VerifiedContact:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        email:
+          type: string
+          format: email
+        verified:
+          type: boolean
+      required:
+      - email
+      - id
+      - name
+      - verified
     Vulnerability:
       type: object
       properties:

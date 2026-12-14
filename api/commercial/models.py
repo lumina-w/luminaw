@@ -313,3 +313,27 @@ class CompanySourceItem(models.Model):
         constraints = [
             models.UniqueConstraint(fields=["connection", "provider_id"], name="commercial_company_source_item_unique"),
         ]
+
+
+
+class CompanySourceLink(models.Model):
+    """A human decision that outlives changes to the local source replica."""
+
+    provider = models.CharField(max_length=5, choices=CompanyConnection.Provider.choices)
+    account_email = models.EmailField()
+    object_id = models.CharField(max_length=255)
+    client = models.ForeignKey("os_ui.Client", on_delete=models.CASCADE, related_name="company_source_links")
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=["provider", "account_email", "object_id"], name="commercial_company_source_link_unique"
+            ),
+        ]
+
+
+class CompanyContactVerification(models.Model):
+    """The exact CRM address the Owner confirmed for contact matching."""
+
+    contact = models.OneToOneField("os_ui.Contact", on_delete=models.CASCADE, related_name="company_source_verification")
+    email = models.EmailField()
