@@ -6,6 +6,7 @@ from api import profile, recovery, views
 from api.agents import AgentViewSet
 from api.approvals import ApprovalViewSet
 from api.audit import ChangeRecordViewSet
+from api.commercial_inbox import CommercialInboxView, GmailLeadView, WhatsAppLeadView
 from api.client_sources import ClientSourceContactView, ClientSourceLinkView, ClientSourcesSearchView, ClientSourcesView
 from api.platform import (
     ChecklistViewSet,
@@ -230,6 +231,9 @@ urlpatterns = [
     path("clients/<int:client_id>/source-records/search/", ClientSourcesSearchView.as_view(), name="api-client-source-search"),
     path("clients/<int:client_id>/source-records/<int:link_id>/", ClientSourceLinkView.as_view(), name="api-client-source-link"),
     path("clients/<int:client_id>/source-records/contacts/<int:contact_id>/", ClientSourceContactView.as_view(), name="api-client-source-contact"),
+    path("commercial/inbox/", CommercialInboxView.as_view(), name="api-commercial-inbox"),
+    path("commercial/inbox/gmail/lead/", GmailLeadView.as_view(), name="api-commercial-inbox-gmail-lead"),
+    path("commercial/inbox/whatsapp/<int:pk>/lead/", WhatsAppLeadView.as_view(), name="api-commercial-inbox-whatsapp-lead"),
     path("commercial/summary/", commercial_summary, name="api-commercial-summary"),
     path("finance/overview/", overview, name="api-finance-overview"),
     path("finance/cash-flow/", cash_flow, name="api-finance-cash-flow"),

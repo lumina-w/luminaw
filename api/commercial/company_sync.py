@@ -65,6 +65,7 @@ def gmail_items(http, access, cursor, now):
         items[message_id] = {
             "thread_id": item["threadId"], "timestamp_ms": timestamp,
             "archived": "INBOX" not in item.get("labelIds", []),
+            "outgoing": "SENT" in item.get("labelIds", []),
             "headers": {header["name"].lower(): header["value"] for header in item.get("payload", {}).get("headers", [])},
         }
     return items, checkpoint, replace

@@ -46,6 +46,7 @@ export interface SyncState {
 
 const ONLINE_ONLY = [
   '/api/v1/auth/',
+  '/api/v1/commercial/inbox/',
   '/api/v1/commercial/company-connections/',
   '/api/v1/profile/password/',
   '/api/v1/profile/authenticator/',

@@ -2267,6 +2267,72 @@ paths:
       responses:
         '204':
           description: No response body
+  /api/v1/commercial/inbox/:
+    get:
+      operationId: commercial_inbox_retrieve
+      tags:
+      - commercial
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Inbox'
+          description: ''
+  /api/v1/commercial/inbox/gmail/lead/:
+    post:
+      operationId: commercial_inbox_gmail_lead_create
+      tags:
+      - commercial
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GmailLeadInput'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LeadLink'
+          description: ''
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LeadLink'
+          description: ''
+  /api/v1/commercial/inbox/whatsapp/{id}/lead/:
+    post:
+      operationId: commercial_inbox_whatsapp_lead_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - commercial
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LeadLink'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LeadLink'
+          description: ''
   /api/v1/commercial/opportunities/{id}/draft-proposal/:
     post:
       operationId: commercial_opportunities_draft_proposal_create
@@ -21463,6 +21529,30 @@ components:
       - created_at
       - id
       - month
+    GmailLeadInput:
+      type: object
+      properties:
+        account:
+          type: string
+          format: email
+        thread_id:
+          type: string
+          maxLength: 255
+          pattern: ^[A-Za-z0-9_-]+$
+        email:
+          type: string
+          format: email
+        lead:
+          type: integer
+          minimum: 1
+        product:
+          type: integer
+        service:
+          type: integer
+      required:
+      - account
+      - email
+      - thread_id
     HandbookArticle:
       type: object
       properties:
@@ -21677,6 +21767,71 @@ components:
         * `low` - Low
         * `medium` - Medium
         * `high` - High
+    Inbox:
+      type: object
+      properties:
+        gmail_status:
+          type: string
+        rows:
+          type: array
+          items:
+            $ref: '#/components/schemas/InboxRow'
+      required:
+      - gmail_status
+      - rows
+    InboxRow:
+      type: object
+      properties:
+        id:
+          type: string
+        channel:
+          type: string
+        title:
+          type: string
+        contact:
+          type: string
+        at:
+          type: string
+          format: date-time
+        lead_id:
+          type: integer
+          nullable: true
+        url:
+          type: string
+          format: uri
+          default: ''
+        account:
+          type: string
+          default: ''
+        opted_out:
+          type: boolean
+          default: false
+        handoff:
+          type: boolean
+          default: false
+        stage:
+          type: string
+          default: ''
+        interest:
+          type: string
+          default: ''
+        owner:
+          type: string
+          default: ''
+        next_action:
+          type: string
+          default: ''
+        senders:
+          type: array
+          items:
+            $ref: '#/components/schemas/Sender'
+      required:
+      - at
+      - channel
+      - contact
+      - id
+      - lead_id
+      - title
     Incident:
       type: object
       properties:
@@ -22353,6 +22508,7 @@ components:
           type: string
           format: date-time
           readOnly: true
+          nullable: true
         consent_version:
           type: string
           readOnly: true
@@ -22414,6 +22570,24 @@ components:
       - source
       - stage
       - updated_at
+    LeadChoice:
+      type: object
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+      required:
+      - id
+      - title
+    LeadLink:
+      type: object
+      properties:
+        lead:
+          type: integer
+          minimum: 1
+      required:
+      - lead
     LeadStageEnum:
       enum:
       - new
@@ -28813,6 +28987,22 @@ components:
           maxLength: 4096
       required:
       - text
+    Sender:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+        name:
+          type: string
+        leads:
+          type: array
+          items:
+            $ref: '#/components/schemas/LeadChoice'
+      required:
+      - email
+      - leads
+      - name
     SensitivityEnum:
       enum:
       - public

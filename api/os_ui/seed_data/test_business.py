@@ -35,7 +35,7 @@ class BusinessSeedTests(TestCase):
         # The Owner chooses which company resources to register.
         self.assertEqual(empty, [
             "commercial.CompanyConnection", "commercial.CompanySourceItem",
-            "commercial.CompanySourceLink", "commercial.CompanyContactVerification",
+            "commercial.CompanySourceLink", "commercial.CompanyContactVerification", "commercial.GmailLeadSource",
         ])
 
         ctx = SeedContext(owner=owner)

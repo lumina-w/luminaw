@@ -337,3 +337,18 @@ class CompanyContactVerification(models.Model):
 
     contact = models.OneToOneField("os_ui.Contact", on_delete=models.CASCADE, related_name="company_source_verification")
     email = models.EmailField()
+
+
+
+class GmailLeadSource(models.Model):
+    """A Gmail thread the Owner explicitly associated with a lead."""
+
+    account_email = models.EmailField()
+    thread_id = models.CharField(max_length=255)
+    lead = models.ForeignKey("os_ui.Lead", on_delete=models.CASCADE, related_name="gmail_sources")
+    received_at = models.DateTimeField()
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=["account_email", "thread_id"], name="commercial_unique_gmail_lead_source"),
+        ]
