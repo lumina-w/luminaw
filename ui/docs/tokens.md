@@ -1,7 +1,10 @@
 # w-ui tokens v0.1
 
-Status: first proposal, pending owner approval. Source of truth: `src/tokens/tokens.json`.
-`pnpm run tokens:build` regenerates `src/styles/tokens.css`; never edit the generated file.
+Source of truth: `src/tokens/tokens.tokens.json`, in the
+[Design Tokens Community Group format 2025.10](https://www.designtokens.org/tr/2025.10/format/).
+`pnpm run tokens:build` regenerates `src/styles/tokens.css`, `typography.css`, `theme.css` and
+`src/tokens/token-names.ts`; never edit a generated file, and a test fails when one differs
+from what the source produces.
 
 ## Contents
 
@@ -9,6 +12,7 @@ Status: first proposal, pending owner approval. Source of truth: `src/tokens/tok
 
 - [Sources and decisions](#sources-and-decisions)
 - [Naming](#naming)
+- [Source format and tiers](#source-format-and-tiers)
 - [Color roles](#color-roles)
 - [Typography](#typography)
 - [Space, layout and sizes](#space-layout-and-sizes)
@@ -46,11 +50,40 @@ Every token is a CSS custom property with the `--w-` prefix:
 - `color` holds semantic roles, the only colors components use (`--w-color-text-link`).
 - Typography is composite: `--w-font-<style>-{family,weight,size,line-height,letter-spacing}`.
 
+## Source format and tiers
+
+Each token is a DTCG token: `$value`, a `$type` (inherited from its group) and a
+`$description`. What the format cannot express lives in `$extensions["co.luminaw"]`:
+
+| Key                                | Holds                                                                                              |
+| ---------------------------------- | -------------------------------------------------------------------------------------------------- |
+| `tier`                             | `primitive` or `semantic`, on a group or on one token                                              |
+| `modes.dark`                       | The dark value of a colour role; `$value` is the light one                                         |
+| `fluid`                            | `min`, `preferred` and `max` of a `clamp()`; `$value` is the maximum, what a design tool reads     |
+| `letterSpacingEm`, `textTransform` | Tracking in em and the text transform of a text style                                              |
+| `css`                              | The CSS keyword of a token with no drawable value (`shadow.none`)                                  |
+| `tailwind`                         | The Tailwind theme variable the token joins (`color-canvas` gives `bg-canvas`, `text-canvas`, ...) |
+
+Two tiers exist today, used in one direction:
+
+- **Primitive**: `palette`, `font.family`, `font.weight`, `space` and the radius scale
+  (`none`, `xs`, `sm`, `full`). Raw values, named by what they are.
+- **Semantic**: everything else (`color`, `font.style`, `layout`, `size`, `radius.surface`,
+  `radius.control`, `border`, `shadow`, `blur`, `opacity`, `focus`, `motion`, `breakpoint`,
+  `z-index`). A role, named by what it is for; light and dark change only these.
+
+Components read semantic tokens only. `tests/tokens.test.ts` checks it and keeps the count of
+the primitive uses that predate the rule (`knownPrimitiveUses`), which only goes down; what is
+left is in [roadmap.md](/docs/roadmap.md#design-system-standard). No component token exists
+yet: one is added only when a component must diverge from its role.
+
+The same source can feed Figma variables later: primitives and semantic roles map to two
+variable collections, `modes.dark` to the dark mode of the semantic one.
+
 ## Color roles
 
-What each role is for lives in `src/tokens/usage.ts` (`colorUsage`, `paletteUsage`,
-`fontUsage`, `brandFileUsage`); Storybook prints it next to every swatch, specimen and file,
-and a test fails when a token has no description.
+What each token is for is its `$description` in the source; Storybook prints it next to every
+swatch and specimen (through `src/tokens/catalog.ts`), and a test fails when a token has none.
 
 Added for destructive actions: `action-danger` and `action-danger-hover` (palette `red-700` and
 the new `red-800`), the fill of a primary button with `tone="danger"`. They stay the same red in
@@ -148,7 +181,7 @@ in the shared scale; they sit within 4px of `display-xl` or `heading-lg` and map
   `overlay` (dialogs, menus).
 - `blur-header` 14px, `opacity-disabled` 0.45, `focus-ring-width` 2px, `focus-ring-offset` 2px.
 - `duration`: `fast` 160ms, `base` 200ms, `moderate` 240ms, `slow` 300ms, `page` 600ms, `spin` 700ms (one spinner turn), `pulse` 1400ms (one breath of the loader mark and skeletons); all
-  drop to 0.01ms under `prefers-reduced-motion`.
+  drop to 0ms under `prefers-reduced-motion`.
 - `easing`: `standard`, `enter`, `exit`.
 - `breakpoint`: `sm` 640, `md` 768, `nav` 900, `lg` 1024, `xl` 1280, `2xl` 1536px.
 - `z-index`: `base` 0, `raised` 10, `floating` 40, `header` 50, `overlay` 60, `modal` 70, `toast` 80, `loader` 90.

@@ -63,7 +63,7 @@ Every command (install, tests, lint, build, run) is in
 ## Architecture
 
 Components are layered atoms, molecules, organisms and templates that read only semantic tokens generated
-from `src/tokens/tokens.json`. Vite builds them in library mode with one module per file, `tsc`
+from `src/tokens/tokens.tokens.json`. Vite builds them in library mode with one module per file, `tsc`
 emits the declarations and the build scripts copy the stylesheets, fonts, icons and brand files
 into `dist/`. Details in [docs/architecture.md](https://github.com/lumina-w/w-ui/blob/main/docs/architecture.md).
 
@@ -88,7 +88,7 @@ installs without a token. It ships ES modules with TypeScript declarations and e
 | `@luminaw/ui/theme.css`             | Tailwind v4 consumers, after `tokens.css`. Utilities such as `bg-canvas`, `text-fg`, `text-heading-xl`                                                                                                                                                    |
 | `@luminaw/ui/styles.css`            | Precompiled component styles when the consumer does not run Tailwind v4 over the library                                                                                                                                                                  |
 | `@luminaw/ui/fonts.css`             | Self-hosted Raleway and Poppins (`fonts/*`)                                                                                                                                                                                                               |
-| `@luminaw/ui/tokens.json`           | Raw token source for scripts                                                                                                                                                                                                                              |
+| `@luminaw/ui/tokens.tokens.json`    | Token source in the DTCG 2025.10 format, for scripts and design tools                                                                                                                                                                                     |
 | `@luminaw/ui/icons/<name>.svg`      | 62 `currentColor` icons as files (catalog and product mapping in [docs/icons.md](https://github.com/lumina-w/w-ui/blob/main/docs/icons.md))                                                                                                               |
 | `@luminaw/ui/brands/<brand>/<file>` | Logo, favicon and PWA icons for `wavival` and `lumina-w`                                                                                                                                                                                                  |
 | `@luminaw/ui`                       | React 19 atoms and molecules (see [docs/components.md](https://github.com/lumina-w/w-ui/blob/main/docs/components.md)), page loader helpers (`internalNavigation`, `pageLoaderTiming`), `useToasts` and typed lists (`iconNames`, `brands`, `brandFiles`) |

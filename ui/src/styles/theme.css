@@ -1,10 +1,11 @@
+/* Generated from src/tokens/tokens.tokens.json and src/styles/theme.base.css by scripts/generate-tokens.mjs. Do not edit by hand. */
+@custom-variant dark (&:where(.dark, .dark *, [data-theme='dark'], [data-theme='dark'] *));
+
 /*
- * Tailwind v4 mapping of the w-ui tokens. `inline` keeps every utility pointing at the
+ * Tailwind v4 mapping of the tokens. `inline` keeps every utility pointing at the
  * runtime custom property, so theme switches (.dark / data-theme) apply without
  * rebuilding. Requires ./tokens.css to be loaded first.
  */
-@custom-variant dark (&:where(.dark, .dark *, [data-theme='dark'], [data-theme='dark'] *));
-
 @theme inline {
   --color-canvas: var(--w-color-bg-canvas);
   --color-surface: var(--w-color-bg-surface);
@@ -19,8 +20,8 @@
   --color-fg-inverse: var(--w-color-text-inverse);
   --color-link: var(--w-color-text-link);
   --color-link-hover: var(--w-color-text-link-hover);
-  --color-accent: var(--w-color-accent);
   --color-accent-text: var(--w-color-text-accent);
+  --color-accent: var(--w-color-accent);
   --color-accent-subtle: var(--w-color-accent-subtle);
   --color-action: var(--w-color-action-primary);
   --color-action-hover: var(--w-color-action-primary-hover);
@@ -87,6 +88,8 @@
   --text-body-sm--line-height: var(--w-font-body-sm-line-height);
   --text-caption: var(--w-font-caption-size);
   --text-caption--line-height: var(--w-font-caption-line-height);
+  --text-caption-sm: var(--w-font-caption-sm-size);
+  --text-caption-sm--line-height: var(--w-font-caption-sm-line-height);
   --text-label-md: var(--w-font-label-md-size);
   --text-label-md--line-height: var(--w-font-label-md-line-height);
   --text-label-md--letter-spacing: var(--w-font-label-md-letter-spacing);
@@ -95,13 +98,71 @@
   --text-label-sm--line-height: var(--w-font-label-sm-line-height);
   --text-label-sm--letter-spacing: var(--w-font-label-sm-letter-spacing);
   --text-label-sm--font-weight: var(--w-font-label-sm-weight);
+  --text-index: var(--w-font-index-size);
+  --text-index--line-height: var(--w-font-index-line-height);
+  --text-index--font-weight: var(--w-font-index-weight);
+  --text-chip: var(--w-font-chip-size);
+  --text-chip--line-height: var(--w-font-chip-line-height);
+  --text-chip--font-weight: var(--w-font-chip-weight);
+  --text-status: var(--w-font-status-size);
+  --text-status--line-height: var(--w-font-status-line-height);
+  --text-status--font-weight: var(--w-font-status-weight);
+  --text-button: var(--w-font-button-size);
+  --text-button--line-height: var(--w-font-button-line-height);
+  --text-button--letter-spacing: var(--w-font-button-letter-spacing);
+  --text-button--font-weight: var(--w-font-button-weight);
+  --text-button-sm: var(--w-font-button-sm-size);
+  --text-button-sm--line-height: var(--w-font-button-sm-line-height);
+  --text-button-sm--letter-spacing: var(--w-font-button-sm-letter-spacing);
+  --text-button-sm--font-weight: var(--w-font-button-sm-weight);
+  --text-code: var(--w-font-code-size);
+  --text-code--line-height: var(--w-font-code-line-height);
+  --text-quote-lg: var(--w-font-quote-lg-size);
+  --text-quote-lg--line-height: var(--w-font-quote-lg-line-height);
+  --text-quote-lg--letter-spacing: var(--w-font-quote-lg-letter-spacing);
+  --text-quote-lg--font-weight: var(--w-font-quote-lg-weight);
+  --text-quote-md: var(--w-font-quote-md-size);
+  --text-quote-md--line-height: var(--w-font-quote-md-line-height);
+  --text-quote-md--letter-spacing: var(--w-font-quote-md-letter-spacing);
+  --text-quote-md--font-weight: var(--w-font-quote-md-weight);
+  --text-quote-sm: var(--w-font-quote-sm-size);
+  --text-quote-sm--line-height: var(--w-font-quote-sm-line-height);
+  --text-quote-sm--letter-spacing: var(--w-font-quote-sm-letter-spacing);
+  --text-quote-sm--font-weight: var(--w-font-quote-sm-weight);
+  --text-stat-lg: var(--w-font-stat-lg-size);
+  --text-stat-lg--line-height: var(--w-font-stat-lg-line-height);
+  --text-stat-lg--letter-spacing: var(--w-font-stat-lg-letter-spacing);
+  --text-stat-lg--font-weight: var(--w-font-stat-lg-weight);
+  --text-stat-md: var(--w-font-stat-md-size);
+  --text-stat-md--line-height: var(--w-font-stat-md-line-height);
+  --text-stat-md--letter-spacing: var(--w-font-stat-md-letter-spacing);
+  --text-stat-md--font-weight: var(--w-font-stat-md-weight);
+  --text-stat-sm: var(--w-font-stat-sm-size);
+  --text-stat-sm--line-height: var(--w-font-stat-sm-line-height);
+  --text-stat-sm--letter-spacing: var(--w-font-stat-sm-letter-spacing);
+  --text-stat-sm--font-weight: var(--w-font-stat-sm-weight);
+  --text-numeral: var(--w-font-numeral-size);
+  --text-numeral--line-height: var(--w-font-numeral-line-height);
+  --text-numeral--letter-spacing: var(--w-font-numeral-letter-spacing);
+  --text-numeral--font-weight: var(--w-font-numeral-weight);
+  --text-nav: var(--w-font-nav-size);
+  --text-nav--line-height: var(--w-font-nav-line-height);
+  --text-nav--letter-spacing: var(--w-font-nav-letter-spacing);
+  --text-nav--font-weight: var(--w-font-nav-weight);
+  --text-meta: var(--w-font-meta-size);
+  --text-meta--line-height: var(--w-font-meta-line-height);
+  --text-meta--letter-spacing: var(--w-font-meta-letter-spacing);
+  --text-meta--font-weight: var(--w-font-meta-weight);
+  --text-code-entry: var(--w-font-code-entry-size);
+  --text-code-entry--line-height: var(--w-font-code-entry-line-height);
+  --text-code-entry--letter-spacing: var(--w-font-code-entry-letter-spacing);
 
+  --container-content: var(--w-layout-container);
   --spacing-gutter: var(--w-layout-gutter);
   --spacing-section: var(--w-layout-section);
   --spacing-section-compact: var(--w-layout-section-compact);
   --spacing-header: var(--w-layout-header-height);
   --spacing-touch: var(--w-size-touch-target);
-  --container-content: var(--w-layout-container);
 
   --radius-xs: var(--w-radius-xs);
   --radius-sm: var(--w-radius-sm);
@@ -116,7 +177,7 @@
   --ease-exit: var(--w-easing-exit);
 }
 
-/* Media queries cannot read custom properties, so breakpoints are literal copies of tokens.json. */
+/* Media queries cannot read custom properties, so breakpoints are written as literals. */
 @theme {
   --breakpoint-nav: 900px;
 }
@@ -154,6 +215,13 @@
     *::after {
       animation-iteration-count: 1 !important;
       scroll-behavior: auto !important;
+    }
+  }
+
+  /* Forced colours replace author colours; the focus outline keeps a system one. */
+  @media (forced-colors: active) {
+    :focus-visible {
+      outline-color: Highlight;
     }
   }
 }

@@ -10,6 +10,7 @@ leave this file and get their section in [components.md](/docs/components.md).
 
 - [Molecules](#molecules)
 - [Templates and sections](#templates-and-sections)
+- [Design system standard](#design-system-standard)
 - [Adoption](#adoption)
 
 <!-- tocstop -->
@@ -29,6 +30,42 @@ it adopts them.
 
 Stays in each product: Blog W `CoverArt` (its generative covers), the OS 3D office and the OS
 attention inbox, which compose w-ui pieces around product data.
+
+## Design system standard
+
+Adoption of sections 4 to 12 of the
+[React Design System Standard](https://github.com/lumina-w/engineering-standards/blob/main/docs/engineering-standard/react-design-system-standard.md)
+(amendment of 2026-12-13), foundations first, then one atomic layer at a time.
+
+Done: the token source in the DTCG format with its tiers, generated `tokens.css`,
+`typography.css`, `theme.css` and token types, and the token checks
+([tokens.md](/docs/tokens.md#source-format-and-tiers)).
+
+Pending, in order:
+
+- Foundations pages in Storybook as MDX under `Foundations/` (Colors, Typography, Spacing,
+  Shape, Elevation, Motion, Iconography, Brand), replacing the `Foundations/Tokens` stories.
+- Primitive tokens still read by components (`knownPrimitiveUses` in `tests/tokens.test.ts`):
+  the spacing scale (`--w-space-*`, 532 uses) needs a semantic spacing tier, which is a design
+  decision for the owner; the radius scale (29), font families (8) and font weights (13) are
+  replaced with roles as each layer is migrated.
+- Control borders do not reach 3:1 (WCAG 1.4.11): `border-strong` is 1.48:1 on `bg-surface`
+  and 1.35:1 on `bg-input` in light, 2.18:1 and 2.51:1 in dark. Fixing it changes the look of
+  every input, checkbox and select, so the owner approves the new values.
+- `forced-colors: active`: only the focus outline is covered; each component whose state
+  relies on a background or a shadow gets a border or outline in system colours.
+- Component API conventions (section 5) per layer: `variant` and `size` names, controlled and
+  uncontrolled state, `ref` and native attributes, `asChild` through `@radix-ui/react-slot`,
+  Radix primitives under every widget with focus management.
+- A Docs page (MDX) and a status tag for each component (sections 6 and 7).
+- `test:stories` (`@storybook/addon-vitest`) and `test:visual` (Playwright screenshots inside
+  the `dev` image) in CI (section 8).
+- Deprecation rules in lint and docs (section 9).
+- The Dockerfile with the `deps`, `dev`, `build` and `runtime` stages and Storybook in Compose
+  (section 12).
+
+No Figma library exists, so section 10 does not apply yet; the token source is ready to be
+exported as Figma variables.
 
 ## Adoption
 

@@ -1,43 +1,9 @@
 import type { HTMLAttributes } from 'react';
 import { cn } from '@/lib/cn';
+import { textStyleTokens } from '@/tokens/token-names';
 
-/** Every text style in tokens.json (`font.style`); tests keep the two lists equal. */
-export const textStyles = [
-  'display-2xl',
-  'display-xl',
-  'display-lg',
-  'display-md',
-  'display-sm',
-  'heading-xl',
-  'heading-lg',
-  'heading-md',
-  'heading-sm',
-  'heading-xs',
-  'lead',
-  'body-lg',
-  'body-md',
-  'body-sm',
-  'caption',
-  'caption-sm',
-  'label-md',
-  'label-sm',
-  'index',
-  'chip',
-  'status',
-  'button',
-  'button-sm',
-  'code',
-  'quote-lg',
-  'quote-md',
-  'quote-sm',
-  'stat-lg',
-  'stat-md',
-  'stat-sm',
-  'numeral',
-  'nav',
-  'meta',
-  'code-entry',
-] as const;
+/** Every text style of the token source (`font.style`), generated from it. */
+export const textStyles = textStyleTokens;
 export type TextStyle = (typeof textStyles)[number];
 
 /**

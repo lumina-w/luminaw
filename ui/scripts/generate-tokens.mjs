@@ -3,131 +3,339 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const packageRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const tokens = JSON.parse(readFileSync(resolve(packageRoot, 'src/tokens/tokens.json'), 'utf8'));
+const SOURCE = 'src/tokens/tokens.tokens.json';
+const tokens = JSON.parse(readFileSync(resolve(packageRoot, SOURCE), 'utf8'));
 
 const PREFIX = 'w';
+const NS = 'co.luminaw';
+const HEADER = `/* Generated from ${SOURCE} by scripts/generate-tokens.mjs. Do not edit by hand. */`;
 
-const cssVar = (...parts) => `--${PREFIX}-${parts.join('-')}`;
+const isToken = (node) => typeof node === 'object' && node !== null && '$value' in node;
+const extension = (node) => node.$extensions?.[NS] ?? {};
 
-// "{palette.blue-500}" becomes var(--w-palette-blue-500), so every semantic token keeps a
-// readable link to its primitive in the generated CSS.
-const resolveValue = (value) =>
-  String(value).replace(/\{([a-z0-9-]+)\.([a-z0-9-]+)\}/g, (match, group, key) => {
-    if (!(group in tokens) || !(key in tokens[group])) {
-      throw new Error(`Unknown token reference ${match}`);
-    }
-    return `var(${cssVar(group, key)})`;
-  });
+/** Every token with its path, inheriting `$type` and the tier from the closest group. */
+const flatten = (node, path = [], inherited = {}) => {
+  const scope = {
+    type: node.$type ?? inherited.type,
+    tier: extension(node).tier ?? inherited.tier,
+  };
+  if (isToken(node)) return [{ path, token: node, ...scope }];
+  return Object.entries(node)
+    .filter(([key]) => !key.startsWith('$'))
+    .flatMap(([key, child]) => flatten(child, [...path, key], scope));
+};
+
+const all = flatten(tokens);
+const byPath = new Map(all.map((entry) => [entry.path.join('.'), entry]));
+
+// `motion.duration.fast` is `--w-duration-fast` and `font.style.lead` is `--w-font-lead-*`:
+// the custom property names predate the DTCG source and consumers depend on them.
+const cssName = (path) => {
+  const parts = path[0] === 'motion' ? path.slice(1) : path;
+  const named =
+    parts[0] === 'font' && parts[1] === 'style'
+      ? ['font', ...parts.slice(2)]
+      : parts[0] === 'font'
+        ? [`font-${parts[1]}`, ...parts.slice(2)]
+        : parts;
+  return `--${PREFIX}-${named.join('-')}`;
+};
+
+const aliasPath = (value) =>
+  typeof value === 'string' ? value.match(/^\{([^}]+)\}$/)?.[1] : undefined;
+
+const aliasVar = (value) => {
+  const target = aliasPath(value);
+  if (!target) return undefined;
+  if (!byPath.has(target)) throw new Error(`Unknown token reference ${value}`);
+  return `var(${cssName(target.split('.'))})`;
+};
+
+const GENERIC_FAMILIES = new Set([
+  'serif',
+  'sans-serif',
+  'monospace',
+  'system-ui',
+  'ui-monospace',
+  'ui-sans-serif',
+  'ui-serif',
+  '-apple-system',
+]);
+
+const dimension = ({ value, unit }) => (value === 0 ? '0' : `${value}${unit}`);
+
+const color = (value) => {
+  if (value.alpha === undefined || value.alpha === 1) return value.hex;
+  const [r, g, b] = value.components.map((channel) => Math.round(channel * 255));
+  return `rgb(${r} ${g} ${b} / ${value.alpha})`;
+};
+
+const clamp = ({ min, preferred, max }) =>
+  `clamp(${dimension(min)}, ${preferred}, ${dimension(max)})`;
+
+const shadow = (value) =>
+  [
+    value.inset ? 'inset' : null,
+    dimension(value.offsetX),
+    dimension(value.offsetY),
+    dimension(value.blur),
+    value.spread.value === 0 ? null : dimension(value.spread),
+    aliasVar(value.color) ?? color(value.color),
+  ]
+    .filter((part) => part !== null)
+    .join(' ');
+
+const serializers = {
+  color,
+  dimension,
+  fontFamily: (value) =>
+    value.map((family) => (GENERIC_FAMILIES.has(family) ? family : `'${family}'`)).join(', '),
+  fontWeight: String,
+  number: String,
+  duration: ({ value, unit }) => `${value}${unit}`,
+  cubicBezier: (value) => `cubic-bezier(${value.join(', ')})`,
+  shadow,
+};
+
+const cssValue = ({ token, type }, value = token.$value) => {
+  const data = extension(token);
+  if (value === token.$value && data.css) return data.css;
+  if (value === token.$value && data.fluid) return clamp(data.fluid);
+  const alias = aliasVar(value);
+  if (alias) return alias;
+  const serialize = serializers[type];
+  if (!serialize) throw new Error(`No serializer for $type ${type}`);
+  return serialize(value);
+};
+
+const group = (prefix) => all.filter(({ path }) => path.join('.').startsWith(`${prefix}.`));
+const key = ({ path }) => path.at(-1);
+
+const typographyEntries = (entry) => {
+  const { fontFamily, fontWeight, fontSize, lineHeight } = entry.token.$value;
+  const data = extension(entry.token);
+  const name = cssName(entry.path);
+  return [
+    [`${name}-family`, aliasVar(fontFamily)],
+    [`${name}-weight`, aliasVar(fontWeight)],
+    [`${name}-size`, data.fluid ? clamp(data.fluid) : dimension(fontSize)],
+    [`${name}-line-height`, String(lineHeight)],
+    [`${name}-letter-spacing`, data.letterSpacingEm === 0 ? '0' : `${data.letterSpacingEm}em`],
+    [`${name}-text-transform`, data.textTransform],
+  ];
+};
+
+const plainEntries = (prefix) =>
+  group(prefix).map((entry) => [cssName(entry.path), cssValue(entry)]);
+
+const staticEntries = [
+  ...plainEntries('palette'),
+  ...plainEntries('font.family'),
+  ...plainEntries('font.weight'),
+  ...group('font.style').flatMap(typographyEntries),
+  ...[
+    'space',
+    'layout',
+    'size',
+    'radius',
+    'border',
+    'shadow',
+    'blur',
+    'opacity',
+    'focus',
+    'breakpoint',
+    'z-index',
+    'motion.duration',
+    'motion.easing',
+  ].flatMap(plainEntries),
+];
+
+const lightColors = group('color').map((entry) => [cssName(entry.path), cssValue(entry)]);
+const darkColors = group('color').map((entry) => [
+  cssName(entry.path),
+  cssValue(entry, extension(entry.token).modes.dark),
+]);
 
 const declarations = (entries, indent = '  ') =>
-  entries.map(([name, value]) => `${indent}${name}: ${resolveValue(value)};`);
+  entries.map(([name, value]) => `${indent}${name}: ${value};`);
 
-const colorEntries = (colors) =>
-  Object.entries(colors).map(([key, value]) => [cssVar('color', key), value]);
+const write = (file, lines) => writeFileSync(resolve(packageRoot, file), `${lines.join('\n')}\n`);
 
-const staticEntries = [];
-for (const [key, value] of Object.entries(tokens.palette))
-  staticEntries.push([cssVar('palette', key), value]);
-for (const [key, value] of Object.entries(tokens.font.family))
-  staticEntries.push([cssVar('font-family', key), value]);
-for (const [key, value] of Object.entries(tokens.font.weight))
-  staticEntries.push([cssVar('font-weight', key), value]);
-for (const [key, style] of Object.entries(tokens.font.style)) {
-  staticEntries.push(
-    [cssVar('font', key, 'family'), `var(${cssVar('font-family', style.family)})`],
-    [cssVar('font', key, 'weight'), `var(${cssVar('font-weight', style.weight)})`],
-    [cssVar('font', key, 'size'), style.size],
-    [cssVar('font', key, 'line-height'), style.lineHeight],
-    [cssVar('font', key, 'letter-spacing'), style.letterSpacing],
-    [cssVar('font', key, 'text-transform'), style.textTransform],
-  );
-}
-for (const group of [
-  'space',
-  'layout',
-  'size',
-  'radius',
-  'border',
-  'shadow',
-  'blur',
-  'opacity',
-  'focus',
-  'breakpoint',
-  'z-index',
-]) {
-  for (const [key, value] of Object.entries(tokens[group]))
-    staticEntries.push([cssVar(group, key), value]);
-}
-for (const [key, value] of Object.entries(tokens.motion.duration))
-  staticEntries.push([cssVar('duration', key), value]);
-for (const [key, value] of Object.entries(tokens.motion.easing))
-  staticEntries.push([cssVar('easing', key), value]);
-
-const lightColors = tokens.color.light;
-const darkColors = tokens.color.dark;
-
-const lines = [
-  '/* Generated from src/tokens/tokens.json by scripts/generate-tokens.mjs. Do not edit by hand. */',
+write('src/styles/tokens.css', [
+  HEADER,
   '',
   ':root,',
   '[data-theme="light"] {',
   '  color-scheme: light;',
   ...declarations(staticEntries),
-  ...declarations(colorEntries(lightColors)),
+  ...declarations(lightColors),
   '}',
   '',
   '.dark,',
   '[data-theme="dark"] {',
   '  color-scheme: dark;',
-  ...declarations(colorEntries(darkColors)),
+  ...declarations(darkColors),
   '}',
   '',
   '/* Surfaces that keep one mode inside a page of the other (dark nav, footer, CTA band). */',
   '[data-surface="dark"] {',
   '  color-scheme: dark;',
-  ...declarations(colorEntries(darkColors)),
+  ...declarations(darkColors),
   '}',
   '',
   '[data-surface="light"] {',
   '  color-scheme: light;',
-  ...declarations(colorEntries(lightColors)),
+  ...declarations(lightColors),
   '}',
   '',
   '@media (prefers-color-scheme: dark) {',
   '  [data-theme="system"] {',
   '    color-scheme: dark;',
-  ...declarations(colorEntries(darkColors), '    '),
+  ...declarations(darkColors, '    '),
   '  }',
   '}',
-];
-
-lines.push(
   '',
   '@media (prefers-reduced-motion: reduce) {',
   '  :root {',
-  ...Object.keys(tokens.motion.duration).map((key) => `    ${cssVar('duration', key)}: 0.01ms;`),
+  ...group('motion.duration').map((entry) => `    ${cssName(entry.path)}: 0ms;`),
   '  }',
   '}',
-);
-
-writeFileSync(resolve(packageRoot, 'src/styles/tokens.css'), `${lines.join('\n')}\n`);
+]);
 
 // One class per text style, so components and plain HTML (Django, Astro) share the scale.
-const textClasses = [
-  '/* Generated from src/tokens/tokens.json by scripts/generate-tokens.mjs. Do not edit by hand. */',
+write('src/styles/typography.css', [
+  HEADER,
   '@layer components {',
+  ...group('font.style').flatMap((entry) => {
+    const name = cssName(entry.path);
+    return [
+      `  .w-text--${key(entry)} {`,
+      `    font-family: var(${name}-family);`,
+      `    font-weight: var(${name}-weight);`,
+      `    font-size: var(${name}-size);`,
+      `    line-height: var(${name}-line-height);`,
+      `    letter-spacing: var(${name}-letter-spacing);`,
+      `    text-transform: var(${name}-text-transform);`,
+      '  }',
+    ];
+  }),
+  '}',
+]);
+
+// Tailwind v4 mapping. A token joins the theme under the name in its `tailwind` extension;
+// every text style joins as `text-<style>` with its line height, tracking and weight.
+const themed = (prefix) =>
+  group(prefix)
+    .filter((entry) => extension(entry.token).tailwind)
+    .map((entry) => `  --${extension(entry.token).tailwind}: var(${cssName(entry.path)});`);
+
+const textStyles = group('font.style').flatMap((entry) => {
+  const name = cssName(entry.path);
+  const data = extension(entry.token);
+  const lines = [
+    `  --text-${key(entry)}: var(${name}-size);`,
+    `  --text-${key(entry)}--line-height: var(${name}-line-height);`,
+  ];
+  if (data.letterSpacingEm !== 0)
+    lines.push(`  --text-${key(entry)}--letter-spacing: var(${name}-letter-spacing);`);
+  if (aliasPath(entry.token.$value.fontWeight) !== 'font.weight.regular')
+    lines.push(`  --text-${key(entry)}--font-weight: var(${name}-weight);`);
+  return lines;
+});
+
+const themeBlock = [
+  '/*',
+  ' * Tailwind v4 mapping of the tokens. `inline` keeps every utility pointing at the',
+  ' * runtime custom property, so theme switches (.dark / data-theme) apply without',
+  ' * rebuilding. Requires ./tokens.css to be loaded first.',
+  ' */',
+  '@theme inline {',
+  ...themed('color'),
+  '',
+  ...themed('font.family'),
+  '',
+  ...textStyles,
+  '',
+  ...themed('layout'),
+  ...themed('size'),
+  '',
+  ...themed('radius'),
+  '',
+  ...themed('shadow'),
+  '',
+  ...themed('motion.easing'),
+  '}',
+  '',
+  '/* Media queries cannot read custom properties, so breakpoints are written as literals. */',
+  '@theme {',
+  `  --breakpoint-nav: ${cssValue(byPath.get('breakpoint.nav'))};`,
+  '}',
+].join('\n');
+
+const themeBase = readFileSync(resolve(packageRoot, 'src/styles/theme.base.css'), 'utf8');
+const MARKER = '/* @theme */';
+if (!themeBase.includes(MARKER)) throw new Error(`theme.base.css lost its ${MARKER} marker`);
+const baseBody = themeBase.slice(themeBase.indexOf('*/') + 2).trimStart();
+writeFileSync(
+  resolve(packageRoot, 'src/styles/theme.css'),
+  `${HEADER.replace(SOURCE, `${SOURCE} and src/styles/theme.base.css`)}\n${baseBody.replace(MARKER, themeBlock)}`,
+);
+
+// Token names as types, so a component prop that takes a token cannot name one that does
+// not exist, and the tier of each token for the tests that guard how components use them.
+const union = (name, prefix) => [
+  `export const ${name} = [`,
+  ...group(prefix).map((entry) => `  '${key(entry)}',`),
+  '] as const;',
+  '',
 ];
-for (const key of Object.keys(tokens.font.style)) {
-  textClasses.push(
-    `  .w-text--${key} {`,
-    `    font-family: var(${cssVar('font', key, 'family')});`,
-    `    font-weight: var(${cssVar('font', key, 'weight')});`,
-    `    font-size: var(${cssVar('font', key, 'size')});`,
-    `    line-height: var(${cssVar('font', key, 'line-height')});`,
-    `    letter-spacing: var(${cssVar('font', key, 'letter-spacing')});`,
-    `    text-transform: var(${cssVar('font', key, 'text-transform')});`,
-    '  }',
-  );
+const typeOf = (name, list) => `export type ${name} = (typeof ${list})[number];`;
+const names = [
+  ['paletteTokens', 'PaletteToken', 'palette'],
+  ['colorTokens', 'ColorToken', 'color'],
+  ['fontFamilyTokens', 'FontFamilyToken', 'font.family'],
+  ['fontWeightTokens', 'FontWeightToken', 'font.weight'],
+  ['textStyleTokens', 'TextStyleToken', 'font.style'],
+  ['spaceTokens', 'SpaceToken', 'space'],
+  ['layoutTokens', 'LayoutToken', 'layout'],
+  ['sizeTokens', 'SizeToken', 'size'],
+  ['radiusTokens', 'RadiusToken', 'radius'],
+  ['borderTokens', 'BorderToken', 'border'],
+  ['shadowTokens', 'ShadowToken', 'shadow'],
+  ['durationTokens', 'DurationToken', 'motion.duration'],
+  ['easingTokens', 'EasingToken', 'motion.easing'],
+  ['breakpointTokens', 'BreakpointToken', 'breakpoint'],
+  ['zIndexTokens', 'ZIndexToken', 'z-index'],
+];
+const custom = (tier) => [
+  `export const ${tier}CustomProperties = [`,
+  ...all
+    .filter((entry) => entry.tier === tier)
+    .flatMap((entry) =>
+      entry.type === 'typography'
+        ? typographyEntries(entry).map(([name]) => name)
+        : [cssName(entry.path)],
+    )
+    .map((name) => `  '${name}',`),
+  '] as const;',
+  '',
+];
+write(
+  'src/tokens/token-names.ts',
+  [
+    HEADER,
+    '',
+    ...names.flatMap(([list, , prefix]) => union(list, prefix)),
+    ...names.map(([list, type]) => typeOf(type, list)),
+    '',
+    '/** Custom properties of raw values. Components never read them (design system standard, section 4). */',
+    ...custom('primitive'),
+    '/** Custom properties of roles: what components are built from. */',
+    ...custom('semantic'),
+  ].slice(0, -1),
+);
+
+for (const entry of all) {
+  if (!entry.type) throw new Error(`${entry.path.join('.')} has no $type`);
+  if (!entry.tier) throw new Error(`${entry.path.join('.')} has no tier`);
 }
-textClasses.push('}');
-writeFileSync(resolve(packageRoot, 'src/styles/typography.css'), `${textClasses.join('\n')}\n`);

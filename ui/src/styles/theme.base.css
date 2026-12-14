@@ -1,0 +1,52 @@
+/*
+ * Hand-written part of theme.css: the dark variant and the base layer.
+ * scripts/generate-tokens.mjs adds the Tailwind v4 `@theme` mapping generated from the
+ * tokens and writes theme.css; edit this file, never theme.css.
+ */
+@custom-variant dark (&:where(.dark, .dark *, [data-theme='dark'], [data-theme='dark'] *));
+
+/* @theme */
+
+@layer base {
+  html {
+    scroll-padding-top: var(--w-layout-scroll-padding);
+  }
+
+  body {
+    background-color: var(--w-color-bg-canvas);
+    color: var(--w-color-text-primary);
+    font-family: var(--w-font-family-body);
+    font-size: var(--w-font-body-md-size);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background-color: var(--w-color-selection);
+  }
+
+  :focus-visible {
+    outline: var(--w-focus-ring-width) solid var(--w-color-focus-ring);
+    outline-offset: var(--w-focus-ring-offset);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  /* Forced colours replace author colours; the focus outline keeps a system one. */
+  @media (forced-colors: active) {
+    :focus-visible {
+      outline-color: Highlight;
+    }
+  }
+}

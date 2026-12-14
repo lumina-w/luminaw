@@ -1,4 +1,4 @@
-/* Generated from src/tokens/tokens.json by scripts/generate-tokens.mjs. Do not edit by hand. */
+/* Generated from src/tokens/tokens.tokens.json by scripts/generate-tokens.mjs. Do not edit by hand. */
 
 :root,
 [data-theme="light"] {
@@ -38,7 +38,7 @@
   --w-palette-red-950: #450a0a;
   --w-font-family-display: 'Raleway', system-ui, sans-serif;
   --w-font-family-body: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --w-font-family-mono: ui-monospace, 'SFMono-Regular', 'Cascadia Code', Menlo, Consolas, monospace;
+  --w-font-family-mono: ui-monospace, 'SFMono-Regular', 'Cascadia Code', 'Menlo', 'Consolas', monospace;
   --w-font-weight-regular: 400;
   --w-font-weight-medium: 500;
   --w-font-weight-semibold: 600;
@@ -574,12 +574,12 @@
 
 @media (prefers-reduced-motion: reduce) {
   :root {
-    --w-duration-fast: 0.01ms;
-    --w-duration-base: 0.01ms;
-    --w-duration-moderate: 0.01ms;
-    --w-duration-slow: 0.01ms;
-    --w-duration-page: 0.01ms;
-    --w-duration-spin: 0.01ms;
-    --w-duration-pulse: 0.01ms;
+    --w-duration-fast: 0ms;
+    --w-duration-base: 0ms;
+    --w-duration-moderate: 0ms;
+    --w-duration-slow: 0ms;
+    --w-duration-page: 0ms;
+    --w-duration-spin: 0ms;
+    --w-duration-pulse: 0ms;
   }
 }

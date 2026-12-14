@@ -44,7 +44,7 @@
     "./styles.css": "./dist/styles.css",
     "./fonts.css": "./dist/fonts.css",
     "./fonts/*": "./dist/fonts/*",
-    "./tokens.json": "./dist/tokens.json",
+    "./tokens.tokens.json": "./dist/tokens.tokens.json",
     "./icons/*": "./dist/icons/*",
     "./brands/*": "./dist/brands/*"
   },

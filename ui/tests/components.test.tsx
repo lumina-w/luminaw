@@ -407,8 +407,10 @@ describe('Text and Heading', () => {
   });
 
   it('lists every text style of the tokens', () => {
-    const tokens = JSON.parse(readFileSync(resolve('src/tokens/tokens.json'), 'utf8'));
-    expect([...textStyles]).toEqual(Object.keys(tokens.font.style));
+    const tokens = JSON.parse(readFileSync(resolve('src/tokens/tokens.tokens.json'), 'utf8'));
+    expect([...textStyles]).toEqual(
+      Object.keys(tokens.font.style).filter((key) => !key.startsWith('$')),
+    );
   });
 });
 
