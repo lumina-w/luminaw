@@ -31,11 +31,15 @@ RUN --mount=type=cache,target=/root/.local/share/pnpm/store \
 FROM deps AS dev
 # Chromium with its system libraries, at the version the lockfile pins for
 # Playwright: the accessibility, interaction and visual suites run here, so a
-# screenshot renders the same on a workstation and in CI.
+# screenshot renders the same on a workstation and in CI. The browser downloads
+# into a build cache and is copied into the image, so a dependency change that
+# rebuilds this layer does not download it again.
 ENV PLAYWRIGHT_BROWSERS_PATH=/opt/playwright
-RUN apt-get update \
+RUN --mount=type=cache,target=/var/cache/playwright \
+    apt-get update \
     && apt-get install --yes --no-install-recommends git ca-certificates \
-    && pnpm --filter @luminaw/ui exec playwright install --with-deps chromium \
+    && PLAYWRIGHT_BROWSERS_PATH=/var/cache/playwright pnpm --filter @luminaw/ui exec playwright install --with-deps chromium \
+    && cp --recursive /var/cache/playwright /opt/playwright \
     && rm -rf /var/lib/apt/lists/*
 COPY ui ./ui
 WORKDIR /app/ui

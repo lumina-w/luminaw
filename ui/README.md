@@ -62,6 +62,25 @@ Prerequisites: Docker and an editor with Dev Containers support.
 Every command (install, tests, lint, build, run) is in
 [`AGENTS.md`, Commands](https://github.com/lumina-w/w-ui/blob/main/AGENTS.md#commands).
 
+## Checks
+
+CI runs every check inside the `dev` image of `ui/Dockerfile`. From the repository root, with
+`ui="docker compose --env-file .env.local --profile ui run --rm ui"`:
+
+| Command                           | What it checks                                                            |
+| --------------------------------- | ------------------------------------------------------------------------- |
+| `$ui pnpm run lint`               | ESLint with no warnings                                                   |
+| `$ui pnpm run typecheck`          | TypeScript                                                                |
+| `$ui pnpm run test:coverage`      | Unit and SSR tests, coverage at 80% (branches 75%)                        |
+| `$ui pnpm run storybook:build`    | The Storybook the three suites below read                                 |
+| `$ui pnpm run test:a11y`          | axe (WCAG 2.2 AA) and interactions on the built Storybook                 |
+| `$ui pnpm run test:stories`       | Every story, with its `play` function, as a test in Chromium              |
+| `$ui pnpm run test:visual`        | Every story in light and dark against the baselines in `visual/baselines` |
+| `$ui pnpm run test:visual:update` | Rewrites the baselines after an intended change; review the image diff    |
+
+`test:visual` refuses to run outside the image, because fonts and rendering differ between
+machines. The first four also run on the host with `pnpm run <script>` inside `ui/`.
+
 ## Architecture
 
 Components are layered atoms, molecules, organisms and templates that read only semantic tokens generated
