@@ -1,4 +1,4 @@
-# Security policy: luminaw-os-back
+# Security policy: luminaw
 
 ## Contents
 
@@ -13,7 +13,7 @@
 ## Reporting a vulnerability
 
 Report it privately through
-[GitHub private vulnerability reporting](https://github.com/lumina-w/luminaw-os-back/security/advisories/new).
+[GitHub private vulnerability reporting](https://github.com/lumina-w/luminaw/security/advisories/new).
 Do not open a public issue, pull request or discussion about it.
 
 Include what is affected, how to reproduce it and what an attacker could do

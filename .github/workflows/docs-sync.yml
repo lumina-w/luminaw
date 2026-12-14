@@ -26,36 +26,36 @@ permissions: {}
 jobs:
   lumina-w:
     if: github.event.schedule == '0 11 * * *' || inputs.project == 'lumina-w'
-    uses: lumina-w/agents/.github/workflows/docs-sync.yml@v5
+    uses: lumina-w/agents/.github/workflows/docs-sync.yml@v6
     permissions:
       contents: write
       pull-requests: write
       id-token: write
     secrets: inherit
     with:
-      config_path: docs/lumina-w/docs-sync.config.yml
+      config_path: api/docs/lumina-w/docs-sync.config.yml
       force: ${{ inputs.force || false }}
 
   okroot:
     if: github.event.schedule == '0 12 * * *' || inputs.project == 'okroot'
-    uses: lumina-w/agents/.github/workflows/docs-sync.yml@v5
+    uses: lumina-w/agents/.github/workflows/docs-sync.yml@v6
     permissions:
       contents: write
       pull-requests: write
       id-token: write
     secrets: inherit
     with:
-      config_path: docs/products/okroot/docs-sync.config.yml
+      config_path: api/docs/products/okroot/docs-sync.config.yml
       force: ${{ inputs.force || false }}
 
   terracore:
     if: github.event.schedule == '0 13 * * *' || inputs.project == 'terracore'
-    uses: lumina-w/agents/.github/workflows/docs-sync.yml@v5
+    uses: lumina-w/agents/.github/workflows/docs-sync.yml@v6
     permissions:
       contents: write
       pull-requests: write
       id-token: write
     secrets: inherit
     with:
-      config_path: docs/products/terracore/docs-sync.config.yml
+      config_path: api/docs/products/terracore/docs-sync.config.yml
       force: ${{ inputs.force || false }}

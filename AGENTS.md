@@ -1,4 +1,4 @@
-# AGENTS.md: luminaw-os-back
+# AGENTS.md: luminaw
 
 Instructions for any AI coding agent working in this repository.
 
