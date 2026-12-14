@@ -27,6 +27,7 @@ x-app: &app
     TZ: America/Bogota
   volumes:
     - ./api:/app
+    - company-google-grants:/company-google-grants
     # The whole checkout, for the dev container's git hooks (.devcontainer).
     - .:/workspace
   networks:
@@ -119,5 +120,7 @@ networks:
     name: os-net
 
 volumes:
+  company-google-grants:
+    name: os-api-${APP_ENV}-company-google-grants
   db-data:
     name: os-api-${APP_ENV}-db-data

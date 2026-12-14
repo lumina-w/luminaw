@@ -1654,6 +1654,64 @@ paths:
               schema:
                 $ref: '#/components/schemas/CompanyConnection'
           description: ''
+  /api/v1/commercial/company-connections/{id}/authorize/:
+    post:
+      operationId: commercial_company_connections_authorize_create
+      description: Configure a shared business source before authorizing access to
+        its data.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this company connection.
+        required: true
+      tags:
+      - commercial
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthorizationLink'
+          description: ''
+  /api/v1/commercial/company-connections/{id}/revoke/:
+    post:
+      operationId: commercial_company_connections_revoke_create
+      description: Configure a shared business source before authorizing access to
+        its data.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this company connection.
+        required: true
+      tags:
+      - commercial
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CompanyConnection'
+          description: ''
+  /api/v1/commercial/company-connections/google-callback/:
+    get:
+      operationId: commercial_company_connections_google_callback_retrieve
+      description: Configure a shared business source before authorizing access to
+        its data.
+      tags:
+      - commercial
+      security:
+      - cookieAuth: []
+      responses:
+        '302':
+          description: No response body
   /api/v1/commercial/contracts/:
     get:
       operationId: commercial_contracts_list
@@ -18614,6 +18672,14 @@ components:
       - otpauth_url
       - qr_svg
       - secret
+    AuthorizationLink:
+      type: object
+      properties:
+        url:
+          type: string
+          format: uri
+      required:
+      - url
     AutonomyLevelEnum:
       enum:
       - 0
@@ -19568,12 +19634,30 @@ components:
           type: string
           format: date-time
           readOnly: true
+        authorized:
+          type: boolean
+          readOnly: true
+        sync_error:
+          type: string
+          readOnly: true
+        last_synced_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        stale:
+          type: boolean
+          readOnly: true
       required:
       - account_email
+      - authorized
       - created_at
       - id
+      - last_synced_at
       - provider
+      - stale
       - status
+      - sync_error
       - updated_at
     CompanyConnectionProviderEnum:
       enum:
@@ -19587,10 +19671,14 @@ components:
       enum:
       - authorization_required
       - paused
+      - connected
+      - error
       type: string
       description: |-
         * `authorization_required` - Authorization required
         * `paused` - Paused
+        * `connected` - Connected
+        * `error` - Needs attention
     Complete:
       type: object
       properties:
@@ -23583,6 +23671,20 @@ components:
         updated_at:
           type: string
           format: date-time
+          readOnly: true
+        authorized:
+          type: boolean
+          readOnly: true
+        sync_error:
+          type: string
+          readOnly: true
+        last_synced_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        stale:
+          type: boolean
           readOnly: true
     PatchedContact:
       type: object

@@ -255,11 +255,19 @@ class CompanyConnection(models.Model):
     class Status(models.TextChoices):
         AUTHORIZATION_REQUIRED = "authorization_required", "Authorization required"
         PAUSED = "paused", "Paused"
+        CONNECTED = "connected", "Connected"
+        ERROR = "error", "Needs attention"
 
     provider = models.CharField(max_length=5, choices=Provider.choices, unique=True)
     account_email = models.EmailField()
     drive_folder_id = models.CharField(max_length=128, blank=True)
     paused = models.BooleanField(default=False)
+    authorized = models.BooleanField(default=False)
+    oauth_state = models.CharField(max_length=64, blank=True)
+    oauth_expires_at = models.DateTimeField(null=True)
+    sync_cursor = models.TextField(blank=True)
+    sync_error = models.CharField(max_length=40, blank=True)
+    last_synced_at = models.DateTimeField(null=True)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
@@ -277,7 +285,31 @@ class CompanyConnection(models.Model):
 
     @property
     def status(self):
-        return self.Status.PAUSED if self.paused else self.Status.AUTHORIZATION_REQUIRED
+        if self.paused:
+            return self.Status.PAUSED
+        if self.sync_error == "authorization_expired":
+            return self.Status.AUTHORIZATION_REQUIRED
+        if self.sync_error:
+            return self.Status.ERROR
+        return self.Status.CONNECTED if self.authorized else self.Status.AUTHORIZATION_REQUIRED
+
+    def reset_sync(self):
+        self.sync_cursor = ""
+        self.sync_error = ""
+        self.last_synced_at = None
+        self.items.all().delete()
 
     def __str__(self):
         return self.get_provider_display()
+
+
+
+class CompanySourceItem(models.Model):
+    connection = models.ForeignKey(CompanyConnection, on_delete=models.CASCADE, related_name="items")
+    provider_id = models.CharField(max_length=255)
+    metadata = models.JSONField()
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=["connection", "provider_id"], name="commercial_company_source_item_unique"),
+        ]

@@ -60,6 +60,10 @@ if DATABASES["default"]["ENGINE"].endswith("sqlite3"):
     # The job queue schema is PL/pgSQL; on SQLite the queue is only reachable through procrastinate's in-memory connector.
     MIGRATION_MODULES = {"procrastinate": None}
 
+COMPANY_GOOGLE_CLIENTS = json.loads(os.environ.get("COMPANY_GOOGLE_CLIENTS", "{}"))
+COMPANY_GOOGLE_REDIRECT_URI = os.environ.get("COMPANY_GOOGLE_REDIRECT_URI", "")
+COMPANY_GOOGLE_GRANTS_DIR = os.environ.get("COMPANY_GOOGLE_GRANTS_DIR", "")
+
 AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"},
     {"NAME": "django.contrib.auth.password_validation.MinimumLengthValidator", "OPTIONS": {"min_length": 12}},

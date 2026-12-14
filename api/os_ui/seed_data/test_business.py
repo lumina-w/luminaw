@@ -33,7 +33,7 @@ class BusinessSeedTests(TestCase):
         first = _counts()
         empty = [label for label, count in first.items() if count == 0]
         # The Owner chooses which company resources to register.
-        self.assertEqual(empty, ["commercial.CompanyConnection"])
+        self.assertEqual(empty, ["commercial.CompanyConnection", "commercial.CompanySourceItem"])
 
         ctx = SeedContext(owner=owner)
         core.seed(ctx)

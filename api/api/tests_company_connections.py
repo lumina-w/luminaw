@@ -31,6 +31,9 @@ class CompanyConnectionTests(APITestCaseBase):
             self.assertEqual(self.client.get(detail_url).status_code, 403)
             self.assertEqual(self._register(self.drive).status_code, 403)
             self.assertEqual(self._edit(detail_url, {"paused": True}).status_code, 403)
+            for action in ("authorize", "revoke"):
+                self.assertEqual(self.client.post(detail_url + action + "/").status_code, 403)
+            self.assertEqual(self.client.get(reverse("api-company-connection-google-callback")).status_code, 403)
 
         assert_denied()
         self._make_user("commercial-user", "os-commercial", can_request=True)

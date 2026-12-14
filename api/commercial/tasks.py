@@ -6,6 +6,8 @@ from work.models import Department, Task
 from work.tasks import WORK_QUEUE
 
 from commercial import services
+from commercial.company_sync import sync_connection
+from commercial.models import CompanyConnection
 
 
 @app.periodic(cron="0 12 * * *", periodic_id="commercial-renewal-reminders")
@@ -61,3 +63,11 @@ def queue_whatsapp_reply(contact_id):
         ).defer(contact_id=contact_id)
     except AlreadyEnqueued:
         pass
+
+
+
+@app.periodic(cron="*/15 * * * *", periodic_id="commercial-company-sync")
+@app.task(name="commercial.company_sync", queue=WORK_QUEUE, lock="commercial-company-sync")
+def company_sync(timestamp: int = 0):
+    for connection_id in CompanyConnection.objects.filter(authorized=True, paused=False).values_list("pk", flat=True):
+        sync_connection(connection_id)
