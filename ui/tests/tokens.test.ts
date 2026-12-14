@@ -205,12 +205,11 @@ describe('token tiers', () => {
 
   /*
    * Components read semantic tokens, never a primitive (design system standard, section 4).
-   * The palette is already clean. The families below are the uses that predate the rule:
+   * The palette and the spacing scale are already clean. The families below are the uses that predate the rule:
    * each number only goes down, and reaches zero as the component layers are migrated
    * (docs/roadmap.md, "Design system standard").
    */
   const knownPrimitiveUses: Record<string, number> = {
-    space: 532,
     radius: 29,
     'font-family': 8,
     'font-weight': 13,

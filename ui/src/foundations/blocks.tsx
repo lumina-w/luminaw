@@ -167,7 +167,7 @@ const previewStyle = (preview: Preview, property: string): CSSProperties | undef
   const value = `var(${property})`;
   switch (preview) {
     case 'bar':
-      return { width: value, height: 'var(--w-space-3)' };
+      return { width: value, height: 'var(--w-size-skeleton-line)' };
     case 'box':
       return { width: value, height: value };
     case 'radius':

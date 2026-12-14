@@ -34,7 +34,7 @@ export const Default: Story = {
           { id: '3', question: '¿Facturas en pesos?', answer: 'Sí, en COP o USD.' },
         ]}
         aside={
-          <div style={{ display: 'grid', gap: 'var(--w-space-3)', justifyItems: 'start' }}>
+          <div style={{ display: 'grid', gap: 'var(--w-gap-md)', justifyItems: 'start' }}>
             <Text variant="heading-sm">¿Otra pregunta?</Text>
             <Button variant="secondary" icon="envelope" href="#contact">
               Escribirnos

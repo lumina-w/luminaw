@@ -34,7 +34,7 @@ export const Default: Story = {
         actions={actions}
         media={<Figure src={logo} alt="Retrato" ratio="4/5" accentBar />}
         proof={
-          <div style={{ display: 'flex', gap: 'var(--w-space-8)', flexWrap: 'wrap' }}>
+          <div style={{ display: 'flex', gap: 'var(--w-gap-3xl)', flexWrap: 'wrap' }}>
             <Stat value="12" label="Productos en producción" size="sm" />
             <Stat value="0" label="Incidentes críticos" size="sm" />
           </div>

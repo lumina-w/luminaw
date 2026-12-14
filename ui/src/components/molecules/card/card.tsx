@@ -25,7 +25,7 @@ export interface CardProps extends HTMLAttributes<HTMLElement> {
   media?: ReactNode;
   /** Place media at the edge or inside the card padding. */
   mediaPlacement?: 'edge' | 'inset';
-  /** `spacious` for a lone panel such as a sign-in card: `--w-space-8` instead of `--w-space-6`. */
+  /** `spacious` for a lone panel such as a sign-in card: `inset-3xl` instead of `inset-2xl`. */
   padding?: 'default' | 'spacious';
 }
 

@@ -68,7 +68,7 @@ Two tiers exist today, used in one direction:
 
 - **Primitive**: `palette`, `font.family`, `font.weight`, `space` and the radius scale
   (`none`, `xs`, `sm`, `full`). Raw values, named by what they are.
-- **Semantic**: everything else (`color`, `font.style`, `layout`, `size`, `radius.surface`,
+- **Semantic**: everything else (`color`, `font.style`, `gap`, `inset`, `offset`, `layout`, `size`, `radius.surface`,
   `radius.control`, `border`, `shadow`, `blur`, `opacity`, `focus`, `motion`, `breakpoint`,
   `z-index`). A role, named by what it is for; light and dark change only these.
 
@@ -163,6 +163,13 @@ in the shared scale; they sit within 4px of `display-xl` or `heading-lg` and map
 - `space`: `0`, `px` 1px, `0-5` 2px, then 4px steps `1` to `6` (4 to 24px) with the
   half steps `1-5` 6px, `2-5` 10px, `3-5` 14px, `4-5` 18px and `5-5` 22px used by controls, `8` 32, `10` 40,
   `12` 48, `16` 64, `20` 80, `24` 96, `32` 128. Same keys as the Tailwind scale.
+  Primitive: components never read it.
+- `gap` (between siblings), `inset` (padding) and `offset` (distance from a part's place):
+  the roles components read. They share the size names `4xs` 2px, `3xs` 4, `2xs` 6, `xs` 8,
+  `sm` 10, `md` 12, `lg` 16, `xl` 20, `2xl` 24, `3xl` 32, `4xl` 40, `5xl` 48, `6xl` 64 and
+  `7xl` 80 (`offset` stops where it is used), each an alias of a scale step, plus
+  `gap-loader` 18px, `inset-field` 14px, `inset-button-compact` 18px and `inset-button-lg`
+  22px.
 - `layout`: `container` 1280px, `gutter` clamp(20px, 4vw, 48px), `section`
   clamp(80px, 10vw, 144px), `section-compact` clamp(56px, 7vw, 96px), `header-height` 64px,
   `scroll-padding` 88px, `float-offset` 16px, `float-gap` 12px (floating button stack),
@@ -171,7 +178,9 @@ in the shared scale; they sit within 4px of `display-xl` or `heading-lg` and map
   `control-lg` 50px, `icon-sm/md/lg` 16/20/24px, `icon-compact` 18px (compact buttons), `fab` 56px, `status-dot` 7px, `status-dot-lg` 8px, `input` 48px, `input-min-width` 12rem, `form-target` 44px,
   `checkbox` 18px, `avatar-sm/md/lg/xl` 28/40/56/104px, `progress` 2px, `marker-sm/md` 5/8px,
   `switch-width/height/thumb` 40/24/18px, `slider-track` 4px, `slider-thumb` 20px,
-  `skeleton-line` 12px.
+  `skeleton-line` 12px, and one per part that has its own measure (`rule`, `radio-dot`,
+  `adornment`, `loader-mark`, `loader-bar`, `tag-field`, `chart-swatch`, `chart-plot`,
+  `sparkline-width`, `sparkline-height`, `editor-preview`, `feature-icon`).
 
 ## Shape, depth, motion
 

@@ -1945,6 +1945,193 @@
       "$description": "22px step of the spacing scale."
     }
   },
+  "gap": {
+    "$type": "dimension",
+    "$description": "Distance between siblings: the gap of a row, a stack or a grid, and the margin that separates two parts. Components read these, never the scale.",
+    "$extensions": {
+      "co.luminaw": {
+        "tier": "semantic"
+      }
+    },
+    "4xs": {
+      "$value": "{space.0-5}",
+      "$description": "2px between siblings."
+    },
+    "3xs": {
+      "$value": "{space.1}",
+      "$description": "4px between siblings."
+    },
+    "2xs": {
+      "$value": "{space.1-5}",
+      "$description": "6px between siblings."
+    },
+    "xs": {
+      "$value": "{space.2}",
+      "$description": "8px between siblings."
+    },
+    "sm": {
+      "$value": "{space.2-5}",
+      "$description": "10px between siblings."
+    },
+    "md": {
+      "$value": "{space.3}",
+      "$description": "12px between siblings."
+    },
+    "lg": {
+      "$value": "{space.4}",
+      "$description": "16px between siblings."
+    },
+    "xl": {
+      "$value": "{space.5}",
+      "$description": "20px between siblings."
+    },
+    "2xl": {
+      "$value": "{space.6}",
+      "$description": "24px between siblings."
+    },
+    "3xl": {
+      "$value": "{space.8}",
+      "$description": "32px between siblings."
+    },
+    "4xl": {
+      "$value": "{space.10}",
+      "$description": "40px between siblings."
+    },
+    "5xl": {
+      "$value": "{space.12}",
+      "$description": "48px between siblings."
+    },
+    "6xl": {
+      "$value": "{space.16}",
+      "$description": "64px between siblings."
+    },
+    "7xl": {
+      "$value": "{space.20}",
+      "$description": "80px between siblings."
+    },
+    "loader": {
+      "$value": "{space.4-5}",
+      "$description": "Between the mark and the bar of the full page loader."
+    }
+  },
+  "inset": {
+    "$type": "dimension",
+    "$description": "Padding between the edge of a box and its content. Components read these, never the scale.",
+    "$extensions": {
+      "co.luminaw": {
+        "tier": "semantic"
+      }
+    },
+    "4xs": {
+      "$value": "{space.0-5}",
+      "$description": "2px of padding."
+    },
+    "3xs": {
+      "$value": "{space.1}",
+      "$description": "4px of padding."
+    },
+    "2xs": {
+      "$value": "{space.1-5}",
+      "$description": "6px of padding."
+    },
+    "xs": {
+      "$value": "{space.2}",
+      "$description": "8px of padding."
+    },
+    "sm": {
+      "$value": "{space.2-5}",
+      "$description": "10px of padding."
+    },
+    "md": {
+      "$value": "{space.3}",
+      "$description": "12px of padding."
+    },
+    "lg": {
+      "$value": "{space.4}",
+      "$description": "16px of padding."
+    },
+    "xl": {
+      "$value": "{space.5}",
+      "$description": "20px of padding."
+    },
+    "2xl": {
+      "$value": "{space.6}",
+      "$description": "24px of padding."
+    },
+    "3xl": {
+      "$value": "{space.8}",
+      "$description": "32px of padding."
+    },
+    "4xl": {
+      "$value": "{space.10}",
+      "$description": "40px of padding."
+    },
+    "5xl": {
+      "$value": "{space.12}",
+      "$description": "48px of padding."
+    },
+    "6xl": {
+      "$value": "{space.16}",
+      "$description": "64px of padding."
+    },
+    "7xl": {
+      "$value": "{space.20}",
+      "$description": "80px of padding."
+    },
+    "field": {
+      "$value": "{space.3-5}",
+      "$description": "Inline padding of inputs, selects, search fields and the rows of their menus."
+    },
+    "button-compact": {
+      "$value": "{space.4-5}",
+      "$description": "Inline padding of compact buttons."
+    },
+    "button-lg": {
+      "$value": "{space.5-5}",
+      "$description": "Inline padding of large buttons."
+    }
+  },
+  "offset": {
+    "$type": "dimension",
+    "$description": "How far a part sits from the place it would otherwise take: a focus outline, a badge on a corner, the travel of an entering panel, a sticky region under the header.",
+    "$extensions": {
+      "co.luminaw": {
+        "tier": "semantic"
+      }
+    },
+    "4xs": {
+      "$value": "{space.0-5}",
+      "$description": "2px of offset."
+    },
+    "3xs": {
+      "$value": "{space.1}",
+      "$description": "4px of offset."
+    },
+    "2xs": {
+      "$value": "{space.1-5}",
+      "$description": "6px of offset."
+    },
+    "xs": {
+      "$value": "{space.2}",
+      "$description": "8px of offset."
+    },
+    "sm": {
+      "$value": "{space.2-5}",
+      "$description": "10px of offset."
+    },
+    "md": {
+      "$value": "{space.3}",
+      "$description": "12px of offset."
+    },
+    "lg": {
+      "$value": "{space.4}",
+      "$description": "16px of offset."
+    },
+    "2xl": {
+      "$value": "{space.6}",
+      "$description": "24px of offset."
+    }
+  },
   "layout": {
     "$type": "dimension",
     "$description": "Page-level measures: container, gutters, section rhythm and fixed regions.",
@@ -2304,6 +2491,58 @@
         "unit": "rem"
       },
       "$description": "Side of the QR code in two-factor setup."
+    },
+    "rule": {
+      "$value": "{space.5}",
+      "$description": "Length of the rule before an eyebrow."
+    },
+    "rule-lg": {
+      "$value": "{space.8}",
+      "$description": "Length of the rule before a quote attribution."
+    },
+    "radio-dot": {
+      "$value": "{space.2}",
+      "$description": "Dot of a selected radio."
+    },
+    "adornment": {
+      "$value": "{space.12}",
+      "$description": "Width of a button inside the end of an input, such as the password toggle."
+    },
+    "loader-mark": {
+      "$value": "{space.12}",
+      "$description": "Width of the mark in the full page loader."
+    },
+    "loader-bar": {
+      "$value": "{space.32}",
+      "$description": "Width of the bar in the full page loader."
+    },
+    "tag-field": {
+      "$value": "{space.24}",
+      "$description": "Width the text field of a tag input keeps before it wraps."
+    },
+    "chart-swatch": {
+      "$value": "{space.3}",
+      "$description": "Colour swatch of a chart legend."
+    },
+    "chart-plot": {
+      "$value": "{space.32}",
+      "$description": "Height of a small chart plot; the larger sizes multiply it."
+    },
+    "sparkline-width": {
+      "$value": "{space.24}",
+      "$description": "Width of a sparkline."
+    },
+    "sparkline-height": {
+      "$value": "{space.6}",
+      "$description": "Height of a sparkline."
+    },
+    "editor-preview": {
+      "$value": "{space.32}",
+      "$description": "Smallest height of the markdown editor preview."
+    },
+    "feature-icon": {
+      "$value": "{space.10}",
+      "$description": "Icon tile of a feature grid."
     }
   },
   "radius": {

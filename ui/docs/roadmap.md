@@ -52,13 +52,14 @@ Done:
   `slate-550` in dark, checked with the other contrast pairs.
 - `ui/Dockerfile` with the `deps`, `dev`, `build` and `runtime` stages, and Storybook in
   Compose (`docker compose --env-file .env.local --profile ui up ui`).
+- A semantic spacing tier: `gap`, `inset` and `offset` roles over the primitive scale, and a
+  `size` token for each dimension that read it. No component reads `--w-space-*`.
 
 Pending, in order:
 
 - Primitive tokens still read by components (`knownPrimitiveUses` in `tests/tokens.test.ts`):
-  the spacing scale (`--w-space-*`, 532 uses) needs a semantic spacing tier, which is a design
-  decision for the owner; the radius scale (29), font families (8) and font weights (13) are
-  replaced with roles as each layer is migrated.
+  the radius scale (29), font families (8) and font weights (13) are replaced with roles as
+  each layer is migrated.
 - `forced-colors: active`: only the focus outline is covered; each component whose state
   relies on a background or a shadow gets a border or outline in system colours.
 - Component API conventions (section 5) per layer: `variant` and `size` names, controlled and
