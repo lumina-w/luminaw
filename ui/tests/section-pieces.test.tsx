@@ -277,12 +277,14 @@ describe('section pieces', () => {
   it('preserves content semantics and independent actions', () => {
     render(
       <>
-        <Bento as="ul">
-          <li>
-            <Card>
-              <Byline name="Ana Torres" href="/author" meta="6 min read" />
-            </Card>
-          </li>
+        <Bento asChild>
+          <ul>
+            <li>
+              <Card>
+                <Byline name="Ana Torres" href="/author" meta="6 min read" />
+              </Card>
+            </li>
+          </ul>
         </Bento>
         <Row label="Status" actions={<button type="button">Edit</button>}>
           Published
@@ -438,5 +440,26 @@ describe('interactive molecules', () => {
     render(<Marquee items={['Design', 'Code']} label="Topics" />);
     expect(screen.getAllByRole('listitem')).toHaveLength(2);
     expect(screen.queryByRole('button')).toBeNull();
+  });
+});
+
+describe('Card asChild', () => {
+  it('renders the child as the card and keeps the media and the body inside it', () => {
+    const ref = { current: null as HTMLElement | null };
+    render(
+      <Card asChild media={<img alt="Cover" src="/cover.png" />} ref={ref} className="mine">
+        <section aria-label="Plan">Content</section>
+      </Card>,
+    );
+    const card = screen.getByRole('region', { name: 'Plan' });
+    expect(card).toHaveClass('w-card', 'w-card--media', 'mine');
+    expect(ref.current).toBe(card);
+    expect(card.querySelector('.w-card__media img')).toHaveAttribute('alt', 'Cover');
+    expect(card.querySelector('.w-card__body')).toHaveTextContent('Content');
+  });
+
+  it('is an article by default', () => {
+    render(<Card>Content</Card>);
+    expect(screen.getByText('Content').tagName).toBe('ARTICLE');
   });
 });

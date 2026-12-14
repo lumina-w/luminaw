@@ -17,8 +17,8 @@ export function EmptyState({ title, description, action, level = 2, className }:
         {title}
       </Heading>
       {description && (
-        <Text as="div" tone="secondary" className="w-empty-state__description">
-          {description}
+        <Text asChild tone="secondary" className="w-empty-state__description">
+          <div>{description}</div>
         </Text>
       )}
       {action && <div>{action}</div>}

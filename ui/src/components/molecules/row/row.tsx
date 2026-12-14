@@ -13,8 +13,8 @@ export function Row({ label, children, actions, className }: RowProps) {
   return (
     <div className={cn('w-row', className)}>
       <div className="w-row__main">
-        <Text as="div" tone="secondary" className="w-row__label">
-          {label}
+        <Text asChild tone="secondary" className="w-row__label">
+          <div>{label}</div>
         </Text>
         <div>{children}</div>
       </div>

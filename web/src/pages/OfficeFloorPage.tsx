@@ -90,23 +90,25 @@ export function OfficeFloorPage() {
       {data.agents_paused && <Notice tone="warning">{t.agents.allPaused}</Notice>}
       {failed && <Notice tone="danger">{t.office.loadError}</Notice>}
       <div className="grid gap-(--w-space-6) xl:grid-cols-3">
-        <Card as="section" className="grid content-start gap-(--w-space-3) xl:col-span-2">
-          <Heading level={2} variant="heading-xs">
-            {f.title}
-          </Heading>
-          {data.agents.length === 0 ? (
-            <EmptyState title={f.empty} level={3} />
-          ) : (
-            <FloorScene
-              agents={data.agents}
-              messages={data.messages}
-              now={new Date(data.generated_at).getTime()}
-              selected={selected}
-              onSelect={(item) => setSelected(item.id === selected ? null : item.id)}
-              describe={describe}
-              say={say}
-            />
-          )}
+        <Card asChild className="grid content-start gap-(--w-space-3) xl:col-span-2">
+          <section>
+            <Heading level={2} variant="heading-xs">
+              {f.title}
+            </Heading>
+            {data.agents.length === 0 ? (
+              <EmptyState title={f.empty} level={3} />
+            ) : (
+              <FloorScene
+                agents={data.agents}
+                messages={data.messages}
+                now={new Date(data.generated_at).getTime()}
+                selected={selected}
+                onSelect={(item) => setSelected(item.id === selected ? null : item.id)}
+                describe={describe}
+                say={say}
+              />
+            )}
+          </section>
         </Card>
         {agent ? (
           <AgentChat
@@ -200,15 +202,17 @@ function Channel({
 }) {
   const { t } = useLanguage();
   return (
-    <Card as="section" className="grid content-start gap-(--w-space-3)">
-      <Heading level={2} variant="heading-xs">
-        {t.office.floor.channel}
-      </Heading>
-      <MessageList
-        messages={[...messages].reverse()}
-        say={say}
-        empty={t.office.floor.channelEmpty}
-      />
+    <Card asChild className="grid content-start gap-(--w-space-3)">
+      <section>
+        <Heading level={2} variant="heading-xs">
+          {t.office.floor.channel}
+        </Heading>
+        <MessageList
+          messages={[...messages].reverse()}
+          say={say}
+          empty={t.office.floor.channelEmpty}
+        />
+      </section>
     </Card>
   );
 }
@@ -268,83 +272,85 @@ function AgentChat({
   };
 
   return (
-    <Card as="section" className="grid content-start gap-(--w-space-4)">
-      <div className="flex items-center gap-(--w-space-3)">
-        <Avatar name={agent.name} size="md" />
-        <div className="grid">
-          <Heading level={2} variant="heading-xs">
-            {fill(f.chatTitle, { name: agent.name })}
-          </Heading>
-          <Text variant="caption" tone="secondary">
-            {agent.job_title}
-          </Text>
+    <Card asChild className="grid content-start gap-(--w-space-4)">
+      <section>
+        <div className="flex items-center gap-(--w-space-3)">
+          <Avatar name={agent.name} size="md" />
+          <div className="grid">
+            <Heading level={2} variant="heading-xs">
+              {fill(f.chatTitle, { name: agent.name })}
+            </Heading>
+            <Text variant="caption" tone="secondary">
+              {agent.job_title}
+            </Text>
+          </div>
+          <StatusBadge tone={STATE_TONES[agent.state]} className="ml-auto">
+            {f.states[agent.state]}
+          </StatusBadge>
         </div>
-        <StatusBadge tone={STATE_TONES[agent.state]} className="ml-auto">
-          {f.states[agent.state]}
-        </StatusBadge>
-      </div>
-      {agent.run && (
-        <Text variant="body-sm">
-          {fill(f.currentTask, { title: agent.run.title })}{' '}
-          {agent.run.url && (
-            <TextLink href={agent.run.url} target="_blank" rel="noreferrer">
-              {f.openOnGitHub}
-            </TextLink>
-          )}
-        </Text>
-      )}
-      {thread.data ? (
-        <MessageList messages={thread.data} say={say} empty={f.threadEmpty} />
-      ) : (
-        <LoadingPage />
-      )}
-      {owner ? (
-        <form className="grid gap-(--w-space-3)" onSubmit={submit}>
-          {error && <Notice tone="danger">{error}</Notice>}
-          {pickRepository && (
-            <Field
-              label={f.repository}
-              required={needsRepository}
-              helper={agent.run ? f.repositoryHelper : undefined}
-            >
+        {agent.run && (
+          <Text variant="body-sm">
+            {fill(f.currentTask, { title: agent.run.title })}{' '}
+            {agent.run.url && (
+              <TextLink href={agent.run.url} target="_blank" rel="noreferrer">
+                {f.openOnGitHub}
+              </TextLink>
+            )}
+          </Text>
+        )}
+        {thread.data ? (
+          <MessageList messages={thread.data} say={say} empty={f.threadEmpty} />
+        ) : (
+          <LoadingPage />
+        )}
+        {owner ? (
+          <form className="grid gap-(--w-space-3)" onSubmit={submit}>
+            {error && <Notice tone="danger">{error}</Notice>}
+            {pickRepository && (
+              <Field
+                label={f.repository}
+                required={needsRepository}
+                helper={agent.run ? f.repositoryHelper : undefined}
+              >
+                {(control) => (
+                  <Select
+                    {...control}
+                    options={repositoryOptions}
+                    value={repository}
+                    onValueChange={setRepository}
+                    placeholder={f.repositoryPlaceholder}
+                    emptyText={f.repositoryEmpty}
+                  />
+                )}
+              </Field>
+            )}
+            <Field label={f.message} helper={agent.run ? f.messageHelper : undefined}>
               {(control) => (
-                <Select
+                <Textarea
                   {...control}
-                  options={repositoryOptions}
-                  value={repository}
-                  onValueChange={setRepository}
-                  placeholder={f.repositoryPlaceholder}
-                  emptyText={f.repositoryEmpty}
+                  rows={3}
+                  value={text}
+                  onChange={(event) => setText(event.target.value)}
                 />
               )}
             </Field>
-          )}
-          <Field label={f.message} helper={agent.run ? f.messageHelper : undefined}>
-            {(control) => (
-              <Textarea
-                {...control}
-                rows={3}
-                value={text}
-                onChange={(event) => setText(event.target.value)}
-              />
-            )}
-          </Field>
-          <Button
-            type="submit"
-            icon="paper-plane-tilt"
-            loading={sending}
-            loadingLabel={f.sending}
-            disabled={!text.trim() || (needsRepository && !repository)}
-            disabledReason={t.common.completeFields}
-          >
-            {f.send}
-          </Button>
-        </form>
-      ) : (
-        <Text variant="caption" tone="secondary">
-          {f.onlyOwner}
-        </Text>
-      )}
+            <Button
+              type="submit"
+              icon="paper-plane-tilt"
+              loading={sending}
+              loadingLabel={f.sending}
+              disabled={!text.trim() || (needsRepository && !repository)}
+              disabledReason={t.common.completeFields}
+            >
+              {f.send}
+            </Button>
+          </form>
+        ) : (
+          <Text variant="caption" tone="secondary">
+            {f.onlyOwner}
+          </Text>
+        )}
+      </section>
     </Card>
   );
 }

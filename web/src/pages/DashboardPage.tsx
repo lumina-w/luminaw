@@ -78,15 +78,17 @@ export function DashboardPage() {
       <div className="grid gap-(--w-space-4) sm:grid-cols-2 xl:grid-cols-4">
         {kpis.map(({ label, value, to }) => (
           <Link key={to} to={to} className="grid min-w-0">
-            <Card as="div">
-              <Stat
-                label={
-                  <Text as="span" tone="link" variant="caption">
-                    {label}
-                  </Text>
-                }
-                value={numbers.format(value)}
-              />
+            <Card asChild>
+              <div>
+                <Stat
+                  label={
+                    <Text asChild tone="link" variant="caption">
+                      <span>{label}</span>
+                    </Text>
+                  }
+                  value={numbers.format(value)}
+                />
+              </div>
             </Card>
           </Link>
         ))}
@@ -94,78 +96,84 @@ export function DashboardPage() {
 
       <div className="grid gap-(--w-space-6) xl:grid-cols-2">
         {followups.map(({ kind, title, items }) => (
-          <Card as="section" key={kind} className="grid content-start gap-(--w-space-3)">
-            <div className="flex flex-wrap items-center justify-between gap-(--w-space-2)">
-              <SectionHeader title={title} variant="heading-xs" />
-              {kind === 'overdue' && items.length > 0 ? (
-                <StatusBadge tone="danger">{numbers.format(items.length)}</StatusBadge>
+          <Card asChild key={kind} className="grid content-start gap-(--w-space-3)">
+            <section>
+              <div className="flex flex-wrap items-center justify-between gap-(--w-space-2)">
+                <SectionHeader title={title} variant="heading-xs" />
+                {kind === 'overdue' && items.length > 0 ? (
+                  <StatusBadge tone="danger">{numbers.format(items.length)}</StatusBadge>
+                ) : (
+                  <Badge>{numbers.format(items.length)}</Badge>
+                )}
+              </div>
+              {items.length === 0 ? (
+                <EmptyState title={t.dashboard.noFollowups} level={3} />
               ) : (
-                <Badge>{numbers.format(items.length)}</Badge>
+                <ul>
+                  {items.map((opportunity) => (
+                    <li key={opportunity.id}>
+                      <Row
+                        label={opportunity.party_name}
+                        className="flex-wrap wrap-anywhere"
+                        actions={
+                          kind === 'overdue' ? (
+                            <StatusBadge tone="danger">
+                              <time dateTime={opportunity.follow_up_date}>
+                                {dates.format(new Date(`${opportunity.follow_up_date}T00:00:00`))}
+                              </time>
+                            </StatusBadge>
+                          ) : (
+                            <StatusBadge tone="info">
+                              {t.sales.stages[opportunity.stage] ?? opportunity.stage}
+                            </StatusBadge>
+                          )
+                        }
+                      >
+                        <Text variant="body-sm">{opportunity.next_action}</Text>
+                      </Row>
+                    </li>
+                  ))}
+                </ul>
               )}
-            </div>
-            {items.length === 0 ? (
-              <EmptyState title={t.dashboard.noFollowups} level={3} />
-            ) : (
-              <ul>
-                {items.map((opportunity) => (
-                  <li key={opportunity.id}>
-                    <Row
-                      label={opportunity.party_name}
-                      className="flex-wrap wrap-anywhere"
-                      actions={
-                        kind === 'overdue' ? (
-                          <StatusBadge tone="danger">
-                            <time dateTime={opportunity.follow_up_date}>
-                              {dates.format(new Date(`${opportunity.follow_up_date}T00:00:00`))}
-                            </time>
-                          </StatusBadge>
-                        ) : (
-                          <StatusBadge tone="info">
-                            {t.sales.stages[opportunity.stage] ?? opportunity.stage}
-                          </StatusBadge>
-                        )
-                      }
-                    >
-                      <Text variant="body-sm">{opportunity.next_action}</Text>
-                    </Row>
-                  </li>
-                ))}
-              </ul>
-            )}
+            </section>
           </Card>
         ))}
       </div>
 
-      <Card as="section" className="grid gap-(--w-space-3)">
-        <SectionHeader title={t.dashboard.activeProducts} variant="heading-xs" />
-        {data.active_products.length === 0 ? (
-          <EmptyState title={t.common.empty} level={3} />
-        ) : (
-          <div className="grid gap-(--w-space-3) sm:grid-cols-2 xl:grid-cols-3">
-            {data.active_products.map((product) => (
-              <Link key={product.id} to={`/products/${product.slug}`} className="grid min-w-0">
-                <Card as="div" className="grid content-start gap-(--w-space-2) wrap-anywhere">
-                  <div className="flex flex-wrap items-center justify-between gap-(--w-space-2)">
-                    <Text as="span" variant="label-md" tone="link">
-                      {product.name}
-                    </Text>
-                    <StatusBadge tone={product.is_public ? 'success' : 'neutral'}>
-                      {product.is_public ? t.common.public : t.common.internal}
-                    </StatusBadge>
-                  </div>
-                  <Text variant="body-sm" tone="secondary" className="line-clamp-2">
-                    {localizeSeededText(product.description, locale)}
-                  </Text>
-                  {product.client_count !== undefined && (
-                    <Text variant="caption" tone="secondary">
-                      {numbers.format(product.client_count)} {t.common.clientsCount}
-                    </Text>
-                  )}
-                </Card>
-              </Link>
-            ))}
-          </div>
-        )}
+      <Card asChild className="grid gap-(--w-space-3)">
+        <section>
+          <SectionHeader title={t.dashboard.activeProducts} variant="heading-xs" />
+          {data.active_products.length === 0 ? (
+            <EmptyState title={t.common.empty} level={3} />
+          ) : (
+            <div className="grid gap-(--w-space-3) sm:grid-cols-2 xl:grid-cols-3">
+              {data.active_products.map((product) => (
+                <Link key={product.id} to={`/products/${product.slug}`} className="grid min-w-0">
+                  <Card asChild className="grid content-start gap-(--w-space-2) wrap-anywhere">
+                    <div>
+                      <div className="flex flex-wrap items-center justify-between gap-(--w-space-2)">
+                        <Text asChild variant="label-md" tone="link">
+                          <span>{product.name}</span>
+                        </Text>
+                        <StatusBadge tone={product.is_public ? 'success' : 'neutral'}>
+                          {product.is_public ? t.common.public : t.common.internal}
+                        </StatusBadge>
+                      </div>
+                      <Text variant="body-sm" tone="secondary" className="line-clamp-2">
+                        {localizeSeededText(product.description, locale)}
+                      </Text>
+                      {product.client_count !== undefined && (
+                        <Text variant="caption" tone="secondary">
+                          {numbers.format(product.client_count)} {t.common.clientsCount}
+                        </Text>
+                      )}
+                    </div>
+                  </Card>
+                </Link>
+              ))}
+            </div>
+          )}
+        </section>
       </Card>
     </div>
   );

@@ -31,7 +31,7 @@ export const Default: Story = {
                 tone: 'danger',
                 status: <Badge variant="subtle">Vencido</Badge>,
                 actions: (
-                  <Button variant="tertiary" size="compact">
+                  <Button variant="tertiary" size="sm">
                     Marcar hecho
                   </Button>
                 ),

@@ -43,8 +43,8 @@ export function DeleteRecordDialog({ path, name, onClose, onDeleted }: DeleteRec
       className="m-auto"
       open={path !== null}
       title={
-        <Text as="span" variant="heading-sm">
-          {t.common.deleteTitle}
+        <Text asChild variant="heading-sm">
+          <span>{t.common.deleteTitle}</span>
         </Text>
       }
       tone="danger"

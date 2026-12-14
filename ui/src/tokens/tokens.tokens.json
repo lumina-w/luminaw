@@ -502,7 +502,7 @@
             "dark": {
               "colorSpace": "srgb",
               "components": [0.251, 0.4824, 1],
-              "alpha": 0.16,
+              "alpha": 0.1,
               "hex": "#407bff"
             }
           },
@@ -2082,7 +2082,7 @@
       "$value": "{space.3-5}",
       "$description": "Inline padding of inputs, selects, search fields and the rows of their menus."
     },
-    "button-compact": {
+    "button-sm": {
       "$value": "{space.4-5}",
       "$description": "Inline padding of compact buttons."
     },

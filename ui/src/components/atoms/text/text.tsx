@@ -1,4 +1,5 @@
-import type { HTMLAttributes } from 'react';
+import { Slot } from '@radix-ui/react-slot';
+import type { ElementType, HTMLAttributes, Ref } from 'react';
 import { cn } from '@/lib/cn';
 import { textStyleTokens } from '@/tokens/token-names';
 
@@ -29,22 +30,23 @@ export const textTones = [
 ] as const;
 export type TextTone = (typeof textTones)[number];
 
-type TextElement = 'p' | 'span' | 'div' | 'strong' | 'em' | 'small' | 'label' | 'code' | 'li';
-
 export interface TextProps extends HTMLAttributes<HTMLElement> {
-  as?: TextElement;
+  /** Render the only child instead of a `p`, with the text style on it. */
+  asChild?: boolean;
+  ref?: Ref<HTMLElement>;
   variant?: TextStyle;
   tone?: TextTone;
 }
 
 export function Text({
-  as: Tag = 'p',
+  asChild = false,
   variant = 'body-md',
   tone = 'primary',
   className,
   ...props
 }: TextProps) {
-  return <Tag className={cn(`w-text--${variant}`, `w-tone--${tone}`, className)} {...props} />;
+  const Root = (asChild ? Slot : 'p') as ElementType;
+  return <Root className={cn(`w-text--${variant}`, `w-tone--${tone}`, className)} {...props} />;
 }
 
 export type HeadingLevel = 1 | 2 | 3 | 4 | 5 | 6;
@@ -61,6 +63,7 @@ const headingStyle: Record<HeadingLevel, TextStyle> = {
 export interface HeadingProps extends HTMLAttributes<HTMLHeadingElement> {
   /** Document outline level; the look comes from `variant`, so both stay independent. */
   level: HeadingLevel;
+  ref?: Ref<HTMLHeadingElement>;
   variant?: TextStyle;
   tone?: TextTone;
 }

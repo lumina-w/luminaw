@@ -17,9 +17,11 @@ function PendingPanel({
   badge: string;
 }) {
   return (
-    <Card as="section" className="grid justify-items-start gap-(--w-space-3)">
-      <StatusBadge tone="info">{badge}</StatusBadge>
-      <EmptyState title={title} description={description} level={2} />
+    <Card asChild className="grid justify-items-start gap-(--w-space-3)">
+      <section>
+        <StatusBadge tone="info">{badge}</StatusBadge>
+        <EmptyState title={title} description={description} level={2} />
+      </section>
     </Card>
   );
 }

@@ -75,8 +75,10 @@ export function OfficeLivePage() {
       {failed && <Notice tone="danger">{o.loadError}</Notice>}
       <div className="grid gap-(--w-space-4) sm:grid-cols-2 xl:grid-cols-4">
         {counters.map((counter) => (
-          <Card as="div" key={counter.label}>
-            <Stat label={counter.label} value={numbers.format(counter.value)} />
+          <Card asChild key={counter.label}>
+            <div>
+              <Stat label={counter.label} value={numbers.format(counter.value)} />
+            </div>
           </Card>
         ))}
       </div>
@@ -86,80 +88,86 @@ export function OfficeLivePage() {
       <RunDetailDialog runId={openRun} onClose={() => setOpenRun(null)} onChanged={reload} />
       <div className="grid gap-(--w-space-6) xl:grid-cols-3">
         <div className="grid content-start gap-(--w-space-6) xl:col-span-2">
-          <Card as="section" className="grid gap-(--w-space-3)">
-            <Heading level={2} variant="heading-xs">
-              {o.activeRuns}
-            </Heading>
-            {data.active_runs.length === 0 ? (
-              <Text tone="secondary">{o.noActiveRuns}</Text>
-            ) : (
-              <ul>
-                {data.active_runs.map((run) => (
-                  <li key={run.id}>
-                    <Row
-                      label={`${run.agent_name ?? t.agents.sources[run.source]}: ${run.task_title}`}
-                      className="flex-wrap wrap-anywhere"
-                      actions={
-                        <Button
-                          type="button"
-                          size="compact"
-                          variant="secondary"
-                          icon="arrow-square-out"
-                          onClick={() => setOpenRun(run.id)}
-                          aria-label={`${t.work.seeTask} ${run.task_title}`}
-                        >
-                          {t.work.seeTask}
-                        </Button>
-                      }
-                    >
-                      <StatusBadge tone={RUN_TONES[run.status]}>
-                        {t.work.runStatuses[run.status]}
-                      </StatusBadge>
-                    </Row>
-                  </li>
-                ))}
-              </ul>
-            )}
+          <Card asChild className="grid gap-(--w-space-3)">
+            <section>
+              <Heading level={2} variant="heading-xs">
+                {o.activeRuns}
+              </Heading>
+              {data.active_runs.length === 0 ? (
+                <Text tone="secondary">{o.noActiveRuns}</Text>
+              ) : (
+                <ul>
+                  {data.active_runs.map((run) => (
+                    <li key={run.id}>
+                      <Row
+                        label={`${run.agent_name ?? t.agents.sources[run.source]}: ${run.task_title}`}
+                        className="flex-wrap wrap-anywhere"
+                        actions={
+                          <Button
+                            type="button"
+                            size="sm"
+                            variant="secondary"
+                            icon="arrow-square-out"
+                            onClick={() => setOpenRun(run.id)}
+                            aria-label={`${t.work.seeTask} ${run.task_title}`}
+                          >
+                            {t.work.seeTask}
+                          </Button>
+                        }
+                      >
+                        <StatusBadge tone={RUN_TONES[run.status]}>
+                          {t.work.runStatuses[run.status]}
+                        </StatusBadge>
+                      </Row>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </section>
           </Card>
-          <Card as="section" className="grid gap-(--w-space-3)">
-            <Heading level={2} variant="heading-xs">
-              {o.feed}
-            </Heading>
-            {data.feed.length === 0 ? (
-              <Text tone="secondary">{o.feedEmpty}</Text>
-            ) : (
-              <ul>
-                {data.feed.map((item) => (
-                  <li key={item.id}>
-                    <Row
-                      label={dates.format(new Date(item.at))}
-                      className="flex-wrap wrap-anywhere"
-                    >
-                      <Text variant="body-sm">
-                        {[
-                          t.work.events[item.name] ??
-                            (item.kind === 'run'
-                              ? `${t.work.runs}: ${t.work.runStatuses[item.name.replace('run.', '')] ?? item.name}`
-                              : item.name),
-                          typeof item.payload.title === 'string' ? item.payload.title : null,
-                          item.actor,
-                          item.product,
-                        ]
-                          .filter(Boolean)
-                          .join(' · ')}
-                      </Text>
-                    </Row>
-                  </li>
-                ))}
-              </ul>
-            )}
+          <Card asChild className="grid gap-(--w-space-3)">
+            <section>
+              <Heading level={2} variant="heading-xs">
+                {o.feed}
+              </Heading>
+              {data.feed.length === 0 ? (
+                <Text tone="secondary">{o.feedEmpty}</Text>
+              ) : (
+                <ul>
+                  {data.feed.map((item) => (
+                    <li key={item.id}>
+                      <Row
+                        label={dates.format(new Date(item.at))}
+                        className="flex-wrap wrap-anywhere"
+                      >
+                        <Text variant="body-sm">
+                          {[
+                            t.work.events[item.name] ??
+                              (item.kind === 'run'
+                                ? `${t.work.runs}: ${t.work.runStatuses[item.name.replace('run.', '')] ?? item.name}`
+                                : item.name),
+                            typeof item.payload.title === 'string' ? item.payload.title : null,
+                            item.actor,
+                            item.product,
+                          ]
+                            .filter(Boolean)
+                            .join(' · ')}
+                        </Text>
+                      </Row>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </section>
           </Card>
         </div>
-        <Card as="section" className="grid content-start gap-(--w-space-3)">
-          <Heading level={2} variant="heading-xs">
-            {o.approvals}
-          </Heading>
-          <ApprovalsPage view="pending" />
+        <Card asChild className="grid content-start gap-(--w-space-3)">
+          <section>
+            <Heading level={2} variant="heading-xs">
+              {o.approvals}
+            </Heading>
+            <ApprovalsPage view="pending" />
+          </section>
         </Card>
       </div>
     </div>
@@ -179,50 +187,52 @@ export function DepartmentsPage() {
       {data.departments.map((department) => (
         <Card
           key={department.key}
-          as="section"
+          asChild
           className="grid content-start gap-(--w-space-3) wrap-anywhere"
         >
-          <Heading level={2} variant="heading-xs">
-            {t.work.departments[department.key] ?? department.label}
-          </Heading>
-          <div className="flex flex-wrap gap-(--w-space-2)">
-            <Badge>{o.inProgress.replace('{count}', String(department.tasks_in_progress))}</Badge>
-            <Badge>{o.openTasks.replace('{count}', String(department.tasks_open))}</Badge>
-            <Badge>{o.doneToday.replace('{count}', String(department.completed_today))}</Badge>
-          </div>
-          <Text variant="label-md">{o.agents}</Text>
-          {department.agents.length === 0 ? (
-            <Text variant="caption" tone="secondary">
-              {o.noMembers}
-            </Text>
-          ) : (
-            <ul className="grid gap-(--w-space-1)">
-              {department.agents.map((agent) => (
-                <li key={agent.id} className="flex items-center gap-(--w-space-2)">
-                  <StatusDot
-                    tone={agent.paused ? 'warning' : agent.working ? 'success' : 'neutral'}
-                  />
-                  <Text variant="body-sm">
-                    {`${agent.name} · ${agent.paused ? t.agents.paused : agent.working ? o.working : o.idle}`}
-                  </Text>
-                </li>
-              ))}
-            </ul>
-          )}
-          <Text variant="label-md">{o.people}</Text>
-          {department.people.length === 0 ? (
-            <Text variant="caption" tone="secondary">
-              {o.noMembers}
-            </Text>
-          ) : (
-            <ul className="grid gap-(--w-space-1)">
-              {department.people.map((person) => (
-                <li key={person.id}>
-                  <Text variant="body-sm">{person.name}</Text>
-                </li>
-              ))}
-            </ul>
-          )}
+          <section>
+            <Heading level={2} variant="heading-xs">
+              {t.work.departments[department.key] ?? department.label}
+            </Heading>
+            <div className="flex flex-wrap gap-(--w-space-2)">
+              <Badge>{o.inProgress.replace('{count}', String(department.tasks_in_progress))}</Badge>
+              <Badge>{o.openTasks.replace('{count}', String(department.tasks_open))}</Badge>
+              <Badge>{o.doneToday.replace('{count}', String(department.completed_today))}</Badge>
+            </div>
+            <Text variant="label-md">{o.agents}</Text>
+            {department.agents.length === 0 ? (
+              <Text variant="caption" tone="secondary">
+                {o.noMembers}
+              </Text>
+            ) : (
+              <ul className="grid gap-(--w-space-1)">
+                {department.agents.map((agent) => (
+                  <li key={agent.id} className="flex items-center gap-(--w-space-2)">
+                    <StatusDot
+                      tone={agent.paused ? 'warning' : agent.working ? 'success' : 'neutral'}
+                    />
+                    <Text variant="body-sm">
+                      {`${agent.name} · ${agent.paused ? t.agents.paused : agent.working ? o.working : o.idle}`}
+                    </Text>
+                  </li>
+                ))}
+              </ul>
+            )}
+            <Text variant="label-md">{o.people}</Text>
+            {department.people.length === 0 ? (
+              <Text variant="caption" tone="secondary">
+                {o.noMembers}
+              </Text>
+            ) : (
+              <ul className="grid gap-(--w-space-1)">
+                {department.people.map((person) => (
+                  <li key={person.id}>
+                    <Text variant="body-sm">{person.name}</Text>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
         </Card>
       ))}
     </div>
@@ -267,8 +277,10 @@ export function ExecutiveSummaryPanel() {
       </Heading>
       <div className="grid gap-(--w-space-4) sm:grid-cols-2 xl:grid-cols-4">
         {tiles.map((tile) => (
-          <Card as="div" key={tile.label}>
-            <Stat label={tile.label} value={numbers.format(tile.value)} />
+          <Card asChild key={tile.label}>
+            <div>
+              <Stat label={tile.label} value={numbers.format(tile.value)} />
+            </div>
           </Card>
         ))}
       </div>
@@ -324,31 +336,33 @@ export function CompanySettingsPage() {
   if (!company) return <LoadingPage />;
 
   return (
-    <Card as="section">
-      <form className="w-form-layout" onSubmit={save}>
-        <div className="w-form-layout__fields">
-          {message && <Notice tone={message.tone}>{message.text}</Notice>}
-          {COMPANY_FIELDS.map(([field, label, max]) => (
-            <Field key={field} label={c[label]}>
-              {(control) => (
-                <Input
-                  {...control}
-                  name={field}
-                  type={field === 'website' ? 'url' : 'text'}
-                  maxLength={max}
-                  value={company[field]}
-                  onChange={(event) => setCompany({ ...company, [field]: event.target.value })}
-                />
-              )}
-            </Field>
-          ))}
-        </div>
-        <div className="flex justify-end">
-          <Button type="submit" icon="check" loading={saving} loadingLabel={t.work.saving}>
-            {t.common.save}
-          </Button>
-        </div>
-      </form>
+    <Card asChild>
+      <section>
+        <form className="w-form-layout" onSubmit={save}>
+          <div className="w-form-layout__fields">
+            {message && <Notice tone={message.tone}>{message.text}</Notice>}
+            {COMPANY_FIELDS.map(([field, label, max]) => (
+              <Field key={field} label={c[label]}>
+                {(control) => (
+                  <Input
+                    {...control}
+                    name={field}
+                    type={field === 'website' ? 'url' : 'text'}
+                    maxLength={max}
+                    value={company[field]}
+                    onChange={(event) => setCompany({ ...company, [field]: event.target.value })}
+                  />
+                )}
+              </Field>
+            ))}
+          </div>
+          <div className="flex justify-end">
+            <Button type="submit" icon="check" loading={saving} loadingLabel={t.work.saving}>
+              {t.common.save}
+            </Button>
+          </div>
+        </form>
+      </section>
     </Card>
   );
 }

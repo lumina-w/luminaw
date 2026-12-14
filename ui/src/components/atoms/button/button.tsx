@@ -33,7 +33,7 @@ export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'tertiary';
  *   confirm it in a `ConfirmDialog` with `tone="danger"`. Tertiary has no danger tone.
  */
 export type ButtonTone = 'default' | 'danger';
-export type ButtonSize = 'compact' | 'md' | 'lg';
+export type ButtonSize = 'sm' | 'md' | 'lg';
 
 type NativeButton = Omit<
   ButtonHTMLAttributes<HTMLButtonElement>,

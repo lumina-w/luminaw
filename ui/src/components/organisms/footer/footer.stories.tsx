@@ -83,11 +83,11 @@ const example: FooterProps = {
   wordmark: 'acme',
   bottom: (
     <>
-      <Text as="span" variant="caption-sm" tone="secondary">
-        © {new Date().getFullYear()} Acme
+      <Text asChild variant="caption-sm" tone="secondary">
+        <span>© {new Date().getFullYear()} Acme</span>
       </Text>
-      <Text as="span" variant="caption-sm" tone="secondary">
-        Made with care
+      <Text asChild variant="caption-sm" tone="secondary">
+        <span>Made with care</span>
       </Text>
     </>
   ),

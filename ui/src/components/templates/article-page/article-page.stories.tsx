@@ -20,7 +20,7 @@ type Story = StoryObj<typeof meta>;
 
 const header = (
   <PageHeader
-    size="hero"
+    size="lg"
     eyebrow="Seguridad"
     title="Cómo revisar los permisos de una API"
     description="Una lista corta para antes de cada lanzamiento."

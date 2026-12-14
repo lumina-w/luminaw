@@ -9,6 +9,7 @@ light and a dark surface side by side, with the same guidance.
 
 - [Status](#status)
 - [Rules for every component](#rules-for-every-component)
+- [API conventions](#api-conventions)
 - [Buttons](#buttons)
   - [Tone](#tone)
 - [Icon button](#icon-button)
@@ -101,6 +102,30 @@ every criterion of the next status.
 - Selects, checkboxes and radios are always styled by w-ui, never left to the browser, and
   anything that opens or closes (select lists, menus) fades and slides in and out.
 
+## API conventions
+
+Every component follows the same API (design system standard, section 5), so a component
+nobody has used yet is predictable. The roadmap lists the components still to align.
+
+- `variant` is the visual emphasis and `size` the scale. Boolean props are plain adjectives
+  (`disabled`, `loading`), events are `on<Event>`.
+- A component with state works controlled and uncontrolled: `value`, `defaultValue` and
+  `onValueChange` (the native `onChange` on a form field); `open`, `defaultOpen` and
+  `onOpenChange` on anything that opens.
+- A component takes `ref`, spreads the other native attributes on its one root element and
+  merges `className`.
+- `asChild` is the only way to change the element a component renders: the component puts
+  its classes and props on its only child. There is no `as` prop.
+
+  ```tsx
+  <Text asChild variant="label-md">
+    <span>Draft</span>
+  </Text>
+  <Card asChild>
+    <section aria-labelledby="plan">...</section>
+  </Card>
+  ```
+
 ## Buttons
 
 Every tier carries an icon, always before the label, except `tertiary`, which never has one.
@@ -119,11 +144,11 @@ keep naming the state on display ("Guardando", "Saved").
 | `tertiary`  | Underlined blue text that closes a block or a list: view all, read more                     | Icons; actions inside forms                |
 | `skip`      | Keyboard shortcut to the main content, revealed on focus                                    | General page actions                       |
 
-| Size      | Height | Use it for                            |
-| --------- | ------ | ------------------------------------- |
-| `lg`      | 50px   | Heroes, sections and forms (default)  |
-| `md`      | 44px   | Cards, dialogs and dense sections     |
-| `compact` | 44px   | Bars and tables, where width is tight |
+| Size | Height | Use it for                            |
+| ---- | ------ | ------------------------------------- |
+| `lg` | 50px   | Heroes, sections and forms (default)  |
+| `md` | 44px   | Cards, dialogs and dense sections     |
+| `sm` | 44px   | Bars and tables, where width is tight |
 
 ### Tone
 
@@ -138,7 +163,7 @@ keep naming the state on display ("Guardando", "Saved").
   it only as the confirm button of a `ConfirmDialog`, never as the first click.
 - `secondary` and `ghost` + `danger` color their text and border with `status-danger` and tint
   with `status-danger-subtle` on hover. Use `ghost` for the row or card action that opens the
-  confirmation (`<Button variant="ghost" size="compact" tone="danger" icon="trash">Delete</Button>`).
+  confirmation (`<Button variant="ghost" size="sm" tone="danger" icon="trash">Delete</Button>`).
 - A delete carries the `trash` icon; revoke or remove access keeps the icon of its object.
 - `tertiary` has no danger tone (the prop is typed out).
 - A destructive action is always confirmed: the trigger opens a `ConfirmDialog` with
@@ -575,7 +600,7 @@ can be featured or wide. Article cards also support the tall layout.
 
 ## Dialog and pagination
 
-`Dialog` uses a native modal dialog and leaves its open state to the caller. `size="narrow"` makes it at least `--w-layout-panel-narrow` wide, wider when its content needs it, with `--w-space-8` padding, for single-column forms such as a sign-in, a code or a new password. A dialog never scrolls sideways: long words and button labels wrap, and anything wider is clipped. Escape and a click
+`Dialog` uses a native modal dialog and leaves its open state to the caller. `size="sm"` makes it at least `--w-layout-panel-narrow` wide, wider when its content needs it, with `--w-space-8` padding, for single-column forms such as a sign-in, a code or a new password. A dialog never scrolls sideways: long words and button labels wrap, and anything wider is clipped. Escape and a click
 on the backdrop call `onClose` (a press that starts inside the dialog, such as a text selection,
 never closes it). Opening and closing fade, backdrop included, so closing one dialog while
 opening another in the same render cross-fades between them. `ConfirmDialog` adds confirmation
@@ -875,7 +900,7 @@ that is not passed renders nothing. No template carries copy, data or behaviour 
 Below `lg` every region stacks in the order above. The pieces that usually fill them:
 
 - `PageHeader`: title with optional eyebrow, description, meta, actions, media and stats;
-  `size="hero"` for publishing pages.
+  `size="lg"` for publishing pages.
 - `StatGrid`: a row of `Stat` figures, framed in cards unless `framed={false}`, wrapping from
   one column on phones.
 - `SectionCard` (molecule): a `Card` with a title, optional badge, description and actions, and

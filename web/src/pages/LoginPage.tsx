@@ -108,8 +108,8 @@ export function LoginPage() {
           </Button>
         </Actions>
         <div className="flex flex-wrap items-center justify-center gap-(--w-space-2)">
-          <Text as="span" variant="body-sm" tone="secondary">
-            {t.auth.forgotPassword}
+          <Text asChild variant="body-sm" tone="secondary">
+            <span>{t.auth.forgotPassword}</span>
           </Text>
           <Button type="button" variant="tertiary" onClick={() => setView('reset')}>
             {t.auth.recoverPassword}

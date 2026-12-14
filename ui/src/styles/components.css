@@ -103,13 +103,13 @@
     padding-inline: var(--w-inset-xl);
     font-size: var(--w-font-button-sm-size);
   }
-  .w-button--compact {
+  .w-button--sm {
     height: var(--w-size-control-md);
-    padding-inline: var(--w-inset-button-compact);
+    padding-inline: var(--w-inset-button-sm);
     font-size: var(--w-font-button-sm-size);
     letter-spacing: var(--w-font-button-sm-letter-spacing);
   }
-  .w-button--compact .w-button__icon {
+  .w-button--sm .w-button__icon {
     width: var(--w-size-icon-compact);
     height: var(--w-size-icon-compact);
   }
@@ -167,7 +167,7 @@
   .w-button--tertiary,
   .w-button--tertiary.w-button--lg,
   .w-button--tertiary.w-button--md,
-  .w-button--tertiary.w-button--compact {
+  .w-button--tertiary.w-button--sm {
     height: auto;
     min-height: var(--w-size-touch-target);
     padding-inline: 0;
@@ -2473,7 +2473,7 @@
     white-space: normal;
   }
   /* At least the narrow panel wide, wider when its content needs it. */
-  .w-dialog--narrow {
+  .w-dialog--sm {
     width: fit-content;
     min-width: min(var(--w-layout-panel-narrow), calc(100vw - 2rem));
     padding: var(--w-inset-3xl);
@@ -3935,7 +3935,7 @@
     align-items: center;
     gap: var(--w-gap-md);
   }
-  .w-page-header--hero {
+  .w-page-header--lg {
     padding-block: var(--w-layout-section-compact) var(--w-inset-2xl);
   }
   @media (min-width: 640px) {
@@ -5662,11 +5662,11 @@
     font-weight: var(--w-font-label-sm-weight);
     white-space: nowrap;
   }
-  .w-prose--compact {
+  .w-prose--sm {
     font-size: var(--w-font-body-md-size);
     line-height: var(--w-font-body-md-line-height);
   }
-  .w-prose--compact > * + * {
+  .w-prose--sm > * + * {
     margin-block-start: var(--w-gap-md);
   }
 

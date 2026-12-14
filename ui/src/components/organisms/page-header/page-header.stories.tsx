@@ -36,7 +36,7 @@ export const Hero: Story = {
   render: () => (
     <Modes stacked>
       <PageHeader
-        size="hero"
+        size="lg"
         media={<Avatar name="Ana Restrepo" size="xl" />}
         title="Ana Restrepo"
         description="Backend y AppSec. Escribe sobre seguridad en APIs."

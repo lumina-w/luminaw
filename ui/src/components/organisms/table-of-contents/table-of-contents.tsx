@@ -51,8 +51,8 @@ export function TableOfContents({ label, items, activeId, className }: TableOfCo
 
   return (
     <nav aria-label={label} className={cn('w-toc', className)}>
-      <Text as="div" variant="label-sm" tone="secondary" className="w-toc__title">
-        {label}
+      <Text asChild variant="label-sm" tone="secondary" className="w-toc__title">
+        <div>{label}</div>
       </Text>
       <ol className="w-toc__list">
         {items.map((item) => (

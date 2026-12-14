@@ -138,8 +138,8 @@ export function ProcessesPage() {
           className="m-auto"
           open={showForm}
           title={
-            <Text as="span" variant="heading-sm">
-              {editing ? t.processes.editTitle : t.processes.add}
+            <Text asChild variant="heading-sm">
+              <span>{editing ? t.processes.editTitle : t.processes.add}</span>
             </Text>
           }
           onClose={() => setShowForm(false)}
@@ -216,8 +216,8 @@ export function ProcessesPage() {
                   {guide.title}
                 </Heading>
                 <Text variant="body-sm" tone="secondary">
-                  <Text as="strong" variant="label-md">
-                    {t.processes.whenToUse}:
+                  <Text asChild variant="label-md">
+                    <strong>{t.processes.whenToUse}:</strong>
                   </Text>{' '}
                   {guide.when_to_use}
                 </Text>
@@ -248,7 +248,7 @@ export function ProcessesPage() {
                   <Button
                     type="button"
                     variant="ghost"
-                    size="compact"
+                    size="sm"
                     icon="pencil-simple"
                     aria-label={`${t.common.edit} ${guide.title}`}
                     onClick={() => openForm(guide)}
@@ -258,7 +258,7 @@ export function ProcessesPage() {
                   <Button
                     type="button"
                     variant="ghost"
-                    size="compact"
+                    size="sm"
                     icon="trash"
                     tone="danger"
                     aria-label={`${t.common.delete} ${guide.title}`}

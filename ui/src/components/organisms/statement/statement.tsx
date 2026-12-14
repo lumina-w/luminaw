@@ -37,8 +37,8 @@ export function Statement({
         {title}
       </Heading>
       {children != null ? (
-        <Text as="div" variant="body-lg" tone="secondary" className="w-statement__body">
-          {children}
+        <Text asChild variant="body-lg" tone="secondary" className="w-statement__body">
+          <div>{children}</div>
         </Text>
       ) : undefined}
       {footer != null ? <div className="w-statement__footer">{footer}</div> : undefined}

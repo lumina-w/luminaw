@@ -299,7 +299,7 @@
   --w-inset-6xl: var(--w-space-16);
   --w-inset-7xl: var(--w-space-20);
   --w-inset-field: var(--w-space-3-5);
-  --w-inset-button-compact: var(--w-space-4-5);
+  --w-inset-button-sm: var(--w-space-4-5);
   --w-inset-button-lg: var(--w-space-5-5);
   --w-offset-4xs: var(--w-space-0-5);
   --w-offset-3xs: var(--w-space-1);
@@ -464,7 +464,7 @@
   --w-color-text-link-hover: var(--w-palette-blue-300);
   --w-color-text-accent: var(--w-palette-blue-400);
   --w-color-accent: var(--w-palette-blue-500);
-  --w-color-accent-subtle: rgb(64 123 255 / 0.16);
+  --w-color-accent-subtle: rgb(64 123 255 / 0.1);
   --w-color-action-primary: var(--w-palette-blue-700);
   --w-color-action-primary-hover: var(--w-palette-blue-800);
   --w-color-action-danger: var(--w-palette-red-700);
@@ -509,7 +509,7 @@
   --w-color-text-link-hover: var(--w-palette-blue-300);
   --w-color-text-accent: var(--w-palette-blue-400);
   --w-color-accent: var(--w-palette-blue-500);
-  --w-color-accent-subtle: rgb(64 123 255 / 0.16);
+  --w-color-accent-subtle: rgb(64 123 255 / 0.1);
   --w-color-action-primary: var(--w-palette-blue-700);
   --w-color-action-primary-hover: var(--w-palette-blue-800);
   --w-color-action-danger: var(--w-palette-red-700);
@@ -598,7 +598,7 @@
     --w-color-text-link-hover: var(--w-palette-blue-300);
     --w-color-text-accent: var(--w-palette-blue-400);
     --w-color-accent: var(--w-palette-blue-500);
-    --w-color-accent-subtle: rgb(64 123 255 / 0.16);
+    --w-color-accent-subtle: rgb(64 123 255 / 0.1);
     --w-color-action-primary: var(--w-palette-blue-700);
     --w-color-action-primary-hover: var(--w-palette-blue-800);
     --w-color-action-danger: var(--w-palette-red-700);

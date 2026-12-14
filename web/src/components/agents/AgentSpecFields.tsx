@@ -237,8 +237,8 @@ export function AgentSpecFields({
       {actions.length > 0 && (
         <fieldset className="grid gap-(--w-space-2)">
           <legend>
-            <Text as="span" variant="label-md">
-              {g.tools}
+            <Text asChild variant="label-md">
+              <span>{g.tools}</span>
             </Text>
           </legend>
           {actions.map((item) => (
@@ -258,8 +258,8 @@ export function AgentSpecFields({
       {value.tools.length > 0 && (
         <fieldset className="grid gap-(--w-space-2)">
           <legend>
-            <Text as="span" variant="label-md">
-              {g.approvalRules}
+            <Text asChild variant="label-md">
+              <span>{g.approvalRules}</span>
             </Text>
           </legend>
           {value.tools.map((name) => (

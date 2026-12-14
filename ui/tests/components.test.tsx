@@ -58,12 +58,12 @@ describe('Button', () => {
 
   it('renders ghost compact buttons with the icon first', () => {
     render(
-      <Button icon="pencil-simple" size="compact" variant="ghost">
+      <Button icon="pencil-simple" size="sm" variant="ghost">
         Edit
       </Button>,
     );
     const button = screen.getByRole('button', { name: 'Edit' });
-    expect(button).toHaveClass('w-button--ghost', 'w-button--compact');
+    expect(button).toHaveClass('w-button--ghost', 'w-button--sm');
     expect(button.firstElementChild).toHaveClass('w-button__icon');
   });
 
@@ -248,12 +248,13 @@ describe('TextLink', () => {
 describe('Eyebrow and Index', () => {
   it('renders the eyebrow tone, rule and element', () => {
     render(
-      <Eyebrow as="p" rule tone="muted">
-        Services
+      <Eyebrow asChild rule tone="muted">
+        <p>Services</p>
       </Eyebrow>,
     );
     const eyebrow = screen.getByText('Services');
     expect(eyebrow.tagName).toBe('P');
+    expect(eyebrow).toHaveClass('w-eyebrow', 'w-eyebrow--muted', 'w-eyebrow--rule');
     expect(eyebrow).toHaveClass('w-eyebrow--muted', 'w-eyebrow--rule');
   });
 
@@ -385,11 +386,12 @@ describe('Text and Heading', () => {
 
   it('renders any style, tone and element', () => {
     render(
-      <Text as="span" tone="link" variant="label-md">
-        Blue
+      <Text asChild tone="link" variant="label-md">
+        <span>Blue</span>
       </Text>,
     );
     expect(screen.getByText('Blue')).toHaveClass('w-text--label-md', 'w-tone--link');
+    expect(screen.getByText('Blue').tagName).toBe('SPAN');
   });
 
   it('maps heading levels to a default style and allows overriding it', () => {
@@ -834,22 +836,22 @@ describe('Dialog', () => {
   it('centres itself and lets a narrow one grow with its content', () => {
     const css = readFileSync(resolve('src/styles/components.css'), 'utf8');
     expect(css).toMatch(/\.w-dialog \{[^}]*margin: auto;/);
-    expect(css).toMatch(/\.w-dialog--narrow \{[^}]*width: fit-content;/);
+    expect(css).toMatch(/\.w-dialog--sm \{[^}]*width: fit-content;/);
   });
 
   it('takes the narrow panel width only when asked', () => {
     const { rerender } = render(
-      <Dialog open title="Sign in" onClose={() => {}} size="narrow">
+      <Dialog open title="Sign in" onClose={() => {}} size="sm">
         <p>Body</p>
       </Dialog>,
     );
-    expect(screen.getByRole('dialog', { hidden: true })).toHaveClass('w-dialog--narrow');
+    expect(screen.getByRole('dialog', { hidden: true })).toHaveClass('w-dialog--sm');
     rerender(
       <Dialog open title="Sign in" onClose={() => {}}>
         <p>Body</p>
       </Dialog>,
     );
-    expect(screen.getByRole('dialog', { hidden: true })).not.toHaveClass('w-dialog--narrow');
+    expect(screen.getByRole('dialog', { hidden: true })).not.toHaveClass('w-dialog--sm');
   });
 
   function renderDialog() {

@@ -86,7 +86,7 @@ export function ActionBar({
               icon={icon}
               variant={variant}
               tone={tone}
-              size="compact"
+              size="sm"
               {...state}
             >
               {text}
@@ -98,7 +98,7 @@ export function ActionBar({
               icon={icon}
               variant={variant}
               tone={tone}
-              size="compact"
+              size="sm"
               onClick={onSelect}
               {...state}
             >

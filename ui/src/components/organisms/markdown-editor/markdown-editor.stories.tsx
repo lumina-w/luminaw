@@ -22,7 +22,7 @@ function EditorDemo() {
       placeholder="Escribe en markdown"
       previewEmpty={<Text tone="secondary">Nada que mostrar todavía.</Text>}
       renderPreview={(text) => (
-        <Prose size="compact">
+        <Prose size="sm">
           {text.split('\n\n').map((block) => (
             <p key={block}>{block}</p>
           ))}

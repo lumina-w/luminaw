@@ -14,7 +14,7 @@ export const Default: Story = {
           <A.Button icon="arrow-right" size="md">
             Medium
           </A.Button>
-          <A.Button icon="arrow-right" size="compact">
+          <A.Button icon="arrow-right" size="sm">
             Compact
           </A.Button>
           <A.Button disabled disabledReason="Complete the form first" icon="arrow-right">
@@ -104,7 +104,7 @@ export const Danger: Story = {
     <Modes>
       <div className="flex flex-wrap-reverse items-center gap-4">
         <>
-          <A.Button icon="trash" tone="danger" variant="ghost" size="compact">
+          <A.Button icon="trash" tone="danger" variant="ghost" size="sm">
             Delete
           </A.Button>
           <A.Button icon="trash" tone="danger" variant="secondary" size="md">

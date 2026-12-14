@@ -100,9 +100,14 @@ const role = (name: string, mode: Mode) => {
   return found[mode];
 };
 
-/** Contrast of a pair in one mode, with translucent roles composited over the canvas. */
-export const pairContrast = ({ foreground, background }: ContrastPair, mode: Mode) => {
-  const canvas = role('bg-canvas', mode).hex;
-  const painted = over(role(background, mode), canvas);
-  return contrast(over(role(foreground, mode), painted), painted);
-};
+/**
+ * Contrast of a pair in one mode. A translucent role is composited over the canvas and over
+ * the surface, since a tint sits on a page and on a card alike, and the lower result counts.
+ */
+export const pairContrast = ({ foreground, background }: ContrastPair, mode: Mode) =>
+  Math.min(
+    ...['bg-canvas', 'bg-surface'].map((backdrop) => {
+      const painted = over(role(background, mode), role(backdrop, mode).hex);
+      return contrast(over(role(foreground, mode), painted), painted);
+    }),
+  );

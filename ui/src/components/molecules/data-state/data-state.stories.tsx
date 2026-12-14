@@ -11,7 +11,7 @@ const messages = {
     title: 'No se pudieron cargar los prospectos',
     description: 'Revisa la conexión e inténtalo de nuevo.',
     action: (
-      <Button variant="secondary" size="compact" icon="arrows-clockwise">
+      <Button variant="secondary" size="sm" icon="arrows-clockwise">
         Reintentar
       </Button>
     ),

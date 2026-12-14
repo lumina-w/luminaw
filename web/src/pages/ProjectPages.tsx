@@ -446,66 +446,68 @@ function ReportPanel({ sprint, onChanged }: { sprint: Sprint; onChanged: () => v
   }
 
   return (
-    <Card as="section" className="grid gap-(--w-space-3) wrap-anywhere">
-      <div className="flex flex-wrap items-center justify-between gap-(--w-space-2)">
-        <Heading level={3} variant="heading-xs">
-          {p.clientReport}
-        </Heading>
-        {report && (
-          <StatusBadge tone={report.status === 'sent' ? 'success' : 'info'}>
-            {p.reportStatus[report.status]}
-          </StatusBadge>
+    <Card asChild className="grid gap-(--w-space-3) wrap-anywhere">
+      <section>
+        <div className="flex flex-wrap items-center justify-between gap-(--w-space-2)">
+          <Heading level={3} variant="heading-xs">
+            {p.clientReport}
+          </Heading>
+          {report && (
+            <StatusBadge tone={report.status === 'sent' ? 'success' : 'info'}>
+              {p.reportStatus[report.status]}
+            </StatusBadge>
+          )}
+        </div>
+        {error && <Notice tone="danger">{error}</Notice>}
+        {report ? (
+          <Text variant="body-sm" className="whitespace-pre-wrap">
+            {report.body}
+          </Text>
+        ) : (
+          <Text variant="body-sm" tone="secondary">
+            {p.noReport}
+          </Text>
         )}
-      </div>
-      {error && <Notice tone="danger">{error}</Notice>}
-      {report ? (
-        <Text variant="body-sm" className="whitespace-pre-wrap">
-          {report.body}
-        </Text>
-      ) : (
-        <Text variant="body-sm" tone="secondary">
-          {p.noReport}
-        </Text>
-      )}
-      <div className="flex flex-wrap gap-(--w-space-2)">
-        {report?.status !== 'sent' && (
-          <Button
-            type="button"
-            size="compact"
-            variant="secondary"
-            icon="file-text"
-            loading={busy}
-            loadingLabel={p.writing}
-            onClick={() => void call(`/api/v1/project-sprints/${sprint.id}/report/`)}
-          >
-            {report ? p.rewriteReport : p.writeReport}
-          </Button>
-        )}
-        {report?.status === 'draft' && owner && (
-          <Button
-            type="button"
-            size="compact"
-            icon="check"
-            loading={busy}
-            loadingLabel={t.work.saving}
-            onClick={() => void call(`/api/v1/sprint-reports/${report.id}/approve/`)}
-          >
-            {p.approveReport}
-          </Button>
-        )}
-        {report?.status === 'approved' && (
-          <Button
-            type="button"
-            size="compact"
-            icon="paper-plane-tilt"
-            loading={busy}
-            loadingLabel={t.work.saving}
-            onClick={() => void call(`/api/v1/sprint-reports/${report.id}/mark-sent/`)}
-          >
-            {p.markReportSent}
-          </Button>
-        )}
-      </div>
+        <div className="flex flex-wrap gap-(--w-space-2)">
+          {report?.status !== 'sent' && (
+            <Button
+              type="button"
+              size="sm"
+              variant="secondary"
+              icon="file-text"
+              loading={busy}
+              loadingLabel={p.writing}
+              onClick={() => void call(`/api/v1/project-sprints/${sprint.id}/report/`)}
+            >
+              {report ? p.rewriteReport : p.writeReport}
+            </Button>
+          )}
+          {report?.status === 'draft' && owner && (
+            <Button
+              type="button"
+              size="sm"
+              icon="check"
+              loading={busy}
+              loadingLabel={t.work.saving}
+              onClick={() => void call(`/api/v1/sprint-reports/${report.id}/approve/`)}
+            >
+              {p.approveReport}
+            </Button>
+          )}
+          {report?.status === 'approved' && (
+            <Button
+              type="button"
+              size="sm"
+              icon="paper-plane-tilt"
+              loading={busy}
+              loadingLabel={t.work.saving}
+              onClick={() => void call(`/api/v1/sprint-reports/${report.id}/mark-sent/`)}
+            >
+              {p.markReportSent}
+            </Button>
+          )}
+        </div>
+      </section>
     </Card>
   );
 }
@@ -595,19 +597,14 @@ function Sprints({ project }: { project: ClientProject }) {
               )}
               <div className="flex flex-wrap gap-(--w-space-2)">
                 {sprint.status === 'planned' && (
-                  <Button
-                    type="button"
-                    size="compact"
-                    icon="check"
-                    onClick={() => void start(sprint)}
-                  >
+                  <Button type="button" size="sm" icon="check" onClick={() => void start(sprint)}>
                     {p.startSprint}
                   </Button>
                 )}
                 {sprint.status === 'active' && (
                   <Button
                     type="button"
-                    size="compact"
+                    size="sm"
                     variant="secondary"
                     icon="eye-slash"
                     onClick={() => setForm({ kind: 'review', sprint })}
@@ -618,7 +615,7 @@ function Sprints({ project }: { project: ClientProject }) {
                 {sprint.status === 'review' && (
                   <Button
                     type="button"
-                    size="compact"
+                    size="sm"
                     variant="secondary"
                     icon="check"
                     onClick={() => setForm({ kind: 'close', sprint })}
@@ -628,7 +625,7 @@ function Sprints({ project }: { project: ClientProject }) {
                 )}
                 <Button
                   type="button"
-                  size="compact"
+                  size="sm"
                   variant="ghost"
                   icon="squares-four"
                   onClick={() => setShown(shown === sprint.id ? null : sprint.id)}

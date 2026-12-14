@@ -1,4 +1,12 @@
-import type { HTMLAttributes, ReactNode } from 'react';
+import { Slot } from '@radix-ui/react-slot';
+import {
+  cloneElement,
+  isValidElement,
+  type HTMLAttributes,
+  type ReactElement,
+  type ReactNode,
+  type Ref,
+} from 'react';
 import { cn } from '@/lib/cn';
 import { Badge, StatusBadge } from '@/components/atoms/badge/badge';
 import { Button, IconButton } from '@/components/atoms/button/button';
@@ -18,7 +26,9 @@ import {
 
 export interface CardProps extends HTMLAttributes<HTMLElement> {
   children: ReactNode;
-  as?: 'article' | 'div' | 'section';
+  /** Render the only child, such as a `section`, instead of an `article`. */
+  asChild?: boolean;
+  ref?: Ref<HTMLElement>;
   /** A flat card can sit inside an already bordered surface. */
   variant?: 'bordered' | 'flat';
   /** Optional image or other visual content. */
@@ -73,8 +83,8 @@ export function ProductCard({
       <Text tone="secondary" className="w-product-card__description">
         {description}
       </Text>
-      <Text as="div" variant="label-sm">
-        {featuresLabel}
+      <Text asChild variant="label-sm">
+        <div>{featuresLabel}</div>
       </Text>
       <List marker="dot" className="w-product-card__features">
         {features.map((feature) => (
@@ -91,8 +101,8 @@ export function ProductCard({
           {action.label}
         </Button>
       </div>
-      <Text as="em" variant="caption" tone="secondary" className="w-product-card__note">
-        {note}
+      <Text asChild variant="caption" tone="secondary" className="w-product-card__note">
+        <em>{note}</em>
       </Text>
     </Card>
   );
@@ -188,8 +198,8 @@ export function ArticleCard({
       media={<Figure {...image} ratio="4/3" />}
     >
       <TextLink className="w-article-card__category" href={category.href}>
-        <Text as="span" variant="label-sm" tone="link">
-          {category.label}
+        <Text asChild variant="label-sm" tone="link">
+          <span>{category.label}</span>
         </Text>
       </TextLink>
       {meta && meta.length > 0 && <Meta items={meta} />}
@@ -269,7 +279,7 @@ export function ProjectCard({
 }
 /** A surface for one piece of content; links and actions remain separate controls. */
 export function Card({
-  as: Tag = 'article',
+  asChild = false,
   variant = 'bordered',
   media,
   mediaPlacement = 'edge',
@@ -278,20 +288,32 @@ export function Card({
   children,
   ...props
 }: CardProps) {
-  return (
-    <Tag
-      className={cn(
-        'w-card',
-        `w-card--${variant}`,
-        padding === 'spacious' && 'w-card--spacious',
-        Boolean(media) && 'w-card--media',
-        Boolean(media) && `w-card--media-${mediaPlacement}`,
-        className,
-      )}
-      {...props}
-    >
-      {media && <div className="w-card__media">{media}</div>}
-      {media ? <div className="w-card__body">{children}</div> : children}
-    </Tag>
-  );
+  const rootProps = {
+    className: cn(
+      'w-card',
+      `w-card--${variant}`,
+      padding === 'spacious' && 'w-card--spacious',
+      Boolean(media) && 'w-card--media',
+      Boolean(media) && `w-card--media-${mediaPlacement}`,
+      className,
+    ),
+    ...props,
+  };
+  const content = (inner: ReactNode) =>
+    media ? (
+      <>
+        <div className="w-card__media">{media}</div>
+        <div className="w-card__body">{inner}</div>
+      </>
+    ) : (
+      inner
+    );
+  if (asChild && isValidElement(children)) {
+    // The child becomes the card, so the media and the body go inside it.
+    const child = children as ReactElement<{ children?: ReactNode }>;
+    return (
+      <Slot {...rootProps}>{cloneElement(child, undefined, content(child.props.children))}</Slot>
+    );
+  }
+  return <article {...rootProps}>{content(children)}</article>;
 }

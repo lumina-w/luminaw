@@ -54,6 +54,13 @@ Done:
   Compose (`docker compose --env-file .env.local --profile ui up ui`).
 - A semantic spacing tier: `gap`, `inset` and `offset` roles over the primitive scale, and a
   `size` token for each dimension that read it. No component reads `--w-space-*`.
+- `asChild` (`@radix-ui/react-slot`) instead of the `as` prop on `Text`, `Eyebrow`, `Bento`
+  and `Card`, with `web` moved to it.
+- `test:stories` (`@storybook/addon-vitest`) and `test:visual` (Playwright screenshots of
+  every story in light and dark), and the CI job running every gate inside the `dev` image.
+- Sizes named `sm`, `md` and `lg` everywhere: `Button` (`compact` is `sm`), `Dialog`
+  (`narrow` is `sm`), `Prose` (`compact` is `sm`) and `PageHeader` (`page` is `md`, `hero`
+  is `lg`).
 
 Pending, in order:
 
@@ -66,11 +73,8 @@ Pending, in order:
   uncontrolled state, `ref` and native attributes, `asChild` through `@radix-ui/react-slot`,
   Radix primitives under every widget with focus management.
 - A Docs page (MDX) for each component (section 6), and each component moved to `beta` and
-  then `stable` as it meets the criteria (section 7). The products already use components
-  that are `experimental` by those criteria, which the standard allows only with the owner's
-  approval.
-- `test:stories` (`@storybook/addon-vitest`) and `test:visual` (Playwright screenshots inside
-  the `dev` image) in CI (section 8).
+  then `stable` as it meets the criteria (section 7). The owner approved on 2026-12-14 that
+  the products keep using the components while they are `experimental`.
 - Deprecation rules in lint and docs (section 9).
 
 No Figma library exists, so section 10 does not apply yet; the token source is ready to be

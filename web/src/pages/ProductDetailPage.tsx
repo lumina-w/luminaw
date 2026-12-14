@@ -156,13 +156,13 @@ export function ProductDetailPage() {
             {overviewFields.map(({ label, value }) => (
               <div key={label}>
                 <dt>
-                  <Text as="span" variant="caption" tone="secondary">
-                    {label}
+                  <Text asChild variant="caption" tone="secondary">
+                    <span>{label}</span>
                   </Text>
                 </dt>
                 <dd>
-                  <Text as="span" variant="body-sm">
-                    {value || t.common.empty}
+                  <Text asChild variant="body-sm">
+                    <span>{value || t.common.empty}</span>
                   </Text>
                 </dd>
               </div>
@@ -230,13 +230,13 @@ export function ProductDetailPage() {
                 ].map(({ label, value }) => (
                   <div key={label}>
                     <dt>
-                      <Text as="span" variant="caption" tone="secondary">
-                        {label}
+                      <Text asChild variant="caption" tone="secondary">
+                        <span>{label}</span>
                       </Text>
                     </dt>
                     <dd>
-                      <Text as="span" variant="body-sm">
-                        {value ?? t.common.empty}
+                      <Text asChild variant="body-sm">
+                        <span>{value ?? t.common.empty}</span>
                       </Text>
                     </dd>
                   </div>
@@ -421,7 +421,7 @@ export function ProductDetailPage() {
                             <Button
                               type="button"
                               variant="ghost"
-                              size="compact"
+                              size="sm"
                               icon="pencil-simple"
                               aria-label={`${t.common.edit} ${localizeSeededText(link.name, locale)}`}
                               onClick={() => setEditingLink(link)}
@@ -431,7 +431,7 @@ export function ProductDetailPage() {
                             <Button
                               type="button"
                               variant="ghost"
-                              size="compact"
+                              size="sm"
                               icon="trash"
                               tone="danger"
                               aria-label={`${t.common.delete} ${localizeSeededText(link.name, locale)}`}

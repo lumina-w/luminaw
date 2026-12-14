@@ -188,7 +188,7 @@ export const insetTokens = [
   '6xl',
   '7xl',
   'field',
-  'button-compact',
+  'button-sm',
   'button-lg',
 ] as const;
 
@@ -685,7 +685,7 @@ export const semanticCustomProperties = [
   '--w-inset-6xl',
   '--w-inset-7xl',
   '--w-inset-field',
-  '--w-inset-button-compact',
+  '--w-inset-button-sm',
   '--w-inset-button-lg',
   '--w-offset-4xs',
   '--w-offset-3xs',

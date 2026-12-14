@@ -20,7 +20,7 @@ const items = [
       </Text>
     ),
     actions: (
-      <Button variant="secondary" size="compact" icon="check">
+      <Button variant="secondary" size="sm" icon="check">
         Aprobar
       </Button>
     ),

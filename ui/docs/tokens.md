@@ -108,7 +108,7 @@ Added for code blocks: `bg-code` (light `#1b1f28`, dark `#1a1a2e`) and `text-cod
 | `text-inverse`                       | `#e8eaf6`                               | `#1a1a2e`                               | `--text-on-dark`                           |
 | `text-link`, `text-link-hover`       | `#1565c0`, `#0f4c91`                    | `#5b8cff`, `#82a8ff`                    | `--link`, `--link-h` / `--accent-link`     |
 | `text-accent`                        | `#1565c0`                               | `#5b8cff`                               | `--blue-text`                              |
-| `accent`, `accent-subtle`            | `#407bff`, `#dee9ff`                    | `#407bff`, blue 16%                     | `--blue` / `--brand-blue`, `--brand-light` |
+| `accent`, `accent-subtle`            | `#407bff`, `#dee9ff`                    | `#407bff`, blue 10%                     | `--blue` / `--brand-blue`, `--brand-light` |
 | `action-primary`, `-hover`           | `#1565c0`, `#0f4c91`                    | same                                    | `--btn`, `--btn-h`                         |
 | `action-danger`, `-hover`            | `#b91c1c`, `#991b1b`                    | same                                    | new: destructive primary button fill       |
 | `text-on-action`                     | `#ffffff`                               | `#ffffff`                               | `--on-btn`                                 |
@@ -168,7 +168,7 @@ in the shared scale; they sit within 4px of `display-xl` or `heading-lg` and map
   the roles components read. They share the size names `4xs` 2px, `3xs` 4, `2xs` 6, `xs` 8,
   `sm` 10, `md` 12, `lg` 16, `xl` 20, `2xl` 24, `3xl` 32, `4xl` 40, `5xl` 48, `6xl` 64 and
   `7xl` 80 (`offset` stops where it is used), each an alias of a scale step, plus
-  `gap-loader` 18px, `inset-field` 14px, `inset-button-compact` 18px and `inset-button-lg`
+  `gap-loader` 18px, `inset-field` 14px, `inset-button-sm` 18px and `inset-button-lg`
   22px.
 - `layout`: `container` 1280px, `gutter` clamp(20px, 4vw, 48px), `section`
   clamp(80px, 10vw, 144px), `section-compact` clamp(56px, 7vw, 96px), `header-height` 64px,

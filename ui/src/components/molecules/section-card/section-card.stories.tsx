@@ -22,7 +22,7 @@ export const Default: Story = {
         badge={<Badge>3</Badge>}
         description="Los que vencen esta semana."
         actions={
-          <Button variant="ghost" size="compact" icon="plus">
+          <Button variant="ghost" size="sm" icon="plus">
             Agregar
           </Button>
         }

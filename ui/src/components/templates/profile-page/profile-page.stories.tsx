@@ -24,7 +24,7 @@ export const Default: Story = {
       <ProfilePage
         header={
           <PageHeader
-            size="hero"
+            size="lg"
             media={<Avatar name="Ana Restrepo" size="xl" />}
             title="Ana Restrepo"
             description="Backend y AppSec."
