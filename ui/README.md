@@ -56,6 +56,8 @@ Prerequisites: Docker and an editor with Dev Containers support.
 1. Clone the repository and open it in its devcontainer (or run `docker compose up --build`
    with `NODE_VERSION=$(cat .nvmrc)`).
 2. Storybook opens at `http://ui.luminaw.localhost:6006`, with light and dark in the toolbar.
+   The same Storybook runs in a container, in the image CI uses, with
+   `docker compose --env-file .env.local --profile ui up ui` from the repository root.
 
 Every command (install, tests, lint, build, run) is in
 [`AGENTS.md`, Commands](https://github.com/lumina-w/w-ui/blob/main/AGENTS.md#commands).

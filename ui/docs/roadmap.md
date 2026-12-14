@@ -48,6 +48,10 @@ Done:
 
 - A status on every component (`experimental`), as a Storybook tag
   ([components.md](/docs/components.md#status)).
+- Control borders at 3:1 (WCAG 1.4.11): `border-strong` moved to `slate-500` in light and
+  `slate-550` in dark, checked with the other contrast pairs.
+- `ui/Dockerfile` with the `deps`, `dev`, `build` and `runtime` stages, and Storybook in
+  Compose (`docker compose --env-file .env.local --profile ui up ui`).
 
 Pending, in order:
 
@@ -55,9 +59,6 @@ Pending, in order:
   the spacing scale (`--w-space-*`, 532 uses) needs a semantic spacing tier, which is a design
   decision for the owner; the radius scale (29), font families (8) and font weights (13) are
   replaced with roles as each layer is migrated.
-- Control borders do not reach 3:1 (WCAG 1.4.11): `border-strong` is 1.48:1 on `bg-surface`
-  and 1.35:1 on `bg-input` in light, 2.18:1 and 2.51:1 in dark. Fixing it changes the look of
-  every input, checkbox and select, so the owner approves the new values.
 - `forced-colors: active`: only the focus outline is covered; each component whose state
   relies on a background or a shadow gets a border or outline in system colours.
 - Component API conventions (section 5) per layer: `variant` and `size` names, controlled and
@@ -70,8 +71,6 @@ Pending, in order:
 - `test:stories` (`@storybook/addon-vitest`) and `test:visual` (Playwright screenshots inside
   the `dev` image) in CI (section 8).
 - Deprecation rules in lint and docs (section 9).
-- The Dockerfile with the `deps`, `dev`, `build` and `runtime` stages and Storybook in Compose
-  (section 12).
 
 No Figma library exists, so section 10 does not apply yet; the token source is ready to be
 exported as Figma variables.
