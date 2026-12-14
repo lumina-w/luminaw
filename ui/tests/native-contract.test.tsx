@@ -3,7 +3,33 @@ import type { ReactElement, Ref } from 'react';
 import { describe, expect, it } from 'vitest';
 import {
   Avatar,
+  Badge,
+  Button,
+  Checkbox,
+  Chip,
+  ChoiceChip,
+  Code,
   Divider,
+  ErrorText,
+  FilterChip,
+  FloatingButton,
+  HelperText,
+  IconButton,
+  Input,
+  Kbd,
+  Label,
+  LanguageToggle,
+  NavLink,
+  PasswordInput,
+  Radio,
+  Slider,
+  StatusBadge,
+  Switch,
+  Tag,
+  Textarea,
+  TextLink,
+  ThemeToggle,
+  VisuallyHidden,
   Eyebrow,
   Heading,
   Icon,
@@ -29,6 +55,92 @@ import { Card } from '@/components/molecules/card/card';
 type Native = { ref: Ref<never>; className: string; id: string; 'data-testid': string };
 
 const cases: Array<[string, (native: Native) => ReactElement]> = [
+  ['Badge', (native) => <Badge {...native}>New</Badge>],
+  ['StatusBadge', (native) => <StatusBadge {...native}>Live</StatusBadge>],
+  [
+    'Button',
+    (native) => (
+      <Button icon="check" {...native}>
+        Save
+      </Button>
+    ),
+  ],
+  [
+    'Button as a link',
+    (native) => (
+      <Button href="/plans" icon="arrow-right" {...native}>
+        Plans
+      </Button>
+    ),
+  ],
+  ['IconButton', (native) => <IconButton icon="check" label="Done" {...native} />],
+  ['Chip', (native) => <Chip {...native}>Design</Chip>],
+  [
+    'FilterChip',
+    (native) => (
+      <FilterChip selected={false} {...native}>
+        Design
+      </FilterChip>
+    ),
+  ],
+  ['Code', (native) => <Code {...native}>pnpm</Code>],
+  ['Kbd', (native) => <Kbd {...native}>K</Kbd>],
+  [
+    'FloatingButton',
+    (native) => <FloatingButton href="/chat" icon="info" label="Chat" target="_self" {...native} />,
+  ],
+  [
+    'NavLink',
+    (native) => (
+      <NavLink href="/home" {...native}>
+        Home
+      </NavLink>
+    ),
+  ],
+  [
+    'Tag',
+    (native) => (
+      <Tag href="/tags/design" {...native}>
+        Design
+      </Tag>
+    ),
+  ],
+  [
+    'TextLink',
+    (native) => (
+      <TextLink href="/about" {...native}>
+        About
+      </TextLink>
+    ),
+  ],
+  [
+    'LanguageToggle',
+    (native) => <LanguageToggle code="EN" lang="en" language="English" {...native} />,
+  ],
+  [
+    'ThemeToggle',
+    (native) => (
+      <ThemeToggle label="Dark mode" onThemeChange={() => {}} theme="light" {...native} />
+    ),
+  ],
+  ['Label', (native) => <Label {...native}>Email</Label>],
+  [
+    'HelperText',
+    (native) => (
+      <HelperText {...native} id="root-id">
+        Hint
+      </HelperText>
+    ),
+  ],
+  [
+    'ErrorText',
+    (native) => (
+      <ErrorText {...native} id="root-id">
+        Wrong
+      </ErrorText>
+    ),
+  ],
+  ['VisuallyHidden', (native) => <VisuallyHidden {...native}>Hidden</VisuallyHidden>],
   ['Avatar with a photo', (native) => <Avatar alt="Ana" src="/ana.png" {...native} />],
   ['Avatar with initials', (native) => <Avatar name="Ana Torres" {...native} />],
   ['Bento', (native) => <Bento {...native}>Cells</Bento>],
@@ -83,5 +195,47 @@ describe('native element contract', () => {
     expect(root).toHaveAttribute('id', 'root-id');
     expect(root).toHaveAttribute('data-testid', 'root');
     expect(root?.getAttribute('class')?.split(' ')).toContain('from-consumer');
+  });
+});
+
+/*
+ * Form controls render a wrapper around the native control (the label of a switch, the field
+ * of a password input). `ref` and the native attributes reach the control, which is what a
+ * form library binds to; `className` styles the wrapper the consumer lays out.
+ */
+type Control = Omit<Native, 'ref'> & { ref: Ref<never> };
+
+const controls: Array<[string, string, (native: Control) => ReactElement]> = [
+  ['Input', 'input', (native) => <Input aria-label="Email" {...native} />],
+  [
+    'PasswordInput',
+    'input',
+    (native) => <PasswordInput aria-label="Password" revealLabel="Show" {...native} />,
+  ],
+  ['Textarea', 'textarea', (native) => <Textarea aria-label="Message" {...native} />],
+  ['Checkbox', 'input', (native) => <Checkbox {...native}>Terms</Checkbox>],
+  ['Radio', 'input', (native) => <Radio {...native}>Monthly</Radio>],
+  ['Switch', 'input', (native) => <Switch {...native}>Email</Switch>],
+  ['ChoiceChip', 'input', (native) => <ChoiceChip {...native}>Design</ChoiceChip>],
+  ['Slider', 'input', (native) => <Slider aria-label="Budget" {...native} />],
+];
+
+describe('native element contract of form controls', () => {
+  it.each(controls)('%s takes ref and native attributes on its %s', (_name, tag, build) => {
+    const ref = { current: null as Element | null };
+    const { container } = render(
+      build({
+        ref: ref as Ref<never>,
+        className: 'from-consumer',
+        id: 'control-id',
+        'data-testid': 'control',
+      }),
+    );
+    const control = container.querySelector(tag);
+    expect(container.childElementCount).toBe(1);
+    expect(ref.current).toBe(control);
+    expect(control).toHaveAttribute('id', 'control-id');
+    expect(control).toHaveAttribute('data-testid', 'control');
+    expect(container.querySelector('.from-consumer')).toBe(container.firstElementChild);
   });
 });

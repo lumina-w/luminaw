@@ -1,10 +1,11 @@
-import type { AnchorHTMLAttributes, ReactNode } from 'react';
+import type { AnchorHTMLAttributes, ReactNode, Ref } from 'react';
 import { cn } from '@/lib/cn';
 
 /** `outline` is the default blue tag; `ghost` a quieter one for dense lists. */
 export type TagVariant = 'outline' | 'ghost';
 
 export interface TagProps extends AnchorHTMLAttributes<HTMLAnchorElement> {
+  ref?: Ref<HTMLAnchorElement>;
   href: string;
   children: ReactNode;
   variant?: TagVariant;

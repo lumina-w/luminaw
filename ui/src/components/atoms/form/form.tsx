@@ -5,12 +5,15 @@ import {
   useId,
   useRef,
   useState,
+  type HTMLAttributes,
   type InputHTMLAttributes,
   type LabelHTMLAttributes,
   type ReactNode,
+  type Ref,
   type TextareaHTMLAttributes,
 } from 'react';
 import { cn } from '@/lib/cn';
+import { mergeRefs } from '@/lib/merge-refs';
 import { describedBy, type DisabledState } from '@/lib/disabled';
 import { DisabledReason } from '@/components/atoms/tooltip/tooltip';
 import { Icon } from '@/components/atoms/icon/icon';
@@ -27,6 +30,7 @@ export function useDisabledHint(
 }
 
 export interface LabelProps extends LabelHTMLAttributes<HTMLLabelElement> {
+  ref?: Ref<HTMLLabelElement>;
   children: ReactNode;
   /** Shows the required asterisk; the control itself still needs `required`. */
   required?: boolean;
@@ -55,6 +59,7 @@ export function Label({ children, required, optionalText, className, ...props }:
 
 export type InputProps = Omit<InputHTMLAttributes<HTMLInputElement>, 'disabled'> &
   DisabledState & {
+    ref?: Ref<HTMLInputElement>;
     /** Error state; also set `aria-describedby` to the ErrorText id. */
     invalid?: boolean;
   };
@@ -116,6 +121,7 @@ export function PasswordInput({ revealLabel, className, ...props }: PasswordInpu
 
 export type TextareaProps = Omit<TextareaHTMLAttributes<HTMLTextAreaElement>, 'disabled'> &
   DisabledState & {
+    ref?: Ref<HTMLTextAreaElement>;
     invalid?: boolean;
   };
 
@@ -131,6 +137,7 @@ export function Textarea({
   disabled,
   disabledReason,
   onInput,
+  ref,
   ...props
 }: TextareaProps) {
   const hint = useDisabledHint(disabled, disabledReason, props['aria-describedby']);
@@ -150,7 +157,7 @@ export function Textarea({
           onInput?.(event);
           resizeTextarea(textareaRef.current);
         }}
-        ref={textareaRef}
+        ref={mergeRefs(textareaRef, ref)}
         {...props}
         aria-describedby={hint.describedBy}
       />
@@ -160,6 +167,8 @@ export function Textarea({
 
 export type CheckProps = Omit<InputHTMLAttributes<HTMLInputElement>, 'type' | 'disabled'> &
   DisabledState & {
+    /** The input, as a form library expects. */
+    ref?: Ref<HTMLInputElement>;
     /** Visible text; the whole row is the hit area. */
     children: ReactNode;
     invalid?: boolean;
@@ -212,25 +221,25 @@ export function Radio({ children, className, disabled, disabledReason, ...props 
   );
 }
 
-export interface FieldTextProps {
+export interface FieldTextProps extends HTMLAttributes<HTMLParagraphElement> {
+  ref?: Ref<HTMLParagraphElement>;
   /** Referenced by the control's `aria-describedby`. */
   id: string;
   children: ReactNode;
-  className?: string;
 }
 
-export function HelperText({ id, children, className }: FieldTextProps) {
+export function HelperText({ id, children, className, ...props }: FieldTextProps) {
   return (
-    <p className={cn('w-helper-text', className)} id={id}>
+    <p {...props} className={cn('w-helper-text', className)} id={id}>
       {children}
     </p>
   );
 }
 
 /** Field error, announced when it appears. */
-export function ErrorText({ id, children, className }: FieldTextProps) {
+export function ErrorText({ id, children, className, ...props }: FieldTextProps) {
   return (
-    <p className={cn('w-error-text', className)} id={id} role="alert">
+    <p {...props} className={cn('w-error-text', className)} id={id} role="alert">
       {children}
     </p>
   );
