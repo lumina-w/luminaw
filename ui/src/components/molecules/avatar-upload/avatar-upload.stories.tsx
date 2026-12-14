@@ -2,7 +2,11 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Modes } from '@/components/story-kit';
 import * as M from '@/components/molecules/index';
 
-const meta = { title: 'Molecules/AvatarUpload', component: M.AvatarUpload } satisfies Meta;
+const meta = {
+  title: 'Molecules/AvatarUpload',
+  tags: ['experimental'],
+  component: M.AvatarUpload,
+} satisfies Meta;
 export default meta;
 type Story = StoryObj;
 export const Default: Story = {

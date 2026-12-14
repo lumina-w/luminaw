@@ -4,9 +4,11 @@ import { Text } from '@/components/atoms/text/text';
 import { Modes } from '@/components/story-kit';
 import { FaqSection } from '@/components/organisms/faq-section/faq-section';
 
-const meta = { title: 'Organisms/FaqSection', component: FaqSection } satisfies Meta<
-  typeof FaqSection
->;
+const meta = {
+  title: 'Organisms/FaqSection',
+  tags: ['experimental'],
+  component: FaqSection,
+} satisfies Meta<typeof FaqSection>;
 export default meta;
 type Story = StoryObj;
 

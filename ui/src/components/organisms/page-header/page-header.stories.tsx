@@ -9,6 +9,7 @@ import { StatGrid } from '@/components/organisms/stat-grid/stat-grid';
 
 const meta = {
   title: 'Organisms/PageHeader',
+  tags: ['experimental'],
   component: PageHeader,
   args: { title: 'Clientes' },
 } satisfies Meta<typeof PageHeader>;

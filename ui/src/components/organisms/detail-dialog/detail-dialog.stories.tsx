@@ -7,6 +7,7 @@ import { DetailDialog } from '@/components/organisms/detail-dialog/detail-dialog
 
 const meta = {
   title: 'Organisms/DetailDialog',
+  tags: ['experimental'],
   component: DetailDialog,
   args: { open: false, onClose: () => {}, title: 'Tarea' },
 } satisfies Meta<typeof DetailDialog>;

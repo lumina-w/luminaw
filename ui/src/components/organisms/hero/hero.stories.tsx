@@ -6,7 +6,9 @@ import logo from '@/assets/brands/wavival/logo.webp';
 import { Stat } from '@/components/molecules/stat/stat';
 import { Hero } from '@/components/organisms/hero/hero';
 
-const meta = { title: 'Organisms/Hero', component: Hero } satisfies Meta<typeof Hero>;
+const meta = { title: 'Organisms/Hero', tags: ['experimental'], component: Hero } satisfies Meta<
+  typeof Hero
+>;
 export default meta;
 type Story = StoryObj;
 

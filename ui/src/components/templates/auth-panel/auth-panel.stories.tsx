@@ -7,6 +7,7 @@ import { AuthPanel } from '@/components/templates/auth-panel/auth-panel';
 
 const meta = {
   title: 'Templates/AuthPanel',
+  tags: ['experimental'],
   component: AuthPanel,
   parameters: { layout: 'fullscreen' },
   args: {

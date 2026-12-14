@@ -9,6 +9,7 @@ import { Modes } from '@/components/story-kit';
 
 const meta = {
   title: 'Organisms/FilterToolbar',
+  tags: ['experimental'],
   component: FilterToolbar,
   args: { label: 'Filtrar prospectos' },
 } satisfies Meta<typeof FilterToolbar>;

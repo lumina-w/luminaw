@@ -10,6 +10,7 @@ import { ListingPage } from '@/components/templates/listing-page/listing-page';
 
 const meta = {
   title: 'Templates/ListingPage',
+  tags: ['experimental'],
   component: ListingPage,
   parameters: { layout: 'fullscreen' },
   args: { children: null },

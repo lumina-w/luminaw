@@ -2,9 +2,11 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Modes } from '@/components/story-kit';
 import { Newsletter } from '@/components/organisms/newsletter/newsletter';
 
-const meta = { title: 'Organisms/Newsletter', component: Newsletter } satisfies Meta<
-  typeof Newsletter
->;
+const meta = {
+  title: 'Organisms/Newsletter',
+  tags: ['experimental'],
+  component: Newsletter,
+} satisfies Meta<typeof Newsletter>;
 export default meta;
 type Story = StoryObj;
 

@@ -3,9 +3,11 @@ import { Modes } from '@/components/story-kit';
 import { FloatingActions } from '@/components/molecules/floating-actions/floating-actions';
 import { FloatingButton } from '@/components/atoms/floating-button/floating-button';
 
-const meta = { title: 'Molecules/FloatingActions', component: FloatingActions } satisfies Meta<
-  typeof FloatingActions
->;
+const meta = {
+  title: 'Molecules/FloatingActions',
+  tags: ['experimental'],
+  component: FloatingActions,
+} satisfies Meta<typeof FloatingActions>;
 export default meta;
 type Story = StoryObj;
 export const Default: Story = {

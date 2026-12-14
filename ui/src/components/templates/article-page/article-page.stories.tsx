@@ -10,6 +10,7 @@ import { ArticlePage } from '@/components/templates/article-page/article-page';
 
 const meta = {
   title: 'Templates/ArticlePage',
+  tags: ['experimental'],
   component: ArticlePage,
   parameters: { layout: 'fullscreen' },
   args: { header: null, children: null },

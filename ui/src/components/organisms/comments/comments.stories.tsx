@@ -5,7 +5,11 @@ import { Modes } from '@/components/story-kit';
 import { Comments, type CommentItem } from '@/components/organisms/comments/comments';
 import { Prose } from '@/components/organisms/prose/prose';
 
-const meta = { title: 'Organisms/Comments', component: Comments } satisfies Meta<typeof Comments>;
+const meta = {
+  title: 'Organisms/Comments',
+  tags: ['experimental'],
+  component: Comments,
+} satisfies Meta<typeof Comments>;
 export default meta;
 type Story = StoryObj;
 

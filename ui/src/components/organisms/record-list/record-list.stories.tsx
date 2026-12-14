@@ -35,6 +35,7 @@ const items = [
 
 const meta = {
   title: 'Organisms/RecordList',
+  tags: ['experimental'],
   component: RecordList,
   args: { label: 'Propuestas', items },
 } satisfies Meta<typeof RecordList>;

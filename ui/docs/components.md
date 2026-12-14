@@ -7,6 +7,7 @@ light and a dark surface side by side, with the same guidance.
 
 <!-- toc -->
 
+- [Status](#status)
 - [Rules for every component](#rules-for-every-component)
 - [Buttons](#buttons)
   - [Tone](#tone)
@@ -69,6 +70,22 @@ light and a dark surface side by side, with the same guidance.
 - [Templates](#templates)
 
 <!-- tocstop -->
+
+## Status
+
+Every component carries one status, as a Storybook tag on its stories (`tags: ['beta']`), so
+the sidebar can filter by it. `tests/status.test.ts` fails when a component has none.
+
+| Status         | Meaning                                                                  | It needs                                                                                                                                               |
+| -------------- | ------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `experimental` | Being built; its API changes without notice                              | Tokens only, the component API conventions, a story                                                                                                    |
+| `beta`         | Safe in production; its API may change in a minor, with a changelog note | The above, plus a story per variant, size and state, unit, SSR and interaction tests, and axe passing in light and dark                                |
+| `stable`       | Its API changes only in a major                                          | The above, plus a complete Docs page, visual baselines, a recorded manual keyboard and screen reader review, forced colours and reduced motion checked |
+| `deprecated`   | Removed in the next major                                                | Its replacement named on its Docs page                                                                                                                 |
+
+Every component starts as `experimental`: each one moves to `beta` when its layer is migrated
+([roadmap](/docs/roadmap.md#design-system-standard)). A component moves up only when it meets
+every criterion of the next status.
 
 ## Rules for every component
 

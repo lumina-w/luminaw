@@ -9,6 +9,7 @@ import { ProfilePage } from '@/components/templates/profile-page/profile-page';
 
 const meta = {
   title: 'Templates/ProfilePage',
+  tags: ['experimental'],
   component: ProfilePage,
   parameters: { layout: 'fullscreen' },
   args: { header: null, children: null },

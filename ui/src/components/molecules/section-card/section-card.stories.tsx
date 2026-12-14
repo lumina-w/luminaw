@@ -7,6 +7,7 @@ import { Modes } from '@/components/story-kit';
 
 const meta = {
   title: 'Molecules/SectionCard',
+  tags: ['experimental'],
   component: SectionCard,
   args: { title: 'Próximos seguimientos', children: null },
 } satisfies Meta<typeof SectionCard>;

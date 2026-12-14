@@ -46,6 +46,9 @@ Done:
   Shape, Elevation, Motion, Iconography, Brand), rendered from the token source and checked
   with axe.
 
+- A status on every component (`experimental`), as a Storybook tag
+  ([components.md](/docs/components.md#status)).
+
 Pending, in order:
 
 - Primitive tokens still read by components (`knownPrimitiveUses` in `tests/tokens.test.ts`):
@@ -60,7 +63,10 @@ Pending, in order:
 - Component API conventions (section 5) per layer: `variant` and `size` names, controlled and
   uncontrolled state, `ref` and native attributes, `asChild` through `@radix-ui/react-slot`,
   Radix primitives under every widget with focus management.
-- A Docs page (MDX) and a status tag for each component (sections 6 and 7).
+- A Docs page (MDX) for each component (section 6), and each component moved to `beta` and
+  then `stable` as it meets the criteria (section 7). The products already use components
+  that are `experimental` by those criteria, which the standard allows only with the owner's
+  approval.
 - `test:stories` (`@storybook/addon-vitest`) and `test:visual` (Playwright screenshots inside
   the `dev` image) in CI (section 8).
 - Deprecation rules in lint and docs (section 9).

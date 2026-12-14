@@ -5,7 +5,7 @@ import { Field } from '@/components/molecules/field/field';
 import { SearchField } from '@/components/molecules/search-field/search-field';
 import { Modes } from '@/components/story-kit';
 
-const meta = { title: 'Molecules/Field', component: Field } satisfies Meta;
+const meta = { title: 'Molecules/Field', tags: ['experimental'], component: Field } satisfies Meta;
 export default meta;
 type Story = StoryObj;
 

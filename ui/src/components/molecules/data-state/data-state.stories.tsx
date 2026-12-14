@@ -25,6 +25,7 @@ const messages = {
 
 const meta = {
   title: 'Molecules/DataState',
+  tags: ['experimental'],
   component: DataState,
   args: { status: 'loading', ...messages },
 } satisfies Meta<typeof DataState>;
