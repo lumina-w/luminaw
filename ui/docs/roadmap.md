@@ -69,9 +69,21 @@ Pending, in order:
   each layer is migrated.
 - `forced-colors: active`: only the focus outline is covered; each component whose state
   relies on a background or a shadow gets a border or outline in system colours.
-- Component API conventions (section 5) per layer: `variant` and `size` names, controlled and
-  uncontrolled state, `ref` and native attributes, `asChild` through `@radix-ui/react-slot`,
-  Radix primitives under every widget with focus management.
+- Component API conventions (section 5), the rest of each layer. An audit on 2026-12-14
+  counted 148 exported components:
+  - Native element contract (`ref`, native attributes, `className` on one root): done for
+    the components listed in `tests/native-contract.test.tsx`; pending for about 4 atoms
+    (`HelperText`, `ErrorText`, `Tooltip`, `DisabledReason`) plus the form atoms' `ref`, 45
+    molecules, 44 organisms and 9 templates.
+  - Radix primitives under the widgets with focus management, today hand-built: `Select`,
+    `Dialog`, `DropdownMenu`, `DateInput`, `Tabs`, `Tooltip` and `ModuleSearch`.
+  - Controlled and uncontrolled state (`value`, `defaultValue`, `onValueChange`; `open`,
+    `defaultOpen`, `onOpenChange`) on every component with state; `Dialog` takes `open` and
+    `onClose` only.
+  - Boolean props as adjectives: `showCaption` and `showValue` remain.
+  - Composed parts instead of props on components with more than three optional regions.
+- A story per variant, size and state (stories group them today), and SSR and interaction
+  tests per component: the criteria that move a component to `beta`.
 - A Docs page (MDX) for each component (section 6), and each component moved to `beta` and
   then `stable` as it meets the criteria (section 7). The owner approved on 2026-12-14 that
   the products keep using the components while they are `experimental`.
