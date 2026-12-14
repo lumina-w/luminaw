@@ -37,14 +37,17 @@ Adoption of sections 4 to 12 of the
 [React Design System Standard](https://github.com/lumina-w/engineering-standards/blob/main/docs/engineering-standard/react-design-system-standard.md)
 (amendment of 2026-12-13), foundations first, then one atomic layer at a time.
 
-Done: the token source in the DTCG format with its tiers, generated `tokens.css`,
-`typography.css`, `theme.css` and token types, and the token checks
-([tokens.md](/docs/tokens.md#source-format-and-tiers)).
+Done:
+
+- The token source in the DTCG format with its tiers, generated `tokens.css`,
+  `typography.css`, `theme.css` and token types, and the token checks
+  ([tokens.md](/docs/tokens.md#source-format-and-tiers)).
+- The Foundations pages in Storybook (`src/foundations/*.mdx`: Colors, Typography, Spacing,
+  Shape, Elevation, Motion, Iconography, Brand), rendered from the token source and checked
+  with axe.
 
 Pending, in order:
 
-- Foundations pages in Storybook as MDX under `Foundations/` (Colors, Typography, Spacing,
-  Shape, Elevation, Motion, Iconography, Brand), replacing the `Foundations/Tokens` stories.
 - Primitive tokens still read by components (`knownPrimitiveUses` in `tests/tokens.test.ts`):
   the spacing scale (`--w-space-*`, 532 uses) needs a semantic spacing tier, which is a design
   decision for the owner; the radius scale (29), font families (8) and font weights (13) are

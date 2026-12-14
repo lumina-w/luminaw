@@ -42,6 +42,7 @@ export default defineConfig({
       exclude: [
         'src/**/*.stories.{ts,tsx}',
         'src/components/story-kit.tsx',
+        'src/foundations/**',
         'src/entry.ts',
         'src/index.ts',
       ],

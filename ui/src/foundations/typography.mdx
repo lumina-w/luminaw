@@ -1,0 +1,35 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { TokenTable, TypeSpecimens } from '@/foundations/blocks';
+
+<Meta title="Foundations/Typography" />
+
+# Typography
+
+Type is set through **text styles**: a family, weight, size, line height, tracking and case
+that belong together. A component never sets those properties one by one; it uses a style, as
+the class `w-text--<style>`, the `Text` and `Heading` atoms, or the Tailwind utility
+`text-<style>`.
+
+## When to use which
+
+- **Display** styles open a page. One per page.
+- **Heading** styles title sections and cards. The level of the HTML heading (`h1` to `h6`)
+  follows the outline of the page, not the size: pick the style for the look and the element
+  for the structure.
+- **Body** styles are for reading; `body-md` is the default.
+- **Label**, **button**, **nav** and **meta** are uppercase with wide tracking: keep them to a
+  few words.
+- Large styles are fluid: they grow with the viewport between a minimum and a maximum, so no
+  breakpoint overrides are needed.
+
+## Styles
+
+<TypeSpecimens />
+
+## Families
+
+<TokenTable group="font.family" />
+
+## Weights
+
+<TokenTable group="font.weight" />

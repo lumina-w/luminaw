@@ -49,18 +49,22 @@ export type ResolvedColor = {
   alias?: string;
 };
 
-const resolveColor = (value: ColorValue | string): ResolvedColor => {
+const resolveColor = (value: ColorValue | string, via?: string): ResolvedColor => {
   const alias = aliasOf(value);
-  const raw = alias
-    ? ((group(alias) as unknown as Token).$value as ColorValue)
-    : (value as ColorValue);
+  // A role may alias another role (a shadow drawn in `color.accent`): follow to the raw colour.
+  if (alias)
+    return resolveColor(
+      (group(alias) as unknown as Token).$value as ColorValue | string,
+      via ?? alias,
+    );
+  const raw = value as ColorValue;
   const alpha = raw.alpha ?? 1;
   const [r, g, b] = raw.components.map((channel) => Math.round(channel * 255));
   return {
     css: alpha === 1 ? raw.hex : `rgb(${r} ${g} ${b} / ${alpha})`,
     hex: raw.hex,
     alpha,
-    ...(alias ? { alias } : {}),
+    ...(via ? { alias: via } : {}),
   };
 };
 

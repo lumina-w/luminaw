@@ -2,15 +2,13 @@ import { execFileSync } from 'node:child_process';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { colorCatalog, type ResolvedColor } from '@/tokens/catalog';
+import { colorCatalog, groupDescription, scaleCatalog, type ScaleGroup } from '@/tokens/catalog';
+import { modes, nonTextPairs, pairContrast, textPairs } from '@/tokens/contrast';
 import { primitiveCustomProperties, semanticCustomProperties } from '@/tokens/token-names';
 import source from '@/tokens/tokens.tokens.json';
 
 const root = resolve(__dirname, '..');
 const read = (path: string) => readFileSync(resolve(root, path), 'utf8');
-
-type Mode = 'light' | 'dark';
-const modes: Mode[] = ['light', 'dark'];
 
 const NAMESPACE = 'co.luminaw';
 type Node = Record<string, unknown>;
@@ -39,47 +37,6 @@ const aliasesIn = (value: unknown): string[] =>
     : typeof value === 'object' && value !== null
       ? Object.values(value).flatMap(aliasesIn)
       : [];
-
-const channels = (hex: string) =>
-  hex
-    .replace('#', '')
-    .match(/../g)! // allow-parent-path: regex matching two hex digits, not a path
-    .map((part) => parseInt(part, 16));
-
-const luminance = (hex: string) => {
-  const [r, g, b] = channels(hex)
-    .map((channel) => channel / 255)
-    .map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
-  return 0.2126 * r! + 0.7152 * g! + 0.0722 * b!;
-};
-
-const contrast = (a: string, b: string) => {
-  const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
-  return (hi! + 0.05) / (lo! + 0.05);
-};
-
-/** A translucent colour as it looks painted over an opaque one. */
-const over = (color: ResolvedColor, backdrop: string) => {
-  if (color.alpha === 1) return color.hex;
-  const back = channels(backdrop);
-  return `#${channels(color.hex)
-    .map((channel, index) => Math.round(channel * color.alpha + back[index]! * (1 - color.alpha)))
-    .map((channel) => channel.toString(16).padStart(2, '0'))
-    .join('')}`;
-};
-
-const role = (name: string, mode: Mode) => {
-  const found = colorCatalog.find((entry) => entry.name === name);
-  if (!found) throw new Error(`Unknown colour role ${name}`);
-  return found[mode];
-};
-
-/** Contrast of a foreground role on a background role, both composited over the canvas. */
-const pairContrast = (foreground: string, background: string, mode: Mode) => {
-  const canvas = role('bg-canvas', mode).hex;
-  const painted = over(role(background, mode), canvas);
-  return contrast(over(role(foreground, mode), painted), painted);
-};
 
 describe('token source (DTCG 2025.10)', () => {
   it('gives every token a value, a type, a tier and a description', () => {
@@ -268,85 +225,72 @@ describe('token tiers', () => {
 });
 
 describe('WCAG 2.2 AA contrast', () => {
-  const textPairs: Array<[string, string]> = [
-    ['text-primary', 'bg-canvas'],
-    ['text-primary', 'bg-surface'],
-    ['text-secondary', 'bg-canvas'],
-    ['text-secondary', 'bg-surface'],
-    ['text-link', 'bg-canvas'],
-    ['text-link', 'bg-surface'],
-    ['text-accent', 'bg-canvas'],
-    ['text-accent', 'bg-surface'],
-    ['status-info', 'bg-canvas'],
-    ['status-info', 'bg-surface'],
-    ['status-success', 'bg-surface'],
-    ['status-warning', 'bg-surface'],
-    ['status-danger', 'bg-surface'],
-    ['text-inverse', 'bg-inverse'],
-    ['text-primary', 'bg-input'],
-    ['text-secondary', 'bg-input'],
-    ['text-on-action', 'action-primary'],
-    ['text-on-action', 'action-primary-hover'],
-    ['text-on-action', 'action-danger'],
-    ['text-on-action', 'action-danger-hover'],
-    ['status-danger', 'bg-canvas'],
-    ['status-success', 'bg-canvas'],
-    ['status-warning', 'bg-canvas'],
-    ['status-success', 'status-success-subtle'],
-    ['status-warning', 'status-warning-subtle'],
-    ['status-danger', 'status-danger-subtle'],
-    ['status-info', 'status-info-subtle'],
-    ['text-code', 'bg-code'],
-    ['text-primary', 'status-info-subtle'],
-    ['text-primary', 'status-success-subtle'],
-    ['text-primary', 'status-warning-subtle'],
-    ['text-primary', 'status-danger-subtle'],
-    ['text-primary', 'bg-subtle'],
-    ['text-secondary', 'bg-subtle'],
-    ['text-link', 'bg-subtle'],
-    ['text-primary', 'accent-subtle'],
-    ['text-accent', 'accent-subtle'],
-    ['text-link', 'accent-subtle'],
-    ['text-primary', 'bg-header'],
-    ['text-secondary', 'bg-header'],
-    ['text-link-hover', 'bg-canvas'],
-    ['text-link-hover', 'bg-surface'],
-  ];
-
   for (const mode of modes) {
     it(`text pairs reach 4.5:1 (${mode})`, () => {
-      for (const [fg, bg] of textPairs) {
-        const ratio = pairContrast(fg, bg, mode);
-        expect(ratio, `${fg} on ${bg}: ${ratio.toFixed(2)}`).toBeGreaterThanOrEqual(4.5);
+      for (const pair of textPairs) {
+        const ratio = pairContrast(pair, mode);
+        expect(
+          ratio,
+          `${pair.foreground} on ${pair.background}: ${ratio.toFixed(2)}`,
+        ).toBeGreaterThanOrEqual(4.5);
       }
     });
-  }
 
-  // Shapes, large text and focus indicators: 3:1 (WCAG 1.4.11 and 2.4.13).
-  const nonTextPairs: Array<[string, string]> = [
-    ['focus-ring', 'bg-canvas'],
-    ['focus-ring', 'bg-surface'],
-    ['focus-ring', 'bg-input'],
-    ['accent', 'bg-canvas'],
-    ['accent', 'bg-surface'],
-    ['border-emphasis', 'bg-canvas'],
-    ['border-emphasis', 'bg-surface'],
-    ...['chart-1', 'chart-2', 'chart-3', 'chart-4', 'chart-5'].flatMap(
-      (series): Array<[string, string]> => [
-        [series, 'bg-surface'],
-        [series, 'bg-canvas'],
-      ],
-    ),
-  ];
-
-  for (const mode of modes) {
     it(`non-text pairs reach 3:1 (${mode})`, () => {
-      for (const [fg, bg] of nonTextPairs) {
-        const ratio = pairContrast(fg, bg, mode);
-        expect(ratio, `${fg} on ${bg}: ${ratio.toFixed(2)}`).toBeGreaterThanOrEqual(3);
+      for (const pair of nonTextPairs) {
+        const ratio = pairContrast(pair, mode);
+        expect(
+          ratio,
+          `${pair.foreground} on ${pair.background}: ${ratio.toFixed(2)}`,
+        ).toBeGreaterThanOrEqual(3);
       }
     });
   }
+
+  it('checks roles that exist', () => {
+    const names = new Set(colorCatalog.map((entry) => entry.name));
+    for (const { foreground, background } of [...textPairs, ...nonTextPairs]) {
+      expect(names).toContain(foreground);
+      expect(names).toContain(background);
+    }
+  });
+});
+
+describe('token catalog', () => {
+  it('prints a value and a description for every token of every group', () => {
+    const groups: ScaleGroup[] = [
+      'font.family',
+      'font.weight',
+      'space',
+      'layout',
+      'size',
+      'radius',
+      'border',
+      'shadow',
+      'blur',
+      'opacity',
+      'focus',
+      'motion.duration',
+      'motion.easing',
+      'breakpoint',
+      'z-index',
+    ];
+    const defined = new Set(read('src/styles/tokens.css').match(/--w-[a-z0-9-]+(?=:)/g));
+    for (const group of groups) {
+      expect(groupDescription(group).length, group).toBeGreaterThan(8);
+      for (const token of scaleCatalog(group)) {
+        expect(defined, token.property).toContain(token.property);
+        expect(token.value, token.property).not.toMatch(/undefined|\[object/);
+        expect(token.value.length, token.property).toBeGreaterThan(0);
+      }
+    }
+    expect(scaleCatalog('shadow').find((token) => token.name === 'featured')!.value).toBe(
+      'inset 0 3px 0 #407bff',
+    );
+    expect(scaleCatalog('layout').find((token) => token.name === 'gutter')!.value).toBe(
+      'clamp(20px, 4vw, 48px)',
+    );
+  });
 });
 
 describe('usage descriptions', () => {
