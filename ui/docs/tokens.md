@@ -101,7 +101,7 @@ Added for code blocks: `bg-code` (light `#1b1f28`, dark `#1a1a2e`) and `text-cod
 | `bg-header`                          | canvas 85%                              | canvas 85%                              | `--nav` / `--nav-blur`                     |
 | `bg-inverse`                         | `#1b1f28`                               | `#e8eaf6`                               | `--brand-dark`                             |
 | `border-default`                     | `#e2e8f0`                               | `#2d3748`                               | `--line` / `--border-base`                 |
-| `border-strong`                      | `#cbd5e1`                               | `#4a5568`                               | `--line-2`                                 |
+| `border-strong`                      | `#7f8a9c`                               | `#667286`                               | `--line-2`                                 |
 | `border-emphasis`                    | `#1a1a2e`                               | `#e8eaf6`                               | `--text` rules / `--border-strong`         |
 | `text-primary`                       | `#1a1a2e`                               | `#e8eaf6`                               | `--text` / `--text-primary`                |
 | `text-secondary`                     | `#4b5563`                               | `#9ca3af`                               | `--muted` / `--text-muted`, `--text-faint` |

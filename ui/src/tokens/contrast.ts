@@ -48,13 +48,16 @@ export const textPairs: ContrastPair[] = [
   ]),
 ];
 
-/** Shapes, chart series and focus indicators: 3:1 (WCAG 1.4.11 and 2.4.13). */
+/** Shapes, control borders, chart series and focus indicators: 3:1 (WCAG 1.4.11 and 2.4.13). */
 export const nonTextPairs: ContrastPair[] = [
   pair('focus-ring', 'bg-canvas'),
   pair('focus-ring', 'bg-surface'),
   pair('focus-ring', 'bg-input'),
   pair('accent', 'bg-canvas'),
   pair('accent', 'bg-surface'),
+  pair('border-strong', 'bg-canvas'),
+  pair('border-strong', 'bg-surface'),
+  pair('border-strong', 'bg-input'),
   pair('border-emphasis', 'bg-canvas'),
   pair('border-emphasis', 'bg-surface'),
   ...['chart-1', 'chart-2', 'chart-3', 'chart-4', 'chart-5'].flatMap((series) => [
