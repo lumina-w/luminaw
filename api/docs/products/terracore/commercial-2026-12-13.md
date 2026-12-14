@@ -1,6 +1,7 @@
 # TerraCore - Comercial
 
-> Última actualización: 2026-11-17
+> Última actualización: 2026-12-13
+> Auditoría completa del 2026-12-13 contra `dev` (back `394284c`, ahora monorepo con `api/`, `web/` y `page/`; front `8140a92`; page `f72a3b3`). Doc acotado: solo se tocaron hechos que dependen del código (funcionalidades por plan, URLs, contradicciones). Lo que el código contradice en reglas, oferta o claims quedó marcado `[PENDIENTE]` con su evidencia, sin cambiar el texto original.
 > Contrastado con el audit de producto del plan Semilla (2026-10-02), hecho sobre la rama `stg` (back `64c2956`, front `14f4a59`, page `90e810f`). Donde este documento o `business-model-2026-10-04.md` contradecían al audit, manda el audit. La landing se corrige en paralelo en `terracore-page` y no se toca desde aquí.
 > Fuentes: `product-2026-10-04.md` (manda sobre funcionalidades disponibles), `business-model-2026-10-04.md` (oferta comercial y precios), `context-2026-10-04.md`, `status-2026-10-04.md`, `roadmap-2026-10-19.md`, `data-model-2026-10-04.md`, y las decisiones editoriales del 2026-09-29.
 > Regla: solo se documenta lo respaldado por el proyecto o por una decisión editorial fechada. Lo que no puede determinarse queda como [PENDIENTE].
@@ -45,6 +46,8 @@ Las metas numéricas (clientes, MRR, fechas de fases) son información interna y
 
 **Formulación canónica de Profesional (decisión de la dueña, 2026-10-03):** Profesional está en desarrollo y se comunica como preventa con lista de espera. Para entrar a la lista, el cliente escribe por el formulario `#demo` de https://terracoreapp.co o por WhatsApp al +57 310 828 3088. No hay compra ni prueba gratuita de Profesional. Cualquier otro documento o pieza debe usar esta formulación o enlazarla, sin reescribirla.
 
+[PENDIENTE] (2026-12-13) La landing ya no tiene formulario `#demo`: page `6be9c22` quitó `ContactForm.astro` y `api/lead.ts`, y un test de la landing prohíbe `#demo` (`src/utils/landing-alignment.test.ts`). El botón de Profesional, "Unirme a la lista de espera", abre un formulario de Google (`https://forms.gle/qjXqNmwLxcF669iJ7`, `src/utils/constants.ts`), igual que la app. La dueña decide si actualiza la formulación canónica.
+
 ### Semilla (`product` para funcionalidades, `business-model-2026-10-04.md` para condiciones y precio)
 
 Funcionalidades, límites, trial, cancelación y qué pasa al vencer el trial: ver `product-2026-10-04.md` (Módulos por plan; Trial; Cobro, planes y suscripción). Precio de lista: `business-model-2026-10-04.md` (Planes); el primer cobro de fin de prueba es el precio de lista que se publica en la landing.
@@ -63,11 +66,12 @@ Se comunica como plan a la medida y se conversa por WhatsApp al +57 310 828 3088
 Lo que la landing anuncia de Enterprise (decisión de la dueña, 2026-11-17):
 
 - Todo lo de Profesional, usuarios y sedes sin tope, roles Administrador, Operario y Colaborador, y registro de pérdidas en Finanzas (implementado).
-- Exportación CSV sin aprobación para el Administrador (en `feature/app-improvements` del back, sin commit: `exports/services.py`; el Operador sigue con solicitud y aprobación).
+- Exportación CSV sin aprobación para el Administrador (en `dev` desde back `848091f`: `api/exports/services.py`, `self_approved_export`; el Operador sigue con solicitud y aprobación).
 - Implementación acompañada con migración de históricos desde CSV o Excel, capacitación del equipo en la finca y canal directo por WhatsApp: procesos humanos, sin tiempo de respuesta comprometido.
 - Acceso a la API como "próximamente": no existe una API pública para clientes (llaves por empresa, permisos, límites de uso y documentación). Es la única funcionalidad futura autorizada para comunicación pública, y solo con esa marca.
 
 [PENDIENTE] Precio de Enterprise (la app cobra COP $10.000.000 en `billing/wompi_service.py`; la landing no publica precio).
+Dato de código (2026-12-13, back `b486b9db`): un tenant Enterprise se cobra al precio acordado que el equipo interno guarda en el admin (`Tenant.custom_price_cents`) y, si no hay, a ese precio de lista (`api/billing/wompi_service.py`, `tenant_amount_cents`). El catálogo del back publica Enterprise como "a la medida", sin precio (ver `product`, Módulos por plan).
 
 ### Profesional (preventa con lista de espera)
 
@@ -106,7 +110,7 @@ Capacidades verificables documentadas en `product` y disponibles en Semilla. No 
 - Alcance por sede: en Semilla (tope de 1 sede) el selector de sede no aparece, así que este diferenciador solo se ve con Profesional.
 - Trabajo sin conexión: cada registro se versiona y los conflictos se detectan.
 
-Documentadas en `product` pero no disponibles en Semilla (no usar como diferenciador de Semilla): exportación CSV con flujo de aprobación, herramientas, rol Colaborador, compras y proveedores, rentabilidad por lote; registro de pérdidas solo en Enterprise.
+Documentadas en `product` pero no disponibles en Semilla (no usar como diferenciador de Semilla): exportación CSV con flujo de aprobación, herramientas, rol Colaborador, compras y proveedores, rentabilidad por lote; registro de pérdidas solo en Enterprise. Corrección de código (2026-12-13): el registro de Pérdidas es desde Profesional (`product`, Finanzas; `LossRecordViewSet` con `IsProfessionalOrEnterprise`).
 
 ## Proceso de conversión
 
@@ -117,7 +121,7 @@ Disponible hoy (Semilla):
 3. Implementación en 24 horas.
 4. Al vencer el trial: ver `product-2026-10-04.md` (Trial).
 
-Captura de leads: el formulario `#demo` de la landing. Almacenamiento, campos y aviso por correo: ver `data-model-2026-10-04.md` (Almacenamiento fuera del backend).
+Captura de leads: el formulario `#demo` de la landing. Almacenamiento, campos y aviso por correo: ver `data-model-2026-10-04.md` (Almacenamiento fuera del backend). Corrección de código (2026-12-13): ese formulario ya no existe (page `6be9c22`); la landing capta por la lista de espera (formulario de Google) y WhatsApp, y no guarda leads.
 
 Profesional: lista de espera por el formulario `#demo` o por WhatsApp (ver "Oferta"); no hay trial ni compra.
 
@@ -135,11 +139,11 @@ URLs de la landing, la app y staging: ver `context-2026-10-04.md` (Ambientes).
 
 | Elemento | Valor | Fuente |
 |---|---|---|
-| Formulario de leads | Ancla `#demo` de la landing (`ContactForm.astro`), endpoint `/api/lead` | `context` |
+| Formulario de leads | Ancla `#demo` de la landing (`ContactForm.astro`), endpoint `/api/lead`. Ya no existe (page `6be9c22`; verificado el 2026-12-13 en `page/` del monorepo y en terracore-page) | `context` |
 | CTA principal | Trial de 14 días sin tarjeta (Semilla) | `product` |
 | Landing | https://terracoreapp.co | decisión de la dueña, 2026-10-03 |
 | WhatsApp | +57 310 828 3088 | decisión de la dueña, 2026-10-03 |
-| Lista de espera de Profesional | Formulario `#demo` de la landing y WhatsApp | decisión de la dueña, 2026-10-03 |
+| Lista de espera de Profesional | Formulario `#demo` de la landing y WhatsApp. [PENDIENTE] En el código, el botón de la landing abre `https://forms.gle/qjXqNmwLxcF669iJ7` (`src/utils/constants.ts`) | decisión de la dueña, 2026-10-03 |
 | Enterprise | Botón "Escríbenos por WhatsApp" de la landing, que abre WhatsApp con "Hola, quiero probar TerraCore Enterprise" | decisión de la dueña, 2026-11-17; `terracore-page` `src/utils/constants.ts` |
 | Correo comercial | contact@luminaw.co | decisión comercial del 2026-07-16; no es canal de la lista de espera |
 
@@ -171,7 +175,7 @@ Fuente "rama" = está en `feature/app-improvements` (back y front), sin integrar
 | Trial de 14 días sin tarjeta, solo plan Semilla (beneficio temporal); Profesional y Enterprise sin prueba gratuita | `product`, Trial; decisiones 2026-09-29 y 2026-11-17 |
 | Profesional en preventa con lista de espera (contacto: formulario `#demo` y WhatsApp) | Decisión de la dueña, 2026-10-03 |
 | Enterprise a la medida, por WhatsApp: todo lo de Profesional, usuarios y sedes sin tope, registro de pérdidas en Finanzas | Decisión de la dueña, 2026-11-17; `product`, Módulos por plan |
-| Funciona sin conexión en todos los módulos operativos, Sedes y los registros de Finanzas; Panel y las cifras de Finanzas se calculan en el dispositivo. Siempre requieren conexión: ingreso, registro, cambio de contraseña, licencia, pago con tarjeta, anular un lote y subir fotos o documentos | `product`, Offline-first (los registros de Finanzas, rama) |
+| Funciona sin conexión en todos los módulos operativos, Sedes y los registros de Finanzas; Panel y las cifras de Finanzas se calculan en el dispositivo. Siempre requieren conexión: ingreso, registro, cambio de contraseña, licencia, pago con tarjeta, anular un lote y subir fotos o documentos | `product`, Offline-first (los registros de Finanzas, rama). [PENDIENTE] Desde #295 anular un lote ya funciona sin conexión (`product`, Producción): "anular un lote" sobra en la lista de lo que requiere conexión |
 | Alertas de próxima dosis en la app (Alertas y calendario), una vez registrada la fecha | `product`, Salud animal |
 | Salud animal con vacunaciones, tratamientos, revisiones y cambios de estado de cada animal; el producto aplicado se descuenta del inventario | `product`, Salud animal (rama) |
 | Cultivos por categoría, con cierre de ciclo (cosecha final, pérdida total, renovación) y pérdidas parciales | `product`, Cultivos (rama) |
@@ -190,16 +194,16 @@ Fuente "rama" = está en `feature/app-improvements` (back y front), sin integrar
 | Claim | Motivo |
 |---|---|
 | "-42%" (cualquier redacción) | Sin metodología, fuente ni evidencia verificable. Autorizable solo tras documentarlo (decisión 2026-09-29) |
-| Profesional como plan disponible o contratable hoy; Profesional o Enterprise con prueba gratuita | Profesional solo existe como preventa con lista de espera y solo Semilla tiene prueba (decisiones 2026-10-03 y 2026-11-17). El recuadro "Prueba el plan..." de la app es un defecto conocido (ver `product`, Trial) |
-| Costos fijos y variables; costo de salud por lote | No se calculan: los costos fijos y variables de Enterprise y el costo de salud de un lote valen 0 (`product`, Finanzas; `data-model`) |
+| Profesional como plan disponible o contratable hoy; Profesional o Enterprise con prueba gratuita | Profesional solo existe como preventa con lista de espera y solo Semilla tiene prueba (decisiones 2026-10-03 y 2026-11-17). El recuadro "Prueba el plan..." de la app es un defecto conocido (ver `product`, Trial). Ya no existe en `dev` (2026-12-13); queda "Probar Profesional" en el perfil, visible solo si Profesional está en `SELLABLE_PLANS` |
+| Costos fijos y variables; costo de salud por lote | No se calculan: los costos fijos y variables de Enterprise y el costo de salud de un lote valen 0 (`product`, Finanzas; `data-model`). [PENDIENTE] Los costos fijos y variables de Enterprise sí se calculan en `dev` desde back `848091f` (`finance/services.py`; `product`, Finanzas); el costo de salud por lote sigue en 0. La dueña decide si el claim de costos fijos y variables pasa a autorizado |
 | "TerraCore agenda el refuerzo y actualiza el estado de salud del animal" (solo); avisos de vacunas por correo | El estado cambia solo con un evento "Cambio de estado" que registra la persona; no hay correos de avisos (ver `product`, Salud animal y Correos). Las alertas dentro de la app sí existen (ver Autorizados) |
-| "Cada pérdida registrada" como función de todos los planes | Las pérdidas de cultivos, las salidas de lote y las muertes existen en todo plan, pero el registro de Pérdidas de Finanzas es solo de Enterprise (`product`, Finanzas) |
+| "Cada pérdida registrada" como función de todos los planes | Las pérdidas de cultivos, las salidas de lote y las muertes existen en todo plan, pero el registro de Pérdidas de Finanzas es solo de Enterprise (`product`, Finanzas). [PENDIENTE] En `dev` el registro de Pérdidas es desde Profesional (`product`, Finanzas); el motivo sigue valiendo para Semilla |
 | "Varias sedes", accesos por sede o vista por sede sin decir el plan | Semilla tiene 1 sede y ahí no aparece el selector de sede (`product`, Módulos por plan) |
 | Soporte con tiempos de respuesta por plan (48 a 72 h, 24 a 48 h, 24 h, "WhatsApp en menos de 24 horas hábiles") | Sin canal, herramienta ni SLA en el producto (ver "Condiciones comerciales") |
 | "Copia de seguridad automática cada noche" | Sin respaldo verificado (ver `product`, Soporte y respaldos, y `operations`, Backups) |
 | Export completo en CSV y borrado de datos a los 90 días del cierre de la cuenta | No existen (ver `product`, Importación y exportación); Semilla no exporta |
 | Avisos por WhatsApp ("recibe tus alertas por WhatsApp") | El envío y el webhook de entrega existen en el código (ver `product`, Notificaciones), pero no sale nada hasta que la dueña configure Meta Business (`operations`, WhatsApp); sin fecha. Aunque la app ya muestra la opción en las preferencias, no se comunica como disponible |
-| Notificaciones en el dispositivo (push) de la app instalada | Web Push existe en `feature/app-improvements` (ver `product`, Notificaciones), pero falla cerrado: `WEBPUSH_ENABLED` está apagado por defecto y no hay llaves VAPID configuradas. No se comunica hasta que esté activo en producción |
+| Notificaciones en el dispositivo (push) de la app instalada | Web Push existe en `dev` (antes solo en `feature/app-improvements`; ver `product`, Notificaciones), pero falla cerrado: `WEBPUSH_ENABLED` está apagado por defecto y no hay llaves VAPID configuradas. No se comunica hasta que esté activo en producción |
 | "Cultivos, Finanzas, Sedes o el Panel requieren conexión"; "Lo único que necesita internet es pagar con tarjeta" | Falsos: ver `product`, Offline-first |
 | Facturación mensual o anual, descuentos por contratación anual, factura electrónica (Decreto 358 de 2020), "IVA no incluido" | Solo existe cobro mensual de 30 días, sin IVA sumado, sin factura ni recibo (ver `product`, Cobro). Los Términos (sección 5) además hablan de "mensual o anual" y de suspensión tras 30 días de mora, mientras el back pasa a solo lectura en el primer cobro fallido (audit) |
 | "Pedido programado" de insumos, "rentabilidad visible en el dashboard" | No existen; la rentabilidad está en Finanzas, no en el Panel |
@@ -239,5 +243,10 @@ Las hipótesis internas viven en `business-model-2026-10-04.md` (protegido del s
 - Trial en código: resuelto por el audit en la app (ver `product`, Trial). Sigue abierto el mensaje de la landing, que vende "diagnóstico gratis y luego 14 días" (la landing se corrige en paralelo).
 - Landing pública y planes: la rama `feature/app-ui-components` de la landing ya muestra los tres planes (Semilla, Profesional en preventa y Enterprise a la medida). Lo publicado puede seguir distinto hasta que esa rama llegue a producción.
 - Botón de Enterprise: abre WhatsApp con "Hola, quiero probar TerraCore Enterprise", mientras la regla es que Enterprise no tiene prueba (decisión del 2026-11-17). La dueña decide si cambia el texto del mensaje.
-- Recuadro "Prueba el plan Profesional" (y "Prueba el plan Enterprise") en Suscripción: contradice la regla de prueba; es un defecto del front pendiente de corregir (ver `product`, Trial).
+- Recuadro "Prueba el plan Profesional" (y "Prueba el plan Enterprise") en Suscripción: contradice la regla de prueba; es un defecto del front pendiente de corregir (ver `product`, Trial). Resuelto en `dev` (verificado el 2026-12-13: front `f929df4` lo quitó). Sigue el enlace "Probar Profesional" del perfil, que solo aparece si Profesional está en `SELLABLE_PLANS` y choca con la misma regla cuando se abra Profesional (`web/src/components/shared/ProfileModal.tsx`).
+- Lista de espera de Profesional: la formulación canónica nombra el formulario `#demo`, que ya no existe; el código usa un formulario de Google (ver "Oferta"). Abierta hasta que la dueña decida.
+- Catálogo del producto en el back (`/api/v1/public/*`, back `9475228e`): publica los precios que cobra la app y los topes de `core/plan_limits.py`, pero la landing, la guía y la app todavía no lo leen y conservan su propia copia de planes, precios y preguntas (`api/docs/roadmap.md`). Mientras tanto un precio o tope puede quedar distinto entre la landing y lo que la app cobra o aplica.
 - Pilotos en Urabá: el modelo de negocio los cita como origen del "-42%". Su existencia y alcance no están documentados; `status` marca "clientes pagando" como pendiente de confirmar.
+
+---
+*Sincronizado: 2026-12-13 | Commits revisados: terracore-back 394284c, terracore-front 8140a92, terracore-page f72a3b3*
