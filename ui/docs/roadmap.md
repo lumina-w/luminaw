@@ -61,12 +61,11 @@ Done:
 - Sizes named `sm`, `md` and `lg` everywhere: `Button` (`compact` is `sm`), `Dialog`
   (`narrow` is `sm`), `Prose` (`compact` is `sm`) and `PageHeader` (`page` is `md`, `hero`
   is `lg`).
+- Radius, typeface and weight roles (`radius-round`, `radius-compact`, `radius-mark`,
+  `typeface-*`, `weight-*`): no component reads a primitive token, and the test allows none.
 
 Pending, in order:
 
-- Primitive tokens still read by components (`knownPrimitiveUses` in `tests/tokens.test.ts`):
-  the radius scale (29), font families (8) and font weights (13) are replaced with roles as
-  each layer is migrated.
 - `forced-colors: active`: only the focus outline is covered; each component whose state
   relies on a background or a shadow gets a border or outline in system colours.
 - Component API conventions (section 5), the rest of each layer. An audit on 2026-12-14

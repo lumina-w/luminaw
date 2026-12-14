@@ -133,6 +133,8 @@ const staticEntries = [
   ...plainEntries('font.family'),
   ...plainEntries('font.weight'),
   ...group('font.style').flatMap(typographyEntries),
+  ...plainEntries('typeface'),
+  ...plainEntries('weight'),
   ...[
     'space',
     'gap',
@@ -299,6 +301,8 @@ const names = [
   ['fontFamilyTokens', 'FontFamilyToken', 'font.family'],
   ['fontWeightTokens', 'FontWeightToken', 'font.weight'],
   ['textStyleTokens', 'TextStyleToken', 'font.style'],
+  ['typefaceTokens', 'TypefaceToken', 'typeface'],
+  ['weightTokens', 'WeightToken', 'weight'],
   ['spaceTokens', 'SpaceToken', 'space'],
   ['gapTokens', 'GapToken', 'gap'],
   ['insetTokens', 'InsetToken', 'inset'],

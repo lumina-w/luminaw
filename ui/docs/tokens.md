@@ -43,7 +43,7 @@ WCAG ratios. Values from the other three products only enter where wavival.dev h
 
 Every token is a CSS custom property with the `--w-` prefix:
 `--w-<category>-<role>[-<variant>]`. Categories: `palette`, `color`, `font`, `font-family`,
-`font-weight`, `space`, `layout`, `size`, `radius`, `border`, `shadow`, `blur`, `opacity`,
+`font-weight`, `typeface`, `weight`, `space`, `layout`, `size`, `radius`, `border`, `shadow`, `blur`, `opacity`,
 `focus`, `duration`, `easing`, `breakpoint`, `z-index`.
 
 - `palette` holds raw primitives (`--w-palette-blue-700`). Components never read them.
@@ -67,9 +67,10 @@ Each token is a DTCG token: `$value`, a `$type` (inherited from its group) and a
 Two tiers exist today, used in one direction:
 
 - **Primitive**: `palette`, `font.family`, `font.weight`, `space` and the radius scale
-  (`none`, `xs`, `sm`, `full`). Raw values, named by what they are.
-- **Semantic**: everything else (`color`, `font.style`, `gap`, `inset`, `offset`, `layout`, `size`, `radius.surface`,
-  `radius.control`, `border`, `shadow`, `blur`, `opacity`, `focus`, `motion`, `breakpoint`,
+  (`none`, `xs`, `sm`, `full`). Raw values, named by what they are. Components never read
+  them (`tests/tokens.test.ts`).
+- **Semantic**: everything else (`color`, `font.style`, `typeface`, `weight`, `gap`, `inset`, `offset`, `layout`, `size`, `radius.surface`,
+  `radius.control`, `radius.round`, `radius.compact`, `radius.mark`, `border`, `shadow`, `blur`, `opacity`, `focus`, `motion`, `breakpoint`,
   `z-index`). A role, named by what it is for; light and dark change only these.
 
 Components read semantic tokens only. `tests/tokens.test.ts` checks it and keeps the count of
@@ -184,7 +185,11 @@ in the shared scale; they sit within 4px of `display-xl` or `heading-lg` and map
 
 ## Shape, depth, motion
 
-- `radius`: `none` 0, `xs` 2px, `sm` 4px, `full` 9999px; roles `surface` (none), `control` (xs).
+- `radius`: `none` 0, `xs` 2px, `sm` 4px, `full` 9999px; roles `surface` (none), `control` (xs),
+  `round` (full), `compact` (sm) and `mark` (xs).
+- `typeface`: `brand` (display family), `text` (body), `code` (mono). `weight`: `nav`
+  (medium), `emphasis` and `selected` (semibold), `mark` (extrabold). For the parts set
+  outside a text style.
 - `border`: `width-thin` 1px, `width-thick` 2px (active nav bar, focus), `width-bar` 4px.
 - `shadow`: `none`, `featured` (inset 3px accent bar), `floating` (floating button),
   `overlay` (dialogs, menus).

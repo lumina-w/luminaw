@@ -190,7 +190,7 @@
   body {
     background-color: var(--w-color-bg-canvas);
     color: var(--w-color-text-primary);
-    font-family: var(--w-font-family-body);
+    font-family: var(--w-typeface-text);
     font-size: var(--w-font-body-md-size);
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;

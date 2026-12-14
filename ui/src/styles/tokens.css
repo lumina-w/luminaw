@@ -248,6 +248,13 @@
   --w-font-code-entry-line-height: 1.5;
   --w-font-code-entry-letter-spacing: 0.3em;
   --w-font-code-entry-text-transform: none;
+  --w-typeface-brand: var(--w-font-family-display);
+  --w-typeface-text: var(--w-font-family-body);
+  --w-typeface-code: var(--w-font-family-mono);
+  --w-weight-nav: var(--w-font-weight-medium);
+  --w-weight-emphasis: var(--w-font-weight-semibold);
+  --w-weight-selected: var(--w-font-weight-semibold);
+  --w-weight-mark: var(--w-font-weight-extrabold);
   --w-space-0: 0;
   --w-space-1: 4px;
   --w-space-2: 8px;
@@ -368,6 +375,9 @@
   --w-radius-full: 9999px;
   --w-radius-surface: var(--w-radius-none);
   --w-radius-control: var(--w-radius-xs);
+  --w-radius-round: var(--w-radius-full);
+  --w-radius-compact: var(--w-radius-sm);
+  --w-radius-mark: var(--w-radius-xs);
   --w-border-width-thin: 1px;
   --w-border-width-thick: 2px;
   --w-border-width-bar: 4px;

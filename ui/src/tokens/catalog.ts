@@ -141,6 +141,8 @@ const printable = (token: Token): string => {
 export type ScaleGroup =
   | 'font.family'
   | 'font.weight'
+  | 'typeface'
+  | 'weight'
   | 'space'
   | 'gap'
   | 'inset'

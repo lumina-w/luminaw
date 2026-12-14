@@ -203,23 +203,9 @@ describe('token tiers', () => {
     expect([...defined].sort()).toEqual([...listed].sort());
   });
 
-  /*
-   * Components read semantic tokens, never a primitive (design system standard, section 4).
-   * The palette and the spacing scale are already clean. The families below are the uses that predate the rule:
-   * each number only goes down, and reaches zero as the component layers are migrated
-   * (docs/roadmap.md, "Design system standard").
-   */
-  const knownPrimitiveUses: Record<string, number> = {
-    radius: 29,
-    'font-family': 8,
-    'font-weight': 13,
-  };
-
-  it('never lets a component read a primitive token beyond the known uses', () => {
-    const found = references(primitiveCustomProperties);
-    expect(found.palette ?? 0, 'components must not read the palette').toBe(0);
-    // Exact, so the number is lowered in the same change that removes the uses.
-    expect(found).toEqual(knownPrimitiveUses);
+  // Components read semantic tokens, never a primitive (design system standard, section 4).
+  it('never lets a component read a primitive token', () => {
+    expect(references(primitiveCustomProperties)).toEqual({});
   });
 });
 

@@ -12,8 +12,10 @@ separate one surface from the next.
 ## When to use which
 
 - A surface (card, panel, dialog) uses `radius-surface`; a control (button, input, chip) uses
-  `radius-control`. The two roles are what components read: changing the shape of the whole
-  system is a change to two tokens.
+  `radius-control`. What is round by nature uses `radius-round`, a small box in a line of
+  text (code, a key) `radius-compact`, and a mark inside content (a skeleton line, a chart
+  swatch) `radius-mark`. Components read these roles, never the scale, so changing the shape
+  of the whole system is a change to a few tokens.
 - `width-thin` draws every edge. `width-thick` marks what is active or selected, together
   with another cue. `width-bar` is the accent bar of a quote or a notice.
 

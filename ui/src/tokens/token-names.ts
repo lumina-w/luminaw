@@ -130,6 +130,19 @@ export const textStyleTokens = [
   'code-entry',
 ] as const;
 
+export const typefaceTokens = [
+  'brand',
+  'text',
+  'code',
+] as const;
+
+export const weightTokens = [
+  'nav',
+  'emphasis',
+  'selected',
+  'mark',
+] as const;
+
 export const spaceTokens = [
   '0',
   '1',
@@ -269,6 +282,9 @@ export const radiusTokens = [
   'full',
   'surface',
   'control',
+  'round',
+  'compact',
+  'mark',
 ] as const;
 
 export const borderTokens = [
@@ -325,6 +341,8 @@ export type ColorToken = (typeof colorTokens)[number];
 export type FontFamilyToken = (typeof fontFamilyTokens)[number];
 export type FontWeightToken = (typeof fontWeightTokens)[number];
 export type TextStyleToken = (typeof textStyleTokens)[number];
+export type TypefaceToken = (typeof typefaceTokens)[number];
+export type WeightToken = (typeof weightTokens)[number];
 export type SpaceToken = (typeof spaceTokens)[number];
 export type GapToken = (typeof gapTokens)[number];
 export type InsetToken = (typeof insetTokens)[number];
@@ -655,6 +673,13 @@ export const semanticCustomProperties = [
   '--w-font-code-entry-line-height',
   '--w-font-code-entry-letter-spacing',
   '--w-font-code-entry-text-transform',
+  '--w-typeface-brand',
+  '--w-typeface-text',
+  '--w-typeface-code',
+  '--w-weight-nav',
+  '--w-weight-emphasis',
+  '--w-weight-selected',
+  '--w-weight-mark',
   '--w-gap-4xs',
   '--w-gap-3xs',
   '--w-gap-2xs',
@@ -750,6 +775,9 @@ export const semanticCustomProperties = [
   '--w-size-feature-icon',
   '--w-radius-surface',
   '--w-radius-control',
+  '--w-radius-round',
+  '--w-radius-compact',
+  '--w-radius-mark',
   '--w-border-width-thin',
   '--w-border-width-thick',
   '--w-border-width-bar',

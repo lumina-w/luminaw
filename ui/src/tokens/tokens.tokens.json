@@ -1789,6 +1789,52 @@
       }
     }
   },
+  "typeface": {
+    "$type": "fontFamily",
+    "$description": "The families components read, by purpose. Text styles carry their own family; these are for the few parts set outside a style.",
+    "$extensions": {
+      "co.luminaw": {
+        "tier": "semantic"
+      }
+    },
+    "brand": {
+      "$value": "{font.family.display}",
+      "$description": "The brand family, for marks set in it: the logo wordmark and avatar initials."
+    },
+    "text": {
+      "$value": "{font.family.body}",
+      "$description": "The reading family, for the page body."
+    },
+    "code": {
+      "$value": "{font.family.mono}",
+      "$description": "Code, keyboard keys and counters whose digits must line up."
+    }
+  },
+  "weight": {
+    "$type": "fontWeight",
+    "$description": "The weights components read, by purpose, for the few parts that change weight outside a text style.",
+    "$extensions": {
+      "co.luminaw": {
+        "tier": "semantic"
+      }
+    },
+    "nav": {
+      "$value": "{font.weight.medium}",
+      "$description": "Pill navigation links at rest."
+    },
+    "emphasis": {
+      "$value": "{font.weight.semibold}",
+      "$description": "Short text set apart from the text around it: a calendar title and weekday headers, a price period, the name in an account menu."
+    },
+    "selected": {
+      "$value": "{font.weight.semibold}",
+      "$description": "The selected item of a set, with another cue: the chosen option, the current page, the pressed day, the checked chip."
+    },
+    "mark": {
+      "$value": "{font.weight.extrabold}",
+      "$description": "Marks read at a glance: the required asterisk, avatar initials, the language toggle, the logo."
+    }
+  },
   "space": {
     "0": {
       "$value": {
@@ -2620,6 +2666,18 @@
           "tailwind": "radius-control"
         }
       }
+    },
+    "round": {
+      "$value": "{radius.full}",
+      "$description": "Shapes that are round by nature: dots, avatars, the switch, the slider, the spinner and round icon buttons."
+    },
+    "compact": {
+      "$value": "{radius.sm}",
+      "$description": "Small boxes that sit in a line of text or a dense bar: code, keyboard keys, pill links."
+    },
+    "mark": {
+      "$value": "{radius.xs}",
+      "$description": "Marks drawn inside content: skeleton lines, chart swatches, heat map cells, inline code and focus rings in prose."
     }
   },
   "border": {
