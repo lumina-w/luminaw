@@ -1,6 +1,6 @@
 # TerraCore - Comercial
 
-> Última actualización: 2026-11-17
+> Última actualización: 2026-12-15 (solo lo que depende del código: precio de Enterprise y API interna; el resto sigue como el 2026-11-17)
 > Contrastado con el audit de producto del plan Semilla (2026-10-02), hecho sobre la rama `stg` (back `64c2956`, front `14f4a59`, page `90e810f`). Donde este documento o `business-model-2026-10-04.md` contradecían al audit, manda el audit. La landing se corrige en paralelo en `terracore-page` y no se toca desde aquí.
 > Fuentes: `product-2026-10-04.md` (manda sobre funcionalidades disponibles), `business-model-2026-10-04.md` (oferta comercial y precios), `context-2026-10-04.md`, `status-2026-10-04.md`, `roadmap-2026-10-19.md`, `data-model-2026-10-04.md`, y las decisiones editoriales del 2026-09-29.
 > Regla: solo se documenta lo respaldado por el proyecto o por una decisión editorial fechada. Lo que no puede determinarse queda como [PENDIENTE].
@@ -63,11 +63,11 @@ Se comunica como plan a la medida y se conversa por WhatsApp al +57 310 828 3088
 Lo que la landing anuncia de Enterprise (decisión de la dueña, 2026-11-17):
 
 - Todo lo de Profesional, usuarios y sedes sin tope, roles Administrador, Operario y Colaborador, y registro de pérdidas en Finanzas (implementado).
-- Exportación CSV sin aprobación para el Administrador (en `feature/app-improvements` del back, sin commit: `exports/services.py`; el Operador sigue con solicitud y aprobación).
+- Exportación CSV sin aprobación para el Administrador (ya en `dev` del back, `exports/services.py`, `self_approved_export`; el Operador sigue con solicitud y aprobación).
 - Implementación acompañada con migración de históricos desde CSV o Excel, capacitación del equipo en la finca y canal directo por WhatsApp: procesos humanos, sin tiempo de respuesta comprometido.
-- Acceso a la API como "próximamente": no existe una API pública para clientes (llaves por empresa, permisos, límites de uso y documentación). Es la única funcionalidad futura autorizada para comunicación pública, y solo con esa marca.
+- Acceso a la API como "próximamente": no existe una API pública para clientes (llaves por empresa, permisos, límites de uso y documentación). El código solo tiene una API interna para Lúmina OS (`/internal/commercial/v1/` y `/internal/catalog/v1/`, apagadas por defecto, con autenticación de servicio) y la lectura pública del catálogo (`/api/v1/public/`): ninguna es una API para clientes ni se comunica como tal. Es la única funcionalidad futura autorizada para comunicación pública, y solo con esa marca.
 
-[PENDIENTE] Precio de Enterprise (la app cobra COP $10.000.000 en `billing/wompi_service.py`; la landing no publica precio).
+[PENDIENTE] Precio de Enterprise (la app cobra COP $10.000.000 en `billing/wompi_service.py` como precio de lista; desde el 2026-12-09 el código también admite un precio acordado por cliente, `Tenant.custom_price_cents`, que se cobra en lugar del de lista (back `b486b9d`); la landing no publica precio).
 
 ### Profesional (preventa con lista de espera)
 
@@ -241,3 +241,6 @@ Las hipótesis internas viven en `business-model-2026-10-04.md` (protegido del s
 - Botón de Enterprise: abre WhatsApp con "Hola, quiero probar TerraCore Enterprise", mientras la regla es que Enterprise no tiene prueba (decisión del 2026-11-17). La dueña decide si cambia el texto del mensaje.
 - Recuadro "Prueba el plan Profesional" (y "Prueba el plan Enterprise") en Suscripción: contradice la regla de prueba; es un defecto del front pendiente de corregir (ver `product`, Trial).
 - Pilotos en Urabá: el modelo de negocio los cita como origen del "-42%". Su existencia y alcance no están documentados; `status` marca "clientes pagando" como pendiente de confirmar.
+
+---
+*Sincronizado: 2026-12-15 | Commits revisados: terracore-back e756700, terracore-front 65995d2, terracore-page f72a3b3*
