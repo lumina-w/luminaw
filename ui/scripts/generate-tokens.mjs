@@ -70,8 +70,17 @@ const color = (value) => {
   return `rgb(${r} ${g} ${b} / ${value.alpha})`;
 };
 
-const clamp = ({ min, preferred, max }) =>
-  `clamp(${dimension(min)}, ${preferred}, ${dimension(max)})`;
+const clamp = ({ min, preferred, max }, unit = dimension) =>
+  `clamp(${unit(min)}, ${preferred}, ${unit(max)})`;
+
+// Font sizes are written in px in the source, as designers read them, and reach CSS in rem,
+// so text follows the font size the person sets in the browser and not only the zoom
+// (WCAG 1.4.4). Spacing stays in px, so the layout does not grow with the text.
+const ROOT_FONT_SIZE = 16;
+const fontSize = ({ value, unit }) => {
+  if (unit !== 'px') throw new Error(`Font sizes are written in px, got ${value}${unit}`);
+  return `${value / ROOT_FONT_SIZE}rem`;
+};
 
 const shadow = (value) =>
   [
@@ -112,13 +121,13 @@ const group = (prefix) => all.filter(({ path }) => path.join('.').startsWith(`${
 const key = ({ path }) => path.at(-1);
 
 const typographyEntries = (entry) => {
-  const { fontFamily, fontWeight, fontSize, lineHeight } = entry.token.$value;
+  const { fontFamily, fontWeight, fontSize: size, lineHeight } = entry.token.$value;
   const data = extension(entry.token);
   const name = cssName(entry.path);
   return [
     [`${name}-family`, aliasVar(fontFamily)],
     [`${name}-weight`, aliasVar(fontWeight)],
-    [`${name}-size`, data.fluid ? clamp(data.fluid) : dimension(fontSize)],
+    [`${name}-size`, data.fluid ? clamp(data.fluid, fontSize) : fontSize(size)],
     [`${name}-line-height`, String(lineHeight)],
     [`${name}-letter-spacing`, data.letterSpacingEm === 0 ? '0' : `${data.letterSpacingEm}em`],
     [`${name}-text-transform`, data.textTransform],

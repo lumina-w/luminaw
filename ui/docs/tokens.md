@@ -132,6 +132,10 @@ Added with the content atoms: `quote-lg`, `quote-md`, `quote-sm` (quotes), `stat
 bold, 0.14em, uppercase) and `meta` (mono 12px semibold, 0.06em, uppercase). Sizes
 `marker-sm` 5px and `marker-md` 8px back the `Marker` shapes.
 
+Sizes below are the token source, in `px`. The generator writes them to CSS in `rem` at a 16px
+root (`56px` is `3.5rem`), the `clamp()` limits included, so text follows the font size the
+person sets in the browser (WCAG 1.4.4); spacing stays in `px`.
+
 | Style                             | Size                      | Line height       | Tracking | Weight | wavival.dev origin             |
 | --------------------------------- | ------------------------- | ----------------- | -------- | ------ | ------------------------------ |
 | `display-2xl`                     | clamp(56px, 10vw, 160px)  | 0.9               | -0.05em  | 800    | `.display-about`               |
