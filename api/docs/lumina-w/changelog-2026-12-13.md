@@ -1,7 +1,3504 @@
 # Lúmina W - Changelog
 
-> Última actualización: 2026-12-08
+> Última actualización: 2026-12-13
 > Generado por el sync desde `git log` de la rama de cada repo fuente.
+
+## 2026-12-13
+
+| Repo | PR | Cambio |
+|---|---|---|
+| blog-w | - | docs(docs): move the roadmap to docs/roadmap.md in english |
+| blog-w | - | ci(ci): use engineering-standards v1.15.8 |
+| blog-w | - | ci(ci): use engineering-standards v1.15.8 |
+| blog-w | - | ci(ci): use engineering-standards v1.15.8 |
+| blog-w | - | ci(ci): use engineering-standards v1.15.8 |
+| blog-w | - | ci(ci): use engineering-standards v1.15.8 |
+| blog-w | - | ci(ci): use engineering-standards v1.15.8 |
+| blog-w | - | ci(ci): use engineering-standards v1.15.8 |
+| blog-w | - | ci(ci): use engineering-standards v1.15.8 |
+| blog-w | - | ci(ci): use engineering-standards v1.15.8 |
+| blog-w | - | ci(ci): use engineering-standards v1.15.8 |
+| blog-w | - | ci(ci): use engineering-standards v1.15.8 |
+| blog-w | - | ci(ci): use engineering-standards v1.15.8 |
+| blog-w | - | ci(ci): use engineering-standards v1.15.8 |
+| blog-w | - | ci(ci): use engineering-standards v1.15.7 |
+| blog-w | - | ci(ci): use engineering-standards v1.15.7 |
+| blog-w | - | ci(ci): use engineering-standards v1.15.7 |
+| blog-w | - | ci(ci): use engineering-standards v1.15.7 |
+| blog-w | - | ci(ci): use engineering-standards v1.15.7 |
+| blog-w | - | ci(ci): use engineering-standards v1.15.7 |
+| blog-w | - | ci(ci): use engineering-standards v1.15.7 |
+| blog-w | - | ci(ci): use engineering-standards v1.15.7 |
+| blog-w | - | ci(ci): use engineering-standards v1.15.7 |
+| blog-w | - | ci(ci): use engineering-standards v1.15.7 |
+| blog-w | - | ci(ci): use engineering-standards v1.15.7 |
+| blog-w | - | ci(ci): use engineering-standards v1.15.7 |
+| blog-w | - | ci(ci): use engineering-standards v1.15.7 |
+| blog-w | - | ci(ci): use engineering-standards v1.15.6 |
+| blog-w | - | ci(ci): use engineering-standards v1.15.6 |
+| blog-w | - | ci(ci): use engineering-standards v1.15.6 |
+| blog-w | - | ci(ci): use engineering-standards v1.15.6 |
+| blog-w | - | ci(ci): use engineering-standards v1.15.6 |
+| blog-w | - | ci(ci): use engineering-standards v1.15.6 |
+| blog-w | - | ci(ci): use engineering-standards v1.15.6 |
+| blog-w | - | ci(ci): use engineering-standards v1.15.6 |
+| blog-w | - | ci(ci): use engineering-standards v1.15.6 |
+| blog-w | - | ci(ci): use engineering-standards v1.15.6 |
+| blog-w | - | ci(ci): use engineering-standards v1.15.6 |
+| blog-w | - | ci(ci): use engineering-standards v1.15.6 |
+| blog-w | - | ci(ci): use engineering-standards v1.15.6 |
+| luminaw-page | - | docs(docs): move the roadmap to docs/roadmap.md and add pending items |
+| luminaw-page | - | ci(ci): use engineering-standards v1.15.8 |
+| luminaw-page | - | ci(ci): use engineering-standards v1.15.8 |
+| luminaw-page | - | ci(ci): use engineering-standards v1.15.8 |
+| luminaw-page | - | ci(ci): use engineering-standards v1.15.8 |
+| luminaw-page | - | ci(ci): use engineering-standards v1.15.8 |
+| luminaw-page | - | ci(ci): use engineering-standards v1.15.8 |
+| luminaw-page | - | ci(ci): use engineering-standards v1.15.8 |
+| luminaw-page | - | ci(ci): use engineering-standards v1.15.8 |
+| luminaw-page | - | ci(ci): use engineering-standards v1.15.8 |
+| luminaw-page | - | ci(ci): use engineering-standards v1.15.8 |
+| luminaw-page | - | ci(ci): use engineering-standards v1.15.8 |
+| luminaw-page | - | ci(ci): use engineering-standards v1.15.8 |
+| luminaw-page | - | ci(ci): use engineering-standards v1.15.7 |
+| luminaw-page | - | ci(ci): use engineering-standards v1.15.7 |
+| luminaw-page | - | ci(ci): use engineering-standards v1.15.7 |
+| luminaw-page | - | ci(ci): use engineering-standards v1.15.7 |
+| luminaw-page | - | ci(ci): use engineering-standards v1.15.7 |
+| luminaw-page | - | ci(ci): use engineering-standards v1.15.7 |
+| luminaw-page | - | ci(ci): use engineering-standards v1.15.7 |
+| luminaw-page | - | ci(ci): use engineering-standards v1.15.7 |
+| luminaw-page | - | ci(ci): use engineering-standards v1.15.7 |
+| luminaw-page | - | ci(ci): use engineering-standards v1.15.7 |
+| luminaw-page | - | ci(ci): use engineering-standards v1.15.7 |
+| luminaw-page | - | ci(ci): use engineering-standards v1.15.7 |
+| luminaw-page | - | ci(ci): use engineering-standards v1.15.6 |
+| luminaw-page | - | ci(ci): use engineering-standards v1.15.6 |
+| luminaw-page | - | ci(ci): use engineering-standards v1.15.6 |
+| luminaw-page | - | ci(ci): use engineering-standards v1.15.6 |
+| luminaw-page | - | ci(ci): use engineering-standards v1.15.6 |
+| luminaw-page | - | ci(ci): use engineering-standards v1.15.6 |
+| luminaw-page | - | ci(ci): use engineering-standards v1.15.6 |
+| luminaw-page | - | ci(ci): use engineering-standards v1.15.6 |
+| luminaw-page | - | ci(ci): use engineering-standards v1.15.6 |
+| luminaw-page | - | ci(ci): use engineering-standards v1.15.6 |
+| luminaw-page | - | ci(ci): use engineering-standards v1.15.6 |
+| luminaw-page | - | ci(ci): use engineering-standards v1.15.6 |
+| luminaw-page | - | 1 actualizaciones de dependencias |
+| terracore-back | - | ci(ci): use engineering-standards v3.1.3 |
+| terracore-back | - | ci(ci): use engineering-standards v3.1.3 |
+| terracore-back | - | ci(ci): use engineering-standards v3.1.3 |
+| terracore-back | - | ci(ci): use engineering-standards v3.1.3 |
+| terracore-back | - | ci(ci): use engineering-standards v3.1.3 |
+| terracore-back | - | ci(ci): use engineering-standards v3.1.3 |
+| terracore-back | - | ci(ci): use engineering-standards v3.1.3 |
+| terracore-back | - | ci(ci): use engineering-standards v3.1.3 |
+| terracore-back | - | ci(ci): use engineering-standards v3.1.3 |
+| terracore-back | - | ci(ci): use engineering-standards v3.1.3 |
+| terracore-back | - | ci(ci): use engineering-standards v3.1.3 |
+| terracore-back | - | ci(ci): use engineering-standards v3.1.3 |
+| terracore-back | - | ci(ci): lint commits and the PR title without npm ci |
+| terracore-back | - | test(tests): keep the beat expiry test off the broker of the environment |
+| terracore-back | - | docs(docs): list the imported components in the repository tree |
+| terracore-back | - | refactor(ui): extract the generic components of web into ui/ |
+| terracore-back | - | build(config): join page and docs to the workspace |
+| terracore-back | - | build(config): join web to the workspace and deploy it with the api |
+| terracore-back | - | build(config): add the pnpm workspace root and the root scripts |
+| terracore-back | - | refactor(config): restructure the repository into the monorepo layout |
+| terracore-back | - | fix(security): log the kid a refused internal assertion claims |
+| terracore-back | - | fix(api): commit the vendored catalog contract |
+| terracore-back | - | feat(billing): add agreed prices, wompi event store, erasure and mrr |
+| terracore-back | - | feat(api): serve the product catalog and commercial profile |
+| terracore-back | - | feat(api): serve the internal commercial api for lumina os |
+| terracore-back | - | docs(docs): add the owner's ui review of module tables to the roadmap |
+| terracore-back | - | docs(docs): keep the repository roadmap in docs/roadmap.md |
+| terracore-back | - | docs(docs): keep the repository roadmap in docs/roadmap.md |
+| terracore-back | - | docs(docs): keep the repository roadmap in docs/roadmap.md |
+| terracore-back | - | docs(docs): keep the repository roadmap in docs/roadmap.md |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.8 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.8 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.8 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.8 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.8 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.8 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.8 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.8 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.8 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.8 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.8 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.8 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.8 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.8 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.8 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.8 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.8 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.8 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.8 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.8 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.8 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.8 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.8 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.8 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.8 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.8 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.8 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.8 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.8 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.8 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.8 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.8 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.8 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.8 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.8 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.8 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.8 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.8 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.8 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.8 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.8 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.8 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.8 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.8 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.8 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.8 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.8 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.8 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.7 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.7 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.7 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.7 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.7 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.7 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.7 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.7 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.7 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.7 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.7 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.7 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.7 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.7 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.7 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.7 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.7 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.7 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.7 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.7 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.7 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.7 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.7 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.7 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.7 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.7 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.7 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.7 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.7 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.7 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.7 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.7 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.7 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.7 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.7 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.7 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.7 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.7 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.7 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.7 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.7 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.7 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.7 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.7 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.7 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.7 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.7 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.7 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.6 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.6 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.6 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.6 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.6 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.6 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.6 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.6 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.6 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.6 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.6 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.6 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.6 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.6 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.6 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.6 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.6 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.6 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.6 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.6 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.6 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.6 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.6 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.6 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.6 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.6 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.6 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.6 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.6 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.6 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.6 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.6 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.6 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.6 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.6 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.6 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.6 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.6 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.6 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.6 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.6 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.6 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.6 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.6 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.6 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.6 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.6 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.6 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.6 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.5 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.5 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.5 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.5 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.5 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.5 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.5 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.5 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.5 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.5 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.5 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.5 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.5 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.5 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.5 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.5 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.5 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.5 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.5 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.5 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.5 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.5 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.5 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.5 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.5 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.5 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.5 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.5 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.5 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.5 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.5 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.5 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.5 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.5 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.5 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.5 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.5 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.5 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.5 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.4 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.4 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.4 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.4 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.4 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.4 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.4 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.4 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.4 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.4 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.4 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.4 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.4 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.4 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.4 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.4 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.4 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.4 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.4 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.4 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.4 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.4 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.4 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.4 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.4 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.4 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.4 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.4 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.4 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.4 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.4 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.4 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.4 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.4 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.4 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.4 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.4 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.4 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.4 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.3 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.3 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.3 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.3 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.3 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.3 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.3 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.3 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.3 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.3 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.3 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.3 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.3 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.3 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.3 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.3 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.3 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.3 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.3 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.3 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.3 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.3 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.3 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.3 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.3 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.3 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.3 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.3 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.3 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.3 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.3 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.3 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.3 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.3 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.3 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.3 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.3 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.3 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.3 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.2 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.2 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.2 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.2 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.2 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.2 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.2 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.2 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.2 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.2 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.2 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.2 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.2 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.2 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.2 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.2 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.2 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.2 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.2 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.2 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.2 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.2 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.2 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.2 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.2 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.2 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.2 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.2 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.2 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.2 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.2 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.2 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.2 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.2 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.2 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.2 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.2 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.2 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.2 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.15.0 |
+| terracore-back | - | docs(docs): record the engineering standards adoption audit |
+| terracore-back | - | docs(docs): record the path standard adoption in the roadmap |
+| terracore-back | - | refactor(core): adopt the path standard |
+| terracore-back | - | ci(ci): use engineering-standards v1.14.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.14.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.14.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.14.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.14.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.14.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.14.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.14.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.14.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.14.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.14.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.14.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.14.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.14.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.14.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.14.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.14.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.14.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.14.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.14.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.14.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.14.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.14.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.14.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.14.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.14.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.14.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.14.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.14.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.14.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.14.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.14.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.14.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.14.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.14.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.14.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.14.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.14.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.14.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.14.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.14.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.14.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.14.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.14.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.14.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.14.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.14.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.14.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.14.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.14.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.14.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.14.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.14.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.14.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.14.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.14.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.14.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.14.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.14.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.14.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.14.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.14.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.14.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.14.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.14.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.14.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.14.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.14.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.14.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.14.0 |
+| terracore-back | - | chore(config): complete the engineering-standards v1.12.0 baseline |
+| terracore-back | - | ci(ci): use engineering-standards v1.13.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.13.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.13.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.13.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.13.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.13.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.13.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.13.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.13.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.13.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.13.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.13.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.13.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.13.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.13.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.13.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.13.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.13.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.13.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.13.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.13.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.13.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.13.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.13.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.13.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.13.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.13.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.13.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.13.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.13.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.13.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.13.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.13.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.13.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.12.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.12.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.12.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.12.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.12.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.12.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.12.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.12.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.12.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.12.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.12.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.12.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.12.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.12.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.12.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.12.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.12.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.12.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.12.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.12.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.12.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.12.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.12.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.12.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.12.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.12.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.12.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.12.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.12.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.12.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.12.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.12.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.12.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.12.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.11.3 |
+| terracore-back | - | ci(ci): use engineering-standards v1.11.3 |
+| terracore-back | - | ci(ci): use engineering-standards v1.11.3 |
+| terracore-back | - | ci(ci): use engineering-standards v1.11.3 |
+| terracore-back | - | ci(ci): use engineering-standards v1.11.3 |
+| terracore-back | - | ci(ci): use engineering-standards v1.11.3 |
+| terracore-back | - | ci(ci): use engineering-standards v1.11.3 |
+| terracore-back | - | ci(ci): use engineering-standards v1.11.3 |
+| terracore-back | - | ci(ci): use engineering-standards v1.11.3 |
+| terracore-back | - | ci(ci): use engineering-standards v1.11.3 |
+| terracore-back | - | ci(ci): use engineering-standards v1.11.3 |
+| terracore-back | - | ci(ci): use engineering-standards v1.11.3 |
+| terracore-back | - | ci(ci): use engineering-standards v1.11.3 |
+| terracore-back | - | ci(ci): use engineering-standards v1.11.3 |
+| terracore-back | - | ci(ci): use engineering-standards v1.11.3 |
+| terracore-back | - | ci(ci): use engineering-standards v1.11.3 |
+| terracore-back | - | ci(ci): use engineering-standards v1.11.3 |
+| terracore-back | - | ci(ci): use engineering-standards v1.11.3 |
+| terracore-back | - | ci(ci): use engineering-standards v1.11.3 |
+| terracore-back | - | ci(ci): use engineering-standards v1.11.3 |
+| terracore-back | - | ci(ci): use engineering-standards v1.11.3 |
+| terracore-back | - | ci(ci): use engineering-standards v1.11.3 |
+| terracore-back | - | ci(ci): use engineering-standards v1.11.3 |
+| terracore-back | - | ci(ci): use engineering-standards v1.11.3 |
+| terracore-back | - | ci(ci): use engineering-standards v1.11.3 |
+| terracore-back | - | ci(ci): use engineering-standards v1.11.3 |
+| terracore-back | - | ci(ci): use engineering-standards v1.11.3 |
+| terracore-back | - | ci(ci): use engineering-standards v1.11.3 |
+| terracore-back | - | ci(ci): use engineering-standards v1.11.3 |
+| terracore-back | - | ci(ci): use engineering-standards v1.11.3 |
+| terracore-back | - | ci(ci): use engineering-standards v1.11.3 |
+| terracore-back | - | ci(ci): use engineering-standards v1.11.3 |
+| terracore-back | - | ci(ci): use engineering-standards v1.11.3 |
+| terracore-back | - | ci(ci): use engineering-standards v1.11.3 |
+| terracore-back | - | docs(docs): update checkpoint after #360 |
+| terracore-back | - | test(tests): wait for the profile before checking the google password form |
+| terracore-back | - | docs(docs): update checkpoint after #356 |
+| terracore-back | - | ci(ci): use engineering-standards v1.11.2 |
+| terracore-back | - | ci(ci): use engineering-standards v1.11.2 |
+| terracore-back | - | ci(ci): use engineering-standards v1.11.2 |
+| terracore-back | - | ci(ci): use engineering-standards v1.11.2 |
+| terracore-back | - | ci(ci): use engineering-standards v1.11.2 |
+| terracore-back | - | ci(ci): use engineering-standards v1.11.2 |
+| terracore-back | - | ci(ci): use engineering-standards v1.11.2 |
+| terracore-back | - | ci(ci): use engineering-standards v1.11.2 |
+| terracore-back | - | ci(ci): use engineering-standards v1.11.2 |
+| terracore-back | - | ci(ci): use engineering-standards v1.11.2 |
+| terracore-back | - | ci(ci): use engineering-standards v1.11.2 |
+| terracore-back | - | ci(ci): use engineering-standards v1.11.2 |
+| terracore-back | - | ci(ci): use engineering-standards v1.11.2 |
+| terracore-back | - | ci(ci): use engineering-standards v1.11.2 |
+| terracore-back | - | ci(ci): use engineering-standards v1.11.2 |
+| terracore-back | - | ci(ci): use engineering-standards v1.11.2 |
+| terracore-back | - | ci(ci): use engineering-standards v1.11.2 |
+| terracore-back | - | ci(ci): use engineering-standards v1.11.2 |
+| terracore-back | - | ci(ci): use engineering-standards v1.11.2 |
+| terracore-back | - | ci(ci): use engineering-standards v1.11.2 |
+| terracore-back | - | docs(docs): add the standard branches and commits section |
+| terracore-back | - | ci(ci): use engineering-standards v1.11.2 |
+| terracore-back | - | ci(ci): use engineering-standards v1.11.2 |
+| terracore-back | - | ci(ci): use engineering-standards v1.11.2 |
+| terracore-back | - | ci(ci): use engineering-standards v1.11.2 |
+| terracore-back | - | ci(ci): use engineering-standards v1.11.2 |
+| terracore-back | - | ci(ci): use engineering-standards v1.11.2 |
+| terracore-back | - | ci(ci): use engineering-standards v1.11.2 |
+| terracore-back | - | ci(ci): use engineering-standards v1.11.2 |
+| terracore-back | - | ci(ci): use engineering-standards v1.11.2 |
+| terracore-back | - | ci(ci): use engineering-standards v1.11.2 |
+| terracore-back | - | ci(ci): use engineering-standards v1.11.2 |
+| terracore-back | - | ci(ci): use engineering-standards v1.11.2 |
+| terracore-back | - | ci(ci): use engineering-standards v1.11.2 |
+| terracore-back | - | ci(ci): use engineering-standards v1.11.2 |
+| terracore-back | - | docs(docs): update checkpoint after #253 |
+| terracore-back | - | chore(config): adopt engineering-standards v1.7.0 and v1.9.0 items |
+| terracore-back | - | docs(docs): update checkpoint after #132 |
+| terracore-back | - | docs(docs): add contributing guide from engineering-standards v1.7.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.11.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.11.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.11.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.11.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.11.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.11.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.11.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.11.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.11.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.11.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.11.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.11.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.11.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.11.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.11.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.11.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.11.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.11.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.11.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.11.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.11.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.11.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.11.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.11.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.11.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.11.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.11.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.11.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.11.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.11.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.11.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.11.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.11.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.11.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.11.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.11.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.11.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.11.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.11.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.11.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.11.1 |
+| terracore-back | - | docs(docs): update checkpoint after #342 |
+| terracore-back | - | docs(docs): update checkpoint after #119 |
+| terracore-back | - | chore(config): adopt engineering-standards v1.9.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.9.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.9.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.9.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.9.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.9.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.9.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.9.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.9.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.9.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.9.0 |
+| terracore-back | - | chore(config): adopt the engineering-standards v1.8.0 baseline |
+| terracore-back | - | chore(config): adopt the engineering-standards v1.8.0 baseline |
+| terracore-back | - | ci(ci): use engineering-standards v1.8.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.8.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.8.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.8.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.8.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.8.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.8.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.8.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.8.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.8.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.8.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.8.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.8.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.8.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.8.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.8.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.8.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.8.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.8.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.8.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.8.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.8.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.8.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.8.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.8.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.8.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.8.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.7.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.7.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.7.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.7.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.7.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.7.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.7.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.7.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.7.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.7.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.7.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.7.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.7.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.7.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.7.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.7.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.7.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.7.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.7.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.7.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.7.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.7.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.7.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.7.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.7.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.7.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.7.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.6.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.6.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.6.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.6.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.6.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.6.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.6.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.6.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.6.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.6.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.6.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.6.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.6.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.6.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.6.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.6.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.6.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.6.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.6.0 |
+| terracore-back | - | ci(ci): add the dev agent caller |
+| terracore-back | - | ci(ci): use engineering-standards v1.5.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.5.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.5.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.5.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.5.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.5.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.5.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.5.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.5.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.5.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.5.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.5.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.5.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.5.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.5.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.5.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.5.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.5.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.5.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.5.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.5.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.5.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.5.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.5.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.5.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.5.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.5.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.4.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.4.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.4.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.4.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.4.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.4.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.4.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.4.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.4.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.4.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.4.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.4.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.4.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.4.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.4.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.4.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.4.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.4.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.4.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.4.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.4.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.4.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.4.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.4.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.4.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.4.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.4.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.3.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.3.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.3.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.3.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.3.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.3.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.3.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.3.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.3.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.3.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.3.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.3.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.3.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.3.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.3.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.3.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.3.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.3.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.3.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.3.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.3.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.3.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.3.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.3.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.3.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.3.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.3.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.2.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.2.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.2.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.2.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.2.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.2.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.2.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.2.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.2.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.2.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.2.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.2.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.2.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.2.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.2.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.2.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.2.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.2.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.2.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.2.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.2.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.2.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.2.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.2.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.2.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.2.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.2.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.1.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.1.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.1.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.1.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.1.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.1.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.1.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.1.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.1.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.1.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.1.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.1.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.1.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.1.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.1.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.1.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.1.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.1.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.1.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.1.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.1.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.1.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.1.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.1.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.1.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.1.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.1.0 |
+| terracore-back | - | docs(docs): update checkpoint after #323 |
+| terracore-back | - | docs(docs): recopy shared git flow from engineering-standards v1.0.1 |
+| terracore-back | - | docs(docs): update checkpoint after #221 |
+| terracore-back | - | docs(docs): recopy shared git flow from engineering-standards v1.0.0 |
+| terracore-back | - | ci(ci): use engineering-standards v1.0.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.0.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.0.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.0.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.0.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.0.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.0.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.0.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.0.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.0.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.0.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.0.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.0.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.0.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.0.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.0.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.0.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.0.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.0.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.0.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.0.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.0.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.0.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.0.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.0.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.0.1 |
+| terracore-back | - | ci(ci): use engineering-standards v1.0.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.36.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.36.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.36.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.36.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.36.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.36.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.36.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.36.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.36.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.36.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.36.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.36.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.36.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.36.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.36.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.36.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.36.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.36.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.36.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.36.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.36.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.36.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.36.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.36.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.36.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.36.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.36.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.35.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.35.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.35.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.35.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.35.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.35.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.35.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.35.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.35.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.35.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.35.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.35.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.35.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.35.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.35.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.35.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.35.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.35.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.35.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.35.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.35.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.35.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.35.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.35.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.35.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.35.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.35.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.35.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.35.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.35.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.35.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.35.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.35.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.35.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.35.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.35.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.35.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.35.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.35.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.35.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.35.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.35.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.35.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.35.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.35.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.35.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.35.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.35.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.35.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.35.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.35.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.35.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.35.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.35.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.33.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.33.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.33.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.33.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.33.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.33.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.33.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.33.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.33.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.33.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.33.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.33.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.33.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.33.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.33.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.33.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.33.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.33.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.33.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.33.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.33.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.33.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.33.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.33.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.33.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.33.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.33.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.32.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.32.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.32.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.32.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.32.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.32.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.32.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.32.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.32.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.32.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.32.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.32.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.32.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.32.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.32.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.32.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.32.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.32.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.31.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.31.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.31.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.31.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.31.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.31.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.31.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.31.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.31.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.31.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.31.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.31.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.31.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.31.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.31.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.31.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.31.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.31.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.31.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.31.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.31.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.31.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.31.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.31.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.31.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.31.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.31.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.30.2 |
+| terracore-back | - | ci(ci): use engineering-standards v0.30.2 |
+| terracore-back | - | ci(ci): use engineering-standards v0.30.2 |
+| terracore-back | - | ci(ci): use engineering-standards v0.30.2 |
+| terracore-back | - | ci(ci): use engineering-standards v0.30.2 |
+| terracore-back | - | ci(ci): use engineering-standards v0.30.2 |
+| terracore-back | - | ci(ci): use engineering-standards v0.30.2 |
+| terracore-back | - | ci(ci): use engineering-standards v0.30.2 |
+| terracore-back | - | ci(ci): use engineering-standards v0.30.2 |
+| terracore-back | - | ci(ci): use engineering-standards v0.30.2 |
+| terracore-back | - | ci(ci): use engineering-standards v0.30.2 |
+| terracore-back | - | ci(ci): use engineering-standards v0.30.2 |
+| terracore-back | - | ci(ci): use engineering-standards v0.30.2 |
+| terracore-back | - | ci(ci): use engineering-standards v0.30.2 |
+| terracore-back | - | ci(ci): use engineering-standards v0.30.2 |
+| terracore-back | - | ci(ci): use engineering-standards v0.30.2 |
+| terracore-back | - | ci(ci): use engineering-standards v0.30.2 |
+| terracore-back | - | ci(ci): use engineering-standards v0.30.2 |
+| terracore-back | - | ci(ci): use engineering-standards v0.30.2 |
+| terracore-back | - | ci(ci): use engineering-standards v0.30.2 |
+| terracore-back | - | ci(ci): use engineering-standards v0.30.2 |
+| terracore-back | - | ci(ci): use engineering-standards v0.30.2 |
+| terracore-back | - | ci(ci): use engineering-standards v0.30.2 |
+| terracore-back | - | ci(ci): use engineering-standards v0.30.2 |
+| terracore-back | - | ci(ci): use engineering-standards v0.30.2 |
+| terracore-back | - | ci(ci): use engineering-standards v0.30.2 |
+| terracore-back | - | ci(ci): use engineering-standards v0.30.2 |
+| terracore-back | - | ci(ci): use engineering-standards v0.30.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.30.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.30.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.30.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.30.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.30.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.30.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.30.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.30.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.30.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.30.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.30.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.30.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.30.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.30.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.30.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.30.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.30.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.30.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.30.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.30.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.30.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.30.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.30.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.30.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.30.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.30.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.30.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.30.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.30.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.30.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.30.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.30.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.30.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.30.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.30.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.30.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.30.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.30.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.30.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.30.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.30.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.30.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.30.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.30.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.30.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.30.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.30.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.30.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.30.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.30.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.30.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.30.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.30.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.29.2 |
+| terracore-back | - | ci(ci): use engineering-standards v0.29.2 |
+| terracore-back | - | ci(ci): use engineering-standards v0.29.2 |
+| terracore-back | - | ci(ci): use engineering-standards v0.29.2 |
+| terracore-back | - | ci(ci): use engineering-standards v0.29.2 |
+| terracore-back | - | ci(ci): use engineering-standards v0.29.2 |
+| terracore-back | - | ci(ci): use engineering-standards v0.29.2 |
+| terracore-back | - | ci(ci): use engineering-standards v0.29.2 |
+| terracore-back | - | ci(ci): use engineering-standards v0.29.2 |
+| terracore-back | - | ci(ci): use engineering-standards v0.29.2 |
+| terracore-back | - | ci(ci): use engineering-standards v0.29.2 |
+| terracore-back | - | ci(ci): use engineering-standards v0.29.2 |
+| terracore-back | - | ci(ci): use engineering-standards v0.29.2 |
+| terracore-back | - | ci(ci): use engineering-standards v0.29.2 |
+| terracore-back | - | ci(ci): use engineering-standards v0.29.2 |
+| terracore-back | - | ci(ci): use engineering-standards v0.29.2 |
+| terracore-back | - | ci(ci): use engineering-standards v0.29.2 |
+| terracore-back | - | ci(ci): use engineering-standards v0.29.2 |
+| terracore-back | - | ci(ci): use engineering-standards v0.29.2 |
+| terracore-back | - | ci(ci): use engineering-standards v0.29.2 |
+| terracore-back | - | ci(ci): use engineering-standards v0.29.2 |
+| terracore-back | - | ci(ci): use engineering-standards v0.29.2 |
+| terracore-back | - | ci(ci): use engineering-standards v0.29.2 |
+| terracore-back | - | ci(ci): use engineering-standards v0.29.2 |
+| terracore-back | - | ci(ci): use engineering-standards v0.29.2 |
+| terracore-back | - | ci(ci): use engineering-standards v0.29.2 |
+| terracore-back | - | ci(ci): use engineering-standards v0.29.2 |
+| terracore-back | - | ci(ci): use engineering-standards v0.29.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.29.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.29.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.29.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.29.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.29.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.29.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.29.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.29.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.29.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.29.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.29.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.29.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.29.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.29.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.29.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.29.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.29.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.29.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.29.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.29.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.29.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.29.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.29.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.29.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.29.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.29.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.29.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.29.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.29.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.29.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.29.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.29.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.29.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.29.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.29.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.29.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.29.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.29.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.29.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.29.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.29.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.29.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.29.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.29.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.29.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.29.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.29.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.29.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.29.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.29.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.29.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.29.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.29.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.28.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.28.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.28.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.28.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.28.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.28.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.28.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.28.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.28.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.28.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.28.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.28.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.28.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.28.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.28.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.28.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.28.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.27.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.27.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.27.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.27.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.27.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.27.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.27.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.27.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.27.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.27.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.27.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.27.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.27.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.27.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.27.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.27.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.27.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.27.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.27.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.27.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.27.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.27.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.27.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.27.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.27.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.27.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.27.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.26.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.26.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.26.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.26.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.26.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.26.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.26.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.26.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.26.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.26.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.26.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.26.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.26.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.26.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.26.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.26.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.26.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.26.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.26.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.26.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.26.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.26.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.26.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.26.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.26.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.26.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.26.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.25.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.25.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.25.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.25.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.25.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.25.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.25.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.25.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.25.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.25.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.25.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.25.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.25.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.25.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.25.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.25.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.25.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.25.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.25.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.25.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.25.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.25.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.25.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.25.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.25.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.25.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.25.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.25.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.25.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.25.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.25.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.25.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.25.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.25.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.25.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.25.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.25.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.25.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.25.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.25.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.25.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.25.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.25.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.25.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.25.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.25.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.25.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.25.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.25.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.25.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.25.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.25.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.25.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.25.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.24.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.24.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.24.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.24.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.24.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.24.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.24.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.24.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.24.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.24.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.24.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.24.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.24.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.24.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.24.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.24.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.24.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.24.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.24.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.24.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.24.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.24.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.24.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.24.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.24.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.24.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.24.0 |
+| terracore-back | - | ci(ci): run every job on ubuntu-latest while the repo is public |
+| terracore-back | - | ci(ci): use engineering-standards v0.23.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.23.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.23.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.23.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.23.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.23.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.23.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.23.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.23.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.23.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.23.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.23.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.23.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.23.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.23.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.23.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.23.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.23.0 |
+| terracore-back | - | ci(ci): run every job on ubuntu-latest while the repo is public |
+| terracore-back | - | ci(ci): use engineering-standards v0.22.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.22.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.22.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.22.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.22.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.22.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.22.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.22.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.22.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.22.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.22.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.22.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.22.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.22.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.22.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.22.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.22.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.22.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.21.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.21.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.21.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.21.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.21.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.21.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.21.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.21.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.21.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.21.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.21.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.21.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.21.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.21.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.21.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.21.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.21.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.21.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.21.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.21.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.21.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.21.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.21.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.21.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.21.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.21.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.20.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.20.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.20.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.20.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.20.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.20.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.20.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.20.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.19.6 |
+| terracore-back | - | ci(ci): use engineering-standards v0.19.6 |
+| terracore-back | - | ci(ci): use engineering-standards v0.19.6 |
+| terracore-back | - | ci(ci): use engineering-standards v0.19.6 |
+| terracore-back | - | ci(ci): use engineering-standards v0.19.6 |
+| terracore-back | - | ci(ci): use engineering-standards v0.19.6 |
+| terracore-back | - | ci(ci): use engineering-standards v0.19.6 |
+| terracore-back | - | ci(ci): use engineering-standards v0.19.6 |
+| terracore-back | - | ci(ci): use engineering-standards v0.19.6 |
+| terracore-back | - | ci(ci): use engineering-standards v0.19.6 |
+| terracore-back | - | ci(ci): use engineering-standards v0.19.6 |
+| terracore-back | - | ci(ci): use engineering-standards v0.19.6 |
+| terracore-back | - | ci(ci): use engineering-standards v0.19.6 |
+| terracore-back | - | ci(ci): use engineering-standards v0.19.6 |
+| terracore-back | - | ci(ci): use engineering-standards v0.19.6 |
+| terracore-back | - | ci(ci): use engineering-standards v0.19.6 |
+| terracore-back | - | ci(ci): use engineering-standards v0.19.6 |
+| terracore-back | - | ci(ci): use engineering-standards v0.19.6 |
+| terracore-back | - | ci(ci): use engineering-standards v0.19.5 |
+| terracore-back | - | ci(ci): use engineering-standards v0.19.5 |
+| terracore-back | - | ci(ci): use engineering-standards v0.19.5 |
+| terracore-back | - | ci(ci): use engineering-standards v0.19.5 |
+| terracore-back | - | ci(ci): use engineering-standards v0.19.5 |
+| terracore-back | - | ci(ci): use engineering-standards v0.19.5 |
+| terracore-back | - | ci(ci): use engineering-standards v0.19.5 |
+| terracore-back | - | ci(ci): use engineering-standards v0.19.5 |
+| terracore-back | - | ci(ci): use engineering-standards v0.19.4 |
+| terracore-back | - | ci(ci): use engineering-standards v0.19.4 |
+| terracore-back | - | ci(ci): use engineering-standards v0.19.4 |
+| terracore-back | - | ci(ci): use engineering-standards v0.19.4 |
+| terracore-back | - | ci(ci): use engineering-standards v0.19.4 |
+| terracore-back | - | ci(ci): use engineering-standards v0.19.4 |
+| terracore-back | - | ci(ci): use engineering-standards v0.19.4 |
+| terracore-back | - | ci(ci): use engineering-standards v0.19.4 |
+| terracore-back | - | ci(ci): use engineering-standards v0.19.4 |
+| terracore-back | - | ci(ci): use engineering-standards v0.19.4 |
+| terracore-back | - | ci(ci): use engineering-standards v0.19.4 |
+| terracore-back | - | ci(ci): use engineering-standards v0.19.4 |
+| terracore-back | - | ci(ci): use engineering-standards v0.19.4 |
+| terracore-back | - | ci(ci): use engineering-standards v0.19.4 |
+| terracore-back | - | ci(ci): use engineering-standards v0.19.4 |
+| terracore-back | - | ci(ci): use engineering-standards v0.19.4 |
+| terracore-back | - | ci(ci): use engineering-standards v0.19.4 |
+| terracore-back | - | ci(ci): use engineering-standards v0.19.4 |
+| terracore-back | - | ci(ci): use engineering-standards v0.19.2 |
+| terracore-back | - | ci(ci): use engineering-standards v0.19.2 |
+| terracore-back | - | ci(ci): use engineering-standards v0.19.2 |
+| terracore-back | - | ci(ci): use engineering-standards v0.19.2 |
+| terracore-back | - | ci(ci): use engineering-standards v0.19.2 |
+| terracore-back | - | ci(ci): use engineering-standards v0.19.2 |
+| terracore-back | - | ci(ci): use engineering-standards v0.19.2 |
+| terracore-back | - | ci(ci): use engineering-standards v0.19.2 |
+| terracore-back | - | ci(ci): use engineering-standards v0.19.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.19.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.19.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.19.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.19.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.19.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.19.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.19.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.19.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.19.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.19.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.19.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.19.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.19.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.19.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.19.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.19.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.19.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.19.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.19.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.19.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.19.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.19.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.19.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.19.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.19.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.19.1 |
+| terracore-back | - | docs(docs): name engineering-standards as the shared workflow source |
+| terracore-back | - | docs(docs): name engineering-standards as the shared workflow source |
+| terracore-back | - | ci(ci): use engineering-standards v0.19.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.19.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.19.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.19.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.19.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.19.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.19.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.19.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.19.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.19.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.19.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.19.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.19.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.19.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.19.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.19.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.19.0 |
+| terracore-back | - | ci(ci): use engineering-standards v0.19.0 |
+| terracore-back | - | docs(docs): recopy the shared agent docs from v0.18.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.18.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.18.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.18.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.18.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.18.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.18.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.18.1 |
+| terracore-back | - | ci(ci): use engineering-standards v0.18.1 |
+| terracore-back | - | ci(ci): call shared workflows from engineering-standards v0.14.0 |
+| terracore-back | - | docs(docs): adopt the lumina w agent standard |
+| terracore-back | - | ci(ci): call shared workflows from engineering-standards v0.14.0 |
+| terracore-back | - | ci(ci): call shared workflows from engineering-standards v0.14.0 |
+| terracore-back | - | fix(ci): grant packages read to the dev agent caller |
+| terracore-back | - | fix(ci): grant packages read to the dev agent caller |
+| terracore-back | - | docs(docs): describe merge-commit merges in the shared git flow |
+| terracore-back | - | docs(docs): describe merge-commit merges in the shared git flow |
+| terracore-back | - | docs(docs): describe merge-commit merges in the shared git flow |
+| terracore-back | - | ci(tests): give the e2e web server time to build on the ci runner |
+| terracore-back | - | fix(ui): reload only when a service worker update takes over |
+| terracore-back | - | ci(ci): run ci on the product build runner |
+| terracore-back | - | ci(ci): run public repo ci on github-hosted runners |
+| terracore-back | - | docs(docs): format the runner table in claude.md |
+| terracore-back | - | chore(ci): add the shared claude code review caller |
+| terracore-back | - | chore(ci): add the shared claude code review caller |
+| terracore-back | #49 | docs(docs): move internal docs to lumina os and add ai roadmap |
+| terracore-back | - | fix(security): override cross-spawn to patched release |
+| terracore-back | - | docs(docs): add remaining guide screenshots |
+| terracore-back | #271 | chore(ci): remove dependabot |
+| terracore-back | #267 | ci(ci): run app workflows on github-hosted runners |
+| terracore-back | #268 | fix(tests): pin the date in the finance tables and date filter tests |
+| terracore-back | - | test(tests): raise the testing library async timeout to five seconds |
+| terracore-back | - | test(tests): give the offline excel import the workbook parse timeout |
+| terracore-back | - | feat(ui): move app install and version into the profile |
+| terracore-back | #260 | feat(ui): add app features and repair the test suite |
+| terracore-back | #39 | test(tests): click the topbar empezar link in the home e2e |
+| terracore-back | #163 | feat(ui): refresh landing hero, mobile showcase and plans |
+| terracore-back | - | docs(ui): align guides with app behavior |
+| terracore-back | - | docs(ui): update docs layout, guides and plan descriptions |
+| terracore-back | - | feat(ui): update landing showcase, motion scripts and e2e specs |
+| terracore-back | - | docs(docs): document animal KPIs scope and vaccine filter behavior |
+| terracore-back | - | style(ui): use primary green for footer column titles |
+| terracore-back | - | feat(ui): refresh showcase, demo video, shell frame and page loader |
+| terracore-back | - | style(docs): format guide video scripts |
+| terracore-back | - | feat(docs): automate offline guide recording |
+| terracore-back | - | feat(docs): add offline support and refresh guide |
+| terracore-back | - | feat(ui): hide unavailable plans and align pro modules with semilla |
+| terracore-back | - | feat(ui): rebuild the landing sections with the app components |
+| terracore-back | - | docs(security): align legal and support pages with the waiting list |
+| terracore-back | - | feat(ui): remove the lead form and its supabase connection |
+| terracore-back | - | feat(ui): port the app's atoms and molecules to astro |
+| terracore-back | - | feat(ui): cap the landing at the app's 1600px and match the nav panel |
+| terracore-back | - | feat(ui): frame the landing as rounded panels like the app shell |
+| terracore-back | - | feat(ui): drop the phone and whatsapp links from the footer |
+| terracore-back | - | feat(ui): show the login link as an amber secondary button |
+| terracore-back | - | feat(ui): turn nav and footer links into tertiary buttons |
+| terracore-back | - | feat(ui): match the app button exactly and add the text action |
+| terracore-back | - | feat(ui): port the app button and use it for every landing cta |
+| terracore-back | - | docs: actualizar guías y capturas de los módulos de finca |
+| terracore-back | - | feat(ui): replace app screenshots with captures of app improvements |
+| terracore-back | - | feat(ui): align landing and legal pages with app improvements |
+| terracore-back | - | feat: align crops and production forms, CSV specs, IdField and UI updates |
+| terracore-back | - | docs(guide): update home grid, app tour, screenshots, and remove next steps |
+| terracore-back | - | feat(docs): improve guide navigation and contact actions |
+| terracore-back | #29 | style(docs): make sidebar app link full width |
+| terracore-back | - | fix(ui): complete pending app improvements |
+| terracore-back | - | style(ui): format frontend changes |
+| terracore-back | - | fix(ui): stabilize auth and module flows |
+| terracore-back | - | feat(ui): complete local module improvements |
+| terracore-back | - | fix(ui): restore salud export guards |
+| terracore-back | - | fix(ui): clear branch lint blockers |
+| terracore-back | - | fix(ui): restore valid syntax and formatting |
+| terracore-back | - | feat(ui): add finance charts and history |
+| terracore-back | - | feat(ui): link production import origins by name and show the discounted supply |
+| terracore-back | - | feat(ui): link finance records and filter module tables |
+| terracore-back | - | chore(docs): stagger the daily docs sync and drop the drive mirror |
+| terracore-back | - | feat(ui): add dashboard charts and move modules onto shared components |
+| terracore-back | - | refactor(ui): route every account banner through one component |
+| terracore-back | - | revert(ui): keep this branch's trial guard until it adopts isExportBlocked |
+| terracore-back | - | refactor(ui): take dev's trial guard, which already fixes the failed charge |
+| terracore-back | - | feat(ui): share the list card, its filter bar and the history notice |
+| terracore-back | - | fix(ui): drop the unfinished list panel swept into the supplies import fix |
+| terracore-back | - | fix(auth): tell the user why the app signed them out |
+| terracore-back | - | fix(api): give up on a request the server never answers |
+| terracore-back | - | test(tests): type the sync indicator stand-in error as nullable |
+| terracore-back | - | fix(ui): show a failed sync and offer to retry it |
+| terracore-back | - | fix(ui): import supplies with their stock in one request |
+| terracore-back | - | fix(auth): show the real reason when a google login fails |
+| terracore-back | - | fix(ui): open the update-card modal for a failed charge |
+| terracore-back | - | feat(ui): use one shared empty state across every module |
+| terracore-back | - | feat(ui): give production batches a branch, an origin and stock exits |
+| terracore-back | - | feat(ui): add sales, expenses, payments and personnel to semilla finance |
+| terracore-back | #151 | feat(ui): add a support page with the contact channels |
+| terracore-back | - | docs(docs): document how a crop cycle closes |
+| terracore-back | - | feat(ui): close crop cycles with their reason, losses and closing date |
+| terracore-back | - | feat(ui): record typed health events with their place and product dose |
+| terracore-back | - | style(ui): replace generic button icons with the module's own |
+| terracore-back | - | feat(ui): add an expired vaccines card and fix the panel card links |
+| terracore-back | - | feat(ui): say what failed on the error screen and align the 404 actions |
+| terracore-back | - | feat(ui): keep unread notifications in step across the app |
+| terracore-back | - | feat(ui): move tools, losses and suppliers onto the shared table |
+| terracore-back | - | feat(ui): add the shared table engine and delete confirmation modal |
+| terracore-back | - | feat(ui): point the login support link at the landing support page |
+| terracore-back | - | style(ui): move the login card accent bar and glow to the bottom |
+| terracore-back | - | feat(ui): drop the login tabs and restyle the floating form card |
+| terracore-back | - | feat(ui): float the login form over an animated green backdrop |
+| terracore-back | - | feat(ui): bring back the photo mosaic on the left of the login |
+| terracore-back | #27 | docs(docs): record the 2026-11-13 fixes and update the guide |
+| terracore-back | #250 | fix(core): close the medium priority findings of the code review |
+| terracore-back | - | feat(ui): put every action button on the shared button by role |
+| terracore-back | - | feat(ui): require the HER-NNN id in the tool form |
+| terracore-back | - | feat(ui): give crops a category, a name and a location |
+| terracore-back | - | feat(ui): show live import progress and one id rule in every import |
+| terracore-back | - | refactor(ui): use the shared column filters on every module page |
+| terracore-back | - | feat(ui): show profitability per sold animal in finance |
+| terracore-back | - | feat(ui): move every module's csv import to the shared modal |
+| terracore-back | - | feat(ui): share the create and edit modal of the module forms |
+| terracore-back | - | fix(tests): check the finance guide file without node modules |
+| terracore-back | - | feat(ui): add empty states, scope dropdown and product filter to produccion |
+| terracore-back | - | style(ui): align the text and icons of repeated buttons |
+| terracore-back | - | feat(ui): add the semilla finance guide and align history period filters |
+| terracore-back | - | feat(billing): show the days left in the trial card banner |
+| terracore-back | - | fix(ui): list the whole team in the user filter and route imports |
+| terracore-back | - | feat(ui): share the import rules, add templates to the shared import modal |
+| terracore-back | - | fix(billing): stop printing a dash for a trial with no end date |
+| terracore-back | - | fix(billing): load wompi acceptance documents without a cors preflight |
+| terracore-back | - | feat(billing): detail the plan, its dates and usage on suscripcion |
+| terracore-back | - | feat(ui): center the notifications modal and share the filter controls |
+| terracore-back | - | style(ui): format the module pages touched by the shared toolbar |
+| terracore-back | - | fix(ui): restore the module actions that bd82b77 reverted |
+| terracore-back | - | feat(ui): take vaccines from insumos and rework the salud summary and table |
+| terracore-back | - | feat(ui): share the module header actions and mobile filters |
+| terracore-back | - | fix(ui): label every save button guardar cambios |
+| terracore-back | - | refactor(ui): name the button variants by role and add tertiary |
+| terracore-back | - | feat(ui): soften transitions, add skeletons and shared action buttons |
+| terracore-back | - | style(ui): give each create button its module icon |
+| terracore-back | - | feat(ui): show the verification result in the notifications |
+| terracore-back | - | style(ui): put cancelar before dar de baja in the animal edit footer |
+| terracore-back | - | fix(ui): count the same herd in the dashboard kpi and the animal donut |
+| terracore-back | - | test(tests): type the verification test files as blob parts |
+| terracore-back | - | feat(ui): close every modal with a text button instead of a top-right x |
+| terracore-back | - | feat(ui): lock records of deactivated and deleted facilities |
+| terracore-back | - | feat(ui): let an admin send their id and rut for a manual verification |
+| terracore-back | - | feat(ui): color the animal type chips in the summary like the table icons |
+| terracore-back | - | feat(ui): keep the health bar visible when the animal summary collapses |
+| terracore-back | - | feat(ui): open and close the module summaries with a smooth transition |
+| terracore-back | - | feat(ui): explain what deleting a user removes and reorder the sidebar |
+| terracore-back | - | style(ui): pair email and phone in user cards and air the deactivate modal |
+| terracore-back | - | style(ui): use dropdowns for access filters and open the access modal softly |
+| terracore-back | - | feat(ui): one-column forms on phones and no X in the import modals |
+| terracore-back | - | feat(ui): keep the profile open after a photo change and show it in the menu |
+| terracore-back | - | feat(ui): edit facility type and state with dropdowns and manage access in a modal |
+| terracore-back | - | feat(ui): show the phone country as text only, without flags |
+| terracore-back | - | docs(docs): document photos, user cards, more id types and the nit rule |
+| terracore-back | - | feat(ui): give the animal detail the same actions as its row |
+| terracore-back | - | feat(ui): add profile photos, user cards and facility access in usuarios |
+| terracore-back | - | style(ui): show the exit result as a signed list and clean the notes hint |
+| terracore-back | - | feat(ui): add notes to every exit and lay the result in one row |
+| terracore-back | - | style(ui): drop every em-dash, stack range filters and inline the health |
+| terracore-back | - | feat(ui): restore health on revert and show the result of every exit |
+| terracore-back | - | feat(ui): show the investment lost when an animal dies |
+| terracore-back | - | feat(ui): show the animal type icon and register deaths only by exit |
+| terracore-back | - | feat(ui): ask why an animal left when the exit reason is otro |
+| terracore-back | - | feat(ui): widen a form field only when the field count is odd |
+| terracore-back | - | style(ui): keep the required and offline notes below the form fields |
+| terracore-back | - | style(ui): show the required and offline notes above the form fields |
+| terracore-back | - | feat(ui): lay out every form modal in two columns |
+| terracore-back | - | feat(ui): add dar de baja to edit, a sede filter and past-only birth range |
+| terracore-back | - | feat(ui): show sede, entry date and exit in the animal detail |
+| terracore-back | - | style(ui): open every detail modal as a centered card |
+| terracore-back | - | feat(ui): move clear filters next to import and new animal |
+| terracore-back | - | feat(ui): show the import column specs as cards on phones |
+| terracore-back | - | style(ui): space out the lines of the import modal description |
+| terracore-back | - | feat(ui): show the create button next to import on every width |
+| terracore-back | - | feat(ui): rework the animals form, filters and csv import |
+| terracore-back | - | style(ui): split example from description in the import spec table |
+| terracore-back | - | style(ui): draw the tour close as an orange text link |
+| terracore-back | - | style(ui): swap the styles of the tour close and previous buttons |
+| terracore-back | - | test(tests): raise the vitest timeout to 15 s for the multi-step forms |
+| terracore-back | - | feat(ui): show the panel date below the welcome message |
+| terracore-back | - | fix(ui): start the offline tour text on its own line below the badge |
+| terracore-back | - | fix(ui): show a single tour and let it be closed from its first step |
+| terracore-back | - | fix(ui): keep the tour buttons on a single line |
+| terracore-back | - | fix(ui): refresh the panel weather and date the forecast shown offline |
+| terracore-back | - | docs(docs): document the panel weather greeting and the tour rules |
+| terracore-back | - | feat(ui): welcome the user on the panel with the weather of the farm |
+| terracore-back | - | feat(ui): close the tour with a secondary button and fit it to the tenant |
+| terracore-back | - | fix(ui): center the empty-state charts inside their dashboard cards |
+| terracore-back | - | feat(ui): link every dashboard card to its module with a verb label |
+| terracore-back | - | 57 actualizaciones de dependencias |
+| terracore-front | - | docs(docs): add the owner's ui review of module tables to the roadmap |
+| terracore-front | - | docs(docs): keep the repository roadmap in docs/roadmap.md |
+| terracore-front | - | ci(ci): use engineering-standards v1.15.8 |
+| terracore-front | - | ci(ci): use engineering-standards v1.15.8 |
+| terracore-front | - | ci(ci): use engineering-standards v1.15.8 |
+| terracore-front | - | ci(ci): use engineering-standards v1.15.8 |
+| terracore-front | - | ci(ci): use engineering-standards v1.15.8 |
+| terracore-front | - | ci(ci): use engineering-standards v1.15.8 |
+| terracore-front | - | ci(ci): use engineering-standards v1.15.8 |
+| terracore-front | - | ci(ci): use engineering-standards v1.15.8 |
+| terracore-front | - | ci(ci): use engineering-standards v1.15.8 |
+| terracore-front | - | ci(ci): use engineering-standards v1.15.8 |
+| terracore-front | - | ci(ci): use engineering-standards v1.15.8 |
+| terracore-front | - | ci(ci): use engineering-standards v1.15.8 |
+| terracore-front | - | ci(ci): use engineering-standards v1.15.8 |
+| terracore-front | - | ci(ci): use engineering-standards v1.15.7 |
+| terracore-front | - | ci(ci): use engineering-standards v1.15.7 |
+| terracore-front | - | ci(ci): use engineering-standards v1.15.7 |
+| terracore-front | - | ci(ci): use engineering-standards v1.15.7 |
+| terracore-front | - | ci(ci): use engineering-standards v1.15.7 |
+| terracore-front | - | ci(ci): use engineering-standards v1.15.7 |
+| terracore-front | - | ci(ci): use engineering-standards v1.15.7 |
+| terracore-front | - | ci(ci): use engineering-standards v1.15.7 |
+| terracore-front | - | ci(ci): use engineering-standards v1.15.7 |
+| terracore-front | - | ci(ci): use engineering-standards v1.15.7 |
+| terracore-front | - | ci(ci): use engineering-standards v1.15.7 |
+| terracore-front | - | ci(ci): use engineering-standards v1.15.7 |
+| terracore-front | - | ci(ci): use engineering-standards v1.15.7 |
+| terracore-front | - | ci(ci): use engineering-standards v1.15.6 |
+| terracore-front | - | ci(ci): use engineering-standards v1.15.6 |
+| terracore-front | - | ci(ci): use engineering-standards v1.15.6 |
+| terracore-front | - | ci(ci): use engineering-standards v1.15.6 |
+| terracore-front | - | ci(ci): use engineering-standards v1.15.6 |
+| terracore-front | - | ci(ci): use engineering-standards v1.15.6 |
+| terracore-front | - | ci(ci): use engineering-standards v1.15.6 |
+| terracore-front | - | ci(ci): use engineering-standards v1.15.6 |
+| terracore-front | - | ci(ci): use engineering-standards v1.15.6 |
+| terracore-front | - | ci(ci): use engineering-standards v1.15.6 |
+| terracore-front | - | ci(ci): use engineering-standards v1.15.6 |
+| terracore-front | - | ci(ci): use engineering-standards v1.15.6 |
+| terracore-front | - | ci(ci): use engineering-standards v1.15.6 |
+| terracore-front | - | 13 actualizaciones de dependencias |
+| terracore-page | - | docs(docs): keep the repository roadmap in docs/roadmap.md |
+| terracore-page | - | ci(ci): use engineering-standards v1.15.8 |
+| terracore-page | - | ci(ci): use engineering-standards v1.15.8 |
+| terracore-page | - | ci(ci): use engineering-standards v1.15.8 |
+| terracore-page | - | ci(ci): use engineering-standards v1.15.8 |
+| terracore-page | - | ci(ci): use engineering-standards v1.15.8 |
+| terracore-page | - | ci(ci): use engineering-standards v1.15.8 |
+| terracore-page | - | ci(ci): use engineering-standards v1.15.8 |
+| terracore-page | - | ci(ci): use engineering-standards v1.15.8 |
+| terracore-page | - | ci(ci): use engineering-standards v1.15.8 |
+| terracore-page | - | ci(ci): use engineering-standards v1.15.8 |
+| terracore-page | - | ci(ci): use engineering-standards v1.15.8 |
+| terracore-page | - | ci(ci): use engineering-standards v1.15.8 |
+| terracore-page | - | ci(ci): use engineering-standards v1.15.7 |
+| terracore-page | - | ci(ci): use engineering-standards v1.15.7 |
+| terracore-page | - | ci(ci): use engineering-standards v1.15.7 |
+| terracore-page | - | ci(ci): use engineering-standards v1.15.7 |
+| terracore-page | - | ci(ci): use engineering-standards v1.15.7 |
+| terracore-page | - | ci(ci): use engineering-standards v1.15.7 |
+| terracore-page | - | ci(ci): use engineering-standards v1.15.7 |
+| terracore-page | - | ci(ci): use engineering-standards v1.15.7 |
+| terracore-page | - | ci(ci): use engineering-standards v1.15.7 |
+| terracore-page | - | ci(ci): use engineering-standards v1.15.7 |
+| terracore-page | - | ci(ci): use engineering-standards v1.15.7 |
+| terracore-page | - | ci(ci): use engineering-standards v1.15.7 |
+| terracore-page | - | ci(ci): use engineering-standards v1.15.6 |
+| terracore-page | - | ci(ci): use engineering-standards v1.15.6 |
+| terracore-page | - | ci(ci): use engineering-standards v1.15.6 |
+| terracore-page | - | ci(ci): use engineering-standards v1.15.6 |
+| terracore-page | - | ci(ci): use engineering-standards v1.15.6 |
+| terracore-page | - | ci(ci): use engineering-standards v1.15.6 |
+| terracore-page | - | ci(ci): use engineering-standards v1.15.6 |
+| terracore-page | - | ci(ci): use engineering-standards v1.15.6 |
+| terracore-page | - | ci(ci): use engineering-standards v1.15.6 |
+| terracore-page | - | ci(ci): use engineering-standards v1.15.6 |
+| terracore-page | - | ci(ci): use engineering-standards v1.15.6 |
+| terracore-page | - | ci(ci): use engineering-standards v1.15.6 |
+| okroot-back | - | docs(docs): plan the ui library adoption of the design system standard |
+| okroot-back | - | refactor(ui): name the design system package @okroot/ui |
+| okroot-back | - | ci(security): scan javascript, audit pnpm and scan pushes for secrets |
+| okroot-back | - | feat(ui): build okroot-ui foundations with tokens, fonts and brand files |
+| okroot-back | - | docs(docs): track the claude review failure on the migration pr |
+| okroot-back | - | docs(docs): point references at the renamed okroot repository |
+| okroot-back | - | docs(docs): record the ported local work of front and page |
+| okroot-back | - | chore(config): serve web, page and docs on the standard local ports |
+| okroot-back | - | fix(ui): keep the bottom navigation on the payment success screen |
+| okroot-back | - | chore(ui): regenerate pwa icons and favicons from the brand master |
+| okroot-back | - | feat(docs): build the customer docs site from @okroot/ui |
+| okroot-back | - | ci(ci): release web, ui and page on their own versions |
+| okroot-back | - | test(a11y): audit every ui story against wcag 2.2 aa |
+| okroot-back | - | fix(a11y): name ui chart bars and date trigger as wcag requires |
+| okroot-back | - | feat(ui): add storybook to the ui package |
+| okroot-back | - | refactor(ui): import through #ui subpaths instead of relative paths |
+| okroot-back | - | docs(docs): keep the single pull request for the end of the migration |
+| okroot-back | - | docs(docs): record the dev merge and the single pull request |
+| okroot-back | - | docs(docs): record the monorepo migration status and what is left |
+| okroot-back | - | docs(docs): fold the imported docs folder into the monorepo |
+| okroot-back | - | build(config): fold the imported landing page into the workspace |
+| okroot-back | - | refactor(ui): wire @okroot/ui into web, the workspace and ci |
+| okroot-back | - | refactor(ui): extract the design system into the @okroot/ui package |
+| okroot-back | - | ci(security): ignore test fixtures flagged in the imported web history |
+| okroot-back | - | ci(ci): build, verify and deploy web from the monorepo |
+| okroot-back | - | build(config): fold the imported web app into the workspace |
+| okroot-back | - | fix(security): upgrade libc in the runtime image for cve-2026-136270 |
+| okroot-back | - | fix(api): document the jwt scheme and refresh the openapi contract |
+| okroot-back | - | build(config): add the pnpm and turborepo workspace root |
+| okroot-back | - | docs(docs): describe the api and deploy layout and the new pipelines |
+| okroot-back | - | ci(ci): run ci, cd and releases per monorepo component |
+| okroot-back | - | refactor(deploy): move the vps deploy files into deploy/ |
+| okroot-back | - | refactor(api): move the django project into api/ |
+| okroot-back | - | docs(docs): move internal docs next to the code they describe |
+| okroot-back | - | docs(docs): plan the okroot monorepo migration in the roadmap |
+| okroot-back | - | docs(docs): add the repository roadmap in docs/roadmap.md |
+| okroot-back | - | docs(docs): add the repository roadmap in docs/roadmap.md |
+| okroot-back | - | docs(docs): add the repository roadmap in docs/roadmap.md |
+| okroot-back | - | docs(docs): add the repository roadmap in docs/roadmap.md |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.8 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.8 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.8 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.8 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.8 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.8 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.8 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.8 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.8 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.8 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.8 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.8 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.8 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.8 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.8 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.8 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.8 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.8 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.8 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.8 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.8 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.8 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.8 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.8 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.8 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.8 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.8 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.8 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.8 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.8 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.8 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.8 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.8 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.8 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.8 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.8 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.8 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.8 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.8 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.8 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.8 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.8 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.8 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.7 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.7 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.7 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.7 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.7 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.7 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.7 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.7 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.7 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.7 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.7 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.7 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.7 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.7 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.7 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.7 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.7 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.7 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.7 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.7 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.7 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.7 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.7 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.7 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.7 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.7 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.7 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.7 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.7 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.7 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.7 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.7 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.7 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.7 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.7 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.7 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.7 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.7 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.7 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.7 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.7 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.7 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.7 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.6 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.6 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.6 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.6 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.6 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.6 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.6 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.6 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.6 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.6 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.6 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.6 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.6 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.6 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.6 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.6 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.6 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.6 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.6 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.6 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.6 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.6 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.6 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.6 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.6 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.6 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.6 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.6 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.6 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.6 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.6 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.6 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.6 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.6 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.6 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.6 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.6 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.6 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.6 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.6 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.6 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.6 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.6 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.6 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.6 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.5 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.5 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.5 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.5 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.5 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.5 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.5 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.5 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.5 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.5 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.5 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.5 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.5 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.5 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.5 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.5 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.5 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.5 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.5 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.5 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.5 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.5 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.5 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.4 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.4 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.4 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.4 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.4 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.4 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.4 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.4 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.4 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.4 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.4 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.4 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.4 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.4 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.4 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.4 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.4 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.4 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.4 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.4 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.4 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.4 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.4 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.4 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.4 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.4 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.4 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.4 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.4 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.4 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.4 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.4 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.4 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.4 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.4 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.3 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.3 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.3 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.3 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.3 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.3 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.3 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.3 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.3 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.3 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.3 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.3 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.3 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.3 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.3 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.3 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.3 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.3 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.3 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.3 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.3 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.3 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.3 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.3 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.3 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.3 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.3 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.3 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.3 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.3 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.3 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.3 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.3 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.3 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.2 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.2 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.2 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.2 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.2 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.2 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.2 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.2 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.2 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.2 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.2 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.2 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.2 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.2 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.2 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.2 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.2 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.2 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.2 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.2 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.2 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.2 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.2 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.2 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.2 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.2 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.2 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.2 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.2 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.2 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.2 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.2 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.2 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.2 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.2 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.15.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.14.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.14.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.14.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.14.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.14.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.14.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.14.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.14.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.14.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.14.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.14.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.14.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.14.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.14.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.14.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.14.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.14.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.14.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.14.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.14.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.14.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.14.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.14.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.14.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.14.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.14.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.14.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.14.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.14.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.14.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.14.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.14.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.14.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.14.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.14.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.14.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.14.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.14.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.14.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.14.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.14.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.14.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.14.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.14.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.14.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.14.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.14.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.14.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.14.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.14.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.14.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.14.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.14.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.14.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.14.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.14.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.14.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.14.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.14.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.14.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.14.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.14.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.14.0 |
+| okroot-back | - | refactor(core): adopt the path standard |
+| okroot-back | - | refactor(core): adopt the path standard |
+| okroot-back | - | ci(ci): use engineering-standards v1.13.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.13.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.13.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.13.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.13.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.13.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.13.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.13.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.13.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.13.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.13.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.13.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.13.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.13.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.13.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.13.0 |
+| okroot-back | - | chore(config): complete the engineering-standards v1.12.0 baseline |
+| okroot-back | - | chore(config): complete the engineering-standards v1.12.0 baseline |
+| okroot-back | - | ci(ci): use engineering-standards v1.13.0 |
+| okroot-back | - | chore(config): complete the engineering-standards v1.12.0 baseline |
+| okroot-back | - | ci(ci): use engineering-standards v1.13.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.13.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.13.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.13.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.13.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.13.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.13.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.12.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.12.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.12.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.12.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.12.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.12.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.12.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.12.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.12.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.12.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.12.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.12.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.12.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.12.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.12.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.12.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.12.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.12.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.12.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.12.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.12.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.12.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.12.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.12.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.11.3 |
+| okroot-back | - | ci(ci): use engineering-standards v1.11.3 |
+| okroot-back | - | ci(ci): use engineering-standards v1.11.3 |
+| okroot-back | - | ci(ci): use engineering-standards v1.11.3 |
+| okroot-back | - | ci(ci): use engineering-standards v1.11.3 |
+| okroot-back | - | ci(ci): use engineering-standards v1.11.3 |
+| okroot-back | - | ci(ci): use engineering-standards v1.11.3 |
+| okroot-back | - | ci(ci): use engineering-standards v1.11.3 |
+| okroot-back | - | ci(ci): use engineering-standards v1.11.3 |
+| okroot-back | - | ci(ci): use engineering-standards v1.11.3 |
+| okroot-back | - | ci(ci): use engineering-standards v1.11.3 |
+| okroot-back | - | ci(ci): use engineering-standards v1.11.3 |
+| okroot-back | - | ci(ci): use engineering-standards v1.11.3 |
+| okroot-back | - | ci(ci): use engineering-standards v1.11.3 |
+| okroot-back | - | ci(ci): use engineering-standards v1.11.3 |
+| okroot-back | - | ci(ci): use engineering-standards v1.11.3 |
+| okroot-back | - | ci(ci): use engineering-standards v1.11.3 |
+| okroot-back | - | ci(ci): use engineering-standards v1.11.3 |
+| okroot-back | - | ci(ci): use engineering-standards v1.11.3 |
+| okroot-back | - | ci(ci): use engineering-standards v1.11.3 |
+| okroot-back | - | ci(ci): use engineering-standards v1.11.3 |
+| okroot-back | - | ci(ci): use engineering-standards v1.11.3 |
+| okroot-back | - | ci(ci): use engineering-standards v1.11.3 |
+| okroot-back | - | ci(ci): use engineering-standards v1.11.3 |
+| okroot-back | - | ci(ci): use engineering-standards v1.11.2 |
+| okroot-back | - | ci(ci): use engineering-standards v1.11.2 |
+| okroot-back | - | ci(ci): use engineering-standards v1.11.2 |
+| okroot-back | - | ci(ci): use engineering-standards v1.11.2 |
+| okroot-back | - | ci(ci): use engineering-standards v1.11.2 |
+| okroot-back | - | ci(ci): use engineering-standards v1.11.2 |
+| okroot-back | - | ci(ci): use engineering-standards v1.11.2 |
+| okroot-back | - | ci(ci): use engineering-standards v1.11.2 |
+| okroot-back | - | ci(ci): use engineering-standards v1.11.2 |
+| okroot-back | - | ci(ci): use engineering-standards v1.11.2 |
+| okroot-back | - | ci(ci): use engineering-standards v1.11.2 |
+| okroot-back | - | ci(ci): use engineering-standards v1.11.2 |
+| okroot-back | - | ci(ci): use engineering-standards v1.11.2 |
+| okroot-back | - | ci(ci): use engineering-standards v1.11.2 |
+| okroot-back | - | ci(ci): use engineering-standards v1.11.2 |
+| okroot-back | - | ci(ci): use engineering-standards v1.11.2 |
+| okroot-back | - | ci(ci): use engineering-standards v1.11.2 |
+| okroot-back | - | ci(ci): use engineering-standards v1.11.2 |
+| okroot-back | - | ci(ci): use engineering-standards v1.11.2 |
+| okroot-back | - | ci(ci): use engineering-standards v1.11.2 |
+| okroot-back | - | ci(ci): use engineering-standards v1.11.2 |
+| okroot-back | - | ci(ci): use engineering-standards v1.11.2 |
+| okroot-back | - | ci(ci): use engineering-standards v1.11.2 |
+| okroot-back | - | ci(ci): use engineering-standards v1.11.2 |
+| okroot-back | - | docs(docs): update checkpoint after #135 |
+| okroot-back | - | docs(docs): adopt engineering-standards contributing guide |
+| okroot-back | - | ci(ci): use engineering-standards v1.11.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.11.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.11.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.11.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.11.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.11.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.11.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.11.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.11.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.11.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.11.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.11.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.11.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.11.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.11.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.11.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.11.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.11.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.11.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.11.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.11.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.11.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.11.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.11.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.11.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.11.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.11.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.11.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.10.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.10.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.10.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.10.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.10.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.10.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.10.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.10.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.10.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.10.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.10.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.10.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.10.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.10.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.10.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.10.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.10.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.10.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.10.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.10.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.10.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.9.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.9.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.9.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.9.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.9.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.9.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.9.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.9.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.9.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.9.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.9.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.9.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.9.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.9.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.9.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.9.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.9.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.9.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.9.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.9.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.9.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.9.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.9.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.9.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.9.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.9.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.9.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.9.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.9.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.9.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.9.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.9.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.9.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.9.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.9.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.9.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.9.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.9.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.9.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.9.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.9.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.9.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.8.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.8.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.8.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.8.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.8.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.8.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.8.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.8.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.8.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.8.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.8.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.8.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.8.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.8.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.8.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.8.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.8.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.8.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.8.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.8.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.8.0 |
+| okroot-back | - | docs(docs): update checkpoint after #79 |
+| okroot-back | - | docs(docs): update checkpoint after #159 |
+| okroot-back | - | docs(docs): add contributing guide from engineering-standards v1.7.0 |
+| okroot-back | - | docs(docs): add contributing guide from engineering-standards v1.7.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.7.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.7.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.7.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.7.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.7.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.7.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.7.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.7.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.7.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.7.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.7.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.7.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.7.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.7.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.7.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.7.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.7.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.7.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.7.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.7.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.7.0 |
+| okroot-back | - | docs(docs): update checkpoint after #123 |
+| okroot-back | - | docs(docs): recopy agent standard from engineering-standards v1.6.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.6.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.6.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.6.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.6.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.6.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.6.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.6.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.6.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.6.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.6.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.6.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.6.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.6.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.6.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.6.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.6.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.6.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.6.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.6.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.6.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.6.0 |
+| okroot-back | - | ci(ci): add the dev agent caller |
+| okroot-back | - | ci(ci): use engineering-standards v1.5.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.5.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.5.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.5.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.5.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.5.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.5.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.5.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.5.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.5.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.5.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.5.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.5.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.5.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.5.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.5.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.5.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.5.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.5.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.5.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.5.0 |
+| okroot-back | - | docs(docs): update checkpoint after #119 |
+| okroot-back | - | docs(docs): adopt agent standard from engineering-standards v1.4.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.4.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.4.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.4.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.4.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.4.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.4.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.4.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.4.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.4.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.4.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.4.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.4.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.4.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.4.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.4.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.4.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.4.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.4.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.4.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.4.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.4.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.3.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.3.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.3.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.3.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.3.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.3.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.3.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.3.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.3.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.3.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.3.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.3.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.3.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.3.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.3.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.3.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.3.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.3.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.3.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.3.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.3.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.2.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.2.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.2.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.2.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.2.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.2.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.2.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.2.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.2.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.2.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.2.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.2.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.2.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.2.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.2.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.2.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.2.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.2.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.2.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.2.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.2.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.1.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.1.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.1.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.1.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.1.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.1.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.1.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.1.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.1.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.1.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.1.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.1.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.1.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.1.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.1.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.1.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.1.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.1.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.1.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.1.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.1.0 |
+| okroot-back | - | docs(docs): update checkpoint after #143 |
+| okroot-back | - | docs(docs): recopy shared git flow from engineering-standards v1.0.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.0.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.0.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.0.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.0.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.0.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.0.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.0.1 |
+| okroot-back | - | docs(docs): update checkpoint after #109 |
+| okroot-back | - | docs(docs): recopy shared git flow from engineering-standards v1.0.0 |
+| okroot-back | - | ci(ci): use engineering-standards v1.0.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.0.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.0.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.0.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.0.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.0.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.0.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.0.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.0.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.0.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.0.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.0.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.0.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.0.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.0.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.0.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.0.1 |
+| okroot-back | - | ci(ci): use engineering-standards v1.0.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.36.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.36.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.36.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.36.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.36.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.36.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.36.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.36.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.36.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.36.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.36.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.36.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.36.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.36.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.36.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.36.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.36.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.36.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.36.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.36.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.36.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.35.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.35.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.35.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.35.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.35.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.35.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.35.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.35.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.35.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.35.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.35.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.35.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.35.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.35.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.35.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.35.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.35.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.35.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.35.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.35.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.35.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.35.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.35.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.35.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.35.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.35.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.35.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.35.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.35.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.35.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.35.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.35.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.35.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.35.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.35.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.35.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.35.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.35.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.35.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.35.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.35.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.35.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.33.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.33.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.33.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.33.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.33.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.33.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.33.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.33.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.33.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.33.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.33.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.33.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.33.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.33.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.32.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.32.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.32.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.32.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.32.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.32.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.32.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.32.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.32.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.32.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.32.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.32.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.32.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.32.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.32.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.32.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.32.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.32.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.32.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.32.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.32.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.31.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.31.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.31.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.31.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.31.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.31.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.31.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.31.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.31.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.31.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.31.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.31.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.31.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.31.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.31.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.31.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.31.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.31.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.31.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.31.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.31.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.30.2 |
+| okroot-back | - | ci(ci): use engineering-standards v0.30.2 |
+| okroot-back | - | ci(ci): use engineering-standards v0.30.2 |
+| okroot-back | - | ci(ci): use engineering-standards v0.30.2 |
+| okroot-back | - | ci(ci): use engineering-standards v0.30.2 |
+| okroot-back | - | ci(ci): use engineering-standards v0.30.2 |
+| okroot-back | - | ci(ci): use engineering-standards v0.30.2 |
+| okroot-back | - | ci(ci): use engineering-standards v0.30.2 |
+| okroot-back | - | ci(ci): use engineering-standards v0.30.2 |
+| okroot-back | - | ci(ci): use engineering-standards v0.30.2 |
+| okroot-back | - | ci(ci): use engineering-standards v0.30.2 |
+| okroot-back | - | ci(ci): use engineering-standards v0.30.2 |
+| okroot-back | - | ci(ci): use engineering-standards v0.30.2 |
+| okroot-back | - | ci(ci): use engineering-standards v0.30.2 |
+| okroot-back | - | ci(ci): use engineering-standards v0.30.2 |
+| okroot-back | - | ci(ci): use engineering-standards v0.30.2 |
+| okroot-back | - | ci(ci): use engineering-standards v0.30.2 |
+| okroot-back | - | ci(ci): use engineering-standards v0.30.2 |
+| okroot-back | - | ci(ci): use engineering-standards v0.30.2 |
+| okroot-back | - | ci(ci): use engineering-standards v0.30.2 |
+| okroot-back | - | ci(ci): use engineering-standards v0.30.2 |
+| okroot-back | - | ci(ci): use engineering-standards v0.30.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.30.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.30.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.30.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.30.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.30.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.30.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.30.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.30.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.30.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.30.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.30.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.30.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.30.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.30.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.30.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.30.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.30.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.30.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.30.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.30.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.30.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.30.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.30.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.30.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.30.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.30.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.30.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.30.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.30.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.30.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.30.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.30.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.30.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.30.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.30.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.30.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.30.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.30.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.30.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.30.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.30.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.29.2 |
+| okroot-back | - | ci(ci): use engineering-standards v0.29.2 |
+| okroot-back | - | ci(ci): use engineering-standards v0.29.2 |
+| okroot-back | - | ci(ci): use engineering-standards v0.29.2 |
+| okroot-back | - | ci(ci): use engineering-standards v0.29.2 |
+| okroot-back | - | ci(ci): use engineering-standards v0.29.2 |
+| okroot-back | - | ci(ci): use engineering-standards v0.29.2 |
+| okroot-back | - | ci(ci): use engineering-standards v0.29.2 |
+| okroot-back | - | ci(ci): use engineering-standards v0.29.2 |
+| okroot-back | - | ci(ci): use engineering-standards v0.29.2 |
+| okroot-back | - | ci(ci): use engineering-standards v0.29.2 |
+| okroot-back | - | ci(ci): use engineering-standards v0.29.2 |
+| okroot-back | - | ci(ci): use engineering-standards v0.29.2 |
+| okroot-back | - | ci(ci): use engineering-standards v0.29.2 |
+| okroot-back | - | ci(ci): use engineering-standards v0.29.2 |
+| okroot-back | - | ci(ci): use engineering-standards v0.29.2 |
+| okroot-back | - | ci(ci): use engineering-standards v0.29.2 |
+| okroot-back | - | ci(ci): use engineering-standards v0.29.2 |
+| okroot-back | - | ci(ci): use engineering-standards v0.29.2 |
+| okroot-back | - | ci(ci): use engineering-standards v0.29.2 |
+| okroot-back | - | ci(ci): use engineering-standards v0.29.2 |
+| okroot-back | - | ci(ci): use engineering-standards v0.29.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.29.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.29.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.29.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.29.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.29.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.29.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.29.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.29.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.29.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.29.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.29.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.29.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.29.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.29.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.29.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.29.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.29.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.29.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.29.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.29.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.29.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.29.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.29.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.29.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.29.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.29.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.29.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.29.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.29.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.29.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.29.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.29.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.29.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.29.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.29.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.29.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.29.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.29.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.29.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.29.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.29.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.28.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.28.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.28.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.28.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.28.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.28.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.28.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.28.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.28.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.28.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.28.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.28.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.28.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.28.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.28.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.28.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.28.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.28.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.28.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.28.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.28.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.27.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.27.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.27.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.27.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.27.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.27.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.27.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.27.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.27.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.27.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.27.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.27.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.27.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.27.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.27.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.27.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.27.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.27.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.27.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.27.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.27.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.26.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.26.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.26.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.26.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.26.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.26.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.26.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.26.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.26.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.26.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.26.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.26.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.26.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.26.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.26.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.26.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.26.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.26.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.26.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.26.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.26.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.25.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.25.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.25.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.25.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.25.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.25.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.25.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.25.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.25.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.25.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.25.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.25.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.25.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.25.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.25.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.25.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.25.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.25.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.25.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.25.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.25.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.25.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.25.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.25.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.25.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.25.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.25.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.25.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.25.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.25.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.25.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.25.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.25.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.25.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.25.0 |
+| okroot-back | - | chore(ci): remove dependabot |
+| okroot-back | - | ci(ci): use engineering-standards v0.24.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.24.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.24.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.24.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.24.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.24.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.24.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.24.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.24.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.24.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.24.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.24.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.24.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.24.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.24.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.24.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.24.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.24.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.24.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.24.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.24.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.23.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.23.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.23.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.23.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.23.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.23.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.23.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.23.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.23.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.23.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.23.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.23.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.23.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.23.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.23.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.23.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.23.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.23.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.23.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.23.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.23.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.22.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.22.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.22.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.22.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.22.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.22.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.22.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.22.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.22.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.22.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.22.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.22.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.22.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.22.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.22.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.22.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.22.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.22.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.22.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.22.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.22.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.21.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.21.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.21.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.21.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.21.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.21.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.21.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.21.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.21.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.21.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.21.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.21.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.21.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.21.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.21.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.21.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.21.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.21.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.21.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.21.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.21.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.21.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.21.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.21.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.21.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.21.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.21.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.21.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.21.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.21.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.21.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.21.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.21.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.21.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.21.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.21.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.21.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.21.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.21.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.21.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.21.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.21.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.20.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.20.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.20.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.20.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.20.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.20.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.20.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.20.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.20.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.20.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.20.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.20.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.20.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.20.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.20.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.20.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.20.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.20.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.20.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.20.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.20.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.19.6 |
+| okroot-back | - | ci(ci): use engineering-standards v0.19.6 |
+| okroot-back | - | ci(ci): use engineering-standards v0.19.6 |
+| okroot-back | - | ci(ci): use engineering-standards v0.19.6 |
+| okroot-back | - | ci(ci): use engineering-standards v0.19.6 |
+| okroot-back | - | ci(ci): use engineering-standards v0.19.6 |
+| okroot-back | - | ci(ci): use engineering-standards v0.19.6 |
+| okroot-back | - | ci(ci): use engineering-standards v0.19.6 |
+| okroot-back | - | ci(ci): use engineering-standards v0.19.6 |
+| okroot-back | - | ci(ci): use engineering-standards v0.19.6 |
+| okroot-back | - | ci(ci): use engineering-standards v0.19.6 |
+| okroot-back | - | ci(ci): use engineering-standards v0.19.6 |
+| okroot-back | - | ci(ci): use engineering-standards v0.19.6 |
+| okroot-back | - | ci(ci): use engineering-standards v0.19.6 |
+| okroot-back | - | ci(ci): use engineering-standards v0.19.6 |
+| okroot-back | - | ci(ci): use engineering-standards v0.19.6 |
+| okroot-back | - | ci(ci): use engineering-standards v0.19.6 |
+| okroot-back | - | ci(ci): use engineering-standards v0.19.6 |
+| okroot-back | - | ci(ci): use engineering-standards v0.19.6 |
+| okroot-back | - | ci(ci): use engineering-standards v0.19.6 |
+| okroot-back | - | ci(ci): use engineering-standards v0.19.6 |
+| okroot-back | - | ci(ci): use engineering-standards v0.19.5 |
+| okroot-back | - | ci(ci): use engineering-standards v0.19.5 |
+| okroot-back | - | ci(ci): use engineering-standards v0.19.5 |
+| okroot-back | - | ci(ci): use engineering-standards v0.19.5 |
+| okroot-back | - | ci(ci): use engineering-standards v0.19.5 |
+| okroot-back | - | ci(ci): use engineering-standards v0.19.5 |
+| okroot-back | - | ci(ci): use engineering-standards v0.19.5 |
+| okroot-back | - | ci(ci): use engineering-standards v0.19.5 |
+| okroot-back | - | ci(ci): use engineering-standards v0.19.5 |
+| okroot-back | - | ci(ci): use engineering-standards v0.19.5 |
+| okroot-back | - | ci(ci): use engineering-standards v0.19.5 |
+| okroot-back | - | ci(ci): use engineering-standards v0.19.5 |
+| okroot-back | - | ci(ci): use engineering-standards v0.19.5 |
+| okroot-back | - | ci(ci): use engineering-standards v0.19.5 |
+| okroot-back | - | ci(ci): use engineering-standards v0.19.4 |
+| okroot-back | - | ci(ci): use engineering-standards v0.19.4 |
+| okroot-back | - | ci(ci): use engineering-standards v0.19.4 |
+| okroot-back | - | ci(ci): use engineering-standards v0.19.4 |
+| okroot-back | - | ci(ci): use engineering-standards v0.19.4 |
+| okroot-back | - | ci(ci): use engineering-standards v0.19.4 |
+| okroot-back | - | ci(ci): use engineering-standards v0.19.4 |
+| okroot-back | - | ci(ci): use engineering-standards v0.19.4 |
+| okroot-back | - | ci(ci): use engineering-standards v0.19.4 |
+| okroot-back | - | ci(ci): use engineering-standards v0.19.4 |
+| okroot-back | - | ci(ci): use engineering-standards v0.19.4 |
+| okroot-back | - | ci(ci): use engineering-standards v0.19.4 |
+| okroot-back | - | ci(ci): use engineering-standards v0.19.4 |
+| okroot-back | - | ci(ci): use engineering-standards v0.19.4 |
+| okroot-back | - | ci(ci): use engineering-standards v0.19.4 |
+| okroot-back | - | ci(ci): use engineering-standards v0.19.4 |
+| okroot-back | - | ci(ci): use engineering-standards v0.19.4 |
+| okroot-back | - | ci(ci): use engineering-standards v0.19.4 |
+| okroot-back | - | ci(ci): use engineering-standards v0.19.4 |
+| okroot-back | - | ci(ci): use engineering-standards v0.19.4 |
+| okroot-back | - | ci(ci): use engineering-standards v0.19.4 |
+| okroot-back | - | ci(ci): use engineering-standards v0.19.2 |
+| okroot-back | - | ci(ci): use engineering-standards v0.19.2 |
+| okroot-back | - | ci(ci): use engineering-standards v0.19.2 |
+| okroot-back | - | ci(ci): use engineering-standards v0.19.2 |
+| okroot-back | - | ci(ci): use engineering-standards v0.19.2 |
+| okroot-back | - | ci(ci): use engineering-standards v0.19.2 |
+| okroot-back | - | ci(ci): use engineering-standards v0.19.2 |
+| okroot-back | - | ci(ci): use engineering-standards v0.19.2 |
+| okroot-back | - | ci(ci): use engineering-standards v0.19.2 |
+| okroot-back | - | ci(ci): use engineering-standards v0.19.2 |
+| okroot-back | - | ci(ci): use engineering-standards v0.19.2 |
+| okroot-back | - | ci(ci): use engineering-standards v0.19.2 |
+| okroot-back | - | ci(ci): use engineering-standards v0.19.2 |
+| okroot-back | - | ci(ci): use engineering-standards v0.19.2 |
+| okroot-back | - | ci(ci): use engineering-standards v0.19.2 |
+| okroot-back | - | ci(ci): use engineering-standards v0.19.2 |
+| okroot-back | - | ci(ci): use engineering-standards v0.19.2 |
+| okroot-back | - | ci(ci): use engineering-standards v0.19.2 |
+| okroot-back | - | ci(ci): use engineering-standards v0.19.2 |
+| okroot-back | - | ci(ci): use engineering-standards v0.19.2 |
+| okroot-back | - | ci(ci): use engineering-standards v0.19.2 |
+| okroot-back | - | ci(ci): use engineering-standards v0.19.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.19.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.19.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.19.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.19.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.19.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.19.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.19.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.19.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.19.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.19.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.19.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.19.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.19.1 |
+| okroot-back | - | docs(docs): name engineering-standards as the shared workflow source |
+| okroot-back | - | docs(docs): name engineering-standards as the shared workflow source |
+| okroot-back | - | ci(ci): use engineering-standards v0.19.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.19.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.19.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.19.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.19.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.19.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.19.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.19.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.19.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.19.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.19.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.19.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.19.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.19.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.19.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.19.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.19.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.19.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.19.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.19.0 |
+| okroot-back | - | ci(ci): use engineering-standards v0.19.0 |
+| okroot-back | - | docs(docs): recopy the shared agent docs from v0.18.1 |
+| okroot-back | - | docs(docs): recopy the shared agent docs from v0.18.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.18.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.18.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.18.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.18.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.18.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.18.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.18.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.18.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.18.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.18.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.18.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.18.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.18.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.18.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.18.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.18.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.18.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.18.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.18.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.18.1 |
+| okroot-back | - | ci(ci): use engineering-standards v0.18.1 |
+| okroot-back | - | docs(docs): adopt the lumina w agent standard |
+| okroot-back | - | docs(docs): adopt the lumina w agent standard |
+| okroot-back | - | docs(docs): adopt the lumina w agent standard |
+| okroot-back | - | ci(ci): call shared workflows from engineering-standards v0.14.0 |
+| okroot-back | - | ci(ci): call shared workflows from engineering-standards v0.14.0 |
+| okroot-back | - | ci(ci): call shared workflows from engineering-standards v0.14.0 |
+| okroot-back | - | fix(ci): grant packages read to the dev agent caller |
+| okroot-back | - | fix(ci): grant packages read to the dev agent caller |
+| okroot-back | - | docs(docs): describe merge-commit merges in the shared git flow |
+| okroot-back | - | docs(docs): describe merge-commit merges in the shared git flow |
+| okroot-back | - | docs(docs): describe merge-commit merges in the shared git flow |
+| okroot-back | #58 | feat(core): send OKroot waitlist to Lumina OS |
+| okroot-back | - | ci(ci): run public repo ci on github-hosted runners |
+| okroot-back | - | ci(ci): run public repo ci on github-hosted runners |
+| okroot-back | - | docs(docs): mark the repository as public guides only |
+| okroot-back | - | docs(docs): keep only public documentation in okroot-docs |
+| okroot-back | #92 | chore(deploy): promote stg to main |
+| okroot-back | #13 | ci(ci): align main quality gates |
+| okroot-back | #56 | ci(ci): align main quality gates |
+| okroot-back | #54 | ci(deploy): use hosted promotion runner |
+| okroot-back | #12 | ci(deploy): use hosted promotion runner |
+| okroot-back | #10 | ci(ci): add docs quality gate |
+| okroot-back | #53 | ci(ci): add product quality gate |
+| okroot-back | #89 | ci(ci): add product quality gate |
+| okroot-back | #88 | ci(deploy): build the front image on github-hosted runners |
+| okroot-back | #7 | ci(ci): adopt the dev -> stg -> main flow |
+| okroot-back | #52 | docs(docs): plan live product catalog |
+| okroot-back | #87 | docs(docs): plan live product catalog |
+| okroot-back | #86 | ci(ci): run app workflows on github-hosted runners |
+| okroot-back | #5 | docs(docs): full sync 2026-11-29 |
+| okroot-back | - | chore(deploy): promote stg to main |
+| okroot-back | - | Merge pull request #48 from lumina-w/chore/resolve-dev-stg-promotion |
+| okroot-back | - | chore(deploy): resolve dev to stg promotion conflict |
+| okroot-back | #4 | docs(docs): incremental sync 2026-11-28 |
+| okroot-back | - | feat(ui): polish profile, global brand loader, avoid-foods list, and error handling |
+| okroot-back | - | docs(recipes): document unified recipe source of truth |
+| okroot-back | - | refactor(ui): organize shared/ui into atomic design and unify design tokens |
+| okroot-back | - | fix(shopping): align shopping list API with bought field and idempotency key |
+| okroot-back | - | Merge branch 'fix/cache-bust-brand-assets' into dev |
+| okroot-back | - | ci(deploy): deploy on push through a dedicated okroot vps runner |
+| okroot-back | - | feat(billing): drop the mercadopago checkout and keep stripe only |
+| okroot-back | - | ci(deploy): build images on the terracore-vps runner |
+| okroot-back | - | ci(deploy): read front build vars from per-branch repo variables |
+| okroot-back | - | ci(deploy): read front build vars from the staging and production envs |
+| okroot-back | - | ci(ci): run the remaining non-docker jobs on the vps runner |
+| okroot-back | - | chore(deploy): promote stg to main |
+| okroot-back | - | chore(deploy): promote dev to stg |
+| okroot-back | - | chore(deploy): promote dev to stg |
+| okroot-back | - | docs(docs): list native app gaps in readme |
+| okroot-back | - | feat(auth): add account deletion and mandatory password step |
+| okroot-back | - | feat(core): wrap the pwa as a native app with capacitor |
+| okroot-back | - | docs(docs): full sync 2026-11-15 |
+| okroot-back | - | docs(docs): incremental sync 2026-11-10 |
+| okroot-back | #46 | docs(docs): sync shared git flow text from dev-standards 0.6.2 |
+| okroot-back | #69 | docs(docs): sync shared git flow text from dev-standards 0.6.2 |
+| okroot-back | - | 44 actualizaciones de dependencias |
+| okroot-front | - | docs(docs): add the repository roadmap in docs/roadmap.md |
+| okroot-front | - | ci(ci): use engineering-standards v1.15.8 |
+| okroot-front | - | ci(ci): use engineering-standards v1.15.8 |
+| okroot-front | - | ci(ci): use engineering-standards v1.15.8 |
+| okroot-front | - | ci(ci): use engineering-standards v1.15.8 |
+| okroot-front | - | ci(ci): use engineering-standards v1.15.8 |
+| okroot-front | - | ci(ci): use engineering-standards v1.15.8 |
+| okroot-front | - | ci(ci): use engineering-standards v1.15.8 |
+| okroot-front | - | ci(ci): use engineering-standards v1.15.8 |
+| okroot-front | - | ci(ci): use engineering-standards v1.15.8 |
+| okroot-front | - | ci(ci): use engineering-standards v1.15.8 |
+| okroot-front | - | ci(ci): use engineering-standards v1.15.8 |
+| okroot-front | - | ci(ci): use engineering-standards v1.15.7 |
+| okroot-front | - | ci(ci): use engineering-standards v1.15.7 |
+| okroot-front | - | ci(ci): use engineering-standards v1.15.7 |
+| okroot-front | - | ci(ci): use engineering-standards v1.15.7 |
+| okroot-front | - | ci(ci): use engineering-standards v1.15.7 |
+| okroot-front | - | ci(ci): use engineering-standards v1.15.7 |
+| okroot-front | - | ci(ci): use engineering-standards v1.15.7 |
+| okroot-front | - | ci(ci): use engineering-standards v1.15.7 |
+| okroot-front | - | ci(ci): use engineering-standards v1.15.7 |
+| okroot-front | - | ci(ci): use engineering-standards v1.15.7 |
+| okroot-front | - | ci(ci): use engineering-standards v1.15.7 |
+| okroot-front | - | ci(ci): use engineering-standards v1.15.6 |
+| okroot-front | - | ci(ci): use engineering-standards v1.15.6 |
+| okroot-front | - | ci(ci): use engineering-standards v1.15.6 |
+| okroot-front | - | ci(ci): use engineering-standards v1.15.6 |
+| okroot-front | - | ci(ci): use engineering-standards v1.15.6 |
+| okroot-front | - | ci(ci): use engineering-standards v1.15.6 |
+| okroot-front | - | ci(ci): use engineering-standards v1.15.6 |
+| okroot-front | - | ci(ci): use engineering-standards v1.15.6 |
+| okroot-front | - | ci(ci): use engineering-standards v1.15.6 |
+| okroot-front | - | ci(ci): use engineering-standards v1.15.6 |
+| okroot-front | - | ci(ci): use engineering-standards v1.15.6 |
+| okroot-front | - | ci(ci): use engineering-standards v1.15.6 |
+| okroot-front | - | 14 actualizaciones de dependencias |
+| okroot-page | - | docs(docs): add the repository roadmap in docs/roadmap.md |
+| okroot-page | - | ci(ci): use engineering-standards v1.15.8 |
+| okroot-page | - | ci(ci): use engineering-standards v1.15.8 |
+| okroot-page | - | ci(ci): use engineering-standards v1.15.8 |
+| okroot-page | - | ci(ci): use engineering-standards v1.15.8 |
+| okroot-page | - | ci(ci): use engineering-standards v1.15.8 |
+| okroot-page | - | ci(ci): use engineering-standards v1.15.8 |
+| okroot-page | - | ci(ci): use engineering-standards v1.15.8 |
+| okroot-page | - | ci(ci): use engineering-standards v1.15.8 |
+| okroot-page | - | ci(ci): use engineering-standards v1.15.8 |
+| okroot-page | - | ci(ci): use engineering-standards v1.15.8 |
+| okroot-page | - | ci(ci): use engineering-standards v1.15.8 |
+| okroot-page | - | ci(ci): use engineering-standards v1.15.7 |
+| okroot-page | - | ci(ci): use engineering-standards v1.15.7 |
+| okroot-page | - | ci(ci): use engineering-standards v1.15.7 |
+| okroot-page | - | ci(ci): use engineering-standards v1.15.7 |
+| okroot-page | - | ci(ci): use engineering-standards v1.15.7 |
+| okroot-page | - | ci(ci): use engineering-standards v1.15.7 |
+| okroot-page | - | ci(ci): use engineering-standards v1.15.7 |
+| okroot-page | - | ci(ci): use engineering-standards v1.15.7 |
+| okroot-page | - | ci(ci): use engineering-standards v1.15.7 |
+| okroot-page | - | ci(ci): use engineering-standards v1.15.7 |
+| okroot-page | - | ci(ci): use engineering-standards v1.15.7 |
+| okroot-page | - | ci(ci): use engineering-standards v1.15.6 |
+| okroot-page | - | ci(ci): use engineering-standards v1.15.6 |
+| okroot-page | - | ci(ci): use engineering-standards v1.15.6 |
+| okroot-page | - | ci(ci): use engineering-standards v1.15.6 |
+| okroot-page | - | ci(ci): use engineering-standards v1.15.6 |
+| okroot-page | - | ci(ci): use engineering-standards v1.15.6 |
+| okroot-page | - | ci(ci): use engineering-standards v1.15.6 |
+| okroot-page | - | ci(ci): use engineering-standards v1.15.6 |
+| okroot-page | - | ci(ci): use engineering-standards v1.15.6 |
+| okroot-page | - | ci(ci): use engineering-standards v1.15.6 |
+| okroot-page | - | ci(ci): use engineering-standards v1.15.6 |
+| okroot-page | - | 1 actualizaciones de dependencias |
+| agents | - | chore(release): v6.1.2 |
+| agents | - | fix(ci): show why a claude review failed before starting |
+| agents | - | chore(release): v6.1.1 |
+| agents | - | fix(ci): review same-repo pull requests opened by agent apps |
+| agents | - | chore(release): v6.1.0 |
+| agents | - | feat(ci): read product docs from a folder of the same repo |
+| agents | - | chore(release): v6.0.0 |
+| agents | - | fix(ci)!: push dev agent changes as the luminaw-agents app |
+| agents | - | ci(ci): use engineering-standards v1.15.8 |
+| agents | - | ci(ci): use engineering-standards v1.15.8 |
+| agents | - | ci(ci): use engineering-standards v1.15.8 |
+| agents | - | ci(ci): use engineering-standards v1.15.8 |
+| agents | - | ci(ci): use engineering-standards v1.15.8 |
+| agents | - | ci(ci): use engineering-standards v1.15.8 |
+| agents | - | docs(docs): move the roadmap to docs/roadmap.md |
+| agents | - | ci(ci): use engineering-standards v1.15.7 |
+| agents | - | ci(ci): use engineering-standards v1.15.7 |
+| agents | - | ci(ci): use engineering-standards v1.15.7 |
+| agents | - | ci(ci): use engineering-standards v1.15.7 |
+| agents | - | ci(ci): use engineering-standards v1.15.7 |
+| agents | - | ci(ci): use engineering-standards v1.15.7 |
+| agents | - | chore(release): v5.0.7 |
+| agents | - | fix(ci): add the commitlint config the standards checks need |
+| agents | - | fix(ci): let the claude review run after an automerge branch update |
+| agents | - | ci(ci): use engineering-standards v1.15.6 |
+| agents | - | ci(ci): use engineering-standards v1.15.6 |
+| agents | - | ci(ci): use engineering-standards v1.15.6 |
+| agents | - | ci(ci): use engineering-standards v1.15.6 |
+| agents | - | ci(ci): use engineering-standards v1.15.6 |
+| agents | - | ci(ci): use engineering-standards v1.15.6 |
+| agents | - | ci(ci): use engineering-standards v1.15.6 |
+| agents | - | 2 actualizaciones de dependencias |
 
 ## 2026-12-08
 
