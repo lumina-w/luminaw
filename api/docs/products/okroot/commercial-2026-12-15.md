@@ -1,6 +1,6 @@
 # Commercial: OKroot
 
-Última actualización: 2026-12-06
+Última actualización: 2026-12-15
 
 Fuente: documentación existente en este repo (`product`, `context`, `roadmap`, `status`, `data-model`) más las decisiones de la fundadora del 2026-09-29 y del 2026-10-02 (ver `decisions`), marcadas como [DECISIÓN]. Lo no documentado va como [PENDIENTE]. Lo que puede leerse como consejo médico, diagnóstico, tratamiento o garantía de seguridad va como [REQUIERE_REVISIÓN]. Reglas de voz en `brand`.
 
@@ -133,6 +133,8 @@ Métricas de precisión del modelo del escáner: [PENDIENTE].
 | Prueba de 7 días | No hay | Retirada de la landing |
 | Ahorro anual 38 % | Se mantiene, depende del precio anual | Plan anual inexistente en back y app |
 
+Sincronizado 2026-12-15: el catálogo de producto del back (`seed_catalog`) ya publica el plan Free con el límite de 30 escaneos al mes y deja el plan Pro en borrador sin precio hasta que el dueño decida (`api/apps/catalog/management/commands/seed_catalog.py`); no contradice lo decidido, pero el precio Pro sigue sin implementarse.
+
 Regla mientras dure el bloqueo (hasta que el producto cobre lo decidido): no publicar montos, cuotas, "plan gratuito de X escaneos", "prueba gratis", "38 %" ni comparaciones de precio. Se puede decir "early access" sin detallar el modelo.
 
 ## Claims [REQUIERE_REVISIÓN]
@@ -155,4 +157,4 @@ Regla mientras dure el bloqueo (hasta que el producto cobre lo decidido): no pub
 16. Educación general no médica: cada pieza requiere revisión de que no sea consejo.
 17. Regla "sin claims médicos" vigente sin definición: falta criterio de qué cuenta como claim médico.
 
-*Sincronizado: 2026-12-06 | Commits revisados: okroot-back bebc428, okroot-front d8e6a7d, okroot-page 1027c04*
+*Sincronizado: 2026-12-15 | Commits revisados: okroot-back e6e8ef1, okroot-front daf3dd2, okroot-page 59a7255*
