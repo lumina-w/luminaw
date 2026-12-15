@@ -65,7 +65,7 @@ The container runs as the unprivileged `app` user (uid 10001). Every response ca
 
 After the first healthy deployment, create the administrator on the VPS: `docker exec -it luminaw-os-production-web-1 python manage.py createsuperuser`.
 
-Open `http://luminaw-os-back.localhost:8001/login/`, sign in with the administrator account, then open:
+Open `http://api.os.localhost:8001/login/`, sign in with the administrator account, then open:
 
 - Home: `/`
 - TerraCore detail: `/terracore/`

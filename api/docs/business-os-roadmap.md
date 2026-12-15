@@ -12,7 +12,7 @@ The [Omnichannel business operations roadmap](/api/docs/omnichannel-business-roa
 2. Modules work without AI. Agents use module capabilities only through controlled tools with explicit contracts and permissions.
 3. Lúmina OS consumes external platforms (GitHub, Vercel, Cloudflare, Hostinger, payment providers); it never replicates them. State is read through provider APIs by scheduled jobs with read-only credentials. MCP servers are agent tools for actions, scoped and gated by approval.
 4. Credentials live only in deployment environment variables or the password manager. Lúmina OS stores references (name, owner, scope, rotation date), never values.
-5. Modular monolith with independent workers: one Django backend, a PostgreSQL-backed job queue, and the React front (`luminaw-os-front`) as the single UI. The server-rendered `os_ui` panel is frozen; Django admin stays for staff.
+5. Modular monolith with independent workers: one Django backend, a PostgreSQL-backed job queue, and the React front (`web/`) as the single UI. The server-rendered `os_ui` panel is frozen; Django admin stays for staff.
 6. Production deploys, data deletion, credentials, money movements and contractual commitments always need a specific human approval, whatever the agent's autonomy level.
 
 ## Target modules
