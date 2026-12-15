@@ -11,22 +11,49 @@ short and never decorative.
 ## When to use which
 
 - Pick the duration by what moves: feedback on a control is `fast`, a surface entering is
-  `slow`.
+  `slow`, a whole page changing is `page`. `spin` and `pulse` are the loops of loaders only.
 - Pick the easing by direction: `enter` for what arrives, `exit` for what leaves, `standard`
   for what moves within the screen.
 - Animate `opacity` and `transform`; avoid animating layout.
 
-## Reduced motion
+## Tokens
 
-When the person asks for reduced motion (`prefers-reduced-motion: reduce`), every duration
-becomes `0ms`: movement is removed, not slowed. A component that uses the duration tokens
-gets this for free; one that needs movement to stay understandable (a spinner) shows a static
-alternative.
-
-## Durations
+### Durations
 
 <TokenTable group="motion.duration" />
 
-## Easings
+### Easings
 
 <TokenTable group="motion.easing" />
+
+## Modes and preferences
+
+- **Reduced motion** (`prefers-reduced-motion: reduce`) sets every duration to `0ms`, the loops
+  included: movement is removed, not slowed. A component that uses the duration tokens gets
+  this for free; one that needs movement to stay understandable (a spinner) shows a static
+  alternative.
+- **Dark mode** and **forced colours** do not change motion.
+
+## Accessibility
+
+- **2.3.3 Animation from Interactions:** the reduced-motion rule above, checked by "remove
+  movement under prefers-reduced-motion instead of slowing it" in `tests/tokens.test.ts`.
+- **2.2.2 Pause, Stop, Hide:** only loaders loop (`spin`, `pulse`), and they stop when the work
+  ends or when the person asks for reduced motion. Nothing else moves on its own.
+- **2.3.1 Three Flashes or Below Threshold:** no token or component flashes; a change of state
+  fades or slides once. Reviewed per component.
+
+## In code
+
+- CSS: `transition: opacity var(--w-duration-fast) var(--w-easing-standard)`.
+- Tailwind: the easings are `ease-enter`, `ease-exit` and `ease-standard`; durations have no
+  utility, so read the custom property.
+- Never a literal such as `300ms` or `ease-in-out`: it ignores reduced motion.
+
+## Do and don't
+
+| Do                                           | Don't                                       |
+| -------------------------------------------- | ------------------------------------------- |
+| Fade a dialog in with `slow` and `enter`     | Write `transition: all 0.3s`                |
+| Show a static state when movement is removed | Keep a spinner turning under reduced motion |
+| Move what changed, once                      | Animate to draw attention or decorate       |

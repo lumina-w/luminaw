@@ -14,20 +14,53 @@ is a fixed list of layers.
 - `shadow-overlay` is for what opens over the page: dialogs, menus, popovers, toasts.
 - `shadow-floating` is for the floating button.
 - `shadow-featured` is not depth: it draws the accent bar of a featured card.
-- Under forced colours shadows disappear, so anything that floats also has a border.
+- A component takes the layer of its kind (`header`, `overlay`, `modal`, `toast`) and never a
+  number of its own.
 
-## Shadows
+## Tokens
+
+### Shadows
 
 <TokenTable group="shadow" preview="shadow" />
 
-## Layers
-
-A component takes the layer of its kind and never a number of its own.
+### Layers
 
 <TokenTable group="z-index" />
 
-## Blur and opacity
+### Blur and opacity
 
 <TokenTable group="blur" />
 
 <TokenTable group="opacity" />
+
+## Modes and preferences
+
+- **Dark mode** keeps the same shadows and layers; the border that separates a surface takes
+  the colour of its mode.
+- **Forced colours** remove shadows, so anything that floats also has a border, and stays
+  apart from the page without depth.
+- **Reduced motion** does not change elevation; what animates the entrance of an overlay
+  follows the motion tokens.
+
+## Accessibility
+
+- **2.4.11 Focus Not Obscured (Minimum):** the fixed header sits on its own layer, and the page
+  scrolls with `layout-scroll-padding` (88px) at the top, so an element reached by keyboard is
+  never hidden under it. A dialog takes the `modal` layer, above everything except toasts.
+- **1.4.11 Non-text Contrast:** a floating surface keeps a border that reaches 3:1 when shadows
+  are removed under forced colours. `pnpm run test:visual` screenshots every atom in forced
+  colours; an overlay is reviewed with its component.
+
+## In code
+
+- CSS: `var(--w-shadow-overlay)`, `var(--w-z-index-modal)`.
+- Tailwind: `shadow-overlay`, `shadow-featured`. Layers have no utility: read the custom
+  property.
+
+## Do and don't
+
+| Do                                            | Don't                                  |
+| --------------------------------------------- | -------------------------------------- |
+| Separate a card from the page with its border | Give a card a shadow to lift it        |
+| Put a dialog on the `modal` layer             | Set `z-index: 9999` to win a stack     |
+| Keep a border on a menu that floats           | Rely on the shadow alone to outline it |

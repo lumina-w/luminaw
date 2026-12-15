@@ -8,10 +8,8 @@ import { nonTextPairs, textPairs } from '@/tokens/contrast';
 
 Colour comes in two tiers. The **palette** holds the raw colours and is never used directly.
 The **roles** say what a colour is for (`text-primary`, `bg-surface`, `action-primary`) and
-are the only colours a component or a product reads: `var(--w-color-<role>)` in CSS, or the
-Tailwind utility of the role (`bg-canvas`, `text-fg`, `border-border`).
-
-One palette serves every product; there is no per-brand colour layer.
+are the only colours a component or a product reads. One palette serves every product; there
+is no per-brand colour layer.
 
 ## When to use which
 
@@ -23,24 +21,17 @@ One palette serves every product; there is no per-brand colour layer.
 - `action-primary` fills what the person should do next. One per view.
 - `status-*` colours always travel with a word or an icon, never alone.
 
-## Modes
+## Tokens
 
-Light and dark change the roles only; the palette stays the same. The page mode comes from
-`.dark` or `data-theme="dark"` (`data-theme="system"` follows the operating system). A block
-that keeps one mode inside a page of the other (a dark footer, a CTA band) sets
-`data-surface="dark"` or `data-surface="light"`, which remaps every role inside it. Each
-mode also sets `color-scheme`, so native controls and scrollbars follow.
-
-## Roles
+### Roles
 
 Each role is painted on the canvas of its mode, with the palette step or the value behind it.
 
 <ColorRoles />
 
-## Contrast
+### Contrast pairs
 
-Every pair below is checked by a test in both modes, so a value that breaks a pair cannot be
-merged. Text pairs reach WCAG 2.2 AA for normal text.
+Text pairs reach the 4.5:1 of WCAG 2.2 AA for normal text.
 
 <ContrastPairs minimum={4.5} pairs={textPairs} />
 
@@ -48,6 +39,45 @@ Shapes, chart series and the focus ring reach the 3:1 of non-text contrast.
 
 <ContrastPairs minimum={3} pairs={nonTextPairs} />
 
-## Palette
+### Palette
 
 <Palette />
+
+## Modes and preferences
+
+- **Dark mode** changes the roles only; the palette stays the same. The page mode comes from
+  `.dark` or `data-theme="dark"` (`data-theme="system"` follows the operating system). A block
+  that keeps one mode inside a page of the other (a dark footer, a CTA band) sets
+  `data-surface="dark"` or `data-surface="light"`, which remaps every role inside it. Each
+  mode also sets `color-scheme`, so native controls and scrollbars follow.
+- **Forced colours** replace the roles with system colours; a state that relied on a
+  background alone also gets a border or an outline, and the focus outline becomes
+  `Highlight`.
+- **Reduced motion** does not change colour.
+
+## Accessibility
+
+- **1.4.3 Contrast (Minimum):** every text pair above reaches 4.5:1 in light and dark.
+  Checked by the "WCAG 2.2 AA contrast" tests of `tests/tokens.test.ts`, so a value that breaks
+  a pair cannot be merged.
+- **1.4.11 Non-text Contrast:** borders that identify a control, chart series and the focus
+  ring reach 3:1 in both modes, checked by the same tests.
+- **1.4.1 Use of Color:** a `status-*` colour or a link never carries meaning alone; it travels
+  with a word, an icon or an underline. Reviewed per component, and every story runs axe in
+  both modes (`e2e/a11y.spec.ts`).
+
+## In code
+
+- CSS: `var(--w-color-<role>)`, for example `var(--w-color-text-secondary)`.
+- Tailwind: the utility of the role, for example `bg-canvas`, `text-fg`, `border-border`.
+- Never a palette step or a hex code: `tests/tokens.test.ts` fails when a component reads a
+  primitive.
+
+## Do and don't
+
+| Do                                           | Don't                                            |
+| -------------------------------------------- | ------------------------------------------------ |
+| Use `text-link` for text that can be clicked | Use `accent` for body text                       |
+| Show an error with its icon and its message  | Mark an invalid field with a red border alone    |
+| Keep one `action-primary` per view           | Fill every button with `action-primary`          |
+| Ask for a new role when none fits            | Read `palette.blue.600` in a component or a page |
