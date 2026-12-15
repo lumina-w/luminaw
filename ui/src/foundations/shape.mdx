@@ -18,19 +18,50 @@ separate one surface from the next.
   of the whole system is a change to a few tokens.
 - `width-thin` draws every edge. `width-thick` marks what is active or selected, together
   with another cue. `width-bar` is the accent bar of a quote or a notice.
+- The keyboard focus outline is the same on every interactive element: never restyle it in a
+  component.
 
-## Radius
+## Tokens
+
+### Radius
 
 <TokenTable group="radius" preview="radius" />
 
-## Border
+### Border
 
 <TokenTable group="border" preview="border" />
 
-## Focus outline
-
-The keyboard focus outline is the same on every interactive element. Its colour is the
-`focus-ring` role, which reaches 3:1 on every background; under forced colours it uses the
-system highlight colour.
+### Focus outline
 
 <TokenTable group="focus" />
+
+## Modes and preferences
+
+- **Dark mode** keeps every shape; borders and the focus outline take the colour roles of the
+  mode.
+- **Forced colours** keep borders and paint the focus outline in the system `Highlight`
+  colour.
+- **Reduced motion** does not change shape.
+
+## Accessibility
+
+- **2.4.7 Focus Visible:** every element that takes keyboard focus shows the outline of
+  `focus-ring-width` and `focus-ring-offset` in the `focus-ring` colour, set once for
+  `:focus-visible`. Under forced colours it stays visible, checked by "keep the focus outline in
+  system colours under forced-colors" in `tests/tokens.test.ts`.
+- **1.4.11 Non-text Contrast:** the `focus-ring` colour and the borders that identify a control
+  reach 3:1 on every background of both modes, checked by the non-text contrast tests.
+
+## In code
+
+- CSS: `var(--w-radius-control)`, `var(--w-border-width-thin)`, the focus outline comes from
+  the stylesheet and needs nothing.
+- Tailwind: `rounded-control`, `rounded-surface`.
+
+## Do and don't
+
+| Do                                                    | Don't                                        |
+| ----------------------------------------------------- | -------------------------------------------- |
+| Give a button `radius-control`                        | Round a card to make it feel friendly        |
+| Mark the selected tab with `width-thick` and a colour | Show selection with a thicker border alone   |
+| Keep the shared focus outline                         | Remove `outline` or replace it with a shadow |

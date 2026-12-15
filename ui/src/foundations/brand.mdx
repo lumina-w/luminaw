@@ -14,9 +14,38 @@ mark.
 - `wavival` is the mark of wavival.dev.
 - `lumina-w` is the mark of the Lúmina W page, Blog W and Lúmina W OS.
 - In an interface, show the mark through the `Logo` molecule, which pairs it with the name.
-- Keep clear space around the mark of at least half its height, and never place it on a
-  background where it loses contrast.
+- Keep clear space around the mark of at least half its height.
 
-## Files
+## Tokens
+
+The brand has no tokens of its own: its colours are the roles of Colors and its type is the
+typefaces of Typography. These are the files each brand publishes.
 
 <BrandAssets />
+
+## Modes and preferences
+
+The marks are raster files (`logo.webp` and the app icons) with one version for every mode:
+dark mode, forced colours and reduced motion do not change them. That is why a mark only goes
+on a background where it keeps its contrast (below).
+
+## Accessibility
+
+- **1.1.1 Non-text Content:** in `Logo` the mark is decorative (`alt=""`) because the name next
+  to it is the accessible name. A mark shown alone needs `alt` with the brand name.
+- **1.4.11 Non-text Contrast:** place the mark only on a background where it keeps 3:1; never
+  on a photo or a colour it was not drawn for.
+
+## In code
+
+- `import { Logo } from '@luminaw/ui'` for the mark with its name.
+- `@luminaw/ui/brands/<brand>/<file>` for a file in a page head, an email or a social card.
+
+## Do and don't
+
+| Do                                        | Don't                                     |
+| ----------------------------------------- | ----------------------------------------- |
+| Link the published file                   | Redraw, recolour or stretch a mark        |
+| Use `Logo` so the name travels with it    | Show the mark alone without `alt`         |
+| Leave half its height of clear space      | Crowd the mark against text or an edge    |
+| Put it on the canvas or surface of a mode | Put it on a photo where it loses contrast |
