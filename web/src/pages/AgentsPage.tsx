@@ -214,8 +214,8 @@ export function AgentsPage() {
         className="m-auto"
         open={editing !== null}
         title={
-          <Text as="span" variant="heading-sm">
-            {`${g.editSpec}: ${editing?.name ?? ''}`}
+          <Text asChild variant="heading-sm">
+            <span>{`${g.editSpec}: ${editing?.name ?? ''}`}</span>
           </Text>
         }
         onClose={() => setEditing(null)}
@@ -247,8 +247,8 @@ export function AgentsPage() {
         className="m-auto"
         open={showForm}
         title={
-          <Text as="span" variant="heading-sm">
-            {g.add}
+          <Text asChild variant="heading-sm">
+            <span>{g.add}</span>
           </Text>
         }
         onClose={() => setShowForm(false)}
@@ -302,8 +302,8 @@ export function AgentsPage() {
         className="m-auto"
         open={tokenFor !== null}
         title={
-          <Text as="span" variant="heading-sm">
-            {g.issueTitle.replace('{name}', tokenFor?.name ?? '')}
+          <Text asChild variant="heading-sm">
+            <span>{g.issueTitle.replace('{name}', tokenFor?.name ?? '')}</span>
           </Text>
         }
         onClose={() => setTokenFor(null)}
@@ -344,8 +344,8 @@ export function AgentsPage() {
         className="m-auto"
         open={issued !== null}
         title={
-          <Text as="span" variant="heading-sm">
-            {g.tokenTitle}
+          <Text asChild variant="heading-sm">
+            <span>{g.tokenTitle}</span>
           </Text>
         }
         onClose={() => setIssued(null)}
@@ -440,7 +440,7 @@ export function AgentsPage() {
                           ) : (
                             <Button
                               type="button"
-                              size="compact"
+                              size="sm"
                               variant="ghost"
                               icon="x"
                               aria-label={`${g.revoke} ${token.label}`}
@@ -467,7 +467,7 @@ export function AgentsPage() {
               <div className="flex flex-wrap gap-(--w-space-2)">
                 <Button
                   type="button"
-                  size="compact"
+                  size="sm"
                   variant="secondary"
                   icon="pencil-simple"
                   onClick={() => {
@@ -481,7 +481,7 @@ export function AgentsPage() {
                 </Button>
                 <Button
                   type="button"
-                  size="compact"
+                  size="sm"
                   variant="secondary"
                   icon={agent.paused ? 'arrow-right' : 'clock'}
                   onClick={() =>
@@ -493,7 +493,7 @@ export function AgentsPage() {
                 </Button>
                 <Button
                   type="button"
-                  size="compact"
+                  size="sm"
                   variant="secondary"
                   icon="plus"
                   onClick={() => {

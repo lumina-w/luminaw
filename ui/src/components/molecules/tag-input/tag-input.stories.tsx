@@ -6,6 +6,7 @@ import { Modes } from '@/components/story-kit';
 
 const meta = {
   title: 'Molecules/TagInput',
+  tags: ['experimental'],
   component: TagInput,
   args: { value: [], onValueChange: () => {}, removeLabel: (tag: string) => `Quitar ${tag}` },
 } satisfies Meta<typeof TagInput>;

@@ -4,9 +4,11 @@ import { Text } from '@/components/atoms/text/text';
 import { Modes } from '@/components/story-kit';
 import { FaqSection } from '@/components/organisms/faq-section/faq-section';
 
-const meta = { title: 'Organisms/FaqSection', component: FaqSection } satisfies Meta<
-  typeof FaqSection
->;
+const meta = {
+  title: 'Organisms/FaqSection',
+  tags: ['experimental'],
+  component: FaqSection,
+} satisfies Meta<typeof FaqSection>;
 export default meta;
 type Story = StoryObj;
 
@@ -32,7 +34,7 @@ export const Default: Story = {
           { id: '3', question: '¿Facturas en pesos?', answer: 'Sí, en COP o USD.' },
         ]}
         aside={
-          <div style={{ display: 'grid', gap: 'var(--w-space-3)', justifyItems: 'start' }}>
+          <div style={{ display: 'grid', gap: 'var(--w-gap-md)', justifyItems: 'start' }}>
             <Text variant="heading-sm">¿Otra pregunta?</Text>
             <Button variant="secondary" icon="envelope" href="#contact">
               Escribirnos

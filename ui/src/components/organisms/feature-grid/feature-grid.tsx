@@ -80,8 +80,8 @@ export function FeatureGrid({
               )}
             </Heading>
             {item.description != null ? (
-              <Text as="div" tone="secondary">
-                {item.description}
+              <Text asChild tone="secondary">
+                <div>{item.description}</div>
               </Text>
             ) : undefined}
             {item.points != null && item.points.length > 0 ? (
@@ -89,8 +89,8 @@ export function FeatureGrid({
                 {item.points.map((point, position) => (
                   <li key={position} className="w-check-list__item">
                     <Icon name="check" size="sm" className="w-check-list__icon" />
-                    <Text as="span" variant="body-sm">
-                      {point}
+                    <Text asChild variant="body-sm">
+                      <span>{point}</span>
                     </Text>
                   </li>
                 ))}

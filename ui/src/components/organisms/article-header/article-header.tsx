@@ -49,8 +49,8 @@ export function ArticleHeader({
         {title}
       </Heading>
       {description != null ? (
-        <Text as="div" variant="lead" tone="secondary">
-          {description}
+        <Text asChild variant="lead" tone="secondary">
+          <div>{description}</div>
         </Text>
       ) : undefined}
       {hasRow ? (

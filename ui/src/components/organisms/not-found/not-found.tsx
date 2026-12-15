@@ -25,14 +25,14 @@ export function NotFound({
   return (
     <main className={cn('w-not-found', `w-not-found--${variant}`, className)}>
       <div className="w-not-found__brand w-not-found__brand--prominent">{brand}</div>
-      <Text as="p" variant="heading-sm" className="w-not-found__code">
-        404
+      <Text asChild variant="heading-sm" className="w-not-found__code">
+        <p>404</p>
       </Text>
       <Heading level={1} variant="display-md">
         {title}
       </Heading>
-      <Text as="p" variant="body-lg">
-        {description}
+      <Text asChild variant="body-lg">
+        <p>{description}</p>
       </Text>
       <Button href={homeHref} variant="primary" icon="arrow-left">
         {homeLabel}

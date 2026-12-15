@@ -13,6 +13,10 @@
     "src/**/*.stories.tsx",
     "src/**/*.stories.ts",
     "src/components/story-kit.tsx",
+    "src/foundations",
+    "src/tokens/catalog.ts",
+    "src/tokens/contrast.ts",
+    "src/tokens/usage.ts",
     "src/**/*.test.tsx",
     "src/**/*.test.ts"
   ]

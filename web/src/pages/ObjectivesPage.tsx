@@ -138,8 +138,8 @@ export function ObjectivesPage() {
         className="m-auto"
         open={showForm}
         title={
-          <Text as="span" variant="heading-sm">
-            {w.newObjective}
+          <Text asChild variant="heading-sm">
+            <span>{w.newObjective}</span>
           </Text>
         }
         onClose={() => setShowForm(false)}
@@ -265,7 +265,7 @@ export function ObjectivesPage() {
                 )}
                 <Button
                   type="button"
-                  size="compact"
+                  size="sm"
                   variant="secondary"
                   icon="list-bullets"
                   onClick={() => setSelected(objective)}

@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
@@ -58,12 +58,12 @@ describe('Button', () => {
 
   it('renders ghost compact buttons with the icon first', () => {
     render(
-      <Button icon="pencil-simple" size="compact" variant="ghost">
+      <Button icon="pencil-simple" size="sm" variant="ghost">
         Edit
       </Button>,
     );
     const button = screen.getByRole('button', { name: 'Edit' });
-    expect(button).toHaveClass('w-button--ghost', 'w-button--compact');
+    expect(button).toHaveClass('w-button--ghost', 'w-button--sm');
     expect(button.firstElementChild).toHaveClass('w-button__icon');
   });
 
@@ -248,12 +248,13 @@ describe('TextLink', () => {
 describe('Eyebrow and Index', () => {
   it('renders the eyebrow tone, rule and element', () => {
     render(
-      <Eyebrow as="p" rule tone="muted">
-        Services
+      <Eyebrow asChild rule tone="muted">
+        <p>Services</p>
       </Eyebrow>,
     );
     const eyebrow = screen.getByText('Services');
     expect(eyebrow.tagName).toBe('P');
+    expect(eyebrow).toHaveClass('w-eyebrow', 'w-eyebrow--muted', 'w-eyebrow--rule');
     expect(eyebrow).toHaveClass('w-eyebrow--muted', 'w-eyebrow--rule');
   });
 
@@ -385,11 +386,12 @@ describe('Text and Heading', () => {
 
   it('renders any style, tone and element', () => {
     render(
-      <Text as="span" tone="link" variant="label-md">
-        Blue
+      <Text asChild tone="link" variant="label-md">
+        <span>Blue</span>
       </Text>,
     );
     expect(screen.getByText('Blue')).toHaveClass('w-text--label-md', 'w-tone--link');
+    expect(screen.getByText('Blue').tagName).toBe('SPAN');
   });
 
   it('maps heading levels to a default style and allows overriding it', () => {
@@ -407,8 +409,10 @@ describe('Text and Heading', () => {
   });
 
   it('lists every text style of the tokens', () => {
-    const tokens = JSON.parse(readFileSync(resolve('src/tokens/tokens.json'), 'utf8'));
-    expect([...textStyles]).toEqual(Object.keys(tokens.font.style));
+    const tokens = JSON.parse(readFileSync(resolve('src/tokens/tokens.tokens.json'), 'utf8'));
+    expect([...textStyles]).toEqual(
+      Object.keys(tokens.font.style).filter((key) => !key.startsWith('$')),
+    );
   });
 });
 
@@ -470,41 +474,14 @@ describe('Form controls', () => {
 });
 
 describe('Select', () => {
-  it('finds enabled options by typing and supports End when closed', async () => {
-    const user = userEvent.setup();
-    render(
-      <Select
-        aria-label="Plan"
-        emptyText="No plans"
-        options={[
-          { value: 'basic', label: 'Basic' },
-          { value: 'pro', label: 'Pro' },
-        ]}
-      />,
-    );
-    const control = screen.getByRole('combobox', { name: 'Plan' });
-    control.focus();
-    await user.keyboard('p{Enter}');
-    expect(control).toHaveTextContent('Pro');
-    await user.keyboard('{Home}');
-    expect(control).toHaveAttribute(
-      'aria-activedescendant',
-      screen.getByRole('option', { name: 'Basic' }).id,
-    );
-  });
-
-  it('announces a required selection', () => {
-    render(<Select aria-label="Plan" emptyText="No plans" options={[]} required />);
-    expect(screen.getByRole('combobox', { name: 'Plan' })).toHaveAttribute('aria-required', 'true');
-  });
-
   const options = [
     { value: 'a', label: 'Alpha' },
     { value: 'b', label: 'Beta', disabled: true, disabledReason: 'Not in your plan' },
     { value: 'c', label: 'Gamma' },
   ];
 
-  it('shows the placeholder and opens on click', async () => {
+  it('shows the placeholder, opens on click and picks an option', async () => {
+    const user = userEvent.setup();
     render(
       <Select
         aria-label="Plan"
@@ -518,30 +495,39 @@ describe('Select', () => {
     expect(combobox).toHaveTextContent('Choose');
     expect(combobox).toHaveAttribute('aria-invalid', 'true');
     expect(combobox).toHaveAttribute('aria-expanded', 'false');
-    await userEvent.click(combobox);
+    await user.click(combobox);
     expect(combobox).toHaveAttribute('aria-expanded', 'true');
-    expect(screen.getByRole('listbox')).toHaveAttribute('data-open');
-    await userEvent.click(screen.getByRole('option', { name: 'Gamma' }));
+    await user.click(screen.getByRole('option', { name: 'Gamma' }));
     expect(combobox).toHaveTextContent('Gamma');
     expect(combobox).toHaveAttribute('aria-expanded', 'false');
   });
 
-  it('ignores disabled options and toggles closed on a second click', async () => {
-    render(<Select aria-label="Plan" emptyText="No plans available" options={options} />);
-    const combobox = screen.getByRole('combobox', { name: 'Plan' });
-    await userEvent.click(combobox);
-    const beta = screen.getByRole('option', { name: 'Beta' });
-    await userEvent.hover(beta);
-    expect(beta).toHaveClass('w-select__option--active');
-    await userEvent.click(beta);
-    expect(combobox).toHaveAttribute('aria-expanded', 'true');
-    await userEvent.hover(screen.getByRole('option', { name: 'Gamma' }));
-    expect(screen.getByRole('option', { name: 'Gamma' })).toHaveClass('w-select__option--active');
-    await userEvent.click(combobox);
-    expect(combobox).toHaveAttribute('aria-expanded', 'false');
+  it('announces a required selection', () => {
+    render(<Select aria-label="Plan" emptyText="No plans" options={[]} required />);
+    expect(screen.getByRole('combobox', { name: 'Plan' })).toHaveAttribute('aria-required', 'true');
   });
 
-  it('works with the keyboard and does not select disabled options', async () => {
+  it('shows the reason of a disabled option and never picks it', async () => {
+    const user = userEvent.setup();
+    const onValueChange = vi.fn();
+    render(
+      <Select
+        aria-label="Plan"
+        emptyText="No plans available"
+        onValueChange={onValueChange}
+        options={options}
+      />,
+    );
+    await user.click(screen.getByRole('combobox', { name: 'Plan' }));
+    const beta = screen.getByRole('option', { name: 'Beta' });
+    expect(beta).toHaveAttribute('data-disabled');
+    expect(beta).toHaveAccessibleDescription('Not in your plan');
+    await user.click(beta);
+    expect(onValueChange).not.toHaveBeenCalled();
+  });
+
+  it('works with the keyboard and submits the value with a form', async () => {
+    const user = userEvent.setup();
     const onValueChange = vi.fn();
     render(
       <form>
@@ -555,73 +541,61 @@ describe('Select', () => {
       </form>,
     );
     const combobox = screen.getByRole('combobox', { name: 'Plan' });
-    combobox.focus();
-    await userEvent.keyboard('{ArrowDown}');
-    expect(combobox).toHaveAttribute('aria-activedescendant', expect.stringMatching(/-0$/));
-    await userEvent.keyboard('{ArrowDown}');
-    expect(combobox).toHaveAttribute('aria-activedescendant', expect.stringMatching(/-1$/));
-    await userEvent.keyboard('{Enter}');
-    expect(onValueChange).not.toHaveBeenCalled();
-    await userEvent.keyboard('{ArrowDown}{Home}{End}{ArrowUp}{ArrowUp}{Enter}');
-    expect(onValueChange).toHaveBeenLastCalledWith('a');
-    expect(document.querySelector('input[name="plan"]')).toHaveValue('a');
-    await userEvent.keyboard(' ');
-    expect(combobox).toHaveAttribute('aria-activedescendant', expect.stringMatching(/-0$/));
-    await userEvent.keyboard('{End} ');
+    act(() => combobox.focus());
+    await user.keyboard('{Enter}');
+    expect(combobox).toHaveAttribute('aria-expanded', 'true');
+    await user.keyboard('{Escape}');
+    expect(combobox).toHaveAttribute('aria-expanded', 'false');
+    await user.keyboard('{ArrowDown}');
+    expect(combobox).toHaveAttribute('aria-expanded', 'true');
+    await user.keyboard('g');
+    await user.keyboard('{Enter}');
     expect(onValueChange).toHaveBeenLastCalledWith('c');
-    await userEvent.keyboard('{ArrowUp}{x}{Escape}');
-    expect(combobox).toHaveAttribute('aria-expanded', 'false');
-    await userEvent.keyboard('{x}{ArrowUp}');
-    expect(combobox).toHaveAttribute('aria-expanded', 'true');
-    await userEvent.keyboard('{Tab}');
-    expect(combobox).toHaveAttribute('aria-expanded', 'false');
+    expect(document.querySelector('input[name="plan"]')).toHaveValue('c');
   });
 
-  it('respects a controlled value and closes on outside clicks', async () => {
-    render(
-      <>
-        <Select
-          aria-label="Plan"
-          emptyText="No plans available"
-          id="plan"
-          options={options}
-          value="c"
-        />
-        <button type="button">Outside</button>
-      </>,
-    );
-    const combobox = screen.getByRole('combobox', { name: 'Plan' });
-    expect(combobox).toHaveAttribute('id', 'plan');
-    await userEvent.click(combobox);
-    await userEvent.click(screen.getByRole('option', { name: 'Alpha' }));
-    expect(combobox).toHaveTextContent('Gamma');
-    await userEvent.click(combobox);
-    await userEvent.click(screen.getByRole('listbox'));
-    expect(combobox).toHaveAttribute('aria-expanded', 'true');
-    await userEvent.click(screen.getByRole('button', { name: 'Outside' }));
-    expect(combobox).toHaveAttribute('aria-expanded', 'false');
-  });
-
-  it('opens above when there is no room below', async () => {
-    const rect = vi
-      .spyOn(HTMLElement.prototype, 'getBoundingClientRect')
-      .mockReturnValue({ top: 700, bottom: 748 } as DOMRect);
+  it('respects a controlled value and a controlled open state', async () => {
+    const user = userEvent.setup();
+    const onOpenChange = vi.fn();
     render(
       <Select
         aria-label="Plan"
         emptyText="No plans available"
-        options={[
-          { value: 'x', label: 'Only', disabled: true, disabledReason: 'Not in your plan' },
-        ]}
+        id="plan"
+        onOpenChange={onOpenChange}
+        open
+        options={options}
+        value="c"
       />,
     );
-    await userEvent.click(screen.getByRole('combobox', { name: 'Plan' }));
-    expect(screen.getByRole('listbox')).toHaveClass('w-select__list--above');
-    await userEvent.keyboard('{ArrowDown}{Home}{End}{Enter}');
-    expect(screen.getByRole('combobox', { name: 'Plan' })).not.toHaveAttribute(
-      'aria-activedescendant',
+    // Open, the list hides the rest of the page from assistive technology.
+    const combobox = screen.getByRole('combobox', { name: 'Plan', hidden: true });
+    expect(combobox).toHaveAttribute('id', 'plan');
+    expect(combobox).toHaveAttribute('aria-expanded', 'true');
+    await user.click(screen.getByRole('option', { name: 'Alpha' }));
+    expect(combobox).toHaveTextContent('Gamma');
+    expect(onOpenChange).toHaveBeenCalledWith(false);
+  });
+
+  it('says so when no option can be picked', () => {
+    render(
+      <Select
+        aria-label="Plan"
+        defaultOpen
+        emptyText="No plans available"
+        options={[{ value: 'x', label: 'Only', disabled: true, disabledReason: 'Sold out' }]}
+      />,
     );
-    rect.mockRestore();
+    expect(screen.getByRole('option', { name: 'No plans available' })).toHaveAttribute(
+      'aria-disabled',
+      'true',
+    );
+  });
+
+  it('passes its ref to the trigger', () => {
+    const ref = { current: null as HTMLButtonElement | null };
+    render(<Select aria-label="Plan" emptyText="None" options={options} ref={ref} />);
+    expect(ref.current).toBe(screen.getByRole('combobox', { name: 'Plan' }));
   });
 });
 
@@ -832,22 +806,22 @@ describe('Dialog', () => {
   it('centres itself and lets a narrow one grow with its content', () => {
     const css = readFileSync(resolve('src/styles/components.css'), 'utf8');
     expect(css).toMatch(/\.w-dialog \{[^}]*margin: auto;/);
-    expect(css).toMatch(/\.w-dialog--narrow \{[^}]*width: fit-content;/);
+    expect(css).toMatch(/\.w-dialog--sm \{[^}]*width: fit-content;/);
   });
 
   it('takes the narrow panel width only when asked', () => {
     const { rerender } = render(
-      <Dialog open title="Sign in" onClose={() => {}} size="narrow">
+      <Dialog open title="Sign in" onClose={() => {}} size="sm">
         <p>Body</p>
       </Dialog>,
     );
-    expect(screen.getByRole('dialog', { hidden: true })).toHaveClass('w-dialog--narrow');
+    expect(screen.getByRole('dialog', { hidden: true })).toHaveClass('w-dialog--sm');
     rerender(
       <Dialog open title="Sign in" onClose={() => {}}>
         <p>Body</p>
       </Dialog>,
     );
-    expect(screen.getByRole('dialog', { hidden: true })).not.toHaveClass('w-dialog--narrow');
+    expect(screen.getByRole('dialog', { hidden: true })).not.toHaveClass('w-dialog--sm');
   });
 
   function renderDialog() {

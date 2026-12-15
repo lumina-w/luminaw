@@ -204,29 +204,31 @@ export function RolesMatrixPage() {
   return (
     <div className="grid gap-(--w-space-4) md:grid-cols-2 xl:grid-cols-4">
       {data.roles.map((row) => (
-        <Card key={row.role} as="section" className="grid content-start gap-(--w-space-3)">
-          <Heading level={2} variant="heading-xs">
-            {roles[row.role] ?? row.role}
-          </Heading>
-          <ul className="grid gap-(--w-space-2)">
-            {data.sections.map((section) => (
-              <li
-                key={section}
-                className="flex flex-wrap items-center justify-between gap-(--w-space-2)"
-              >
-                <Text variant="body-sm">{names[section] ?? section}</Text>
-                <Badge>
-                  {!row.sections.includes(section)
-                    ? t.rolesMatrix.none
-                    : row.writes_directly
-                      ? t.rolesMatrix.write
-                      : row.requestable.includes(section)
-                        ? t.rolesMatrix.request
-                        : t.rolesMatrix.read}
-                </Badge>
-              </li>
-            ))}
-          </ul>
+        <Card key={row.role} asChild className="grid content-start gap-(--w-space-3)">
+          <section>
+            <Heading level={2} variant="heading-xs">
+              {roles[row.role] ?? row.role}
+            </Heading>
+            <ul className="grid gap-(--w-space-2)">
+              {data.sections.map((section) => (
+                <li
+                  key={section}
+                  className="flex flex-wrap items-center justify-between gap-(--w-space-2)"
+                >
+                  <Text variant="body-sm">{names[section] ?? section}</Text>
+                  <Badge>
+                    {!row.sections.includes(section)
+                      ? t.rolesMatrix.none
+                      : row.writes_directly
+                        ? t.rolesMatrix.write
+                        : row.requestable.includes(section)
+                          ? t.rolesMatrix.request
+                          : t.rolesMatrix.read}
+                  </Badge>
+                </li>
+              ))}
+            </ul>
+          </section>
         </Card>
       ))}
     </div>

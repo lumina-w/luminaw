@@ -2,7 +2,11 @@ import type { Meta } from '@storybook/react-vite';
 import { Notice } from '@/components/molecules/notice/notice';
 import { Modes } from '@/components/story-kit';
 
-const meta = { title: 'Molecules/Notice', component: Notice } satisfies Meta;
+const meta = {
+  title: 'Molecules/Notice',
+  tags: ['experimental'],
+  component: Notice,
+} satisfies Meta;
 export default meta;
 export const Default = {
   render: () => (

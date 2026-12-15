@@ -10,6 +10,7 @@ leave this file and get their section in [components.md](/docs/components.md).
 
 - [Molecules](#molecules)
 - [Templates and sections](#templates-and-sections)
+- [Design system standard](#design-system-standard)
 - [Adoption](#adoption)
 
 <!-- tocstop -->
@@ -29,6 +30,71 @@ it adopts them.
 
 Stays in each product: Blog W `CoverArt` (its generative covers), the OS 3D office and the OS
 attention inbox, which compose w-ui pieces around product data.
+
+## Design system standard
+
+Adoption of sections 4 to 12 of the
+[React Design System Standard](https://github.com/lumina-w/engineering-standards/blob/main/docs/engineering-standard/react-design-system-standard.md)
+(amendment of 2026-12-13), foundations first, then one atomic layer at a time.
+
+Done:
+
+- The token source in the DTCG format with its tiers, generated `tokens.css`,
+  `typography.css`, `theme.css` and token types, and the token checks
+  ([tokens.md](/docs/tokens.md#source-format-and-tiers)).
+- The Foundations pages in Storybook (`src/foundations/*.mdx`: Colors, Typography, Spacing,
+  Shape, Elevation, Motion, Iconography, Brand), rendered from the token source and checked
+  with axe.
+
+- A status on every component (`experimental`), as a Storybook tag
+  ([components.md](/docs/components.md#status)).
+- Control borders at 3:1 (WCAG 1.4.11): `border-strong` moved to `slate-500` in light and
+  `slate-550` in dark, checked with the other contrast pairs.
+- `ui/Dockerfile` with the `deps`, `dev`, `build` and `runtime` stages, and Storybook in
+  Compose (`docker compose --env-file .env.local --profile ui up ui`).
+- A semantic spacing tier: `gap`, `inset` and `offset` roles over the primitive scale, and a
+  `size` token for each dimension that read it. No component reads `--w-space-*`.
+- `asChild` (`@radix-ui/react-slot`) instead of the `as` prop on `Text`, `Eyebrow`, `Bento`
+  and `Card`, with `web` moved to it.
+- `test:stories` (`@storybook/addon-vitest`) and `test:visual` (Playwright screenshots of
+  every story in light and dark), and the CI job running every gate inside the `dev` image.
+- Sizes named `sm`, `md` and `lg` everywhere: `Button` (`compact` is `sm`), `Dialog`
+  (`narrow` is `sm`), `Prose` (`compact` is `sm`) and `PageHeader` (`page` is `md`, `hero`
+  is `lg`).
+- Atoms: every atom takes `ref` and its native attributes, `Tooltip` and `Select` run on
+  Radix primitives (with `open`, `defaultOpen` and `onOpenChange`), and every atom state stays
+  visible in forced colours.
+- Radius, typeface and weight roles (`radius-round`, `radius-compact`, `radius-mark`,
+  `typeface-*`, `weight-*`): no component reads a primitive token, and the test allows none.
+
+Pending, in order:
+
+- `forced-colors: active` for molecules, organisms and templates: the focus outline and the
+  atoms are covered (`test:visual` screenshots every atom story in forced colours); each
+  other component whose state relies on a background or a shadow gets a border or outline
+  in system colours.
+- Component API conventions (section 5), the rest of each layer. An audit on 2026-12-14
+  counted 148 exported components:
+  - Native element contract (`ref`, native attributes, `className` on one root): done for
+    every atom (`tests/native-contract.test.tsx`); pending for 45 molecules, 44 organisms
+    and 9 templates.
+  - Radix primitives under the widgets with focus management: `Tooltip` and `Select` are on
+    them; `Dialog`, `DropdownMenu`, `DateInput`, `Tabs` and `ModuleSearch` are still
+    hand-built.
+  - Controlled and uncontrolled state (`value`, `defaultValue`, `onValueChange`; `open`,
+    `defaultOpen`, `onOpenChange`) on every component with state; `Dialog` takes `open` and
+    `onClose` only.
+  - Boolean props as adjectives: `showCaption` and `showValue` remain.
+  - Composed parts instead of props on components with more than three optional regions.
+- A story per variant, size and state (stories group them today), and SSR and interaction
+  tests per component: the criteria that move a component to `beta`.
+- A Docs page (MDX) for each component (section 6), and each component moved to `beta` and
+  then `stable` as it meets the criteria (section 7). The owner approved on 2026-12-14 that
+  the products keep using the components while they are `experimental`.
+- Deprecation rules in lint and docs (section 9).
+
+No Figma library exists, so section 10 does not apply yet; the token source is ready to be
+exported as Figma variables.
 
 ## Adoption
 

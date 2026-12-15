@@ -68,8 +68,8 @@ export function Newsletter({
             {labels.title}
           </Heading>
           {labels.description != null ? (
-            <Text as="div" tone="secondary">
-              {labels.description}
+            <Text asChild tone="secondary">
+              <div>{labels.description}</div>
             </Text>
           ) : undefined}
         </div>
