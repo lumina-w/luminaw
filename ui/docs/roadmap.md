@@ -48,6 +48,8 @@ Done:
   `templates/react-design-system/docs/foundation-docs.mdx` (Overview, When to use which,
   Tokens, Modes and preferences, Accessibility, In code, Do and don't) and names its WCAG 2.2
   criteria.
+- Font sizes reach CSS in `rem` (WCAG 1.4.4): the token source keeps `px` and the generator
+  writes `rem` at a 16px root, so text follows the browser font size, as in TerraCore's library.
 
 - A status on every component (`experimental`), as a Storybook tag
   ([components.md](/docs/components.md#status)).
@@ -72,9 +74,6 @@ Done:
 
 Pending, in order:
 
-- Font sizes in `rem` instead of `px` (WCAG 1.4.4): text grows with browser zoom today but
-  ignores a browser default font size other than 16px. TerraCore's library already emits them
-  in `rem`.
 - A test for WCAG 1.4.12 Text Spacing: today it is reviewed per component (Typography page).
 - `forced-colors: active` for molecules, organisms and templates: the focus outline and the
   atoms are covered (`test:visual` screenshots every atom story in forced colours); each
