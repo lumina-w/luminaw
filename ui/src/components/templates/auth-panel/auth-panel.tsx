@@ -33,19 +33,21 @@ export function AuthPanel({
 }: AuthPanelProps) {
   return (
     <Card
-      as="section"
+      asChild
       padding="spacious"
       className={cn('w-auth-panel', `w-auth-panel--${width}`, className)}
     >
-      {header && <div className="w-auth-panel__header">{header}</div>}
-      <div className="w-auth-panel__intro">
-        <Heading level={1} variant="heading-md">
-          {title}
-        </Heading>
-        {description && <Text tone="secondary">{description}</Text>}
-      </div>
-      {children}
-      {footer && <div className="w-auth-panel__footer">{footer}</div>}
+      <section>
+        {header && <div className="w-auth-panel__header">{header}</div>}
+        <div className="w-auth-panel__intro">
+          <Heading level={1} variant="heading-md">
+            {title}
+          </Heading>
+          {description && <Text tone="secondary">{description}</Text>}
+        </div>
+        {children}
+        {footer && <div className="w-auth-panel__footer">{footer}</div>}
+      </section>
     </Card>
   );
 }

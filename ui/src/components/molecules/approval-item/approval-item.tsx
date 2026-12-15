@@ -48,47 +48,49 @@ export function ApprovalItem({
   className,
 }: ApprovalItemProps) {
   return (
-    <Card as="article" className={cn('w-approval-item', className)}>
-      <div className="w-approval-item__head">
-        <Heading level={level} variant="heading-xs">
-          {title}
-        </Heading>
-        {status}
-      </div>
-      {requester && <div className="w-approval-item__requester">{requester}</div>}
-      {summary && <Text variant="body-sm">{summary}</Text>}
-      {meta && <div className="w-approval-item__meta">{meta}</div>}
-      {children}
-      {pending && (
-        <div className="w-approval-item__actions">
-          <Button
-            type="button"
-            variant="secondary"
-            tone="danger"
-            icon="x"
-            size="compact"
-            onClick={onReject}
-            loading={deciding === 'reject'}
-            loadingLabel={decidingLabel}
-            disabled={deciding === 'approve'}
-            disabledReason={decidingLabel ?? ''}
-          >
-            {rejectLabel}
-          </Button>
-          <Button
-            type="button"
-            icon="check"
-            size="compact"
-            onClick={onApprove}
-            loading={deciding === 'approve'}
-            loadingLabel={decidingLabel}
-            disabled={deciding === 'reject'}
-            disabledReason={decidingLabel ?? ''}
-          >
-            {approveLabel}
-          </Button>
+    <Card asChild className={cn('w-approval-item', className)}>
+      <article>
+        <div className="w-approval-item__head">
+          <Heading level={level} variant="heading-xs">
+            {title}
+          </Heading>
+          {status}
         </div>
-      )}
+        {requester && <div className="w-approval-item__requester">{requester}</div>}
+        {summary && <Text variant="body-sm">{summary}</Text>}
+        {meta && <div className="w-approval-item__meta">{meta}</div>}
+        {children}
+        {pending && (
+          <div className="w-approval-item__actions">
+            <Button
+              type="button"
+              variant="secondary"
+              tone="danger"
+              icon="x"
+              size="sm"
+              onClick={onReject}
+              loading={deciding === 'reject'}
+              loadingLabel={decidingLabel}
+              disabled={deciding === 'approve'}
+              disabledReason={decidingLabel ?? ''}
+            >
+              {rejectLabel}
+            </Button>
+            <Button
+              type="button"
+              icon="check"
+              size="sm"
+              onClick={onApprove}
+              loading={deciding === 'approve'}
+              loadingLabel={decidingLabel}
+              disabled={deciding === 'reject'}
+              disabledReason={decidingLabel ?? ''}
+            >
+              {approveLabel}
+            </Button>
+          </div>
+        )}
+      </article>
     </Card>
   );
 }

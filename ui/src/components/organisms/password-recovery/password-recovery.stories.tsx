@@ -13,6 +13,7 @@ interface Args {
 
 const meta = {
   title: 'Organisms/PasswordRecovery',
+  tags: ['experimental'],
   args: { language: 'es' },
   argTypes: { language: { control: 'inline-radio', options: ['en', 'es'] } },
   parameters: { layout: 'fullscreen' },

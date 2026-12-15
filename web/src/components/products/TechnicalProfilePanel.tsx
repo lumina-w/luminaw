@@ -137,8 +137,8 @@ function RowDialog({
       className="m-auto"
       open={open}
       title={
-        <Text as="span" variant="heading-sm">
-          {title}
+        <Text asChild variant="heading-sm">
+          <span>{title}</span>
         </Text>
       }
       onClose={onClose}
@@ -360,7 +360,7 @@ export function TechnicalProfilePanel({
           <Button
             type="button"
             variant="ghost"
-            size="compact"
+            size="sm"
             icon="pencil-simple"
             aria-label={`${t.common.edit} ${name}`}
             onClick={() => {
@@ -373,7 +373,7 @@ export function TechnicalProfilePanel({
           <Button
             type="button"
             variant="ghost"
-            size="compact"
+            size="sm"
             icon="trash"
             tone="danger"
             aria-label={`${t.common.delete} ${name}`}
@@ -557,8 +557,8 @@ export function TechnicalProfilePanel({
         className="m-auto"
         open={deleting !== null}
         title={
-          <Text as="span" variant="heading-sm">
-            {t.common.deleteTitle}
+          <Text asChild variant="heading-sm">
+            <span>{t.common.deleteTitle}</span>
           </Text>
         }
         tone="danger"

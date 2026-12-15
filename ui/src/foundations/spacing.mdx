@@ -1,0 +1,49 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { TokenTable } from '@/foundations/blocks';
+
+<Meta title="Foundations/Spacing" />
+
+# Spacing
+
+Space is measured in steps of 4px. Page rhythm (gutters, section padding, fixed regions) and
+the sizes of controls have their own named tokens, so a product never invents a measure.
+
+## When to use which
+
+- **Layout** tokens place sections on the page: the container width, the gutter, the vertical
+  padding of a section. They are fluid where the design grows with the viewport.
+- **Size** tokens fix the dimensions of a part: a control height, an icon, an avatar. Every
+  interactive target is at least `touch-target` (44px).
+- **Gap**, **inset** and **offset** tokens space the inside of a component: the distance
+  between siblings, the padding of a box, and how far a part sits from its place. They share
+  one set of size names, so `gap-md` and `inset-md` are the same measure today and can
+  diverge when a role needs it.
+- The **scale** is the primitive those roles point at. Components never read it.
+
+## Layout
+
+<TokenTable group="layout" preview="bar" />
+
+## Sizes
+
+<TokenTable group="size" preview="box" />
+
+## Gap
+
+<TokenTable group="gap" preview="bar" />
+
+## Inset
+
+<TokenTable group="inset" preview="bar" />
+
+## Offset
+
+<TokenTable group="offset" preview="bar" />
+
+## Scale
+
+<TokenTable group="space" preview="bar" />
+
+## Breakpoints
+
+<TokenTable group="breakpoint" />

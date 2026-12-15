@@ -3,7 +3,11 @@ import { useState } from 'react';
 import { Modes } from '@/components/story-kit';
 import { FilterBar } from '@/components/molecules/chip-list/chip-list';
 
-const meta = { title: 'Molecules/FilterBar', component: FilterBar } satisfies Meta;
+const meta = {
+  title: 'Molecules/FilterBar',
+  tags: ['experimental'],
+  component: FilterBar,
+} satisfies Meta;
 export default meta;
 type Story = StoryObj;
 function Example() {

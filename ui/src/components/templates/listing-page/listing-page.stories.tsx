@@ -10,6 +10,7 @@ import { ListingPage } from '@/components/templates/listing-page/listing-page';
 
 const meta = {
   title: 'Templates/ListingPage',
+  tags: ['experimental'],
   component: ListingPage,
   parameters: { layout: 'fullscreen' },
   args: { children: null },
@@ -22,7 +23,7 @@ function Listing() {
   const [page, setPage] = useState(1);
   return (
     <ListingPage
-      header={<PageHeader size="hero" title="Blog" description="Notas de backend y AppSec." />}
+      header={<PageHeader size="lg" title="Blog" description="Notas de backend y AppSec." />}
       featured={<SectionCard title="Destacado">Cómo revisar los permisos de una API</SectionCard>}
       toolbar={
         <FilterBar

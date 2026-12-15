@@ -8,7 +8,11 @@ import { Navbar, type NavbarProps } from '@/components/organisms/navbar/navbar';
 import { ModuleSearch } from '@/components/organisms/module-search/module-search';
 import { moduleSearchExample } from '@/components/organisms/module-search/module-search-example';
 
-const meta = { title: 'Organisms/Navbar', component: Navbar } satisfies Meta<typeof Navbar>;
+const meta = {
+  title: 'Organisms/Navbar',
+  tags: ['experimental'],
+  component: Navbar,
+} satisfies Meta<typeof Navbar>;
 export default meta;
 type Story = StoryObj<typeof Navbar>;
 

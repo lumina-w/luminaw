@@ -7,9 +7,11 @@ import {
   type ProcessGuideStep,
 } from '@/components/organisms/process-guide/process-guide';
 
-const meta = { title: 'Organisms/ProcessGuide', component: ProcessGuide } satisfies Meta<
-  typeof ProcessGuide
->;
+const meta = {
+  title: 'Organisms/ProcessGuide',
+  tags: ['experimental'],
+  component: ProcessGuide,
+} satisfies Meta<typeof ProcessGuide>;
 export default meta;
 type Story = StoryObj;
 

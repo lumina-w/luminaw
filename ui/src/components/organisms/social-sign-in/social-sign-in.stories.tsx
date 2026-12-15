@@ -3,9 +3,11 @@ import { authCopy } from '@/components/auth-example';
 import { Modes } from '@/components/story-kit';
 import { SocialSignIn } from '@/components/organisms/social-sign-in/social-sign-in';
 
-const meta = { title: 'Organisms/SocialSignIn', component: SocialSignIn } satisfies Meta<
-  typeof SocialSignIn
->;
+const meta = {
+  title: 'Organisms/SocialSignIn',
+  tags: ['experimental'],
+  component: SocialSignIn,
+} satisfies Meta<typeof SocialSignIn>;
 export default meta;
 type Story = StoryObj;
 

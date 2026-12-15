@@ -68,8 +68,8 @@ export function CaseStudy({
           {title}
         </Heading>
         {summary != null ? (
-          <Text as="div" variant="lead" tone="secondary">
-            {summary}
+          <Text asChild variant="lead" tone="secondary">
+            <div>{summary}</div>
           </Text>
         ) : undefined}
       </header>

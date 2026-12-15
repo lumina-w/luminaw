@@ -10,6 +10,7 @@ import { ArticlePage } from '@/components/templates/article-page/article-page';
 
 const meta = {
   title: 'Templates/ArticlePage',
+  tags: ['experimental'],
   component: ArticlePage,
   parameters: { layout: 'fullscreen' },
   args: { header: null, children: null },
@@ -19,7 +20,7 @@ type Story = StoryObj<typeof meta>;
 
 const header = (
   <PageHeader
-    size="hero"
+    size="lg"
     eyebrow="Seguridad"
     title="Cómo revisar los permisos de una API"
     description="Una lista corta para antes de cada lanzamiento."

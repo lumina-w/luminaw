@@ -33,8 +33,8 @@ export function Actions({ children }: { children: ReactNode }) {
 
 function Title({ children }: { children: ReactNode }) {
   return (
-    <Text as="span" variant="heading-sm">
-      {children}
+    <Text asChild variant="heading-sm">
+      <span>{children}</span>
     </Text>
   );
 }
@@ -300,10 +300,12 @@ export function PasswordResetForm({ onBack }: { onBack: () => void }) {
             </Reveal>
             <Reveal show={showSend && codeSent && !verified}>
               <div className="flex flex-wrap items-center justify-between gap-(--w-space-3) pt-(--w-space-4)">
-                <Text as="span" variant="body-sm" tone="secondary">
-                  {secondsLeft > 0
-                    ? r.resendIn.replace('{time}', clock(secondsLeft))
-                    : r.resendReady}
+                <Text asChild variant="body-sm" tone="secondary">
+                  <span>
+                    {secondsLeft > 0
+                      ? r.resendIn.replace('{time}', clock(secondsLeft))
+                      : r.resendReady}
+                  </span>
                 </Text>
                 <div className="flex flex-nowrap gap-(--w-space-3)">
                   <Button
@@ -336,8 +338,8 @@ export function PasswordResetForm({ onBack }: { onBack: () => void }) {
             </Button>
           </Actions>
           <div className="grid justify-items-center gap-(--w-space-1) text-center">
-            <Text as="span" variant="body-sm" tone="secondary">
-              {r.lostAccess}
+            <Text asChild variant="body-sm" tone="secondary">
+              <span>{r.lostAccess}</span>
             </Text>
             <Button type="button" variant="tertiary" onClick={() => setAsking(true)}>
               {r.askAdmin}
@@ -563,7 +565,7 @@ function OwnerRequestDialog({ open, onClose }: { open: boolean; onClose: () => v
   const { t } = useLanguage();
   return (
     <Dialog
-      size="narrow"
+      size="sm"
       open={open}
       title={<Title>{t.auth.recovery.requestTitle}</Title>}
       onClose={onClose}

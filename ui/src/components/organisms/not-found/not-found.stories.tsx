@@ -2,7 +2,11 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Text } from '@/components/atoms/text/text';
 import { NotFound, type NotFoundProps } from '@/components/organisms/not-found/not-found';
 
-const meta = { title: 'Organisms/NotFound', component: NotFound } satisfies Meta<typeof NotFound>;
+const meta = {
+  title: 'Organisms/NotFound',
+  tags: ['experimental'],
+  component: NotFound,
+} satisfies Meta<typeof NotFound>;
 export default meta;
 type Story = StoryObj<typeof NotFound>;
 

@@ -260,7 +260,7 @@ export function HandbookPage() {
                       <Button
                         type="button"
                         variant="ghost"
-                        size="compact"
+                        size="sm"
                         icon="pencil-simple"
                         aria-label={`${h.editSection} ${pick(section)}`}
                         onClick={() => openSection(section)}
@@ -270,7 +270,7 @@ export function HandbookPage() {
                       <Button
                         type="button"
                         variant="ghost"
-                        size="compact"
+                        size="sm"
                         icon="trash"
                         tone="danger"
                         aria-label={`${t.common.delete} ${pick(section)}`}
@@ -316,54 +316,60 @@ export function HandbookPage() {
           ) : articleState === 'failed' || !article ? (
             <Notice tone="danger">{h.loadError}</Notice>
           ) : (
-            <Card as="article" className="grid min-w-0 gap-(--w-space-4) wrap-anywhere">
-              <div className="grid gap-(--w-space-1)">
-                <Heading level={2} variant="heading-md">
-                  {pick(article)}
-                </Heading>
-                <Text variant="body-sm" tone="secondary">
-                  {h.updated.replace('{date}', dates.format(new Date(article.updated_at)))}
-                </Text>
-              </div>
-              {body
-                .split(/\n\s*\n/)
-                .map((paragraph) => paragraph.trim())
-                .filter(Boolean)
-                .map((paragraph, index) => (
-                  <Text key={index} className="whitespace-pre-line">
-                    {paragraph}
+            <Card asChild className="grid min-w-0 gap-(--w-space-4) wrap-anywhere">
+              <article>
+                <div className="grid gap-(--w-space-1)">
+                  <Heading level={2} variant="heading-md">
+                    {pick(article)}
+                  </Heading>
+                  <Text variant="body-sm" tone="secondary">
+                    {h.updated.replace('{date}', dates.format(new Date(article.updated_at)))}
                   </Text>
-                ))}
-              {isOwner && (
-                <div className="flex gap-(--w-space-2)" role="group" aria-label={t.common.actions}>
-                  <Button
-                    type="button"
-                    variant="ghost"
-                    size="compact"
-                    icon="pencil-simple"
-                    aria-label={`${h.editArticle} ${pick(article)}`}
-                    onClick={() => openArticle(article)}
-                  >
-                    {t.common.edit}
-                  </Button>
-                  <Button
-                    type="button"
-                    variant="ghost"
-                    size="compact"
-                    icon="trash"
-                    tone="danger"
-                    aria-label={`${t.common.delete} ${pick(article)}`}
-                    onClick={() =>
-                      setDeleting({
-                        path: `/api/v1/handbook/articles/${article.slug}/`,
-                        name: pick(article),
-                      })
-                    }
-                  >
-                    {t.common.delete}
-                  </Button>
                 </div>
-              )}
+                {body
+                  .split(/\n\s*\n/)
+                  .map((paragraph) => paragraph.trim())
+                  .filter(Boolean)
+                  .map((paragraph, index) => (
+                    <Text key={index} className="whitespace-pre-line">
+                      {paragraph}
+                    </Text>
+                  ))}
+                {isOwner && (
+                  <div
+                    className="flex gap-(--w-space-2)"
+                    role="group"
+                    aria-label={t.common.actions}
+                  >
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="sm"
+                      icon="pencil-simple"
+                      aria-label={`${h.editArticle} ${pick(article)}`}
+                      onClick={() => openArticle(article)}
+                    >
+                      {t.common.edit}
+                    </Button>
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="sm"
+                      icon="trash"
+                      tone="danger"
+                      aria-label={`${t.common.delete} ${pick(article)}`}
+                      onClick={() =>
+                        setDeleting({
+                          path: `/api/v1/handbook/articles/${article.slug}/`,
+                          name: pick(article),
+                        })
+                      }
+                    >
+                      {t.common.delete}
+                    </Button>
+                  </div>
+                )}
+              </article>
             </Card>
           )}
         </div>
@@ -374,8 +380,8 @@ export function HandbookPage() {
           className="m-auto"
           open={sectionForm !== null}
           title={
-            <Text as="span" variant="heading-sm">
-              {editingSection ? h.editSection : h.addSection}
+            <Text asChild variant="heading-sm">
+              <span>{editingSection ? h.editSection : h.addSection}</span>
             </Text>
           }
           onClose={() => setSectionForm(null)}
@@ -445,8 +451,8 @@ export function HandbookPage() {
           className="m-auto"
           open={articleForm !== null}
           title={
-            <Text as="span" variant="heading-sm">
-              {editingArticle ? h.editArticle : h.addArticle}
+            <Text asChild variant="heading-sm">
+              <span>{editingArticle ? h.editArticle : h.addArticle}</span>
             </Text>
           }
           onClose={() => setArticleForm(null)}

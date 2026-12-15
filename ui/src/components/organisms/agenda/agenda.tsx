@@ -72,19 +72,19 @@ export function Agenda({ label, days, headingLevel = 3, className }: AgendaProps
                   </time>
                   <div className="w-agenda__body">
                     <div className="w-agenda__head">
-                      <Text as="span" variant="label-md">
-                        {item.title}
+                      <Text asChild variant="label-md">
+                        <span>{item.title}</span>
                       </Text>
                       {item.status}
                     </div>
                     {item.meta != null ? (
-                      <Text as="div" variant="caption" tone="secondary">
-                        {item.meta}
+                      <Text asChild variant="caption" tone="secondary">
+                        <div>{item.meta}</div>
                       </Text>
                     ) : undefined}
                     {item.description != null ? (
-                      <Text as="div" variant="body-sm">
-                        {item.description}
+                      <Text asChild variant="body-sm">
+                        <div>{item.description}</div>
                       </Text>
                     ) : undefined}
                   </div>
