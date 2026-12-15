@@ -95,7 +95,7 @@ What is still open in `luminaw-os-back`, as of 2026-12-09. Each item says what i
 ### Notifications
 
 - [ ] Web Push in production: run `python manage.py generate_vapid_keys`, put the pair, `WEBPUSH_VAPID_SUBJECT` and `WEBPUSH_ENABLED=true` in `deploy/.env.prod` and restart (`deploy/docs/operations.md`, "Web Push"). Until then notifications are in-app only. Waits on: the owner.
-- [ ] Front: the bell, the device switch and the service worker push handler on `/api/v1/notifications/` (luminaw-os-front `api/docs/roadmap.md`). Waits on: Claude.
+- [ ] Front: the bell, the device switch and the service worker push handler on `/api/v1/notifications/` (`web/docs/roadmap.md`). Waits on: Claude.
 - [ ] Native Android and iOS apps (Capacitor, FCM/APNs): later. iOS needs an Apple Developer account and a Mac. Waits on: the owner.
 
 ### WhatsApp sales agent (Bird)
