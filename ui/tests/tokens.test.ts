@@ -158,6 +158,17 @@ describe('generated files', () => {
       expect(reduced).toContain(`--w-duration-${name}: 0ms;`);
   });
 
+  it('emit every font size in rem, so text follows the browser font size (WCAG 1.4.4)', () => {
+    const sizes = [
+      ...read('src/styles/tokens.css').matchAll(/--w-font-[a-z0-9-]+-size: ([^;]+);/g),
+    ];
+    expect(sizes.length).toBeGreaterThan(0);
+    for (const [declaration, value] of sizes) {
+      const lengths = value!.replace(/[\d.]+vw/g, '').match(/[\d.]+[a-z%]+/g) ?? [];
+      for (const length of lengths) expect(length, declaration).toMatch(/rem$/);
+    }
+  });
+
   it('keep the focus outline in system colours under forced-colors', () => {
     const css = read('src/styles/theme.css');
     const forced = css.slice(css.indexOf('@media (forced-colors: active)'));
