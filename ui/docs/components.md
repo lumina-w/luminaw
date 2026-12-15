@@ -386,7 +386,7 @@ with `size="xl"` in profile editors instead of a `FileUpload`.
   thumb slides. Inside a form that is sent later, use `Checkbox`.
 - `Slider`: a value on a range when the position matters more than the exact number (budget,
   team size, filter by amount). The filled part is brand blue; `formatValue` sets the spoken
-  and shown text ("$2.0M"), `showValue` prints it after the track. Name it with a `Label` or
+  and shown text ("$2.0M"), `valued` prints it after the track. Name it with a `Label` or
   `aria-label`.
 
 ## Tooltip

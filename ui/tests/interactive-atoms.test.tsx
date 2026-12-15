@@ -37,7 +37,7 @@ describe('Slider', () => {
         formatValue={(value) => `${value} pages`}
         onChange={onChange}
         onValueChange={onValueChange}
-        showValue
+        valued
       />,
     );
     const slider = screen.getByRole('slider', { name: 'Budget' });
@@ -52,7 +52,7 @@ describe('Slider', () => {
   it('shows the raw value, starts at min and survives an empty range', () => {
     const { container } = render(
       <>
-        <Slider aria-label="Plain" max={10} min={2} showValue />
+        <Slider aria-label="Plain" max={10} min={2} valued />
         <Slider aria-label="Flat" max={5} min={5} value={5} />
       </>,
     );

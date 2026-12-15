@@ -27,7 +27,7 @@ export type SliderProps = Omit<
     /** Spoken and shown value when the number alone is unclear ("3 pages", "COP 2.000.000"). */
     formatValue?: (value: number) => string;
     /** Prints the current value at the end of the track. */
-    showValue?: boolean;
+    valued?: boolean;
   };
 
 /** Range input on the brand track: budgets, quantities, filters by amount. */
@@ -39,7 +39,7 @@ export function Slider({
   onValueChange,
   onChange,
   formatValue,
-  showValue = false,
+  valued = false,
   className,
   disabled,
   disabledReason,
@@ -74,7 +74,7 @@ export function Slider({
           {...props}
           aria-describedby={hint.describedBy}
         />
-        {showValue && (
+        {valued && (
           <span aria-hidden="true" className="w-slider__value">
             {text ?? current}
           </span>
