@@ -1746,10 +1746,10 @@
     text-decoration: none;
   }
   .w-logo--sm {
-    font-size: 16px;
+    font-size: 1rem;
   }
   .w-logo--md {
-    font-size: 18px;
+    font-size: 1.125rem;
   }
   .w-logo__mark {
     width: 1.5em;
