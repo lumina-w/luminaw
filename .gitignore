@@ -21,3 +21,6 @@ deploy/.deployed-digest.*
 .turbo/
 .backups/
 .next/
+
+# Per-task git worktrees created by coding agents
+.agents/worktrees/
