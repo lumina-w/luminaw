@@ -8,7 +8,9 @@ Cómo devolver producción a una versión estable anterior cuando un release a
 > una persona desde la UI de GitHub. Lo único automático es el deploy que
 > dispara cualquier push a `main` (ver "Qué pasa en el VPS").
 
-> Última actualización: 2026-12-08 (versión de `engineering-standards` actualizada). Procedimiento verificado el 2026-09-18 contra `origin/main`; referencias (workflows, checks requeridos, `deploy.sh`, host del VPS) re-verificadas el 2026-09-26 contra `origin/dev` (back `a51ef5e`, front `1171c65`) y de nuevo el 2026-12-06 contra `dev` (back `f4e85bc`, front `928c355`). Lo que cambió en `dev` (deploy por digest desde el runner `terracore-vps`, nginx detrás del edge compartido) no está verificado en `stg` ni en `main`: hasta que llegue ahí, `main` puede seguir con el procedimiento anterior.
+> Última actualización: 2026-12-15 (monorepo, ver el aviso siguiente). Antes: 2026-12-08 (versión de `engineering-standards` actualizada). Procedimiento verificado el 2026-09-18 contra `origin/main`; referencias (workflows, checks requeridos, `deploy.sh`, host del VPS) re-verificadas el 2026-09-26 contra `origin/dev` (back `a51ef5e`, front `1171c65`) y de nuevo el 2026-12-06 contra `dev` (back `f4e85bc`, front `928c355`). Lo que cambió en `dev` (deploy por digest desde el runner `terracore-vps`, nginx detrás del edge compartido) no está verificado en `stg` ni en `main`: hasta que llegue ahí, `main` puede seguir con el procedimiento anterior.
+
+> **Layout de monorepo en `dev` (2026-12-15, back `e756700`).** Desde el 2026-12-12 `terracore-back` contiene el back (`api/`, antes `backend/`), el front (`web/`), `ui/`, `page/`, `docs/` y `deploy/`; los scripts de deploy, los compose, nginx y `ops/` salieron de la raíz y de `backend/` a `deploy/`, y las imágenes son `ghcr.io/lumina-w/terracore-api` y `ghcr.io/lumina-w/terracore-web`. Un solo workflow `cd.yml` (push a `stg` o `main`) reemplaza a `cd-staging.yml`, `cd-production.yml` y `deploy-on-dispatch.yml`, y despliega las dos imágenes por digest con `sudo -n -u deploy /usr/local/sbin/terracore-deploy <stg|prod> <sha> <digest api> <digest web>`. El front ya no se despliega por `repository_dispatch` desde `terracore-front`. Los checks requeridos pasan a ser `gate` (más `validate-base`), y los nombres viejos de abajo (`ci / Lint & test (pytest)`, `ci / Docker build (backend)`, `ci / gate`) ya no existen en `dev`. Los pasos de este documento que citan `backend/`, `cd-production.yml`, `deploy-on-dispatch.yml`, `terracore-front` como repo a revertir o `FRONT_IMAGE_TAG` en `backend/.env` describen el layout anterior: siguen valiendo para `main` solo mientras `main` no tenga el monorepo, y el procedimiento equivalente con el layout nuevo (`deploy/deploy.sh [sha256:<digest>]` y el env en `deploy/.env`, que `deploy.sh` mueve desde `backend/.env` en su primera corrida) está en `deploy/DEPLOYMENT.md` del repo. Primer deploy del layout nuevo: no hay digest de rollback en los paquetes nuevos (los digests guardados son de `terracore-back` y `terracore-front`); para volver atrás hay que ir al commit anterior y desplegar el digest viejo con su propio script (`deploy/DEPLOYMENT.md`, "Moving to the monorepo layout"). Los pasos del dueño para ese cambio (reinstalar `terracore-deploy`, checks requeridos, accesos a GHCR) están pendientes según el roadmap del repo: estado real **No verificado**. Este documento no se reescribió paso a paso: queda **[PENDIENTE]** revisarlo contra el layout nuevo cuando el monorepo llegue a `stg`.
 
 > **Bloqueo posiblemente parcial.** `automerge-dev.yml` arma el
 > auto-merge con el secret `PROMOTE_TOKEN` (según `CLAUDE.md` del back).
@@ -491,7 +493,7 @@ git diff --name-only --diff-filter=A "$STABLE" origin/main -- 'backend/**/migrat
 > `0012_lossrecord_notes`; `health` `0014`, `0015_health_events` y `0019`;
 > `inventory` `0015`, `0016`, `0019`, `0021_tool_created_at` y
 > `0023_supply_and_tool_sales`; `notifications` `0009` y `0010`; `production`
-> `0011` a `0013`. Tras promoverlas, un nivel 1 a una imagen anterior a ellas
+> `0011` a `0013`; y, del 2026-12-09, `billing` `0005_payment_currency_alter_payment_tenant` (`Payment.currency` `NOT NULL` con default solo en el modelo: el código viejo no la manda al crear un cobro). Las demás del 2026-12-09 (`core` `0016` y `0017`, `billing` `0006`, `commercial` `0001`, `catalog` `0001`) no rompen al código viejo: `0016` deja `db_default`, `0017` agrega columnas nulas y el resto crea tablas nuevas. Tras promoverlas, un nivel 1 a una imagen anterior a ellas
 > deja de poder crear animales, cultivos, insumos, lotes, eventos de salud,
 > compras, pérdidas, herramientas o notificaciones hasta deshacerlas o
 > corregir hacia adelante.
@@ -587,4 +589,4 @@ Si la versión cambió, no hagas rollback de código del front: corrige hacia
 adelante.
 
 ---
-*Sincronizado: 2026-12-08 | Commits revisados: terracore-back ac9157e, terracore-front 413d810, terracore-page 0d20e4b*
+*Sincronizado: 2026-12-15 | Commits revisados: terracore-back e756700, terracore-front 65995d2, terracore-page f72a3b3*
