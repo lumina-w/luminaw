@@ -4,6 +4,8 @@ Status: approved direction (owner, 2026-12-04). Phases and stages are ordered by
 
 This roadmap turns Lúmina OS from a back-office panel into the operating system of Lúmina W: one place to centralize resources, orchestrate people, AI agents and deterministic automations, and supervise results, cost and security. The commercial integration program (`ipi-program/`, `roadmap.md`) runs as a parallel track and feeds Products and Finance.
 
+The [Omnichannel business operations roadmap](/api/docs/omnichannel-business-roadmap.md) details the shared company inbox, customer context, web attribution, agent workflows and marketing rollout.
+
 ## Principles
 
 1. Every business process can be run by a person, an AI agent, a deterministic automation or a mix of them, through the same modules, tasks and approvals.
