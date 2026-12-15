@@ -24,6 +24,17 @@ class GoogleFailure(Exception):
     pass
 
 
+FAILURE_CODES = (
+    "access_denied", "account_mismatch", "authorization_expired", "grant_storage_unavailable",
+    "provider_unavailable", "revocation_failed", "setup_required", "unexpected_grant",
+)
+
+
+def failure_code(exc):
+    """The public code of a failure, taken from the fixed list so no exception text reaches a client."""
+    return next((code for code in FAILURE_CODES if code == str(exc)), "provider_unavailable")
+
+
 def configuration(provider):
     clients = settings.COMPANY_GOOGLE_CLIENTS
     client = clients.get(provider, {})

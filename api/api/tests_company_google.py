@@ -200,3 +200,9 @@ class CompanySyncTests(TestCase):
         with patch("commercial.company_google.read_grant") as read:
             sync_connection(connection.pk)
         read.assert_not_called()
+
+
+class FailureCodeTests(TestCase):
+    def test_only_known_codes_reach_the_client(self):
+        self.assertEqual(google.failure_code(google.GoogleFailure("account_mismatch")), "account_mismatch")
+        self.assertEqual(google.failure_code(google.GoogleFailure("Traceback: secret detail")), "provider_unavailable")

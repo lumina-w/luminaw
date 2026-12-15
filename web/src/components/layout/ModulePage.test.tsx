@@ -26,6 +26,14 @@ const emptyDashboard = {
   overdue_followups: [],
 };
 
+const emptyFloor = {
+  generated_at: '2026-01-01T00:00:00Z',
+  agents_paused: false,
+  agents: [],
+  messages: [],
+  repositories: [],
+};
+
 function mockSession(
   role: 'owner' | 'read_only',
   sections: string[] = ['catalog'],
@@ -69,6 +77,9 @@ function mockSession(
       }
       if (url === '/api/v1/dashboard/') {
         return { ok: true, status: 200, text: async () => JSON.stringify(emptyDashboard) };
+      }
+      if (url === '/api/v1/office/floor/') {
+        return { ok: true, status: 200, text: async () => JSON.stringify(emptyFloor) };
       }
       return { ok: true, status: 200, text: async () => '[]' };
     }),

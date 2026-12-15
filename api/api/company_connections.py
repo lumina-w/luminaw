@@ -153,7 +153,7 @@ class CompanyConnectionViewSet(
             url = google.authorization_url(connection, state, oauth_digest(session_key, state, "verifier"))
             google.grant_path(connection.provider)
         except google.GoogleFailure as exc:
-            return Response({"code": str(exc)}, status=503)
+            return Response({"code": google.failure_code(exc)}, status=503)
         connection.oauth_state = oauth_digest(session_key, state, "state")
         connection.oauth_expires_at = timezone.now() + timedelta(minutes=10)
         connection.save(update_fields=["oauth_state", "oauth_expires_at"])
@@ -195,7 +195,7 @@ class CompanyConnectionViewSet(
                     google.revoke(http, grant)
                     raise
         except google.GoogleFailure as exc:
-            return str(exc)
+            return google.failure_code(exc)
         except (AttributeError, KeyError, TypeError, ValueError):
             return "provider_unavailable"
         connection.reset_sync()
@@ -218,7 +218,7 @@ class CompanyConnectionViewSet(
                         google.revoke(http, grant)
                     google.remove_grant(connection.provider)
             except google.GoogleFailure as exc:
-                return Response({"code": str(exc)}, status=503)
+                return Response({"code": google.failure_code(exc)}, status=503)
         connection.reset_sync()
         connection.authorized = False
         connection.oauth_state = ""
