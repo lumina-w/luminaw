@@ -122,7 +122,7 @@ export const Empty: Story = {
     <Modes>
       <DataTable
         label="Prospectos"
-        showCaption
+        captioned
         columns={columns}
         rows={[]}
         rowKey={(row) => row.id}

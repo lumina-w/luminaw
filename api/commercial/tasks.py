@@ -1,3 +1,4 @@
+from procrastinate import RetryStrategy
 from procrastinate.contrib.django import app
 
 from orchestration.claude import worker_agent
@@ -6,6 +7,9 @@ from work.models import Department, Task
 from work.tasks import WORK_QUEUE
 
 from commercial import services
+from commercial.company_sync import sync_connection
+from commercial.models import CompanyConnection
+from commercial.exceptions import MetaLeadFailure
 
 
 @app.periodic(cron="0 12 * * *", periodic_id="commercial-renewal-reminders")
@@ -61,3 +65,34 @@ def queue_whatsapp_reply(contact_id):
         ).defer(contact_id=contact_id)
     except AlreadyEnqueued:
         pass
+
+
+@app.task(
+    name="commercial.meta_lead_import",
+    queue=WORK_QUEUE,
+    retry=RetryStrategy(max_attempts=5, exponential_wait=30, retry_exceptions={MetaLeadFailure}),
+)
+def meta_lead_import(event_id: int):
+    from commercial.meta_leads import process_event
+
+    process_event(event_id)
+
+
+def queue_meta_lead(event_id):
+    from procrastinate.exceptions import AlreadyEnqueued
+
+    try:
+        meta_lead_import.configure(
+            lock=f"meta-lead-event-{event_id}",
+            queueing_lock=f"meta-lead-event-{event_id}",
+        ).defer(event_id=event_id)
+    except AlreadyEnqueued:
+        pass
+
+
+
+@app.periodic(cron="*/15 * * * *", periodic_id="commercial-company-sync")
+@app.task(name="commercial.company_sync", queue=WORK_QUEUE, lock="commercial-company-sync")
+def company_sync(timestamp: int = 0):
+    for connection_id in CompanyConnection.objects.filter(authorized=True, paused=False).values_list("pk", flat=True):
+        sync_connection(connection_id)

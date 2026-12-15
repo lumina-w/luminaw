@@ -46,6 +46,8 @@ export interface SyncState {
 
 const ONLINE_ONLY = [
   '/api/v1/auth/',
+  '/api/v1/commercial/inbox/',
+  '/api/v1/commercial/company-connections/',
   '/api/v1/profile/password/',
   '/api/v1/profile/authenticator/',
   '/api/v1/platform/credentials/',
@@ -54,6 +56,7 @@ const ONLINE_ONLY = [
 
 /** Whether a write must reach the server now: sign-in, passwords, MFA and secret values. */
 export function isOnlineOnly(path: string): boolean {
+  if (/^\/api\/v1\/clients\/\d+\/source-records\//.test(path)) return true;
   return ONLINE_ONLY.some((prefix) => path.startsWith(prefix));
 }
 

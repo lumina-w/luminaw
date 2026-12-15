@@ -21,6 +21,8 @@ services:
     env_file: ${LUMINAW_OS_ENV_FILE:?set LUMINAW_OS_ENV_FILE}
     environment:
       DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
+    volumes:
+      - company_google_grants:/company-google-grants
     restart: unless-stopped
     depends_on:
       web:
