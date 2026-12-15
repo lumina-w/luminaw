@@ -159,8 +159,13 @@ function Inbox({
                 {row.title || t.clientSources.noSubject}
               </Heading>
               <Text tone="secondary">
-                [format.format(new Date(row.at)), row.contact, row.interest, row.owner,
-                  row.ad_id ? `${copy.adReference} ${row.ad_id}` : '']
+                {[
+                  format.format(new Date(row.at)),
+                  row.contact,
+                  row.interest,
+                  row.owner,
+                  row.ad_id ? `${copy.adReference} ${row.ad_id}` : '',
+                ]
                   .filter(Boolean)
                   .join(' · ')}
               </Text>

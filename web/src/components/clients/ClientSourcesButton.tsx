@@ -48,7 +48,7 @@ export function ClientSourcesButton({
       <Button
         type="button"
         variant="ghost"
-        size="compact"
+        size="sm"
         icon="link"
         aria-label={`${t.clientSources.title} · ${name}`}
         onClick={() => setOpen(true)}
@@ -252,7 +252,7 @@ function ClientSourcesPanel({ clientId, readOnly }: { clientId: number; readOnly
                         <Button
                           type="button"
                           variant="ghost"
-                          size="compact"
+                          size="sm"
                           icon={item.link_id ? 'x' : 'link'}
                           disabled={loading || saving}
                           disabledReason={copy.loading}

@@ -36,6 +36,7 @@ class BusinessSeedTests(TestCase):
         self.assertEqual(empty, [
             "commercial.CompanyConnection", "commercial.CompanySourceItem",
             "commercial.CompanySourceLink", "commercial.CompanyContactVerification", "commercial.GmailLeadSource",
+            "commercial.MetaLeadSource", "commercial.MetaLeadEvent",
         ])
 
         ctx = SeedContext(owner=owner)
