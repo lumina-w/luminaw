@@ -27,7 +27,7 @@ Open work in `luminaw-os-front`, as of 2026-12-09. Each item says what is missin
 
 ## Promotion to production
 
-- [ ] Production deploy of `main` (after #187): the image passed Trivy and is in GHCR, but the `Deploy to the VPS` job of run 48430934944 stays queued on `lumina-os-vps`, so production still serves the previous image. The runner group setup is tracked in the `luminaw-os-back` roadmap ("Hosts and runners"). Waits on: the owner.
+- [ ] Production deploy of `main` (after #187): the image passed Trivy and is in GHCR, but the `Deploy to the VPS` job of run 48430934944 stays queued on `lumina-os-vps`, so production still serves the previous image. The runner group setup is tracked in `api/docs/roadmap.md` ("Hosts and runners"). Waits on: the owner.
 
 ## Waiting on the owner's review
 
@@ -64,7 +64,7 @@ Open work in `luminaw-os-front`, as of 2026-12-09. Each item says what is missin
 
 ## Notifications
 
-- [ ] Bell in the navbar and the browser notification permission, once the backend notifications exist (luminaw-os-back `docs/roadmap.md`). Waits on: Claude.
+- [ ] Bell in the navbar and the browser notification permission, once the backend notifications exist (`api/docs/roadmap.md`). Waits on: Claude.
 
 ## Engineering standards adoption (audit 2026-12-07)
 
