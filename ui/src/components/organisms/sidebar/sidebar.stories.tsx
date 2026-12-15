@@ -3,7 +3,11 @@ import { Logo } from '@/components/molecules/logo/logo';
 import luminaIcon from '@/assets/brands/lumina-w/icon-192.png';
 import { Sidebar, type SidebarProps } from '@/components/organisms/sidebar/sidebar';
 
-const meta = { title: 'Organisms/Sidebar', component: Sidebar } satisfies Meta<typeof Sidebar>;
+const meta = {
+  title: 'Organisms/Sidebar',
+  tags: ['experimental'],
+  component: Sidebar,
+} satisfies Meta<typeof Sidebar>;
 export default meta;
 type Story = StoryObj<typeof Sidebar>;
 const planned = { badge: 'Planned', disabled: true, disabledReason: 'Coming in a later release' };

@@ -6,7 +6,9 @@ import logo from '@/assets/brands/wavival/logo.webp';
 import { Stat } from '@/components/molecules/stat/stat';
 import { Hero } from '@/components/organisms/hero/hero';
 
-const meta = { title: 'Organisms/Hero', component: Hero } satisfies Meta<typeof Hero>;
+const meta = { title: 'Organisms/Hero', tags: ['experimental'], component: Hero } satisfies Meta<
+  typeof Hero
+>;
 export default meta;
 type Story = StoryObj;
 
@@ -32,7 +34,7 @@ export const Default: Story = {
         actions={actions}
         media={<Figure src={logo} alt="Retrato" ratio="4/5" accentBar />}
         proof={
-          <div style={{ display: 'flex', gap: 'var(--w-space-8)', flexWrap: 'wrap' }}>
+          <div style={{ display: 'flex', gap: 'var(--w-gap-3xl)', flexWrap: 'wrap' }}>
             <Stat value="12" label="Productos en producción" size="sm" />
             <Stat value="0" label="Incidentes críticos" size="sm" />
           </div>

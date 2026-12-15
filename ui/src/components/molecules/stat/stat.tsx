@@ -29,30 +29,32 @@ export function Stat({ value, label, note, trend, size = 'md', className }: Stat
   return (
     <div className={cn('w-stat', `w-stat--${size}`, className)}>
       <Text
-        as="span"
+        asChild
         variant={`stat-${size}`}
         tone={trend ? (positive ? 'success' : 'danger') : 'accent'}
         className="w-stat__value"
       >
-        {value}
+        <span>{value}</span>
       </Text>
-      <Text as="span" variant="caption">
-        {label}
+      <Text asChild variant="caption">
+        <span>{label}</span>
       </Text>
       {trend && (
         <Text
-          as="span"
+          asChild
           variant="meta"
           tone={positive ? 'success' : 'danger'}
           className="w-stat__trend"
         >
-          <Icon name={trend.direction === 'up' ? 'arrow-up' : 'arrow-down'} size="sm" />
-          {trend.children}
+          <span>
+            <Icon name={trend.direction === 'up' ? 'arrow-up' : 'arrow-down'} size="sm" />
+            {trend.children}
+          </span>
         </Text>
       )}
       {note && (
-        <Text as="span" variant="caption-sm" tone="secondary">
-          {note}
+        <Text asChild variant="caption-sm" tone="secondary">
+          <span>{note}</span>
         </Text>
       )}
     </div>

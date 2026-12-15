@@ -52,13 +52,13 @@ export function ProcessGuide({
           {title}
         </Heading>
         {description != null ? (
-          <Text as="div" tone="secondary">
-            {description}
+          <Text asChild tone="secondary">
+            <div>{description}</div>
           </Text>
         ) : undefined}
         <div className="w-process-guide__progress">
-          <Text as="span" variant="caption" tone="secondary">
-            {label}
+          <Text asChild variant="caption" tone="secondary">
+            <span>{label}</span>
           </Text>
           <ProgressBar value={steps.length === 0 ? 0 : (done / steps.length) * 100} label={label} />
         </div>
@@ -98,8 +98,8 @@ export function ProcessGuide({
                     <span className="w-process-guide__number">{position + 1}.</span> {step.title}
                   </span>
                   {step.meta != null ? (
-                    <Text as="span" variant="caption" tone="secondary">
-                      {step.meta}
+                    <Text asChild variant="caption" tone="secondary">
+                      <span>{step.meta}</span>
                     </Text>
                   ) : undefined}
                 </div>

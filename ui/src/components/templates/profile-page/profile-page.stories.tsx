@@ -9,6 +9,7 @@ import { ProfilePage } from '@/components/templates/profile-page/profile-page';
 
 const meta = {
   title: 'Templates/ProfilePage',
+  tags: ['experimental'],
   component: ProfilePage,
   parameters: { layout: 'fullscreen' },
   args: { header: null, children: null },
@@ -23,7 +24,7 @@ export const Default: Story = {
       <ProfilePage
         header={
           <PageHeader
-            size="hero"
+            size="lg"
             media={<Avatar name="Ana Restrepo" size="xl" />}
             title="Ana Restrepo"
             description="Backend y AppSec."

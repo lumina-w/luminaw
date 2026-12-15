@@ -100,6 +100,7 @@ function Example() {
 
 const meta = {
   title: 'Organisms/DataTable',
+  tags: ['experimental'],
   component: DataTable,
   args: { label: 'Prospectos', columns: [], rows: [], rowKey: () => '' },
 } satisfies Meta<typeof DataTable>;

@@ -1,12 +1,14 @@
+import type { HTMLAttributes, Ref } from 'react';
 import { cn } from '@/lib/cn';
 
 export type AvatarSize = 'sm' | 'md' | 'lg' | 'xl';
 
-interface AvatarBaseProps {
+interface AvatarBaseProps extends Omit<HTMLAttributes<HTMLElement>, 'children'> {
+  /** The `img`, or the `span` that shows the initials. */
+  ref?: Ref<HTMLElement>;
   size?: AvatarSize;
   /** Photos load lazily by default; set to `eager` when an above-the-fold avatar needs it. */
   loading?: 'eager' | 'lazy';
-  className?: string;
 }
 
 export type AvatarProps = AvatarBaseProps &
@@ -29,24 +31,41 @@ export function initials(name: string): string {
 }
 
 /** Round avatar: photo, or initials on the brand tint. */
-export function Avatar({ name, src, alt, size = 'md', loading = 'lazy', className }: AvatarProps) {
+export function Avatar({
+  name,
+  src,
+  alt,
+  size = 'md',
+  loading = 'lazy',
+  className,
+  ref,
+  ...props
+}: AvatarProps) {
   const classes = cn('w-avatar', `w-avatar--${size}`, className);
   if (src !== undefined) {
     const dimension = avatarDimensions[size];
     return (
       <img
+        {...props}
         alt={alt}
         className={classes}
         decoding="async"
         height={dimension}
         loading={loading}
+        ref={ref as Ref<HTMLImageElement>}
         src={src}
         width={dimension}
       />
     );
   }
   return (
-    <span aria-label={name} className={classes} role="img">
+    <span
+      {...props}
+      aria-label={name}
+      className={classes}
+      ref={ref as Ref<HTMLSpanElement>}
+      role="img"
+    >
       <span aria-hidden="true">{initials(name)}</span>
     </span>
   );

@@ -123,8 +123,8 @@ export function ServicesPage() {
           className="m-auto"
           open={showForm}
           title={
-            <Text as="span" variant="heading-sm">
-              {editing ? t.services.editTitle : t.services.add}
+            <Text asChild variant="heading-sm">
+              <span>{editing ? t.services.editTitle : t.services.add}</span>
             </Text>
           }
           onClose={() => setShowForm(false)}
@@ -229,8 +229,8 @@ export function ServicesPage() {
                 {localizeSeededText(service.description, locale)}
               </Text>
               <Text variant="body-sm" tone="secondary">
-                <Text as="strong" variant="label-md">
-                  {t.services.scope}:
+                <Text asChild variant="label-md">
+                  <strong>{t.services.scope}:</strong>
                 </Text>{' '}
                 {localizeSeededText(service.scope, locale)}
               </Text>
@@ -239,7 +239,7 @@ export function ServicesPage() {
                   <Button
                     type="button"
                     variant="ghost"
-                    size="compact"
+                    size="sm"
                     icon="pencil-simple"
                     aria-label={`${t.common.edit} ${localizeSeededText(service.name, locale)}`}
                     onClick={() => openForm(service)}
@@ -249,7 +249,7 @@ export function ServicesPage() {
                   <Button
                     type="button"
                     variant="ghost"
-                    size="compact"
+                    size="sm"
                     icon="trash"
                     tone="danger"
                     aria-label={`${t.common.delete} ${localizeSeededText(service.name, locale)}`}

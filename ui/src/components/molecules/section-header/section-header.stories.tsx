@@ -2,9 +2,11 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Modes } from '@/components/story-kit';
 import { SectionHeader } from '@/components/molecules/section-header/section-header';
 
-const meta = { title: 'Molecules/SectionHeader', component: SectionHeader } satisfies Meta<
-  typeof SectionHeader
->;
+const meta = {
+  title: 'Molecules/SectionHeader',
+  tags: ['experimental'],
+  component: SectionHeader,
+} satisfies Meta<typeof SectionHeader>;
 export default meta;
 type Story = StoryObj;
 export const Default: Story = {

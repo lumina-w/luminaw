@@ -122,13 +122,13 @@ export function Navbar({
             : item.onSelect,
         }))}
         label={account.label}
-        size="compact"
+        size="sm"
       />
     ) : cta ? (
       <Button
         href={cta.href}
         icon={cta.icon}
-        size="compact"
+        size="sm"
         className="w-navbar__cta"
         onClick={mobile ? () => setOpen(false) : undefined}
       >
@@ -148,7 +148,7 @@ export function Navbar({
                   <DropdownMenu
                     label={link.label}
                     triggerClassName="w-nav-link w-nav-link--bar w-navbar__dropdown-trigger"
-                    size="compact"
+                    size="sm"
                     items={link.items.map((item) => ({
                       href: item.href,
                       label: item.label,

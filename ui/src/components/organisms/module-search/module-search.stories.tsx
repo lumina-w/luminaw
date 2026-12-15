@@ -4,6 +4,7 @@ import { moduleSearchExample } from '@/components/organisms/module-search/module
 
 const meta = {
   title: 'Organisms/ModuleSearch',
+  tags: ['experimental'],
   component: ModuleSearch,
 } satisfies Meta<typeof ModuleSearch>;
 export default meta;

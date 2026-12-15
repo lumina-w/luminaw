@@ -7,6 +7,7 @@ import { LegalPage } from '@/components/templates/legal-page/legal-page';
 
 const meta = {
   title: 'Templates/LegalPage',
+  tags: ['experimental'],
   component: LegalPage,
   parameters: { layout: 'fullscreen' },
   args: { header: null, children: null },

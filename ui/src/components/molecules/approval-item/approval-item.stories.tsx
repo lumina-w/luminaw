@@ -7,6 +7,7 @@ import { Modes } from '@/components/story-kit';
 
 const meta = {
   title: 'Molecules/ApprovalItem',
+  tags: ['experimental'],
   component: ApprovalItem,
   args: {
     title: 'Gasto: licencia de diseño',

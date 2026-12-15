@@ -84,12 +84,14 @@ export function Comments({
           </span>
           <div className="w-comment__main">
             <div className="w-comment__head">
-              <Text as="span" variant="label-md">
-                {item.author.href != null ? (
-                  <TextLink href={item.author.href}>{item.author.name}</TextLink>
-                ) : (
-                  item.author.name
-                )}
+              <Text asChild variant="label-md">
+                <span>
+                  {item.author.href != null ? (
+                    <TextLink href={item.author.href}>{item.author.name}</TextLink>
+                  ) : (
+                    item.author.name
+                  )}
+                </span>
               </Text>
               {item.badge}
               <time className="w-text--caption w-tone--secondary" dateTime={item.dateTime}>
@@ -102,7 +104,7 @@ export function Comments({
                 {onReply != null ? (
                   <Button
                     variant="tertiary"
-                    size="compact"
+                    size="sm"
                     aria-expanded={replyingTo === item.id}
                     onClick={() => setReplyingTo(replyingTo === item.id ? null : item.id)}
                   >

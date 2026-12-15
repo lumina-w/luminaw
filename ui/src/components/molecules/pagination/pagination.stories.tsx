@@ -3,7 +3,11 @@ import { useState } from 'react';
 import { Modes } from '@/components/story-kit';
 import { Pagination } from '@/components/molecules/pagination/pagination';
 
-const meta = { title: 'Molecules/Pagination', component: Pagination } satisfies Meta;
+const meta = {
+  title: 'Molecules/Pagination',
+  tags: ['experimental'],
+  component: Pagination,
+} satisfies Meta;
 export default meta;
 type Story = StoryObj;
 function Example() {

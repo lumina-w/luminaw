@@ -108,8 +108,8 @@ export function RecordForm({
       className="m-auto"
       open={open}
       title={
-        <Text as="span" variant="heading-sm">
-          {title}
+        <Text asChild variant="heading-sm">
+          <span>{title}</span>
         </Text>
       }
       onClose={onClose}

@@ -56,14 +56,35 @@ Prerequisites: Docker and an editor with Dev Containers support.
 1. Clone the repository and open it in its devcontainer (or run `docker compose up --build`
    with `NODE_VERSION=$(cat .nvmrc)`).
 2. Storybook opens at `http://ui.luminaw.localhost:6006`, with light and dark in the toolbar.
+   The same Storybook runs in a container, in the image CI uses, with
+   `docker compose --env-file .env.local --profile ui up ui` from the repository root.
 
 Every command (install, tests, lint, build, run) is in
 [`AGENTS.md`, Commands](https://github.com/lumina-w/w-ui/blob/main/AGENTS.md#commands).
 
+## Checks
+
+CI runs every check inside the `dev` image of `ui/Dockerfile`. From the repository root, with
+`ui="docker compose --env-file .env.local --profile ui run --rm ui"`:
+
+| Command                           | What it checks                                                                             |
+| --------------------------------- | ------------------------------------------------------------------------------------------ |
+| `$ui pnpm run lint`               | ESLint with no warnings                                                                    |
+| `$ui pnpm run typecheck`          | TypeScript                                                                                 |
+| `$ui pnpm run test:coverage`      | Unit and SSR tests, coverage at 80% (branches 75%)                                         |
+| `$ui pnpm run storybook:build`    | The Storybook the three suites below read                                                  |
+| `$ui pnpm run test:a11y`          | axe (WCAG 2.2 AA) and interactions on the built Storybook                                  |
+| `$ui pnpm run test:stories`       | Every story, with its `play` function, as a test in Chromium                               |
+| `$ui pnpm run test:visual`        | Every story in light and dark, and every atom in forced colors, against `visual/baselines` |
+| `$ui pnpm run test:visual:update` | Rewrites the baselines after an intended change; review the image diff                     |
+
+`test:visual` refuses to run outside the image, because fonts and rendering differ between
+machines. The first four also run on the host with `pnpm run <script>` inside `ui/`.
+
 ## Architecture
 
 Components are layered atoms, molecules, organisms and templates that read only semantic tokens generated
-from `src/tokens/tokens.json`. Vite builds them in library mode with one module per file, `tsc`
+from `src/tokens/tokens.tokens.json`. Vite builds them in library mode with one module per file, `tsc`
 emits the declarations and the build scripts copy the stylesheets, fonts, icons and brand files
 into `dist/`. Details in [docs/architecture.md](https://github.com/lumina-w/w-ui/blob/main/docs/architecture.md).
 
@@ -79,7 +100,9 @@ The package is public on the [npm registry](https://www.npmjs.com/package/@lumin
 installs without a token. It ships ES modules with TypeScript declarations and expects:
 
 - React and React DOM 19 as peer dependencies (only for the components; the CSS, fonts, icons
-  and brand files work in any stack).
+  and brand files work in any stack). The components that need focus management and
+  positioning install their Radix primitives (`@radix-ui/react-tooltip`, `react-select`,
+  `react-slot`) as dependencies.
 - Tailwind CSS 4 if you want the `theme.css` utilities; otherwise import `styles.css`.
 
 | Export                              | For                                                                                                                                                                                                                                                       |
@@ -88,7 +111,7 @@ installs without a token. It ships ES modules with TypeScript declarations and e
 | `@luminaw/ui/theme.css`             | Tailwind v4 consumers, after `tokens.css`. Utilities such as `bg-canvas`, `text-fg`, `text-heading-xl`                                                                                                                                                    |
 | `@luminaw/ui/styles.css`            | Precompiled component styles when the consumer does not run Tailwind v4 over the library                                                                                                                                                                  |
 | `@luminaw/ui/fonts.css`             | Self-hosted Raleway and Poppins (`fonts/*`)                                                                                                                                                                                                               |
-| `@luminaw/ui/tokens.json`           | Raw token source for scripts                                                                                                                                                                                                                              |
+| `@luminaw/ui/tokens.tokens.json`    | Token source in the DTCG 2025.10 format, for scripts and design tools                                                                                                                                                                                     |
 | `@luminaw/ui/icons/<name>.svg`      | 62 `currentColor` icons as files (catalog and product mapping in [docs/icons.md](https://github.com/lumina-w/w-ui/blob/main/docs/icons.md))                                                                                                               |
 | `@luminaw/ui/brands/<brand>/<file>` | Logo, favicon and PWA icons for `wavival` and `lumina-w`                                                                                                                                                                                                  |
 | `@luminaw/ui`                       | React 19 atoms and molecules (see [docs/components.md](https://github.com/lumina-w/w-ui/blob/main/docs/components.md)), page loader helpers (`internalNavigation`, `pageLoaderTiming`), `useToasts` and typed lists (`iconNames`, `brands`, `brandFiles`) |

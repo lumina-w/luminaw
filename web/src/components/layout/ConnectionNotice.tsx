@@ -42,7 +42,7 @@ export function ConnectionNotice() {
           <Button
             type="button"
             variant="tertiary"
-            size="compact"
+            size="sm"
             onClick={() => void updateServiceWorker(true)}
           >
             {copy.reload}

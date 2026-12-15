@@ -3,9 +3,11 @@ import { Stat } from '@/components/molecules/stat/stat';
 import { Sparkline } from '@/components/organisms/sparkline/sparkline';
 import { Modes } from '@/components/story-kit';
 
-const meta = { title: 'Organisms/Sparkline', component: Sparkline } satisfies Meta<
-  typeof Sparkline
->;
+const meta = {
+  title: 'Organisms/Sparkline',
+  tags: ['experimental'],
+  component: Sparkline,
+} satisfies Meta<typeof Sparkline>;
 export default meta;
 type Story = StoryObj;
 
