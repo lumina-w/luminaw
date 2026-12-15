@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { cn } from '@/lib/cn';
 
 export interface ListingPageProps {
-  /** Usually a `PageHeader` (`size="hero"` on a home page). */
+  /** Usually a `PageHeader` (`size="lg"` on a home page). */
   header?: ReactNode;
   /** A highlighted item above the list. */
   featured?: ReactNode;

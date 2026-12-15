@@ -58,8 +58,8 @@ export function Conversation({
               ))}
             <div className="w-conversation__bubble">
               <div className="w-conversation__meta">
-                <Text as="span" variant="label-sm">
-                  {message.author}
+                <Text asChild variant="label-sm">
+                  <span>{message.author}</span>
                 </Text>
                 <time className="w-text--caption w-tone--secondary" dateTime={message.dateTime}>
                   {message.time}

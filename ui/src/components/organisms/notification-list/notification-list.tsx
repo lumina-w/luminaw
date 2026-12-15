@@ -53,14 +53,16 @@ export function NotificationList({
               <Icon name={item.icon ?? 'bell'} size="sm" />
             </span>
             <span className="w-notification-list__text">
-              <Text as="span" variant="label-md" className="w-notification-list__title">
-                {item.unread && <span className="w-sr-only">{unreadLabel}: </span>}
-                {item.urgent && urgentLabel && <span className="w-sr-only">{urgentLabel}: </span>}
-                {item.title}
+              <Text asChild variant="label-md" className="w-notification-list__title">
+                <span>
+                  {item.unread && <span className="w-sr-only">{unreadLabel}: </span>}
+                  {item.urgent && urgentLabel && <span className="w-sr-only">{urgentLabel}: </span>}
+                  {item.title}
+                </span>
               </Text>
               {item.body && (
-                <Text as="span" variant="body-sm" tone="secondary">
-                  {item.body}
+                <Text asChild variant="body-sm" tone="secondary">
+                  <span>{item.body}</span>
                 </Text>
               )}
               <time className="w-text--caption w-tone--secondary" dateTime={item.dateTime}>

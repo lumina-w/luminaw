@@ -6,12 +6,14 @@ import {
   type HTMLAttributes,
   type MouseEvent,
   type ReactNode,
+  type Ref,
 } from 'react';
 import { cn } from '@/lib/cn';
 import { describedBy, type DisabledState } from '@/lib/disabled';
 import { DisabledReason } from '@/components/atoms/tooltip/tooltip';
 
-export interface ChipProps extends HTMLAttributes<HTMLSpanElement> {
+export interface ChipProps extends Omit<HTMLAttributes<HTMLSpanElement>, 'ref'> {
+  ref?: Ref<HTMLSpanElement>;
   children: ReactNode;
   /** Visible counter (posts per tag); read after the text. */
   count?: number;
@@ -36,8 +38,9 @@ export type FilterChipProps = Omit<
   ButtonHTMLAttributes<HTMLButtonElement>,
   'children' | 'disabled'
 > &
-  ChipProps &
+  Omit<ChipProps, 'ref'> &
   DisabledState & {
+    ref?: Ref<HTMLButtonElement>;
     /** Filter on or off, exposed as `aria-pressed`. */
     selected: boolean;
   };

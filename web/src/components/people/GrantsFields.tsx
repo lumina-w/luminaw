@@ -57,8 +57,8 @@ export function GrantsFields({ value, products, onChange }: GrantsFieldsProps) {
       </Field>
       <fieldset className="grid gap-(--w-space-2)">
         <legend>
-          <Text as="span" variant="label-md">
-            {p.sections}
+          <Text asChild variant="label-md">
+            <span>{p.sections}</span>
           </Text>
         </legend>
         <div className="flex flex-wrap gap-(--w-space-4)">
@@ -81,8 +81,8 @@ export function GrantsFields({ value, products, onChange }: GrantsFieldsProps) {
       </fieldset>
       <fieldset className="grid gap-(--w-space-2)">
         <legend>
-          <Text as="span" variant="label-md">
-            {p.products}
+          <Text asChild variant="label-md">
+            <span>{p.products}</span>
           </Text>
         </legend>
         {products.length === 0 ? (

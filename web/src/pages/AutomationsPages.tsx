@@ -131,8 +131,8 @@ function TemplateDialog({
       className="m-auto"
       open={open}
       title={
-        <Text as="span" variant="heading-sm">
-          {title}
+        <Text asChild variant="heading-sm">
+          <span>{title}</span>
         </Text>
       }
       onClose={onClose}
@@ -317,7 +317,7 @@ export function SchedulesPage() {
               <div className="flex flex-wrap gap-(--w-space-2)">
                 <Button
                   type="button"
-                  size="compact"
+                  size="sm"
                   variant="secondary"
                   icon={schedule.enabled ? 'clock' : 'arrow-right'}
                   onClick={() => void act(schedule, schedule.enabled ? 'pause' : 'resume')}
@@ -326,7 +326,7 @@ export function SchedulesPage() {
                 </Button>
                 <Button
                   type="button"
-                  size="compact"
+                  size="sm"
                   variant="secondary"
                   icon="paper-plane-tilt"
                   onClick={() => void act(schedule, 'run')}
@@ -598,7 +598,7 @@ export function RunsPage({ scope = 'queue' }: { scope?: 'queue' | 'agents' | 'al
               <div className="flex flex-wrap gap-(--w-space-2)">
                 <Button
                   type="button"
-                  size="compact"
+                  size="sm"
                   variant="secondary"
                   icon="arrow-square-out"
                   onClick={() => setOpenRun(run.id)}
@@ -609,7 +609,7 @@ export function RunsPage({ scope = 'queue' }: { scope?: 'queue' | 'agents' | 'al
                 {run.task !== null && (
                   <Button
                     type="button"
-                    size="compact"
+                    size="sm"
                     variant="ghost"
                     icon="check"
                     onClick={() => setOpenTask(run.task)}

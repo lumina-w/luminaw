@@ -91,8 +91,8 @@ export function RunDetailDialog({
       className="m-auto"
       open={runId !== null}
       title={
-        <Text as="span" variant="heading-sm">
-          {run ? `${run.task_title || run.agent_name || ''} #${run.attempt}` : w.runs}
+        <Text asChild variant="heading-sm">
+          <span>{run ? `${run.task_title || run.agent_name || ''} #${run.attempt}` : w.runs}</span>
         </Text>
       }
       onClose={onClose}
@@ -209,7 +209,7 @@ export function RunDetailDialog({
                 <Button
                   type="button"
                   variant="secondary"
-                  size="compact"
+                  size="sm"
                   icon="x"
                   disabled={busy || run.cancel_requested}
                   disabledReason={g.cancelRequested}
@@ -219,7 +219,7 @@ export function RunDetailDialog({
                 </Button>
                 <Button
                   type="submit"
-                  size="compact"
+                  size="sm"
                   icon="paper-plane-tilt"
                   disabled={busy || !text.trim()}
                   disabledReason={t.common.completeFields}

@@ -1,4 +1,4 @@
-import type { InputHTMLAttributes, ReactNode } from 'react';
+import type { InputHTMLAttributes, ReactNode, Ref } from 'react';
 import { cn } from '@/lib/cn';
 import type { DisabledState } from '@/lib/disabled';
 import { useDisabledHint } from '@/components/atoms/form/form';
@@ -9,6 +9,8 @@ export type SwitchProps = Omit<
   'type' | 'role' | 'disabled'
 > &
   DisabledState & {
+    /** The input, as a form library expects. */
+    ref?: Ref<HTMLInputElement>;
     /** Names the setting ("Email notifications"); the switch itself reports on or off. */
     children: ReactNode;
   };

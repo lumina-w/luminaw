@@ -1,0 +1,3081 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "$description": "Design tokens of @luminaw/ui, in the Design Tokens Community Group format 2025.10. The single source of tokens.css, typography.css, theme.css and the token types; edit this file and run `pnpm run tokens:build`.",
+  "palette": {
+    "$type": "color",
+    "$description": "Raw colours. Semantic colour roles alias them; components never read them.",
+    "$extensions": {
+      "co.luminaw": {
+        "tier": "primitive"
+      }
+    },
+    "white": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [1, 1, 1],
+        "hex": "#ffffff"
+      },
+      "$description": "Surfaces in light, text on action fills."
+    },
+    "blue-100": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.8706, 0.9137, 1],
+        "hex": "#dee9ff"
+      },
+      "$description": "Pale brand tint for subtle fills."
+    },
+    "blue-300": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.5098, 0.6588, 1],
+        "hex": "#82a8ff"
+      },
+      "$description": "Link hover on dark."
+    },
+    "blue-400": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.3569, 0.549, 1],
+        "hex": "#5b8cff"
+      },
+      "$description": "Links, accents and focus on dark."
+    },
+    "blue-500": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.251, 0.4824, 1],
+        "hex": "#407bff"
+      },
+      "$description": "Brand blue (#407bff): shapes, bars and markers."
+    },
+    "blue-700": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.0824, 0.3961, 0.7529],
+        "hex": "#1565c0"
+      },
+      "$description": "Action blue: buttons and links on light, every action fill."
+    },
+    "blue-800": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.0588, 0.298, 0.5686],
+        "hex": "#0f4c91"
+      },
+      "$description": "Hover of the action blue."
+    },
+    "slate-50": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.9412, 0.9569, 1],
+        "hex": "#f0f4ff"
+      },
+      "$description": "Light canvas and inputs."
+    },
+    "slate-100": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.9098, 0.9176, 0.9647],
+        "hex": "#e8eaf6"
+      },
+      "$description": "Text on dark, inverse surface."
+    },
+    "slate-200": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.8863, 0.9098, 0.9412],
+        "hex": "#e2e8f0"
+      },
+      "$description": "Light hairlines."
+    },
+    "slate-400": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.6118, 0.6392, 0.6863],
+        "hex": "#9ca3af"
+      },
+      "$description": "Secondary text on dark."
+    },
+    "slate-500": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.498, 0.5412, 0.6118],
+        "hex": "#7f8a9c"
+      },
+      "$description": "Light control borders; 3:1 on the light canvas, surface and inputs."
+    },
+    "slate-550": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.4, 0.4471, 0.5255],
+        "hex": "#667286"
+      },
+      "$description": "Dark control borders; 3:1 on the dark canvas, surface and inputs."
+    },
+    "slate-600": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.2941, 0.3333, 0.3882],
+        "hex": "#4b5563"
+      },
+      "$description": "Secondary text on light."
+    },
+    "slate-800": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.1765, 0.2157, 0.2824],
+        "hex": "#2d3748"
+      },
+      "$description": "Dark hairlines."
+    },
+    "slate-850": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.102, 0.1216, 0.1804],
+        "hex": "#1a1f2e"
+      },
+      "$description": "Dark surfaces."
+    },
+    "slate-900": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.1059, 0.1216, 0.1569],
+        "hex": "#1b1f28"
+      },
+      "$description": "Inverse band on light, code blocks."
+    },
+    "slate-925": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.102, 0.102, 0.1804],
+        "hex": "#1a1a2e"
+      },
+      "$description": "Primary text on light, code blocks on dark."
+    },
+    "slate-950": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.0588, 0.0667, 0.0902],
+        "hex": "#0f1117"
+      },
+      "$description": "Dark canvas and inputs."
+    },
+    "green-400": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.2902, 0.8706, 0.502],
+        "hex": "#4ade80"
+      },
+      "$description": "Success on dark."
+    },
+    "green-700": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.0824, 0.502, 0.2392],
+        "hex": "#15803d"
+      },
+      "$description": "Success on light."
+    },
+    "orange-400": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.9843, 0.5725, 0.2353],
+        "hex": "#fb923c"
+      },
+      "$description": "Warning on dark."
+    },
+    "orange-700": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.7608, 0.2549, 0.0471],
+        "hex": "#c2410c"
+      },
+      "$description": "Warning on light."
+    },
+    "red-300": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.9882, 0.6471, 0.6471],
+        "hex": "#fca5a5"
+      },
+      "$description": "Danger on dark."
+    },
+    "red-700": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.7255, 0.1098, 0.1098],
+        "hex": "#b91c1c"
+      },
+      "$description": "Danger on light; destructive action fill in both themes."
+    },
+    "red-800": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.6, 0.1059, 0.1059],
+        "hex": "#991b1b"
+      },
+      "$description": "Hover of the destructive action fill."
+    },
+    "blue-950": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.0902, 0.1451, 0.3294],
+        "hex": "#172554"
+      },
+      "$description": "Info tint on dark."
+    },
+    "green-100": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.8627, 0.9882, 0.9059],
+        "hex": "#dcfce7"
+      },
+      "$description": "Success tint on light."
+    },
+    "green-900": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.0784, 0.3255, 0.1765],
+        "hex": "#14532d"
+      },
+      "$description": "Success tint on dark."
+    },
+    "orange-100": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [1, 0.9294, 0.8353],
+        "hex": "#ffedd5"
+      },
+      "$description": "Warning tint on light."
+    },
+    "orange-950": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.2627, 0.0784, 0.0275],
+        "hex": "#431407"
+      },
+      "$description": "Warning tint on dark."
+    },
+    "red-100": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.9961, 0.8863, 0.8863],
+        "hex": "#fee2e2"
+      },
+      "$description": "Danger tint on light."
+    },
+    "red-950": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.2706, 0.0392, 0.0392],
+        "hex": "#450a0a"
+      },
+      "$description": "Danger tint on dark."
+    }
+  },
+  "color": {
+    "$type": "color",
+    "$description": "Colour roles, the only colours components use. $value is the light mode; the dark mode is in $extensions[\"co.luminaw\"].modes.dark.",
+    "$extensions": {
+      "co.luminaw": {
+        "tier": "semantic"
+      }
+    },
+    "bg-canvas": {
+      "$value": "{palette.slate-50}",
+      "$description": "Page background. The base every section sits on.",
+      "$extensions": {
+        "co.luminaw": {
+          "modes": {
+            "dark": "{palette.slate-950}"
+          },
+          "tailwind": "color-canvas"
+        }
+      }
+    },
+    "bg-surface": {
+      "$value": "{palette.white}",
+      "$description": "Cards, panels, menus and dialogs raised over the canvas.",
+      "$extensions": {
+        "co.luminaw": {
+          "modes": {
+            "dark": "{palette.slate-850}"
+          },
+          "tailwind": "color-surface"
+        }
+      }
+    },
+    "bg-subtle": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.251, 0.4824, 1],
+        "alpha": 0.06,
+        "hex": "#407bff"
+      },
+      "$description": "Light blue tint: hover rows, inline code, figure placeholders, quiet highlights.",
+      "$extensions": {
+        "co.luminaw": {
+          "modes": {
+            "dark": {
+              "colorSpace": "srgb",
+              "components": [0.251, 0.4824, 1],
+              "alpha": 0.08,
+              "hex": "#407bff"
+            }
+          },
+          "tailwind": "color-subtle"
+        }
+      }
+    },
+    "bg-input": {
+      "$value": "{palette.slate-50}",
+      "$description": "Inside of inputs, textareas, selects, checkboxes and choice chips.",
+      "$extensions": {
+        "co.luminaw": {
+          "modes": {
+            "dark": "{palette.slate-950}"
+          }
+        }
+      }
+    },
+    "bg-header": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.9412, 0.9569, 1],
+        "alpha": 0.85,
+        "hex": "#f0f4ff"
+      },
+      "$description": "Translucent sticky header, paired with the header blur.",
+      "$extensions": {
+        "co.luminaw": {
+          "modes": {
+            "dark": {
+              "colorSpace": "srgb",
+              "components": [0.0588, 0.0667, 0.0902],
+              "alpha": 0.85,
+              "hex": "#0f1117"
+            }
+          },
+          "tailwind": "color-header"
+        }
+      }
+    },
+    "bg-inverse": {
+      "$value": "{palette.slate-900}",
+      "$description": "Contrast bands: footer, CTA strips, tooltips. Text on it uses text-inverse.",
+      "$extensions": {
+        "co.luminaw": {
+          "modes": {
+            "dark": "{palette.slate-100}"
+          },
+          "tailwind": "color-inverse"
+        }
+      }
+    },
+    "border-default": {
+      "$value": "{palette.slate-200}",
+      "$description": "Hairlines: card edges, dividers, table rows, icon button frames.",
+      "$extensions": {
+        "co.luminaw": {
+          "modes": {
+            "dark": "{palette.slate-800}"
+          },
+          "tailwind": "color-border"
+        }
+      }
+    },
+    "border-strong": {
+      "$value": "{palette.slate-500}",
+      "$description": "Control borders (inputs, checkboxes, selects) and emphasized dividers. Reaches 3:1 on canvas, surface and inputs, so a control is visible by its edge.",
+      "$extensions": {
+        "co.luminaw": {
+          "modes": {
+            "dark": "{palette.slate-550}"
+          },
+          "tailwind": "color-border-strong"
+        }
+      }
+    },
+    "border-emphasis": {
+      "$value": "{palette.slate-925}",
+      "$description": "High-contrast rules: section separators and outlined headings.",
+      "$extensions": {
+        "co.luminaw": {
+          "modes": {
+            "dark": "{palette.slate-100}"
+          },
+          "tailwind": "color-border-emphasis"
+        }
+      }
+    },
+    "text-primary": {
+      "$value": "{palette.slate-925}",
+      "$description": "Body copy, headings and every default text.",
+      "$extensions": {
+        "co.luminaw": {
+          "modes": {
+            "dark": "{palette.slate-100}"
+          },
+          "tailwind": "color-fg"
+        }
+      }
+    },
+    "text-secondary": {
+      "$value": "{palette.slate-600}",
+      "$description": "Supporting text: captions, metadata, helper text, inactive navigation.",
+      "$extensions": {
+        "co.luminaw": {
+          "modes": {
+            "dark": "{palette.slate-400}"
+          },
+          "tailwind": "color-fg-muted"
+        }
+      }
+    },
+    "text-inverse": {
+      "$value": "{palette.slate-100}",
+      "$description": "Text on bg-inverse bands only.",
+      "$extensions": {
+        "co.luminaw": {
+          "modes": {
+            "dark": "{palette.slate-925}"
+          },
+          "tailwind": "color-fg-inverse"
+        }
+      }
+    },
+    "text-link": {
+      "$value": "{palette.blue-700}",
+      "$description": "Interactive text: links, tertiary buttons, eyebrows, outlined tags, icons.",
+      "$extensions": {
+        "co.luminaw": {
+          "modes": {
+            "dark": "{palette.blue-400}"
+          },
+          "tailwind": "color-link"
+        }
+      }
+    },
+    "text-link-hover": {
+      "$value": "{palette.blue-800}",
+      "$description": "Hover state of text-link.",
+      "$extensions": {
+        "co.luminaw": {
+          "modes": {
+            "dark": "{palette.blue-300}"
+          },
+          "tailwind": "color-link-hover"
+        }
+      }
+    },
+    "text-accent": {
+      "$value": "{palette.blue-700}",
+      "$description": "Blue for emphasis that is not clickable: indexes, figures, highlighted words in titles.",
+      "$extensions": {
+        "co.luminaw": {
+          "modes": {
+            "dark": "{palette.blue-400}"
+          },
+          "tailwind": "color-accent-text"
+        }
+      }
+    },
+    "accent": {
+      "$value": "{palette.blue-500}",
+      "$description": "Brand blue for shapes, not text: active nav bar, rules, markers, progress fill, figure bar.",
+      "$extensions": {
+        "co.luminaw": {
+          "modes": {
+            "dark": "{palette.blue-500}"
+          },
+          "tailwind": "color-accent"
+        }
+      }
+    },
+    "accent-subtle": {
+      "$value": "{palette.blue-100}",
+      "$description": "Pale brand blue fill: avatar background, current pill nav, subtle badge.",
+      "$extensions": {
+        "co.luminaw": {
+          "modes": {
+            "dark": {
+              "colorSpace": "srgb",
+              "components": [0.251, 0.4824, 1],
+              "alpha": 0.1,
+              "hex": "#407bff"
+            }
+          },
+          "tailwind": "color-accent-subtle"
+        }
+      }
+    },
+    "action-primary": {
+      "$value": "{palette.blue-700}",
+      "$description": "Brand blue fill for what matters: primary button, selected chips, checked controls, FAB.",
+      "$extensions": {
+        "co.luminaw": {
+          "modes": {
+            "dark": "{palette.blue-700}"
+          },
+          "tailwind": "color-action"
+        }
+      }
+    },
+    "action-primary-hover": {
+      "$value": "{palette.blue-800}",
+      "$description": "Hover state of every action-primary fill.",
+      "$extensions": {
+        "co.luminaw": {
+          "modes": {
+            "dark": "{palette.blue-800}"
+          },
+          "tailwind": "color-action-hover"
+        }
+      }
+    },
+    "action-danger": {
+      "$value": "{palette.red-700}",
+      "$description": "Red fill of destructive primary buttons: confirm a delete or a revoke. Same red in both themes so white text keeps its contrast; secondary and ghost danger buttons use status-danger instead.",
+      "$extensions": {
+        "co.luminaw": {
+          "modes": {
+            "dark": "{palette.red-700}"
+          }
+        }
+      }
+    },
+    "action-danger-hover": {
+      "$value": "{palette.red-800}",
+      "$description": "Hover state of every action-danger fill.",
+      "$extensions": {
+        "co.luminaw": {
+          "modes": {
+            "dark": "{palette.red-800}"
+          }
+        }
+      }
+    },
+    "text-on-action": {
+      "$value": "{palette.white}",
+      "$description": "Text and icons on action-primary and action-danger fills.",
+      "$extensions": {
+        "co.luminaw": {
+          "modes": {
+            "dark": "{palette.white}"
+          },
+          "tailwind": "color-on-action"
+        }
+      }
+    },
+    "focus-ring": {
+      "$value": "{palette.blue-700}",
+      "$description": "Keyboard focus outline on every interactive element.",
+      "$extensions": {
+        "co.luminaw": {
+          "modes": {
+            "dark": "{palette.blue-400}"
+          },
+          "tailwind": "color-focus"
+        }
+      }
+    },
+    "status-success": {
+      "$value": "{palette.green-700}",
+      "$description": "Success text, dots and borders: published, live, payment received.",
+      "$extensions": {
+        "co.luminaw": {
+          "modes": {
+            "dark": "{palette.green-400}"
+          },
+          "tailwind": "color-success"
+        }
+      }
+    },
+    "status-warning": {
+      "$value": "{palette.orange-700}",
+      "$description": "Warning text, dots and borders: pending, coming soon, expiring.",
+      "$extensions": {
+        "co.luminaw": {
+          "modes": {
+            "dark": "{palette.orange-400}"
+          },
+          "tailwind": "color-warning"
+        }
+      }
+    },
+    "status-danger": {
+      "$value": "{palette.red-700}",
+      "$description": "Errors and destructive states: invalid fields, declined, removed.",
+      "$extensions": {
+        "co.luminaw": {
+          "modes": {
+            "dark": "{palette.red-300}"
+          },
+          "tailwind": "color-danger"
+        }
+      }
+    },
+    "status-info": {
+      "$value": "{palette.blue-700}",
+      "$description": "Informative states: draft, in review, notices.",
+      "$extensions": {
+        "co.luminaw": {
+          "modes": {
+            "dark": "{palette.blue-400}"
+          },
+          "tailwind": "color-info"
+        }
+      }
+    },
+    "status-success-subtle": {
+      "$value": "{palette.green-100}",
+      "$description": "Background of success badges and notices.",
+      "$extensions": {
+        "co.luminaw": {
+          "modes": {
+            "dark": "{palette.green-900}"
+          }
+        }
+      }
+    },
+    "status-warning-subtle": {
+      "$value": "{palette.orange-100}",
+      "$description": "Background of warning badges and notices.",
+      "$extensions": {
+        "co.luminaw": {
+          "modes": {
+            "dark": "{palette.orange-950}"
+          }
+        }
+      }
+    },
+    "status-danger-subtle": {
+      "$value": "{palette.red-100}",
+      "$description": "Background of danger badges and notices.",
+      "$extensions": {
+        "co.luminaw": {
+          "modes": {
+            "dark": "{palette.red-950}"
+          }
+        }
+      }
+    },
+    "status-info-subtle": {
+      "$value": "{palette.blue-100}",
+      "$description": "Background of info badges and notices.",
+      "$extensions": {
+        "co.luminaw": {
+          "modes": {
+            "dark": "{palette.blue-950}"
+          }
+        }
+      }
+    },
+    "selection": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.251, 0.4824, 1],
+        "alpha": 0.24,
+        "hex": "#407bff"
+      },
+      "$description": "Background of selected text.",
+      "$extensions": {
+        "co.luminaw": {
+          "modes": {
+            "dark": {
+              "colorSpace": "srgb",
+              "components": [0.251, 0.4824, 1],
+              "alpha": 0.32,
+              "hex": "#407bff"
+            }
+          }
+        }
+      }
+    },
+    "scrim": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.0588, 0.0667, 0.0902],
+        "alpha": 0.6,
+        "hex": "#0f1117"
+      },
+      "$description": "Overlay behind dialogs, drawers and the mobile menu.",
+      "$extensions": {
+        "co.luminaw": {
+          "modes": {
+            "dark": {
+              "colorSpace": "srgb",
+              "components": [0, 0, 0],
+              "alpha": 0.7,
+              "hex": "#000000"
+            }
+          },
+          "tailwind": "color-scrim"
+        }
+      }
+    },
+    "bg-code": {
+      "$value": "{palette.slate-900}",
+      "$description": "Code blocks and terminal cards; dark in both themes.",
+      "$extensions": {
+        "co.luminaw": {
+          "modes": {
+            "dark": "{palette.slate-925}"
+          }
+        }
+      }
+    },
+    "text-code": {
+      "$value": "{palette.slate-100}",
+      "$description": "Text inside code blocks.",
+      "$extensions": {
+        "co.luminaw": {
+          "modes": {
+            "dark": "{palette.slate-100}"
+          }
+        }
+      }
+    },
+    "chart-1": {
+      "$value": "{palette.blue-700}",
+      "$description": "First chart series; the brand blue. Also tints cohort cells.",
+      "$extensions": {
+        "co.luminaw": {
+          "modes": {
+            "dark": "{palette.blue-400}"
+          }
+        }
+      }
+    },
+    "chart-2": {
+      "$value": "{palette.green-700}",
+      "$description": "Second chart series; green, for income and growth.",
+      "$extensions": {
+        "co.luminaw": {
+          "modes": {
+            "dark": "{palette.green-400}"
+          }
+        }
+      }
+    },
+    "chart-3": {
+      "$value": "{palette.orange-700}",
+      "$description": "Third chart series; orange.",
+      "$extensions": {
+        "co.luminaw": {
+          "modes": {
+            "dark": "{palette.orange-400}"
+          }
+        }
+      }
+    },
+    "chart-4": {
+      "$value": "{palette.slate-600}",
+      "$description": "Fourth chart series; neutral slate.",
+      "$extensions": {
+        "co.luminaw": {
+          "modes": {
+            "dark": "{palette.slate-400}"
+          }
+        }
+      }
+    },
+    "chart-5": {
+      "$value": "{palette.red-700}",
+      "$description": "Fifth chart series; red, for expenses and losses.",
+      "$extensions": {
+        "co.luminaw": {
+          "modes": {
+            "dark": "{palette.red-300}"
+          }
+        }
+      }
+    }
+  },
+  "font": {
+    "family": {
+      "$type": "fontFamily",
+      "$description": "Typeface stacks. Text styles alias them.",
+      "$extensions": {
+        "co.luminaw": {
+          "tier": "primitive"
+        }
+      },
+      "display": {
+        "$value": ["Raleway", "system-ui", "sans-serif"],
+        "$description": "Raleway: headings, display lines, labels, buttons and navigation.",
+        "$extensions": {
+          "co.luminaw": {
+            "tailwind": "font-display"
+          }
+        }
+      },
+      "body": {
+        "$value": ["Poppins", "system-ui", "-apple-system", "Segoe UI", "sans-serif"],
+        "$description": "Poppins: body copy, captions, form text and chips.",
+        "$extensions": {
+          "co.luminaw": {
+            "tailwind": "font-body"
+          }
+        }
+      },
+      "mono": {
+        "$value": [
+          "ui-monospace",
+          "SFMono-Regular",
+          "Cascadia Code",
+          "Menlo",
+          "Consolas",
+          "monospace"
+        ],
+        "$description": "System monospace: code, keyboard keys and metadata lines.",
+        "$extensions": {
+          "co.luminaw": {
+            "tailwind": "font-mono"
+          }
+        }
+      }
+    },
+    "weight": {
+      "$type": "fontWeight",
+      "$description": "Weights available in the bundled fonts. Text styles alias them.",
+      "$extensions": {
+        "co.luminaw": {
+          "tier": "primitive"
+        }
+      },
+      "regular": {
+        "$value": 400,
+        "$description": "Body copy and captions."
+      },
+      "medium": {
+        "$value": 500,
+        "$description": "Chips and quiet emphasis inside body text."
+      },
+      "semibold": {
+        "$value": 600,
+        "$description": "Status labels, metadata and emphasized body text."
+      },
+      "bold": {
+        "$value": 700,
+        "$description": "Small headings, labels, buttons and navigation."
+      },
+      "extrabold": {
+        "$value": 800,
+        "$description": "Display lines, large headings, figures and quotes."
+      }
+    },
+    "style": {
+      "$type": "typography",
+      "$description": "Text styles, the only way components set type. Tracking in em and text-transform have no DTCG type and live in $extensions[\"co.luminaw\"]; letterSpacing in $value is the pixel equivalent at the largest size.",
+      "$extensions": {
+        "co.luminaw": {
+          "tier": "semantic"
+        }
+      },
+      "display-2xl": {
+        "$value": {
+          "fontFamily": "{font.family.display}",
+          "fontWeight": "{font.weight.extrabold}",
+          "fontSize": {
+            "value": 160,
+            "unit": "px"
+          },
+          "lineHeight": 0.9,
+          "letterSpacing": {
+            "value": -8,
+            "unit": "px"
+          }
+        },
+        "$description": "One-word hero statements on the home page.",
+        "$extensions": {
+          "co.luminaw": {
+            "letterSpacingEm": -0.05,
+            "textTransform": "none",
+            "fluid": {
+              "min": {
+                "value": 56,
+                "unit": "px"
+              },
+              "preferred": "10vw",
+              "max": {
+                "value": 160,
+                "unit": "px"
+              }
+            }
+          }
+        }
+      },
+      "display-xl": {
+        "$value": {
+          "fontFamily": "{font.family.display}",
+          "fontWeight": "{font.weight.extrabold}",
+          "fontSize": {
+            "value": 148,
+            "unit": "px"
+          },
+          "lineHeight": 0.92,
+          "letterSpacing": {
+            "value": -6.66,
+            "unit": "px"
+          }
+        },
+        "$description": "Home hero title.",
+        "$extensions": {
+          "co.luminaw": {
+            "letterSpacingEm": -0.045,
+            "textTransform": "none",
+            "fluid": {
+              "min": {
+                "value": 52,
+                "unit": "px"
+              },
+              "preferred": "9vw",
+              "max": {
+                "value": 148,
+                "unit": "px"
+              }
+            }
+          }
+        }
+      },
+      "display-lg": {
+        "$value": {
+          "fontFamily": "{font.family.display}",
+          "fontWeight": "{font.weight.extrabold}",
+          "fontSize": {
+            "value": 108,
+            "unit": "px"
+          },
+          "lineHeight": 0.95,
+          "letterSpacing": {
+            "value": -4.32,
+            "unit": "px"
+          }
+        },
+        "$description": "Hero title of inner pages.",
+        "$extensions": {
+          "co.luminaw": {
+            "letterSpacingEm": -0.04,
+            "textTransform": "none",
+            "fluid": {
+              "min": {
+                "value": 44,
+                "unit": "px"
+              },
+              "preferred": "7vw",
+              "max": {
+                "value": 108,
+                "unit": "px"
+              }
+            }
+          }
+        }
+      },
+      "display-md": {
+        "$value": {
+          "fontFamily": "{font.family.display}",
+          "fontWeight": "{font.weight.extrabold}",
+          "fontSize": {
+            "value": 100,
+            "unit": "px"
+          },
+          "lineHeight": 0.95,
+          "letterSpacing": {
+            "value": -4,
+            "unit": "px"
+          }
+        },
+        "$description": "Large section openers and CTA bands.",
+        "$extensions": {
+          "co.luminaw": {
+            "letterSpacingEm": -0.04,
+            "textTransform": "none",
+            "fluid": {
+              "min": {
+                "value": 40,
+                "unit": "px"
+              },
+              "preferred": "6.4vw",
+              "max": {
+                "value": 100,
+                "unit": "px"
+              }
+            }
+          }
+        }
+      },
+      "display-sm": {
+        "$value": {
+          "fontFamily": "{font.family.display}",
+          "fontWeight": "{font.weight.extrabold}",
+          "fontSize": {
+            "value": 80,
+            "unit": "px"
+          },
+          "lineHeight": 0.98,
+          "letterSpacing": {
+            "value": -3.2,
+            "unit": "px"
+          }
+        },
+        "$description": "Page title (h1) of articles and listings.",
+        "$extensions": {
+          "co.luminaw": {
+            "letterSpacingEm": -0.04,
+            "textTransform": "none",
+            "fluid": {
+              "min": {
+                "value": 36,
+                "unit": "px"
+              },
+              "preferred": "5.2vw",
+              "max": {
+                "value": 80,
+                "unit": "px"
+              }
+            }
+          }
+        }
+      },
+      "heading-xl": {
+        "$value": {
+          "fontFamily": "{font.family.display}",
+          "fontWeight": "{font.weight.extrabold}",
+          "fontSize": {
+            "value": 72,
+            "unit": "px"
+          },
+          "lineHeight": 1,
+          "letterSpacing": {
+            "value": -2.52,
+            "unit": "px"
+          }
+        },
+        "$description": "Section titles (h2) on landing pages.",
+        "$extensions": {
+          "co.luminaw": {
+            "letterSpacingEm": -0.035,
+            "textTransform": "none",
+            "fluid": {
+              "min": {
+                "value": 36,
+                "unit": "px"
+              },
+              "preferred": "5vw",
+              "max": {
+                "value": 72,
+                "unit": "px"
+              }
+            }
+          }
+        }
+      },
+      "heading-lg": {
+        "$value": {
+          "fontFamily": "{font.family.display}",
+          "fontWeight": "{font.weight.extrabold}",
+          "fontSize": {
+            "value": 56,
+            "unit": "px"
+          },
+          "lineHeight": 1,
+          "letterSpacing": {
+            "value": -1.68,
+            "unit": "px"
+          }
+        },
+        "$description": "Section titles inside long pages.",
+        "$extensions": {
+          "co.luminaw": {
+            "letterSpacingEm": -0.03,
+            "textTransform": "none",
+            "fluid": {
+              "min": {
+                "value": 32,
+                "unit": "px"
+              },
+              "preferred": "4vw",
+              "max": {
+                "value": 56,
+                "unit": "px"
+              }
+            }
+          }
+        }
+      },
+      "heading-md": {
+        "$value": {
+          "fontFamily": "{font.family.display}",
+          "fontWeight": "{font.weight.extrabold}",
+          "fontSize": {
+            "value": 48,
+            "unit": "px"
+          },
+          "lineHeight": 1.05,
+          "letterSpacing": {
+            "value": -1.44,
+            "unit": "px"
+          }
+        },
+        "$description": "Subsection titles (h3), dialog titles.",
+        "$extensions": {
+          "co.luminaw": {
+            "letterSpacingEm": -0.03,
+            "textTransform": "none",
+            "fluid": {
+              "min": {
+                "value": 28,
+                "unit": "px"
+              },
+              "preferred": "3.4vw",
+              "max": {
+                "value": 48,
+                "unit": "px"
+              }
+            }
+          }
+        }
+      },
+      "heading-sm": {
+        "$value": {
+          "fontFamily": "{font.family.display}",
+          "fontWeight": "{font.weight.bold}",
+          "fontSize": {
+            "value": 24,
+            "unit": "px"
+          },
+          "lineHeight": 1.2,
+          "letterSpacing": {
+            "value": -0.24,
+            "unit": "px"
+          }
+        },
+        "$description": "Card titles, plan names, form section titles.",
+        "$extensions": {
+          "co.luminaw": {
+            "letterSpacingEm": -0.01,
+            "textTransform": "none",
+            "fluid": {
+              "min": {
+                "value": 20,
+                "unit": "px"
+              },
+              "preferred": "1.8vw",
+              "max": {
+                "value": 24,
+                "unit": "px"
+              }
+            }
+          }
+        }
+      },
+      "heading-xs": {
+        "$value": {
+          "fontFamily": "{font.family.display}",
+          "fontWeight": "{font.weight.bold}",
+          "fontSize": {
+            "value": 17,
+            "unit": "px"
+          },
+          "lineHeight": 1.3,
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          }
+        },
+        "$description": "Small card titles, list item titles, sidebars.",
+        "$extensions": {
+          "co.luminaw": {
+            "letterSpacingEm": 0,
+            "textTransform": "none"
+          }
+        }
+      },
+      "lead": {
+        "$value": {
+          "fontFamily": "{font.family.display}",
+          "fontWeight": "{font.weight.bold}",
+          "fontSize": {
+            "value": 30,
+            "unit": "px"
+          },
+          "lineHeight": 1.25,
+          "letterSpacing": {
+            "value": -0.3,
+            "unit": "px"
+          }
+        },
+        "$description": "Intro paragraph under a hero or section title.",
+        "$extensions": {
+          "co.luminaw": {
+            "letterSpacingEm": -0.01,
+            "textTransform": "none",
+            "fluid": {
+              "min": {
+                "value": 22,
+                "unit": "px"
+              },
+              "preferred": "2.2vw",
+              "max": {
+                "value": 30,
+                "unit": "px"
+              }
+            }
+          }
+        }
+      },
+      "body-lg": {
+        "$value": {
+          "fontFamily": "{font.family.body}",
+          "fontWeight": "{font.weight.regular}",
+          "fontSize": {
+            "value": 18,
+            "unit": "px"
+          },
+          "lineHeight": 1.7,
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          }
+        },
+        "$description": "Article body and long reading.",
+        "$extensions": {
+          "co.luminaw": {
+            "letterSpacingEm": 0,
+            "textTransform": "none"
+          }
+        }
+      },
+      "body-md": {
+        "$value": {
+          "fontFamily": "{font.family.body}",
+          "fontWeight": "{font.weight.regular}",
+          "fontSize": {
+            "value": 16,
+            "unit": "px"
+          },
+          "lineHeight": 1.75,
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          }
+        },
+        "$description": "Default body copy.",
+        "$extensions": {
+          "co.luminaw": {
+            "letterSpacingEm": 0,
+            "textTransform": "none"
+          }
+        }
+      },
+      "body-sm": {
+        "$value": {
+          "fontFamily": "{font.family.body}",
+          "fontWeight": "{font.weight.regular}",
+          "fontSize": {
+            "value": 15,
+            "unit": "px"
+          },
+          "lineHeight": 1.75,
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          }
+        },
+        "$description": "Dense copy: cards, forms, footers, lists.",
+        "$extensions": {
+          "co.luminaw": {
+            "letterSpacingEm": 0,
+            "textTransform": "none"
+          }
+        }
+      },
+      "caption": {
+        "$value": {
+          "fontFamily": "{font.family.body}",
+          "fontWeight": "{font.weight.regular}",
+          "fontSize": {
+            "value": 14,
+            "unit": "px"
+          },
+          "lineHeight": 1.5,
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          }
+        },
+        "$description": "Supporting text, notices, stat labels.",
+        "$extensions": {
+          "co.luminaw": {
+            "letterSpacingEm": 0,
+            "textTransform": "none"
+          }
+        }
+      },
+      "caption-sm": {
+        "$value": {
+          "fontFamily": "{font.family.body}",
+          "fontWeight": "{font.weight.regular}",
+          "fontSize": {
+            "value": 13,
+            "unit": "px"
+          },
+          "lineHeight": 1.5,
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          }
+        },
+        "$description": "Helper and error text, figure captions, attributions.",
+        "$extensions": {
+          "co.luminaw": {
+            "letterSpacingEm": 0,
+            "textTransform": "none"
+          }
+        }
+      },
+      "label-md": {
+        "$value": {
+          "fontFamily": "{font.family.display}",
+          "fontWeight": "{font.weight.bold}",
+          "fontSize": {
+            "value": 12,
+            "unit": "px"
+          },
+          "lineHeight": 1,
+          "letterSpacing": {
+            "value": 1.92,
+            "unit": "px"
+          }
+        },
+        "$description": "Eyebrows, field labels, notice titles.",
+        "$extensions": {
+          "co.luminaw": {
+            "letterSpacingEm": 0.16,
+            "textTransform": "uppercase"
+          }
+        }
+      },
+      "label-sm": {
+        "$value": {
+          "fontFamily": "{font.family.display}",
+          "fontWeight": "{font.weight.bold}",
+          "fontSize": {
+            "value": 11,
+            "unit": "px"
+          },
+          "lineHeight": 1,
+          "letterSpacing": {
+            "value": 1.76,
+            "unit": "px"
+          }
+        },
+        "$description": "Badges, tags, table headers.",
+        "$extensions": {
+          "co.luminaw": {
+            "letterSpacingEm": 0.16,
+            "textTransform": "uppercase"
+          }
+        }
+      },
+      "index": {
+        "$value": {
+          "fontFamily": "{font.family.display}",
+          "fontWeight": "{font.weight.extrabold}",
+          "fontSize": {
+            "value": 13,
+            "unit": "px"
+          },
+          "lineHeight": 1,
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          }
+        },
+        "$description": "Two-digit list numbers (01, 02).",
+        "$extensions": {
+          "co.luminaw": {
+            "letterSpacingEm": 0,
+            "textTransform": "none"
+          }
+        }
+      },
+      "chip": {
+        "$value": {
+          "fontFamily": "{font.family.body}",
+          "fontWeight": "{font.weight.medium}",
+          "fontSize": {
+            "value": 12,
+            "unit": "px"
+          },
+          "lineHeight": 1.2,
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          }
+        },
+        "$description": "Chips and filter chips.",
+        "$extensions": {
+          "co.luminaw": {
+            "letterSpacingEm": 0,
+            "textTransform": "none"
+          }
+        }
+      },
+      "status": {
+        "$value": {
+          "fontFamily": "{font.family.body}",
+          "fontWeight": "{font.weight.semibold}",
+          "fontSize": {
+            "value": 12,
+            "unit": "px"
+          },
+          "lineHeight": 1,
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          }
+        },
+        "$description": "Status dot labels.",
+        "$extensions": {
+          "co.luminaw": {
+            "letterSpacingEm": 0,
+            "textTransform": "none"
+          }
+        }
+      },
+      "button": {
+        "$value": {
+          "fontFamily": "{font.family.display}",
+          "fontWeight": "{font.weight.bold}",
+          "fontSize": {
+            "value": 13,
+            "unit": "px"
+          },
+          "lineHeight": 1,
+          "letterSpacing": {
+            "value": 1.3,
+            "unit": "px"
+          }
+        },
+        "$description": "Button labels (md and lg).",
+        "$extensions": {
+          "co.luminaw": {
+            "letterSpacingEm": 0.1,
+            "textTransform": "uppercase"
+          }
+        }
+      },
+      "button-sm": {
+        "$value": {
+          "fontFamily": "{font.family.display}",
+          "fontWeight": "{font.weight.bold}",
+          "fontSize": {
+            "value": 12,
+            "unit": "px"
+          },
+          "lineHeight": 1,
+          "letterSpacing": {
+            "value": 1.44,
+            "unit": "px"
+          }
+        },
+        "$description": "Compact button labels.",
+        "$extensions": {
+          "co.luminaw": {
+            "letterSpacingEm": 0.12,
+            "textTransform": "uppercase"
+          }
+        }
+      },
+      "code": {
+        "$value": {
+          "fontFamily": "{font.family.mono}",
+          "fontWeight": "{font.weight.regular}",
+          "fontSize": {
+            "value": 14,
+            "unit": "px"
+          },
+          "lineHeight": 1.6,
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          }
+        },
+        "$description": "Code blocks and inline code.",
+        "$extensions": {
+          "co.luminaw": {
+            "letterSpacingEm": 0,
+            "textTransform": "none"
+          }
+        }
+      },
+      "quote-lg": {
+        "$value": {
+          "fontFamily": "{font.family.display}",
+          "fontWeight": "{font.weight.extrabold}",
+          "fontSize": {
+            "value": 52,
+            "unit": "px"
+          },
+          "lineHeight": 1.12,
+          "letterSpacing": {
+            "value": -1.3,
+            "unit": "px"
+          }
+        },
+        "$description": "Statement quotes: manifesto lines, testimonials.",
+        "$extensions": {
+          "co.luminaw": {
+            "letterSpacingEm": -0.025,
+            "textTransform": "none",
+            "fluid": {
+              "min": {
+                "value": 28,
+                "unit": "px"
+              },
+              "preferred": "3.6vw",
+              "max": {
+                "value": 52,
+                "unit": "px"
+              }
+            }
+          }
+        }
+      },
+      "quote-md": {
+        "$value": {
+          "fontFamily": "{font.family.display}",
+          "fontWeight": "{font.weight.extrabold}",
+          "fontSize": {
+            "value": 46,
+            "unit": "px"
+          },
+          "lineHeight": 1.12,
+          "letterSpacing": {
+            "value": -1.15,
+            "unit": "px"
+          }
+        },
+        "$description": "Pull quotes inside articles.",
+        "$extensions": {
+          "co.luminaw": {
+            "letterSpacingEm": -0.025,
+            "textTransform": "none",
+            "fluid": {
+              "min": {
+                "value": 26,
+                "unit": "px"
+              },
+              "preferred": "3.2vw",
+              "max": {
+                "value": 46,
+                "unit": "px"
+              }
+            }
+          }
+        }
+      },
+      "quote-sm": {
+        "$value": {
+          "fontFamily": "{font.family.display}",
+          "fontWeight": "{font.weight.bold}",
+          "fontSize": {
+            "value": 22,
+            "unit": "px"
+          },
+          "lineHeight": 1.35,
+          "letterSpacing": {
+            "value": -0.22,
+            "unit": "px"
+          }
+        },
+        "$description": "Block quotes inside articles.",
+        "$extensions": {
+          "co.luminaw": {
+            "letterSpacingEm": -0.01,
+            "textTransform": "none"
+          }
+        }
+      },
+      "stat-lg": {
+        "$value": {
+          "fontFamily": "{font.family.display}",
+          "fontWeight": "{font.weight.extrabold}",
+          "fontSize": {
+            "value": 60,
+            "unit": "px"
+          },
+          "lineHeight": 1,
+          "letterSpacing": {
+            "value": -2.4,
+            "unit": "px"
+          }
+        },
+        "$description": "Headline figures on landing pages.",
+        "$extensions": {
+          "co.luminaw": {
+            "letterSpacingEm": -0.04,
+            "textTransform": "none",
+            "fluid": {
+              "min": {
+                "value": 40,
+                "unit": "px"
+              },
+              "preferred": "5vw",
+              "max": {
+                "value": 60,
+                "unit": "px"
+              }
+            }
+          }
+        }
+      },
+      "stat-md": {
+        "$value": {
+          "fontFamily": "{font.family.display}",
+          "fontWeight": "{font.weight.extrabold}",
+          "fontSize": {
+            "value": 48,
+            "unit": "px"
+          },
+          "lineHeight": 1,
+          "letterSpacing": {
+            "value": -1.92,
+            "unit": "px"
+          }
+        },
+        "$description": "Figures in result grids.",
+        "$extensions": {
+          "co.luminaw": {
+            "letterSpacingEm": -0.04,
+            "textTransform": "none",
+            "fluid": {
+              "min": {
+                "value": 32,
+                "unit": "px"
+              },
+              "preferred": "4vw",
+              "max": {
+                "value": 48,
+                "unit": "px"
+              }
+            }
+          }
+        }
+      },
+      "stat-sm": {
+        "$value": {
+          "fontFamily": "{font.family.display}",
+          "fontWeight": "{font.weight.extrabold}",
+          "fontSize": {
+            "value": 26,
+            "unit": "px"
+          },
+          "lineHeight": 1,
+          "letterSpacing": {
+            "value": -0.52,
+            "unit": "px"
+          }
+        },
+        "$description": "Dashboard KPIs.",
+        "$extensions": {
+          "co.luminaw": {
+            "letterSpacingEm": -0.02,
+            "textTransform": "none"
+          }
+        }
+      },
+      "numeral": {
+        "$value": {
+          "fontFamily": "{font.family.display}",
+          "fontWeight": "{font.weight.extrabold}",
+          "fontSize": {
+            "value": 80,
+            "unit": "px"
+          },
+          "lineHeight": 0.9,
+          "letterSpacing": {
+            "value": -3.2,
+            "unit": "px"
+          }
+        },
+        "$description": "Large faint decorative numbers behind sections.",
+        "$extensions": {
+          "co.luminaw": {
+            "letterSpacingEm": -0.04,
+            "textTransform": "none",
+            "fluid": {
+              "min": {
+                "value": 40,
+                "unit": "px"
+              },
+              "preferred": "6.4vw",
+              "max": {
+                "value": 80,
+                "unit": "px"
+              }
+            }
+          }
+        }
+      },
+      "nav": {
+        "$value": {
+          "fontFamily": "{font.family.display}",
+          "fontWeight": "{font.weight.bold}",
+          "fontSize": {
+            "value": 12,
+            "unit": "px"
+          },
+          "lineHeight": 1,
+          "letterSpacing": {
+            "value": 1.68,
+            "unit": "px"
+          }
+        },
+        "$description": "Header navigation links and the language toggle.",
+        "$extensions": {
+          "co.luminaw": {
+            "letterSpacingEm": 0.14,
+            "textTransform": "uppercase"
+          }
+        }
+      },
+      "meta": {
+        "$value": {
+          "fontFamily": "{font.family.mono}",
+          "fontWeight": "{font.weight.semibold}",
+          "fontSize": {
+            "value": 12,
+            "unit": "px"
+          },
+          "lineHeight": 1.4,
+          "letterSpacing": {
+            "value": 0.72,
+            "unit": "px"
+          }
+        },
+        "$description": "Post metadata, timestamps, trends.",
+        "$extensions": {
+          "co.luminaw": {
+            "letterSpacingEm": 0.06,
+            "textTransform": "uppercase"
+          }
+        }
+      },
+      "code-entry": {
+        "$value": {
+          "fontFamily": "{font.family.body}",
+          "fontWeight": "{font.weight.regular}",
+          "fontSize": {
+            "value": 16,
+            "unit": "px"
+          },
+          "lineHeight": 1.5,
+          "letterSpacing": {
+            "value": 4.8,
+            "unit": "px"
+          }
+        },
+        "$description": "One-time code inputs: spaced digits that read one by one.",
+        "$extensions": {
+          "co.luminaw": {
+            "letterSpacingEm": 0.3,
+            "textTransform": "none"
+          }
+        }
+      }
+    }
+  },
+  "typeface": {
+    "$type": "fontFamily",
+    "$description": "The families components read, by purpose. Text styles carry their own family; these are for the few parts set outside a style.",
+    "$extensions": {
+      "co.luminaw": {
+        "tier": "semantic"
+      }
+    },
+    "brand": {
+      "$value": "{font.family.display}",
+      "$description": "The brand family, for marks set in it: the logo wordmark and avatar initials."
+    },
+    "text": {
+      "$value": "{font.family.body}",
+      "$description": "The reading family, for the page body."
+    },
+    "code": {
+      "$value": "{font.family.mono}",
+      "$description": "Code, keyboard keys and counters whose digits must line up."
+    }
+  },
+  "weight": {
+    "$type": "fontWeight",
+    "$description": "The weights components read, by purpose, for the few parts that change weight outside a text style.",
+    "$extensions": {
+      "co.luminaw": {
+        "tier": "semantic"
+      }
+    },
+    "nav": {
+      "$value": "{font.weight.medium}",
+      "$description": "Pill navigation links at rest."
+    },
+    "emphasis": {
+      "$value": "{font.weight.semibold}",
+      "$description": "Short text set apart from the text around it: a calendar title and weekday headers, a price period, the name in an account menu."
+    },
+    "selected": {
+      "$value": "{font.weight.semibold}",
+      "$description": "The selected item of a set, with another cue: the chosen option, the current page, the pressed day, the checked chip."
+    },
+    "mark": {
+      "$value": "{font.weight.extrabold}",
+      "$description": "Marks read at a glance: the required asterisk, avatar initials, the language toggle, the logo."
+    }
+  },
+  "space": {
+    "0": {
+      "$value": {
+        "value": 0,
+        "unit": "px"
+      },
+      "$description": "0px step of the spacing scale."
+    },
+    "1": {
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      },
+      "$description": "4px step of the spacing scale."
+    },
+    "2": {
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      },
+      "$description": "8px step of the spacing scale."
+    },
+    "3": {
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      },
+      "$description": "12px step of the spacing scale."
+    },
+    "4": {
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      },
+      "$description": "16px step of the spacing scale."
+    },
+    "5": {
+      "$value": {
+        "value": 20,
+        "unit": "px"
+      },
+      "$description": "20px step of the spacing scale."
+    },
+    "6": {
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      },
+      "$description": "24px step of the spacing scale."
+    },
+    "8": {
+      "$value": {
+        "value": 32,
+        "unit": "px"
+      },
+      "$description": "32px step of the spacing scale."
+    },
+    "10": {
+      "$value": {
+        "value": 40,
+        "unit": "px"
+      },
+      "$description": "40px step of the spacing scale."
+    },
+    "12": {
+      "$value": {
+        "value": 48,
+        "unit": "px"
+      },
+      "$description": "48px step of the spacing scale."
+    },
+    "16": {
+      "$value": {
+        "value": 64,
+        "unit": "px"
+      },
+      "$description": "64px step of the spacing scale."
+    },
+    "20": {
+      "$value": {
+        "value": 80,
+        "unit": "px"
+      },
+      "$description": "80px step of the spacing scale."
+    },
+    "24": {
+      "$value": {
+        "value": 96,
+        "unit": "px"
+      },
+      "$description": "96px step of the spacing scale."
+    },
+    "32": {
+      "$value": {
+        "value": 128,
+        "unit": "px"
+      },
+      "$description": "128px step of the spacing scale."
+    },
+    "$type": "dimension",
+    "$description": "Spacing scale in 4px steps, with the half steps controls need. Same keys as the Tailwind scale.",
+    "$extensions": {
+      "co.luminaw": {
+        "tier": "primitive"
+      }
+    },
+    "1-5": {
+      "$value": {
+        "value": 6,
+        "unit": "px"
+      },
+      "$description": "6px step of the spacing scale."
+    },
+    "px": {
+      "$value": {
+        "value": 1,
+        "unit": "px"
+      },
+      "$description": "1px step of the spacing scale."
+    },
+    "0-5": {
+      "$value": {
+        "value": 2,
+        "unit": "px"
+      },
+      "$description": "2px step of the spacing scale."
+    },
+    "2-5": {
+      "$value": {
+        "value": 10,
+        "unit": "px"
+      },
+      "$description": "10px step of the spacing scale."
+    },
+    "3-5": {
+      "$value": {
+        "value": 14,
+        "unit": "px"
+      },
+      "$description": "14px step of the spacing scale."
+    },
+    "4-5": {
+      "$value": {
+        "value": 18,
+        "unit": "px"
+      },
+      "$description": "18px step of the spacing scale."
+    },
+    "5-5": {
+      "$value": {
+        "value": 22,
+        "unit": "px"
+      },
+      "$description": "22px step of the spacing scale."
+    }
+  },
+  "gap": {
+    "$type": "dimension",
+    "$description": "Distance between siblings: the gap of a row, a stack or a grid, and the margin that separates two parts. Components read these, never the scale.",
+    "$extensions": {
+      "co.luminaw": {
+        "tier": "semantic"
+      }
+    },
+    "4xs": {
+      "$value": "{space.0-5}",
+      "$description": "2px between siblings."
+    },
+    "3xs": {
+      "$value": "{space.1}",
+      "$description": "4px between siblings."
+    },
+    "2xs": {
+      "$value": "{space.1-5}",
+      "$description": "6px between siblings."
+    },
+    "xs": {
+      "$value": "{space.2}",
+      "$description": "8px between siblings."
+    },
+    "sm": {
+      "$value": "{space.2-5}",
+      "$description": "10px between siblings."
+    },
+    "md": {
+      "$value": "{space.3}",
+      "$description": "12px between siblings."
+    },
+    "lg": {
+      "$value": "{space.4}",
+      "$description": "16px between siblings."
+    },
+    "xl": {
+      "$value": "{space.5}",
+      "$description": "20px between siblings."
+    },
+    "2xl": {
+      "$value": "{space.6}",
+      "$description": "24px between siblings."
+    },
+    "3xl": {
+      "$value": "{space.8}",
+      "$description": "32px between siblings."
+    },
+    "4xl": {
+      "$value": "{space.10}",
+      "$description": "40px between siblings."
+    },
+    "5xl": {
+      "$value": "{space.12}",
+      "$description": "48px between siblings."
+    },
+    "6xl": {
+      "$value": "{space.16}",
+      "$description": "64px between siblings."
+    },
+    "7xl": {
+      "$value": "{space.20}",
+      "$description": "80px between siblings."
+    },
+    "loader": {
+      "$value": "{space.4-5}",
+      "$description": "Between the mark and the bar of the full page loader."
+    }
+  },
+  "inset": {
+    "$type": "dimension",
+    "$description": "Padding between the edge of a box and its content. Components read these, never the scale.",
+    "$extensions": {
+      "co.luminaw": {
+        "tier": "semantic"
+      }
+    },
+    "4xs": {
+      "$value": "{space.0-5}",
+      "$description": "2px of padding."
+    },
+    "3xs": {
+      "$value": "{space.1}",
+      "$description": "4px of padding."
+    },
+    "2xs": {
+      "$value": "{space.1-5}",
+      "$description": "6px of padding."
+    },
+    "xs": {
+      "$value": "{space.2}",
+      "$description": "8px of padding."
+    },
+    "sm": {
+      "$value": "{space.2-5}",
+      "$description": "10px of padding."
+    },
+    "md": {
+      "$value": "{space.3}",
+      "$description": "12px of padding."
+    },
+    "lg": {
+      "$value": "{space.4}",
+      "$description": "16px of padding."
+    },
+    "xl": {
+      "$value": "{space.5}",
+      "$description": "20px of padding."
+    },
+    "2xl": {
+      "$value": "{space.6}",
+      "$description": "24px of padding."
+    },
+    "3xl": {
+      "$value": "{space.8}",
+      "$description": "32px of padding."
+    },
+    "4xl": {
+      "$value": "{space.10}",
+      "$description": "40px of padding."
+    },
+    "5xl": {
+      "$value": "{space.12}",
+      "$description": "48px of padding."
+    },
+    "6xl": {
+      "$value": "{space.16}",
+      "$description": "64px of padding."
+    },
+    "7xl": {
+      "$value": "{space.20}",
+      "$description": "80px of padding."
+    },
+    "field": {
+      "$value": "{space.3-5}",
+      "$description": "Inline padding of inputs, selects, search fields and the rows of their menus."
+    },
+    "button-sm": {
+      "$value": "{space.4-5}",
+      "$description": "Inline padding of compact buttons."
+    },
+    "button-lg": {
+      "$value": "{space.5-5}",
+      "$description": "Inline padding of large buttons."
+    }
+  },
+  "offset": {
+    "$type": "dimension",
+    "$description": "How far a part sits from the place it would otherwise take: a focus outline, a badge on a corner, the travel of an entering panel, a sticky region under the header.",
+    "$extensions": {
+      "co.luminaw": {
+        "tier": "semantic"
+      }
+    },
+    "4xs": {
+      "$value": "{space.0-5}",
+      "$description": "2px of offset."
+    },
+    "3xs": {
+      "$value": "{space.1}",
+      "$description": "4px of offset."
+    },
+    "2xs": {
+      "$value": "{space.1-5}",
+      "$description": "6px of offset."
+    },
+    "xs": {
+      "$value": "{space.2}",
+      "$description": "8px of offset."
+    },
+    "sm": {
+      "$value": "{space.2-5}",
+      "$description": "10px of offset."
+    },
+    "md": {
+      "$value": "{space.3}",
+      "$description": "12px of offset."
+    },
+    "lg": {
+      "$value": "{space.4}",
+      "$description": "16px of offset."
+    },
+    "2xl": {
+      "$value": "{space.6}",
+      "$description": "24px of offset."
+    }
+  },
+  "layout": {
+    "$type": "dimension",
+    "$description": "Page-level measures: container, gutters, section rhythm and fixed regions.",
+    "$extensions": {
+      "co.luminaw": {
+        "tier": "semantic"
+      }
+    },
+    "container": {
+      "$value": {
+        "value": 1280,
+        "unit": "px"
+      },
+      "$description": "Maximum width of the page content.",
+      "$extensions": {
+        "co.luminaw": {
+          "tailwind": "container-content"
+        }
+      }
+    },
+    "gutter": {
+      "$value": {
+        "value": 48,
+        "unit": "px"
+      },
+      "$description": "Horizontal page padding; grows with the viewport.",
+      "$extensions": {
+        "co.luminaw": {
+          "fluid": {
+            "min": {
+              "value": 20,
+              "unit": "px"
+            },
+            "preferred": "4vw",
+            "max": {
+              "value": 48,
+              "unit": "px"
+            }
+          },
+          "tailwind": "spacing-gutter"
+        }
+      }
+    },
+    "section": {
+      "$value": {
+        "value": 144,
+        "unit": "px"
+      },
+      "$description": "Vertical padding of a page section.",
+      "$extensions": {
+        "co.luminaw": {
+          "fluid": {
+            "min": {
+              "value": 80,
+              "unit": "px"
+            },
+            "preferred": "10vw",
+            "max": {
+              "value": 144,
+              "unit": "px"
+            }
+          },
+          "tailwind": "spacing-section"
+        }
+      }
+    },
+    "section-compact": {
+      "$value": {
+        "value": 96,
+        "unit": "px"
+      },
+      "$description": "Vertical padding of a dense section or a band.",
+      "$extensions": {
+        "co.luminaw": {
+          "fluid": {
+            "min": {
+              "value": 56,
+              "unit": "px"
+            },
+            "preferred": "7vw",
+            "max": {
+              "value": 96,
+              "unit": "px"
+            }
+          },
+          "tailwind": "spacing-section-compact"
+        }
+      }
+    },
+    "header-height": {
+      "$value": {
+        "value": 64,
+        "unit": "px"
+      },
+      "$description": "Height of the sticky header.",
+      "$extensions": {
+        "co.luminaw": {
+          "tailwind": "spacing-header"
+        }
+      }
+    },
+    "scroll-padding": {
+      "$value": {
+        "value": 88,
+        "unit": "px"
+      },
+      "$description": "Scroll offset so an anchored heading clears the sticky header."
+    },
+    "float-offset": {
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      },
+      "$description": "Distance from the viewport edge to the floating button stack."
+    },
+    "float-gap": {
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      },
+      "$description": "Gap between stacked floating buttons."
+    },
+    "panel-narrow": {
+      "$value": {
+        "value": 28,
+        "unit": "rem"
+      },
+      "$description": "Width of single-column panels: sign-in, verification codes, a password."
+    },
+    "reading": {
+      "$value": {
+        "value": 47.5,
+        "unit": "rem"
+      },
+      "$description": "Maximum width of long-form text for a comfortable line length."
+    },
+    "rail": {
+      "$value": {
+        "value": 16,
+        "unit": "rem"
+      },
+      "$description": "Width of a side rail: sidebar, table of contents, list of a list-detail page."
+    }
+  },
+  "size": {
+    "$type": "dimension",
+    "$description": "Fixed sizes of controls, icons, avatars and other parts.",
+    "$extensions": {
+      "co.luminaw": {
+        "tier": "semantic"
+      }
+    },
+    "touch-target": {
+      "$value": {
+        "value": 44,
+        "unit": "px"
+      },
+      "$description": "Minimum hit area of any interactive element (WCAG 2.5.8, 44px).",
+      "$extensions": {
+        "co.luminaw": {
+          "tailwind": "spacing-touch"
+        }
+      }
+    },
+    "control-sm": {
+      "$value": {
+        "value": 40,
+        "unit": "px"
+      },
+      "$description": "Height of compact buttons and controls in dense app screens."
+    },
+    "control-md": {
+      "$value": {
+        "value": 44,
+        "unit": "px"
+      },
+      "$description": "Default height of buttons and controls."
+    },
+    "control-lg": {
+      "$value": {
+        "value": 50,
+        "unit": "px"
+      },
+      "$description": "Height of large buttons in marketing sections."
+    },
+    "input": {
+      "$value": {
+        "value": 48,
+        "unit": "px"
+      },
+      "$description": "Height of text inputs and selects."
+    },
+    "input-min-width": {
+      "$value": {
+        "value": 12,
+        "unit": "rem"
+      },
+      "$description": "Smallest width an inline input may shrink to."
+    },
+    "form-target": {
+      "$value": {
+        "value": 44,
+        "unit": "px"
+      },
+      "$description": "Hit area of checkboxes, radios and switches."
+    },
+    "checkbox": {
+      "$value": {
+        "value": 18,
+        "unit": "px"
+      },
+      "$description": "Visible box of checkboxes and radios."
+    },
+    "icon-sm": {
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      },
+      "$description": "Icons inside chips, tags and captions."
+    },
+    "icon-compact": {
+      "$value": {
+        "value": 18,
+        "unit": "px"
+      },
+      "$description": "Icons inside compact buttons."
+    },
+    "icon-md": {
+      "$value": {
+        "value": 20,
+        "unit": "px"
+      },
+      "$description": "Default icon size: buttons, inputs, navigation."
+    },
+    "icon-lg": {
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      },
+      "$description": "Standalone icons and icon buttons."
+    },
+    "fab": {
+      "$value": {
+        "value": 56,
+        "unit": "px"
+      },
+      "$description": "Diameter of the floating action button."
+    },
+    "status-dot": {
+      "$value": {
+        "value": 7,
+        "unit": "px"
+      },
+      "$description": "Status dot next to a label."
+    },
+    "status-dot-lg": {
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      },
+      "$description": "Status dot standing alone or on an avatar."
+    },
+    "avatar-sm": {
+      "$value": {
+        "value": 28,
+        "unit": "px"
+      },
+      "$description": "Avatar in bylines, comments and dense lists."
+    },
+    "avatar-md": {
+      "$value": {
+        "value": 40,
+        "unit": "px"
+      },
+      "$description": "Default avatar: rows, cards, navigation."
+    },
+    "avatar-lg": {
+      "$value": {
+        "value": 56,
+        "unit": "px"
+      },
+      "$description": "Avatar in author cards and headers."
+    },
+    "avatar-xl": {
+      "$value": {
+        "value": 104,
+        "unit": "px"
+      },
+      "$description": "Avatar on profile pages and the avatar upload."
+    },
+    "progress": {
+      "$value": {
+        "value": 2,
+        "unit": "px"
+      },
+      "$description": "Thickness of the progress bar and reading progress."
+    },
+    "marker-sm": {
+      "$value": {
+        "value": 5,
+        "unit": "px"
+      },
+      "$description": "Small decorative marker shape."
+    },
+    "marker-md": {
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      },
+      "$description": "Default decorative marker shape."
+    },
+    "switch-width": {
+      "$value": {
+        "value": 40,
+        "unit": "px"
+      },
+      "$description": "Track width of the switch."
+    },
+    "switch-height": {
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      },
+      "$description": "Track height of the switch."
+    },
+    "switch-thumb": {
+      "$value": {
+        "value": 18,
+        "unit": "px"
+      },
+      "$description": "Thumb diameter of the switch."
+    },
+    "slider-track": {
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      },
+      "$description": "Track thickness of the slider."
+    },
+    "slider-thumb": {
+      "$value": {
+        "value": 20,
+        "unit": "px"
+      },
+      "$description": "Thumb diameter of the slider."
+    },
+    "skeleton-line": {
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      },
+      "$description": "Height of one skeleton text line."
+    },
+    "qr": {
+      "$value": {
+        "value": 12,
+        "unit": "rem"
+      },
+      "$description": "Side of the QR code in two-factor setup."
+    },
+    "rule": {
+      "$value": "{space.5}",
+      "$description": "Length of the rule before an eyebrow."
+    },
+    "rule-lg": {
+      "$value": "{space.8}",
+      "$description": "Length of the rule before a quote attribution."
+    },
+    "radio-dot": {
+      "$value": "{space.2}",
+      "$description": "Dot of a selected radio."
+    },
+    "adornment": {
+      "$value": "{space.12}",
+      "$description": "Width of a button inside the end of an input, such as the password toggle."
+    },
+    "loader-mark": {
+      "$value": "{space.12}",
+      "$description": "Width of the mark in the full page loader."
+    },
+    "loader-bar": {
+      "$value": "{space.32}",
+      "$description": "Width of the bar in the full page loader."
+    },
+    "tag-field": {
+      "$value": "{space.24}",
+      "$description": "Width the text field of a tag input keeps before it wraps."
+    },
+    "chart-swatch": {
+      "$value": "{space.3}",
+      "$description": "Colour swatch of a chart legend."
+    },
+    "chart-plot": {
+      "$value": "{space.32}",
+      "$description": "Height of a small chart plot; the larger sizes multiply it."
+    },
+    "sparkline-width": {
+      "$value": "{space.24}",
+      "$description": "Width of a sparkline."
+    },
+    "sparkline-height": {
+      "$value": "{space.6}",
+      "$description": "Height of a sparkline."
+    },
+    "editor-preview": {
+      "$value": "{space.32}",
+      "$description": "Smallest height of the markdown editor preview."
+    },
+    "feature-icon": {
+      "$value": "{space.10}",
+      "$description": "Icon tile of a feature grid."
+    }
+  },
+  "radius": {
+    "$type": "dimension",
+    "$description": "Corner radii: a small scale (primitive) and the roles components use (semantic).",
+    "$extensions": {
+      "co.luminaw": {
+        "tier": "semantic"
+      }
+    },
+    "none": {
+      "$value": {
+        "value": 0,
+        "unit": "px"
+      },
+      "$description": "Square corner.",
+      "$extensions": {
+        "co.luminaw": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "xs": {
+      "$value": {
+        "value": 2,
+        "unit": "px"
+      },
+      "$description": "Barely softened corner, 2px.",
+      "$extensions": {
+        "co.luminaw": {
+          "tier": "primitive",
+          "tailwind": "radius-xs"
+        }
+      }
+    },
+    "sm": {
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      },
+      "$description": "Soft corner, 4px.",
+      "$extensions": {
+        "co.luminaw": {
+          "tier": "primitive",
+          "tailwind": "radius-sm"
+        }
+      }
+    },
+    "full": {
+      "$value": {
+        "value": 9999,
+        "unit": "px"
+      },
+      "$description": "Fully rounded: circles and pills.",
+      "$extensions": {
+        "co.luminaw": {
+          "tier": "primitive"
+        }
+      }
+    },
+    "surface": {
+      "$value": "{radius.none}",
+      "$description": "Corner of cards, panels, dialogs and every surface.",
+      "$extensions": {
+        "co.luminaw": {
+          "tailwind": "radius-surface"
+        }
+      }
+    },
+    "control": {
+      "$value": "{radius.xs}",
+      "$description": "Corner of buttons, inputs, chips and every control.",
+      "$extensions": {
+        "co.luminaw": {
+          "tailwind": "radius-control"
+        }
+      }
+    },
+    "round": {
+      "$value": "{radius.full}",
+      "$description": "Shapes that are round by nature: dots, avatars, the switch, the slider, the spinner and round icon buttons."
+    },
+    "compact": {
+      "$value": "{radius.sm}",
+      "$description": "Small boxes that sit in a line of text or a dense bar: code, keyboard keys, pill links."
+    },
+    "mark": {
+      "$value": "{radius.xs}",
+      "$description": "Marks drawn inside content: skeleton lines, chart swatches, heat map cells, inline code and focus rings in prose."
+    }
+  },
+  "border": {
+    "$type": "dimension",
+    "$description": "Border widths by role.",
+    "$extensions": {
+      "co.luminaw": {
+        "tier": "semantic"
+      }
+    },
+    "width-thin": {
+      "$value": {
+        "value": 1,
+        "unit": "px"
+      },
+      "$description": "Hairlines: card edges, dividers, control borders."
+    },
+    "width-thick": {
+      "$value": {
+        "value": 2,
+        "unit": "px"
+      },
+      "$description": "Emphasis: active navigation bar, selected tab, strong rules."
+    },
+    "width-bar": {
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      },
+      "$description": "Accent bars: quote rule, featured edge, notice stripe."
+    }
+  },
+  "shadow": {
+    "$type": "shadow",
+    "$description": "Elevation. Surfaces are flat by default; shadows mark what floats over the page.",
+    "$extensions": {
+      "co.luminaw": {
+        "tier": "semantic"
+      }
+    },
+    "none": {
+      "$value": {
+        "color": {
+          "colorSpace": "srgb",
+          "components": [0, 0, 0],
+          "alpha": 0,
+          "hex": "#000000"
+        },
+        "offsetX": {
+          "value": 0,
+          "unit": "px"
+        },
+        "offsetY": {
+          "value": 0,
+          "unit": "px"
+        },
+        "blur": {
+          "value": 0,
+          "unit": "px"
+        },
+        "spread": {
+          "value": 0,
+          "unit": "px"
+        }
+      },
+      "$description": "Flat surface; the default, surfaces separate with borders.",
+      "$extensions": {
+        "co.luminaw": {
+          "css": "none"
+        }
+      }
+    },
+    "featured": {
+      "$value": {
+        "color": "{color.accent}",
+        "offsetX": {
+          "value": 0,
+          "unit": "px"
+        },
+        "offsetY": {
+          "value": 3,
+          "unit": "px"
+        },
+        "blur": {
+          "value": 0,
+          "unit": "px"
+        },
+        "spread": {
+          "value": 0,
+          "unit": "px"
+        },
+        "inset": true
+      },
+      "$description": "Accent bar drawn inside the top edge of a featured card.",
+      "$extensions": {
+        "co.luminaw": {
+          "tailwind": "shadow-featured"
+        }
+      }
+    },
+    "floating": {
+      "$value": {
+        "color": {
+          "colorSpace": "srgb",
+          "components": [0.0588, 0.0667, 0.0902],
+          "alpha": 0.25,
+          "hex": "#0f1117"
+        },
+        "offsetX": {
+          "value": 0,
+          "unit": "px"
+        },
+        "offsetY": {
+          "value": 6,
+          "unit": "px"
+        },
+        "blur": {
+          "value": 20,
+          "unit": "px"
+        },
+        "spread": {
+          "value": 0,
+          "unit": "px"
+        }
+      },
+      "$description": "Floating action button over page content."
+    },
+    "overlay": {
+      "$value": {
+        "color": {
+          "colorSpace": "srgb",
+          "components": [0.0588, 0.0667, 0.0902],
+          "alpha": 0.18,
+          "hex": "#0f1117"
+        },
+        "offsetX": {
+          "value": 0,
+          "unit": "px"
+        },
+        "offsetY": {
+          "value": 12,
+          "unit": "px"
+        },
+        "blur": {
+          "value": 32,
+          "unit": "px"
+        },
+        "spread": {
+          "value": 0,
+          "unit": "px"
+        }
+      },
+      "$description": "Dialogs, menus, popovers and toasts over the page.",
+      "$extensions": {
+        "co.luminaw": {
+          "tailwind": "shadow-overlay"
+        }
+      }
+    }
+  },
+  "blur": {
+    "$type": "dimension",
+    "$description": "Backdrop blur radii.",
+    "$extensions": {
+      "co.luminaw": {
+        "tier": "semantic"
+      }
+    },
+    "header": {
+      "$value": {
+        "value": 14,
+        "unit": "px"
+      },
+      "$description": "Backdrop blur of the translucent sticky header."
+    }
+  },
+  "opacity": {
+    "$type": "number",
+    "$description": "Opacity by role.",
+    "$extensions": {
+      "co.luminaw": {
+        "tier": "semantic"
+      }
+    },
+    "disabled": {
+      "$value": 0.45,
+      "$description": "Opacity of a disabled control."
+    }
+  },
+  "focus": {
+    "$type": "dimension",
+    "$description": "Geometry of the keyboard focus outline; its colour is color.focus-ring.",
+    "$extensions": {
+      "co.luminaw": {
+        "tier": "semantic"
+      }
+    },
+    "ring-width": {
+      "$value": {
+        "value": 2,
+        "unit": "px"
+      },
+      "$description": "Thickness of the keyboard focus outline."
+    },
+    "ring-offset": {
+      "$value": {
+        "value": 2,
+        "unit": "px"
+      },
+      "$description": "Gap between an element and its focus outline."
+    }
+  },
+  "motion": {
+    "duration": {
+      "$type": "duration",
+      "$description": "How long a transition lasts, by what moves. All drop to 0ms under prefers-reduced-motion.",
+      "$extensions": {
+        "co.luminaw": {
+          "tier": "semantic"
+        }
+      },
+      "fast": {
+        "$value": {
+          "value": 160,
+          "unit": "ms"
+        },
+        "$description": "Hover and press feedback: colour, border, opacity."
+      },
+      "base": {
+        "$value": {
+          "value": 200,
+          "unit": "ms"
+        },
+        "$description": "Default transition: toggles, chips, small reveals."
+      },
+      "moderate": {
+        "$value": {
+          "value": 240,
+          "unit": "ms"
+        },
+        "$description": "Menus, popovers and disclosures opening."
+      },
+      "slow": {
+        "$value": {
+          "value": 300,
+          "unit": "ms"
+        },
+        "$description": "Dialogs, drawers and larger surfaces entering."
+      },
+      "page": {
+        "$value": {
+          "value": 600,
+          "unit": "ms"
+        },
+        "$description": "Scroll reveals and page-level transitions."
+      },
+      "spin": {
+        "$value": {
+          "value": 700,
+          "unit": "ms"
+        },
+        "$description": "One full turn of the spinner."
+      },
+      "pulse": {
+        "$value": {
+          "value": 1400,
+          "unit": "ms"
+        },
+        "$description": "One breath of the loader mark and skeletons."
+      }
+    },
+    "easing": {
+      "$type": "cubicBezier",
+      "$description": "Acceleration curves by direction of travel.",
+      "$extensions": {
+        "co.luminaw": {
+          "tier": "semantic"
+        }
+      },
+      "standard": {
+        "$value": [0.2, 0, 0, 1],
+        "$description": "Movement that starts and ends on screen.",
+        "$extensions": {
+          "co.luminaw": {
+            "tailwind": "ease-standard"
+          }
+        }
+      },
+      "enter": {
+        "$value": [0, 0, 0.2, 1],
+        "$description": "Elements entering: decelerates into place.",
+        "$extensions": {
+          "co.luminaw": {
+            "tailwind": "ease-enter"
+          }
+        }
+      },
+      "exit": {
+        "$value": [0.4, 0, 1, 1],
+        "$description": "Elements leaving: accelerates away.",
+        "$extensions": {
+          "co.luminaw": {
+            "tailwind": "ease-exit"
+          }
+        }
+      }
+    }
+  },
+  "breakpoint": {
+    "$type": "dimension",
+    "$description": "Viewport widths where layouts change.",
+    "$extensions": {
+      "co.luminaw": {
+        "tier": "semantic"
+      }
+    },
+    "sm": {
+      "$value": {
+        "value": 640,
+        "unit": "px"
+      },
+      "$description": "Large phones and up."
+    },
+    "md": {
+      "$value": {
+        "value": 768,
+        "unit": "px"
+      },
+      "$description": "Tablets and up."
+    },
+    "nav": {
+      "$value": {
+        "value": 900,
+        "unit": "px"
+      },
+      "$description": "Width where the header switches from the menu button to inline links."
+    },
+    "lg": {
+      "$value": {
+        "value": 1024,
+        "unit": "px"
+      },
+      "$description": "Small laptops and up."
+    },
+    "xl": {
+      "$value": {
+        "value": 1280,
+        "unit": "px"
+      },
+      "$description": "Desktops; matches the content container."
+    },
+    "2xl": {
+      "$value": {
+        "value": 1536,
+        "unit": "px"
+      },
+      "$description": "Wide desktops."
+    }
+  },
+  "z-index": {
+    "$type": "number",
+    "$description": "Stacking layers, lowest to highest.",
+    "$extensions": {
+      "co.luminaw": {
+        "tier": "semantic"
+      }
+    },
+    "base": {
+      "$value": 0,
+      "$description": "Normal flow."
+    },
+    "raised": {
+      "$value": 10,
+      "$description": "Content lifted over its neighbours: sticky table headers, overlapping cards."
+    },
+    "floating": {
+      "$value": 40,
+      "$description": "Floating buttons."
+    },
+    "header": {
+      "$value": 50,
+      "$description": "Sticky header."
+    },
+    "overlay": {
+      "$value": 60,
+      "$description": "Menus, popovers and tooltips."
+    },
+    "modal": {
+      "$value": 70,
+      "$description": "Dialogs and their scrim."
+    },
+    "toast": {
+      "$value": 80,
+      "$description": "Toasts, above dialogs."
+    },
+    "loader": {
+      "$value": 90,
+      "$description": "Full-page loader, above everything."
+    }
+  }
+}

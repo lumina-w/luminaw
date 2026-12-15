@@ -8,3 +8,4 @@ src/styles/tokens.css
 src/icons/icon-data.ts
 src/assets/icons
 .agents/
+src/tokens/token-names.ts

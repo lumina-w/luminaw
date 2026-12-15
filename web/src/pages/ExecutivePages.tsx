@@ -73,31 +73,35 @@ export function ExecutiveDashboardPage() {
         ) : (
           <div className="grid gap-(--w-space-4) lg:grid-cols-2">
             {data.kpis.map((kpi) => (
-              <Card key={kpi.id} as="section" className="grid gap-(--w-space-2) wrap-anywhere">
-                <div className="flex flex-wrap items-center justify-between gap-(--w-space-2)">
-                  <Heading level={3} variant="heading-xs">
-                    {kpi.name}
-                  </Heading>
-                  <StatusBadge tone={KPI_TONES[kpi.status]}>{e.kpiStatus[kpi.status]}</StatusBadge>
-                </div>
-                {kpi.product && <Badge>{kpi.product}</Badge>}
-                <Row label={e.value}>
-                  <Text variant="label-md">{value(kpi.value, kpi.unit)}</Text>
-                </Row>
-                {kpi.target !== null && (
-                  <Row label={kpi.direction === 'higher' ? e.targetAtLeast : e.targetAtMost}>
-                    <Text variant="body-sm">{value(kpi.target, kpi.unit)}</Text>
+              <Card key={kpi.id} asChild className="grid gap-(--w-space-2) wrap-anywhere">
+                <section>
+                  <div className="flex flex-wrap items-center justify-between gap-(--w-space-2)">
+                    <Heading level={3} variant="heading-xs">
+                      {kpi.name}
+                    </Heading>
+                    <StatusBadge tone={KPI_TONES[kpi.status]}>
+                      {e.kpiStatus[kpi.status]}
+                    </StatusBadge>
+                  </div>
+                  {kpi.product && <Badge>{kpi.product}</Badge>}
+                  <Row label={e.value}>
+                    <Text variant="label-md">{value(kpi.value, kpi.unit)}</Text>
                   </Row>
-                )}
-                {kpi.history.length > 1 && (
-                  <Text variant="caption" tone="secondary">
-                    {kpi.history
-                      .map(
-                        (point) => `${point.period.slice(0, 7)}: ${value(point.value, kpi.unit)}`,
-                      )
-                      .join(' · ')}
-                  </Text>
-                )}
+                  {kpi.target !== null && (
+                    <Row label={kpi.direction === 'higher' ? e.targetAtLeast : e.targetAtMost}>
+                      <Text variant="body-sm">{value(kpi.target, kpi.unit)}</Text>
+                    </Row>
+                  )}
+                  {kpi.history.length > 1 && (
+                    <Text variant="caption" tone="secondary">
+                      {kpi.history
+                        .map(
+                          (point) => `${point.period.slice(0, 7)}: ${value(point.value, kpi.unit)}`,
+                        )
+                        .join(' · ')}
+                    </Text>
+                  )}
+                </section>
               </Card>
             ))}
           </div>
@@ -111,40 +115,38 @@ export function ExecutiveDashboardPage() {
           {data.products.map((product) => {
             const margin = data.profitability.find((row) => row.product === product.name);
             return (
-              <Card
-                key={product.product}
-                as="section"
-                className="grid gap-(--w-space-2) wrap-anywhere"
-              >
-                <Heading level={3} variant="heading-xs">
-                  {product.name}
-                </Heading>
-                <Row label={e.uptime}>
-                  <Text variant="body-sm">
-                    {product.uptime_month === null ? e.unknown : `${product.uptime_month}%`}
-                  </Text>
-                </Row>
-                <Row label={e.activeUsers}>
-                  <Text variant="body-sm">
-                    {product.active_users_30d === null
-                      ? e.unknown
-                      : String(product.active_users_30d)}
-                  </Text>
-                </Row>
-                <Row label={e.vulnerabilities}>
-                  <Text variant="body-sm">{String(product.open_vulnerabilities)}</Text>
-                </Row>
-                <Row label={e.failingCi}>
-                  <Text variant="body-sm">{`${product.failing_ci} / ${product.repositories}`}</Text>
-                </Row>
-                <Row label={e.incidents}>
-                  <Text variant="body-sm">{String(product.open_incidents)}</Text>
-                </Row>
-                {margin && (
-                  <Row label={e.margin}>
-                    <Text variant="body-sm">{value(margin.margin_cop, 'cop')}</Text>
+              <Card key={product.product} asChild className="grid gap-(--w-space-2) wrap-anywhere">
+                <section>
+                  <Heading level={3} variant="heading-xs">
+                    {product.name}
+                  </Heading>
+                  <Row label={e.uptime}>
+                    <Text variant="body-sm">
+                      {product.uptime_month === null ? e.unknown : `${product.uptime_month}%`}
+                    </Text>
                   </Row>
-                )}
+                  <Row label={e.activeUsers}>
+                    <Text variant="body-sm">
+                      {product.active_users_30d === null
+                        ? e.unknown
+                        : String(product.active_users_30d)}
+                    </Text>
+                  </Row>
+                  <Row label={e.vulnerabilities}>
+                    <Text variant="body-sm">{String(product.open_vulnerabilities)}</Text>
+                  </Row>
+                  <Row label={e.failingCi}>
+                    <Text variant="body-sm">{`${product.failing_ci} / ${product.repositories}`}</Text>
+                  </Row>
+                  <Row label={e.incidents}>
+                    <Text variant="body-sm">{String(product.open_incidents)}</Text>
+                  </Row>
+                  {margin && (
+                    <Row label={e.margin}>
+                      <Text variant="body-sm">{value(margin.margin_cop, 'cop')}</Text>
+                    </Row>
+                  )}
+                </section>
               </Card>
             );
           })}

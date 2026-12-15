@@ -168,8 +168,8 @@ export function TasksPage({
         className="m-auto"
         open={showForm}
         title={
-          <Text as="span" variant="heading-sm">
-            {w.newTask}
+          <Text asChild variant="heading-sm">
+            <span>{w.newTask}</span>
           </Text>
         }
         onClose={() => setShowForm(false)}
@@ -265,7 +265,7 @@ export function TasksPage({
               <div>
                 <Button
                   type="button"
-                  size="compact"
+                  size="sm"
                   variant="secondary"
                   icon="arrow-square-out"
                   onClick={() => setOpenTask(task.id)}

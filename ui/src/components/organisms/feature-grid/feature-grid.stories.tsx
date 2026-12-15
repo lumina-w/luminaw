@@ -3,9 +3,11 @@ import { Text } from '@/components/atoms/text/text';
 import { Modes } from '@/components/story-kit';
 import { FeatureGrid } from '@/components/organisms/feature-grid/feature-grid';
 
-const meta = { title: 'Organisms/FeatureGrid', component: FeatureGrid } satisfies Meta<
-  typeof FeatureGrid
->;
+const meta = {
+  title: 'Organisms/FeatureGrid',
+  tags: ['experimental'],
+  component: FeatureGrid,
+} satisfies Meta<typeof FeatureGrid>;
 export default meta;
 type Story = StoryObj;
 

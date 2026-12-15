@@ -63,15 +63,15 @@ export function Pricing({
               {plan.badge != null ? <Badge>{plan.badge}</Badge> : undefined}
             </div>
             {plan.description != null ? (
-              <Text as="div" variant="body-sm" tone="secondary">
-                {plan.description}
+              <Text asChild variant="body-sm" tone="secondary">
+                <div>{plan.description}</div>
               </Text>
             ) : undefined}
             <div className="w-pricing__price">
               {plan.price}
               {plan.priceNote != null ? (
-                <Text as="div" variant="caption" tone="secondary">
-                  {plan.priceNote}
+                <Text asChild variant="caption" tone="secondary">
+                  <div>{plan.priceNote}</div>
                 </Text>
               ) : undefined}
             </div>
@@ -79,8 +79,8 @@ export function Pricing({
               {plan.features.map((feature, position) => (
                 <li key={position} className="w-check-list__item">
                   <Icon name="check" size="sm" className="w-check-list__icon" />
-                  <Text as="span" variant="body-sm">
-                    {feature}
+                  <Text asChild variant="body-sm">
+                    <span>{feature}</span>
                   </Text>
                 </li>
               ))}
@@ -90,8 +90,8 @@ export function Pricing({
         ))}
       </ul>
       {footnote != null ? (
-        <Text as="div" variant="caption" tone="secondary">
-          {footnote}
+        <Text asChild variant="caption" tone="secondary">
+          <div>{footnote}</div>
         </Text>
       ) : undefined}
     </section>

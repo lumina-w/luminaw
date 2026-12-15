@@ -103,110 +103,112 @@ function AgentCard({
   const { a, check } = useText();
   const next = agent.next_level;
   return (
-    <Card as="section" className="grid gap-(--w-space-2) wrap-anywhere">
-      <div className="flex flex-wrap items-center justify-between gap-(--w-space-2)">
-        <Heading level={2} variant="heading-xs">
-          {agent.name}
-        </Heading>
-        <div className="flex flex-wrap gap-(--w-space-2)">
-          {agent.paused && <StatusBadge tone="neutral">{a.paused}</StatusBadge>}
-          <Badge>
-            {levels[agent.autonomy_level] ??
-              a.level.replace('{level}', String(agent.autonomy_level))}
-          </Badge>
-        </div>
-      </div>
-      <Text variant="caption" tone="secondary">
-        {agent.budget_per_month_usd || agent.daily_run_limit
-          ? a.limits
-              .replace('{budget}', agent.budget_per_month_usd ?? '-')
-              .replace(
-                '{runs}',
-                agent.daily_run_limit === null ? '-' : String(agent.daily_run_limit),
-              )
-          : a.noLimits}
-      </Text>
-      <ScorecardRows card={agent.scorecard} />
-      {next ? (
-        <div className="grid gap-(--w-space-1)">
-          <div className="flex flex-wrap items-center gap-(--w-space-2)">
-            <Text variant="label-md">
-              {a.nextLevel.replace('{level}', levels[next.level] ?? String(next.level))}
-            </Text>
-            <StatusBadge tone={next.eligible ? 'success' : 'warning'}>
-              {next.eligible ? a.eligible : a.notEligible}
-            </StatusBadge>
+    <Card asChild className="grid gap-(--w-space-2) wrap-anywhere">
+      <section>
+        <div className="flex flex-wrap items-center justify-between gap-(--w-space-2)">
+          <Heading level={2} variant="heading-xs">
+            {agent.name}
+          </Heading>
+          <div className="flex flex-wrap gap-(--w-space-2)">
+            {agent.paused && <StatusBadge tone="neutral">{a.paused}</StatusBadge>}
+            <Badge>
+              {levels[agent.autonomy_level] ??
+                a.level.replace('{level}', String(agent.autonomy_level))}
+            </Badge>
           </div>
-          {next.checks.map((row) => (
-            <Row key={row.key} label={a.checks[row.key] ?? row.key}>
-              <StatusBadge tone={row.ok ? 'success' : 'warning'}>{check(row)}</StatusBadge>
-            </Row>
-          ))}
         </div>
-      ) : (
-        agent.autonomy_level < 2 && (
-          <Text variant="caption" tone="secondary">
-            {a.topLevel}
-          </Text>
-        )
-      )}
-      {agent.open_promotion && <Notice tone="info">{a.waiting}</Notice>}
-      <Moves
-        onDone={reload}
-        moves={[
-          ...(next && !agent.open_promotion
-            ? [
-                {
-                  key: 'promote',
-                  label: a.requestPromotion,
-                  url: '/api/v1/autonomy/promotions/',
-                  icon: 'arrow-up' as const,
-                  primary: next.eligible,
-                  body: { agent: agent.id, to_level: next.level },
-                  fields: [
-                    {
-                      name: 'justification',
-                      label: a.justification,
-                      kind: 'textarea' as const,
-                      required: true,
+        <Text variant="caption" tone="secondary">
+          {agent.budget_per_month_usd || agent.daily_run_limit
+            ? a.limits
+                .replace('{budget}', agent.budget_per_month_usd ?? '-')
+                .replace(
+                  '{runs}',
+                  agent.daily_run_limit === null ? '-' : String(agent.daily_run_limit),
+                )
+            : a.noLimits}
+        </Text>
+        <ScorecardRows card={agent.scorecard} />
+        {next ? (
+          <div className="grid gap-(--w-space-1)">
+            <div className="flex flex-wrap items-center gap-(--w-space-2)">
+              <Text variant="label-md">
+                {a.nextLevel.replace('{level}', levels[next.level] ?? String(next.level))}
+              </Text>
+              <StatusBadge tone={next.eligible ? 'success' : 'warning'}>
+                {next.eligible ? a.eligible : a.notEligible}
+              </StatusBadge>
+            </div>
+            {next.checks.map((row) => (
+              <Row key={row.key} label={a.checks[row.key] ?? row.key}>
+                <StatusBadge tone={row.ok ? 'success' : 'warning'}>{check(row)}</StatusBadge>
+              </Row>
+            ))}
+          </div>
+        ) : (
+          agent.autonomy_level < 2 && (
+            <Text variant="caption" tone="secondary">
+              {a.topLevel}
+            </Text>
+          )
+        )}
+        {agent.open_promotion && <Notice tone="info">{a.waiting}</Notice>}
+        <Moves
+          onDone={reload}
+          moves={[
+            ...(next && !agent.open_promotion
+              ? [
+                  {
+                    key: 'promote',
+                    label: a.requestPromotion,
+                    url: '/api/v1/autonomy/promotions/',
+                    icon: 'arrow-up' as const,
+                    primary: next.eligible,
+                    body: { agent: agent.id, to_level: next.level },
+                    fields: [
+                      {
+                        name: 'justification',
+                        label: a.justification,
+                        kind: 'textarea' as const,
+                        required: true,
+                      },
+                      {
+                        name: 'budget_per_month_usd',
+                        label: a.budgetMonth,
+                        kind: 'number' as const,
+                        required: true,
+                      },
+                      {
+                        name: 'daily_run_limit',
+                        label: a.dailyLimit,
+                        kind: 'number' as const,
+                        numeric: true,
+                        required: true,
+                      },
+                      { name: 'budget_per_run_usd', label: a.budgetRun, kind: 'number' as const },
+                      { name: 'expires_on', label: a.expiresOn, kind: 'date' as const },
+                    ],
+                    initial: {
+                      budget_per_month_usd: agent.budget_per_month_usd ?? '',
+                      daily_run_limit:
+                        agent.daily_run_limit === null ? '' : String(agent.daily_run_limit),
                     },
-                    {
-                      name: 'budget_per_month_usd',
-                      label: a.budgetMonth,
-                      kind: 'number' as const,
-                      required: true,
-                    },
-                    {
-                      name: 'daily_run_limit',
-                      label: a.dailyLimit,
-                      kind: 'number' as const,
-                      numeric: true,
-                      required: true,
-                    },
-                    { name: 'budget_per_run_usd', label: a.budgetRun, kind: 'number' as const },
-                    { name: 'expires_on', label: a.expiresOn, kind: 'date' as const },
-                  ],
-                  initial: {
-                    budget_per_month_usd: agent.budget_per_month_usd ?? '',
-                    daily_run_limit:
-                      agent.daily_run_limit === null ? '' : String(agent.daily_run_limit),
                   },
-                },
-              ]
-            : []),
-          ...(agent.autonomy_level >= 3
-            ? [
-                {
-                  key: 'lower',
-                  label: a.lower,
-                  url: `/api/v1/autonomy/agents/${agent.id}/lower/`,
-                  icon: 'arrow-down' as const,
-                  fields: [{ name: 'reason', label: a.lowerReason, required: true, max: 300 }],
-                },
-              ]
-            : []),
-        ]}
-      />
+                ]
+              : []),
+            ...(agent.autonomy_level >= 3
+              ? [
+                  {
+                    key: 'lower',
+                    label: a.lower,
+                    url: `/api/v1/autonomy/agents/${agent.id}/lower/`,
+                    icon: 'arrow-down' as const,
+                    fields: [{ name: 'reason', label: a.lowerReason, required: true, max: 300 }],
+                  },
+                ]
+              : []),
+          ]}
+        />
+      </section>
     </Card>
   );
 }
@@ -552,25 +554,31 @@ export function AICostsPage() {
                 ],
               ] as const
             ).map(([title, rows]) => (
-              <Card key={title} as="section" className="grid gap-(--w-space-2) wrap-anywhere">
-                <Heading level={2} variant="heading-xs">
-                  {title}
-                </Heading>
-                {rows.length === 0 ? (
-                  <Text variant="body-sm" tone="secondary">
-                    {a.noSpend}
-                  </Text>
-                ) : (
-                  rows.map(([label, spend, runs, part]) => (
-                    <Row key={label} label={label}>
-                      <Text variant="body-sm">
-                        {[`${spend} USD`, a.runsCount.replace('{count}', String(runs)), share(part)]
-                          .filter(Boolean)
-                          .join(' · ')}
-                      </Text>
-                    </Row>
-                  ))
-                )}
+              <Card key={title} asChild className="grid gap-(--w-space-2) wrap-anywhere">
+                <section>
+                  <Heading level={2} variant="heading-xs">
+                    {title}
+                  </Heading>
+                  {rows.length === 0 ? (
+                    <Text variant="body-sm" tone="secondary">
+                      {a.noSpend}
+                    </Text>
+                  ) : (
+                    rows.map(([label, spend, runs, part]) => (
+                      <Row key={label} label={label}>
+                        <Text variant="body-sm">
+                          {[
+                            `${spend} USD`,
+                            a.runsCount.replace('{count}', String(runs)),
+                            share(part),
+                          ]
+                            .filter(Boolean)
+                            .join(' · ')}
+                        </Text>
+                      </Row>
+                    ))
+                  )}
+                </section>
               </Card>
             ))}
           </div>
@@ -682,47 +690,49 @@ export function WorkflowsPage() {
     <div className="grid gap-(--w-space-6)">
       <div className="grid gap-(--w-space-4) lg:grid-cols-3">
         {data.catalog.map((workflow) => (
-          <Card key={workflow.key} as="section" className="grid gap-(--w-space-2) wrap-anywhere">
-            <Heading level={2} variant="heading-xs">
-              {workflow.label}
-            </Heading>
-            <Text variant="body-sm" tone="secondary">
-              {workflow.description}
-            </Text>
-            <Moves
-              onDone={reload}
-              moves={[
-                {
-                  key: `start-${workflow.key}`,
-                  label: a.start,
-                  url: '/api/v1/autonomy/workflows/',
-                  icon: 'paper-plane-tilt',
-                  primary: true,
-                  body: { template: workflow.key },
-                  fields: Object.entries(workflow.inputs).map(([name, spec]) =>
-                    spec.type === 'product'
-                      ? {
-                          name: `inputs.${name}`,
-                          label: spec.label,
-                          kind: 'select' as const,
-                          options: products,
-                          required: spec.required,
-                        }
-                      : {
-                          name: `inputs.${name}`,
-                          label: spec.label,
-                          kind:
-                            spec.type === 'text'
-                              ? ('textarea' as const)
-                              : spec.type === 'int'
-                                ? ('number' as const)
-                                : undefined,
-                          required: spec.required,
-                        },
-                  ),
-                },
-              ]}
-            />
+          <Card key={workflow.key} asChild className="grid gap-(--w-space-2) wrap-anywhere">
+            <section>
+              <Heading level={2} variant="heading-xs">
+                {workflow.label}
+              </Heading>
+              <Text variant="body-sm" tone="secondary">
+                {workflow.description}
+              </Text>
+              <Moves
+                onDone={reload}
+                moves={[
+                  {
+                    key: `start-${workflow.key}`,
+                    label: a.start,
+                    url: '/api/v1/autonomy/workflows/',
+                    icon: 'paper-plane-tilt',
+                    primary: true,
+                    body: { template: workflow.key },
+                    fields: Object.entries(workflow.inputs).map(([name, spec]) =>
+                      spec.type === 'product'
+                        ? {
+                            name: `inputs.${name}`,
+                            label: spec.label,
+                            kind: 'select' as const,
+                            options: products,
+                            required: spec.required,
+                          }
+                        : {
+                            name: `inputs.${name}`,
+                            label: spec.label,
+                            kind:
+                              spec.type === 'text'
+                                ? ('textarea' as const)
+                                : spec.type === 'int'
+                                  ? ('number' as const)
+                                  : undefined,
+                            required: spec.required,
+                          },
+                    ),
+                  },
+                ]}
+              />
+            </section>
           </Card>
         ))}
       </div>
@@ -735,46 +745,48 @@ export function WorkflowsPage() {
         ) : (
           <div className="grid gap-(--w-space-4) lg:grid-cols-2">
             {data.runs.map((run) => (
-              <Card key={run.id} as="section" className="grid gap-(--w-space-2) wrap-anywhere">
-                <div className="flex flex-wrap items-center justify-between gap-(--w-space-2)">
-                  <Heading level={3} variant="heading-xs">
-                    {run.title}
-                  </Heading>
-                  <StatusBadge
-                    tone={
-                      run.status === 'done'
-                        ? 'success'
-                        : run.status === 'running'
-                          ? 'info'
-                          : 'neutral'
-                    }
-                  >
-                    {t.work.objectiveStatuses[run.status] ?? run.status}
-                  </StatusBadge>
-                </div>
-                <Text variant="caption" tone="secondary">
-                  {[
-                    run.label,
-                    run.product,
-                    run.started_by && a.startedBy.replace('{name}', run.started_by),
-                    dates.when(run.created_at),
-                    a.progress
-                      .replace('{done}', String(run.done))
-                      .replace('{total}', String(run.total)),
-                  ]
-                    .filter(Boolean)
-                    .join(' · ')}
-                </Text>
-                {run.steps.map((step) => (
-                  <Row
-                    key={step.task}
-                    label={t.work.departments[step.department] ?? step.department}
-                  >
-                    <Text variant="body-sm">
-                      {`${step.title} · ${t.work.statuses[step.status] ?? step.status} · ${step.automated ? a.queue : (step.assignee ?? a.person)}`}
-                    </Text>
-                  </Row>
-                ))}
+              <Card key={run.id} asChild className="grid gap-(--w-space-2) wrap-anywhere">
+                <section>
+                  <div className="flex flex-wrap items-center justify-between gap-(--w-space-2)">
+                    <Heading level={3} variant="heading-xs">
+                      {run.title}
+                    </Heading>
+                    <StatusBadge
+                      tone={
+                        run.status === 'done'
+                          ? 'success'
+                          : run.status === 'running'
+                            ? 'info'
+                            : 'neutral'
+                      }
+                    >
+                      {t.work.objectiveStatuses[run.status] ?? run.status}
+                    </StatusBadge>
+                  </div>
+                  <Text variant="caption" tone="secondary">
+                    {[
+                      run.label,
+                      run.product,
+                      run.started_by && a.startedBy.replace('{name}', run.started_by),
+                      dates.when(run.created_at),
+                      a.progress
+                        .replace('{done}', String(run.done))
+                        .replace('{total}', String(run.total)),
+                    ]
+                      .filter(Boolean)
+                      .join(' · ')}
+                  </Text>
+                  {run.steps.map((step) => (
+                    <Row
+                      key={step.task}
+                      label={t.work.departments[step.department] ?? step.department}
+                    >
+                      <Text variant="body-sm">
+                        {`${step.title} · ${t.work.statuses[step.status] ?? step.status} · ${step.automated ? a.queue : (step.assignee ?? a.person)}`}
+                      </Text>
+                    </Row>
+                  ))}
+                </section>
               </Card>
             ))}
           </div>

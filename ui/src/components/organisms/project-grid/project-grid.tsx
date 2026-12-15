@@ -47,8 +47,8 @@ export function ProjectGrid({
           ) : undefined}
           <div className="w-project-grid__body">
             {item.meta != null ? (
-              <Text as="div" variant="caption" tone="secondary">
-                {item.meta}
+              <Text asChild variant="caption" tone="secondary">
+                <div>{item.meta}</div>
               </Text>
             ) : undefined}
             <Heading level={level} variant="heading-md">
@@ -57,8 +57,8 @@ export function ProjectGrid({
               </a>
             </Heading>
             {item.description != null ? (
-              <Text as="div" tone="secondary">
-                {item.description}
+              <Text asChild tone="secondary">
+                <div>{item.description}</div>
               </Text>
             ) : undefined}
             {item.tags != null && item.tags.length > 0 ? (

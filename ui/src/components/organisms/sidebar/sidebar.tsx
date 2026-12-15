@@ -81,7 +81,6 @@ export function Sidebar({
             content={entry.disabled ? `${entry.label}: ${entry.disabledReason}` : entry.label}
             kind={entry.disabled ? 'description' : 'label'}
             placement="right"
-            strategy="fixed"
           >
             {/* The rail's one tooltip carries the reason: NavLink's own reason
                 bubble would stack a second one and push the icon off center. */}

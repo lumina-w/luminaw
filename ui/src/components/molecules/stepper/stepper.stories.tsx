@@ -2,7 +2,11 @@ import type { Meta } from '@storybook/react-vite';
 import { Stepper } from '@/components/molecules/stepper/stepper';
 import { Modes } from '@/components/story-kit';
 
-const meta = { title: 'Molecules/Stepper', component: Stepper } satisfies Meta;
+const meta = {
+  title: 'Molecules/Stepper',
+  tags: ['experimental'],
+  component: Stepper,
+} satisfies Meta;
 export default meta;
 
 const reset = [{ label: 'Verify it is you' }, { label: 'New password' }];
