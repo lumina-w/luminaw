@@ -17,8 +17,8 @@ export interface PageHeaderProps {
   media?: ReactNode;
   /** Figures under the header, usually a `StatGrid`. */
   stats?: ReactNode;
-  /** `page` for app screens, `hero` for the large public headers. */
-  size?: 'page' | 'hero';
+  /** `md` for app screens, `lg` for the large public headers. */
+  size?: 'md' | 'lg';
   /** Level of the title; keep 1 unless the page already has its heading. */
   level?: HeadingLevel;
   className?: string;
@@ -36,7 +36,7 @@ export function PageHeader({
   actions,
   media,
   stats,
-  size = 'page',
+  size = 'md',
   level = 1,
   className,
 }: PageHeaderProps) {
@@ -46,11 +46,11 @@ export function PageHeader({
         {media && <div className="w-page-header__media">{media}</div>}
         <div className="w-page-header__text">
           {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
-          <Heading level={level} variant={size === 'hero' ? 'display-sm' : 'heading-lg'}>
+          <Heading level={level} variant={size === 'lg' ? 'display-sm' : 'heading-lg'}>
             {title}
           </Heading>
           {description && (
-            <Text variant={size === 'hero' ? 'lead' : 'body-md'} tone="secondary">
+            <Text variant={size === 'lg' ? 'lead' : 'body-md'} tone="secondary">
               {description}
             </Text>
           )}

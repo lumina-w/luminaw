@@ -13,6 +13,7 @@ import { ModulePage } from '@/components/templates/module-page/module-page';
 
 const meta = {
   title: 'Templates/AppShell',
+  tags: ['experimental'],
   component: AppShell,
   parameters: { layout: 'fullscreen' },
   args: { children: null },

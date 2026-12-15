@@ -1,43 +1,10 @@
-import type { HTMLAttributes } from 'react';
+import { Slot } from '@radix-ui/react-slot';
+import type { ElementType, HTMLAttributes, Ref } from 'react';
 import { cn } from '@/lib/cn';
+import { textStyleTokens } from '@/tokens/token-names';
 
-/** Every text style in tokens.json (`font.style`); tests keep the two lists equal. */
-export const textStyles = [
-  'display-2xl',
-  'display-xl',
-  'display-lg',
-  'display-md',
-  'display-sm',
-  'heading-xl',
-  'heading-lg',
-  'heading-md',
-  'heading-sm',
-  'heading-xs',
-  'lead',
-  'body-lg',
-  'body-md',
-  'body-sm',
-  'caption',
-  'caption-sm',
-  'label-md',
-  'label-sm',
-  'index',
-  'chip',
-  'status',
-  'button',
-  'button-sm',
-  'code',
-  'quote-lg',
-  'quote-md',
-  'quote-sm',
-  'stat-lg',
-  'stat-md',
-  'stat-sm',
-  'numeral',
-  'nav',
-  'meta',
-  'code-entry',
-] as const;
+/** Every text style of the token source (`font.style`), generated from it. */
+export const textStyles = textStyleTokens;
 export type TextStyle = (typeof textStyles)[number];
 
 /**
@@ -63,22 +30,23 @@ export const textTones = [
 ] as const;
 export type TextTone = (typeof textTones)[number];
 
-type TextElement = 'p' | 'span' | 'div' | 'strong' | 'em' | 'small' | 'label' | 'code' | 'li';
-
 export interface TextProps extends HTMLAttributes<HTMLElement> {
-  as?: TextElement;
+  /** Render the only child instead of a `p`, with the text style on it. */
+  asChild?: boolean;
+  ref?: Ref<HTMLElement>;
   variant?: TextStyle;
   tone?: TextTone;
 }
 
 export function Text({
-  as: Tag = 'p',
+  asChild = false,
   variant = 'body-md',
   tone = 'primary',
   className,
   ...props
 }: TextProps) {
-  return <Tag className={cn(`w-text--${variant}`, `w-tone--${tone}`, className)} {...props} />;
+  const Root = (asChild ? Slot : 'p') as ElementType;
+  return <Root className={cn(`w-text--${variant}`, `w-tone--${tone}`, className)} {...props} />;
 }
 
 export type HeadingLevel = 1 | 2 | 3 | 4 | 5 | 6;
@@ -95,6 +63,7 @@ const headingStyle: Record<HeadingLevel, TextStyle> = {
 export interface HeadingProps extends HTMLAttributes<HTMLHeadingElement> {
   /** Document outline level; the look comes from `variant`, so both stay independent. */
   level: HeadingLevel;
+  ref?: Ref<HTMLHeadingElement>;
   variant?: TextStyle;
   tone?: TextTone;
 }

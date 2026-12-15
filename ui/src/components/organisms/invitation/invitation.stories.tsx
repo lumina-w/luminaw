@@ -3,9 +3,11 @@ import { Modes } from '@/components/story-kit';
 import { Invitation } from '@/components/organisms/invitation/invitation';
 import { SignUpForm } from '@/components/organisms/sign-up-form/sign-up-form';
 
-const meta = { title: 'Organisms/Invitation', component: Invitation } satisfies Meta<
-  typeof Invitation
->;
+const meta = {
+  title: 'Organisms/Invitation',
+  tags: ['experimental'],
+  component: Invitation,
+} satisfies Meta<typeof Invitation>;
 export default meta;
 type Story = StoryObj;
 

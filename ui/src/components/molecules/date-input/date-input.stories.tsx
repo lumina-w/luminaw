@@ -4,7 +4,11 @@ import { DateInput } from '@/components/molecules/date-input/date-input';
 
 const labels = { open: 'Choose date', previousMonth: 'Previous month', nextMonth: 'Next month' };
 
-const meta = { title: 'Molecules/DateInput', component: DateInput } satisfies Meta;
+const meta = {
+  title: 'Molecules/DateInput',
+  tags: ['experimental'],
+  component: DateInput,
+} satisfies Meta;
 export default meta;
 type Story = StoryObj;
 export const Default: Story = {

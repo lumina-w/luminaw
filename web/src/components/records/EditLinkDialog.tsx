@@ -58,8 +58,8 @@ export function EditLinkDialog({ link, onClose, onSaved, onRequested }: EditLink
       className="m-auto"
       open={link !== null}
       title={
-        <Text as="span" variant="heading-sm">
-          {t.products.editLink}
+        <Text asChild variant="heading-sm">
+          <span>{t.products.editLink}</span>
         </Text>
       }
       onClose={onClose}

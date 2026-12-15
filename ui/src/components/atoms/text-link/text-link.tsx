@@ -1,4 +1,4 @@
-import type { AnchorHTMLAttributes, ReactNode } from 'react';
+import type { AnchorHTMLAttributes, ReactNode, Ref } from 'react';
 import { cn } from '@/lib/cn';
 import { externalRel } from '@/lib/link';
 import { Icon } from '@/components/atoms/icon/icon';
@@ -10,6 +10,7 @@ import { Icon } from '@/components/atoms/icon/icon';
 export type TextLinkVariant = 'inline' | 'list';
 
 export interface TextLinkProps extends AnchorHTMLAttributes<HTMLAnchorElement> {
+  ref?: Ref<HTMLAnchorElement>;
   href: string;
   children: ReactNode;
   variant?: TextLinkVariant;

@@ -2,9 +2,11 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { CohortGrid } from '@/components/organisms/cohort-grid/cohort-grid';
 import { Modes } from '@/components/story-kit';
 
-const meta = { title: 'Organisms/CohortGrid', component: CohortGrid } satisfies Meta<
-  typeof CohortGrid
->;
+const meta = {
+  title: 'Organisms/CohortGrid',
+  tags: ['experimental'],
+  component: CohortGrid,
+} satisfies Meta<typeof CohortGrid>;
 export default meta;
 type Story = StoryObj;
 

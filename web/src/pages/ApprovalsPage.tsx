@@ -119,8 +119,8 @@ export function ApprovalsPage({ view }: { view: ApprovalsView }) {
           className="m-auto"
           open
           title={
-            <Text as="span" variant="heading-sm">
-              {decision.verdict === 'approve' ? a.approveTitle : a.rejectTitle}
+            <Text asChild variant="heading-sm">
+              <span>{decision.verdict === 'approve' ? a.approveTitle : a.rejectTitle}</span>
             </Text>
           }
           onClose={() => setDecision(null)}

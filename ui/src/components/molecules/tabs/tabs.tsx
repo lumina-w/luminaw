@@ -94,12 +94,7 @@ export function Tabs({ items, value, defaultValue, onValueChange, label, classNa
           const selected = item.value === current;
           const hint = item.disabled && item.disabledReason ? `${id}-reason-${index}` : undefined;
           return (
-            <DisabledReason
-              id={hint}
-              key={item.value}
-              reason={item.disabledReason}
-              strategy="fixed"
-            >
+            <DisabledReason id={hint} key={item.value} reason={item.disabledReason}>
               <button
                 aria-controls={`${id}-panel-${index}`}
                 aria-describedby={hint}

@@ -162,8 +162,8 @@ export function SyncStatus() {
         open={open}
         onClose={() => setOpen(false)}
         title={
-          <Text as="span" variant="heading-sm">
-            {copy.status.title}
+          <Text asChild variant="heading-sm">
+            <span>{copy.status.title}</span>
           </Text>
         }
       >
@@ -187,8 +187,8 @@ export function SyncStatus() {
 
           {failed.length > 0 && (
             <div className="grid gap-(--w-space-2)">
-              <Text as="strong" variant="heading-xs" tone="danger">
-                {copy.failedTitle}
+              <Text asChild variant="heading-xs" tone="danger">
+                <strong>{copy.failedTitle}</strong>
               </Text>
               <Text variant="body-sm" tone="secondary">
                 {copy.failedBody}
@@ -202,7 +202,7 @@ export function SyncStatus() {
                     <Button
                       type="button"
                       variant="tertiary"
-                      size="compact"
+                      size="sm"
                       onClick={() => discardFailed(item.id)}
                     >
                       {copy.discard}
@@ -214,8 +214,8 @@ export function SyncStatus() {
           )}
 
           <div className="grid gap-(--w-space-2)">
-            <Text as="strong" variant="heading-xs">
-              {copy.status.statesTitle}
+            <Text asChild variant="heading-xs">
+              <strong>{copy.status.statesTitle}</strong>
             </Text>
             <List marker="dot" aria-label={copy.status.statesTitle}>
               {STATES.map(({ key, icon: stateIcon }) => (
@@ -231,8 +231,8 @@ export function SyncStatus() {
           </div>
 
           <div className="grid gap-(--w-space-2)">
-            <Text as="strong" variant="heading-xs">
-              {copy.status.whenTitle}
+            <Text asChild variant="heading-xs">
+              <strong>{copy.status.whenTitle}</strong>
             </Text>
             <List marker="check">
               {copy.status.when.map((line) => (
@@ -244,7 +244,7 @@ export function SyncStatus() {
           <div>
             <Button
               type="button"
-              size="compact"
+              size="sm"
               icon="arrows-clockwise"
               loading={online && syncing}
               loadingLabel={copy.status.syncing}

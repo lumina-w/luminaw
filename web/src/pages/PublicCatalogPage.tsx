@@ -61,53 +61,57 @@ export function PublicCatalogPage() {
         <LoadingPage />
       ) : (
         <>
-          <Card as="section" className="grid gap-(--w-space-3)">
-            <SectionHeader title={t.publicCatalog.endpoints} variant="heading-xs" />
-            <ul className="flex flex-wrap gap-(--w-space-2)">
-              {Object.entries(data.endpoints).map(([key, url]) => (
-                <li key={key} className="min-w-0 wrap-anywhere">
-                  <Code>GET {url}</Code>
-                </li>
-              ))}
-            </ul>
+          <Card asChild className="grid gap-(--w-space-3)">
+            <section>
+              <SectionHeader title={t.publicCatalog.endpoints} variant="heading-xs" />
+              <ul className="flex flex-wrap gap-(--w-space-2)">
+                {Object.entries(data.endpoints).map(([key, url]) => (
+                  <li key={key} className="min-w-0 wrap-anywhere">
+                    <Code>GET {url}</Code>
+                  </li>
+                ))}
+              </ul>
+            </section>
           </Card>
 
           <div className="grid gap-(--w-space-6) xl:grid-cols-2">
             {sections.map(({ key, title, items }) => (
-              <Card as="section" key={key} className="grid min-w-0 content-start gap-(--w-space-3)">
-                <div className="flex flex-wrap items-center justify-between gap-(--w-space-2)">
-                  <SectionHeader title={title} variant="heading-xs" />
-                  <StatusBadge tone="success">{numbers.format(items.length)}</StatusBadge>
-                </div>
-                {items.length === 0 ? (
-                  <EmptyState title={t.common.empty} level={3} />
-                ) : (
-                  <ul>
-                    {items.map(({ id, name, slug }) => (
-                      <li key={id}>
-                        <Row
-                          className="wrap-anywhere"
-                          label={
-                            <TextLink
-                              href={`/${key}/${slug}`}
-                              onClick={(event) => {
-                                const destination = internalNavigation(event);
-                                if (destination) {
-                                  event.preventDefault();
-                                  navigate(destination.pathname);
-                                }
-                              }}
-                            >
-                              {name}
-                            </TextLink>
-                          }
-                        >
-                          <Code>{slug}</Code>
-                        </Row>
-                      </li>
-                    ))}
-                  </ul>
-                )}
+              <Card asChild key={key} className="grid min-w-0 content-start gap-(--w-space-3)">
+                <section>
+                  <div className="flex flex-wrap items-center justify-between gap-(--w-space-2)">
+                    <SectionHeader title={title} variant="heading-xs" />
+                    <StatusBadge tone="success">{numbers.format(items.length)}</StatusBadge>
+                  </div>
+                  {items.length === 0 ? (
+                    <EmptyState title={t.common.empty} level={3} />
+                  ) : (
+                    <ul>
+                      {items.map(({ id, name, slug }) => (
+                        <li key={id}>
+                          <Row
+                            className="wrap-anywhere"
+                            label={
+                              <TextLink
+                                href={`/${key}/${slug}`}
+                                onClick={(event) => {
+                                  const destination = internalNavigation(event);
+                                  if (destination) {
+                                    event.preventDefault();
+                                    navigate(destination.pathname);
+                                  }
+                                }}
+                              >
+                                {name}
+                              </TextLink>
+                            }
+                          >
+                            <Code>{slug}</Code>
+                          </Row>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </section>
               </Card>
             ))}
           </div>
