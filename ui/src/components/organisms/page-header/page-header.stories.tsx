@@ -9,6 +9,7 @@ import { StatGrid } from '@/components/organisms/stat-grid/stat-grid';
 
 const meta = {
   title: 'Organisms/PageHeader',
+  tags: ['experimental'],
   component: PageHeader,
   args: { title: 'Clientes' },
 } satisfies Meta<typeof PageHeader>;
@@ -35,7 +36,7 @@ export const Hero: Story = {
   render: () => (
     <Modes stacked>
       <PageHeader
-        size="hero"
+        size="lg"
         media={<Avatar name="Ana Restrepo" size="xl" />}
         title="Ana Restrepo"
         description="Backend y AppSec. Escribe sobre seguridad en APIs."

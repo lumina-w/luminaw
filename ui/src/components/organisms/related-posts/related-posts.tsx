@@ -41,8 +41,8 @@ export function RelatedPosts({ title, items, level = 2, className }: RelatedPost
               </a>
             </Heading>
             {item.description != null ? (
-              <Text as="div" variant="body-sm" tone="secondary">
-                {item.description}
+              <Text asChild variant="body-sm" tone="secondary">
+                <div>{item.description}</div>
               </Text>
             ) : undefined}
             {item.meta != null && item.meta.length > 0 ? <Meta items={item.meta} /> : undefined}

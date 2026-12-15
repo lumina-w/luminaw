@@ -59,12 +59,12 @@ export function ChartFrame({
   return (
     <figure className={cn('w-chart', `w-chart--${size}`, className)}>
       <figcaption className="w-chart__caption">
-        <Text as="span" variant="heading-xs">
-          {label}
+        <Text asChild variant="heading-xs">
+          <span>{label}</span>
         </Text>
         {description && (
-          <Text as="span" variant="body-sm" tone="secondary">
-            {description}
+          <Text asChild variant="body-sm" tone="secondary">
+            <span>{description}</span>
           </Text>
         )}
       </figcaption>

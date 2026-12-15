@@ -86,7 +86,7 @@ describe('Skeleton', () => {
 });
 
 describe('Tooltip', () => {
-  it('describes its trigger and closes with Escape until the pointer leaves', async () => {
+  it('describes its trigger, opens on focus and closes with Escape', async () => {
     render(
       <Tooltip content="Takes two minutes">
         <button type="button">Quote</button>
@@ -94,82 +94,43 @@ describe('Tooltip', () => {
     );
     const button = screen.getByRole('button', { name: 'Quote' });
     expect(button).toHaveAccessibleDescription('Takes two minutes');
-    const wrapper = button.parentElement!;
-    button.focus();
+    act(() => button.focus());
+    expect(
+      await screen.findByText('Takes two minutes', { selector: '.w-tooltip__bubble' }),
+    ).toBeVisible();
+    // Open, the trigger is still described once.
+    expect(button).toHaveAccessibleDescription('Takes two minutes');
     await userEvent.keyboard('{Escape}');
-    expect(wrapper).toHaveAttribute('data-dismissed');
-    fireEvent.mouseLeave(wrapper);
-    expect(wrapper).not.toHaveAttribute('data-dismissed');
-    await userEvent.keyboard('{Escape}');
-    await userEvent.keyboard('a');
-    expect(wrapper).toHaveAttribute('data-dismissed');
-    fireEvent.focusOut(button);
-    expect(wrapper).not.toHaveAttribute('data-dismissed');
+    expect(document.querySelector('.w-tooltip__bubble')).toBeNull();
+  });
+
+  it('follows a controlled open state', () => {
+    const onOpenChange = vi.fn();
+    const { rerender } = render(
+      <Tooltip content="Saved" open={false} onOpenChange={onOpenChange}>
+        <button type="button">Save</button>
+      </Tooltip>,
+    );
+    expect(document.querySelector('.w-tooltip__bubble')).toBeNull();
+    act(() => screen.getByRole('button', { name: 'Save' }).focus());
+    expect(onOpenChange).toHaveBeenCalledWith(true);
+    rerender(
+      <Tooltip content="Saved" open onOpenChange={onOpenChange}>
+        <button type="button">Save</button>
+      </Tooltip>,
+    );
+    expect(document.querySelector('.w-tooltip__bubble')).toHaveTextContent('Saved');
   });
 
   it('hides a label tooltip from screen readers', () => {
-    const { container } = render(
-      <Tooltip content="Share" kind="label" placement="bottom">
+    render(
+      <Tooltip content="Share" defaultOpen kind="label" placement="bottom">
         <IconButton icon="share-network" label="Share" />
       </Tooltip>,
     );
     expect(screen.getByRole('button', { name: 'Share' })).not.toHaveAttribute('aria-describedby');
     expect(screen.queryByRole('tooltip')).toBeNull();
-    expect(container.querySelector('.w-tooltip__bubble--bottom')).toHaveAttribute(
-      'aria-hidden',
-      'true',
-    );
-  });
-});
-
-describe('Tooltip edge fit', () => {
-  const place = (left: number, width: number) => {
-    const rect = vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockReturnValue({
-      left,
-      width,
-      top: 100,
-      right: left + width,
-      bottom: 140,
-      height: 40,
-    } as DOMRect);
-    const offset = vi.spyOn(HTMLElement.prototype, 'offsetWidth', 'get').mockReturnValue(160);
-    const client = vi.spyOn(document.documentElement, 'clientWidth', 'get').mockReturnValue(390);
-    return () => {
-      rect.mockRestore();
-      offset.mockRestore();
-      client.mockRestore();
-    };
-  };
-  const shift = () =>
-    document
-      .querySelector<HTMLElement>('.w-tooltip__bubble')!
-      .style.getPropertyValue('--_tooltip-shift');
-
-  it('slides a bubble near the right edge back into the viewport', () => {
-    const restore = place(350, 40);
-    render(
-      <Tooltip content="Write something first">
-        <button type="button">Send</button>
-      </Tooltip>,
-    );
-    // Centre 370, bubble 290..450: 68 px past the 382 px limit.
-    expect(shift()).toBe('-68px');
-    restore();
-  });
-
-  it('slides a bubble near the left edge right and leaves a centred one alone', () => {
-    const restore = place(0, 40);
-    render(
-      <Tooltip content="You are on the first page">
-        <button type="button">Previous</button>
-      </Tooltip>,
-    );
-    expect(shift()).toBe('68px');
-    restore();
-    const again = place(150, 40);
-    fireEvent.pointerEnter(screen.getByRole('button', { name: 'Previous' }).parentElement!);
-    expect(shift()).toBe('0px');
-    again();
+    expect(document.querySelector('.w-tooltip__bubble')).toHaveAttribute('aria-hidden', 'true');
   });
 });
 

@@ -1,0 +1,26 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { IconCatalog, TokenTable } from '@/foundations/blocks';
+
+<Meta title="Foundations/Iconography" />
+
+# Iconography
+
+The icons are [Phosphor](https://phosphoricons.com) glyphs drawn with `currentColor`, used
+through the `Icon` atom or as files (`@luminaw/ui/icons/<name>.svg`).
+
+## When to use which
+
+- An icon supports a label; it rarely replaces it. An icon with no visible text next to it
+  needs a `label`, which becomes its accessible name.
+- An icon next to visible text is decorative: leave `label` out and it is hidden from
+  assistive technology.
+- An icon takes the colour of its text. Standalone icons use the link colour.
+- Names describe the glyph, never its use: `mailbox`, not `send-email`.
+
+## Sizes
+
+<TokenTable group="size" only="icon-" preview="box" />
+
+## Catalog
+
+<IconCatalog />

@@ -275,7 +275,7 @@ function TicketCard({ ticket, reload }: { ticket: Ticket; reload: () => void }) 
       <div>
         <Button
           type="button"
-          size="compact"
+          size="sm"
           variant="secondary"
           icon="chat-circle"
           onClick={() => setOpen(!open)}
@@ -364,45 +364,47 @@ export function SupportPolicyPage() {
 
   const current = targets;
   return (
-    <Card as="section" className="grid gap-(--w-space-4)">
-      <Text variant="body-sm" tone="secondary">
-        {s.policyHelp}
-      </Text>
-      {message && <Notice tone={message.tone}>{message.text}</Notice>}
-      <form className="grid gap-(--w-space-4)" onSubmit={save}>
-        {PRIORITIES.map((priority) => (
-          <div key={priority} className="grid gap-(--w-space-3) sm:grid-cols-3 sm:items-end">
-            <Text variant="label-md">{s.priorities[priority]}</Text>
-            {([0, 1] as const).map((index) => (
-              <Field key={index} label={index === 0 ? s.firstResponse : s.resolution}>
-                {(control) => (
-                  <Input
-                    {...control}
-                    type="number"
-                    name={`${priority}-${index}`}
-                    min={1}
-                    disabled={!owner}
-                    disabledReason={t.phase3.security.ownerOnly}
-                    value={String(current[priority][index])}
-                    onChange={(event) => {
-                      const pair: [number, number] = [...current[priority]];
-                      pair[index] = Number(event.target.value);
-                      setTargets({ ...current, [priority]: pair });
-                    }}
-                  />
-                )}
-              </Field>
-            ))}
-          </div>
-        ))}
-        {owner && (
-          <div>
-            <Button type="submit" icon="check" loading={saving} loadingLabel={t.work.saving}>
-              {t.phase5.save}
-            </Button>
-          </div>
-        )}
-      </form>
+    <Card asChild className="grid gap-(--w-space-4)">
+      <section>
+        <Text variant="body-sm" tone="secondary">
+          {s.policyHelp}
+        </Text>
+        {message && <Notice tone={message.tone}>{message.text}</Notice>}
+        <form className="grid gap-(--w-space-4)" onSubmit={save}>
+          {PRIORITIES.map((priority) => (
+            <div key={priority} className="grid gap-(--w-space-3) sm:grid-cols-3 sm:items-end">
+              <Text variant="label-md">{s.priorities[priority]}</Text>
+              {([0, 1] as const).map((index) => (
+                <Field key={index} label={index === 0 ? s.firstResponse : s.resolution}>
+                  {(control) => (
+                    <Input
+                      {...control}
+                      type="number"
+                      name={`${priority}-${index}`}
+                      min={1}
+                      disabled={!owner}
+                      disabledReason={t.phase3.security.ownerOnly}
+                      value={String(current[priority][index])}
+                      onChange={(event) => {
+                        const pair: [number, number] = [...current[priority]];
+                        pair[index] = Number(event.target.value);
+                        setTargets({ ...current, [priority]: pair });
+                      }}
+                    />
+                  )}
+                </Field>
+              ))}
+            </div>
+          ))}
+          {owner && (
+            <div>
+              <Button type="submit" icon="check" loading={saving} loadingLabel={t.work.saving}>
+                {t.phase5.save}
+              </Button>
+            </div>
+          )}
+        </form>
+      </section>
     </Card>
   );
 }

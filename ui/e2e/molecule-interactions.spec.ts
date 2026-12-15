@@ -107,7 +107,7 @@ test('sidebar icons sit on the text center and collapsed tooltips open to the ri
   expect(Math.abs(icon!.x + icon!.width / 2 - (box!.x + box!.width / 2))).toBeLessThanOrEqual(1);
 
   await collapsed.hover();
-  const bubble = page.locator('body > .w-tooltip__bubble--right', { hasText: 'Members' });
+  const bubble = page.locator('.w-tooltip__bubble[data-side="right"]', { hasText: 'Members' });
   await expect(bubble).toBeVisible();
   const bubbleBox = await bubble.boundingBox();
   expect(bubbleBox!.x).toBeGreaterThanOrEqual(box!.x + box!.width);
@@ -122,7 +122,7 @@ test('sidebar icons sit on the text center and collapsed tooltips open to the ri
   const reason = page.locator('.w-tooltip__bubble', { hasText: 'Coming in a later release' });
   const shown = reason.filter({ visible: true });
   await expect(shown).toHaveCount(1);
-  await expect(shown).toHaveClass(/w-tooltip__bubble--right/);
+  await expect(shown).toHaveAttribute('data-side', 'right');
 });
 
 test('folded sidebar groups stack without extra space', async ({ page }) => {

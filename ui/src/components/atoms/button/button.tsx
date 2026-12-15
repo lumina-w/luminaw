@@ -6,6 +6,7 @@ import {
   type ButtonHTMLAttributes,
   type MouseEvent,
   type ReactNode,
+  type Ref,
 } from 'react';
 import type { IconName } from '@/icons/icon-data';
 import { cn } from '@/lib/cn';
@@ -33,15 +34,17 @@ export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'tertiary';
  *   confirm it in a `ConfirmDialog` with `tone="danger"`. Tertiary has no danger tone.
  */
 export type ButtonTone = 'default' | 'danger';
-export type ButtonSize = 'compact' | 'md' | 'lg';
+export type ButtonSize = 'sm' | 'md' | 'lg';
 
 type NativeButton = Omit<
   ButtonHTMLAttributes<HTMLButtonElement>,
   'children' | 'className' | 'disabled'
 > & {
+  ref?: Ref<HTMLButtonElement>;
   href?: undefined;
 };
 type NativeLink = Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'children' | 'className'> & {
+  ref?: Ref<HTMLAnchorElement>;
   /** Renders an `<a>`; external links (`target="_blank"`) get `rel="noopener noreferrer"`. */
   href: string;
 };

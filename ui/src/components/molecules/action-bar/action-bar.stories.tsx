@@ -4,6 +4,7 @@ import { Modes } from '@/components/story-kit';
 
 const meta = {
   title: 'Molecules/ActionBar',
+  tags: ['experimental'],
   component: ActionBar,
   args: {
     label: 'Acciones de la propuesta',

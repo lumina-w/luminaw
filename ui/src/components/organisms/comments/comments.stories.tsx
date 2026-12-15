@@ -5,7 +5,11 @@ import { Modes } from '@/components/story-kit';
 import { Comments, type CommentItem } from '@/components/organisms/comments/comments';
 import { Prose } from '@/components/organisms/prose/prose';
 
-const meta = { title: 'Organisms/Comments', component: Comments } satisfies Meta<typeof Comments>;
+const meta = {
+  title: 'Organisms/Comments',
+  tags: ['experimental'],
+  component: Comments,
+} satisfies Meta<typeof Comments>;
 export default meta;
 type Story = StoryObj;
 
@@ -14,20 +18,20 @@ const thread: CommentItem[] = [
     id: 'c1',
     author: { name: 'Carlos Pérez' },
     time: 'Hace 2 horas',
-    body: <Prose size="compact">¿Funciona igual detrás de un balanceador?</Prose>,
+    body: <Prose size="sm">¿Funciona igual detrás de un balanceador?</Prose>,
     replies: [
       {
         id: 'c2',
         author: { name: 'Ana Restrepo' },
         badge: <Badge variant="subtle">Autora</Badge>,
         time: 'Hace 1 hora',
-        body: <Prose size="compact">Sí, si el contador vive en Redis y no en cada nodo.</Prose>,
+        body: <Prose size="sm">Sí, si el contador vive en Redis y no en cada nodo.</Prose>,
         replies: [
           {
             id: 'c3',
             author: { name: 'Carlos Pérez' },
             time: 'Hace 40 min',
-            body: <Prose size="compact">Perfecto, gracias.</Prose>,
+            body: <Prose size="sm">Perfecto, gracias.</Prose>,
           },
         ],
       },

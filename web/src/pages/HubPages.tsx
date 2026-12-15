@@ -182,8 +182,8 @@ export function HubIntegrationsPage() {
         className="m-auto"
         open={open}
         title={
-          <Text as="span" variant="heading-sm">
-            {h.add}
+          <Text asChild variant="heading-sm">
+            <span>{h.add}</span>
           </Text>
         }
         onClose={() => setOpen(false)}
@@ -426,8 +426,8 @@ export function RepositoriesPage({ productId }: { productId?: number }) {
         className="m-auto"
         open={openId !== null}
         title={
-          <Text as="span" variant="heading-sm">
-            {detail.data?.full_name ?? ''}
+          <Text asChild variant="heading-sm">
+            <span>{detail.data?.full_name ?? ''}</span>
           </Text>
         }
         onClose={() => setOpenId(null)}
@@ -544,7 +544,7 @@ export function RepositoriesPage({ productId }: { productId?: number }) {
                 )}
                 <Button
                   type="button"
-                  size="compact"
+                  size="sm"
                   variant="secondary"
                   icon="arrow-square-out"
                   onClick={() => setOpenId(repo.id)}

@@ -47,7 +47,9 @@ export function ProductFeature({
             {points.map((point, position) => (
               <li key={position} className="w-check-list__item">
                 <Icon name="check" size="sm" className="w-check-list__icon" />
-                <Text as="span">{point}</Text>
+                <Text asChild>
+                  <span>{point}</span>
+                </Text>
               </li>
             ))}
           </ul>

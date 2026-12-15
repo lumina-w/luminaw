@@ -4,9 +4,11 @@ import { Text } from '@/components/atoms/text/text';
 import { Modes } from '@/components/story-kit';
 import { ContactBand } from '@/components/organisms/contact-band/contact-band';
 
-const meta = { title: 'Organisms/ContactBand', component: ContactBand } satisfies Meta<
-  typeof ContactBand
->;
+const meta = {
+  title: 'Organisms/ContactBand',
+  tags: ['experimental'],
+  component: ContactBand,
+} satisfies Meta<typeof ContactBand>;
 export default meta;
 type Story = StoryObj;
 
