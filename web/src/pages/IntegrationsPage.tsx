@@ -13,12 +13,15 @@ import {
   StatusBadge,
   Text,
 } from '@luminaw/ui';
+import { CompanyConnections } from '@/components/integrations/CompanyConnections';
+import { useAuth } from '@/contexts/AuthContext';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { ApiError, apiRequest } from '@/lib/api';
 import type { IntegrationsOverview } from '@/types/api';
 
 export function IntegrationsPage() {
   const { locale, t } = useLanguage();
+  const { auth } = useAuth();
   const [data, setData] = useState<IntegrationsOverview | null>(null);
   const [error, setError] = useState<'forbidden' | 'loadError' | null>(null);
 
@@ -47,6 +50,7 @@ export function IntegrationsPage() {
   return (
     <div className="grid gap-(--w-space-6)">
       <Text tone="secondary">{t.integrations.subtitle}</Text>
+      {auth.user?.role === 'owner' && <CompanyConnections />}
       {error ? (
         <Notice tone="danger">{t.integrations[error]}</Notice>
       ) : !data ? (

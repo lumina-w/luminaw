@@ -51,6 +51,7 @@ RUN --mount=from=uv,source=/uv,target=/bin/uv \
     uv sync --frozen --no-dev --no-install-project
 
 FROM deps AS dev
+RUN install -d -m 0700 /company-google-grants
 COPY --from=uv /uv /usr/local/bin/uv
 # git and jq: .devcontainer/install-standards.sh installs the
 # engineering-standards git and Claude Code hooks from the dev container.
@@ -93,7 +94,8 @@ WORKDIR /app
 # Owned by root: the app user can read the code and the virtualenv, not
 # change them.
 COPY --from=build /opt/venv /opt/venv
-COPY --from=build /build /app
+COPY --from=build --chmod=u=rwX,go=rX /build /app
+RUN install -d -m 0700 -o app -g app /company-google-grants
 USER app
 EXPOSE 8000
 # Production settings answer only DJANGO_ALLOWED_HOSTS and redirect plain
