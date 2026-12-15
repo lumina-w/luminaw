@@ -1,8 +1,8 @@
 # Data model: OKroot
 
-Última actualización: 2026-12-06
+Última actualización: 2026-12-13
 
-Fuente: `okroot-back/apps/*/models.py`, `okroot-front/src/shared/db/db.ts`, `okroot-page/supabase/leads.sql`. Sin cambios de modelos, migraciones ni esquema Dexie desde el 2026-11-28. Cambio desde entonces: la landing ya no escribe en Supabase (`25b4489`, ver "Landing").
+Fuente: monorepo `okroot-back` (ahora `lumina-w/okroot`): `api/apps/*/models.py`, `web/src/shared/db/db.ts`, `page/supabase/leads.sql`. Sincronizado 2026-12-13: la migración al monorepo movió los archivos (`apps/` a `api/apps/`, front a `web/`, landing a `page/`) sin cambiar modelos, migraciones, esquema Dexie ni `leads.sql` (comparados contra `75a90a1`, `okroot-front` y `okroot-page`). Sin cambios de modelos desde el 2026-11-28. Cambio desde entonces: la landing ya no escribe en Supabase (`25b4489`, ver "Landing").
 
 ## Backend (PostgreSQL, Django)
 
@@ -30,7 +30,7 @@ Fuente: `okroot-back/apps/*/models.py`, `okroot-front/src/shared/db/db.ts`, `okr
 
 **UserTrigger**: user (FK, `triggers`), ingredient_name, condition (`celiac`, `diabetes`, `lactose`), confirmed, notes, created_at. Único `(user, ingredient_name, condition)`.
 
-**SocialAccount** (`users/0006`): user (FK, `social_accounts`), provider (`apple`), subject, refresh_token_encrypted (cifrado en reposo, `apps/users/crypto.py`; solo para revocar el permiso al borrar la cuenta), created_at. Únicos `(provider, subject)` y `(user, provider)`. Los usuarios de Apple se buscan por `sub` y solo la primera vez por email.
+**SocialAccount** (`users/0006`): user (FK, `social_accounts`), provider (`apple`), subject, refresh_token_encrypted (cifrado en reposo, `api/apps/users/crypto.py`; solo para revocar el permiso al borrar la cuenta), created_at. Únicos `(provider, subject)` y `(user, provider)`. Los usuarios de Apple se buscan por `sub` y solo la primera vez por email.
 
 ### scanner
 
@@ -68,7 +68,7 @@ Fuente: `okroot-back/apps/*/models.py`, `okroot-front/src/shared/db/db.ts`, `okr
 
 **Subscription** (OneToOne con User, `subscription`): plan (`free`, `pro`), status (`active`, `cancelled`, `expired`), current_period_start, current_period_end, payment_method (solo `stripe`; `mercadopago` se eliminó en `payments/0003`), scans_used, scans_period_start, external_subscription_id (indexado, dedupe de webhooks), created_at, updated_at. Propiedad `is_pro` = plan pro y status activo.
 
-Constantes (`apps/payments/constants.py`): `PRO_PERIOD_DAYS = 30`, `FREE_MONTHLY_SCAN_LIMIT = 30` por mes calendario UTC, Stripe en USD (`STRIPE_CURRENCY`). Precio por env: `PRO_PRICE_USD` (default 4.99); `PRO_PRICE_ARS` ya no existe en el repo.
+Constantes (`api/apps/payments/constants.py`): `PRO_PERIOD_DAYS = 30`, `FREE_MONTHLY_SCAN_LIMIT = 30` por mes calendario UTC, Stripe en USD (`STRIPE_CURRENCY`). Precio por env: `PRO_PRICE_USD` (default 4.99); `PRO_PRICE_ARS` ya no existe en el repo.
 
 ### sync
 
@@ -88,7 +88,7 @@ Constantes (`apps/payments/constants.py`): `PRO_PERIOD_DAYS = 30`, `FREE_MONTHLY
 
 ## Frontend (IndexedDB, Dexie)
 
-Base `root`, versión 5 (`src/shared/db/db.ts`):
+Base `root`, versión 5 (`web/src/shared/db/db.ts`):
 
 | Tabla | Índices | Estado |
 |---|---|---|
@@ -102,7 +102,7 @@ Base `root`, versión 5 (`src/shared/db/db.ts`):
 
 ## Landing (Supabase)
 
-Desde el 2026-12-04 (`25b4489`) la waitlist de OKroot no escribe en esta tabla: `api/lead.ts` se eliminó y el formulario postea a la API pública de leads de Lúmina OS (`/api/public/v1/leads/`); el modelo de datos de ese destino vive en Lúmina OS y no se documenta aquí. Lo que sigue describe `supabase/leads.sql`, que sigue en el repo, y la tabla compartida tal como estaba documentada.
+Desde el 2026-12-04 (`25b4489`) la waitlist de OKroot no escribe en esta tabla: `api/lead.ts` se eliminó y el formulario postea a la API pública de leads de Lúmina OS (`/api/public/v1/leads/`); el modelo de datos de ese destino vive en Lúmina OS y no se documenta aquí. Lo que sigue describe `page/supabase/leads.sql`, que sigue en el repo, y la tabla compartida tal como estaba documentada.
 
 Tabla compartida `public.leads` (`supabase/leads.sql`, proyecto de producción, misma tabla para TerraCore, OKroot y Lúmina W):
 
@@ -118,7 +118,7 @@ Tabla compartida `public.leads` (`supabase/leads.sql`, proyecto de producción, 
 
 RLS activo sin políticas y `revoke all` para `anon` y `authenticated`: escribía solo `api/lead.ts` con la llave `service_role` (eliminado en `25b4489`). No guarda IP ni datos de salud. No hay base de staging.
 
-Esquema real según `okroot-page/README.md` (Pendientes): el 2026-11-08 se aplicó la migración `wavival_quote_leads` en el proyecto compartido y `supabase/leads.sql` ya no describe la tabla real. La migración en la base: No verificado.
+Esquema real según `page/README.md` (Pendientes): el 2026-11-08 se aplicó la migración `wavival_quote_leads` en el proyecto compartido y `supabase/leads.sql` ya no describe la tabla real. La migración en la base: No verificado.
 
 | Cambio | Detalle |
 |---|---|
@@ -128,6 +128,6 @@ Esquema real según `okroot-page/README.md` (Pendientes): el 2026-11-08 se aplic
 | Índices nuevos | `leads_product_created_at_idx`, `leads_product_status_idx` |
 | RLS y grants | sin cambios |
 
-Colección de contenido `recetas` (Astro, `src/content.config.ts`): 16 archivos `.md`, validados con Zod (categoría, tiempos, porciones, dificultad, restricciones, ingredientes, beneficios con fuente, `destacada`, `ancho`).
+Colección de contenido `recetas` (Astro, `page/src/content.config.ts`): 16 archivos `.md`, validados con Zod (categoría, tiempos, porciones, dificultad, restricciones, ingredientes, beneficios con fuente, `destacada`, `ancho`).
 
-*Sincronizado: 2026-12-06 | Commits revisados: okroot-back bebc428, okroot-front d8e6a7d, okroot-page 1027c04*
+*Sincronizado: 2026-12-13 | Commits revisados: okroot-back 27fb822, okroot-front daf3dd2, okroot-page 59a7255*
