@@ -1,7 +1,10 @@
 # w-ui tokens v0.1
 
-Status: first proposal, pending owner approval. Source of truth: `src/tokens/tokens.json`.
-`pnpm run tokens:build` regenerates `src/styles/tokens.css`; never edit the generated file.
+Source of truth: `src/tokens/tokens.tokens.json`, in the
+[Design Tokens Community Group format 2025.10](https://www.designtokens.org/tr/2025.10/format/).
+`pnpm run tokens:build` regenerates `src/styles/tokens.css`, `typography.css`, `theme.css` and
+`src/tokens/token-names.ts`; never edit a generated file, and a test fails when one differs
+from what the source produces.
 
 ## Contents
 
@@ -9,6 +12,7 @@ Status: first proposal, pending owner approval. Source of truth: `src/tokens/tok
 
 - [Sources and decisions](#sources-and-decisions)
 - [Naming](#naming)
+- [Source format and tiers](#source-format-and-tiers)
 - [Color roles](#color-roles)
 - [Typography](#typography)
 - [Space, layout and sizes](#space-layout-and-sizes)
@@ -39,18 +43,48 @@ WCAG ratios. Values from the other three products only enter where wavival.dev h
 
 Every token is a CSS custom property with the `--w-` prefix:
 `--w-<category>-<role>[-<variant>]`. Categories: `palette`, `color`, `font`, `font-family`,
-`font-weight`, `space`, `layout`, `size`, `radius`, `border`, `shadow`, `blur`, `opacity`,
+`font-weight`, `typeface`, `weight`, `space`, `layout`, `size`, `radius`, `border`, `shadow`, `blur`, `opacity`,
 `focus`, `duration`, `easing`, `breakpoint`, `z-index`.
 
 - `palette` holds raw primitives (`--w-palette-blue-700`). Components never read them.
 - `color` holds semantic roles, the only colors components use (`--w-color-text-link`).
 - Typography is composite: `--w-font-<style>-{family,weight,size,line-height,letter-spacing}`.
 
+## Source format and tiers
+
+Each token is a DTCG token: `$value`, a `$type` (inherited from its group) and a
+`$description`. What the format cannot express lives in `$extensions["co.luminaw"]`:
+
+| Key                                | Holds                                                                                              |
+| ---------------------------------- | -------------------------------------------------------------------------------------------------- |
+| `tier`                             | `primitive` or `semantic`, on a group or on one token                                              |
+| `modes.dark`                       | The dark value of a colour role; `$value` is the light one                                         |
+| `fluid`                            | `min`, `preferred` and `max` of a `clamp()`; `$value` is the maximum, what a design tool reads     |
+| `letterSpacingEm`, `textTransform` | Tracking in em and the text transform of a text style                                              |
+| `css`                              | The CSS keyword of a token with no drawable value (`shadow.none`)                                  |
+| `tailwind`                         | The Tailwind theme variable the token joins (`color-canvas` gives `bg-canvas`, `text-canvas`, ...) |
+
+Two tiers exist today, used in one direction:
+
+- **Primitive**: `palette`, `font.family`, `font.weight`, `space` and the radius scale
+  (`none`, `xs`, `sm`, `full`). Raw values, named by what they are. Components never read
+  them (`tests/tokens.test.ts`).
+- **Semantic**: everything else (`color`, `font.style`, `typeface`, `weight`, `gap`, `inset`, `offset`, `layout`, `size`, `radius.surface`,
+  `radius.control`, `radius.round`, `radius.compact`, `radius.mark`, `border`, `shadow`, `blur`, `opacity`, `focus`, `motion`, `breakpoint`,
+  `z-index`). A role, named by what it is for; light and dark change only these.
+
+Components read semantic tokens only. `tests/tokens.test.ts` checks it and keeps the count of
+the primitive uses that predate the rule (`knownPrimitiveUses`), which only goes down; what is
+left is in [roadmap.md](/docs/roadmap.md#design-system-standard). No component token exists
+yet: one is added only when a component must diverge from its role.
+
+The same source can feed Figma variables later: primitives and semantic roles map to two
+variable collections, `modes.dark` to the dark mode of the semantic one.
+
 ## Color roles
 
-What each role is for lives in `src/tokens/usage.ts` (`colorUsage`, `paletteUsage`,
-`fontUsage`, `brandFileUsage`); Storybook prints it next to every swatch, specimen and file,
-and a test fails when a token has no description.
+What each token is for is its `$description` in the source; Storybook prints it next to every
+swatch and specimen (through `src/tokens/catalog.ts`), and a test fails when a token has none.
 
 Added for destructive actions: `action-danger` and `action-danger-hover` (palette `red-700` and
 the new `red-800`), the fill of a primary button with `tone="danger"`. They stay the same red in
@@ -68,14 +102,14 @@ Added for code blocks: `bg-code` (light `#1b1f28`, dark `#1a1a2e`) and `text-cod
 | `bg-header`                          | canvas 85%                              | canvas 85%                              | `--nav` / `--nav-blur`                     |
 | `bg-inverse`                         | `#1b1f28`                               | `#e8eaf6`                               | `--brand-dark`                             |
 | `border-default`                     | `#e2e8f0`                               | `#2d3748`                               | `--line` / `--border-base`                 |
-| `border-strong`                      | `#cbd5e1`                               | `#4a5568`                               | `--line-2`                                 |
+| `border-strong`                      | `#7f8a9c`                               | `#667286`                               | `--line-2`                                 |
 | `border-emphasis`                    | `#1a1a2e`                               | `#e8eaf6`                               | `--text` rules / `--border-strong`         |
 | `text-primary`                       | `#1a1a2e`                               | `#e8eaf6`                               | `--text` / `--text-primary`                |
 | `text-secondary`                     | `#4b5563`                               | `#9ca3af`                               | `--muted` / `--text-muted`, `--text-faint` |
 | `text-inverse`                       | `#e8eaf6`                               | `#1a1a2e`                               | `--text-on-dark`                           |
 | `text-link`, `text-link-hover`       | `#1565c0`, `#0f4c91`                    | `#5b8cff`, `#82a8ff`                    | `--link`, `--link-h` / `--accent-link`     |
 | `text-accent`                        | `#1565c0`                               | `#5b8cff`                               | `--blue-text`                              |
-| `accent`, `accent-subtle`            | `#407bff`, `#dee9ff`                    | `#407bff`, blue 16%                     | `--blue` / `--brand-blue`, `--brand-light` |
+| `accent`, `accent-subtle`            | `#407bff`, `#dee9ff`                    | `#407bff`, blue 10%                     | `--blue` / `--brand-blue`, `--brand-light` |
 | `action-primary`, `-hover`           | `#1565c0`, `#0f4c91`                    | same                                    | `--btn`, `--btn-h`                         |
 | `action-danger`, `-hover`            | `#b91c1c`, `#991b1b`                    | same                                    | new: destructive primary button fill       |
 | `text-on-action`                     | `#ffffff`                               | `#ffffff`                               | `--on-btn`                                 |
@@ -130,6 +164,13 @@ in the shared scale; they sit within 4px of `display-xl` or `heading-lg` and map
 - `space`: `0`, `px` 1px, `0-5` 2px, then 4px steps `1` to `6` (4 to 24px) with the
   half steps `1-5` 6px, `2-5` 10px, `3-5` 14px, `4-5` 18px and `5-5` 22px used by controls, `8` 32, `10` 40,
   `12` 48, `16` 64, `20` 80, `24` 96, `32` 128. Same keys as the Tailwind scale.
+  Primitive: components never read it.
+- `gap` (between siblings), `inset` (padding) and `offset` (distance from a part's place):
+  the roles components read. They share the size names `4xs` 2px, `3xs` 4, `2xs` 6, `xs` 8,
+  `sm` 10, `md` 12, `lg` 16, `xl` 20, `2xl` 24, `3xl` 32, `4xl` 40, `5xl` 48, `6xl` 64 and
+  `7xl` 80 (`offset` stops where it is used), each an alias of a scale step, plus
+  `gap-loader` 18px, `inset-field` 14px, `inset-button-sm` 18px and `inset-button-lg`
+  22px.
 - `layout`: `container` 1280px, `gutter` clamp(20px, 4vw, 48px), `section`
   clamp(80px, 10vw, 144px), `section-compact` clamp(56px, 7vw, 96px), `header-height` 64px,
   `scroll-padding` 88px, `float-offset` 16px, `float-gap` 12px (floating button stack),
@@ -138,17 +179,23 @@ in the shared scale; they sit within 4px of `display-xl` or `heading-lg` and map
   `control-lg` 50px, `icon-sm/md/lg` 16/20/24px, `icon-compact` 18px (compact buttons), `fab` 56px, `status-dot` 7px, `status-dot-lg` 8px, `input` 48px, `input-min-width` 12rem, `form-target` 44px,
   `checkbox` 18px, `avatar-sm/md/lg/xl` 28/40/56/104px, `progress` 2px, `marker-sm/md` 5/8px,
   `switch-width/height/thumb` 40/24/18px, `slider-track` 4px, `slider-thumb` 20px,
-  `skeleton-line` 12px.
+  `skeleton-line` 12px, and one per part that has its own measure (`rule`, `radio-dot`,
+  `adornment`, `loader-mark`, `loader-bar`, `tag-field`, `chart-swatch`, `chart-plot`,
+  `sparkline-width`, `sparkline-height`, `editor-preview`, `feature-icon`).
 
 ## Shape, depth, motion
 
-- `radius`: `none` 0, `xs` 2px, `sm` 4px, `full` 9999px; roles `surface` (none), `control` (xs).
+- `radius`: `none` 0, `xs` 2px, `sm` 4px, `full` 9999px; roles `surface` (none), `control` (xs),
+  `round` (full), `compact` (sm) and `mark` (xs).
+- `typeface`: `brand` (display family), `text` (body), `code` (mono). `weight`: `nav`
+  (medium), `emphasis` and `selected` (semibold), `mark` (extrabold). For the parts set
+  outside a text style.
 - `border`: `width-thin` 1px, `width-thick` 2px (active nav bar, focus), `width-bar` 4px.
 - `shadow`: `none`, `featured` (inset 3px accent bar), `floating` (floating button),
   `overlay` (dialogs, menus).
 - `blur-header` 14px, `opacity-disabled` 0.45, `focus-ring-width` 2px, `focus-ring-offset` 2px.
 - `duration`: `fast` 160ms, `base` 200ms, `moderate` 240ms, `slow` 300ms, `page` 600ms, `spin` 700ms (one spinner turn), `pulse` 1400ms (one breath of the loader mark and skeletons); all
-  drop to 0.01ms under `prefers-reduced-motion`.
+  drop to 0ms under `prefers-reduced-motion`.
 - `easing`: `standard`, `enter`, `exit`.
 - `breakpoint`: `sm` 640, `md` 768, `nav` 900, `lg` 1024, `xl` 1280, `2xl` 1536px.
 - `z-index`: `base` 0, `raised` 10, `floating` 40, `header` 50, `overlay` 60, `modal` 70, `toast` 80, `loader` 90.

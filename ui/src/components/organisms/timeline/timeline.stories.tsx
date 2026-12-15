@@ -4,6 +4,7 @@ import { Timeline } from '@/components/organisms/timeline/timeline';
 
 const meta = {
   title: 'Organisms/Timeline',
+  tags: ['experimental'],
   component: Timeline,
   args: {
     label: 'Historial del incidente',

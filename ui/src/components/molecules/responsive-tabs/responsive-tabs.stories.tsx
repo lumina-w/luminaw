@@ -34,6 +34,7 @@ const items = [
 
 const meta = {
   title: 'Molecules/ResponsiveTabs',
+  tags: ['experimental'],
   component: ResponsiveTabs,
   args: { items, label: 'Secciones', pickerLabel: 'Sección' },
 } satisfies Meta<typeof ResponsiveTabs>;

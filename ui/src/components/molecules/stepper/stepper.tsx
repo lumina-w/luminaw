@@ -44,12 +44,12 @@ export function Stepper({ steps, current, progressLabel, className }: StepperPro
             >
               <Index value={number} tone={state === 'ahead' ? 'muted' : 'accent'} />
               <Text
-                as="span"
+                asChild
                 variant="label-md"
                 tone={state === 'current' ? 'primary' : 'secondary'}
                 className="w-stepper__label"
               >
-                {step.label}
+                <span>{step.label}</span>
               </Text>
             </li>
           );

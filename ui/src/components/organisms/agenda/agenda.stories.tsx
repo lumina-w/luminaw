@@ -4,7 +4,11 @@ import { Button } from '@/components/atoms/button/button';
 import { Modes } from '@/components/story-kit';
 import { Agenda } from '@/components/organisms/agenda/agenda';
 
-const meta = { title: 'Organisms/Agenda', component: Agenda } satisfies Meta<typeof Agenda>;
+const meta = {
+  title: 'Organisms/Agenda',
+  tags: ['experimental'],
+  component: Agenda,
+} satisfies Meta<typeof Agenda>;
 export default meta;
 type Story = StoryObj;
 
@@ -27,7 +31,7 @@ export const Default: Story = {
                 tone: 'danger',
                 status: <Badge variant="subtle">Vencido</Badge>,
                 actions: (
-                  <Button variant="tertiary" size="compact">
+                  <Button variant="tertiary" size="sm">
                     Marcar hecho
                   </Button>
                 ),

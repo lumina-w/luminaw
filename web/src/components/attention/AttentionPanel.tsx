@@ -102,125 +102,131 @@ export function AttentionPanel({ product, limit }: AttentionPanelProps) {
   const shown = limit && !expanded ? items.slice(0, limit) : items;
 
   return (
-    <Card as="section" className="grid content-start gap-(--w-space-4)">
-      <div className="flex flex-wrap items-center justify-between gap-(--w-space-3)">
-        <SectionHeader title={a.title} variant="heading-xs" />
-        <div className="flex flex-wrap items-center gap-(--w-space-2)">
-          {(['critical', 'high', 'medium', 'low'] as const)
-            .filter((severity) => inbox.by_severity[severity] > 0)
-            .map((severity) => (
-              <StatusBadge key={severity} tone={SEVERITY[severity]}>
-                {a.severities[severity]} {numbers.format(inbox.by_severity[severity])}
-              </StatusBadge>
+    <Card asChild className="grid content-start gap-(--w-space-4)">
+      <section>
+        <div className="flex flex-wrap items-center justify-between gap-(--w-space-3)">
+          <SectionHeader title={a.title} variant="heading-xs" />
+          <div className="flex flex-wrap items-center gap-(--w-space-2)">
+            {(['critical', 'high', 'medium', 'low'] as const)
+              .filter((severity) => inbox.by_severity[severity] > 0)
+              .map((severity) => (
+                <StatusBadge key={severity} tone={SEVERITY[severity]}>
+                  {a.severities[severity]} {numbers.format(inbox.by_severity[severity])}
+                </StatusBadge>
+              ))}
+          </div>
+        </div>
+
+        {!product && inbox.by_product.length > 1 && (
+          <div className="flex flex-wrap gap-(--w-space-2)">
+            {inbox.by_product.map((entry) => (
+              <Badge key={entry.id ?? 'general'}>
+                {entry.name || a.general} {numbers.format(entry.count)}
+              </Badge>
             ))}
-        </div>
-      </div>
-
-      {!product && inbox.by_product.length > 1 && (
-        <div className="flex flex-wrap gap-(--w-space-2)">
-          {inbox.by_product.map((entry) => (
-            <Badge key={entry.id ?? 'general'}>
-              {entry.name || a.general} {numbers.format(entry.count)}
-            </Badge>
-          ))}
-        </div>
-      )}
-
-      <div className="flex flex-wrap items-center justify-between gap-(--w-space-3)">
-        {areas.length > 1 ? (
-          <SegmentedFilter
-            label={a.filter}
-            value={area}
-            onValueChange={setArea}
-            options={[
-              { value: 'all', label: a.all },
-              ...areas.map((name) => ({ value: name, label: a.areas[name] ?? name })),
-            ]}
-          />
-        ) : (
-          <span />
+          </div>
         )}
-        <Switch checked={withSnoozed} onChange={(event) => setWithSnoozed(event.target.checked)}>
-          {a.showSnoozed}
-        </Switch>
-      </div>
 
-      {items.length === 0 ? (
-        <EmptyState title={a.empty} level={3} />
-      ) : (
-        <ul className="grid gap-(--w-space-2)">
-          {shown.map((item) => {
-            const reference = item.repository
-              ? `${item.repository.split('/').pop()}${item.number ? `#${item.number}` : ''}`
-              : '';
-            const label = [a.kinds[item.kind] ?? item.kind, reference, item.title || a.alert]
-              .filter(Boolean)
-              .join(' · ');
-            const href = item.url || IN_APP[item.kind];
-            return (
-              <li key={item.key}>
-                <Row
-                  label={label}
-                  className="flex-wrap wrap-anywhere"
-                  actions={
-                    <div className="flex flex-wrap items-center gap-(--w-space-2)">
-                      {href && (
+        <div className="flex flex-wrap items-center justify-between gap-(--w-space-3)">
+          {areas.length > 1 ? (
+            <SegmentedFilter
+              label={a.filter}
+              value={area}
+              onValueChange={setArea}
+              options={[
+                { value: 'all', label: a.all },
+                ...areas.map((name) => ({ value: name, label: a.areas[name] ?? name })),
+              ]}
+            />
+          ) : (
+            <span />
+          )}
+          <Switch checked={withSnoozed} onChange={(event) => setWithSnoozed(event.target.checked)}>
+            {a.showSnoozed}
+          </Switch>
+        </div>
+
+        {items.length === 0 ? (
+          <EmptyState title={a.empty} level={3} />
+        ) : (
+          <ul className="grid gap-(--w-space-2)">
+            {shown.map((item) => {
+              const reference = item.repository
+                ? `${item.repository.split('/').pop()}${item.number ? `#${item.number}` : ''}`
+                : '';
+              const label = [a.kinds[item.kind] ?? item.kind, reference, item.title || a.alert]
+                .filter(Boolean)
+                .join(' · ');
+              const href = item.url || IN_APP[item.kind];
+              return (
+                <li key={item.key}>
+                  <Row
+                    label={label}
+                    className="flex-wrap wrap-anywhere"
+                    actions={
+                      <div className="flex flex-wrap items-center gap-(--w-space-2)">
+                        {href && (
+                          <Button
+                            href={href}
+                            variant="secondary"
+                            icon="arrow-square-out"
+                            size="sm"
+                            {...(item.url ? { target: '_blank', rel: 'noreferrer' } : {})}
+                          >
+                            {a.actions[item.action] ?? a.open}
+                          </Button>
+                        )}
                         <Button
-                          href={href}
-                          variant="secondary"
-                          icon="arrow-square-out"
-                          size="compact"
-                          {...(item.url ? { target: '_blank', rel: 'noreferrer' } : {})}
+                          variant="ghost"
+                          icon="clock"
+                          size="sm"
+                          onClick={() => snooze(item, item.snoozed_until ? 0 : 24)}
                         >
-                          {a.actions[item.action] ?? a.open}
+                          {item.snoozed_until ? a.unsnooze : a.snooze}
                         </Button>
-                      )}
-                      <Button
-                        variant="ghost"
-                        icon="clock"
-                        size="compact"
-                        onClick={() => snooze(item, item.snoozed_until ? 0 : 24)}
-                      >
-                        {item.snoozed_until ? a.unsnooze : a.snooze}
-                      </Button>
+                      </div>
+                    }
+                  >
+                    <div className="flex flex-wrap items-center gap-(--w-space-2)">
+                      <StatusBadge tone={SEVERITY[item.severity]}>
+                        {a.severities[item.severity]}
+                      </StatusBadge>
+                      <Text asChild variant="body-sm">
+                        <span>
+                          {item.reasons
+                            .map((reason) =>
+                              fill(a.reasons[reason.code] ?? reason.code, reason.params),
+                            )
+                            .join(' · ')}
+                        </span>
+                      </Text>
                     </div>
-                  }
-                >
-                  <div className="flex flex-wrap items-center gap-(--w-space-2)">
-                    <StatusBadge tone={SEVERITY[item.severity]}>
-                      {a.severities[item.severity]}
-                    </StatusBadge>
-                    <Text as="span" variant="body-sm">
-                      {item.reasons
-                        .map((reason) => fill(a.reasons[reason.code] ?? reason.code, reason.params))
+                    <Text variant="caption" tone="secondary">
+                      {[
+                        item.product_name || (product ? '' : a.general),
+                        a.since.replace('{date}', day(item.since)),
+                        item.snoozed_until
+                          ? a.snoozed.replace('{date}', when(item.snoozed_until))
+                          : '',
+                      ]
+                        .filter(Boolean)
                         .join(' · ')}
                     </Text>
-                  </div>
-                  <Text variant="caption" tone="secondary">
-                    {[
-                      item.product_name || (product ? '' : a.general),
-                      a.since.replace('{date}', day(item.since)),
-                      item.snoozed_until
-                        ? a.snoozed.replace('{date}', when(item.snoozed_until))
-                        : '',
-                    ]
-                      .filter(Boolean)
-                      .join(' · ')}
-                  </Text>
-                </Row>
-              </li>
-            );
-          })}
-        </ul>
-      )}
+                  </Row>
+                </li>
+              );
+            })}
+          </ul>
+        )}
 
-      {limit && items.length > limit && (
-        <div>
-          <Button variant="tertiary" onClick={() => setExpanded((value) => !value)}>
-            {expanded ? a.showLess : a.showAll.replace('{count}', numbers.format(items.length))}
-          </Button>
-        </div>
-      )}
+        {limit && items.length > limit && (
+          <div>
+            <Button variant="tertiary" onClick={() => setExpanded((value) => !value)}>
+              {expanded ? a.showLess : a.showAll.replace('{count}', numbers.format(items.length))}
+            </Button>
+          </div>
+        )}
+      </section>
     </Card>
   );
 }

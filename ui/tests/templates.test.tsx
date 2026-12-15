@@ -25,7 +25,7 @@ describe('PageHeader', () => {
   it('places media, meta, actions and stats', () => {
     const { container } = render(
       <PageHeader
-        size="hero"
+        size="lg"
         title="Ana"
         eyebrow="Autora"
         description="Backend"
@@ -35,7 +35,7 @@ describe('PageHeader', () => {
         stats={<span>stats</span>}
       />,
     );
-    expect(container.querySelector('.w-page-header--hero')).not.toBeNull();
+    expect(container.querySelector('.w-page-header--lg')).not.toBeNull();
     for (const part of ['media', 'meta', 'actions', 'stats']) {
       expect(container.querySelector(`.w-page-header__${part}`)).not.toBeNull();
     }

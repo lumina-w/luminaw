@@ -21,22 +21,23 @@ browser globals.
 
 ## Components
 
-| Component     | Folder                            | Responsibility                                                                                              |
-| ------------- | --------------------------------- | ----------------------------------------------------------------------------------------------------------- |
-| Tokens        | `src/tokens/`                     | `tokens.json`, the single source of colours, type, spacing and motion                                       |
-| Styles        | `src/styles/`                     | Generated `tokens.css` and `typography.css`; `theme.css` (Tailwind v4 theme), `components.css`, `fonts.css` |
-| Icons         | `src/icons/`, `src/assets/icons/` | Icon component and the data generated from the SVG files                                                    |
-| Components    | `src/components/`                 | Atoms, molecules, organisms and templates with their stories                                                |
-| Brand files   | `src/assets/brands/`              | Logos, favicons and PWA icons, shipped as files                                                             |
-| Build scripts | `scripts/`                        | Token, icon and style generation and the copy into `dist/`                                                  |
-| Catalog       | `.storybook/`                     | Storybook, built per release and attached to it                                                             |
+| Component     | Folder                            | Responsibility                                                                                                                                              |
+| ------------- | --------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Tokens        | `src/tokens/`                     | `tokens.tokens.json` (DTCG 2025.10), the single source of every token; `catalog.ts` reads it for Storybook and tests                                        |
+| Styles        | `src/styles/`                     | Generated `tokens.css`, `typography.css` and `theme.css` (Tailwind v4 theme, with its hand-written part in `theme.base.css`); `components.css`, `fonts.css` |
+| Foundations   | `src/foundations/`                | Written Storybook pages (MDX) for colours, type, spacing, shape, elevation, motion, icons and brand, rendered from the token source                         |
+| Icons         | `src/icons/`, `src/assets/icons/` | Icon component and the data generated from the SVG files                                                                                                    |
+| Components    | `src/components/`                 | Atoms, molecules, organisms and templates with their stories                                                                                                |
+| Brand files   | `src/assets/brands/`              | Logos, favicons and PWA icons, shipped as files                                                                                                             |
+| Build scripts | `scripts/`                        | Token, icon and style generation and the copy into `dist/`                                                                                                  |
+| Catalog       | `.storybook/`                     | Storybook, built per release and attached to it                                                                                                             |
 
 ## Data flow
 
 ```mermaid
 flowchart LR
-  tokens[tokens.json] --> gen[generate-tokens / generate-icons]
-  gen --> css[tokens.css, typography.css, icon-data.ts]
+  tokens[tokens.tokens.json] --> gen[generate-tokens / generate-icons]
+  gen --> css[tokens.css, typography.css, theme.css, token-names.ts, icon-data.ts]
   css --> vite[Vite library build]
   src[components] --> vite
   vite --> dist[dist/: JS, styles.css, d.ts, fonts, icons, brands]
@@ -48,7 +49,7 @@ flowchart LR
    restores the `'use client'` directive of each client module in its built file
    (`scripts/client-directives.mjs`, since the bundler drops module directives), emits the
    declarations with `tsc` and rewrites their `@/` paths with `tsc-alias`.
-2. `scripts/copy-styles.mjs` copies the stylesheets, `tokens.json`, fonts, icons and
+2. `scripts/copy-styles.mjs` copies the stylesheets, `tokens.tokens.json`, fonts, icons and
    brand files into `dist/`.
 3. A merge into `main` runs `release.yml`, a caller of `shared-release-design-system.yml`
    of engineering-standards: it builds the `build` stage of the Dockerfile and runs

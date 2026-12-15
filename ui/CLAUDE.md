@@ -8,5 +8,7 @@
   a wrong type or a missing `!` ships the wrong version
   ([release.yml](/.github/workflows/release.yml)).
 - Never hand-edit generated files (`src/styles/tokens.css`,
-  `src/styles/typography.css`, `src/icons/icon-data.ts`); edit
-  `src/tokens/tokens.json` and regenerate ([Conventions](/AGENTS.md#conventions)).
+  `src/styles/typography.css`, `src/styles/theme.css`, `src/tokens/token-names.ts`,
+  `src/icons/icon-data.ts`); edit `src/tokens/tokens.tokens.json` (or
+  `src/styles/theme.base.css` for the hand-written part of the theme) and run
+  `pnpm run tokens:build`.

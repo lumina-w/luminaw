@@ -43,13 +43,13 @@ export function ProcessSteps({
               {step.title}
             </Heading>
             {step.duration != null ? (
-              <Text as="div" variant="meta" tone="secondary">
-                {step.duration}
+              <Text asChild variant="meta" tone="secondary">
+                <div>{step.duration}</div>
               </Text>
             ) : undefined}
             {step.description != null ? (
-              <Text as="div" tone="secondary">
-                {step.description}
+              <Text asChild tone="secondary">
+                <div>{step.description}</div>
               </Text>
             ) : undefined}
           </li>

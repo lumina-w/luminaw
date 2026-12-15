@@ -120,8 +120,8 @@ export function ProductsPage() {
           className="m-auto"
           open={showForm}
           title={
-            <Text as="span" variant="heading-sm">
-              {editing ? t.products.editTitle : t.products.add}
+            <Text asChild variant="heading-sm">
+              <span>{editing ? t.products.editTitle : t.products.add}</span>
             </Text>
           }
           onClose={() => setShowForm(false)}
@@ -221,7 +221,7 @@ export function ProductsPage() {
                   <Button
                     type="button"
                     variant="ghost"
-                    size="compact"
+                    size="sm"
                     icon="pencil-simple"
                     aria-label={`${t.common.edit} ${product.name}`}
                     onClick={() => openForm(product)}
@@ -231,7 +231,7 @@ export function ProductsPage() {
                   <Button
                     type="button"
                     variant="ghost"
-                    size="compact"
+                    size="sm"
                     icon="trash"
                     tone="danger"
                     aria-label={`${t.common.delete} ${product.name}`}

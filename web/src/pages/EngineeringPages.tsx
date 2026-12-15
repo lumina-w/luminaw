@@ -65,67 +65,69 @@ export function EngineeringHistoryPage() {
       {data.map((row) => {
         const last = row.tests.at(-1);
         return (
-          <Card key={row.id} as="section" className="grid gap-(--w-space-2) wrap-anywhere">
-            <div className="flex flex-wrap items-center justify-between gap-(--w-space-2)">
-              <Heading level={2} variant="heading-xs">
-                <TextLink href={row.url} target="_blank" rel="noreferrer">
-                  {row.repository}
-                </TextLink>
-              </Heading>
-              <StatusBadge tone={CI_TONES[row.ci_status]}>{e.ci[row.ci_status]}</StatusBadge>
-            </div>
-            {row.product && <Badge>{row.product}</Badge>}
-            <Row label={e.latestRelease}>
-              <Text variant="body-sm">
-                {row.latest_release
-                  ? `${row.latest_release.tag} · ${dates.day(row.latest_release.at)}`
-                  : e.none}
-              </Text>
-            </Row>
-            {Object.entries(row.environments).map(([environment, deploy]) => (
-              <Row key={environment} label={environment}>
-                <div className="flex flex-wrap items-center gap-(--w-space-2)">
-                  <StatusBadge tone={DEPLOY_TONES[deploy.status] ?? 'neutral'}>
-                    {e.deployStatus[deploy.status as DeploymentRecord['status']] ?? deploy.status}
-                  </StatusBadge>
-                  <Text variant="caption" tone="secondary">
-                    {`${deploy.ref} · ${dates.when(deploy.at)}`}
-                  </Text>
-                </div>
+          <Card key={row.id} asChild className="grid gap-(--w-space-2) wrap-anywhere">
+            <section>
+              <div className="flex flex-wrap items-center justify-between gap-(--w-space-2)">
+                <Heading level={2} variant="heading-xs">
+                  <TextLink href={row.url} target="_blank" rel="noreferrer">
+                    {row.repository}
+                  </TextLink>
+                </Heading>
+                <StatusBadge tone={CI_TONES[row.ci_status]}>{e.ci[row.ci_status]}</StatusBadge>
+              </div>
+              {row.product && <Badge>{row.product}</Badge>}
+              <Row label={e.latestRelease}>
+                <Text variant="body-sm">
+                  {row.latest_release
+                    ? `${row.latest_release.tag} · ${dates.day(row.latest_release.at)}`
+                    : e.none}
+                </Text>
               </Row>
-            ))}
-            <Row label={e.tests}>
-              <Text variant="body-sm">
-                {last
-                  ? e.testRow
-                      .replace('{passed}', String(last.passed))
-                      .replace('{failed}', String(last.failed))
-                  : e.none}
-              </Text>
-            </Row>
-            {last && last.failing.length > 0 && (
-              <Text variant="caption" tone="secondary">
-                {e.failing.replace('{checks}', last.failing.join(', '))}
-              </Text>
-            )}
-            {row.tests.length > 1 && (
-              <Text variant="caption" tone="secondary">
-                {e.trend.replace(
-                  '{days}',
-                  row.tests.map((day) => (day.failed > 0 ? '✕' : '✓')).join(' '),
-                )}
-              </Text>
-            )}
-            <Row label={e.standards}>
-              <Text variant="body-sm">
-                {e.standardsRow
-                  .replace('{passed}', String(row.standards.passed))
-                  .replace('{failed}', String(row.standards.failed))}
-              </Text>
-            </Row>
-            <Row label={e.openDebt}>
-              <Text variant="body-sm">{String(row.open_debt)}</Text>
-            </Row>
+              {Object.entries(row.environments).map(([environment, deploy]) => (
+                <Row key={environment} label={environment}>
+                  <div className="flex flex-wrap items-center gap-(--w-space-2)">
+                    <StatusBadge tone={DEPLOY_TONES[deploy.status] ?? 'neutral'}>
+                      {e.deployStatus[deploy.status as DeploymentRecord['status']] ?? deploy.status}
+                    </StatusBadge>
+                    <Text variant="caption" tone="secondary">
+                      {`${deploy.ref} · ${dates.when(deploy.at)}`}
+                    </Text>
+                  </div>
+                </Row>
+              ))}
+              <Row label={e.tests}>
+                <Text variant="body-sm">
+                  {last
+                    ? e.testRow
+                        .replace('{passed}', String(last.passed))
+                        .replace('{failed}', String(last.failed))
+                    : e.none}
+                </Text>
+              </Row>
+              {last && last.failing.length > 0 && (
+                <Text variant="caption" tone="secondary">
+                  {e.failing.replace('{checks}', last.failing.join(', '))}
+                </Text>
+              )}
+              {row.tests.length > 1 && (
+                <Text variant="caption" tone="secondary">
+                  {e.trend.replace(
+                    '{days}',
+                    row.tests.map((day) => (day.failed > 0 ? '✕' : '✓')).join(' '),
+                  )}
+                </Text>
+              )}
+              <Row label={e.standards}>
+                <Text variant="body-sm">
+                  {e.standardsRow
+                    .replace('{passed}', String(row.standards.passed))
+                    .replace('{failed}', String(row.standards.failed))}
+                </Text>
+              </Row>
+              <Row label={e.openDebt}>
+                <Text variant="body-sm">{String(row.open_debt)}</Text>
+              </Row>
+            </section>
           </Card>
         );
       })}

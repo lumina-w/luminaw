@@ -2,9 +2,11 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { ShareActions } from '@/components/molecules/share-actions/share-actions';
 import { Modes } from '@/components/story-kit';
 
-const meta = { title: 'Molecules/ShareActions', component: ShareActions } satisfies Meta<
-  typeof ShareActions
->;
+const meta = {
+  title: 'Molecules/ShareActions',
+  tags: ['experimental'],
+  component: ShareActions,
+} satisfies Meta<typeof ShareActions>;
 export default meta;
 type Story = StoryObj;
 

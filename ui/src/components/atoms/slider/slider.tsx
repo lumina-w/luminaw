@@ -1,6 +1,12 @@
 'use client';
 
-import { useState, type ChangeEvent, type CSSProperties, type InputHTMLAttributes } from 'react';
+import {
+  useState,
+  type ChangeEvent,
+  type CSSProperties,
+  type InputHTMLAttributes,
+  type Ref,
+} from 'react';
 import { cn } from '@/lib/cn';
 import type { DisabledState } from '@/lib/disabled';
 import { useDisabledHint } from '@/components/atoms/form/form';
@@ -11,6 +17,8 @@ export type SliderProps = Omit<
   'type' | 'value' | 'defaultValue' | 'disabled'
 > &
   DisabledState & {
+    /** The input, as a form library expects. */
+    ref?: Ref<HTMLInputElement>;
     value?: number;
     defaultValue?: number;
     min?: number;

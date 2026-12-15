@@ -172,16 +172,16 @@ function PhotoSection({ user, jobTitle }: { user: UserSummary; jobTitle: string 
       ) : (
         <AvatarUpload name={name} {...uploadProps} />
       )}
-      <Text as="span" variant="label-md">
-        {name}
+      <Text asChild variant="label-md">
+        <span>{name}</span>
       </Text>
       {jobTitle && (
-        <Text as="span" variant="caption" tone="secondary">
-          {jobTitle}
+        <Text asChild variant="caption" tone="secondary">
+          <span>{jobTitle}</span>
         </Text>
       )}
-      <Text as="span" variant="caption-sm" tone="secondary">
-        {p.allowedFormats}
+      <Text asChild variant="caption-sm" tone="secondary">
+        <span>{p.allowedFormats}</span>
       </Text>
       {user.photo_url && (
         <Button
@@ -607,16 +607,18 @@ function SessionsTab() {
         {rows.map((session) => (
           <li key={session.id} className="flex flex-wrap items-center gap-(--w-space-3)">
             <div className="grid min-w-0 flex-1">
-              <Text as="span" variant="label-md" className="wrap-anywhere">
-                {session.user_agent || p.unknownDevice}
+              <Text asChild variant="label-md" className="wrap-anywhere">
+                <span>{session.user_agent || p.unknownDevice}</span>
               </Text>
-              <Text as="span" variant="caption" tone="secondary">
-                {p.signedInAt.replace('{date}', dates.format(new Date(session.created_at)))}
+              <Text asChild variant="caption" tone="secondary">
+                <span>
+                  {p.signedInAt.replace('{date}', dates.format(new Date(session.created_at)))}
+                </span>
               </Text>
             </div>
             {session.current ? (
-              <Text as="span" variant="caption" tone="secondary">
-                {p.thisSession}
+              <Text asChild variant="caption" tone="secondary">
+                <span>{p.thisSession}</span>
               </Text>
             ) : (
               <Button
@@ -765,8 +767,8 @@ export function ProfileEditDialog({ open, details, onClose }: ProfileEditDialogP
         className={DIALOG}
         open={open && view === 'editor'}
         title={
-          <Text as="span" variant="heading-sm">
-            {p.editProfile}
+          <Text asChild variant="heading-sm">
+            <span>{p.editProfile}</span>
           </Text>
         }
         onClose={onClose}
@@ -848,8 +850,8 @@ export function ProfileEditDialog({ open, details, onClose }: ProfileEditDialogP
         className={DIALOG}
         open={open && view === 'authenticator'}
         title={
-          <Text as="span" variant="heading-sm">
-            {p.twoFactor}
+          <Text asChild variant="heading-sm">
+            <span>{p.twoFactor}</span>
           </Text>
         }
         onClose={() => setView('editor')}

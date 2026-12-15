@@ -44,8 +44,8 @@ export function Hero({
           {title}
         </Heading>
         {description != null ? (
-          <Text as="div" variant="lead" tone="secondary">
-            {description}
+          <Text asChild variant="lead" tone="secondary">
+            <div>{description}</div>
           </Text>
         ) : undefined}
         {actions != null ? <div className="w-hero__actions">{actions}</div> : undefined}

@@ -194,7 +194,7 @@ export function ResourcesPage({ view }: { view: 'inventory' | 'status' | 'domain
                 <div>
                   <Button
                     type="button"
-                    size="compact"
+                    size="sm"
                     variant="secondary"
                     icon="arrow-bend-down-right"
                     onClick={() => void checkNow(item, reload)}
@@ -270,7 +270,7 @@ export function OpsAlertsPage() {
               <div>
                 <Button
                   type="button"
-                  size="compact"
+                  size="sm"
                   variant="secondary"
                   icon="check"
                   onClick={() => void resolve(alert, reload)}
@@ -396,7 +396,7 @@ export function ChecklistPage() {
                 <div className="flex flex-wrap gap-(--w-space-2)">
                   <Button
                     type="button"
-                    size="compact"
+                    size="sm"
                     variant="secondary"
                     icon="check"
                     onClick={() => void answer(row, 'pass', reload)}
@@ -406,7 +406,7 @@ export function ChecklistPage() {
                   </Button>
                   <Button
                     type="button"
-                    size="compact"
+                    size="sm"
                     variant="ghost"
                     icon="x"
                     onClick={() => void answer(row, 'fail', reload)}
@@ -744,11 +744,15 @@ export function CostSummaryPage() {
   return (
     <div className="grid gap-(--w-space-6)">
       <div className="grid gap-(--w-space-4) sm:grid-cols-2">
-        <Card as="div">
-          <Stat label={p.monthTotal} value={join(data.subscriptions_monthly)} note={data.month} />
+        <Card asChild>
+          <div>
+            <Stat label={p.monthTotal} value={join(data.subscriptions_monthly)} note={data.month} />
+          </div>
         </Card>
-        <Card as="div">
-          <Stat label={p.aiCost} value={data.ai_cost_usd} note={data.month} />
+        <Card asChild>
+          <div>
+            <Stat label={p.aiCost} value={data.ai_cost_usd} note={data.month} />
+          </div>
         </Card>
       </div>
       <div className="grid gap-(--w-space-6) lg:grid-cols-2">
@@ -758,19 +762,21 @@ export function CostSummaryPage() {
             [p.byProduct, data.by_product],
           ] as const
         ).map(([title, groups]) => (
-          <Card as="section" key={title} className="grid gap-(--w-space-3)">
-            <Heading level={2} variant="heading-xs">
-              {title}
-            </Heading>
-            <ul>
-              {Object.entries(groups).map(([name, totals]) => (
-                <li key={name}>
-                  <Row label={name === 'null' || !name ? p.noProduct : name}>
-                    <Text variant="body-sm">{join(totals)}</Text>
-                  </Row>
-                </li>
-              ))}
-            </ul>
+          <Card asChild key={title} className="grid gap-(--w-space-3)">
+            <section>
+              <Heading level={2} variant="heading-xs">
+                {title}
+              </Heading>
+              <ul>
+                {Object.entries(groups).map(([name, totals]) => (
+                  <li key={name}>
+                    <Row label={name === 'null' || !name ? p.noProduct : name}>
+                      <Text variant="body-sm">{join(totals)}</Text>
+                    </Row>
+                  </li>
+                ))}
+              </ul>
+            </section>
           </Card>
         ))}
       </div>
@@ -786,18 +792,20 @@ export function AiCostPage() {
   if (!data) return <LoadingPage />;
   if (data.ai_by_agent.length === 0) return <EmptyState title={p.emptyAiCost} />;
   return (
-    <Card as="section">
-      <ul>
-        {data.ai_by_agent.map((row) => (
-          <li key={row.agent}>
-            <Row label={row.agent}>
-              <Text variant="body-sm">
-                {`${row.cost_usd} USD · ${p.runs.replace('{count}', String(row.runs))}`}
-              </Text>
-            </Row>
-          </li>
-        ))}
-      </ul>
+    <Card asChild>
+      <section>
+        <ul>
+          {data.ai_by_agent.map((row) => (
+            <li key={row.agent}>
+              <Row label={row.agent}>
+                <Text variant="body-sm">
+                  {`${row.cost_usd} USD · ${p.runs.replace('{count}', String(row.runs))}`}
+                </Text>
+              </Row>
+            </li>
+          ))}
+        </ul>
+      </section>
     </Card>
   );
 }
@@ -877,25 +885,27 @@ export function ProductPlatformPanel({ productId }: { productId: number }) {
   return (
     <div className="grid gap-(--w-space-4) lg:grid-cols-2">
       {sections.map((section) => (
-        <Card as="section" key={section.title} className="grid content-start gap-(--w-space-3)">
-          <Heading level={2} variant="heading-xs">
-            {section.title}
-          </Heading>
-          {section.items.length === 0 ? (
-            <Text variant="caption" tone="secondary">
-              {t.common.empty}
-            </Text>
-          ) : (
-            <ul>
-              {section.items.map((item) => (
-                <li key={item.key}>
-                  <Row label={item.label} className="flex-wrap wrap-anywhere">
-                    {item.value}
-                  </Row>
-                </li>
-              ))}
-            </ul>
-          )}
+        <Card asChild key={section.title} className="grid content-start gap-(--w-space-3)">
+          <section>
+            <Heading level={2} variant="heading-xs">
+              {section.title}
+            </Heading>
+            {section.items.length === 0 ? (
+              <Text variant="caption" tone="secondary">
+                {t.common.empty}
+              </Text>
+            ) : (
+              <ul>
+                {section.items.map((item) => (
+                  <li key={item.key}>
+                    <Row label={item.label} className="flex-wrap wrap-anywhere">
+                      {item.value}
+                    </Row>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
         </Card>
       ))}
     </div>

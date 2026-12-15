@@ -143,8 +143,8 @@ export function ToolsPage() {
           className="m-auto"
           open={showForm}
           title={
-            <Text as="span" variant="heading-sm">
-              {editing ? t.tools.editTitle : t.tools.add}
+            <Text asChild variant="heading-sm">
+              <span>{editing ? t.tools.editTitle : t.tools.add}</span>
             </Text>
           }
           onClose={() => setShowForm(false)}
@@ -260,7 +260,7 @@ export function ToolsPage() {
                     <Button
                       type="button"
                       variant="ghost"
-                      size="compact"
+                      size="sm"
                       icon="pencil-simple"
                       aria-label={`${t.common.edit} ${tool.name}`}
                       onClick={() => openForm(tool)}
@@ -270,7 +270,7 @@ export function ToolsPage() {
                     <Button
                       type="button"
                       variant="ghost"
-                      size="compact"
+                      size="sm"
                       icon="trash"
                       tone="danger"
                       aria-label={`${t.common.delete} ${tool.name}`}

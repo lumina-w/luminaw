@@ -7,7 +7,7 @@ mkdirSync(distDir, { recursive: true });
 for (const file of ['tokens.css', 'theme.css']) {
   copyFileSync(resolve('src/styles', file), resolve(distDir, file));
 }
-copyFileSync(resolve('src/tokens/tokens.json'), resolve(distDir, 'tokens.json'));
+copyFileSync(resolve('src/tokens/tokens.tokens.json'), resolve(distDir, 'tokens.tokens.json'));
 const fontsCss = readFileSync(resolve('src/styles/fonts.css'), 'utf8').replaceAll(
   '@/assets/fonts/',
   './fonts/',

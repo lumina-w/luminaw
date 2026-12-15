@@ -1,0 +1,33 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { TokenTable } from '@/foundations/blocks';
+
+<Meta title="Foundations/Elevation" />
+
+# Elevation
+
+Surfaces are flat. A shadow appears only on what floats over the page, and the stacking order
+is a fixed list of layers.
+
+## When to use which
+
+- A card or a panel has no shadow: its border separates it.
+- `shadow-overlay` is for what opens over the page: dialogs, menus, popovers, toasts.
+- `shadow-floating` is for the floating button.
+- `shadow-featured` is not depth: it draws the accent bar of a featured card.
+- Under forced colours shadows disappear, so anything that floats also has a border.
+
+## Shadows
+
+<TokenTable group="shadow" preview="shadow" />
+
+## Layers
+
+A component takes the layer of its kind and never a number of its own.
+
+<TokenTable group="z-index" />
+
+## Blur and opacity
+
+<TokenTable group="blur" />
+
+<TokenTable group="opacity" />

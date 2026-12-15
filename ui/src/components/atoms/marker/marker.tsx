@@ -1,24 +1,31 @@
-import type { HTMLAttributes, ReactNode } from 'react';
+import type { HTMLAttributes, ReactNode, Ref } from 'react';
 import { cn } from '@/lib/cn';
 
 export type MarkerShape = 'diamond' | 'dot' | 'dash';
 export type MarkerSize = 'sm' | 'md';
 export type MarkerTone = 'accent' | 'muted' | 'success' | 'warning' | 'danger';
 
-export interface MarkerProps {
+export interface MarkerProps extends Omit<HTMLAttributes<HTMLSpanElement>, 'children'> {
+  ref?: Ref<HTMLSpanElement>;
   shape?: MarkerShape;
   size?: MarkerSize;
   tone?: MarkerTone;
-  className?: string;
 }
 
 /**
  * Decorative shape, hidden from assistive technology: separator between meta items (diamond),
  * unread or legend dot (dot), list bullet (dash).
  */
-export function Marker({ shape = 'diamond', size = 'sm', tone = 'muted', className }: MarkerProps) {
+export function Marker({
+  shape = 'diamond',
+  size = 'sm',
+  tone = 'muted',
+  className,
+  ...props
+}: MarkerProps) {
   return (
     <span
+      {...props}
       aria-hidden="true"
       className={cn(
         'w-marker',
@@ -34,6 +41,7 @@ export function Marker({ shape = 'diamond', size = 'sm', tone = 'muted', classNa
 export type ListMarker = 'dash' | 'diamond' | 'check' | 'dot';
 
 export interface ListProps extends HTMLAttributes<HTMLUListElement> {
+  ref?: Ref<HTMLUListElement>;
   /** `li` elements. */
   children: ReactNode;
   marker?: ListMarker;

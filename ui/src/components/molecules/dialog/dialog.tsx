@@ -12,8 +12,8 @@ export interface DialogProps {
   children: ReactNode;
   onClose: () => void;
   className?: string;
-  /** `narrow` for single-column forms (sign-in, codes, a password): `--w-layout-panel-narrow` wide. */
-  size?: 'default' | 'narrow';
+  /** `sm` for single-column forms (sign-in, codes, a password): `--w-layout-panel-narrow` wide. */
+  size?: 'sm' | 'md';
 }
 
 /** True when the pointer is on the backdrop: the dialog itself is the target, outside its box. */
@@ -32,14 +32,7 @@ function onBackdrop(dialog: HTMLDialogElement, event: MouseEvent) {
  * Modal dialog using the browser's focus trapping and focus restoration. Escape and a click on the
  * backdrop call `onClose`; a press that starts inside (selecting text) and ends outside does not.
  */
-export function Dialog({
-  open,
-  title,
-  children,
-  onClose,
-  className,
-  size = 'default',
-}: DialogProps) {
+export function Dialog({ open, title, children, onClose, className, size = 'md' }: DialogProps) {
   const ref = useRef<HTMLDialogElement>(null);
   const closeRef = useRef(onClose);
   const titleId = useId();
@@ -76,7 +69,7 @@ export function Dialog({
     <dialog
       ref={ref}
       aria-labelledby={titleId}
-      className={cn('w-dialog', size === 'narrow' && 'w-dialog--narrow', className)}
+      className={cn('w-dialog', size === 'sm' && 'w-dialog--sm', className)}
       onCancel={(event) => {
         event.preventDefault();
         onClose();
