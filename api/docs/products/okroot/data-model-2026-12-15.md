@@ -1,8 +1,8 @@
 # Data model: OKroot
 
-Última actualización: 2026-12-06
+Última actualización: 2026-12-15
 
-Fuente: `okroot-back/apps/*/models.py`, `okroot-front/src/shared/db/db.ts`, `okroot-page/supabase/leads.sql`. Sin cambios de modelos, migraciones ni esquema Dexie desde el 2026-11-28. Cambio desde entonces: la landing ya no escribe en Supabase (`25b4489`, ver "Landing").
+Fuente: `okroot-back/api/apps/*/models.py` (antes `apps/*/models.py`; el back vive en `api/` desde el monorepo), `okroot-front/src/shared/db/db.ts`, `okroot-page/supabase/leads.sql`. Sin cambios en los modelos de la app ni en el esquema Dexie desde el 2026-11-28. Cambios desde entonces: la landing ya no escribe en Supabase (`25b4489`, ver "Landing") y se suman las apps `catalog` y `commercial` (`07e0f7a5`, ver más abajo). El front hoy vive en `web/src/shared/db/db.ts` y la landing en `page/supabase/leads.sql`.
 
 ## Backend (PostgreSQL, Django)
 
@@ -74,6 +74,34 @@ Constantes (`apps/payments/constants.py`): `PRO_PERIOD_DAYS = 30`, `FREE_MONTHLY
 
 **PendingOperation** (log de auditoría, sin payload): user, idempotency_key (único), operation_type (`scan`, `meal`, `favorite`, `shopping`), endpoint, status (`synced`, `failed`), result_id, error, created_at, synced_at.
 
+### catalog (`07e0f7a5`)
+
+Catálogo de producto que se edita desde Lúmina OS y se lee público. Todos con UUID como PK y `created_at`/`updated_at` salvo donde se indica; textos como JSON bilingüe `{es, en}`.
+
+| Modelo | Campos principales |
+|---|---|
+| ProductProfile (singleton) | slug, availability (`waitlist`, `beta`, `open`, `maintenance`), waitlist_url, docs_url, support_email, contact_whatsapp (8 a 15 dígitos), supported_locales, tagline, summary, value_proposition, announcement |
+| ProductTechnicalProfile (singleton) | commercial_status (`internal`, `beta`, `presale`, `live`, `paused`, `discontinued`), in_production, launched_on, surfaces, repositories, stack, clients, links (JSON) |
+| CatalogFeature | code (único, snake_case), category, status (`available`, `beta`, `coming_soon`, `deprecated`), is_highlighted, sort_order, name, summary, description, docs_path |
+| CatalogPlan | code (único), status (`draft`, `active`, `archived`), is_featured, sort_order, name, description, badge, pricing_mode (`free`, `paid`, `waitlist`, `custom`), limits (JSON con `value_type` `integer`, `boolean` o `string`), cta_label |
+| CatalogPlanPrice | plan (FK), currency (`COP`, `USD`), interval (`month`, `year`, `one_time`), amount, launch_amount |
+| CatalogPlanFeature | plan (FK), feature (FK), sort_order |
+| CatalogFaq | code (único), category (`pricing`, `product`, `privacy`, `offline`, `calendar`, `account`), surfaces (`landing`, `docs`), is_published, sort_order, question, answer |
+| CatalogIdempotencyRecord | kid, scope, key, request_hash, response_status, response_body |
+| CatalogChangeLog | actor_type, actor_ref, resource_type, resource_code, action, request_id |
+
+`seed_catalog` carga las funciones y los planes `free` (límite de escaneos igual a `FREE_MONTHLY_SCAN_LIMIT`) y `pro` (borrador, sin límite de escaneos), sin filas de precio (`api/apps/catalog/management/commands/seed_catalog.py`).
+
+### commercial (`07e0f7a5`)
+
+| Modelo | Campos |
+|---|---|
+| AccountKey | user (OneToOne, PK), account_id (UUID opaco, único; `User.pk` no sale de OKroot), updated_at |
+| CommercialEvent | id, sequence (único, sin huecos), type (`account.created`, `account.updated`, `account.deleted`, `account.erased`), account_id, occurred_at, data (JSON), created_at |
+| CommercialTombstone | account_id (PK), account_created_at, erased_at |
+| ActivityDaily | date (PK), registered_users, new_users, active_users_1d, active_users_7d, active_users_30d, active_accounts_30d, features (JSON), computed_at; sin ids de usuario |
+| InternalAccessLog | kid, jti_hash, scope, path, status, record_count, latency_ms, request_id, created_at; nunca guarda un token |
+
 ### Migraciones
 
 | App | Archivos |
@@ -85,10 +113,12 @@ Constantes (`apps/payments/constants.py`): `PRO_PERIOD_DAYS = 30`, `FREE_MONTHLY
 | insights, market | 0001 |
 | payments | 0001, 0002, 0003_remove_mercadopago_payment_method |
 | sync | 0001, 0002 |
+| catalog | 0001_initial |
+| commercial | 0001_initial, 0002_event_sequence_and_backfill |
 
 ## Frontend (IndexedDB, Dexie)
 
-Base `root`, versión 5 (`src/shared/db/db.ts`):
+Base `root`, versión 5 (`web/src/shared/db/db.ts`; sin cambios de esquema verificados):
 
 | Tabla | Índices | Estado |
 |---|---|---|
@@ -130,4 +160,4 @@ Esquema real según `okroot-page/README.md` (Pendientes): el 2026-11-08 se aplic
 
 Colección de contenido `recetas` (Astro, `src/content.config.ts`): 16 archivos `.md`, validados con Zod (categoría, tiempos, porciones, dificultad, restricciones, ingredientes, beneficios con fuente, `destacada`, `ancho`).
 
-*Sincronizado: 2026-12-06 | Commits revisados: okroot-back bebc428, okroot-front d8e6a7d, okroot-page 1027c04*
+*Sincronizado: 2026-12-15 | Commits revisados: okroot-back e6e8ef1, okroot-front daf3dd2, okroot-page 59a7255*
