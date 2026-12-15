@@ -7,6 +7,7 @@ import { Modes } from '@/components/story-kit';
 
 const meta = {
   title: 'Molecules/SectionCard',
+  tags: ['experimental'],
   component: SectionCard,
   args: { title: 'Próximos seguimientos', children: null },
 } satisfies Meta<typeof SectionCard>;
@@ -21,7 +22,7 @@ export const Default: Story = {
         badge={<Badge>3</Badge>}
         description="Los que vencen esta semana."
         actions={
-          <Button variant="ghost" size="compact" icon="plus">
+          <Button variant="ghost" size="sm" icon="plus">
             Agregar
           </Button>
         }

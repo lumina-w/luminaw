@@ -24,12 +24,12 @@ export function Byline({ name, src, href, meta, size = 'sm', className }: Byline
         )}
       </span>
       <div>
-        <Text as="div" className="w-byline__name">
-          {href ? <TextLink href={href}>{name}</TextLink> : name}
+        <Text asChild className="w-byline__name">
+          <div>{href ? <TextLink href={href}>{name}</TextLink> : name}</div>
         </Text>
         {meta && (
-          <Text as="div" variant="caption" tone="secondary" className="w-byline__meta">
-            {meta}
+          <Text asChild variant="caption" tone="secondary" className="w-byline__meta">
+            <div>{meta}</div>
           </Text>
         )}
       </div>

@@ -1,0 +1,32 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { TokenTable } from '@/foundations/blocks';
+
+<Meta title="Foundations/Motion" />
+
+# Motion
+
+Movement explains a change: where something came from, what opened, what is loading. It is
+short and never decorative.
+
+## When to use which
+
+- Pick the duration by what moves: feedback on a control is `fast`, a surface entering is
+  `slow`.
+- Pick the easing by direction: `enter` for what arrives, `exit` for what leaves, `standard`
+  for what moves within the screen.
+- Animate `opacity` and `transform`; avoid animating layout.
+
+## Reduced motion
+
+When the person asks for reduced motion (`prefers-reduced-motion: reduce`), every duration
+becomes `0ms`: movement is removed, not slowed. A component that uses the duration tokens
+gets this for free; one that needs movement to stay understandable (a spinner) shows a static
+alternative.
+
+## Durations
+
+<TokenTable group="motion.duration" />
+
+## Easings
+
+<TokenTable group="motion.easing" />

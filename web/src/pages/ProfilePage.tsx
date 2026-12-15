@@ -35,13 +35,13 @@ function Detail({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div>
       <dt>
-        <Text as="span" variant="caption" tone="secondary">
-          {label}
+        <Text asChild variant="caption" tone="secondary">
+          <span>{label}</span>
         </Text>
       </dt>
       <dd>
-        <Text as="div" variant="body-sm">
-          {children}
+        <Text asChild variant="body-sm">
+          <div>{children}</div>
         </Text>
       </dd>
     </div>
@@ -72,8 +72,8 @@ function Items({ items, limit, more }: { items: string[]; limit?: number; more?:
         ))}
       </List>
       {hidden > 0 && more && (
-        <Text as="span" variant="caption" tone="secondary">
-          {more.replace('{count}', String(hidden))}
+        <Text asChild variant="caption" tone="secondary">
+          <span>{more.replace('{count}', String(hidden))}</span>
         </Text>
       )}
     </>
@@ -185,8 +185,8 @@ export function ProfilePage() {
       <Group title={p.organizationGroup}>
         <Detail label={p.role}>
           {role}
-          <Text as="em" variant="caption-sm" tone="secondary" className="block">
-            {p.roleHint}
+          <Text asChild variant="caption-sm" tone="secondary" className="block">
+            <em>{p.roleHint}</em>
           </Text>
         </Detail>
         <Detail label={p.username}>{user.username}</Detail>
@@ -270,11 +270,11 @@ export function ProfilePage() {
                 size="sm"
                 label={item.kind === 'sign_in' ? p.activityKinds.sign_in : p.activityKinds.change}
               />
-              <Text as="span" variant="body-sm" className="min-w-0 flex-1">
-                {describe(item)}
+              <Text asChild variant="body-sm" className="min-w-0 flex-1">
+                <span>{describe(item)}</span>
               </Text>
-              <Text as="span" variant="caption" tone="secondary" className="shrink-0 text-end">
-                {when(item.at)}
+              <Text asChild variant="caption" tone="secondary" className="shrink-0 text-end">
+                <span>{when(item.at)}</span>
               </Text>
             </li>
           ))}

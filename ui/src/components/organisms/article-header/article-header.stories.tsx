@@ -5,9 +5,11 @@ import { Modes } from '@/components/story-kit';
 import { ArticleHeader } from '@/components/organisms/article-header/article-header';
 import logo from '@/assets/brands/wavival/logo.webp';
 
-const meta = { title: 'Organisms/ArticleHeader', component: ArticleHeader } satisfies Meta<
-  typeof ArticleHeader
->;
+const meta = {
+  title: 'Organisms/ArticleHeader',
+  tags: ['experimental'],
+  component: ArticleHeader,
+} satisfies Meta<typeof ArticleHeader>;
 export default meta;
 type Story = StoryObj;
 

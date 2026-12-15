@@ -47,7 +47,11 @@ test('native disabled fields show their reason on focus', async ({ page }) => {
   const descriptionId = await field.getAttribute('aria-describedby');
   expect(descriptionId).toBeTruthy();
   await field.locator('..').focus();
-  await expect(page.getByRole('tooltip', { name: 'Set by your account' }).first()).toBeVisible();
+  // The field is described by the hidden reason; the bubble is the visible copy.
+  await expect(field).toHaveAccessibleDescription(/Set by your account/);
+  await expect(
+    page.locator('.w-tooltip__bubble', { hasText: 'Set by your account' }).first(),
+  ).toBeVisible();
 });
 
 test('secondary floating button links back to the top', async ({ page }) => {

@@ -30,8 +30,10 @@ export function StatGrid({ items, framed = true, label, className }: StatGridPro
     >
       {items.map(({ id, ...stat }, index) =>
         framed ? (
-          <Card key={id ?? index} as="div">
-            <Stat {...stat} />
+          <Card key={id ?? index} asChild>
+            <div>
+              <Stat {...stat} />
+            </div>
           </Card>
         ) : (
           <Stat key={id ?? index} {...stat} />

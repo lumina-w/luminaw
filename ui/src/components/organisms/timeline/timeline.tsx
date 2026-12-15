@@ -41,8 +41,8 @@ export function Timeline({ label, items, className }: TimelineProps) {
           </span>
           <div className="w-timeline__body">
             <div className="w-timeline__head">
-              <Text as="span" variant="label-md">
-                {item.title}
+              <Text asChild variant="label-md">
+                <span>{item.title}</span>
               </Text>
               <time className="w-text--caption w-tone--secondary" dateTime={item.dateTime}>
                 {item.time}

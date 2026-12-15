@@ -7,6 +7,7 @@ const millions = (value: number) => `$${(value / 1_000_000).toFixed(1)}M`;
 
 const meta = {
   title: 'Organisms/LineChart',
+  tags: ['experimental'],
   component: LineChart,
   args: {
     label: 'Ingresos',

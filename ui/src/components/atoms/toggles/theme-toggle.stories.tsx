@@ -3,7 +3,11 @@ import { useState } from 'react';
 import { Modes } from '@/components/story-kit';
 import * as A from '@/components/atoms/index';
 
-const meta = { title: 'Atoms/ThemeToggle', component: A.ThemeToggle } satisfies Meta;
+const meta = {
+  title: 'Atoms/ThemeToggle',
+  tags: ['experimental'],
+  component: A.ThemeToggle,
+} satisfies Meta;
 export default meta;
 type Story = StoryObj;
 function ThemeExample() {
