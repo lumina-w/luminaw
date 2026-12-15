@@ -10,7 +10,7 @@ export const Default: Story = {
     <Modes>
       <div className="flex flex-wrap items-center gap-4">
         <div className="w-full">
-          <A.Slider aria-label="Team size" defaultValue={4} max={20} min={1} showValue />
+          <A.Slider aria-label="Team size" defaultValue={4} max={20} min={1} valued />
         </div>
       </div>
     </Modes>

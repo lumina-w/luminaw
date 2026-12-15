@@ -6,6 +6,8 @@ from api import profile, recovery, views
 from api.agents import AgentViewSet
 from api.approvals import ApprovalViewSet
 from api.audit import ChangeRecordViewSet
+from api.commercial_inbox import CommercialInboxView, GmailLeadView, WhatsAppLeadView
+from api.client_sources import ClientSourceContactView, ClientSourceLinkView, ClientSourcesSearchView, ClientSourcesView
 from api.platform import (
     ChecklistViewSet,
     CredentialViewSet,
@@ -39,6 +41,7 @@ from api.orchestration import approve_plan, briefings, compose_briefing, knowled
 from api.office import agent_messages, company_settings, executive_summary, office_floor, office_overview, roles_matrix
 from api.whatsapp import conversation_messages, conversation_takeover, conversations
 from api.commercial import ContractViewSet, DemoViewSet, ProposalTemplateViewSet, ProposalViewSet, commercial_summary, draft_proposal
+from api.company_connections import CompanyConnectionViewSet
 from api.projects import (
     ClientProjectViewSet,
     DeliverableViewSet,
@@ -126,6 +129,7 @@ router.register("commercial/templates", ProposalTemplateViewSet, basename="api-c
 router.register("commercial/proposals", ProposalViewSet, basename="api-commercial-proposal")
 router.register("commercial/contracts", ContractViewSet, basename="api-commercial-contract")
 router.register("commercial/demos", DemoViewSet, basename="api-commercial-demo")
+router.register("commercial/company-connections", CompanyConnectionViewSet, basename="api-company-connection")
 router.register("projects", ClientProjectViewSet, basename="api-project")
 router.register("project-members", MemberViewSet, basename="api-project-member")
 router.register("project-stories", StoryViewSet, basename="api-project-story")
@@ -223,6 +227,13 @@ urlpatterns = [
     path("hub/catalog/", integrations_catalog, name="api-hub-catalog"),
     path("hooks/github/", github_webhook, name="api-hook-github"),
     path("work/catalog/", work_catalog, name="api-work-catalog"),
+    path("clients/<int:client_id>/source-records/", ClientSourcesView.as_view(), name="api-client-source-records"),
+    path("clients/<int:client_id>/source-records/search/", ClientSourcesSearchView.as_view(), name="api-client-source-search"),
+    path("clients/<int:client_id>/source-records/<int:link_id>/", ClientSourceLinkView.as_view(), name="api-client-source-link"),
+    path("clients/<int:client_id>/source-records/contacts/<int:contact_id>/", ClientSourceContactView.as_view(), name="api-client-source-contact"),
+    path("commercial/inbox/", CommercialInboxView.as_view(), name="api-commercial-inbox"),
+    path("commercial/inbox/gmail/lead/", GmailLeadView.as_view(), name="api-commercial-inbox-gmail-lead"),
+    path("commercial/inbox/whatsapp/<int:pk>/lead/", WhatsAppLeadView.as_view(), name="api-commercial-inbox-whatsapp-lead"),
     path("commercial/summary/", commercial_summary, name="api-commercial-summary"),
     path("finance/overview/", overview, name="api-finance-overview"),
     path("finance/cash-flow/", cash_flow, name="api-finance-cash-flow"),

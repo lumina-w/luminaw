@@ -36,9 +36,9 @@ export interface DataTableSelection {
 }
 
 export interface DataTableProps<Row> {
-  /** Caption; hidden visually unless `showCaption`. */
+  /** Caption; hidden visually unless `captioned`. */
   label: string;
-  showCaption?: boolean;
+  captioned?: boolean;
   columns: DataTableColumn<Row>[];
   rows: readonly Row[];
   rowKey: (row: Row) => string;
@@ -63,7 +63,7 @@ export interface DataTableProps<Row> {
  */
 export function DataTable<Row>({
   label,
-  showCaption = false,
+  captioned = false,
   columns,
   rows,
   rowKey,
@@ -104,8 +104,8 @@ export function DataTable<Row>({
     <div className={cn('w-data-table', className)}>
       <div className="w-data-table__scroll">
         <table className="w-data-table__table">
-          <caption className={showCaption ? 'w-data-table__caption w-text--heading-xs' : undefined}>
-            {showCaption ? label : <VisuallyHidden>{label}</VisuallyHidden>}
+          <caption className={captioned ? 'w-data-table__caption w-text--heading-xs' : undefined}>
+            {captioned ? label : <VisuallyHidden>{label}</VisuallyHidden>}
           </caption>
           <thead>
             <tr>

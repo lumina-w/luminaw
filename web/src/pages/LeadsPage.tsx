@@ -11,6 +11,7 @@ import {
   Select,
   Text,
 } from '@luminaw/ui';
+import { CommercialInboxButton } from '@/components/clients/CommercialInbox';
 import { LoadingPage } from '@/components/layout/LoadingPage';
 import { useAuth } from '@/contexts/AuthContext';
 import { useLanguage } from '@/contexts/LanguageContext';
@@ -39,7 +40,7 @@ interface Lead {
   source: string;
   origin: string;
   locale: string;
-  consent_at: string;
+  consent_at: string | null;
   consent_version: string;
   form_type: string;
 }
@@ -125,10 +126,18 @@ export function LeadsPage() {
   if (loading) return <LoadingPage />;
   return (
     <div className="grid gap-(--w-space-4)">
+      {owner && (
+        <div className="flex justify-end">
+          <CommercialInboxButton
+            leads={leads.map((lead) => ({ id: lead.id, title: lead.company || lead.name }))}
+            onLinked={() => setRevision((value) => value + 1)}
+          />
+        </div>
+      )}
       {error && <Notice tone="danger">{t.leads.error}</Notice>}
       {!leads.length && !error && <EmptyState title={t.leads.empty} />}
       {leads.map((lead) => (
-        <Card key={lead.id}>
+        <Card key={lead.id} id={`lead-${lead.id}`}>
           <div className="grid gap-(--w-space-3)">
             <Heading level={3}>
               {lead.name}
@@ -139,7 +148,15 @@ export function LeadsPage() {
               {lead.phone ? ` · ${lead.phone}` : ''}
             </Text>
             <Text>
-              {t.leads[lead.stage]} · {labels[lead.form_type] ?? lead.form_type} · {lead.locale}
+              {[
+                t.leads[lead.stage],
+                lead.form_type === 'gmail'
+                  ? t.commercialInbox.gmail
+                  : (labels[lead.form_type] ?? lead.form_type),
+                lead.locale,
+              ]
+                .filter(Boolean)
+                .join(' · ')}
             </Text>
             {(lead.product_name || lead.service_name) && (
               <Text>
@@ -191,10 +208,14 @@ export function LeadsPage() {
               {t.leads.source}: {lead.origin}
               {lead.source}
             </Text>
-            <Text>
-              {t.leads.consent}: {lead.consent_version} ·{' '}
-              {new Date(lead.consent_at).toLocaleString()}
-            </Text>
+            {lead.consent_at ? (
+              <Text>
+                {t.leads.consent}: {lead.consent_version} ·{' '}
+                {new Date(lead.consent_at).toLocaleString()}
+              </Text>
+            ) : (
+              <Text tone="secondary">{t.commercialInbox.noConsent}</Text>
+            )}
             {owner && lead.stage !== 'converted' && (
               <div className="flex flex-wrap gap-(--w-space-3)">
                 {lead.stage !== 'qualified' && (

@@ -13,6 +13,7 @@ import {
   Row,
   Text,
 } from '@luminaw/ui';
+import { ClientSourcesButton } from '@/components/clients/ClientSourcesButton';
 import { DeleteRecordDialog } from '@/components/records/DeleteRecordDialog';
 import { useAuth } from '@/contexts/AuthContext';
 import { useLanguage } from '@/contexts/LanguageContext';
@@ -225,6 +226,9 @@ export function ClientsPage() {
                         role="group"
                         aria-label={t.common.actions}
                       >
+                        {auth.user?.role === 'owner' && (
+                          <ClientSourcesButton clientId={client.id} name={client.name} />
+                        )}
                         <Button
                           type="button"
                           variant="ghost"

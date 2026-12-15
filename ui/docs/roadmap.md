@@ -84,7 +84,6 @@ Pending, in order:
   - Controlled and uncontrolled state (`value`, `defaultValue`, `onValueChange`; `open`,
     `defaultOpen`, `onOpenChange`) on every component with state; `Dialog` takes `open` and
     `onClose` only.
-  - Boolean props as adjectives: `showCaption` and `showValue` remain.
   - Composed parts instead of props on components with more than three optional regions.
 - A story per variant, size and state (stories group them today), and SSR and interaction
   tests per component: the criteria that move a component to `beta`.

@@ -243,3 +243,144 @@ class WhatsAppMessage(models.Model):
 
     def __str__(self):
         return f"{self.direction} {self.contact_id}"
+
+
+class CompanyConnection(models.Model):
+    """The Owner's designated business resource for one provider in the pilot."""
+
+    class Provider(models.TextChoices):
+        GMAIL = "gmail", "Gmail"
+        DRIVE = "drive", "Google Drive"
+
+    class Status(models.TextChoices):
+        AUTHORIZATION_REQUIRED = "authorization_required", "Authorization required"
+        PAUSED = "paused", "Paused"
+        CONNECTED = "connected", "Connected"
+        ERROR = "error", "Needs attention"
+
+    provider = models.CharField(max_length=5, choices=Provider.choices, unique=True)
+    account_email = models.EmailField()
+    drive_folder_id = models.CharField(max_length=128, blank=True)
+    paused = models.BooleanField(default=False)
+    authorized = models.BooleanField(default=False)
+    oauth_state = models.CharField(max_length=64, blank=True)
+    oauth_expires_at = models.DateTimeField(null=True)
+    sync_cursor = models.TextField(blank=True)
+    sync_error = models.CharField(max_length=40, blank=True)
+    last_synced_at = models.DateTimeField(null=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ["provider"]
+        constraints = [
+            models.CheckConstraint(
+                condition=(
+                    Q(provider="gmail", drive_folder_id="")
+                    | (Q(provider="drive") & ~Q(drive_folder_id=""))
+                ),
+                name="commercial_company_connection_provider_resource",
+            ),
+        ]
+
+    @property
+    def status(self):
+        if self.paused:
+            return self.Status.PAUSED
+        if self.sync_error == "authorization_expired":
+            return self.Status.AUTHORIZATION_REQUIRED
+        if self.sync_error:
+            return self.Status.ERROR
+        return self.Status.CONNECTED if self.authorized else self.Status.AUTHORIZATION_REQUIRED
+
+    def reset_sync(self):
+        self.sync_cursor = ""
+        self.sync_error = ""
+        self.last_synced_at = None
+        self.items.all().delete()
+
+    def __str__(self):
+        return self.get_provider_display()
+
+
+
+class CompanySourceItem(models.Model):
+    connection = models.ForeignKey(CompanyConnection, on_delete=models.CASCADE, related_name="items")
+    provider_id = models.CharField(max_length=255)
+    metadata = models.JSONField()
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=["connection", "provider_id"], name="commercial_company_source_item_unique"),
+        ]
+
+
+
+class CompanySourceLink(models.Model):
+    """A human decision that outlives changes to the local source replica."""
+
+    provider = models.CharField(max_length=5, choices=CompanyConnection.Provider.choices)
+    account_email = models.EmailField()
+    object_id = models.CharField(max_length=255)
+    client = models.ForeignKey("os_ui.Client", on_delete=models.CASCADE, related_name="company_source_links")
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=["provider", "account_email", "object_id"], name="commercial_company_source_link_unique"
+            ),
+        ]
+
+
+class CompanyContactVerification(models.Model):
+    """The exact CRM address the Owner confirmed for contact matching."""
+
+    contact = models.OneToOneField("os_ui.Contact", on_delete=models.CASCADE, related_name="company_source_verification")
+    email = models.EmailField()
+
+
+
+class GmailLeadSource(models.Model):
+    """A Gmail thread the Owner explicitly associated with a lead."""
+
+    account_email = models.EmailField()
+    thread_id = models.CharField(max_length=255)
+    lead = models.ForeignKey("os_ui.Lead", on_delete=models.CASCADE, related_name="gmail_sources")
+    received_at = models.DateTimeField()
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=["account_email", "thread_id"], name="commercial_unique_gmail_lead_source"),
+        ]
+
+
+class MetaLeadSource(models.Model):
+    """Provider identifiers and attribution retained for an imported Meta lead."""
+
+    page_id = models.CharField(max_length=64)
+    provider_lead_id = models.CharField(max_length=64)
+    form_id = models.CharField(max_length=64)
+    ad_id = models.CharField(max_length=64, blank=True)
+    lead = models.ForeignKey("os_ui.Lead", on_delete=models.CASCADE, related_name="meta_sources")
+    received_at = models.DateTimeField()
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=["page_id", "provider_lead_id"], name="commercial_unique_meta_lead_source"),
+        ]
+
+
+class MetaLeadEvent(models.Model):
+    """Minimal retryable webhook metadata; provider payloads are never retained."""
+
+    page_id = models.CharField(max_length=64)
+    provider_lead_id = models.CharField(max_length=64)
+    form_id = models.CharField(max_length=64)
+    ad_id = models.CharField(max_length=64, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    processed_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=["page_id", "provider_lead_id"], name="commercial_unique_meta_lead_event"),
+        ]
