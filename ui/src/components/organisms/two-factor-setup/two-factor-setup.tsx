@@ -65,7 +65,7 @@ export function TwoFactorSetup({ labels, qrCode, secret, onSubmit, pending }: Tw
           <Button
             type="button"
             variant="ghost"
-            size="compact"
+            size="sm"
             icon={copied ? 'check' : 'copy'}
             onClick={() => void copy()}
           >

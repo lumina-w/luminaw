@@ -122,8 +122,8 @@ export function TaskDetailDialog({
       className="m-auto"
       open={taskId !== null}
       title={
-        <Text as="span" variant="heading-sm">
-          {task?.title ?? w.tasksOf}
+        <Text asChild variant="heading-sm">
+          <span>{task?.title ?? w.tasksOf}</span>
         </Text>
       }
       onClose={onClose}
@@ -251,7 +251,7 @@ export function TaskDetailDialog({
                   <div>
                     <Button
                       type="button"
-                      size="compact"
+                      size="sm"
                       icon="logo-github"
                       disabled={busy}
                       disabledReason={w.saving}
@@ -395,7 +395,7 @@ export function TaskDetailDialog({
                     icon={MOVE_ICONS[move.key]}
                     type="button"
                     variant="secondary"
-                    size="compact"
+                    size="sm"
                     disabled={busy}
                     disabledReason={w.saving}
                     onClick={() => void send(move.key)}
@@ -410,7 +410,7 @@ export function TaskDetailDialog({
                   <Button
                     type="button"
                     variant="secondary"
-                    size="compact"
+                    size="sm"
                     icon="paper-plane-tilt"
                     disabled={busy}
                     disabledReason={w.saving}
@@ -423,7 +423,7 @@ export function TaskDetailDialog({
                 <Button
                   type="button"
                   variant="primary"
-                  size="compact"
+                  size="sm"
                   icon="check"
                   disabled={busy}
                   disabledReason={w.saving}

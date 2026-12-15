@@ -103,7 +103,7 @@ export function Moves({ moves, onDone }: { moves: Move[]; onDone: () => void }) 
           <Button
             key={move.key}
             type="button"
-            size="compact"
+            size="sm"
             variant={move.primary ? 'primary' : 'secondary'}
             icon={move.icon ?? 'check'}
             loading={busy === move.key}
@@ -177,7 +177,7 @@ export function AgentButton({
       <div>
         <Button
           type="button"
-          size="compact"
+          size="sm"
           icon="cpu"
           loading={busy}
           loadingLabel={t.work.saving}

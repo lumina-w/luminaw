@@ -70,8 +70,8 @@ export function Invitation({
           {title}
         </Heading>
         {description != null ? (
-          <Text as="div" tone="secondary">
-            {description}
+          <Text asChild tone="secondary">
+            <div>{description}</div>
           </Text>
         ) : undefined}
       </header>

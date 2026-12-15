@@ -1,4 +1,4 @@
-import type { InputHTMLAttributes, ReactNode } from 'react';
+import type { InputHTMLAttributes, ReactNode, Ref } from 'react';
 import { cn } from '@/lib/cn';
 import type { DisabledState } from '@/lib/disabled';
 import { useDisabledHint } from '@/components/atoms/form/form';
@@ -6,6 +6,8 @@ import { DisabledReason } from '@/components/atoms/tooltip/tooltip';
 
 export type ChoiceChipProps = Omit<InputHTMLAttributes<HTMLInputElement>, 'type' | 'disabled'> &
   DisabledState & {
+    /** The input, as a form library expects. */
+    ref?: Ref<HTMLInputElement>;
     children: ReactNode;
     /** `radio` picks one in a group (budget, service); `checkbox` picks several. */
     type?: 'radio' | 'checkbox';

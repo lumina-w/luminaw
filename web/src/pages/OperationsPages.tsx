@@ -54,42 +54,44 @@ export function AvailabilityPage() {
   return (
     <div className="grid gap-(--w-space-4) lg:grid-cols-2">
       {monitored.map((row) => (
-        <Card key={row.id} as="section" className="grid gap-(--w-space-2) wrap-anywhere">
-          <div className="flex flex-wrap items-center justify-between gap-(--w-space-2)">
-            <Heading level={2} variant="heading-xs">
-              {row.name}
-            </Heading>
-            <StatusBadge tone={STATUS_TONES[row.status]}>{o.status[row.status]}</StatusBadge>
-          </div>
-          <div className="flex flex-wrap gap-(--w-space-2)">
-            {row.product && <Badge>{row.product}</Badge>}
-            <Badge>{row.environment}</Badge>
-          </div>
-          {row.availability && (
-            <>
-              <Row label={o.uptimeDay}>
-                <Text variant="body-sm">{percent(row.availability.day, o.noData)}</Text>
-              </Row>
-              <Row label={o.uptimeWeek}>
-                <Text variant="body-sm">{percent(row.availability.week, o.noData)}</Text>
-              </Row>
-              <Row label={o.uptimeMonth}>
-                <Text variant="body-sm">{percent(row.availability.month, o.noData)}</Text>
-              </Row>
-              <Row label={o.response}>
-                <Text variant="body-sm">
-                  {row.availability.avg_ms_week === null
-                    ? o.noData
-                    : o.responseRow
-                        .replace('{avg}', String(row.availability.avg_ms_week))
-                        .replace('{p95}', String(row.availability.p95_ms_week))}
+        <Card key={row.id} asChild className="grid gap-(--w-space-2) wrap-anywhere">
+          <section>
+            <div className="flex flex-wrap items-center justify-between gap-(--w-space-2)">
+              <Heading level={2} variant="heading-xs">
+                {row.name}
+              </Heading>
+              <StatusBadge tone={STATUS_TONES[row.status]}>{o.status[row.status]}</StatusBadge>
+            </div>
+            <div className="flex flex-wrap gap-(--w-space-2)">
+              {row.product && <Badge>{row.product}</Badge>}
+              <Badge>{row.environment}</Badge>
+            </div>
+            {row.availability && (
+              <>
+                <Row label={o.uptimeDay}>
+                  <Text variant="body-sm">{percent(row.availability.day, o.noData)}</Text>
+                </Row>
+                <Row label={o.uptimeWeek}>
+                  <Text variant="body-sm">{percent(row.availability.week, o.noData)}</Text>
+                </Row>
+                <Row label={o.uptimeMonth}>
+                  <Text variant="body-sm">{percent(row.availability.month, o.noData)}</Text>
+                </Row>
+                <Row label={o.response}>
+                  <Text variant="body-sm">
+                    {row.availability.avg_ms_week === null
+                      ? o.noData
+                      : o.responseRow
+                          .replace('{avg}', String(row.availability.avg_ms_week))
+                          .replace('{p95}', String(row.availability.p95_ms_week))}
+                  </Text>
+                </Row>
+                <Text variant="caption" tone="secondary">
+                  {o.checks.replace('{count}', String(row.availability.checks_month))}
                 </Text>
-              </Row>
-              <Text variant="caption" tone="secondary">
-                {o.checks.replace('{count}', String(row.availability.checks_month))}
-              </Text>
-            </>
-          )}
+              </>
+            )}
+          </section>
         </Card>
       ))}
     </div>
@@ -126,53 +128,57 @@ export function BackupsPage() {
           <div className="grid gap-(--w-space-4) lg:grid-cols-2">
             {backups.map((row) =>
               row.backup ? (
-                <Card key={row.id} as="section" className="grid gap-(--w-space-2) wrap-anywhere">
-                  <div className="flex flex-wrap items-center justify-between gap-(--w-space-2)">
-                    <Heading level={3} variant="heading-xs">
-                      {row.name}
-                    </Heading>
-                    {row.backup.backup_ok !== null && (
-                      <StatusBadge tone={row.backup.backup_ok ? 'success' : 'danger'}>
-                        {row.backup.backup_ok ? o.backupOk : o.backupLate}
-                      </StatusBadge>
+                <Card key={row.id} asChild className="grid gap-(--w-space-2) wrap-anywhere">
+                  <section>
+                    <div className="flex flex-wrap items-center justify-between gap-(--w-space-2)">
+                      <Heading level={3} variant="heading-xs">
+                        {row.name}
+                      </Heading>
+                      {row.backup.backup_ok !== null && (
+                        <StatusBadge tone={row.backup.backup_ok ? 'success' : 'danger'}>
+                          {row.backup.backup_ok ? o.backupOk : o.backupLate}
+                        </StatusBadge>
+                      )}
+                    </div>
+                    {row.backup.every_hours && (
+                      <Row label={o.every}>
+                        <Text variant="body-sm">
+                          {o.everyHours.replace('{hours}', String(row.backup.every_hours))}
+                        </Text>
+                      </Row>
                     )}
-                  </div>
-                  {row.backup.every_hours && (
-                    <Row label={o.every}>
+                    <Row label={o.lastBackup}>
                       <Text variant="body-sm">
-                        {o.everyHours.replace('{hours}', String(row.backup.every_hours))}
+                        {row.backup.last_backup_at
+                          ? dates.when(row.backup.last_backup_at)
+                          : o.never}
                       </Text>
                     </Row>
-                  )}
-                  <Row label={o.lastBackup}>
-                    <Text variant="body-sm">
-                      {row.backup.last_backup_at ? dates.when(row.backup.last_backup_at) : o.never}
-                    </Text>
-                  </Row>
-                  <Row label={o.lastDrill}>
-                    <Text variant="body-sm">
-                      {row.backup.last_drill
-                        ? `${o.outcomes[row.backup.last_drill.outcome]} · ${dates.day(row.backup.last_drill.at)}`
-                        : o.never}
-                    </Text>
-                  </Row>
-                  {row.backup.drill_due && (
-                    <Row label={o.drillDue}>
-                      <Text variant="body-sm">{dates.day(row.backup.drill_due)}</Text>
+                    <Row label={o.lastDrill}>
+                      <Text variant="body-sm">
+                        {row.backup.last_drill
+                          ? `${o.outcomes[row.backup.last_drill.outcome]} · ${dates.day(row.backup.last_drill.at)}`
+                          : o.never}
+                      </Text>
                     </Row>
-                  )}
-                  {owner && (
-                    <Moves
-                      onDone={refresh}
-                      moves={[
-                        {
-                          key: 'done',
-                          label: o.recordBackup,
-                          url: `/api/v1/platform/resources/${row.id}/backup-done/`,
-                        },
-                      ]}
-                    />
-                  )}
+                    {row.backup.drill_due && (
+                      <Row label={o.drillDue}>
+                        <Text variant="body-sm">{dates.day(row.backup.drill_due)}</Text>
+                      </Row>
+                    )}
+                    {owner && (
+                      <Moves
+                        onDone={refresh}
+                        moves={[
+                          {
+                            key: 'done',
+                            label: o.recordBackup,
+                            url: `/api/v1/platform/resources/${row.id}/backup-done/`,
+                          },
+                        ]}
+                      />
+                    )}
+                  </section>
                 </Card>
               ) : null,
             )}

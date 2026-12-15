@@ -7,7 +7,11 @@ import { Price } from '@/components/atoms/price/price';
 import { SegmentedFilter } from '@/components/molecules/segmented-filter/segmented-filter';
 import { Pricing } from '@/components/organisms/pricing/pricing';
 
-const meta = { title: 'Organisms/Pricing', component: Pricing } satisfies Meta<typeof Pricing>;
+const meta = {
+  title: 'Organisms/Pricing',
+  tags: ['experimental'],
+  component: Pricing,
+} satisfies Meta<typeof Pricing>;
 export default meta;
 type Story = StoryObj;
 

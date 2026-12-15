@@ -74,70 +74,78 @@ export function FinanceOverviewPage() {
 
   return (
     <div className="grid gap-(--w-space-4) lg:grid-cols-2">
-      <Card as="section" className="grid gap-(--w-space-2) wrap-anywhere">
-        <Heading level={2} variant="heading-xs">
-          {f.income}
-        </Heading>
-        <Row label={f.invoices}>
-          <Text variant="body-sm">{totals(data.income.invoices)}</Text>
-        </Row>
-        <Row label={f.subscriptions}>
-          <Text variant="body-sm">{totals(data.income.subscriptions)}</Text>
-        </Row>
-        <Row label={f.totalCop}>
-          <Text variant="label-md">{cop(data.income.cop)}</Text>
-        </Row>
-        <Unconverted value={data.income.invoices} />
-      </Card>
-      <Card as="section" className="grid gap-(--w-space-2) wrap-anywhere">
-        <Heading level={2} variant="heading-xs">
-          {f.costs}
-        </Heading>
-        <Row label={f.expenses}>
-          <Text variant="body-sm">{totals(data.costs.expenses)}</Text>
-        </Row>
-        <Row label={f.operating}>
-          <Text variant="body-sm">{totals(data.costs.operating)}</Text>
-        </Row>
-        <Row label={f.totalCop}>
-          <Text variant="label-md">{cop(data.costs.cop)}</Text>
-        </Row>
-        <Unconverted value={data.costs.operating} />
-      </Card>
-      <Card as="section" className="grid gap-(--w-space-2) wrap-anywhere">
-        <Heading level={2} variant="heading-xs">
-          {f.result}
-        </Heading>
-        <Row label={f.net}>
-          <Text variant="label-md">{cop(data.net_cop)}</Text>
-        </Row>
-        <Row label={f.receivable}>
-          <Text variant="body-sm">{cop(data.receivable.cop)}</Text>
-        </Row>
-        <Row label={f.overdue}>
-          <Text variant="body-sm">{cop(data.overdue.cop)}</Text>
-        </Row>
-        <Row label={f.waitingApproval}>
-          <Text variant="body-sm">{String(data.expenses_waiting_approval)}</Text>
-        </Row>
-        <Row label={f.usdRate}>
-          <Text variant="body-sm">{data.usd_rate ? cop(data.usd_rate) : f.noRate}</Text>
-        </Row>
-      </Card>
-      <Card as="section" className="grid gap-(--w-space-2) wrap-anywhere">
-        <Heading level={2} variant="heading-xs">
-          {f.cashFlow}
-        </Heading>
-        {list(flow.data).map((month) => (
-          <Row key={month.month} label={month.month.slice(0, 7)}>
-            <Text variant="caption">
-              {f.flowRow
-                .replace('{in}', cop(month.in_cop))
-                .replace('{out}', cop(month.out_cop))
-                .replace('{net}', cop(month.net_cop))}
-            </Text>
+      <Card asChild className="grid gap-(--w-space-2) wrap-anywhere">
+        <section>
+          <Heading level={2} variant="heading-xs">
+            {f.income}
+          </Heading>
+          <Row label={f.invoices}>
+            <Text variant="body-sm">{totals(data.income.invoices)}</Text>
           </Row>
-        ))}
+          <Row label={f.subscriptions}>
+            <Text variant="body-sm">{totals(data.income.subscriptions)}</Text>
+          </Row>
+          <Row label={f.totalCop}>
+            <Text variant="label-md">{cop(data.income.cop)}</Text>
+          </Row>
+          <Unconverted value={data.income.invoices} />
+        </section>
+      </Card>
+      <Card asChild className="grid gap-(--w-space-2) wrap-anywhere">
+        <section>
+          <Heading level={2} variant="heading-xs">
+            {f.costs}
+          </Heading>
+          <Row label={f.expenses}>
+            <Text variant="body-sm">{totals(data.costs.expenses)}</Text>
+          </Row>
+          <Row label={f.operating}>
+            <Text variant="body-sm">{totals(data.costs.operating)}</Text>
+          </Row>
+          <Row label={f.totalCop}>
+            <Text variant="label-md">{cop(data.costs.cop)}</Text>
+          </Row>
+          <Unconverted value={data.costs.operating} />
+        </section>
+      </Card>
+      <Card asChild className="grid gap-(--w-space-2) wrap-anywhere">
+        <section>
+          <Heading level={2} variant="heading-xs">
+            {f.result}
+          </Heading>
+          <Row label={f.net}>
+            <Text variant="label-md">{cop(data.net_cop)}</Text>
+          </Row>
+          <Row label={f.receivable}>
+            <Text variant="body-sm">{cop(data.receivable.cop)}</Text>
+          </Row>
+          <Row label={f.overdue}>
+            <Text variant="body-sm">{cop(data.overdue.cop)}</Text>
+          </Row>
+          <Row label={f.waitingApproval}>
+            <Text variant="body-sm">{String(data.expenses_waiting_approval)}</Text>
+          </Row>
+          <Row label={f.usdRate}>
+            <Text variant="body-sm">{data.usd_rate ? cop(data.usd_rate) : f.noRate}</Text>
+          </Row>
+        </section>
+      </Card>
+      <Card asChild className="grid gap-(--w-space-2) wrap-anywhere">
+        <section>
+          <Heading level={2} variant="heading-xs">
+            {f.cashFlow}
+          </Heading>
+          {list(flow.data).map((month) => (
+            <Row key={month.month} label={month.month.slice(0, 7)}>
+              <Text variant="caption">
+                {f.flowRow
+                  .replace('{in}', cop(month.in_cop))
+                  .replace('{out}', cop(month.out_cop))
+                  .replace('{net}', cop(month.net_cop))}
+              </Text>
+            </Row>
+          ))}
+        </section>
       </Card>
     </div>
   );
@@ -155,34 +163,36 @@ export function SubscriptionRevenuePage() {
   return (
     <div className="grid gap-(--w-space-4) lg:grid-cols-2">
       {data.products.map((row) => (
-        <Card key={row.product} as="section" className="grid gap-(--w-space-2) wrap-anywhere">
-          <Heading level={2} variant="heading-xs">
-            {row.product}
-          </Heading>
-          <Row label={f.mrr}>
-            <Text variant="body-sm">{`${totals(row.mrr)} (${cop(row.mrr.cop)})`}</Text>
-          </Row>
-          <Row label={f.arr}>
-            <Text variant="body-sm">{cop(row.arr_cop)}</Text>
-          </Row>
-          <Row label={f.activeSubscriptions}>
-            <Text variant="body-sm">{String(row.active_subscriptions)}</Text>
-          </Row>
-          <Row label={f.churn}>
-            <Text variant="body-sm">
-              {row.churn_rate === null
-                ? f.noData
-                : `${(row.churn_rate * 100).toFixed(1)}% (${row.churned})`}
-            </Text>
-          </Row>
-          <Row label={f.collected}>
-            <Text variant="body-sm">{totals(row.collected)}</Text>
-          </Row>
-          {row.unpriced_subscriptions > 0 && (
-            <Text variant="caption" tone="secondary">
-              {f.unpriced.replace('{count}', String(row.unpriced_subscriptions))}
-            </Text>
-          )}
+        <Card key={row.product} asChild className="grid gap-(--w-space-2) wrap-anywhere">
+          <section>
+            <Heading level={2} variant="heading-xs">
+              {row.product}
+            </Heading>
+            <Row label={f.mrr}>
+              <Text variant="body-sm">{`${totals(row.mrr)} (${cop(row.mrr.cop)})`}</Text>
+            </Row>
+            <Row label={f.arr}>
+              <Text variant="body-sm">{cop(row.arr_cop)}</Text>
+            </Row>
+            <Row label={f.activeSubscriptions}>
+              <Text variant="body-sm">{String(row.active_subscriptions)}</Text>
+            </Row>
+            <Row label={f.churn}>
+              <Text variant="body-sm">
+                {row.churn_rate === null
+                  ? f.noData
+                  : `${(row.churn_rate * 100).toFixed(1)}% (${row.churned})`}
+              </Text>
+            </Row>
+            <Row label={f.collected}>
+              <Text variant="body-sm">{totals(row.collected)}</Text>
+            </Row>
+            {row.unpriced_subscriptions > 0 && (
+              <Text variant="caption" tone="secondary">
+                {f.unpriced.replace('{count}', String(row.unpriced_subscriptions))}
+              </Text>
+            )}
+          </section>
         </Card>
       ))}
     </div>
@@ -311,7 +321,7 @@ function Moves({
           <Button
             key={move.key}
             type="button"
-            size="compact"
+            size="sm"
             variant={move.primary ? 'primary' : 'secondary'}
             icon="check"
             loading={busy === move.key}
@@ -691,25 +701,27 @@ export function FinanceReportsPage() {
         <EmptyState title={f.noReports} />
       ) : (
         reports.map((report) => (
-          <Card key={report.id} as="section" className="grid gap-(--w-space-3) wrap-anywhere">
-            <div className="flex flex-wrap items-center justify-between gap-(--w-space-2)">
-              <Heading level={2} variant="heading-xs">
-                {months.format(new Date(`${report.month}T12:00:00`))}
-              </Heading>
-              <Badge>{report.written_by_agent ? f.byAgent : f.fromFacts}</Badge>
-            </div>
-            {report.anomalies.length > 0 && (
-              <Notice tone="warning">
-                <ul className="grid gap-(--w-space-1)">
-                  {report.anomalies.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-              </Notice>
-            )}
-            <Text variant="body-sm" className="whitespace-pre-wrap">
-              {report.body}
-            </Text>
+          <Card key={report.id} asChild className="grid gap-(--w-space-3) wrap-anywhere">
+            <section>
+              <div className="flex flex-wrap items-center justify-between gap-(--w-space-2)">
+                <Heading level={2} variant="heading-xs">
+                  {months.format(new Date(`${report.month}T12:00:00`))}
+                </Heading>
+                <Badge>{report.written_by_agent ? f.byAgent : f.fromFacts}</Badge>
+              </div>
+              {report.anomalies.length > 0 && (
+                <Notice tone="warning">
+                  <ul className="grid gap-(--w-space-1)">
+                    {report.anomalies.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </Notice>
+              )}
+              <Text variant="body-sm" className="whitespace-pre-wrap">
+                {report.body}
+              </Text>
+            </section>
           </Card>
         ))
       )}

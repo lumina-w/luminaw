@@ -1,6 +1,6 @@
 'use client';
 
-import { useId, type AnchorHTMLAttributes, type MouseEvent, type ReactNode } from 'react';
+import { useId, type AnchorHTMLAttributes, type MouseEvent, type ReactNode, type Ref } from 'react';
 import { cn } from '@/lib/cn';
 import { describedBy, type DisabledState } from '@/lib/disabled';
 import { externalRel } from '@/lib/link';
@@ -16,6 +16,7 @@ export type NavLinkVariant = 'bar' | 'pill';
 
 export type NavLinkProps = AnchorHTMLAttributes<HTMLAnchorElement> &
   DisabledState & {
+    ref?: Ref<HTMLAnchorElement>;
     href: string;
     children: ReactNode;
     variant?: NavLinkVariant;
