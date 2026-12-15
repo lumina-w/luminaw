@@ -1,6 +1,6 @@
 # Lúmina W - Checkpoint
 
-> Última actualización: 2026-12-08
+> Última actualización: 2026-12-15
 > Copia del checkpoint de cada repo fuente, generada por el sync. Si difiere, manda el del repo.
 
 ## blog-w
@@ -58,7 +58,7 @@ Fuente: `.claude/CHECKPOINT.md` en `dev`.
     no MCP servers, skills or hooks of its own).
   - `README.md` links the commands in `AGENTS.md`, has Contributing and
     Security sections, and a `## Contents` table between toc markers.
-  - `AGENTS.md`, `README.md`, `DESIGN.md` and `docs/ROADMAP.md` carry
+  - `AGENTS.md`, `README.md`, `DESIGN.md` and `docs/roadmap.md` carry
     `<!-- toc -->` tables written by hand following `docs_toc.py` rules.
 
 ## What this change did (issue #129, adopt engineering-standards)
@@ -70,7 +70,7 @@ Fuente: `.claude/CHECKPOINT.md` en `dev`.
 - README: commands moved out (link to `AGENTS.md#commands`), Contributing and
   Security lines added, stale "`api/` functions" hosting claim fixed, git flow
   link points to `.claude/shared-git-flow.md`.
-- Added tables of contents to `DESIGN.md` and `docs/ROADMAP.md`.
+- Added tables of contents to `DESIGN.md` and `docs/roadmap.md`.
 
 ## Pending
 
@@ -109,7 +109,7 @@ Pending:
 - `.github/dependabot.yml` is not deleted: the agent run could not delete files. The v1.11.x upgrade PR from `propagate-release.yml` deletes it; until then Dependabot and Renovate may open the same updates.
 - v1.9.0 step 2: `docs_check.py --enforce` was not run (outside the commands allowed to the agent) and this repo has no `shared-docs-check.yml` caller, so there is no `enforce: true` to set. Adding that caller is a separate task.
 - `make -C backend test`, `make -C backend check` and `makemigrations --check` could not run in the agent environment (no `SECRET_KEY`); the change touches no Python.
-- Still open from the previous checkpoint: no `AGENTS.md` (the Spanish `agents.md` would clash on case-insensitive filesystems) and `CLAUDE.md` does not import `@AGENTS.md`, which needs an owner decision. Also per docs/ROADMAP.md: Meta setup for WhatsApp by the owner, differing Excel header formats between front and back, and size/row caps duplicated by hand.
+- Still open from the previous checkpoint: no `AGENTS.md` (the Spanish `agents.md` would clash on case-insensitive filesystems) and `CLAUDE.md` does not import `@AGENTS.md`, which needs an owner decision. Also per docs/roadmap.md: Meta setup for WhatsApp by the owner, differing Excel header formats between front and back, and size/row caps duplicated by hand.
 
 ## terracore-front
 
@@ -126,7 +126,7 @@ Ya resuelto en dev por el PR #355, sin cambio en #360:
 - `renovate.json` (v1.9.0 paso 1): preset fijado en `#v1.11.1`; no hay `.github/dependabot.yml`.
 
 Pendiente del issue #356 (debe quedar abierto):
-- v1.9.0 paso 2: no hay caller de `shared-docs-check.yml` (ni job `toc`); `docs_check.py --enforce` no se pudo ejecutar. Lectura estática previa (checkpoint anterior): faltan en la raíz `AGENTS.md` (PR #290 abierto), `SECURITY.md`, `CONTRIBUTING.md` (hoy en `docs/`), `CHANGELOG.md`; `api/docs/architecture.md` en minúsculas; título y descripción del README; el job `toc` fallaría en todo Markdown con dos o más `##` sin `## Contents`. Necesita su propio PR, que toca `.github/workflows/` y pide revisión de la dueña.
+- v1.9.0 paso 2: no hay caller de `shared-docs-check.yml` (ni job `toc`); `docs_check.py --enforce` no se pudo ejecutar. Lectura estática previa (checkpoint anterior): faltan en la raíz `AGENTS.md` (PR #290 abierto), `SECURITY.md`, `CONTRIBUTING.md` (hoy en `docs/`), `CHANGELOG.md`; `docs/architecture.md` en minúsculas; título y descripción del README; el job `toc` fallaría en todo Markdown con dos o más `##` sin `## Contents`. Necesita su propio PR, que toca `.github/workflows/` y pide revisión de la dueña.
 - El repo sigue sin `AGENTS.md` (PR #290) y `CLAUDE.md` no importa `@AGENTS.md`.
 
 Pendiente: la dueña instala la App de Renovate en la organización `lumina-w` y borra los secrets `PROMOTE_TOKEN` y `DEV_STANDARDS_DEPLOY_KEY`. Siguen pendientes de antes: configuración de Meta para WhatsApp por la dueña, webhook de estado de entrega de Meta, los formatos de encabezado de Excel difieren entre front y back, y los topes de tamaño y filas están duplicados a mano.
