@@ -4,7 +4,11 @@ import { Modes } from '@/components/story-kit';
 import { Button } from '@/components/atoms/button/button';
 import { ConfirmDialog } from '@/components/molecules/dialog/dialog';
 
-const meta = { title: 'Molecules/ConfirmDialog', component: ConfirmDialog } satisfies Meta;
+const meta = {
+  title: 'Molecules/ConfirmDialog',
+  tags: ['experimental'],
+  component: ConfirmDialog,
+} satisfies Meta;
 export default meta;
 type Story = StoryObj;
 function Example() {

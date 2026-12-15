@@ -126,8 +126,8 @@ export function ClientsPage() {
           className="m-auto"
           open={showForm}
           title={
-            <Text as="span" variant="heading-sm">
-              {editing ? t.clients.editTitle : t.clients.add}
+            <Text asChild variant="heading-sm">
+              <span>{editing ? t.clients.editTitle : t.clients.add}</span>
             </Text>
           }
           onClose={() => setShowForm(false)}
@@ -232,7 +232,7 @@ export function ClientsPage() {
                         <Button
                           type="button"
                           variant="ghost"
-                          size="compact"
+                          size="sm"
                           icon="pencil-simple"
                           aria-label={`${t.common.edit} ${client.name}`}
                           onClick={() => openForm(client)}
@@ -242,7 +242,7 @@ export function ClientsPage() {
                         <Button
                           type="button"
                           variant="ghost"
-                          size="compact"
+                          size="sm"
                           icon="trash"
                           tone="danger"
                           aria-label={`${t.common.delete} ${client.name}`}
@@ -262,32 +262,32 @@ export function ClientsPage() {
                   <dl className="flex flex-wrap gap-x-(--w-space-6) gap-y-(--w-space-2)">
                     <div>
                       <dt>
-                        <Text as="span" variant="caption" tone="secondary">
-                          {t.clients.contact}
+                        <Text asChild variant="caption" tone="secondary">
+                          <span>{t.clients.contact}</span>
                         </Text>
                       </dt>
                       <dd>
-                        <Text as="span" variant="body-sm">
-                          {client.contact_name}
+                        <Text asChild variant="body-sm">
+                          <span>{client.contact_name}</span>
                         </Text>
                       </dd>
                     </div>
                     <div>
                       <dt>
-                        <Text as="span" variant="caption" tone="secondary">
-                          {t.clients.email}
+                        <Text asChild variant="caption" tone="secondary">
+                          <span>{t.clients.email}</span>
                         </Text>
                       </dt>
                       <dd>
-                        <Text as="span" variant="body-sm">
-                          {client.email}
+                        <Text asChild variant="body-sm">
+                          <span>{client.email}</span>
                         </Text>
                       </dd>
                     </div>
                     <div>
                       <dt>
-                        <Text as="span" variant="caption" tone="secondary">
-                          {t.clients.relationships}
+                        <Text asChild variant="caption" tone="secondary">
+                          <span>{t.clients.relationships}</span>
                         </Text>
                       </dt>
                       <dd>

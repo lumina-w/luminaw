@@ -33,8 +33,8 @@ export function Form({
             </Heading>
           )}
           {description && (
-            <Text as="div" tone="secondary">
-              {description}
+            <Text asChild tone="secondary">
+              <div>{description}</div>
             </Text>
           )}
         </header>

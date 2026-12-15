@@ -37,8 +37,8 @@ export function ContactBand({
           {title}
         </Heading>
         {description != null ? (
-          <Text as="div" variant="body-lg" tone="secondary">
-            {description}
+          <Text asChild variant="body-lg" tone="secondary">
+            <div>{description}</div>
           </Text>
         ) : undefined}
       </div>

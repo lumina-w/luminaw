@@ -64,11 +64,31 @@ const stories = [
   'molecules-field--dropdown',
   'molecules-field--textarea',
   'molecules-disclosure--default',
-  'foundations-tokens--colors',
-  'foundations-tokens--palette',
-  'foundations-tokens--typography',
-  'foundations-brands--assets',
 ];
+
+// The Foundations pages are written docs, not stories: they render in the docs root.
+const foundations = [
+  'colors',
+  'typography',
+  'spacing',
+  'shape',
+  'elevation',
+  'motion',
+  'iconography',
+  'brand',
+];
+
+for (const page of foundations) {
+  test(`Foundations/${page} passes WCAG 2.2 AA`, async ({ page: browser }) => {
+    await browser.goto(`/iframe.html?viewMode=docs&id=foundations-${page}--docs`);
+    await browser.locator('#storybook-docs h1').waitFor();
+    const results = await new AxeBuilder({ page: browser })
+      .include('#storybook-docs')
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+      .analyze();
+    expect(results.violations).toEqual([]);
+  });
+}
 
 for (const theme of ['light', 'dark']) {
   for (const id of stories) {

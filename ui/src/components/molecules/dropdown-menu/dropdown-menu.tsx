@@ -226,15 +226,11 @@ export function DropdownMenu({
               </button>
             );
           return reasonId ? (
-            <Tooltip
-              key={item.label}
-              id={reasonId}
-              content={item.disabledReason}
-              strategy="fixed"
-              className="w-option-tooltip"
-            >
-              {element}
-            </Tooltip>
+            <span className="w-option-tooltip" key={item.label}>
+              <Tooltip content={item.disabledReason} id={reasonId}>
+                {element}
+              </Tooltip>
+            </span>
           ) : (
             <span className="w-option-tooltip" key={item.label}>
               {element}

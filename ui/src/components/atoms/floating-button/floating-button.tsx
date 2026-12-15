@@ -1,4 +1,4 @@
-import type { AnchorHTMLAttributes } from 'react';
+import type { AnchorHTMLAttributes, Ref } from 'react';
 import type { IconName } from '@/icons/icon-data';
 import { cn } from '@/lib/cn';
 import { externalRel } from '@/lib/link';
@@ -10,6 +10,7 @@ export interface FloatingButtonProps extends Omit<
   AnchorHTMLAttributes<HTMLAnchorElement>,
   'children' | 'target'
 > {
+  ref?: Ref<HTMLAnchorElement>;
   href: string;
   icon: IconName;
   /** Accessible name. */

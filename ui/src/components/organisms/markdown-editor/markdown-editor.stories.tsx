@@ -5,9 +5,11 @@ import { Modes } from '@/components/story-kit';
 import { MarkdownEditor } from '@/components/organisms/markdown-editor/markdown-editor';
 import { Prose } from '@/components/organisms/prose/prose';
 
-const meta = { title: 'Organisms/MarkdownEditor', component: MarkdownEditor } satisfies Meta<
-  typeof MarkdownEditor
->;
+const meta = {
+  title: 'Organisms/MarkdownEditor',
+  tags: ['experimental'],
+  component: MarkdownEditor,
+} satisfies Meta<typeof MarkdownEditor>;
 export default meta;
 type Story = StoryObj;
 
@@ -20,7 +22,7 @@ function EditorDemo() {
       placeholder="Escribe en markdown"
       previewEmpty={<Text tone="secondary">Nada que mostrar todavía.</Text>}
       renderPreview={(text) => (
-        <Prose size="compact">
+        <Prose size="sm">
           {text.split('\n\n').map((block) => (
             <p key={block}>{block}</p>
           ))}

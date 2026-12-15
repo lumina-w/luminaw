@@ -9,6 +9,7 @@ import { ListDetailPage } from '@/components/templates/list-detail-page/list-det
 
 const meta = {
   title: 'Templates/ListDetailPage',
+  tags: ['experimental'],
   component: ListDetailPage,
   parameters: { layout: 'fullscreen' },
   args: { children: null },

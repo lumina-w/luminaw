@@ -1,0 +1,16 @@
+# Read by BuildKit for ui/Dockerfile, whose context is the repository root:
+# only the root manifests and ui/ reach the image.
+*
+!package.json
+!pnpm-lock.yaml
+!pnpm-workspace.yaml
+!ui/
+**/node_modules
+**/dist
+**/coverage
+**/storybook-static
+**/test-results
+**/playwright-report
+**/*.tsbuildinfo
+**/.env*
+!**/.env.example

@@ -20,7 +20,7 @@ const items = [
       </Text>
     ),
     actions: (
-      <Button variant="secondary" size="compact" icon="check">
+      <Button variant="secondary" size="sm" icon="check">
         Aprobar
       </Button>
     ),
@@ -35,6 +35,7 @@ const items = [
 
 const meta = {
   title: 'Organisms/RecordList',
+  tags: ['experimental'],
   component: RecordList,
   args: { label: 'Propuestas', items },
 } satisfies Meta<typeof RecordList>;

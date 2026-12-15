@@ -115,6 +115,38 @@ services:
       timeout: 5s
       retries: 5
 
+  # The ui catalog: Storybook in the `dev` stage of ui/Dockerfile, at
+  # ui.luminaw.localhost:6006. Opt-in (`--profile ui`), because the api stack
+  # does not need it: `docker compose --env-file .env.local --profile ui up ui`.
+  # The same image runs the accessibility and visual suites, so a screenshot
+  # renders the same here and in CI.
+  ui:
+    profiles: ["ui"]
+    build:
+      context: .
+      dockerfile: ui/Dockerfile
+      target: dev
+      args:
+        NODE_VERSION: ${NODE_VERSION:?set NODE_VERSION in the env file}
+    environment:
+      TZ: America/Bogota
+    volumes:
+      # Sources only: node_modules stays in the image, so a ui/package.json or
+      # lockfile change needs a rebuild.
+      - ./ui/src:/app/ui/src
+      - ./ui/.storybook:/app/ui/.storybook
+      - ./ui/e2e:/app/ui/e2e
+      - ./ui/tests:/app/ui/tests
+      - ./ui/scripts:/app/ui/scripts
+    ports:
+      - "127.0.0.1:6006:6006"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:6006/').then((r) => process.exit(r.ok ? 0 : 1), () => process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 60s
+
 networks:
   product:
     name: os-net

@@ -47,19 +47,23 @@ export function AuthorCard({
       </span>
       <div className="w-author-card__body">
         {label != null ? (
-          <Text as="div" variant="caption" tone="secondary">
-            {label}
+          <Text asChild variant="caption" tone="secondary">
+            <div>{label}</div>
           </Text>
         ) : undefined}
         <Heading level={2} variant="heading-sm">
           {href != null ? <TextLink href={href}>{name}</TextLink> : name}
         </Heading>
         {headline != null ? (
-          <Text as="div" variant="body-sm" tone="secondary">
-            {headline}
+          <Text asChild variant="body-sm" tone="secondary">
+            <div>{headline}</div>
           </Text>
         ) : undefined}
-        {bio != null ? <Text as="div">{bio}</Text> : undefined}
+        {bio != null ? (
+          <Text asChild>
+            <div>{bio}</div>
+          </Text>
+        ) : undefined}
         {(links != null && links.length > 0) || action != null ? (
           <div className="w-author-card__footer">
             {links != null && links.length > 0 ? (

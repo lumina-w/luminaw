@@ -235,11 +235,11 @@ describe('Comments', () => {
 describe('Prose and MarkdownEditor', () => {
   it('wraps rich content', () => {
     const { container } = render(
-      <Prose size="compact">
+      <Prose size="sm">
         <p>Text</p>
       </Prose>,
     );
-    expect(container.querySelector('.w-prose--compact')).not.toBeNull();
+    expect(container.querySelector('.w-prose--sm')).not.toBeNull();
   });
 
   it('applies markdown actions to the selection', () => {

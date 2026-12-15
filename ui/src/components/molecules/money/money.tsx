@@ -60,8 +60,10 @@ export function Money({
         <span className="w-money__code"> {currency}</span>
       </span>
       {equivalent && (
-        <Text as="span" variant="caption" tone="secondary" className="w-money__equivalent">
-          {equivalentPrefix} {formatMoney(equivalent, locale)} {equivalent.currency}
+        <Text asChild variant="caption" tone="secondary" className="w-money__equivalent">
+          <span>
+            {equivalentPrefix} {formatMoney(equivalent, locale)} {equivalent.currency}
+          </span>
         </Text>
       )}
     </span>
