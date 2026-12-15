@@ -10,7 +10,7 @@ dependencies = [
     "gunicorn==23.0.0",
     "psycopg[binary]==3.3.10",
     "whitenoise==6.12.0",
-    "django-otp==1.7.6",
+    "django-otp==1.8.0",
     "django-axes==9.1.0",
     "qrcode==8.2",
     "Pillow==13.0.0",
@@ -23,3 +23,20 @@ dependencies = [
 
 [tool.uv]
 package = false
+
+[dependency-groups]
+dev = [
+    "ruff==0.17.7",
+]
+
+[tool.ruff]
+target-version = "py311"
+extend-exclude = ["*/migrations/*"]
+
+[tool.ruff.lint]
+# The classic defaults: syntax errors, undefined names, unused code.
+select = ["E4", "E7", "E9", "F"]
+
+[tool.ruff.lint.per-file-ignores]
+# The frozen panel keeps its compact one-line guard clauses.
+"os_ui/views.py" = ["E701", "E702"]

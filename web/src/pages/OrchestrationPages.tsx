@@ -95,56 +95,60 @@ export function ObjectivePlanPanel({
         </div>
       )}
       {objective.status === 'proposed' && objective.plan && (
-        <Card as="section" className="grid gap-(--w-space-3) wrap-anywhere">
-          <Heading level={3} variant="heading-xs">
-            {o.plan}
-          </Heading>
-          <Text variant="body-sm">{objective.plan.summary}</Text>
-          <ol className="grid gap-(--w-space-3)">
-            {objective.plan.tasks.map((item) => (
-              <li key={item.key} className="grid gap-(--w-space-1)">
-                <div className="flex flex-wrap items-center gap-(--w-space-2)">
-                  <Text variant="label-md">{`${item.key}. ${item.title}`}</Text>
-                  <Badge>{t.work.departments[item.department] ?? item.department}</Badge>
-                  <Badge>{item.agent ?? o.forPerson}</Badge>
-                  {item.depends_on.length > 0 && (
-                    <Badge>{o.waitsFor.replace('{keys}', item.depends_on.join(', '))}</Badge>
-                  )}
-                </div>
-                {item.description && <Text variant="body-sm">{item.description}</Text>}
-                <ul className="grid gap-(--w-space-1)">
-                  {item.acceptance_criteria.map((line) => (
-                    <li key={line}>
-                      <Text variant="caption" tone="secondary">{`✓ ${line}`}</Text>
-                    </li>
-                  ))}
-                </ul>
-              </li>
-            ))}
-          </ol>
-          {owner && (
-            <div>
-              <Button
-                type="button"
-                icon="check"
-                loading={busy}
-                loadingLabel={o.approving}
-                onClick={() => void approve()}
-              >
-                {o.approvePlan}
-              </Button>
-            </div>
-          )}
+        <Card asChild className="grid gap-(--w-space-3) wrap-anywhere">
+          <section>
+            <Heading level={3} variant="heading-xs">
+              {o.plan}
+            </Heading>
+            <Text variant="body-sm">{objective.plan.summary}</Text>
+            <ol className="grid gap-(--w-space-3)">
+              {objective.plan.tasks.map((item) => (
+                <li key={item.key} className="grid gap-(--w-space-1)">
+                  <div className="flex flex-wrap items-center gap-(--w-space-2)">
+                    <Text variant="label-md">{`${item.key}. ${item.title}`}</Text>
+                    <Badge>{t.work.departments[item.department] ?? item.department}</Badge>
+                    <Badge>{item.agent ?? o.forPerson}</Badge>
+                    {item.depends_on.length > 0 && (
+                      <Badge>{o.waitsFor.replace('{keys}', item.depends_on.join(', '))}</Badge>
+                    )}
+                  </div>
+                  {item.description && <Text variant="body-sm">{item.description}</Text>}
+                  <ul className="grid gap-(--w-space-1)">
+                    {item.acceptance_criteria.map((line) => (
+                      <li key={line}>
+                        <Text variant="caption" tone="secondary">{`✓ ${line}`}</Text>
+                      </li>
+                    ))}
+                  </ul>
+                </li>
+              ))}
+            </ol>
+            {owner && (
+              <div>
+                <Button
+                  type="button"
+                  icon="check"
+                  loading={busy}
+                  loadingLabel={o.approving}
+                  onClick={() => void approve()}
+                >
+                  {o.approvePlan}
+                </Button>
+              </div>
+            )}
+          </section>
         </Card>
       )}
       {objective.report && (
-        <Card as="section" className="grid gap-(--w-space-2)">
-          <Heading level={3} variant="heading-xs">
-            {o.report}
-          </Heading>
-          <Text variant="body-sm" className="whitespace-pre-wrap">
-            {objective.report}
-          </Text>
+        <Card asChild className="grid gap-(--w-space-2)">
+          <section>
+            <Heading level={3} variant="heading-xs">
+              {o.report}
+            </Heading>
+            <Text variant="body-sm" className="whitespace-pre-wrap">
+              {objective.report}
+            </Text>
+          </section>
         </Card>
       )}
     </div>
@@ -186,41 +190,43 @@ export function BriefingPanel() {
   if (briefing === undefined) return null;
 
   return (
-    <Card as="section" className="grid gap-(--w-space-3) wrap-anywhere">
-      <div className="flex flex-wrap items-center justify-between gap-(--w-space-2)">
-        <Heading level={2} variant="heading-sm">
-          {o.briefing}
-        </Heading>
-        {auth.user?.role === 'owner' && (
-          <Button
-            type="button"
-            size="compact"
-            variant="secondary"
-            icon="arrow-bend-down-right"
-            loading={busy}
-            loadingLabel={t.work.saving}
-            onClick={() => void write()}
-          >
-            {o.writeBriefing}
-          </Button>
+    <Card asChild className="grid gap-(--w-space-3) wrap-anywhere">
+      <section>
+        <div className="flex flex-wrap items-center justify-between gap-(--w-space-2)">
+          <Heading level={2} variant="heading-sm">
+            {o.briefing}
+          </Heading>
+          {auth.user?.role === 'owner' && (
+            <Button
+              type="button"
+              size="sm"
+              variant="secondary"
+              icon="arrow-bend-down-right"
+              loading={busy}
+              loadingLabel={t.work.saving}
+              onClick={() => void write()}
+            >
+              {o.writeBriefing}
+            </Button>
+          )}
+        </div>
+        {briefing === null ? (
+          <Text tone="secondary">{o.noBriefing}</Text>
+        ) : (
+          <>
+            <div className="flex flex-wrap gap-(--w-space-2)">
+              <Badge>{days.format(new Date(`${briefing.date}T12:00:00`))}</Badge>
+              <Badge>{briefing.written_by_agent ? o.writtenByAgent : o.fromFacts}</Badge>
+              {briefing.emailed_to.length > 0 && (
+                <Badge>{o.emailedTo.replace('{to}', briefing.emailed_to.join(', '))}</Badge>
+              )}
+            </div>
+            <Text variant="body-sm" className="whitespace-pre-wrap">
+              {briefing.summary}
+            </Text>
+          </>
         )}
-      </div>
-      {briefing === null ? (
-        <Text tone="secondary">{o.noBriefing}</Text>
-      ) : (
-        <>
-          <div className="flex flex-wrap gap-(--w-space-2)">
-            <Badge>{days.format(new Date(`${briefing.date}T12:00:00`))}</Badge>
-            <Badge>{briefing.written_by_agent ? o.writtenByAgent : o.fromFacts}</Badge>
-            {briefing.emailed_to.length > 0 && (
-              <Badge>{o.emailedTo.replace('{to}', briefing.emailed_to.join(', '))}</Badge>
-            )}
-          </div>
-          <Text variant="body-sm" className="whitespace-pre-wrap">
-            {briefing.summary}
-          </Text>
-        </>
-      )}
+      </section>
     </Card>
   );
 }
@@ -317,22 +323,24 @@ export function KnowledgePage() {
       ) : sources.length === 0 ? (
         <EmptyState title={o.indexEmpty} />
       ) : (
-        <Card as="section">
-          <ul>
-            {sources.map((source) => (
-              <li key={source.repository}>
-                <Row label={source.repository} className="flex-wrap wrap-anywhere">
-                  <Text variant="caption">
-                    {[
-                      o.kinds[source.kind],
-                      o.documents.replace('{count}', String(source.documents)),
-                      o.indexedAt.replace('{date}', dates.format(new Date(source.indexed_at))),
-                    ].join(' · ')}
-                  </Text>
-                </Row>
-              </li>
-            ))}
-          </ul>
+        <Card asChild>
+          <section>
+            <ul>
+              {sources.map((source) => (
+                <li key={source.repository}>
+                  <Row label={source.repository} className="flex-wrap wrap-anywhere">
+                    <Text variant="caption">
+                      {[
+                        o.kinds[source.kind],
+                        o.documents.replace('{count}', String(source.documents)),
+                        o.indexedAt.replace('{date}', dates.format(new Date(source.indexed_at))),
+                      ].join(' · ')}
+                    </Text>
+                  </Row>
+                </li>
+              ))}
+            </ul>
+          </section>
         </Card>
       )}
     </div>

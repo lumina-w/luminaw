@@ -11,6 +11,7 @@ import { ModulePage } from '@/components/templates/module-page/module-page';
 
 const meta = {
   title: 'Templates/ModulePage',
+  tags: ['experimental'],
   component: ModulePage,
   parameters: { layout: 'fullscreen' },
   args: { children: null },

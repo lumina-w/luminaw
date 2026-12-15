@@ -123,13 +123,20 @@ export async function getPublishedPosts(
   return posts.map(toSummary);
 }
 
-export function countPublishedPosts(lang: Locale, where: Prisma.PostWhereInput = {}): Promise<number> {
+export function countPublishedPosts(
+  lang: Locale,
+  where: Prisma.PostWhereInput = {},
+): Promise<number> {
   return db.post.count({ where: { ...where, ...publishedIn(lang) } });
 }
 
 /** Posts publicados por categoría, para los contadores de los filtros. */
 export async function getCategoryCounts(lang: Locale): Promise<Record<string, number>> {
-  const groups = await db.post.groupBy({ by: ['category'], where: publishedIn(lang), _count: { _all: true } });
+  const groups = await db.post.groupBy({
+    by: ['category'],
+    where: publishedIn(lang),
+    _count: { _all: true },
+  });
   return Object.fromEntries(groups.map((g) => [g.category, g._count._all]));
 }
 
@@ -141,7 +148,11 @@ export async function getFeaturedPost(lang: Locale): Promise<PostSummary | null>
       orderBy: { publishedAt: 'desc' },
       include: summaryInclude,
     })) ??
-    (await db.post.findFirst({ where: publishedIn(lang), orderBy: { publishedAt: 'desc' }, include: summaryInclude }));
+    (await db.post.findFirst({
+      where: publishedIn(lang),
+      orderBy: { publishedAt: 'desc' },
+      include: summaryInclude,
+    }));
   return post ? toSummary(post) : null;
 }
 
@@ -174,7 +185,10 @@ export async function getPublishedPostsByLength(
     WHERE "status" = 'published' AND "lang" = ${lang} AND "category" = ${category}
     ORDER BY length("body") DESC, "publishedAt" DESC, "id"
     LIMIT ${take} OFFSET ${skip}`;
-  const posts = await db.post.findMany({ where: { id: { in: rows.map((r) => r.id) } }, include: summaryInclude });
+  const posts = await db.post.findMany({
+    where: { id: { in: rows.map((r) => r.id) } },
+    include: summaryInclude,
+  });
   const byId = new Map(posts.map((p) => [p.id, p]));
   return rows.flatMap((r) => (byId.has(r.id) ? [toSummary(byId.get(r.id)!)] : []));
 }
@@ -205,7 +219,10 @@ export async function getPublishedAuthors(lang: Locale): Promise<AuthorSummary[]
  * actual: cada original se reemplaza por su traducción si el idioma difiere.
  * Mantiene el orden de `ids`; omite los que no tienen versión publicada.
  */
-export async function getPostsByInteractionIds(lang: Locale, ids: string[]): Promise<PostSummary[]> {
+export async function getPostsByInteractionIds(
+  lang: Locale,
+  ids: string[],
+): Promise<PostSummary[]> {
   if (ids.length === 0) return [];
   const posts = await db.post.findMany({
     where: {

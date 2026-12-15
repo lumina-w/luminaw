@@ -15,7 +15,13 @@ type Props = {
 };
 
 /** Botón que sube una imagen a /api/upload y devuelve su URL. */
-export function ImageUpload({ kind, label, onUploaded, onError, className = 'btn-secondary btn-sm' }: Props) {
+export function ImageUpload({
+  kind,
+  label,
+  onUploaded,
+  onError,
+  className = 'btn-secondary btn-sm',
+}: Props) {
   const t = useT().account.upload;
   const input = useRef<HTMLInputElement>(null);
   const [uploading, setUploading] = useState(false);
@@ -50,7 +56,12 @@ export function ImageUpload({ kind, label, onUploaded, onError, className = 'btn
         hidden
         data-testid={`upload-${kind}`}
       />
-      <button type="button" className={className} disabled={uploading} onClick={() => input.current?.click()}>
+      <button
+        type="button"
+        className={className}
+        disabled={uploading}
+        onClick={() => input.current?.click()}
+      >
         {uploading ? t.uploading : label}
       </button>
     </>

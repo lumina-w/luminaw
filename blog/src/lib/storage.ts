@@ -2,7 +2,13 @@ import { randomUUID } from 'node:crypto';
 
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 
-import { IMAGE_EXTENSION, IMAGE_KINDS, IMAGE_MIME, type ImageKind, type ImageType } from '@/lib/image-type';
+import {
+  IMAGE_EXTENSION,
+  IMAGE_KINDS,
+  IMAGE_MIME,
+  type ImageKind,
+  type ImageType,
+} from '@/lib/image-type';
 
 /**
  * Supabase Storage para portadas, fotos de perfil e imágenes de los posts.
@@ -25,7 +31,12 @@ function bucket() {
 }
 
 /** Sube una imagen a `<usuario>/<tipo>/<uuid>.<ext>` y devuelve su URL pública. */
-export async function uploadImage(userId: string, kind: ImageKind, bytes: Uint8Array, type: ImageType) {
+export async function uploadImage(
+  userId: string,
+  kind: ImageKind,
+  bytes: Uint8Array,
+  type: ImageType,
+) {
   const path = `${userId}/${kind}/${randomUUID()}.${IMAGE_EXTENSION[type]}`;
   const { error } = await bucket().upload(path, bytes, {
     contentType: IMAGE_MIME[type],
@@ -55,7 +66,11 @@ export async function removeUserUploads(userId: string): Promise<void> {
  * (además de quitar la foto o dejar la actual) que el perfil acepta como avatar:
  * una URL cualquiera dejaría rastrear a quien abra el perfil o pintar contenido ajeno.
  */
-export function isOwnAvatarUrl(url: string, userId: string, supabaseUrl = process.env.SUPABASE_URL): boolean {
+export function isOwnAvatarUrl(
+  url: string,
+  userId: string,
+  supabaseUrl = process.env.SUPABASE_URL,
+): boolean {
   if (!supabaseUrl) return false;
   let parsed: URL;
   let base: URL;
@@ -65,7 +80,8 @@ export function isOwnAvatarUrl(url: string, userId: string, supabaseUrl = proces
   } catch {
     return false;
   }
-  if (parsed.protocol !== 'https:' || parsed.origin !== base.origin || parsed.search || parsed.hash) return false;
+  if (parsed.protocol !== 'https:' || parsed.origin !== base.origin || parsed.search || parsed.hash)
+    return false;
   const prefix = `/storage/v1/object/public/${STORAGE_BUCKET}/${userId}/avatar/`;
   if (!parsed.pathname.startsWith(prefix)) return false;
   return /^[0-9a-f-]{36}\.(jpg|png|webp|gif)$/.test(parsed.pathname.slice(prefix.length));

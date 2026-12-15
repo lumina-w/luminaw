@@ -10,11 +10,18 @@ describe('localizedMetadata', () => {
     expect(Object.keys(languages).sort()).toEqual(['en', 'es', 'x-default']);
     expect(languages.es).toMatch(/\/productos$/);
     expect(languages['x-default']).toBe(languages.es);
-    expect(m.openGraph).toMatchObject({ locale: 'en_US', alternateLocale: ['es_CO'], type: 'website' });
+    expect(m.openGraph).toMatchObject({
+      locale: 'en_US',
+      alternateLocale: ['es_CO'],
+      type: 'website',
+    });
   });
 
   it('un post con slug distinto por idioma enlaza cada versión con su ruta', () => {
-    const m = localizedMetadata('es', '/posts/bienvenida', { es: '/posts/bienvenida', en: '/posts/welcome' });
+    const m = localizedMetadata('es', '/posts/bienvenida', {
+      es: '/posts/bienvenida',
+      en: '/posts/welcome',
+    });
     const languages = m.alternates?.languages as Record<string, string>;
     expect(languages.es).toMatch(/\/articulos\/bienvenida$/);
     expect(languages.en).toMatch(/\/en\/posts\/welcome$/);

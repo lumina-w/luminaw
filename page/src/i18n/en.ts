@@ -203,6 +203,8 @@ export const en: Dictionary = {
         inverse: false,
         primary: true,
         ctaLabel: 'I want a free consultation',
+        ctaSecondaryLabel: '',
+        ctaSecondaryHref: '',
         ctaHref: '/contact',
         ctaExternal: false,
       },
@@ -413,6 +415,7 @@ export const en: Dictionary = {
   },
 
   terracore: {
+    opensNewTab: ' (opens in a new tab)',
     eyebrow: 'Own product',
     heading: 'Our products',
     lead: 'We build B2B SaaS to the same standards as custom development. We started with farming, but the roadmap does not stop there.',

@@ -20,21 +20,30 @@ const MAX_BYTES = 150 * 1024;
 const LANGS = ['es', 'en'];
 
 async function loadPlaywright() {
-  for (const spec of ['playwright-core', pathToFileURL('/opt/node-tools/node_modules/playwright-core/index.mjs').href]) {
+  for (const spec of [
+    'playwright-core',
+    pathToFileURL('/opt/node-tools/node_modules/playwright-core/index.mjs').href,
+  ]) {
     try {
       return await import(spec);
     } catch {
       // se prueba la siguiente ubicación
     }
   }
-  throw new Error('No se encontró playwright-core (npm i -D playwright-core, o PLAYWRIGHT en /opt/node-tools).');
+  throw new Error(
+    'No se encontró playwright-core (npm i -D playwright-core, o PLAYWRIGHT en /opt/node-tools).',
+  );
 }
 
 function findChrome() {
-  if (process.env.CHROME_PATH && existsSync(process.env.CHROME_PATH)) return process.env.CHROME_PATH;
+  if (process.env.CHROME_PATH && existsSync(process.env.CHROME_PATH))
+    return process.env.CHROME_PATH;
   const base = process.env.PLAYWRIGHT_BROWSERS_PATH || '/opt/pw-browsers';
   if (existsSync(base)) {
-    for (const dir of readdirSync(base).filter((d) => d.startsWith('chromium')).sort().reverse()) {
+    for (const dir of readdirSync(base)
+      .filter((d) => d.startsWith('chromium'))
+      .sort()
+      .reverse()) {
       for (const sub of ['chrome-linux/chrome', 'chrome-linux64/chrome']) {
         const candidate = path.join(base, dir, sub);
         if (existsSync(candidate)) return candidate;
@@ -69,13 +78,17 @@ async function main() {
   const specPath = process.argv[2];
   if (!specPath) throw new Error('Uso: node scripts/banners/generate.mjs <spec.json>');
   const spec = JSON.parse(readFileSync(specPath, 'utf8'));
-  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(spec.slug ?? '')) throw new Error('spec.slug debe ser un slug (el del original).');
+  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(spec.slug ?? ''))
+    throw new Error('spec.slug debe ser un slug (el del original).');
   for (const lang of LANGS) {
-    if (!spec[lang]?.chip || !spec[lang]?.title) throw new Error(`spec.${lang} necesita chip y title.`);
-    if (spec[lang].title.split(/\s+/).length > 6) throw new Error(`spec.${lang}.title: máximo 6 palabras.`);
+    if (!spec[lang]?.chip || !spec[lang]?.title)
+      throw new Error(`spec.${lang} necesita chip y title.`);
+    if (spec[lang].title.split(/\s+/).length > 6)
+      throw new Error(`spec.${lang}.title: máximo 6 palabras.`);
   }
   const svg = readFileSync(path.resolve(spec.art), 'utf8');
-  if (!svg.includes('viewBox="0 0 560 630"')) throw new Error('El arte debe ser un <svg viewBox="0 0 560 630">.');
+  if (!svg.includes('viewBox="0 0 560 630"'))
+    throw new Error('El arte debe ser un <svg viewBox="0 0 560 630">.');
 
   const font = readFileSync(path.join(HERE, 'inter.woff2')).toString('base64');
   const logo = readFileSync(path.join(ROOT, 'public', 'brand', 'logo-mark.png')).toString('base64');
@@ -87,7 +100,9 @@ async function main() {
   try {
     const tab = await browser.newPage({ viewport: { width: 1200, height: 630 } });
     for (const lang of LANGS) {
-      await tab.setContent(page({ svg, chip: spec[lang].chip, title: spec[lang].title, font, logo }));
+      await tab.setContent(
+        page({ svg, chip: spec[lang].chip, title: spec[lang].title, font, logo }),
+      );
       await tab.evaluate(() => document.fonts.ready);
       const png = await tab.screenshot({ type: 'png' });
       let quality = 84;

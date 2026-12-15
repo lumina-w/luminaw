@@ -35,7 +35,10 @@ export function latestDate(dates: Iterable<Date | null | undefined>): Date | und
 }
 
 /** ¿Se editó el contenido de forma visible después de publicarse? (más de un día de diferencia). */
-export function wasUpdated(published: Date | string | null | undefined, updated: Date | string): boolean {
+export function wasUpdated(
+  published: Date | string | null | undefined,
+  updated: Date | string,
+): boolean {
   if (!published) return false;
   return new Date(updated).getTime() - new Date(published).getTime() > 24 * 60 * 60 * 1000;
 }
@@ -268,7 +271,11 @@ export const AI_CRAWLERS = [
   'MistralAI-User',
 ] as const;
 
-export type RobotsRule = { userAgent: string | string[]; allow?: string | string[]; disallow?: string | string[] };
+export type RobotsRule = {
+  userAgent: string | string[];
+  allow?: string | string[];
+  disallow?: string | string[];
+};
 
 export function buildRobotsRules(disallow: string[]): RobotsRule[] {
   return [

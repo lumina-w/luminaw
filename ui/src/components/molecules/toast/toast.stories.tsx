@@ -3,7 +3,7 @@ import { Button } from '@/components/atoms/button/button';
 import { Toast, ToastRegion, useToasts } from '@/components/molecules/toast/toast';
 import { Modes } from '@/components/story-kit';
 
-const meta = { title: 'Molecules/Toast', component: Toast } satisfies Meta;
+const meta = { title: 'Molecules/Toast', tags: ['experimental'], component: Toast } satisfies Meta;
 export default meta;
 
 export const Default = {

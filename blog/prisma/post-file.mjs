@@ -52,7 +52,12 @@ function parseTags(raw) {
   const inner = raw.replace(/^\[(.*)\]$/, '$1');
   const tags = inner
     .split(',')
-    .map((t) => t.trim().replace(/^["']|["']$/g, '').replace(/^#/, ''))
+    .map((t) =>
+      t
+        .trim()
+        .replace(/^["']|["']$/g, '')
+        .replace(/^#/, ''),
+    )
     .filter(Boolean);
   return [...new Set(tags)];
 }
@@ -77,7 +82,9 @@ export function parsePostFile(source, filename, lang) {
   const slug = filename.replace(/\.md$/, '');
   if (!LANGS.includes(lang)) errors.push(`el idioma debe ser uno de: ${LANGS.join(', ')}`);
   if (!SLUG_RE.test(slug)) {
-    errors.push('el nombre del archivo debe ser un slug en minúsculas, números y guiones (mi-post.md)');
+    errors.push(
+      'el nombre del archivo debe ser un slug en minúsculas, números y guiones (mi-post.md)',
+    );
   }
 
   const parts = splitFrontmatter(source);
@@ -93,21 +100,28 @@ export function parsePostFile(source, filename, lang) {
   const translationOf = data.translationOf?.trim() || null;
   const replaces = data.replaces?.trim() || null;
 
-  if (title.length < 3 || title.length > LIMITS.title) errors.push(`title debe tener entre 3 y ${LIMITS.title} caracteres`);
+  if (title.length < 3 || title.length > LIMITS.title)
+    errors.push(`title debe tener entre 3 y ${LIMITS.title} caracteres`);
   if (description.length < 10 || description.length > LIMITS.description) {
     errors.push(`description debe tener entre 10 y ${LIMITS.description} caracteres`);
   }
-  if (!CATEGORY_IDS.includes(category)) errors.push(`category debe ser una de: ${CATEGORY_IDS.join(', ')}`);
+  if (!CATEGORY_IDS.includes(category))
+    errors.push(`category debe ser una de: ${CATEGORY_IDS.join(', ')}`);
   if (!date || Number.isNaN(date.getTime())) {
-    errors.push('date debe ser AAAA-MM-DD o una fecha ISO con hora y zona (2026-10-01T09:30:00-05:00)');
+    errors.push(
+      'date debe ser AAAA-MM-DD o una fecha ISO con hora y zona (2026-10-01T09:30:00-05:00)',
+    );
   }
   if (cover && (cover.length > LIMITS.cover || !/^(https:\/\/|\/(?!\/))/.test(cover))) {
     errors.push('cover debe ser una URL https o una ruta que empiece por /');
   }
   if (tags.length > LIMITS.tags) errors.push(`tags admite máximo ${LIMITS.tags}`);
-  if (tags.some((t) => t.length > LIMITS.tag)) errors.push(`cada tag admite máximo ${LIMITS.tag} caracteres`);
-  if (data.featured && !['true', 'false'].includes(data.featured)) errors.push('featured debe ser true o false');
-  if (translationOf && !SLUG_RE.test(translationOf)) errors.push('translationOf debe ser el slug del post original');
+  if (tags.some((t) => t.length > LIMITS.tag))
+    errors.push(`cada tag admite máximo ${LIMITS.tag} caracteres`);
+  if (data.featured && !['true', 'false'].includes(data.featured))
+    errors.push('featured debe ser true o false');
+  if (translationOf && !SLUG_RE.test(translationOf))
+    errors.push('translationOf debe ser el slug del post original');
   if (replaces && !SLUG_RE.test(replaces)) errors.push('replaces debe ser un slug');
   if (!body.trim()) errors.push('el post no tiene contenido');
   if (body.length > LIMITS.body) errors.push('el contenido es demasiado largo');
@@ -152,14 +166,19 @@ export function validatePostSet(posts) {
     if (post.translationOf) {
       const other = LANGS.find((l) => l !== post.lang);
       const original = byKey.get(`${other}/${post.translationOf}`);
-      if (!original) errors.push(`${where}: translationOf "${post.translationOf}" no existe en ${other}/`);
-      else if (original.translationOf) errors.push(`${where}: "${post.translationOf}" es a su vez una traducción`);
+      if (!original)
+        errors.push(`${where}: translationOf "${post.translationOf}" no existe en ${other}/`);
+      else if (original.translationOf)
+        errors.push(`${where}: "${post.translationOf}" es a su vez una traducción`);
       // El banner va en los dos idiomas: o los dos tienen portada o ninguno.
       if (original && Boolean(original.cover) !== Boolean(post.cover)) {
-        errors.push(`${where}: la portada debe existir en los dos idiomas (${other}/${post.translationOf} y ${post.lang}/${post.slug})`);
+        errors.push(
+          `${where}: la portada debe existir en los dos idiomas (${other}/${post.translationOf} y ${post.lang}/${post.slug})`,
+        );
       }
       const key = `${other}/${post.translationOf}→${post.lang}`;
-      if (translated.has(key)) errors.push(`${where}: el original ya tiene otra traducción en ${post.lang}/`);
+      if (translated.has(key))
+        errors.push(`${where}: el original ya tiene otra traducción en ${post.lang}/`);
       translated.add(key);
     }
   }
@@ -170,7 +189,10 @@ export function validatePostSet(posts) {
 export function localAssets(post) {
   const found = new Set();
   if (post.cover?.startsWith('/')) found.add(post.cover);
-  const patterns = [/!\[[^\]]*\]\(\s*(\/[^\s)]+)/g, /<(?:img|source|video)\b[^>]*?\ssrc=["'](\/[^"']+)["']/gi];
+  const patterns = [
+    /!\[[^\]]*\]\(\s*(\/[^\s)]+)/g,
+    /<(?:img|source|video)\b[^>]*?\ssrc=["'](\/[^"']+)["']/gi,
+  ];
   for (const re of patterns) {
     for (const m of post.body.matchAll(re)) found.add(m[1]);
   }
@@ -191,12 +213,18 @@ export function changesFor(existing, post, translationOfId = null) {
   for (const key of ['slug', 'title', 'description', 'body', 'category', 'cover']) {
     if (existing[key] !== post[key]) data[key] = post[key];
   }
-  if (existing.tags.length !== post.tags.length || existing.tags.some((t, i) => t !== post.tags[i])) {
+  if (
+    existing.tags.length !== post.tags.length ||
+    existing.tags.some((t, i) => t !== post.tags[i])
+  ) {
     data.tags = post.tags;
   }
-  if (post.featured !== undefined && existing.featured !== post.featured) data.featured = post.featured;
+  if (post.featured !== undefined && existing.featured !== post.featured)
+    data.featured = post.featured;
   if (existing.status !== 'published') data.status = 'published';
-  if (existing.publishedAt?.getTime() !== post.publishedAt.getTime()) data.publishedAt = post.publishedAt;
-  if ((existing.translationOfId ?? null) !== translationOfId) data.translationOfId = translationOfId;
+  if (existing.publishedAt?.getTime() !== post.publishedAt.getTime())
+    data.publishedAt = post.publishedAt;
+  if ((existing.translationOfId ?? null) !== translationOfId)
+    data.translationOfId = translationOfId;
   return Object.keys(data).length > 0 ? data : null;
 }

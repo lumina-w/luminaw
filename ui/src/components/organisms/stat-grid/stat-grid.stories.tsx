@@ -19,6 +19,7 @@ const items = [
 
 const meta = {
   title: 'Organisms/StatGrid',
+  tags: ['experimental'],
   component: StatGrid,
   args: { items },
 } satisfies Meta<typeof StatGrid>;

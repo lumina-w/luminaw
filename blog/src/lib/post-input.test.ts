@@ -19,7 +19,12 @@ describe('parsePostInput', () => {
   it('normalizes a valid post', () => {
     const { data, error } = parsePostInput({ ...valid, body: 'a\r\nb' });
     expect(error).toBeUndefined();
-    expect(data).toMatchObject({ title: 'Un buen título', category: 'ia', cover: null, body: 'a\nb' });
+    expect(data).toMatchObject({
+      title: 'Un buen título',
+      category: 'ia',
+      cover: null,
+      body: 'a\nb',
+    });
     // sin "#", sin vacíos, sin repetidos exactos
     expect(data?.tags).toEqual(['IA', 'Pruebas', 'ia']);
   });
@@ -41,17 +46,25 @@ describe('parsePostInput', () => {
   });
 
   it('uses the Spanish messages by default and the given ones otherwise', () => {
-    expect(parsePostInput({ ...valid, title: 'ab' }).error).toBe(messages.es.editor.errors.titleShort);
+    expect(parsePostInput({ ...valid, title: 'ab' }).error).toBe(
+      messages.es.editor.errors.titleShort,
+    );
     const en = messages.en.editor.errors;
-    expect(parsePostInput({ ...valid, title: 'ab' }, 'en', en).error).toBe('The title is too short.');
+    expect(parsePostInput({ ...valid, title: 'ab' }, 'en', en).error).toBe(
+      'The title is too short.',
+    );
     expect(parsePostInput({ ...valid, title: 'a'.repeat(161) }, 'en', en).error).toBe(
       'The title is over 160 characters.',
     );
     expect(parsePostInput({ ...valid, description: 'a'.repeat(301) }, 'en', en).error).toBe(
       'The description is over 300 characters.',
     );
-    expect(parsePostInput({ ...valid, category: 'saas' }, 'en', en).error).toBe('Choose a category.');
-    expect(parsePostInput({ ...valid, cover: 'http://x.test/a.png' }, 'en', en).error).toBe(en.coverInvalid);
+    expect(parsePostInput({ ...valid, category: 'saas' }, 'en', en).error).toBe(
+      'Choose a category.',
+    );
+    expect(parsePostInput({ ...valid, cover: 'http://x.test/a.png' }, 'en', en).error).toBe(
+      en.coverInvalid,
+    );
   });
 
   it('takes the language from the payload, then from the fallback', () => {
@@ -61,9 +74,13 @@ describe('parsePostInput', () => {
   });
 
   it('validates and keeps the cover of the other version', () => {
-    expect(parsePostInput({ ...valid, coverTranslated: 'https://x.test/en.png' }).data?.coverTranslated).toBe('https://x.test/en.png');
+    expect(
+      parsePostInput({ ...valid, coverTranslated: 'https://x.test/en.png' }).data?.coverTranslated,
+    ).toBe('https://x.test/en.png');
     expect(parsePostInput(valid).data?.coverTranslated).toBeNull();
-    expect(parsePostInput({ ...valid, coverTranslated: 'http://x.test/en.png' }).error).toBeTruthy();
+    expect(
+      parsePostInput({ ...valid, coverTranslated: 'http://x.test/en.png' }).error,
+    ).toBeTruthy();
   });
 
   it('requires both covers when the cover has text, except in drafts', () => {
@@ -72,16 +89,26 @@ describe('parsePostInput', () => {
     const withText = { ...valid, cover: 'https://x.test/es.png', coverHasText: true };
     expect(parsePostInput(withText, 'es', es, 'submit').error).toBe(es.coverNeedsBoth);
     expect(parsePostInput(withText, 'en', en, 'publish').error).toBe(en.coverNeedsBoth);
-    expect(parsePostInput({ ...withText, coverTranslated: 'https://x.test/en.png' }, 'es', es, 'submit').data).toMatchObject({
+    expect(
+      parsePostInput({ ...withText, coverTranslated: 'https://x.test/en.png' }, 'es', es, 'submit')
+        .data,
+    ).toMatchObject({
       coverHasText: true,
     });
     expect(parsePostInput(withText, 'es', es, 'draft').data?.coverHasText).toBe(true);
-    expect(parsePostInput({ ...valid, cover: 'https://x.test/es.png' }, 'es', es, 'submit').data?.coverHasText).toBe(false);
+    expect(
+      parsePostInput({ ...valid, cover: 'https://x.test/es.png' }, 'es', es, 'submit').data
+        ?.coverHasText,
+    ).toBe(false);
   });
 
   it('accepts https and root-relative covers', () => {
-    expect(parsePostInput({ ...valid, cover: 'https://x.test/a.png' }).data?.cover).toBe('https://x.test/a.png');
-    expect(parsePostInput({ ...valid, cover: '/images/a.webp' }).data?.cover).toBe('/images/a.webp');
+    expect(parsePostInput({ ...valid, cover: 'https://x.test/a.png' }).data?.cover).toBe(
+      'https://x.test/a.png',
+    );
+    expect(parsePostInput({ ...valid, cover: '/images/a.webp' }).data?.cover).toBe(
+      '/images/a.webp',
+    );
   });
 
   it('caps the number of tags', () => {

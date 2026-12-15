@@ -80,6 +80,7 @@ export function disableGa(id: string) {
   for (const cookie of document.cookie.split('; ')) {
     const name = cookie.split('=')[0];
     if (!name.startsWith('_ga')) continue;
-    for (const domain of domains) document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; domain=${domain}`;
+    for (const domain of domains)
+      document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; domain=${domain}`;
   }
 }

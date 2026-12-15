@@ -7,6 +7,7 @@ import { Modes } from '@/components/story-kit';
 
 const meta = {
   title: 'Molecules/Money',
+  tags: ['experimental'],
   component: Money,
   args: { amount: 1250000, currency: 'COP', locale: 'es-CO' },
 } satisfies Meta<typeof Money>;

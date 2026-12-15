@@ -87,13 +87,13 @@ idioma BCP 47 del canal (`es-CO` o `en`). Cache-Control:
 Se pintan con el componente `JsonLd`, que escapa `<`. Los generadores puros están
 en `src/lib/seo.ts`.
 
-| Página | Tipos |
-|---|---|
-| Todas (layout) | `Organization` y `WebSite` (con `SearchAction`) |
-| Home | `Blog` |
-| Post | `BlogPosting` (con `workTranslation` o `translationOfWork` si hay otra versión) y `BreadcrumbList` |
-| Categoría | `CollectionPage` y `BreadcrumbList` |
-| Perfil | `ProfilePage` con `Person` y `BreadcrumbList` |
+| Página         | Tipos                                                                                              |
+| -------------- | -------------------------------------------------------------------------------------------------- |
+| Todas (layout) | `Organization` y `WebSite` (con `SearchAction`)                                                    |
+| Home           | `Blog`                                                                                             |
+| Post           | `BlogPosting` (con `workTranslation` o `translationOfWork` si hay otra versión) y `BreadcrumbList` |
+| Categoría      | `CollectionPage` y `BreadcrumbList`                                                                |
+| Perfil         | `ProfilePage` con `Person` y `BreadcrumbList`                                                      |
 
 Solo URLs `https` absolutas entran como `image` o `sameAs`.
 

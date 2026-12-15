@@ -4,7 +4,11 @@ import { Modes } from '@/components/story-kit';
 import { Button } from '@/components/atoms/button/button';
 import { Dialog } from '@/components/molecules/dialog/dialog';
 
-const meta = { title: 'Molecules/Dialog', component: Dialog } satisfies Meta;
+const meta = {
+  title: 'Molecules/Dialog',
+  tags: ['experimental'],
+  component: Dialog,
+} satisfies Meta;
 export default meta;
 type Story = StoryObj;
 function Example() {

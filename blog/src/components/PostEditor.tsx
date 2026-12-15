@@ -100,7 +100,12 @@ export function PostEditor({ post, isAdmin }: Props) {
     }).catch(() => null);
     setPending(false);
 
-    const data = (await res?.json().catch(() => null)) as { id?: string; slug?: string; lang?: Locale; error?: string } | null;
+    const data = (await res?.json().catch(() => null)) as {
+      id?: string;
+      slug?: string;
+      lang?: Locale;
+      error?: string;
+    } | null;
     if (!res?.ok || !data?.id) {
       setError(data?.error ?? ed.actions.saveFailed);
       return;
@@ -179,7 +184,9 @@ export function PostEditor({ post, isAdmin }: Props) {
           maxLength={300}
           required
         />
-        <span className="field__hint">{fmt(ed.fields.descriptionHint, { n: description.length })}</span>
+        <span className="field__hint">
+          {fmt(ed.fields.descriptionHint, { n: description.length })}
+        </span>
       </div>
       <div className="form-grid form-grid--2">
         <div className="field">
@@ -237,7 +244,11 @@ export function PostEditor({ post, isAdmin }: Props) {
         </div>
         <span className="field__hint">{ed.fields.coverHint}</span>
         <label style={{ display: 'flex', gap: '8px', alignItems: 'center', marginTop: '10px' }}>
-          <input type="checkbox" checked={coverHasText} onChange={(e) => setCoverHasText(e.target.checked)} />
+          <input
+            type="checkbox"
+            checked={coverHasText}
+            onChange={(e) => setCoverHasText(e.target.checked)}
+          />
           {ed.fields.coverHasText}
         </label>
         <span className="field__hint">{ed.fields.coverHasTextHint}</span>
@@ -245,7 +256,9 @@ export function PostEditor({ post, isAdmin }: Props) {
       {coverHasText && (
         <div className="field">
           <label className="field__label" htmlFor="coverTranslated">
-            {fmt(ed.fields.coverTranslated, { language: ed.fields.languageNames[lang === 'es' ? 'en' : 'es'] })}
+            {fmt(ed.fields.coverTranslated, {
+              language: ed.fields.languageNames[lang === 'es' ? 'en' : 'es'],
+            })}
           </label>
           <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
             <input
@@ -266,7 +279,11 @@ export function PostEditor({ post, isAdmin }: Props) {
               onError={setError}
             />
             {coverTranslated && (
-              <button type="button" className="comment__action" onClick={() => setCoverTranslated('')}>
+              <button
+                type="button"
+                className="comment__action"
+                onClick={() => setCoverTranslated('')}
+              >
                 {ed.fields.coverRemove}
               </button>
             )}
@@ -286,7 +303,11 @@ export function PostEditor({ post, isAdmin }: Props) {
               onError={setError}
               className="chip"
             />
-            <button type="button" className={`chip ${tab === 'write' ? 'active' : ''}`} onClick={() => setTab('write')}>
+            <button
+              type="button"
+              className={`chip ${tab === 'write' ? 'active' : ''}`}
+              onClick={() => setTab('write')}
+            >
               {ed.fields.write}
             </button>
             <button
@@ -320,15 +341,30 @@ export function PostEditor({ post, isAdmin }: Props) {
       </div>
 
       <div className="form-actions">
-        <button type="button" className="btn-secondary" disabled={pending} onClick={() => save('draft')}>
+        <button
+          type="button"
+          className="btn-secondary"
+          disabled={pending}
+          onClick={() => save('draft')}
+        >
           {ed.actions.saveDraft}
         </button>
         {isAdmin ? (
-          <button type="button" className="btn-primary" disabled={pending} onClick={() => save('publish')}>
+          <button
+            type="button"
+            className="btn-primary"
+            disabled={pending}
+            onClick={() => save('publish')}
+          >
             {ed.actions.publish}
           </button>
         ) : (
-          <button type="button" className="btn-primary" disabled={pending} onClick={() => save('submit')}>
+          <button
+            type="button"
+            className="btn-primary"
+            disabled={pending}
+            onClick={() => save('submit')}
+          >
             {ed.actions.submit}
           </button>
         )}

@@ -39,10 +39,26 @@ export function ArticleActions({ postId, likes, title, url }: Props) {
   const encodedTitle = encodeURIComponent(title);
   const encodedUrl = encodeURIComponent(url);
   const shareLinks = [
-    { label: 'WhatsApp', Icon: IconWhatsapp, href: `https://wa.me/?text=${encodedTitle}%20${encodedUrl}` },
-    { label: 'Facebook', Icon: IconFacebook, href: `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}` },
-    { label: 'X', Icon: IconXLogo, href: `https://x.com/intent/post?text=${encodedTitle}&url=${encodedUrl}` },
-    { label: 'LinkedIn', Icon: IconLinkedin, href: `https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}` },
+    {
+      label: 'WhatsApp',
+      Icon: IconWhatsapp,
+      href: `https://wa.me/?text=${encodedTitle}%20${encodedUrl}`,
+    },
+    {
+      label: 'Facebook',
+      Icon: IconFacebook,
+      href: `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`,
+    },
+    {
+      label: 'X',
+      Icon: IconXLogo,
+      href: `https://x.com/intent/post?text=${encodedTitle}&url=${encodedUrl}`,
+    },
+    {
+      label: 'LinkedIn',
+      Icon: IconLinkedin,
+      href: `https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`,
+    },
   ];
 
   async function shareInstagram() {
@@ -90,9 +106,21 @@ export function ArticleActions({ postId, likes, title, url }: Props) {
           <IconShare size={14} />
         </button>
         {share.open && (
-          <div className="article__share-menu" id="article-share-menu" role="menu" aria-label={t.shareMenu}>
+          <div
+            className="article__share-menu"
+            id="article-share-menu"
+            role="menu"
+            aria-label={t.shareMenu}
+          >
             {shareLinks.map(({ label, Icon, href }) => (
-              <a key={label} href={href} target="_blank" rel="noopener noreferrer" role="menuitem" onClick={() => share.close()}>
+              <a
+                key={label}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                role="menuitem"
+                onClick={() => share.close()}
+              >
                 <Icon size={15} /> {label}
                 <span className="sr-only"> ({newTab})</span>
               </a>

@@ -3,7 +3,8 @@ import type { products as es } from '@/i18n/messages/es/products';
 export const products: typeof es = {
   meta: {
     title: 'Products',
-    description: 'TerraCore and OKroot, the two Lúmina W products: what they do, who they are for and where to learn more.',
+    description:
+      'TerraCore and OKroot, the two Lúmina W products: what they do, who they are for and where to learn more.',
   },
   kicker: 'Products',
   heading: 'What we build at',
@@ -31,7 +32,12 @@ export const products: typeof es = {
         'Animal health',
         'Basic cost control',
       ],
-      chips: ['Works offline · automatic sync', 'Multi-user and multi-role', 'In Spanish, built for the field', 'Active alerts'],
+      chips: [
+        'Works offline · automatic sync',
+        'Multi-user and multi-role',
+        'In Spanish, built for the field',
+        'Active alerts',
+      ],
       cta: 'Explore TerraCore',
     },
     okroot: {

@@ -33,7 +33,9 @@ function parseListId(value: string | undefined): number | null {
  * `BREVO_NEWSLETTER_LIST_ID_EN` (inglés). null si ese idioma no tiene lista.
  */
 export function newsletterListIdFor(locale: Locale, env: Env = process.env): number | null {
-  return parseListId(locale === 'es' ? env.BREVO_NEWSLETTER_LIST_ID : env.BREVO_NEWSLETTER_LIST_ID_EN);
+  return parseListId(
+    locale === 'es' ? env.BREVO_NEWSLETTER_LIST_ID : env.BREVO_NEWSLETTER_LIST_ID_EN,
+  );
 }
 
 /** Solo URLs https de imagen: cualquier otra cosa no entra al correo. */
@@ -71,11 +73,17 @@ export function buildNewsletterHtml(post: NewsletterPost, note?: string | null):
 }
 
 /** Asunto y nombre interno de la campaña en Brevo. */
-export function newsletterNames(title: string, locale: Locale = 'es'): { subject: string; campaignName: string } {
+export function newsletterNames(
+  title: string,
+  locale: Locale = 'es',
+): { subject: string; campaignName: string } {
   const clean = title.trim();
   return {
     subject: clean.slice(0, 150),
-    campaignName: fmt(messages[locale].emails.newsletter.campaignName, { title: clean }).slice(0, 150),
+    campaignName: fmt(messages[locale].emails.newsletter.campaignName, { title: clean }).slice(
+      0,
+      150,
+    ),
   };
 }
 

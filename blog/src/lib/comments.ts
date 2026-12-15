@@ -17,7 +17,12 @@ export function localeOf(value: string | null | undefined): Locale {
  * recibe lee la versión de su idioma (otro título y otro slug). Solo cuentan las
  * versiones publicadas; sin la de su idioma se cae al post dado.
  */
-export async function localizedPost(post: { id: string; translationOfId: string | null; slug: string; title: string }) {
+export async function localizedPost(post: {
+  id: string;
+  translationOfId: string | null;
+  slug: string;
+  title: string;
+}) {
   const originalId = interactionId(post);
   const versions = await db.post.findMany({
     where: { status: 'published', OR: [{ id: originalId }, { translationOfId: originalId }] },
@@ -41,7 +46,9 @@ export async function notifyCommentPublished(commentId: string) {
     where: { id: commentId },
     include: {
       author: { select: { id: true, name: true } },
-      post: { select: { id: true, translationOfId: true, slug: true, title: true, authorId: true } },
+      post: {
+        select: { id: true, translationOfId: true, slug: true, title: true, authorId: true },
+      },
       parent: { select: { authorId: true } },
     },
   });
@@ -63,7 +70,10 @@ export async function notifyCommentPublished(commentId: string) {
   });
 
   if (recipientId !== comment.author.id) {
-    const recipient = await db.user.findUnique({ where: { id: recipientId }, select: { email: true, locale: true } });
+    const recipient = await db.user.findUnique({
+      where: { id: recipientId },
+      select: { email: true, locale: true },
+    });
     if (recipient) {
       const locale = localeOf(recipient.locale);
       await sendReplyNotification({

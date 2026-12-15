@@ -23,7 +23,10 @@ export async function POST(request: NextRequest, { params }: Params) {
   const { userId } = await params;
   if (userId === user.id) return jsonError(t.post.errors.cannotFollowSelf, 400);
 
-  const target = await db.user.findUnique({ where: { id: userId }, select: { id: true, email: true, locale: true } });
+  const target = await db.user.findUnique({
+    where: { id: userId },
+    select: { id: true, email: true, locale: true },
+  });
   if (!target) return jsonError(t.post.errors.userNotFound, 404);
 
   const existing = await db.follow.findUnique({

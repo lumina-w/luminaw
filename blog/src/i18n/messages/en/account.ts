@@ -11,7 +11,8 @@ export const account: typeof es = {
     publicProfile: 'View my public profile ↗',
   },
   welcome: 'Your account is ready. Check your username and complete your profile.',
-  submitted: 'Your post is in review. You get a notification when the admin approves it or sends it back.',
+  submitted:
+    'Your post is in review. You get a notification when the admin approves it or sends it back.',
   status: {
     draft: 'Draft',
     pending: 'In review',
@@ -83,7 +84,8 @@ export const account: typeof es = {
   actions: {
     sessionExpired: 'Your session expired. Sign in again.',
     nameRequired: 'Enter your name.',
-    usernameInvalid: 'The username must be 3 to 20 characters: lowercase letters, numbers and hyphens.',
+    usernameInvalid:
+      'The username must be 3 to 20 characters: lowercase letters, numbers and hyphens.',
     usernameTaken: 'That username is already taken.',
     avatarNotOwn: 'The photo must be an image you upload from here.',
     linksInvalid: 'Links must be full http(s) URLs.',

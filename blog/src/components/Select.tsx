@@ -25,7 +25,10 @@ export function Select({ id, name, options, value, defaultValue, onChange, disab
   const baseId = id ?? autoId;
   const [inner, setInner] = useState(defaultValue ?? options[0]?.value ?? '');
   const current = value ?? inner;
-  const selectedIndex = Math.max(0, options.findIndex((o) => o.value === current));
+  const selectedIndex = Math.max(
+    0,
+    options.findIndex((o) => o.value === current),
+  );
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(selectedIndex);
   const rootRef = useRef<HTMLDivElement>(null);
@@ -117,11 +120,28 @@ export function Select({ id, name, options, value, defaultValue, onChange, disab
         onKeyDown={onKeyDown}
       >
         <span className="select__value">{options[selectedIndex]?.label}</span>
-        <svg className="select__chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <svg
+          className="select__chevron"
+          width="14"
+          height="14"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
           <path d="m6 9 6 6 6-6" />
         </svg>
       </button>
-      <ul id={`${baseId}-list`} ref={listRef} role="listbox" className="select__menu" hidden={!open}>
+      <ul
+        id={`${baseId}-list`}
+        ref={listRef}
+        role="listbox"
+        className="select__menu"
+        hidden={!open}
+      >
         {options.map((o, i) => (
           <li
             key={o.value}

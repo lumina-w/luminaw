@@ -1,7 +1,8 @@
 export const products = {
   meta: {
     title: 'Productos',
-    description: 'TerraCore y OKroot, los dos productos de Lúmina W: qué hacen, para quién son y dónde conocerlos.',
+    description:
+      'TerraCore y OKroot, los dos productos de Lúmina W: qué hacen, para quién son y dónde conocerlos.',
   },
   kicker: 'Productos',
   heading: 'Lo que construimos en',
@@ -28,7 +29,12 @@ export const products = {
         'Salud animal',
         'Control básico de costos',
       ],
-      chips: ['Funciona offline · sync automático', 'Multi-usuario y multi-rol', 'En español, para el campo', 'Alertas activas'],
+      chips: [
+        'Funciona offline · sync automático',
+        'Multi-usuario y multi-rol',
+        'En español, para el campo',
+        'Alertas activas',
+      ],
       cta: 'Conocer TerraCore',
     },
     okroot: {

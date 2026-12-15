@@ -12,8 +12,9 @@
     "test:watch": "vitest",
     "postinstall": "prisma generate",
     "typecheck": "tsc --noEmit",
-    "format:check": "echo 'blog format:check: not applicable (prettier is not a dependency yet)'",
-    "clean": "rm -rf .next coverage"
+    "format:check": "prettier --check .",
+    "clean": "rm -rf .next coverage",
+    "format": "prettier --write ."
   },
   "dependencies": {
     "@getbrevo/brevo": "^6.0.3",
@@ -41,6 +42,7 @@
     "@types/react-dom": "^19.0.0",
     "eslint": "^9.17.0",
     "eslint-config-next": "^15.1.0",
+    "prettier": "^3.8.2",
     "prisma": "^6.3.0",
     "tailwindcss": "^4.0.0",
     "typescript": "^5.7.0",

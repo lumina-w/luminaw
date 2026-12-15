@@ -44,7 +44,11 @@ async function readPosts() {
       throw error;
     }
     for (const file of files) {
-      const { post, errors } = parsePostFile(await readFile(path.join(POSTS_DIR, lang, file), 'utf8'), file, lang);
+      const { post, errors } = parsePostFile(
+        await readFile(path.join(POSTS_DIR, lang, file), 'utf8'),
+        file,
+        lang,
+      );
       if (errors) problems.push(...errors.map((e) => `${lang}/${file}: ${e}`));
       else posts.push(post);
     }
@@ -83,7 +87,10 @@ async function main() {
     const author = await findOrCreateAdmin(db, adminEmail);
 
     // Los originales primero: una traducción necesita el id de su original.
-    const ordered = [...posts.filter((p) => !p.translationOf), ...posts.filter((p) => p.translationOf)];
+    const ordered = [
+      ...posts.filter((p) => !p.translationOf),
+      ...posts.filter((p) => p.translationOf),
+    ];
     const created = [];
     const updated = [];
     let unchanged = 0;
@@ -96,13 +103,20 @@ async function main() {
           where: { lang_slug: { lang: otherLang, slug: post.translationOf } },
           select: { id: true },
         });
-        if (!original) throw new Error(`${post.lang}/${post.slug}: no se encontró el original ${otherLang}/${post.translationOf}`);
+        if (!original)
+          throw new Error(
+            `${post.lang}/${post.slug}: no se encontró el original ${otherLang}/${post.translationOf}`,
+          );
         translationOfId = original.id;
       }
 
-      let existing = await db.post.findUnique({ where: { lang_slug: { lang: post.lang, slug: post.slug } } });
+      let existing = await db.post.findUnique({
+        where: { lang_slug: { lang: post.lang, slug: post.slug } },
+      });
       if (!existing && post.replaces) {
-        existing = await db.post.findUnique({ where: { lang_slug: { lang: post.lang, slug: post.replaces } } });
+        existing = await db.post.findUnique({
+          where: { lang_slug: { lang: post.lang, slug: post.replaces } },
+        });
       }
 
       const label = `${post.lang}/${post.slug}`;

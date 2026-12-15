@@ -24,7 +24,9 @@ export function isAdminEmail(email: string | null | undefined): boolean {
 
 /** Username único a partir del nombre o del correo, para cuentas creadas por OAuth. */
 export async function uniqueUsername(seed: string): Promise<string> {
-  const base = (normalizeUsername(seed).replace(/^-+|-+$/g, '') || 'lector').slice(0, 16).padEnd(3, '0');
+  const base = (normalizeUsername(seed).replace(/^-+|-+$/g, '') || 'lector')
+    .slice(0, 16)
+    .padEnd(3, '0');
   let candidate = base;
   for (let i = 2; await db.user.findUnique({ where: { username: candidate } }); i++) {
     candidate = `${base}-${i}`.slice(0, 20);
@@ -120,7 +122,12 @@ if (process.env.LINKEDIN_CLIENT_ID && process.env.LINKEDIN_CLIENT_SECRET) {
       authorization: { params: { scope: 'openid profile email' } },
       idToken: true,
       profile(profile) {
-        return { id: profile.sub, name: profile.name, email: profile.email, image: profile.picture };
+        return {
+          id: profile.sub,
+          name: profile.name,
+          email: profile.email,
+          image: profile.picture,
+        };
       },
       allowDangerousEmailAccountLinking: true,
     }) as unknown as OAuthConfig<Record<string, unknown>>,
@@ -130,7 +137,10 @@ if (process.env.LINKEDIN_CLIENT_ID && process.env.LINKEDIN_CLIENT_SECRET) {
 /** Proveedores OAuth configurados, para pintar solo sus botones. */
 export const enabledOAuthProviders = oauthProviders.map((p) => ({ id: p.id, name: p.name }));
 
-async function githubEmailIsVerified(accessToken: string | undefined, email: string): Promise<boolean> {
+async function githubEmailIsVerified(
+  accessToken: string | undefined,
+  email: string,
+): Promise<boolean> {
   if (!accessToken) return false;
   const res = await fetch('https://api.github.com/user/emails', {
     headers: { Authorization: `Bearer ${accessToken}`, Accept: 'application/vnd.github+json' },
@@ -181,7 +191,9 @@ export const authOptions: NextAuthOptions = {
         // El bloqueo por cuenta (abajo) frena a quien insiste con un correo; este
         // frena a quien prueba muchas cuentas desde la misma conexión.
         const ipBlocked = await checkRateLimits(
-          rulesFor('login', LIMITS.login, { ip: clientIp((req?.headers ?? {}) as Record<string, string>) }),
+          rulesFor('login', LIMITS.login, {
+            ip: clientIp((req?.headers ?? {}) as Record<string, string>),
+          }),
         );
         if (ipBlocked) throw new Error('RATE_LIMITED');
 
@@ -199,7 +211,10 @@ export const authOptions: NextAuthOptions = {
         if (user.suspendedAt) throw new Error('SUSPENDED');
 
         if (user.failedLoginCount > 0 || user.lockedUntil) {
-          await db.user.update({ where: { id: user.id }, data: { failedLoginCount: 0, lockedUntil: null } });
+          await db.user.update({
+            where: { id: user.id },
+            data: { failedLoginCount: 0, lockedUntil: null },
+          });
         }
         return { id: user.id, email: user.email, name: user.name, image: user.avatar };
       },
@@ -216,7 +231,8 @@ export const authOptions: NextAuthOptions = {
         return notSuspendedRedirect(email);
       }
       // Google y LinkedIn (OIDC) informan la verificación en el perfil.
-      const verified = (profile as { email_verified?: boolean | string } | undefined)?.email_verified;
+      const verified = (profile as { email_verified?: boolean | string } | undefined)
+        ?.email_verified;
       if (verified !== true && verified !== 'true') return false;
       return notSuspendedRedirect(email);
     },
@@ -226,7 +242,14 @@ export const authOptions: NextAuthOptions = {
         const dbUser = id
           ? await db.user.findUnique({
               where: { id },
-              select: { id: true, email: true, name: true, username: true, avatar: true, sessionVersion: true },
+              select: {
+                id: true,
+                email: true,
+                name: true,
+                username: true,
+                avatar: true,
+                sessionVersion: true,
+              },
             })
           : null;
         if (dbUser) {
@@ -259,11 +282,19 @@ export const authOptions: NextAuthOptions = {
       // Si alguien registró este correo con contraseña pero nunca lo
       // verificó, la dueña real que entra por OAuth recupera la cuenta: se
       // verifica el correo y se descarta esa contraseña.
-      const current = await db.user.findUnique({ where: { id: user.id }, select: { emailVerified: true } });
+      const current = await db.user.findUnique({
+        where: { id: user.id },
+        select: { emailVerified: true },
+      });
       if (current && !current.emailVerified) {
         await db.user.update({
           where: { id: user.id },
-          data: { emailVerified: new Date(), passwordHash: null, failedLoginCount: 0, lockedUntil: null },
+          data: {
+            emailVerified: new Date(),
+            passwordHash: null,
+            failedLoginCount: 0,
+            lockedUntil: null,
+          },
         });
       }
     },
@@ -272,7 +303,10 @@ export const authOptions: NextAuthOptions = {
       // GitHub sí entrega el usuario; LinkedIn (OIDC) no entrega la URL del perfil.
       const github = account.provider === 'github' ? githubProfileUrl(profile) : null;
       if (github) {
-        const current = await db.user.findUnique({ where: { id: user.id }, select: { links: true } });
+        const current = await db.user.findUnique({
+          where: { id: user.id },
+          select: { links: true },
+        });
         const links = withLinkIfEmpty(current?.links, 'github', github);
         if (links) await db.user.update({ where: { id: user.id }, data: { links } });
       }

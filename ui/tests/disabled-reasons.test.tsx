@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import {
@@ -107,10 +107,9 @@ describe('disabled controls with a reason', () => {
     expect(screen.getByRole('slider', { name: 'Volume' })).toHaveAccessibleDescription(
       'Muted by the system',
     );
-    expect(screen.getByRole('textbox', { name: 'Company' }).closest('.w-tooltip')).toHaveClass(
-      'w-tooltip--block',
-    );
-    expect(screen.getByText('Set by your account')).toHaveAttribute('role', 'tooltip');
+    expect(
+      screen.getByRole('textbox', { name: 'Company' }).closest('.w-disabled-trigger'),
+    ).toHaveClass('w-disabled-trigger--block');
   });
 
   it('describes the input inside labelled controls', () => {
@@ -202,7 +201,6 @@ describe('disabled controls with a reason', () => {
     );
     const billing = screen.getByRole('tab', { name: 'Billing' });
     expect(billing).toHaveAccessibleDescription('Owners only');
-    expect(billing.closest('.w-tooltip')).toHaveClass('w-tooltip--fixed');
     await userEvent.click(screen.getByRole('button', { name: 'Actions' }));
     expect(screen.getByRole('menuitem', { name: 'Share' })).toHaveAccessibleDescription(
       'Publish first',
@@ -225,17 +223,15 @@ describe('Tooltip', () => {
     expect(screen.getByRole('button', { name: 'Go' })).toHaveAccessibleDescription('Own Extra');
   });
 
-  it('places a fixed bubble from the trigger rectangle', () => {
-    render(
-      <Tooltip content="Hint" strategy="fixed">
+  it('renders an open bubble in a portal on the side asked', () => {
+    const { container } = render(
+      <Tooltip content="Hint" defaultOpen placement="bottom">
         <button type="button">Go</button>
       </Tooltip>,
     );
-    const wrapper = screen.getByRole('button', { name: 'Go' }).parentElement!;
-    wrapper.getBoundingClientRect = () =>
-      ({ left: 10, width: 40, top: 100, bottom: 130 }) as DOMRect;
-    fireEvent.pointerEnter(wrapper);
-    expect(wrapper.style.getPropertyValue('--_tooltip-x')).toBe('30px');
-    expect(wrapper.style.getPropertyValue('--_tooltip-y')).toBe('100px');
+    const bubble = document.querySelector('.w-tooltip__bubble');
+    expect(bubble).toHaveTextContent('Hint');
+    expect(bubble).toHaveAttribute('data-side', 'bottom');
+    expect(container.contains(bubble)).toBe(false);
   });
 });

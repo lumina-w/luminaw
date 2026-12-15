@@ -114,6 +114,7 @@ jobs:
           docker run --rm -e APP_ENV=local \
             -v "$GITHUB_WORKSPACE/api:/workspace" -w /workspace \
             --entrypoint bash "os-back-dev:${{ github.sha }}" -euo pipefail -c '
+            ruff check .
             python manage.py check
             python manage.py makemigrations --check --dry-run
             python manage.py test -v 2
@@ -145,8 +146,20 @@ jobs:
             PYTHON_VERSION=${{ env.PYTHON_VERSION }}
             NODE_VERSION=${{ env.NODE_VERSION }}
           target: runtime
+          load: true
           push: false
+          tags: luminaw-api:ci-${{ github.sha }}
           cache-from: type=gha,scope=cd-api
+      - name: Scan the image with Trivy
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          image-ref: luminaw-api:ci-${{ github.sha }}
+          scanners: vuln
+          severity: CRITICAL,HIGH
+          ignore-unfixed: true
+          exit-code: "1"
+          format: table
+          trivyignores: .trivyignore
 
   deploy:
     name: deploy
@@ -186,24 +199,75 @@ jobs:
           file: web/Dockerfile
           build-args: NODE_VERSION=${{ env.NODE_VERSION }}
           target: runtime
+          load: true
           push: false
+          tags: luminaw-web:ci-${{ github.sha }}
           cache-from: type=gha,scope=cd-web
+      - name: Scan the image with Trivy
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          image-ref: luminaw-web:ci-${{ github.sha }}
+          scanners: vuln
+          severity: CRITICAL,HIGH
+          ignore-unfixed: true
+          exit-code: "1"
+          format: table
+          trivyignores: .trivyignore
 
   ui:
     name: ui
     needs: changes
     if: needs.changes.outputs.ui == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+      - uses: docker/setup-buildx-action@v3
+      - run: echo "NODE_VERSION=$(cat .nvmrc)" >> "$GITHUB_ENV"
+      # Every gate runs in the `dev` stage of ui/Dockerfile (design system
+      # standard, section 8): the same Chromium and fonts as a workstation, so
+      # the visual baselines compare pixel for pixel.
+      - name: Build the dev image
+        uses: docker/build-push-action@v6
         with:
-          node-version-file: .nvmrc
-          cache: pnpm
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm exec turbo run lint format:check typecheck test build storybook:build --filter=@luminaw/ui
+          context: .
+          file: ui/Dockerfile
+          build-args: NODE_VERSION=${{ env.NODE_VERSION }}
+          target: dev
+          load: true
+          push: false
+          tags: luminaw-ui:ci-${{ github.sha }}
+          cache-from: type=gha,scope=ci-ui
+          cache-to: type=gha,scope=ci-ui,mode=max
+      - name: Lint, format, types, coverage and build
+        run: |
+          docker run --name ui-gates --env CI=true "luminaw-ui:ci-${GITHUB_SHA}" sh -c '
+            pnpm run lint && pnpm run format:check && pnpm run typecheck &&
+            pnpm run test:coverage && pnpm run build && pnpm run storybook:build &&
+            pnpm pack --dry-run'
+          docker commit ui-gates "luminaw-ui:built-${GITHUB_SHA}" > /dev/null
+      # Against the Storybook the step above built: axe and interactions,
+      # every story as a test, and every story against its baseline.
+      - name: Accessibility and interactions
+        run: docker run --rm --env CI=true "luminaw-ui:built-${GITHUB_SHA}" pnpm run test:a11y
+      - name: Stories as tests
+        run: docker run --rm --env CI=true "luminaw-ui:built-${GITHUB_SHA}" pnpm run test:stories
+      - name: Visual regression
+        run: |
+          mkdir -p ui-visual
+          docker run --env CI=true --name ui-visual "luminaw-ui:built-${GITHUB_SHA}" pnpm run test:visual
+      - name: Keep the image diffs of a failed visual run
+        if: failure()
+        run: |
+          docker cp ui-visual:/app/ui/test-results ui-visual/test-results || true
+          docker cp ui-visual:/app/ui/playwright-report ui-visual/playwright-report || true
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: ui-visual-diffs
+          path: ui-visual
+          if-no-files-found: ignore
+          retention-days: 7
 
   page:
     name: page

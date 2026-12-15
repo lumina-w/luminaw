@@ -201,6 +201,8 @@ export const es = {
         inverse: false,
         primary: true,
         ctaLabel: 'Quiero una asesoría sin costo',
+        ctaSecondaryLabel: '',
+        ctaSecondaryHref: '',
         ctaHref: '/contacto',
         ctaExternal: false,
       },
@@ -411,6 +413,7 @@ export const es = {
   },
 
   terracore: {
+    opensNewTab: ' (abre en una pestaña nueva)',
     eyebrow: 'Producto propio',
     heading: 'Nuestros productos',
     lead: 'Construimos SaaS B2B con los mismos estándares del desarrollo a medida. Empezamos por el campo, pero el roadmap no se detiene ahí.',
@@ -719,4 +722,14 @@ export const es = {
   },
 } as const;
 
-export type Dictionary = typeof es;
+// `es` is `as const` so every key is checked, but the other language only has
+// to match its shape, not its Spanish literals.
+type Widen<T> = T extends string
+  ? string
+  : T extends readonly (infer U)[]
+    ? readonly Widen<U>[]
+    : T extends object
+      ? { readonly [K in keyof T]: Widen<T[K]> }
+      : T;
+
+export type Dictionary = Widen<typeof es>;

@@ -57,13 +57,13 @@ function Field({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div>
       <dt>
-        <Text as="span" variant="caption" tone="secondary">
-          {label}
+        <Text asChild variant="caption" tone="secondary">
+          <span>{label}</span>
         </Text>
       </dt>
       <dd>
-        <Text as="span" variant="body-sm">
-          {children}
+        <Text asChild variant="body-sm">
+          <span>{children}</span>
         </Text>
       </dd>
     </div>

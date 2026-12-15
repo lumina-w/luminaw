@@ -11,7 +11,6 @@ from procrastinate.contrib.django import app as procrastinate_app
 from django_otp.plugins.otp_totp.models import TOTPDevice
 
 from governance.models import Agent, AgentToken, Approval, ChangeRecord, Invitation, Membership, SignInSession
-from integrations.client import ProducerError
 from integrations.models import ProductSource
 
 from os_ui.models import AuditEvent, Client, CommercialRelationship, Lead, Opportunity, ProcessGuide, Product, PublishState, Service, ToolLink

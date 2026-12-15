@@ -34,7 +34,9 @@ function countAll(nodes: CommentNode[]): number {
 function insert(nodes: CommentNode[], comment: CommentNode): CommentNode[] {
   if (!comment.parentId) return [...nodes, comment];
   return nodes.map((n) =>
-    n.id === comment.parentId ? { ...n, replies: [...n.replies, comment] } : { ...n, replies: insert(n.replies, comment) },
+    n.id === comment.parentId
+      ? { ...n, replies: [...n.replies, comment] }
+      : { ...n, replies: insert(n.replies, comment) },
   );
 }
 
@@ -143,7 +145,12 @@ export function Comments({ postId, initial }: Props) {
   const renderComment = (c: CommentNode, depth: number) => (
     <div key={c.id}>
       <div className="comment">
-        <Avatar name={c.author.name} initials={c.author.initials} avatar={c.author.avatar} size="lg" />
+        <Avatar
+          name={c.author.name}
+          initials={c.author.initials}
+          avatar={c.author.avatar}
+          size="lg"
+        />
         <div className="comment__body">
           <div className="comment__head">
             <Link href={`/profile/${c.author.username}`} className="comment__name plain">
@@ -195,9 +202,7 @@ export function Comments({ postId, initial }: Props) {
       <div className="container container--narrow">
         <div className="comments__head">
           <h2>{t.title}</h2>
-          <span className="comments__count">
-            {pluralize(t.count, total)}
-          </span>
+          <span className="comments__count">{pluralize(t.count, total)}</span>
         </div>
         {viewer.loggedIn ? (
           <CommentForm postId={postId} onCreated={(c) => setComments((cs) => insert(cs, c))} />
@@ -205,10 +210,16 @@ export function Comments({ postId, initial }: Props) {
           <div className="comments__login">
             <p>{t.loginPrompt}</p>
             <div className="comments__login-actions">
-              <Link className="btn-secondary btn-sm" href={`/auth/signin?callbackUrl=${encodeURIComponent(pathname)}`}>
+              <Link
+                className="btn-secondary btn-sm"
+                href={`/auth/signin?callbackUrl=${encodeURIComponent(pathname)}`}
+              >
                 {t.signIn}
               </Link>
-              <Link className="btn-primary btn-sm" href={`/auth/register?callbackUrl=${encodeURIComponent(pathname)}`}>
+              <Link
+                className="btn-primary btn-sm"
+                href={`/auth/register?callbackUrl=${encodeURIComponent(pathname)}`}
+              >
                 {t.register}
               </Link>
             </div>

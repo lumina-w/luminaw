@@ -9,6 +9,7 @@ import { DashboardPage } from '@/components/templates/dashboard-page/dashboard-p
 
 const meta = {
   title: 'Templates/DashboardPage',
+  tags: ['experimental'],
   component: DashboardPage,
   parameters: { layout: 'fullscreen' },
 } satisfies Meta<typeof DashboardPage>;

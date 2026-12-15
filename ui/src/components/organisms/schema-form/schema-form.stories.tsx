@@ -10,6 +10,7 @@ import { Modes } from '@/components/story-kit';
 
 const meta = {
   title: 'Organisms/SchemaForm',
+  tags: ['experimental'],
   component: SchemaForm,
   args: { fields: [], values: {}, onChange: () => {}, onSubmit: () => {}, submitLabel: 'Guardar' },
 } satisfies Meta<typeof SchemaForm>;
