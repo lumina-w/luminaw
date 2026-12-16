@@ -73,7 +73,7 @@ export function Nav({ user, unread }: { user: NavUser | null; unread: number }) 
               rel="noopener noreferrer"
               aria-label={tn.brandAria}
             >
-              <Image src="/brand/logo-mark.png" alt="" width={41} height={26} loading="eager" />
+              <Image src="/logo-256.webp" alt="" width={41} height={23} loading="eager" />
               <span className="nav__wordmark">{tn.brandName}</span>
             </a>
             <span className="nav__sep" />

@@ -23,7 +23,8 @@ const altURL = alternatePath(Astro.url.pathname, loc);
   <div class="nav__inner container">
     <a class="nav__brand" href={lp('/')} aria-label={t.brandAria}>
       <img
-        src={`${BASE}brand/logo.webp`}
+        src={`${BASE}logo-128.webp`}
+        srcset={`${BASE}logo-256.webp 2x, ${BASE}logo-512.webp 4x`}
         alt=""
         width="26"
         height="26"
