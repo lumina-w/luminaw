@@ -1,47 +1,38 @@
 import { Meta } from '@storybook/addon-docs/blocks';
-import { BrandAssets } from '@/foundations/blocks';
+import { BrandMarks } from '@/foundations/blocks';
 
 <Meta title="Foundations/Brand" />
 
 # Brand
 
-Each brand with its own mark publishes the same set of files, as package subpaths
-(`@luminaw/ui/brands/<brand>/<file>`), all generated from one master per brand. The library is
-the only source: apps copy or import these files and never keep their own, redraw or recolour a
-mark.
+## Overview
+
+Each brand has one mark, drawn once in its master (`src/brands/<brand>/source/mark.*`). This page
+holds the decisions about the mark itself: which brand uses it, the space it needs and the
+backgrounds it may sit on. The files a product copies into its build (favicons, app icons, the
+social card, logo rasters) are generated from the master and listed in
+[Guides/Brand files](?path=/docs/guides-brand-files--docs).
+
+<BrandMarks />
 
 ## When to use which
 
-- `wavival` is the mark of wavival.dev.
 - `lumina-w` is the mark of the Lúmina W page, Blog W and Lúmina W OS.
+- `wavival` is the mark of wavival.dev.
 - In an interface, show the mark through the `Logo` molecule, which pairs it with the name.
-- Keep clear space around the mark of at least half its height.
+- Keep clear space around the mark of at least half its height (the dashed box above).
+- Never show the mark smaller than 16 px on its longest side, the size of the smallest favicon.
 
 ## Tokens
 
 The brand has no tokens of its own: its colours are the roles of Colors and its type is the
-typefaces of Typography. The background of the opaque files (iOS icon, maskable icons, social
-card) is the palette token in `src/brands/<brand>/brand.json` (`slate-900` for `lumina-w`,
-`slate-950` for `wavival`).
-
-The master is `src/brands/<brand>/source/mark.*`, the largest raster of the mark until a vector
-`mark.svg` replaces it. `pnpm run brand:build` trims its margin and writes every file below into
-`src/brands/<brand>/generated/`; never edit those by hand. A unit test runs `brand:check` and fails
-when a file no longer matches its master.
-
-- Icons with purpose `any` and favicons: the mark fills 90% of the side, on transparency.
-- `apple-touch-icon.png`: 75% of the side, on the brand background (iOS paints transparency black).
-- Maskable icons: the mark's diagonal is 72% of the side, inside the 80% safe circle.
-- `logo-*`: the mark alone, its longest side at 128, 256 or 512 px.
-- `og-image.png`: 1200 x 630, the mark within 600 x 315 at the centre.
-
-<BrandAssets />
+typefaces of Typography. The background a brand's opaque files are drawn on is the palette token
+in `src/brands/<brand>/brand.json` (`slate-900` for `lumina-w`, `slate-950` for `wavival`).
 
 ## Modes and preferences
 
-The marks are raster files (the `logo-*` files and the app icons) with one version for every mode:
-dark mode, forced colours and reduced motion do not change them. That is why a mark only goes
-on a background where it keeps its contrast (below).
+The mark has one version for every mode: dark mode, forced colours and reduced motion do not
+change it. That is why it only goes on a background where it keeps its contrast (below).
 
 ## Accessibility
 
@@ -53,15 +44,14 @@ on a background where it keeps its contrast (below).
 ## In code
 
 - `import { Logo } from '@luminaw/ui'` for the mark with its name.
-- `@luminaw/ui/brands/<brand>/<file>` for a file in a page head, an email or a social card; an app
-  that serves them from its own root copies the brand's folder into `public/` when it builds.
-- `logo-128.webp` with `srcset` of `logo-256.webp 2x` and `logo-512.webp 4x` for a mark in a page.
+- The files to link from a page head, a manifest or a social card, and their sizes, are in
+  [Guides/Brand files](?path=/docs/guides-brand-files--docs).
 
 ## Do and don't
 
 | Do                                        | Don't                                     |
 | ----------------------------------------- | ----------------------------------------- |
-| Link the published file                   | Redraw, recolour or stretch a mark        |
-| Use `Logo` so the name travels with it    | Show the mark alone without `alt`         |
 | Leave half its height of clear space      | Crowd the mark against text or an edge    |
 | Put it on the canvas or surface of a mode | Put it on a photo where it loses contrast |
+| Use `Logo` so the name travels with it    | Show the mark alone without `alt`         |
+| Use the files the library publishes       | Redraw, recolour or stretch a mark        |

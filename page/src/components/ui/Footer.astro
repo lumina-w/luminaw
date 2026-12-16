@@ -16,7 +16,14 @@ const lp = (p: string) => localizePath(p, loc);
     <div class="footer__grid">
       <div class="footer__brand">
         <a class="footer__mark" href={lp('/#hero')} aria-label={t.brandAria}>
-          <img src={LOGO} srcset={LOGO_SRCSET} alt="" width="28" height="28" decoding="async" />
+          <img
+            src={LOGO}
+            srcset={LOGO_SRCSET}
+            alt=""
+            width="28"
+            height="28"
+            decoding="async"
+          />
           <span>Lúmina W</span>
         </a>
         <p class="footer__legalname">{t.legalName}</p>

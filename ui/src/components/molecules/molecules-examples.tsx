@@ -2,6 +2,9 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import type { ReactNode } from 'react';
 import luminaWIcon from '@/brands/lumina-w/generated/icon-192.png';
 import wavivalIcon from '@/brands/wavival/generated/icon-192.png';
+// Figures show a picture, so they use the generated files drawn on the brand background with a margin.
+import luminaWSocial from '@/brands/lumina-w/generated/og-image.png';
+import wavivalTile from '@/brands/wavival/generated/apple-touch-icon.png';
 import { Modes, Usage } from '@/components/story-kit';
 import { CodeBlock } from '@/components/molecules/code-block/code-block';
 import { Figure } from '@/components/molecules/figure/figure';
@@ -87,10 +90,10 @@ export const Figures: Story = {
         use="Image with an optional caption; blue bar for portraits and featured shots."
       >
         <div className="w-40">
-          <Figure accentBar alt="Brand mark" caption="Fig. 01" ratio="4/5" src={wavivalIcon} />
+          <Figure accentBar alt="Brand mark" caption="Fig. 01" ratio="4/5" src={wavivalTile} />
         </div>
         <div className="w-56">
-          <Figure alt="Brand mark" caption="Social card ratio" ratio="og" src={luminaWIcon} />
+          <Figure alt="Brand mark" caption="Social card ratio" ratio="og" src={luminaWSocial} />
         </div>
       </Usage>
     </Modes>

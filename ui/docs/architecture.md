@@ -25,7 +25,8 @@ browser globals.
 | ------------- | --------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Tokens        | `src/tokens/`                     | `tokens.tokens.json` (DTCG 2025.10), the single source of every token; `catalog.ts` reads it for Storybook and tests                                        |
 | Styles        | `src/styles/`                     | Generated `tokens.css`, `typography.css` and `theme.css` (Tailwind v4 theme, with its hand-written part in `theme.base.css`); `components.css`, `fonts.css` |
-| Foundations   | `src/foundations/`                | Written Storybook pages (MDX) for colours, type, spacing, shape, elevation, motion, icons and brand, rendered from the token source                         |
+| Foundations   | `src/foundations/`                | Written Storybook pages (MDX) for colours, type, spacing, shape, elevation, motion, icons and the brand marks, rendered from the token source               |
+| Guides        | `src/guides/`                     | Written Storybook pages (MDX) on wiring the library into a product: the brand files with their `<head>` and manifest snippets                               |
 | Icons         | `src/icons/`, `src/assets/icons/` | Icon component and the data generated from the SVG files                                                                                                    |
 | Components    | `src/components/`                 | Atoms, molecules, organisms and templates with their stories                                                                                                |
 | Brand files   | `src/brands/`                     | Logos, favicons and PWA icons generated from one master per brand, shipped as files                                                                         |

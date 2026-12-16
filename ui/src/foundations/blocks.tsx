@@ -253,6 +253,32 @@ const brandBoxes: Partial<Record<BrandFile, { height: number; width: number }>> 
   'og-image.png': { height: 101, width: 192 },
 };
 
+// Each brand's master, the one file every published file is generated from.
+const brandMasters = import.meta.glob<string>('@/brands/*/source/mark.*', {
+  eager: true,
+  import: 'default',
+});
+const masterOf = (brand: string) =>
+  Object.entries(brandMasters).find(([path]) => path.includes(`/brands/${brand}/source/`))?.[1];
+
+/** Each mark from its master, with the clear space of half its height drawn around it. */
+export function BrandMarks() {
+  return (
+    <Block>
+      <ul className="flex flex-wrap items-end gap-10">
+        {brands.map((brand) => (
+          <li className="flex flex-col items-center gap-2 text-caption" key={brand}>
+            <span className="border border-dashed border-border p-6">
+              <img alt={brand} className="block h-12 w-auto" src={masterOf(brand)} />
+            </span>
+            <span className="font-mono text-fg">{brand}</span>
+          </li>
+        ))}
+      </ul>
+    </Block>
+  );
+}
+
 /** The files each brand publishes, generated from its master and served by Storybook. */
 export function BrandAssets() {
   return (

@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Text } from '@/components/atoms/text/text';
 import { Figure } from '@/components/molecules/figure/figure';
 import { Modes } from '@/components/story-kit';
-import logo from '@/brands/wavival/generated/logo-256.webp';
+import logo from '@/brands/wavival/source/mark.webp';
 import { CaseStudy } from '@/components/organisms/case-study/case-study';
 
 const meta = {
