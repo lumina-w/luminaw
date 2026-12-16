@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Logo } from '@/components/molecules/logo/logo';
-import luminaIcon from '@/assets/brands/lumina-w/icon-192.png';
+import luminaIcon from '@/brands/lumina-w/generated/icon-192.png';
 import { Sidebar, type SidebarProps } from '@/components/organisms/sidebar/sidebar';
 
 const meta = {

@@ -3,9 +3,9 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "vercel-build": "if [ \"$VERCEL_ENV\" = production ]; then prisma migrate deploy && node prisma/import-posts.mjs; fi && next build",
+    "dev": "luminaw-brand lumina-w public && next dev",
+    "build": "luminaw-brand lumina-w public && next build",
+    "vercel-build": "luminaw-brand lumina-w public && if [ \"$VERCEL_ENV\" = production ]; then prisma migrate deploy && node prisma/import-posts.mjs; fi && next build",
     "start": "next start",
     "lint": "eslint .",
     "test": "vitest run",
@@ -35,6 +35,7 @@
     "swagger-ui-dist": "^5.36.0"
   },
   "devDependencies": {
+    "@luminaw/ui": "workspace:^3.10.0",
     "@eslint/eslintrc": "^3.3.7",
     "@tailwindcss/postcss": "^4.0.0",
     "@types/node": "^22.10.0",

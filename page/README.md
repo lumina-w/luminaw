@@ -116,7 +116,7 @@ src/
                              element resets, every component's BEM CSS
 
 supabase/leads.sql              former shared public.leads DDL (identical in the 3 landings; unused here)
-public/                         brand/, icons/, images/, videos/,
+public/                         brand/, icons/, images/, videos/ (brand files at the root are copied from @luminaw/ui),
                                 robots.txt, llms.txt
 ```
 
@@ -266,7 +266,7 @@ Copyright © 2026 Lúmina W S.A.S · Valentina Ramírez.
 ![Banner principal](public/brand/og-image.png)
 
 <h3 align="left">
-  <img src="public/brand/logo-w-sm.png" width="48px" valign="middle">
+  <img src="/ui/src/brands/lumina-w/generated/logo-128.webp" width="48px" valign="middle">
   Valentina Ramírez • @wavival
 </h3>
 
