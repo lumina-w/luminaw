@@ -3,8 +3,8 @@
   "type": "module",
   "version": "0.0.1",
   "scripts": {
-    "dev": "astro dev",
-    "build": "astro build",
+    "dev": "luminaw-brand lumina-w public && astro dev",
+    "build": "luminaw-brand lumina-w public && astro build",
     "preview": "astro preview",
     "astro": "astro",
     "format": "prettier --write .",
@@ -27,6 +27,7 @@
     "tailwindcss": "^4.2.2"
   },
   "devDependencies": {
+    "@luminaw/ui": "workspace:^3.10.0",
     "@astrojs/check": "^0.9.4",
     "eslint": "^10.2.0",
     "eslint-plugin-astro": "^3.2.3",
