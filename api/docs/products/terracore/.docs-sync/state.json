@@ -2,7 +2,7 @@
   "sources": {
     "terracore-back": {
       "branch": "dev",
-      "sha": "e7567006ab19e7a1c27ad63165050cc3e569ddf7"
+      "sha": "01f78826f298dff0441ea7fd88687fdd53ec9cbd"
     },
     "terracore-front": {
       "branch": "dev",
