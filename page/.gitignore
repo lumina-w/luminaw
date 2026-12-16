@@ -5,6 +5,13 @@ dist/
 .astro/
 .output/
 
+# Brand files copied from @luminaw/ui by luminaw-brand before dev and build
+/public/apple-touch-icon.png
+/public/favicon*
+/public/icon-*.png
+/public/logo-*
+/public/og-image.png
+
 # ============================================================
 # Hosting (Vercel)
 # ============================================================

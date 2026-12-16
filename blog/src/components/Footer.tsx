@@ -20,7 +20,7 @@ export async function Footer({ authors }: { authors: AuthorSummary[] }) {
         <div className="footer__grid">
           <div className="footer__brand">
             <Link className="footer__mark" href="/">
-              <Image src="/brand/logo-mark.png" alt="" width={41} height={26} />
+              <Image src="/logo-256.webp" alt="" width={41} height={23} />
               <span>{tf.brand}</span>
             </Link>
             <p className="footer__copy">{tf.copy}</p>

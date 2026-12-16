@@ -1,3 +1,4 @@
+import { readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import type { StorybookConfig } from '@storybook/react-vite';
 
@@ -8,7 +9,11 @@ const config: StorybookConfig = {
     '../src/**/*.mdx', // allow-parent-path: Storybook globs are relative to its config folder
     '../src/**/*.stories.@(ts|tsx)', // allow-parent-path: same
   ],
-  staticDirs: [{ from: join(process.cwd(), 'src/assets/brands'), to: '/brands' }],
+  // Each brand's generated files, at the paths the package publishes: /brands/<brand>/<file>.
+  staticDirs: readdirSync(join(process.cwd(), 'src/brands')).map((brand) => ({
+    from: join(process.cwd(), 'src/brands', brand, 'generated'),
+    to: `/brands/${brand}`,
+  })),
   addons: [
     '@storybook/addon-docs',
     '@storybook/addon-a11y',

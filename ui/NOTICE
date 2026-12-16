@@ -7,7 +7,7 @@ except for the brand assets listed below.
 Brand assets, all rights reserved
 ---------------------------------
 The names, logos, icons and other brand marks of Lúmina W and wavival,
-including every file under src/assets/brands/ and dist/brands/, are
+including every file under src/brands/ and dist/brands/, are
 trademarks and copyrighted works of Lúmina W. They are not licensed under the
 Apache License: no right to use, copy, modify or distribute them is granted,
 and section 6 of the Apache License applies. Using this library in a product

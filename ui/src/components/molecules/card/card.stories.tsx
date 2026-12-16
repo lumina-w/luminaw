@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 import { Modes } from '@/components/story-kit';
 import { Card, ProductCard, ArticleCard, ProjectCard } from '@/components/molecules/card/card';
-import logo from '@/assets/brands/wavival/logo.webp';
+import logo from '@/brands/wavival/source/mark.webp';
 
 const meta = { title: 'Molecules/Card', tags: ['experimental'], component: Card } satisfies Meta<
   typeof Card
