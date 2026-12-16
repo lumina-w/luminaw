@@ -1,30 +1,26 @@
-# Reporte del sync (2026-12-15, incremental)
+# Reporte del sync de docs (incremental, 2026-12-15)
 
 ## Docs actualizados
-- `dev-agent` (2026-12-15): `agents` `v6.0.0` a `v6.1.2` (secret `AGENTS_APP_PRIVATE_KEY` y variable `AGENTS_APP_CLIENT_ID`, input `docs_path`, review de Claude sobre PRs de las Apps de agentes).
-- `git-flow` (2026-12-15): sección "Estado al 2026-12-15" con las versiones de `engineering-standards` (`v1.15.8` y `v3.1.5`) y los releases de `agents`.
-- `secrets-organizacion` (2026-12-15): fila nueva para `AGENTS_APP_PRIVATE_KEY` y `AGENTS_APP_CLIENT_ID`.
+- `status`: renombrado a `status-2026-12-15.md`; sección nueva con los cambios de terracore-back y okroot-back.
+- `git-flow`: nota sobre el renombre de terracore-back y los hooks `engineering-standards` v4.0.1; pie con los SHA nuevos.
 
 ## Sin cambios
-`context`, `status`, `product`, `design`, `commercial`: los cambios del periodo son bumps de `engineering-standards`, dependencias y roadmaps de cada repo; nada que los contradiga. No revisé en detalle el diff de terracore-back ni okroot-back (más de 2000 archivos, solo se leyeron los commits y los archivos de CI).
+`context`, `product`, `design`, `dev-agent`, `commercial`: los cambios del rango no los afectan.
 
 ## Desincronizaciones
 | Doc | Qué decía | Qué dice el repo | Acción |
 |---|---|---|---|
-| git-flow | Callers en `v1.15.4`/`v1.15.5` | `v1.15.8` (6 repos) y `v3.1.5` (terracore-back, okroot-back) | Actualizado |
-| dev-agent | Versión vigente `v5.0.5` | `agents` publicó hasta `v6.1.2`; los callers siguen en `@v5` | Documentado `v6`, sin cambiar la vigente |
+| status | Pestaña Alertas y `?expired=true` contaban animales con salida | `5fca9f29` los excluye en vencidas y por vencer | Marcado parcialmente resuelto; Alertas y Panel: no verificado |
 
-## Inconsistencias en los repos (solo reporte)
-- Los `claude.yml` de los 8 repos siguen en `agents@v5` aunque `v6.0.0` exige el secret y la variable de la App `luminaw-agents`.
-- Los `claude.yml` aún usan `docs_repo` (`*-docs`); `agents` ya ofrece `docs_path` para monorepos de producto.
-- okroot-back añadió "serve the product catalog and internal api for lumina os" (`07e0f7a5`); no se verificó contra `product` por estar fuera del alcance incremental.
+## Inconsistencias en los repos
+- terracore-back es ahora el monorepo `lumina-w/terracore`, pero el config del sync sigue listando terracore-front y terracore-page como fuentes separadas (el commit dice que están archivados).
+- El commit de hooks dice que los workflows compartidos siguen en `v3.1.1`; `git-flow` anota `v3.1.5` para terracore-back. No verificado cuál es el actual.
 
-## Dudas para la usuaria
-- ¿Ya existen `AGENTS_APP_PRIVATE_KEY` y `AGENTS_APP_CLIENT_ID` en la organización? No verificado.
-- ¿Cuándo se migran los callers a `agents@v6`?
+## Dudas
+- Actualizar `docs-sync.config.yml` (fuera de mi alcance) para el nuevo nombre y los repos archivados?
 
 ## Generado por script
 
 - Modo: incremental
-- Docs asignados a Claude: context, status, product, design, git-flow, secrets-organizacion, dev-agent, commercial
-- Docs generados por script: api/docs/lumina-w/changelog-2026-12-15.md, api/docs/lumina-w/checkpoint-2026-12-15.md
+- Docs asignados a Claude: context, status, product, design, git-flow, dev-agent, commercial
+- Docs generados por script: api/docs/lumina-w/changelog-2026-12-15.md
