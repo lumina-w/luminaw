@@ -193,7 +193,7 @@ export default async function PostPage({ params }: { params: Params }) {
               },
               blogUrl: absoluteUrl('/', locale),
               publisherName: SITE.brand,
-              logoUrl: `${SITE_URL}/brand/logo.webp`,
+              logoUrl: `${SITE_URL}/logo-512.png`,
               translation: otherPath
                 ? {
                     url: absoluteUrl(otherPath, otherLang),

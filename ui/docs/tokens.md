@@ -206,16 +206,23 @@ in the shared scale; they sit within 4px of `display-xl` or `heading-lg` and map
 
 ## Assets
 
-One set per brand with its own mark, published as files:
+One set per brand with its own mark, published as files. `pnpm run brand:build`
+(`scripts/generate-brands.mjs`, sharp) writes every file into `src/brands/<brand>/generated/` from
+the brand's master in `src/brands/<brand>/source/` (a vector `mark.svg` replaces the raster once one
+exists), on the palette token `src/brands/<brand>/brand.json` names as its background. The files
+are committed, so apps copy them without image tooling, and a unit test runs `brand:check`, which
+fails when a committed file no longer matches its master.
 
-| Brand      | Logo                                                                    | Used by                            |
-| ---------- | ----------------------------------------------------------------------- | ---------------------------------- |
-| `wavival`  | circuit W (`brands/wavival/logo.webp`, from wavival.dev)                | wavival.dev                        |
-| `lumina-w` | origami W (`brands/lumina-w/logo.webp`, from `branding/logos/logo.png`) | Lúmina W page, Blog W, Lúmina W OS |
+| Brand      | Master                                                    | Background  | Used by                            |
+| ---------- | --------------------------------------------------------- | ----------- | ---------------------------------- |
+| `lumina-w` | origami W (`source/mark.png`, the Blog W `logo-mark.png`) | `slate-900` | Lúmina W page, Blog W, Lúmina W OS |
+| `wavival`  | circuit W (`source/mark.webp`, from wavival.dev)          | `slate-950` | wavival.dev                        |
 
-Each set has `logo.webp`, `favicon.ico` (16/32/48), `apple-touch-icon.png`, `icon-192.png`,
-`icon-512.png` and `icon-maskable-512.png`. The Lúmina W icons were generated from the logo
-because the existing `logo.ico` was not square (256x162).
+Each set has `apple-touch-icon.png` (180, opaque), `favicon-16x16.png`, `favicon-32x32.png`,
+`favicon.ico` (16/32/48), `icon-192.png` and `icon-512.png` (manifest purpose `any`),
+`icon-maskable-192.png` and `icon-maskable-512.png` (purpose `maskable`, mark inside the 80% safe
+zone), `logo-128.webp`, `logo-256.webp` and `logo-512.webp` (longest side 128, 256 and 512),
+`logo-512.png` and `og-image.png` (1200x630). The names match the TerraCore library.
 
 Icons: 61 Phosphor glyphs in `icons/`, covering every icon used by the four products. See
 [icons.md](/docs/icons.md) for the catalog and the mapping from each product.

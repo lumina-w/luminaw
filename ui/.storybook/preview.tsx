@@ -17,6 +17,7 @@ const preview: Preview = {
       storySort: {
         method: 'alphabetical',
         order: [
+          'Guides',
           'Foundations',
           ['*', ['Default', '*']],
           'Atoms',
