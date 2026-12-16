@@ -3,7 +3,7 @@ import { Figure } from '@/components/molecules/figure/figure';
 import { ShareActions } from '@/components/molecules/share-actions/share-actions';
 import { Modes } from '@/components/story-kit';
 import { ArticleHeader } from '@/components/organisms/article-header/article-header';
-import logo from '@/assets/brands/wavival/logo.webp';
+import logo from '@/brands/wavival/generated/logo-256.webp';
 
 const meta = {
   title: 'Organisms/ArticleHeader',

@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import type { ReactNode } from 'react';
-import luminaWIcon from '@/assets/brands/lumina-w/icon-192.png';
-import wavivalIcon from '@/assets/brands/wavival/icon-192.png';
+import luminaWIcon from '@/brands/lumina-w/generated/icon-192.png';
+import wavivalIcon from '@/brands/wavival/generated/icon-192.png';
 import { Modes, Usage } from '@/components/story-kit';
 import { CodeBlock } from '@/components/molecules/code-block/code-block';
 import { Figure } from '@/components/molecules/figure/figure';

@@ -3,7 +3,8 @@ import Icon from '@/components/ui/Icon.astro';
 import { useTranslations, localizePath } from '@/i18n/utils';
 
 const BASE = import.meta.env.BASE_URL;
-const LOGO = `${BASE}brand/logo.webp`;
+const LOGO = `${BASE}logo-128.webp`;
+const LOGO_SRCSET = `${BASE}logo-256.webp 2x, ${BASE}logo-512.webp 4x`;
 const year = new Date().getFullYear();
 const loc = Astro.currentLocale;
 const t = useTranslations(loc).footer;
@@ -15,7 +16,7 @@ const lp = (p: string) => localizePath(p, loc);
     <div class="footer__grid">
       <div class="footer__brand">
         <a class="footer__mark" href={lp('/#hero')} aria-label={t.brandAria}>
-          <img src={LOGO} alt="" width="28" height="28" decoding="async" />
+          <img src={LOGO} srcset={LOGO_SRCSET} alt="" width="28" height="28" decoding="async" />
           <span>Lúmina W</span>
         </a>
         <p class="footer__legalname">{t.legalName}</p>

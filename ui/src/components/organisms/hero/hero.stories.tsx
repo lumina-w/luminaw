@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Button } from '@/components/atoms/button/button';
 import { Figure } from '@/components/molecules/figure/figure';
 import { Modes } from '@/components/story-kit';
-import logo from '@/assets/brands/wavival/logo.webp';
+import logo from '@/brands/wavival/generated/logo-256.webp';
 import { Stat } from '@/components/molecules/stat/stat';
 import { Hero } from '@/components/organisms/hero/hero';
 

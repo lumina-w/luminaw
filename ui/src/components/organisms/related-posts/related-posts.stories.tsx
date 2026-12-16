@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Modes } from '@/components/story-kit';
 import { RelatedPosts } from '@/components/organisms/related-posts/related-posts';
-import logo from '@/assets/brands/wavival/logo.webp';
+import logo from '@/brands/wavival/generated/logo-256.webp';
 
 const meta = {
   title: 'Organisms/RelatedPosts',

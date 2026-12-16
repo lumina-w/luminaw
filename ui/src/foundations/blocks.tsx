@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactNode } from 'react';
 import { Icon, iconNames } from '@/components/atoms/icon/icon';
-import { brandFiles, brands } from '@/brands';
+import { type BrandFile, brandFiles, brands } from '@/brands';
 import {
   colorCatalog,
   groupDescription,
@@ -246,9 +246,14 @@ export function IconCatalog() {
   );
 }
 
-const brandWidths: Record<string, number> = { 'logo.webp': 160, 'favicon.ico': 48 };
+const brandBoxes: Partial<Record<BrandFile, { height: number; width: number }>> = {
+  'favicon-16x16.png': { height: 32, width: 32 },
+  'favicon-32x32.png': { height: 32, width: 32 },
+  'favicon.ico': { height: 48, width: 48 },
+  'og-image.png': { height: 101, width: 192 },
+};
 
-/** The files each brand publishes, served by Storybook from the package's own folder. */
+/** The files each brand publishes, generated from its master and served by Storybook. */
 export function BrandAssets() {
   return (
     <Block>
@@ -263,7 +268,7 @@ export function BrandAssets() {
                     alt={`${brand} ${file}`}
                     className="object-contain"
                     src={`brands/${brand}/${file}`}
-                    style={{ width: brandWidths[file] ?? 96, height: brandWidths[file] ?? 96 }}
+                    style={brandBoxes[file] ?? { height: 96, width: 96 }}
                   />
                   <span className="font-mono text-fg">{file}</span>
                   <span className="text-center text-fg-muted">{brandFileUsage[file]}</span>

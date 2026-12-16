@@ -2,8 +2,10 @@ import { act, fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
-import { existsSync, readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { execFileSync } from 'node:child_process';
+import { mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join, resolve } from 'node:path';
 import {
   Avatar,
   AvatarUpload,
@@ -737,13 +739,27 @@ describe('Icon', () => {
 });
 
 describe('brand files', () => {
-  it('exist for every brand', () => {
+  it('are generated for every brand, and only the published ones', () => {
+    expect(readdirSync('src/brands').sort()).toEqual([...brands].sort());
     for (const brand of brands) {
-      for (const file of brandFiles) {
-        expect(existsSync(resolve('src/assets/brands', brand, file))).toBe(true);
-      }
+      expect(readdirSync(resolve('src/brands', brand, 'generated')).sort()).toEqual(
+        [...brandFiles].sort(),
+      );
     }
   });
+
+  it('copy into an app folder with the luminaw-brand bin', () => {
+    const destination = mkdtempSync(join(tmpdir(), 'brand-'));
+    execFileSync('node', ['scripts/copy-brand.mjs', 'lumina-w', destination]);
+    expect(readdirSync(destination).sort()).toEqual([...brandFiles].sort());
+    rmSync(destination, { recursive: true });
+  });
+
+  it('match what their masters produce', () => {
+    expect(() =>
+      execFileSync('node', ['scripts/generate-brands.mjs', '--check'], { stdio: 'pipe' }),
+    ).not.toThrow();
+  }, 60_000);
 });
 
 describe('SSR', () => {

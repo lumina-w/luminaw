@@ -28,7 +28,7 @@ browser globals.
 | Foundations   | `src/foundations/`                | Written Storybook pages (MDX) for colours, type, spacing, shape, elevation, motion, icons and brand, rendered from the token source                         |
 | Icons         | `src/icons/`, `src/assets/icons/` | Icon component and the data generated from the SVG files                                                                                                    |
 | Components    | `src/components/`                 | Atoms, molecules, organisms and templates with their stories                                                                                                |
-| Brand files   | `src/assets/brands/`              | Logos, favicons and PWA icons, shipped as files                                                                                                             |
+| Brand files   | `src/brands/`                     | Logos, favicons and PWA icons generated from one master per brand, shipped as files                                                                         |
 | Build scripts | `scripts/`                        | Token, icon and style generation and the copy into `dist/`                                                                                                  |
 | Catalog       | `.storybook/`                     | Storybook, built per release and attached to it                                                                                                             |
 

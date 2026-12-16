@@ -6,7 +6,8 @@ import { BrandAssets } from '@/foundations/blocks';
 # Brand
 
 Each brand with its own mark publishes the same set of files, as package subpaths
-(`@luminaw/ui/brands/<brand>/<file>`). Products link them; they never redraw or recolour a
+(`@luminaw/ui/brands/<brand>/<file>`), all generated from one master per brand. The library is
+the only source: apps copy or import these files and never keep their own, redraw or recolour a
 mark.
 
 ## When to use which
@@ -19,13 +20,26 @@ mark.
 ## Tokens
 
 The brand has no tokens of its own: its colours are the roles of Colors and its type is the
-typefaces of Typography. These are the files each brand publishes.
+typefaces of Typography. The background of the opaque files (iOS icon, maskable icons, social
+card) is the palette token in `src/brands/<brand>/brand.json` (`slate-900` for `lumina-w`,
+`slate-950` for `wavival`).
+
+The master is `src/brands/<brand>/source/mark.*`, the largest raster of the mark until a vector
+`mark.svg` replaces it. `pnpm run brand:build` trims its margin and writes every file below into
+`src/brands/<brand>/generated/`; never edit those by hand. A unit test runs `brand:check` and fails
+when a file no longer matches its master.
+
+- Icons with purpose `any` and favicons: the mark fills 90% of the side, on transparency.
+- `apple-touch-icon.png`: 75% of the side, on the brand background (iOS paints transparency black).
+- Maskable icons: the mark's diagonal is 72% of the side, inside the 80% safe circle.
+- `logo-*`: the mark alone, its longest side at 128, 256 or 512 px.
+- `og-image.png`: 1200 x 630, the mark within 600 x 315 at the centre.
 
 <BrandAssets />
 
 ## Modes and preferences
 
-The marks are raster files (`logo.webp` and the app icons) with one version for every mode:
+The marks are raster files (the `logo-*` files and the app icons) with one version for every mode:
 dark mode, forced colours and reduced motion do not change them. That is why a mark only goes
 on a background where it keeps its contrast (below).
 
@@ -39,7 +53,9 @@ on a background where it keeps its contrast (below).
 ## In code
 
 - `import { Logo } from '@luminaw/ui'` for the mark with its name.
-- `@luminaw/ui/brands/<brand>/<file>` for a file in a page head, an email or a social card.
+- `@luminaw/ui/brands/<brand>/<file>` for a file in a page head, an email or a social card; an app
+  that serves them from its own root copies the brand's folder into `public/` when it builds.
+- `logo-128.webp` with `srcset` of `logo-256.webp 2x` and `logo-512.webp 4x` for a mark in a page.
 
 ## Do and don't
 

@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import luminaWIcon from '@/assets/brands/lumina-w/icon-192.png';
+import luminaWIcon from '@/brands/lumina-w/generated/icon-192.png';
 import { Button } from '@/components/atoms/button/button';
 import { Breadcrumbs } from '@/components/molecules/breadcrumbs/breadcrumbs';
 import { EmptyState } from '@/components/molecules/empty-state/empty-state';

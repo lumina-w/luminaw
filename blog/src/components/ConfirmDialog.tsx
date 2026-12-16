@@ -100,7 +100,7 @@ export function useConfirm(): {
               aria-describedby="modal-message"
             >
               <div className="modal__brand">
-                <Image src="/brand/logo-mark.png" alt="" width={35} height={22} />
+                <Image src="/logo-256.webp" alt="" width={35} height={19} />
                 <span>{SITE.brand} · Blog</span>
               </div>
               <h2 id="modal-title" className="modal__title">
