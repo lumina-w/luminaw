@@ -1,7 +1,40 @@
 # Lúmina W - Changelog
 
-> Última actualización: 2026-12-15
+> Última actualización: 2026-12-16
 > Generado por el sync desde `git log` de la rama de cada repo fuente.
+
+## 2026-12-16
+
+| Repo | PR | Cambio |
+|---|---|---|
+| terracore-back | - | feat(ui): generate the brand icons and logo files in the library |
+| terracore-back | - | docs(ui): give every foundations page the v4.1.0 section order |
+| terracore-back | - | docs(docs): update references to the renamed luminaw repo |
+| terracore-back | - | fix(ui): emit the font size tokens in rem |
+| terracore-back | - | fix(a11y): keep the ui atoms usable under forced colors |
+| terracore-back | - | chore(config): vendor engineering-standards v4 claude hooks |
+| terracore-back | - | docs(docs): point repo references at lumina-w/terracore |
+| terracore-back | - | fix(tests): run the wsgi entry point test in a real transaction |
+| terracore-back | - | test(tests): raise coverage of accounts, animals, config, crops and health |
+| terracore-back | - | fix(api): allow reversing a stock movement only once |
+| terracore-back | - | fix(api): reject health events dated after the animal exit |
+| terracore-back | - | fix(api): exclude exited animals from pending vaccines |
+| terracore-back | - | fix(api): reject negative weights, quantities and purchase costs |
+| terracore-back | - | docs(docs): track pending screenshots in roadmap and checkpoint |
+| terracore-back | - | docs(ui): document the story, accessibility and visual test commands |
+| terracore-back | - | test(ui): turn off transitions before auditing a story |
+| terracore-back | - | test(ui): add story, accessibility and visual tests to the library |
+| terracore-back | - | docs(docs): add responsive screenshots and highlights for empezar and finca guides |
+| terracore-back | - | fix(ui): correct the foundations against the design system standard |
+| terracore-back | - | feat(ui): add the atoms on the foundation tokens |
+| terracore-back | - | fix(ui): render markdown tables in the foundations pages |
+| terracore-back | - | refactor(ui): leave the library with its foundations only |
+| terracore-back | - | fix(ui): fix the mode of each foundations block |
+| terracore-back | - | feat(ui): add the design token foundations and their storybook pages |
+| terracore-back | - | build(ui): run the storybook in compose with live reload |
+| terracore-back | - | refactor(ui): move product-bound pieces to web and tag stories |
+| terracore-back | - | docs(ui): add the ui library roadmap and inventory |
+| okroot-back | - | 6 actualizaciones de dependencias |
 
 ## 2026-12-15
 
