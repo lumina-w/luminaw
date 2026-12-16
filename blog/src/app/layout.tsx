@@ -39,7 +39,13 @@ export async function generateMetadata(): Promise<Metadata> {
     },
     description,
     metadataBase: new URL(SITE_URL),
-    icons: { icon: '/brand/logo.ico' },
+    icons: {
+      apple: '/apple-touch-icon.png',
+      icon: [
+        { url: '/favicon.ico', sizes: '48x48' },
+        { url: '/favicon-32x32.png', sizes: '32x32', type: 'image/png' },
+      ],
+    },
     alternates: {
       types: {
         'application/rss+xml': [
@@ -97,7 +103,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             mainSite: SITE.mainSite,
             name: SITE.brand,
             description: t.seo.siteDescription,
-            logoUrl: `${SITE_URL}/brand/logo.webp`,
+            logoUrl: `${SITE_URL}/logo-512.png`,
             email: SITE.email,
           })}
         />
