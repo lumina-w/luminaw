@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
-import luminaWIcon from '@/assets/brands/lumina-w/icon-192.png';
+import luminaWIcon from '@/brands/lumina-w/generated/icon-192.png';
 import { IconButton } from '@/components/atoms/button/button';
 import { Tooltip } from '@/components/atoms/tooltip/tooltip';
 import { Logo } from '@/components/molecules/logo/logo';

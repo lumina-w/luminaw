@@ -1,0 +1,66 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { BrandAssets } from '@/foundations/blocks';
+
+<Meta title="Guides/Brand files" />
+
+# Brand files
+
+Each brand publishes the same set of files as package subpaths
+(`@luminaw/ui/brands/<brand>/<file>`), all generated from its master. The library is the only
+source: a product copies or imports these files and never keeps its own. How the mark itself is
+used is in [Foundations/Brand](?path=/docs/foundations-brand--docs).
+
+## How they are made
+
+The master is `src/brands/<brand>/source/mark.*`, the largest raster of the mark until a vector
+`mark.svg` replaces it. `pnpm run brand:build` trims its margin and writes every file below into
+`src/brands/<brand>/generated/`; never edit those by hand. A unit test runs `brand:check` and fails
+when a file no longer matches its master.
+
+- Icons with purpose `any` and favicons: the mark fills 90% of the side, on transparency.
+- `apple-touch-icon.png`: 75% of the side, on the brand background (iOS paints transparency black).
+- Maskable icons: the mark's diagonal is 72% of the side, inside the 80% safe circle.
+- `logo-*`: the mark alone, its longest side at 128, 256 or 512 px.
+- `og-image.png`: 1200 x 630, the mark within 600 x 315 at the centre.
+
+## The files
+
+<BrandAssets />
+
+## In a page
+
+A product that serves the files from its own root copies the brand's folder into `public/` when
+it builds. Then the page head links them:
+
+```html
+<link rel="icon" href="/favicon.ico" sizes="48x48" />
+<link rel="icon" type="image/png" href="/favicon-32x32.png" sizes="32x32" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<meta property="og:image" content="https://<domain>/og-image.png" />
+```
+
+The web app manifest lists both purposes:
+
+```json
+{
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    {
+      "src": "/icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
+```
+
+A mark inside the page uses `logo-128.webp` with `srcset` of `logo-256.webp 2x` and
+`logo-512.webp 4x`, or better the `Logo` molecule.
