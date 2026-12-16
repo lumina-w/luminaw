@@ -6,11 +6,18 @@ import '@/styles/index.css';
 const preview: Preview = {
   parameters: {
     layout: 'fullscreen',
-    a11y: { test: 'error' },
+    // The same WCAG 2.2 AA rule set as the Playwright suite (e2e/a11y.spec.ts). The
+    // best-practice landmark rules do not apply: a story shows the component twice, once
+    // per surface.
+    a11y: {
+      test: 'error',
+      options: { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] },
+    },
     options: {
       storySort: {
         method: 'alphabetical',
         order: [
+          'Guides',
           'Foundations',
           ['*', ['Default', '*']],
           'Atoms',

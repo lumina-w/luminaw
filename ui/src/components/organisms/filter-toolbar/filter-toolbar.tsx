@@ -55,7 +55,7 @@ export function FilterToolbar({
             </Text>
           )}
           {onClear && clearLabel && (
-            <Button variant="tertiary" size="compact" onClick={onClear}>
+            <Button variant="tertiary" size="sm" onClick={onClear}>
               {clearLabel}
             </Button>
           )}

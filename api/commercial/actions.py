@@ -88,7 +88,7 @@ def commercial_followups(task, params):
     drafted = []
     due = Opportunity.objects.filter(follow_up_date__lte=today).exclude(stage__in=[Opportunity.Stage.WON, Opportunity.Stage.LOST]).select_related("client", "product", "service", "owner")
     for opportunity in due[:25]:
-        ref = f"followup:{opportunity.pk}:{opportunity.follow_up_date.isoformat()}"
+        ref = services.follow_up_ref(opportunity)
         if Task.objects.filter(external_ref=ref).exists():
             continue
         try:

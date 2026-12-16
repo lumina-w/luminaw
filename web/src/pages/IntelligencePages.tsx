@@ -91,158 +91,170 @@ export function ProductIntelligencePage() {
         <LoadingPage />
       ) : (
         <div className="grid gap-(--w-space-4) lg:grid-cols-2">
-          <Card as="section" className="grid gap-(--w-space-2) wrap-anywhere">
-            <Heading level={2} variant="heading-xs">
-              {p.users}
-            </Heading>
-            {data.users ? (
-              <>
-                <Row label={p.registered}>
-                  <Text variant="body-sm">{String(data.users.registered)}</Text>
-                </Row>
-                <Row label={p.active30}>
-                  <Text variant="body-sm">
-                    {`${data.users.active_30d} (${percent(data.users.active_share, p.noData)})`}
-                  </Text>
-                </Row>
-                <Row label={p.inactive30}>
-                  <Text variant="body-sm">{String(data.users.inactive_30d)}</Text>
-                </Row>
-                <Row label={p.dauWauMau}>
-                  <Text variant="body-sm">{`${data.users.dau} / ${data.users.wau} / ${data.users.mau}`}</Text>
-                </Row>
-                <Row label={p.stickiness}>
-                  <Text variant="body-sm">{percent(data.users.stickiness, p.noData)}</Text>
-                </Row>
-                <Text variant="caption" tone="secondary">
-                  {p.asOf.replace('{date}', dates.day(data.users.date))}
-                </Text>
-              </>
-            ) : (
-              <Text variant="body-sm" tone="secondary">
-                {data.source ? p.noActivity : p.noSource}
-              </Text>
-            )}
-          </Card>
-          <Card as="section" className="grid gap-(--w-space-2) wrap-anywhere">
-            <Heading level={2} variant="heading-xs">
-              {p.accounts}
-            </Heading>
-            {data.accounts ? (
-              <>
-                <Row label={p.accountsRow}>
-                  <Text variant="body-sm">
-                    {p.accountsValue
-                      .replace('{total}', String(data.accounts.total))
-                      .replace('{active}', String(data.accounts.active))
-                      .replace('{inactive}', String(data.accounts.inactive))}
-                  </Text>
-                </Row>
-                <Row label={p.canceled}>
-                  <Text variant="body-sm">{String(data.accounts.canceled_subscriptions)}</Text>
-                </Row>
-                {Object.entries(data.accounts.by_plan).map(([plan, count]) => (
-                  <Row key={plan || 'none'} label={plan || p.noPlan}>
-                    <Text variant="body-sm">{String(count)}</Text>
+          <Card asChild className="grid gap-(--w-space-2) wrap-anywhere">
+            <section>
+              <Heading level={2} variant="heading-xs">
+                {p.users}
+              </Heading>
+              {data.users ? (
+                <>
+                  <Row label={p.registered}>
+                    <Text variant="body-sm">{String(data.users.registered)}</Text>
                   </Row>
-                ))}
-                <Text variant="caption" tone="secondary">
-                  {p.catalog
-                    .replace('{plans}', String(data.plans ?? 0))
-                    .replace('{features}', String(data.features ?? 0))}
-                </Text>
-              </>
-            ) : (
-              <Text variant="body-sm" tone="secondary">
-                {p.noSource}
-              </Text>
-            )}
-          </Card>
-          <Card as="section" className="grid gap-(--w-space-3) wrap-anywhere">
-            <Heading level={2} variant="heading-xs">
-              {p.adoption}
-            </Heading>
-            {data.feature_adoption.length === 0 ? (
-              <Text variant="body-sm" tone="secondary">
-                {p.noData}
-              </Text>
-            ) : (
-              data.feature_adoption.map((feature) => (
-                <div key={feature.key} className="grid gap-(--w-space-1)">
-                  <Row label={feature.key}>
-                    <Text variant="body-sm">{percent(feature.adoption, p.noData)}</Text>
+                  <Row label={p.active30}>
+                    <Text variant="body-sm">
+                      {`${data.users.active_30d} (${percent(data.users.active_share, p.noData)})`}
+                    </Text>
                   </Row>
-                  {feature.adoption !== null && (
-                    <ProgressBar value={feature.adoption * 100} label={feature.key} />
-                  )}
-                </div>
-              ))
-            )}
-          </Card>
-          <Card as="section" className="grid gap-(--w-space-2) wrap-anywhere">
-            <Heading level={2} variant="heading-xs">
-              {p.retention}
-            </Heading>
-            <Text variant="caption" tone="secondary">
-              {p.retentionHelp}
-            </Text>
-            {data.retention.map((cohort) => (
-              <Row key={cohort.month} label={cohort.month.slice(0, 7)}>
-                <Text variant="body-sm">
-                  {cohort.accounts === 0
-                    ? p.noSignups
-                    : p.cohortRow
-                        .replace('{retained}', String(cohort.retained))
-                        .replace('{accounts}', String(cohort.accounts))
-                        .replace('{rate}', percent(cohort.rate, p.noData))}
-                </Text>
-              </Row>
-            ))}
-          </Card>
-          <Card as="section" className="grid gap-(--w-space-2) wrap-anywhere">
-            <Heading level={2} variant="heading-xs">
-              {p.versions}
-            </Heading>
-            {Object.entries(data.versions.releases).map(([repo, release]) => (
-              <Row key={repo} label={repo}>
-                <Text variant="body-sm">{`${release.tag} · ${dates.day(release.at)}`}</Text>
-              </Row>
-            ))}
-            {data.versions.environments.map((env) => (
-              <Row
-                key={`${env.repository}-${env.environment}`}
-                label={`${env.repository} · ${env.environment}`}
-              >
-                <Text variant="body-sm">{`${env.ref} · ${env.status}`}</Text>
-              </Row>
-            ))}
-            {Object.keys(data.versions.releases).length === 0 &&
-              data.versions.environments.length === 0 && (
+                  <Row label={p.inactive30}>
+                    <Text variant="body-sm">{String(data.users.inactive_30d)}</Text>
+                  </Row>
+                  <Row label={p.dauWauMau}>
+                    <Text variant="body-sm">{`${data.users.dau} / ${data.users.wau} / ${data.users.mau}`}</Text>
+                  </Row>
+                  <Row label={p.stickiness}>
+                    <Text variant="body-sm">{percent(data.users.stickiness, p.noData)}</Text>
+                  </Row>
+                  <Text variant="caption" tone="secondary">
+                    {p.asOf.replace('{date}', dates.day(data.users.date))}
+                  </Text>
+                </>
+              ) : (
                 <Text variant="body-sm" tone="secondary">
-                  {p.noVersions}
+                  {data.source ? p.noActivity : p.noSource}
                 </Text>
               )}
+            </section>
           </Card>
-          <Card as="section" className="grid gap-(--w-space-2) wrap-anywhere">
-            <Heading level={2} variant="heading-xs">
-              {p.trend}
-            </Heading>
-            {weekly.length === 0 ? (
-              <Text variant="body-sm" tone="secondary">
-                {p.noData}
+          <Card asChild className="grid gap-(--w-space-2) wrap-anywhere">
+            <section>
+              <Heading level={2} variant="heading-xs">
+                {p.accounts}
+              </Heading>
+              {data.accounts ? (
+                <>
+                  <Row label={p.accountsRow}>
+                    <Text variant="body-sm">
+                      {p.accountsValue
+                        .replace('{total}', String(data.accounts.total))
+                        .replace('{active}', String(data.accounts.active))
+                        .replace('{inactive}', String(data.accounts.inactive))}
+                    </Text>
+                  </Row>
+                  <Row label={p.canceled}>
+                    <Text variant="body-sm">{String(data.accounts.canceled_subscriptions)}</Text>
+                  </Row>
+                  {Object.entries(data.accounts.by_plan).map(([plan, count]) => (
+                    <Row key={plan || 'none'} label={plan || p.noPlan}>
+                      <Text variant="body-sm">{String(count)}</Text>
+                    </Row>
+                  ))}
+                  <Text variant="caption" tone="secondary">
+                    {p.catalog
+                      .replace('{plans}', String(data.plans ?? 0))
+                      .replace('{features}', String(data.features ?? 0))}
+                  </Text>
+                </>
+              ) : (
+                <Text variant="body-sm" tone="secondary">
+                  {p.noSource}
+                </Text>
+              )}
+            </section>
+          </Card>
+          <Card asChild className="grid gap-(--w-space-3) wrap-anywhere">
+            <section>
+              <Heading level={2} variant="heading-xs">
+                {p.adoption}
+              </Heading>
+              {data.feature_adoption.length === 0 ? (
+                <Text variant="body-sm" tone="secondary">
+                  {p.noData}
+                </Text>
+              ) : (
+                data.feature_adoption.map((feature) => (
+                  <div key={feature.key} className="grid gap-(--w-space-1)">
+                    <Row label={feature.key}>
+                      <Text variant="body-sm">{percent(feature.adoption, p.noData)}</Text>
+                    </Row>
+                    {feature.adoption !== null && (
+                      <ProgressBar value={feature.adoption * 100} label={feature.key} />
+                    )}
+                  </div>
+                ))
+              )}
+            </section>
+          </Card>
+          <Card asChild className="grid gap-(--w-space-2) wrap-anywhere">
+            <section>
+              <Heading level={2} variant="heading-xs">
+                {p.retention}
+              </Heading>
+              <Text variant="caption" tone="secondary">
+                {p.retentionHelp}
               </Text>
-            ) : (
-              weekly.map((day) => (
-                <Row key={day.date} label={dates.day(day.date)}>
-                  <Text variant="caption">
-                    {p.trendRow
-                      .replace('{mau}', String(day.mau))
-                      .replace('{dau}', String(day.dau))
-                      .replace('{new}', String(day.new))}
+              {data.retention.map((cohort) => (
+                <Row key={cohort.month} label={cohort.month.slice(0, 7)}>
+                  <Text variant="body-sm">
+                    {cohort.accounts === 0
+                      ? p.noSignups
+                      : p.cohortRow
+                          .replace('{retained}', String(cohort.retained))
+                          .replace('{accounts}', String(cohort.accounts))
+                          .replace('{rate}', percent(cohort.rate, p.noData))}
                   </Text>
                 </Row>
-              ))
-            )}
+              ))}
+            </section>
+          </Card>
+          <Card asChild className="grid gap-(--w-space-2) wrap-anywhere">
+            <section>
+              <Heading level={2} variant="heading-xs">
+                {p.versions}
+              </Heading>
+              {Object.entries(data.versions.releases).map(([repo, release]) => (
+                <Row key={repo} label={repo}>
+                  <Text variant="body-sm">{`${release.tag} · ${dates.day(release.at)}`}</Text>
+                </Row>
+              ))}
+              {data.versions.environments.map((env) => (
+                <Row
+                  key={`${env.repository}-${env.environment}`}
+                  label={`${env.repository} · ${env.environment}`}
+                >
+                  <Text variant="body-sm">{`${env.ref} · ${env.status}`}</Text>
+                </Row>
+              ))}
+              {Object.keys(data.versions.releases).length === 0 &&
+                data.versions.environments.length === 0 && (
+                  <Text variant="body-sm" tone="secondary">
+                    {p.noVersions}
+                  </Text>
+                )}
+            </section>
+          </Card>
+          <Card asChild className="grid gap-(--w-space-2) wrap-anywhere">
+            <section>
+              <Heading level={2} variant="heading-xs">
+                {p.trend}
+              </Heading>
+              {weekly.length === 0 ? (
+                <Text variant="body-sm" tone="secondary">
+                  {p.noData}
+                </Text>
+              ) : (
+                weekly.map((day) => (
+                  <Row key={day.date} label={dates.day(day.date)}>
+                    <Text variant="caption">
+                      {p.trendRow
+                        .replace('{mau}', String(day.mau))
+                        .replace('{dau}', String(day.dau))
+                        .replace('{new}', String(day.new))}
+                    </Text>
+                  </Row>
+                ))
+              )}
+            </section>
           </Card>
         </div>
       )}

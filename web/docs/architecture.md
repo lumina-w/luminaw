@@ -1,7 +1,7 @@
-# Architecture: luminaw-os-front
+# Architecture: web
 
 The single-page app people use to operate Lúmina W. It runs in the browser,
-talks only to the `/api/v1/` API of `lumina-w/luminaw-os-back` on the same
+talks only to the `/api/v1/` API of `api/` in `lumina-w/luminaw` on the same
 origin, and works offline: reads are kept on the device and writes queue until
 the connection returns.
 
@@ -38,7 +38,7 @@ the same function.
 ```mermaid
 flowchart LR
   screen[Screen] --> api[apiRequest]
-  api -->|online| server[luminaw-os-back /api/v1/]
+  api -->|online| server[api /api/v1/]
   api -->|offline read| cache[(Cache Storage)]
   api -->|offline write| outbox[(IndexedDB outbox)]
   outbox -->|syncOutbox| server
@@ -59,7 +59,7 @@ The app calls nothing but its own API.
 
 | Service | Used for | Configured by |
 |---|---|---|
-| `luminaw-os-back` | Every read and write, under `/api/v1/` | Same origin in production; `VITE_API_TARGET` for the Vite proxy in local development |
+| `api/` | Every read and write, under `/api/v1/` | Same origin in production; `VITE_API_TARGET` for the Vite proxy in local development |
 | GitHub Packages | Installing `@luminaw/ui` at build time | `NPM_TOKEN` build secret |
 
 ## Data and storage

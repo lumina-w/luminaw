@@ -1,6 +1,6 @@
 'use client';
 
-import type { AnchorHTMLAttributes, ButtonHTMLAttributes } from 'react';
+import type { AnchorHTMLAttributes, ButtonHTMLAttributes, Ref } from 'react';
 import { cn } from '@/lib/cn';
 import { Icon } from '@/components/atoms/icon/icon';
 
@@ -17,9 +17,11 @@ type LanguageToggleBase = {
 export type LanguageToggleProps = LanguageToggleBase &
   (
     | (Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'children' | 'className' | 'lang'> & {
+        ref?: Ref<HTMLAnchorElement>;
         href: string;
       })
     | (Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children' | 'className' | 'lang'> & {
+        ref?: Ref<HTMLButtonElement>;
         href?: undefined;
       })
   );
@@ -60,6 +62,7 @@ export interface ThemeToggleProps extends Omit<
   ButtonHTMLAttributes<HTMLButtonElement>,
   'children' | 'onChange'
 > {
+  ref?: Ref<HTMLButtonElement>;
   theme: Theme;
   onThemeChange: (theme: Theme) => void;
   /** Accessible name, a state: pressed means the dark theme is on. */

@@ -3,11 +3,13 @@ import { Figure } from '@/components/molecules/figure/figure';
 import { ShareActions } from '@/components/molecules/share-actions/share-actions';
 import { Modes } from '@/components/story-kit';
 import { ArticleHeader } from '@/components/organisms/article-header/article-header';
-import logo from '@/assets/brands/wavival/logo.webp';
+import logo from '@/brands/wavival/source/mark.webp';
 
-const meta = { title: 'Organisms/ArticleHeader', component: ArticleHeader } satisfies Meta<
-  typeof ArticleHeader
->;
+const meta = {
+  title: 'Organisms/ArticleHeader',
+  tags: ['experimental'],
+  component: ArticleHeader,
+} satisfies Meta<typeof ArticleHeader>;
 export default meta;
 type Story = StoryObj;
 

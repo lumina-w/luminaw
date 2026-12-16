@@ -4,13 +4,15 @@ Status: approved direction (owner, 2026-12-04). Phases and stages are ordered by
 
 This roadmap turns Lúmina OS from a back-office panel into the operating system of Lúmina W: one place to centralize resources, orchestrate people, AI agents and deterministic automations, and supervise results, cost and security. The commercial integration program (`ipi-program/`, `roadmap.md`) runs as a parallel track and feeds Products and Finance.
 
+The [Omnichannel business operations roadmap](/api/docs/omnichannel-business-roadmap.md) details the shared company inbox, customer context, web attribution, agent workflows and marketing rollout.
+
 ## Principles
 
 1. Every business process can be run by a person, an AI agent, a deterministic automation or a mix of them, through the same modules, tasks and approvals.
 2. Modules work without AI. Agents use module capabilities only through controlled tools with explicit contracts and permissions.
 3. Lúmina OS consumes external platforms (GitHub, Vercel, Cloudflare, Hostinger, payment providers); it never replicates them. State is read through provider APIs by scheduled jobs with read-only credentials. MCP servers are agent tools for actions, scoped and gated by approval.
 4. Credentials live only in deployment environment variables or the password manager. Lúmina OS stores references (name, owner, scope, rotation date), never values.
-5. Modular monolith with independent workers: one Django backend, a PostgreSQL-backed job queue, and the React front (`luminaw-os-front`) as the single UI. The server-rendered `os_ui` panel is frozen; Django admin stays for staff.
+5. Modular monolith with independent workers: one Django backend, a PostgreSQL-backed job queue, and the React front (`web/`) as the single UI. The server-rendered `os_ui` panel is frozen; Django admin stays for staff.
 6. Production deploys, data deletion, credentials, money movements and contractual commitments always need a specific human approval, whatever the agent's autonomy level.
 
 ## Target modules
@@ -173,6 +175,8 @@ Acceptance: a test salesperson manages their own pipeline within assigned produc
 Objective: run custom software projects for clients end to end, and know the company's real income and profitability.
 
 ### Stage 2.1. Complete commercial cycle
+
+**Inbound intake:** The Owner's Leads screen combines web forms, Bird WhatsApp, Gmail and Meta Lead Ads. Meta intake verifies webhook signatures, queues Page and lead identifiers for background processing, fetches approved form data through Graph API and deduplicates replays. Its credentials and form mapping remain empty by default. Pilot verification still requires Meta credentials, the HTTPS webhook subscription and a provider test lead. Google account checks from Phase 1.1 also remain pending.
 
 - Quotes and proposals (templates, versions, approval before sending), contracts with status and renewal dates, demos, conversions, renewals and upsells.
 - Commercial agent (level 1 to 2): drafts follow-ups and proposals; nothing is sent without approval.

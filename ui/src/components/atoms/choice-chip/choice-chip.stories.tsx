@@ -3,7 +3,11 @@ import { useId } from 'react';
 import { Modes } from '@/components/story-kit';
 import * as A from '@/components/atoms/index';
 
-const meta = { title: 'Atoms/ChoiceChip', component: A.ChoiceChip } satisfies Meta;
+const meta = {
+  title: 'Atoms/ChoiceChip',
+  tags: ['experimental'],
+  component: A.ChoiceChip,
+} satisfies Meta;
 export default meta;
 type Story = StoryObj;
 function SingleChoice() {

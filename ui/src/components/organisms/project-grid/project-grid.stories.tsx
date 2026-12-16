@@ -1,11 +1,13 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Modes } from '@/components/story-kit';
-import logo from '@/assets/brands/wavival/logo.webp';
+import logo from '@/brands/wavival/source/mark.webp';
 import { ProjectGrid } from '@/components/organisms/project-grid/project-grid';
 
-const meta = { title: 'Organisms/ProjectGrid', component: ProjectGrid } satisfies Meta<
-  typeof ProjectGrid
->;
+const meta = {
+  title: 'Organisms/ProjectGrid',
+  tags: ['experimental'],
+  component: ProjectGrid,
+} satisfies Meta<typeof ProjectGrid>;
 export default meta;
 type Story = StoryObj;
 

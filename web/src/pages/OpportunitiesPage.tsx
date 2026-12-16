@@ -254,8 +254,8 @@ export function OpportunitiesPage() {
           className="m-auto"
           open={showCreate}
           title={
-            <Text as="span" variant="heading-sm">
-              {editing ? t.sales.editTitle : t.sales.add}
+            <Text asChild variant="heading-sm">
+              <span>{editing ? t.sales.editTitle : t.sales.add}</span>
             </Text>
           }
           onClose={() => setShowCreate(false)}
@@ -502,7 +502,7 @@ export function OpportunitiesPage() {
                         {isOwner && opportunity.is_open && (
                           <Button
                             type="button"
-                            size="compact"
+                            size="sm"
                             variant="secondary"
                             icon="check"
                             disabled={pending !== null}
@@ -521,7 +521,7 @@ export function OpportunitiesPage() {
                             <Button
                               type="button"
                               variant="ghost"
-                              size="compact"
+                              size="sm"
                               icon="pencil-simple"
                               aria-label={`${t.common.edit} ${opportunity.party_name}`}
                               onClick={() => openForm(opportunity)}
@@ -532,7 +532,7 @@ export function OpportunitiesPage() {
                           <Button
                             type="button"
                             variant="ghost"
-                            size="compact"
+                            size="sm"
                             icon="trash"
                             tone="danger"
                             aria-label={`${t.common.delete} ${opportunity.party_name}`}
@@ -548,20 +548,20 @@ export function OpportunitiesPage() {
                   <dl className="flex flex-wrap gap-x-(--w-space-6) gap-y-(--w-space-2)">
                     <div>
                       <dt>
-                        <Text as="span" variant="caption" tone="secondary">
-                          {t.sales.interest}
+                        <Text asChild variant="caption" tone="secondary">
+                          <span>{t.sales.interest}</span>
                         </Text>
                       </dt>
                       <dd>
-                        <Text as="span" variant="body-sm">
-                          {localizeSeededText(opportunity.interest_name, locale)}
+                        <Text asChild variant="body-sm">
+                          <span>{localizeSeededText(opportunity.interest_name, locale)}</span>
                         </Text>
                       </dd>
                     </div>
                     <div>
                       <dt>
-                        <Text as="span" variant="caption" tone="secondary">
-                          {t.sales.stage}
+                        <Text asChild variant="caption" tone="secondary">
+                          <span>{t.sales.stage}</span>
                         </Text>
                       </dt>
                       <dd>
@@ -580,40 +580,42 @@ export function OpportunitiesPage() {
                     </div>
                     <div>
                       <dt>
-                        <Text as="span" variant="caption" tone="secondary">
-                          {t.sales.followUp}
+                        <Text asChild variant="caption" tone="secondary">
+                          <span>{t.sales.followUp}</span>
                         </Text>
                       </dt>
                       <dd>
-                        <Text as="span" variant="body-sm">
-                          <time dateTime={opportunity.follow_up_date}>
-                            {dates.format(new Date(`${opportunity.follow_up_date}T00:00:00`))}
-                          </time>
+                        <Text asChild variant="body-sm">
+                          <span>
+                            <time dateTime={opportunity.follow_up_date}>
+                              {dates.format(new Date(`${opportunity.follow_up_date}T00:00:00`))}
+                            </time>
+                          </span>
                         </Text>
                       </dd>
                     </div>
                     <div>
                       <dt>
-                        <Text as="span" variant="caption" tone="secondary">
-                          {t.sales.nextAction}
+                        <Text asChild variant="caption" tone="secondary">
+                          <span>{t.sales.nextAction}</span>
                         </Text>
                       </dt>
                       <dd>
-                        <Text as="span" variant="body-sm">
-                          {opportunity.next_action}
+                        <Text asChild variant="body-sm">
+                          <span>{opportunity.next_action}</span>
                         </Text>
                       </dd>
                     </div>
                     {opportunity.amount && (
                       <div>
                         <dt>
-                          <Text as="span" variant="caption" tone="secondary">
-                            {t.sales.amount}
+                          <Text asChild variant="caption" tone="secondary">
+                            <span>{t.sales.amount}</span>
                           </Text>
                         </dt>
                         <dd>
-                          <Text as="span" variant="body-sm">
-                            {`${opportunity.amount} ${opportunity.currency}`}
+                          <Text asChild variant="body-sm">
+                            <span>{`${opportunity.amount} ${opportunity.currency}`}</span>
                           </Text>
                         </dd>
                       </div>
@@ -621,13 +623,13 @@ export function OpportunitiesPage() {
                     {opportunity.owner_name && (
                       <div>
                         <dt>
-                          <Text as="span" variant="caption" tone="secondary">
-                            {t.sales.owner}
+                          <Text asChild variant="caption" tone="secondary">
+                            <span>{t.sales.owner}</span>
                           </Text>
                         </dt>
                         <dd>
-                          <Text as="span" variant="body-sm">
-                            {opportunity.owner_name}
+                          <Text asChild variant="body-sm">
+                            <span>{opportunity.owner_name}</span>
                           </Text>
                         </dd>
                       </div>
@@ -635,17 +637,19 @@ export function OpportunitiesPage() {
                     {opportunity.expected_close_date && (
                       <div>
                         <dt>
-                          <Text as="span" variant="caption" tone="secondary">
-                            {t.sales.expectedClose}
+                          <Text asChild variant="caption" tone="secondary">
+                            <span>{t.sales.expectedClose}</span>
                           </Text>
                         </dt>
                         <dd>
-                          <Text as="span" variant="body-sm">
-                            <time dateTime={opportunity.expected_close_date}>
-                              {dates.format(
-                                new Date(`${opportunity.expected_close_date}T00:00:00`),
-                              )}
-                            </time>
+                          <Text asChild variant="body-sm">
+                            <span>
+                              <time dateTime={opportunity.expected_close_date}>
+                                {dates.format(
+                                  new Date(`${opportunity.expected_close_date}T00:00:00`),
+                                )}
+                              </time>
+                            </span>
                           </Text>
                         </dd>
                       </div>

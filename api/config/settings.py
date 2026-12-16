@@ -60,6 +60,17 @@ if DATABASES["default"]["ENGINE"].endswith("sqlite3"):
     # The job queue schema is PL/pgSQL; on SQLite the queue is only reachable through procrastinate's in-memory connector.
     MIGRATION_MODULES = {"procrastinate": None}
 
+COMPANY_GOOGLE_CLIENTS = json.loads(os.environ.get("COMPANY_GOOGLE_CLIENTS", "{}"))
+COMPANY_GOOGLE_REDIRECT_URI = os.environ.get("COMPANY_GOOGLE_REDIRECT_URI", "")
+COMPANY_GOOGLE_GRANTS_DIR = os.environ.get("COMPANY_GOOGLE_GRANTS_DIR", "")
+
+META_LEAD_ADS_APP_SECRET = os.environ.get("META_LEAD_ADS_APP_SECRET", "").strip()
+META_LEAD_ADS_VERIFY_TOKEN = os.environ.get("META_LEAD_ADS_VERIFY_TOKEN", "").strip()
+META_LEAD_ADS_PAGE_ID = os.environ.get("META_LEAD_ADS_PAGE_ID", "").strip()
+META_LEAD_ADS_ACCESS_TOKEN = os.environ.get("META_LEAD_ADS_ACCESS_TOKEN", "").strip()
+META_LEAD_ADS_FORMS = json.loads(os.environ.get("META_LEAD_ADS_FORMS", "{}"))
+META_GRAPH_API_VERSION = os.environ.get("META_GRAPH_API_VERSION", "v27.0").strip()
+
 AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"},
     {"NAME": "django.contrib.auth.password_validation.MinimumLengthValidator", "OPTIONS": {"min_length": 12}},
@@ -238,6 +249,9 @@ SPECTACULAR_SETTINGS = {
         "ObjectiveStatusEnum": "work.models.Objective.Status",
         "RunStatusEnum": "work.models.Run.Status",
         "PriorityEnum": "work.models.Priority",
+        "ProviderEnum": "infra.models.Resource.Provider",
+        "CompanyConnectionProviderEnum": "commercial.models.CompanyConnection.Provider",
+        "CompanyConnectionStatusEnum": "commercial.models.CompanyConnection.Status",
         "SecurityAlertSeverityEnum": "hub.models.SecurityAlert.Severity",
         "IncidentSeverityEnum": "infra.models.Incident.Severity",
         "IncidentStatusEnum": "infra.models.Incident.Status",

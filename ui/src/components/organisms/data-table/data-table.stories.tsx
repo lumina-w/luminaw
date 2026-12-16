@@ -100,6 +100,7 @@ function Example() {
 
 const meta = {
   title: 'Organisms/DataTable',
+  tags: ['experimental'],
   component: DataTable,
   args: { label: 'Prospectos', columns: [], rows: [], rowKey: () => '' },
 } satisfies Meta<typeof DataTable>;
@@ -121,7 +122,7 @@ export const Empty: Story = {
     <Modes>
       <DataTable
         label="Prospectos"
-        showCaption
+        captioned
         columns={columns}
         rows={[]}
         rowKey={(row) => row.id}

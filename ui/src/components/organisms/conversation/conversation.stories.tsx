@@ -57,6 +57,7 @@ function Example() {
 
 const meta = {
   title: 'Organisms/Conversation',
+  tags: ['experimental'],
   component: Conversation,
   args: { label: 'Conversación', messages: initial },
 } satisfies Meta<typeof Conversation>;

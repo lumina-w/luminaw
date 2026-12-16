@@ -48,8 +48,8 @@ export function Footer({
           <div className="w-footer__brand">
             {brand}
             {description && (
-              <Text as="div" className="w-footer__description" variant="caption">
-                {description}
+              <Text asChild className="w-footer__description" variant="caption">
+                <div>{description}</div>
               </Text>
             )}
             {social && <div className="w-footer__social">{social}</div>}
@@ -90,8 +90,8 @@ export function Footer({
           </svg>
         )}
         {bottom && (
-          <Text as="div" className="w-footer__bottom" variant="caption-sm" tone="secondary">
-            {bottom}
+          <Text asChild className="w-footer__bottom" variant="caption-sm" tone="secondary">
+            <div>{bottom}</div>
           </Text>
         )}
       </div>

@@ -4,6 +4,7 @@ import { Modes } from '@/components/story-kit';
 
 const meta = {
   title: 'Organisms/NotificationList',
+  tags: ['experimental'],
   component: NotificationList,
   args: {
     label: 'Notificaciones',

@@ -1,0 +1,84 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { TokenTable } from '@/foundations/blocks';
+
+<Meta title="Foundations/Spacing" />
+
+# Spacing
+
+Space is measured in steps of 4px. Page rhythm (gutters, section padding, fixed regions) and
+the sizes of controls have their own named tokens, so a product never invents a measure.
+
+## When to use which
+
+- **Layout** tokens place sections on the page: the container width, the gutter, the vertical
+  padding of a section. They are fluid where the design grows with the viewport.
+- **Size** tokens fix the dimensions of a part: a control height, an icon, an avatar. Every
+  interactive target is at least `touch-target` (44px).
+- **Gap**, **inset** and **offset** tokens space the inside of a component: the distance
+  between siblings, the padding of a box, and how far a part sits from its place. They share
+  one set of size names, so `gap-md` and `inset-md` are the same measure today and can
+  diverge when a role needs it.
+- The **scale** is the primitive those roles point at. Components never read it.
+
+## Tokens
+
+### Layout
+
+<TokenTable group="layout" preview="bar" />
+
+### Sizes
+
+<TokenTable group="size" preview="box" />
+
+### Gap
+
+<TokenTable group="gap" preview="bar" />
+
+### Inset
+
+<TokenTable group="inset" preview="bar" />
+
+### Offset
+
+<TokenTable group="offset" preview="bar" />
+
+### Scale
+
+<TokenTable group="space" preview="bar" />
+
+### Breakpoints
+
+<TokenTable group="breakpoint" />
+
+## Modes and preferences
+
+Space does not change with dark mode, forced colours or reduced motion. It changes with the
+viewport only: the gutter and the section padding are fluid (`clamp()`), so a product needs no
+breakpoint override for them.
+
+## Accessibility
+
+- **2.5.8 Target Size (Minimum):** the AA minimum is 24px; every interactive target here is at
+  least `touch-target` (44px), which also meets the 2.5.5 enhanced size. axe runs its
+  `target-size` rule on every story in both modes (`e2e/a11y.spec.ts`).
+- **1.4.10 Reflow:** layout tokens are fluid and `layout-reading` caps long text, so content
+  reflows at 320 CSS pixels without horizontal scrolling. The molecules with a layout of their
+  own are tested at 320px in `e2e/molecule-interactions.spec.ts`; the rest are reviewed per
+  component.
+
+## In code
+
+- CSS: `var(--w-gap-md)`, `var(--w-inset-md)`, `var(--w-layout-gutter)`.
+- Tailwind: `px-gutter`, `py-section`, `h-touch`, `max-w-content`. Gap, inset and offset have
+  no utility: read the custom property.
+- Never a value of the scale (`--w-space-3`) in a component: `tests/tokens.test.ts` fails when a
+  component reads a primitive.
+
+## Do and don't
+
+| Do                                         | Don't                                       |
+| ------------------------------------------ | ------------------------------------------- |
+| Space siblings with a `gap-*` role         | Use `--w-space-3` or `12px` in a component  |
+| Give every control at least `touch-target` | Shrink an icon button to 24px to save space |
+| Let the gutter flow with the viewport      | Add a breakpoint to change the page padding |
+| Ask for a new role when none fits          | Invent a measure for one screen             |

@@ -26,22 +26,24 @@ export function SectionCard({
   className,
 }: SectionCardProps) {
   return (
-    <Card as="section" className={cn('w-section-card', className)}>
-      <div className="w-section-card__header">
-        <div className="w-section-card__title">
-          <Heading level={level} variant="heading-xs">
-            {title}
-          </Heading>
-          {badge}
+    <Card asChild className={cn('w-section-card', className)}>
+      <section>
+        <div className="w-section-card__header">
+          <div className="w-section-card__title">
+            <Heading level={level} variant="heading-xs">
+              {title}
+            </Heading>
+            {badge}
+          </div>
+          {actions && <div className="w-section-card__actions">{actions}</div>}
+          {description && (
+            <Text variant="body-sm" tone="secondary" className="w-section-card__description">
+              {description}
+            </Text>
+          )}
         </div>
-        {actions && <div className="w-section-card__actions">{actions}</div>}
-        {description && (
-          <Text variant="body-sm" tone="secondary" className="w-section-card__description">
-            {description}
-          </Text>
-        )}
-      </div>
-      <div className="w-section-card__body">{children}</div>
+        <div className="w-section-card__body">{children}</div>
+      </section>
     </Card>
   );
 }

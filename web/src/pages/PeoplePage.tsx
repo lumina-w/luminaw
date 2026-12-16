@@ -146,8 +146,8 @@ export function PeoplePage() {
         className="m-auto w-full max-w-(--w-breakpoint-md)"
         open={editing !== null}
         title={
-          <Text as="span" variant="heading-sm">
-            {p.editTitle.replace('{name}', editing?.full_name ?? '')}
+          <Text asChild variant="heading-sm">
+            <span>{p.editTitle.replace('{name}', editing?.full_name ?? '')}</span>
           </Text>
         }
         onClose={() => setEditing(null)}
@@ -208,8 +208,8 @@ export function PeoplePage() {
               </div>
               <fieldset className="grid gap-(--w-space-2)">
                 <legend>
-                  <Text as="span" variant="label-md">
-                    {t.profile.departments}
+                  <Text asChild variant="label-md">
+                    <span>{t.profile.departments}</span>
                   </Text>
                 </legend>
                 <div className="flex flex-wrap gap-(--w-space-4)">
@@ -308,7 +308,7 @@ export function PeoplePage() {
                   {person.status !== 'rejected' && (
                     <Button
                       type="button"
-                      size="compact"
+                      size="sm"
                       variant="ghost"
                       icon="pencil-simple"
                       aria-label={`${t.common.edit} ${person.full_name}`}
@@ -321,7 +321,7 @@ export function PeoplePage() {
                     <Button
                       key={change}
                       type="button"
-                      size="compact"
+                      size="sm"
                       variant={change === 'approve' ? 'primary' : 'secondary'}
                       icon={change === 'approve' || change === 'reactivate' ? 'check' : 'x'}
                       aria-label={`${p.transitions[change]} ${person.full_name}`}

@@ -1,22 +1,24 @@
-# Reporte de sincronización 2026-12-08 (incremental)
+# Reporte de sincronización (incremental, 2026-12-16)
 
 ## Docs
-- context, status, rollback-main: actualizados (renombrados a 2026-12-08). Único cambio verificado: los tres repos (back, front, page) llaman a `lumina-w/engineering-standards` en `@v1.15.7` (antes `@v1.14.1`).
-- Sin cambios de código de aplicación en el rango; el resto son bumps de dependencias y workflows.
+- Actualizados: `data-model` (StockMovement.reverses, migración inventory/0024, regla de vacunas fuera del hato y fecha posterior a la salida), `product` (reversa única de movimientos), `status` (sección nueva de `dev` del 2026-12-15).
+- Sin cambios: `context`, `design`, `commercial`. Los cambios de `ui/` (fundaciones, átomos, pruebas de Storybook y archivos de marca) y de `docs/` y `page/` no contradicen lo ya documentado; no se auditaron a fondo en modo incremental.
 
 ## Desincronizaciones
 | Doc | Qué decía | Qué dice el repo | Acción |
 |---|---|---|---|
-| context, status, rollback-main | `engineering-standards@v1.14.1` | `@v1.15.7` en los workflows de los tres repos | Corregido |
+| data-model | Un movimiento podía invertirse sin límite (sin campo) | `StockMovement.reverses` uno a uno; segunda reversa responde 400 | Corregido |
+| data-model | `is_expired` / `is_due_soon` sin condición del animal | Exigen `animal_in_herd` | Corregido |
 
 ## Inconsistencias en los repos
-Ninguna detectada.
+- Ninguna nueva detectada. El defecto previo de `dose_supply` declarado dos veces sigue anotado en `data-model`; no se re-verificó.
 
 ## Dudas
-Ninguna.
+- No verificado si estos cambios ya están en `stg` o `main`.
+- `context` describe reglas de vacunas y reversas en general; no se tocó, revisar si se quiere repetir allí la regla nueva.
 
 ## Generado por script
 
 - Modo: incremental
-- Docs asignados a Claude: context, status, rollback-main
-- Docs generados por script: api/docs/products/terracore/changelog-2026-12-08.md
+- Docs asignados a Claude: context, status, data-model, product, design, commercial
+- Docs generados por script: api/docs/products/terracore/changelog-2026-12-16.md

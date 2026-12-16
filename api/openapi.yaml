@@ -1464,6 +1464,143 @@ paths:
               schema:
                 $ref: '#/components/schemas/Client'
           description: ''
+  /api/v1/clients/{client_id}/source-records/:
+    get:
+      operationId: clients_source_records_retrieve
+      parameters:
+      - in: path
+        name: client_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - commercial
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ClientSources'
+          description: ''
+    post:
+      operationId: clients_source_records_create
+      parameters:
+      - in: path
+        name: client_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - commercial
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SourceAssociation'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+        '409':
+          description: No response body
+  /api/v1/clients/{client_id}/source-records/{link_id}/:
+    delete:
+      operationId: clients_source_records_destroy
+      parameters:
+      - in: path
+        name: client_id
+        schema:
+          type: integer
+        required: true
+      - in: path
+        name: link_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - commercial
+      security:
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/clients/{client_id}/source-records/contacts/{contact_id}/:
+    put:
+      operationId: clients_source_records_contacts_update
+      parameters:
+      - in: path
+        name: client_id
+        schema:
+          type: integer
+        required: true
+      - in: path
+        name: contact_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - commercial
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ContactReview'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+    delete:
+      operationId: clients_source_records_contacts_destroy
+      parameters:
+      - in: path
+        name: client_id
+        schema:
+          type: integer
+        required: true
+      - in: path
+        name: contact_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - commercial
+      security:
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/clients/{client_id}/source-records/search/:
+    post:
+      operationId: clients_source_records_search_create
+      parameters:
+      - in: path
+        name: client_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - commercial
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SourceSearch'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ClientSources'
+          description: ''
   /api/v1/clients/{id}/:
     get:
       operationId: clients_retrieve
@@ -1559,6 +1696,158 @@ paths:
       - agentToken: []
       responses:
         '204':
+          description: No response body
+  /api/v1/commercial/company-connections/:
+    get:
+      operationId: commercial_company_connections_list
+      description: Configure a shared business source before authorizing access to
+        its data.
+      tags:
+      - commercial
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/CompanyConnection'
+          description: ''
+    post:
+      operationId: commercial_company_connections_create
+      description: Configure a shared business source before authorizing access to
+        its data.
+      tags:
+      - commercial
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CompanyConnection'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CompanyConnection'
+          description: ''
+  /api/v1/commercial/company-connections/{id}/:
+    get:
+      operationId: commercial_company_connections_retrieve
+      description: Configure a shared business source before authorizing access to
+        its data.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this company connection.
+        required: true
+      tags:
+      - commercial
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CompanyConnection'
+          description: ''
+    patch:
+      operationId: commercial_company_connections_partial_update
+      description: Configure a shared business source before authorizing access to
+        its data.
+      parameters:
+      - in: header
+        name: X-Base-Version
+        schema:
+          type: string
+        description: The last observed updated_at value.
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this company connection.
+        required: true
+      tags:
+      - commercial
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedCompanyConnectionPatch'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CompanyConnection'
+          description: ''
+  /api/v1/commercial/company-connections/{id}/authorize/:
+    post:
+      operationId: commercial_company_connections_authorize_create
+      description: Configure a shared business source before authorizing access to
+        its data.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this company connection.
+        required: true
+      tags:
+      - commercial
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthorizationLink'
+          description: ''
+  /api/v1/commercial/company-connections/{id}/revoke/:
+    post:
+      operationId: commercial_company_connections_revoke_create
+      description: Configure a shared business source before authorizing access to
+        its data.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this company connection.
+        required: true
+      tags:
+      - commercial
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CompanyConnection'
+          description: ''
+  /api/v1/commercial/company-connections/google-callback/:
+    get:
+      operationId: commercial_company_connections_google_callback_retrieve
+      description: Configure a shared business source before authorizing access to
+        its data.
+      tags:
+      - commercial
+      security:
+      - cookieAuth: []
+      responses:
+        '302':
           description: No response body
   /api/v1/commercial/contracts/:
     get:
@@ -1978,6 +2267,72 @@ paths:
       responses:
         '204':
           description: No response body
+  /api/v1/commercial/inbox/:
+    get:
+      operationId: commercial_inbox_retrieve
+      tags:
+      - commercial
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Inbox'
+          description: ''
+  /api/v1/commercial/inbox/gmail/lead/:
+    post:
+      operationId: commercial_inbox_gmail_lead_create
+      tags:
+      - commercial
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GmailLeadInput'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LeadLink'
+          description: ''
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LeadLink'
+          description: ''
+  /api/v1/commercial/inbox/whatsapp/{id}/lead/:
+    post:
+      operationId: commercial_inbox_whatsapp_lead_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - commercial
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LeadLink'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LeadLink'
+          description: ''
   /api/v1/commercial/opportunities/{id}/draft-proposal/:
     post:
       operationId: commercial_opportunities_draft_proposal_create
@@ -18520,6 +18875,14 @@ components:
       - otpauth_url
       - qr_svg
       - secret
+    AuthorizationLink:
+      type: object
+      properties:
+        url:
+          type: string
+          format: uri
+      required:
+      - url
     AutonomyLevelEnum:
       enum:
       - 0
@@ -19309,6 +19672,25 @@ components:
         * `on_hold` - On hold
         * `done` - Done
         * `cancelled` - Cancelled
+    ClientSources:
+      type: object
+      properties:
+        sources:
+          type: array
+          items:
+            $ref: '#/components/schemas/SourceGroup'
+        contacts:
+          type: array
+          items:
+            $ref: '#/components/schemas/VerifiedContact'
+        next_action:
+          allOf:
+          - $ref: '#/components/schemas/NextAction'
+          nullable: true
+      required:
+      - contacts
+      - next_action
+      - sources
     CloseCancellation:
       type: object
       properties:
@@ -19441,6 +19823,84 @@ components:
           readOnly: true
       required:
       - updated_at
+    CompanyConnection:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        provider:
+          $ref: '#/components/schemas/CompanyConnectionProviderEnum'
+        account_email:
+          type: string
+          format: email
+          maxLength: 254
+        drive_folder_id:
+          oneOf:
+          - type: string
+            maxLength: 128
+            pattern: ^[A-Za-z0-9_-]+$
+          - type: string
+            maxLength: 0
+        paused:
+          type: boolean
+        status:
+          allOf:
+          - $ref: '#/components/schemas/CompanyConnectionStatusEnum'
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+        authorized:
+          type: boolean
+          readOnly: true
+        sync_error:
+          type: string
+          readOnly: true
+        last_synced_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        stale:
+          type: boolean
+          readOnly: true
+      required:
+      - account_email
+      - authorized
+      - created_at
+      - id
+      - last_synced_at
+      - provider
+      - stale
+      - status
+      - sync_error
+      - updated_at
+    CompanyConnectionProviderEnum:
+      enum:
+      - gmail
+      - drive
+      type: string
+      description: |-
+        * `gmail` - Gmail
+        * `drive` - Google Drive
+    CompanyConnectionStatusEnum:
+      enum:
+      - authorization_required
+      - paused
+      - connected
+      - error
+      type: string
+      description: |-
+        * `authorization_required` - Authorization required
+        * `paused` - Paused
+        * `connected` - Connected
+        * `error` - Needs attention
     Complete:
       type: object
       properties:
@@ -19504,6 +19964,14 @@ components:
       - created_at
       - id
       - name
+    ContactReview:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+      required:
+      - email
     Content:
       type: object
       properties:
@@ -21061,6 +21529,30 @@ components:
       - created_at
       - id
       - month
+    GmailLeadInput:
+      type: object
+      properties:
+        account:
+          type: string
+          format: email
+        thread_id:
+          type: string
+          maxLength: 255
+          pattern: ^[A-Za-z0-9_-]+$
+        email:
+          type: string
+          format: email
+        lead:
+          type: integer
+          minimum: 1
+        product:
+          type: integer
+        service:
+          type: integer
+      required:
+      - account
+      - email
+      - thread_id
     HandbookArticle:
       type: object
       properties:
@@ -21275,6 +21767,77 @@ components:
         * `low` - Low
         * `medium` - Medium
         * `high` - High
+    Inbox:
+      type: object
+      properties:
+        gmail_status:
+          type: string
+        meta_status:
+          $ref: '#/components/schemas/MetaStatusEnum'
+        rows:
+          type: array
+          items:
+            $ref: '#/components/schemas/InboxRow'
+      required:
+      - gmail_status
+      - meta_status
+      - rows
+    InboxRow:
+      type: object
+      properties:
+        id:
+          type: string
+        channel:
+          type: string
+        title:
+          type: string
+        contact:
+          type: string
+        at:
+          type: string
+          format: date-time
+        lead_id:
+          type: integer
+          nullable: true
+        url:
+          type: string
+          format: uri
+          default: ''
+        account:
+          type: string
+          default: ''
+        opted_out:
+          type: boolean
+          default: false
+        handoff:
+          type: boolean
+          default: false
+        stage:
+          type: string
+          default: ''
+        interest:
+          type: string
+          default: ''
+        owner:
+          type: string
+          default: ''
+        next_action:
+          type: string
+          default: ''
+        senders:
+          type: array
+          items:
+            $ref: '#/components/schemas/Sender'
+        ad_id:
+          type: string
+          default: ''
+      required:
+      - at
+      - channel
+      - contact
+      - id
+      - lead_id
+      - title
     Incident:
       type: object
       properties:
@@ -21951,6 +22514,7 @@ components:
           type: string
           format: date-time
           readOnly: true
+          nullable: true
         consent_version:
           type: string
           readOnly: true
@@ -22012,6 +22576,24 @@ components:
       - source
       - stage
       - updated_at
+    LeadChoice:
+      type: object
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+      required:
+      - id
+      - title
+    LeadLink:
+      type: object
+      properties:
+        lead:
+          type: integer
+          minimum: 1
+      required:
+      - lead
     LeadStageEnum:
       enum:
       - new
@@ -22221,6 +22803,14 @@ components:
           description: The customer's answer, recorded by the team.
       required:
       - body
+    MetaStatusEnum:
+      enum:
+      - configured
+      - disabled
+      type: string
+      description: |-
+        * `configured` - configured
+        * `disabled` - disabled
     MethodEnum:
       enum:
       - email
@@ -22294,6 +22884,22 @@ components:
           nullable: true
       required:
       - sprint
+    NextAction:
+      type: object
+      properties:
+        title:
+          type: string
+        due_date:
+          type: string
+          format: date
+          nullable: true
+        task_id:
+          type: integer
+          nullable: true
+      required:
+      - due_date
+      - task_id
+      - title
     Objective:
       type: object
       properties:
@@ -23402,6 +24008,51 @@ components:
         updated_at:
           type: string
           format: date-time
+          readOnly: true
+    PatchedCompanyConnectionPatch:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        account_email:
+          type: string
+          format: email
+          maxLength: 254
+        drive_folder_id:
+          oneOf:
+          - type: string
+            maxLength: 128
+            pattern: ^[A-Za-z0-9_-]+$
+          - type: string
+            maxLength: 0
+        paused:
+          type: boolean
+        status:
+          allOf:
+          - $ref: '#/components/schemas/CompanyConnectionStatusEnum'
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+        authorized:
+          type: boolean
+          readOnly: true
+        sync_error:
+          type: string
+          readOnly: true
+        last_synced_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        stale:
+          type: boolean
           readOnly: true
     PatchedContact:
       type: object
@@ -28350,6 +29001,22 @@ components:
           maxLength: 4096
       required:
       - text
+    Sender:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+        name:
+          type: string
+        leads:
+          type: array
+          items:
+            $ref: '#/components/schemas/LeadChoice'
+      required:
+      - email
+      - leads
+      - name
     SensitivityEnum:
       enum:
       - public
@@ -28620,6 +29287,100 @@ components:
         * `x` - X
         * `tiktok` - TikTok
         * `youtube` - YouTube
+    SourceAssociation:
+      type: object
+      properties:
+        provider:
+          $ref: '#/components/schemas/CompanyConnectionProviderEnum'
+        account:
+          type: string
+          format: email
+        object_id:
+          type: string
+          maxLength: 255
+          pattern: ^[A-Za-z0-9_-]+$
+      required:
+      - account
+      - object_id
+      - provider
+    SourceGroup:
+      type: object
+      properties:
+        provider:
+          type: string
+        account:
+          type: string
+        status:
+          type: string
+        error:
+          type: string
+        stale:
+          type: boolean
+        linked:
+          type: array
+          items:
+            $ref: '#/components/schemas/SourceRecord'
+        candidates:
+          type: array
+          items:
+            $ref: '#/components/schemas/SourceRecord'
+        more:
+          type: boolean
+      required:
+      - account
+      - candidates
+      - error
+      - linked
+      - more
+      - provider
+      - stale
+      - status
+    SourceRecord:
+      type: object
+      properties:
+        object_id:
+          type: string
+        title:
+          type: string
+        activity:
+          type: string
+          format: date-time
+          nullable: true
+        participants:
+          type: array
+          items:
+            type: string
+            format: email
+        mime_type:
+          type: string
+        archived:
+          type: boolean
+        url:
+          type: string
+          format: uri
+        match:
+          type: string
+        link_id:
+          type: integer
+          nullable: true
+      required:
+      - activity
+      - archived
+      - link_id
+      - match
+      - mime_type
+      - object_id
+      - participants
+      - title
+      - url
+    SourceSearch:
+      type: object
+      properties:
+        query:
+          type: string
+          maxLength: 255
+      required:
+      - query
     Sprint:
       type: object
       properties:
@@ -29882,6 +30643,23 @@ components:
           maxLength: 1024
       required:
       - endpoint
+    VerifiedContact:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        email:
+          type: string
+          format: email
+        verified:
+          type: boolean
+      required:
+      - email
+      - id
+      - name
+      - verified
     Vulnerability:
       type: object
       properties:

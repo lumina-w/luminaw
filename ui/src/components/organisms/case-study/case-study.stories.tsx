@@ -2,12 +2,14 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Text } from '@/components/atoms/text/text';
 import { Figure } from '@/components/molecules/figure/figure';
 import { Modes } from '@/components/story-kit';
-import logo from '@/assets/brands/wavival/logo.webp';
+import logo from '@/brands/wavival/source/mark.webp';
 import { CaseStudy } from '@/components/organisms/case-study/case-study';
 
-const meta = { title: 'Organisms/CaseStudy', component: CaseStudy } satisfies Meta<
-  typeof CaseStudy
->;
+const meta = {
+  title: 'Organisms/CaseStudy',
+  tags: ['experimental'],
+  component: CaseStudy,
+} satisfies Meta<typeof CaseStudy>;
 export default meta;
 type Story = StoryObj;
 

@@ -149,8 +149,8 @@ export function InvitationsPage() {
         className="m-auto"
         open={showForm}
         title={
-          <Text as="span" variant="heading-sm">
-            {p.inviteTitle}
+          <Text asChild variant="heading-sm">
+            <span>{p.inviteTitle}</span>
           </Text>
         }
         onClose={() => setShowForm(false)}
@@ -210,8 +210,8 @@ export function InvitationsPage() {
         className="m-auto"
         open={issued !== null}
         title={
-          <Text as="span" variant="heading-sm">
-            {p.linkTitle}
+          <Text asChild variant="heading-sm">
+            <span>{p.linkTitle}</span>
           </Text>
         }
         onClose={() => setIssued(null)}
@@ -274,7 +274,7 @@ export function InvitationsPage() {
                 <div>
                   <Button
                     type="button"
-                    size="compact"
+                    size="sm"
                     variant="ghost"
                     icon="x"
                     onClick={() => void revoke(invitation)}

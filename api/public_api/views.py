@@ -231,6 +231,44 @@ def whatsapp_webhook(request):
 whatsapp_webhook.is_public_api = True
 
 
+@csrf_exempt
+@require_http_methods(["GET", "POST"])
+def meta_lead_ads_webhook(request):
+    """Verify Meta's callback and enqueue signed lead notifications for background import."""
+    from django.http import HttpResponse
+
+    from commercial import meta_leads
+
+    if not meta_leads.configured():
+        return HttpResponse(status=503)
+    if request.method == "GET":
+        supplied = request.GET.get("hub.verify_token", "")
+        if request.GET.get("hub.mode") != "subscribe" or not hmac.compare_digest(supplied, settings.META_LEAD_ADS_VERIFY_TOKEN):
+            return HttpResponse(status=403)
+        return HttpResponse(request.GET.get("hub.challenge", ""), content_type="text/plain")
+
+    try:
+        size = int(request.META.get("CONTENT_LENGTH", "0"))
+        if request.content_type != "application/json" or not 0 < size <= 1_048_576:
+            return HttpResponse(status=413)
+        body = request.body
+        if len(body) != size:
+            return HttpResponse(status=400)
+        if not meta_leads.valid_signature(body, request.headers.get("X-Hub-Signature-256", "")):
+            return HttpResponse(status=403)
+        payload = json.loads(body)
+        meta_leads.receive(payload)
+    except (ValueError, UnicodeDecodeError, RequestDataTooBig, meta_leads.MetaLeadFailure):
+        return HttpResponse(status=400)
+    except Exception:
+        logger.error("meta_lead_ads.webhook_processing_failed")
+        return HttpResponse(status=503)
+    return HttpResponse(status=200)
+
+
+meta_lead_ads_webhook.is_public_api = True
+
+
 def public_catalog_endpoint(view):
     """Mark a view as a read-only public catalog endpoint and enforce optional bearer token auth."""
 

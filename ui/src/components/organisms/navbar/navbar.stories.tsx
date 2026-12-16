@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
-import luminaWIcon from '@/assets/brands/lumina-w/icon-192.png';
+import luminaWIcon from '@/brands/lumina-w/generated/icon-192.png';
 import { IconButton } from '@/components/atoms/button/button';
 import { Tooltip } from '@/components/atoms/tooltip/tooltip';
 import { Logo } from '@/components/molecules/logo/logo';
@@ -8,7 +8,11 @@ import { Navbar, type NavbarProps } from '@/components/organisms/navbar/navbar';
 import { ModuleSearch } from '@/components/organisms/module-search/module-search';
 import { moduleSearchExample } from '@/components/organisms/module-search/module-search-example';
 
-const meta = { title: 'Organisms/Navbar', component: Navbar } satisfies Meta<typeof Navbar>;
+const meta = {
+  title: 'Organisms/Navbar',
+  tags: ['experimental'],
+  component: Navbar,
+} satisfies Meta<typeof Navbar>;
 export default meta;
 type Story = StoryObj<typeof Navbar>;
 

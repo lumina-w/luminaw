@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import luminaWIcon from '@/assets/brands/lumina-w/icon-192.png';
+import luminaWIcon from '@/brands/lumina-w/generated/icon-192.png';
 import { Logo } from '@/components/molecules/logo/logo';
 import { authCopy } from '@/components/auth-example';
 import { CenteredModes } from '@/components/story-kit';
@@ -13,6 +13,7 @@ interface Args {
 
 const meta = {
   title: 'Organisms/SignUpForm',
+  tags: ['experimental'],
   args: { language: 'es' },
   argTypes: { language: { control: 'inline-radio', options: ['en', 'es'] } },
   parameters: { layout: 'fullscreen' },

@@ -17,7 +17,7 @@ export async function GET() {
     language: IN_LANGUAGE[locale],
     selfUrl: absoluteUrl('/feed.xml', locale),
     copyright: `© ${new Date().getFullYear()} ${SITE.brand}`,
-    imageUrl: `${SITE_URL}/brand/logo-w-sm.png`,
+    imageUrl: `${SITE_URL}/logo-512.png`,
     items: posts.map((p) => ({
       title: p.title,
       url: absoluteUrl(`/posts/${p.slug}`, locale),

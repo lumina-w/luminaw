@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Modes } from '@/components/story-kit';
 import * as A from '@/components/atoms/index';
-import wavivalIcon from '@/assets/brands/wavival/icon-192.png';
+import wavivalIcon from '@/brands/wavival/generated/icon-192.png';
 
-const meta = { title: 'Atoms/Avatar', component: A.Avatar } satisfies Meta;
+const meta = { title: 'Atoms/Avatar', tags: ['experimental'], component: A.Avatar } satisfies Meta;
 export default meta;
 type Story = StoryObj;
 export const Default: Story = {

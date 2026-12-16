@@ -1,6 +1,12 @@
 'use client';
 
-import { useState, type ChangeEvent, type CSSProperties, type InputHTMLAttributes } from 'react';
+import {
+  useState,
+  type ChangeEvent,
+  type CSSProperties,
+  type InputHTMLAttributes,
+  type Ref,
+} from 'react';
 import { cn } from '@/lib/cn';
 import type { DisabledState } from '@/lib/disabled';
 import { useDisabledHint } from '@/components/atoms/form/form';
@@ -11,6 +17,8 @@ export type SliderProps = Omit<
   'type' | 'value' | 'defaultValue' | 'disabled'
 > &
   DisabledState & {
+    /** The input, as a form library expects. */
+    ref?: Ref<HTMLInputElement>;
     value?: number;
     defaultValue?: number;
     min?: number;
@@ -19,7 +27,7 @@ export type SliderProps = Omit<
     /** Spoken and shown value when the number alone is unclear ("3 pages", "COP 2.000.000"). */
     formatValue?: (value: number) => string;
     /** Prints the current value at the end of the track. */
-    showValue?: boolean;
+    valued?: boolean;
   };
 
 /** Range input on the brand track: budgets, quantities, filters by amount. */
@@ -31,7 +39,7 @@ export function Slider({
   onValueChange,
   onChange,
   formatValue,
-  showValue = false,
+  valued = false,
   className,
   disabled,
   disabledReason,
@@ -66,7 +74,7 @@ export function Slider({
           {...props}
           aria-describedby={hint.describedBy}
         />
-        {showValue && (
+        {valued && (
           <span aria-hidden="true" className="w-slider__value">
             {text ?? current}
           </span>

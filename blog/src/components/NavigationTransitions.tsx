@@ -100,7 +100,7 @@ export function NavigationTransitions() {
     <div className={`loader${visible ? '' : ' loader--hidden'}`} aria-hidden="true">
       <div className="loader__inner">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img className="loader__logo" src="/brand/logo.webp" alt="" width="48" height="48" />
+        <img className="loader__logo" src="/logo-128.webp" alt="" width="48" height="48" />
         <div className="loader__bar">
           <div className="loader__bar-fill" style={filled ? { width: '100%' } : undefined} />
         </div>

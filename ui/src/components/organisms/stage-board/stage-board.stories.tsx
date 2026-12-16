@@ -54,6 +54,7 @@ function Example() {
 
 const meta = {
   title: 'Organisms/StageBoard',
+  tags: ['experimental'],
   component: StageBoard,
   args: { label: 'Embudo', columns: initial },
 } satisfies Meta<typeof StageBoard>;

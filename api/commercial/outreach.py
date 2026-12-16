@@ -197,7 +197,7 @@ def first_touch(lead_id, client=None):
     """Qualify a new lead and write, then send or keep as a draft, its first email."""
     lead = Lead.objects.select_related("product", "service").filter(pk=lead_id).first()
     sales = agent()
-    if lead is None or sales is None or LeadOutreach.objects.filter(lead=lead).exists() or lead.stage in CLOSED_STAGES:
+    if lead is None or lead.consent_at is None or not lead.consent_version or sales is None or LeadOutreach.objects.filter(lead=lead).exists() or lead.stage in CLOSED_STAGES:
         return None
     try:
         answer, run = claude.ask(
@@ -250,6 +250,9 @@ def follow_ups(now=None, client=None):
         lead = outreach.lead
         if lead.stage in CLOSED_STAGES:
             stop(lead, f"lead_{lead.stage}", now)
+            continue
+        if lead.consent_at is None or not lead.consent_version:
+            stop(lead, "consent_missing", now)
             continue
         step = outreach.emails_sent + 1
         earlier = "\n\n".join(f"Email {email.step} ({email.sent_at:%Y-%m-%d}):\n{email.body}" for email in lead.emails.filter(status=LeadEmail.Status.SENT))

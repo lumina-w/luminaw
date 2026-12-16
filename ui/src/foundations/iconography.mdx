@@ -1,0 +1,61 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { IconCatalog, TokenTable } from '@/foundations/blocks';
+
+<Meta title="Foundations/Iconography" />
+
+# Iconography
+
+The icons are [Phosphor](https://phosphoricons.com) glyphs drawn with `currentColor`, used
+through the `Icon` atom or as files (`@luminaw/ui/icons/<name>.svg`). An icon supports a
+label; it rarely replaces it.
+
+## When to use which
+
+- An icon with no visible text next to it needs a `label`, which becomes its accessible name.
+- An icon next to visible text is decorative: leave `label` out and it is hidden from
+  assistive technology.
+- An icon takes the colour of its text. Standalone icons use the link colour.
+- Pick the size by where it sits: `icon-sm` in chips, tags and captions, `icon-compact` in
+  compact buttons, `icon-md` by default (buttons, inputs, navigation), `icon-lg` for standalone
+  icons and icon buttons.
+- Names describe the glyph, never its use: `mailbox`, not `send-email`.
+
+## Tokens
+
+### Sizes
+
+<TokenTable group="size" only="icon-" preview="box" />
+
+### Catalog
+
+<IconCatalog />
+
+## Modes and preferences
+
+- **Dark mode** needs nothing: icons are drawn with `currentColor` and follow the text role.
+- **Forced colours** paint them in the system text colour, for the same reason.
+- **Reduced motion** does not apply; icons do not move.
+
+## Accessibility
+
+- **1.1.1 Non-text Content:** `Icon` with a `label` renders `role="img"` and `aria-label`;
+  without one it is `aria-hidden`. Every story runs axe (`e2e/a11y.spec.ts`).
+- **1.4.11 Non-text Contrast:** an icon that carries meaning on its own takes a text or link
+  role, which reaches 3:1 on its background in both modes (`tests/tokens.test.ts`).
+- **2.5.3 Label in Name:** when a control shows text next to its icon, the accessible name
+  starts with that text; the icon does not add its own name.
+
+## In code
+
+- `<Icon name="mailbox" />` next to text, `<Icon name="mailbox" label="Inbox" />` alone.
+- CSS: `var(--w-size-icon-md)` for a part that must match an icon.
+- File: `@luminaw/ui/icons/<name>.svg`.
+
+## Do and don't
+
+| Do                                       | Don't                                        |
+| ---------------------------------------- | -------------------------------------------- |
+| Give an icon-only button a `label`       | Ship an icon-only control with no name       |
+| Let the icon take the colour of its text | Colour an icon to carry a meaning alone      |
+| Name the glyph by its shape              | Name it by the action of one screen          |
+| Ask for a glyph that is missing          | Paste an SVG from another set into a product |

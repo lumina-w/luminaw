@@ -143,80 +143,86 @@ export function MarketingOverviewPage() {
             ) : (
               <div className="grid gap-(--w-space-4) lg:grid-cols-2">
                 {data.campaigns.map((row) => (
-                  <Card key={row.id} as="section" className="grid gap-(--w-space-2) wrap-anywhere">
-                    <div className="flex flex-wrap items-center justify-between gap-(--w-space-2)">
-                      <Heading level={4} variant="heading-xs">
-                        {row.name}
-                      </Heading>
-                      <StatusBadge tone={CAMPAIGN_TONES[row.status]}>
-                        {m.campaignStatus[row.status]}
-                      </StatusBadge>
-                    </div>
-                    <Row label={m.spend}>
-                      <Text variant="body-sm">{money(row.spend_cop)}</Text>
-                    </Row>
-                    <Row label={m.leads}>
-                      <Text variant="body-sm">{String(row.leads)}</Text>
-                    </Row>
-                    <Row label={m.signups}>
-                      <Text variant="body-sm">{`${row.signups} / ${row.paying_accounts}`}</Text>
-                    </Row>
-                    <Row label={m.won}>
-                      <Text variant="body-sm">{`${row.won} · ${money(row.won_value_cop)}`}</Text>
-                    </Row>
-                    <Row label={m.costPerLead}>
-                      <Text variant="body-sm">{money(row.cost_per_lead_cop) ?? none}</Text>
-                    </Row>
-                    <Row label={m.costPerPaying}>
-                      <Text variant="body-sm">
-                        {money(row.cost_per_paying_account_cop) ?? none}
-                      </Text>
-                    </Row>
-                    <Row label={m.returnOnSpend}>
-                      <Text variant="body-sm">
-                        {row.return_on_spend ? `${row.return_on_spend}x` : none}
-                      </Text>
-                    </Row>
+                  <Card key={row.id} asChild className="grid gap-(--w-space-2) wrap-anywhere">
+                    <section>
+                      <div className="flex flex-wrap items-center justify-between gap-(--w-space-2)">
+                        <Heading level={4} variant="heading-xs">
+                          {row.name}
+                        </Heading>
+                        <StatusBadge tone={CAMPAIGN_TONES[row.status]}>
+                          {m.campaignStatus[row.status]}
+                        </StatusBadge>
+                      </div>
+                      <Row label={m.spend}>
+                        <Text variant="body-sm">{money(row.spend_cop)}</Text>
+                      </Row>
+                      <Row label={m.leads}>
+                        <Text variant="body-sm">{String(row.leads)}</Text>
+                      </Row>
+                      <Row label={m.signups}>
+                        <Text variant="body-sm">{`${row.signups} / ${row.paying_accounts}`}</Text>
+                      </Row>
+                      <Row label={m.won}>
+                        <Text variant="body-sm">{`${row.won} · ${money(row.won_value_cop)}`}</Text>
+                      </Row>
+                      <Row label={m.costPerLead}>
+                        <Text variant="body-sm">{money(row.cost_per_lead_cop) ?? none}</Text>
+                      </Row>
+                      <Row label={m.costPerPaying}>
+                        <Text variant="body-sm">
+                          {money(row.cost_per_paying_account_cop) ?? none}
+                        </Text>
+                      </Row>
+                      <Row label={m.returnOnSpend}>
+                        <Text variant="body-sm">
+                          {row.return_on_spend ? `${row.return_on_spend}x` : none}
+                        </Text>
+                      </Row>
+                    </section>
                   </Card>
                 ))}
               </div>
             )}
             <div className="grid gap-(--w-space-4) lg:grid-cols-2">
-              <Card as="section" className="grid gap-(--w-space-2)">
-                <Heading level={3} variant="heading-xs">
-                  {m.byChannel}
-                </Heading>
-                {data.channels.length === 0 ? (
-                  <Text variant="body-sm" tone="secondary">
-                    {m.noMetrics}
-                  </Text>
-                ) : (
-                  data.channels.map((row) => (
-                    <Row key={row.channel} label={m.channels[row.channel]}>
-                      <Text variant="body-sm">
-                        {`${row.leads} ${m.leads.toLowerCase()} · ${money(row.spend_cop)} · ${
-                          row.click_rate ? `${row.click_rate}%` : none
-                        }`}
-                      </Text>
-                    </Row>
-                  ))
-                )}
+              <Card asChild className="grid gap-(--w-space-2)">
+                <section>
+                  <Heading level={3} variant="heading-xs">
+                    {m.byChannel}
+                  </Heading>
+                  {data.channels.length === 0 ? (
+                    <Text variant="body-sm" tone="secondary">
+                      {m.noMetrics}
+                    </Text>
+                  ) : (
+                    data.channels.map((row) => (
+                      <Row key={row.channel} label={m.channels[row.channel]}>
+                        <Text variant="body-sm">
+                          {`${row.leads} ${m.leads.toLowerCase()} · ${money(row.spend_cop)} · ${
+                            row.click_rate ? `${row.click_rate}%` : none
+                          }`}
+                        </Text>
+                      </Row>
+                    ))
+                  )}
+                </section>
               </Card>
-              <Card as="section" className="grid gap-(--w-space-2)">
-                <Heading level={3} variant="heading-xs">
-                  {m.bySource}
-                </Heading>
-                {data.signups_by_source.length === 0 ? (
-                  <Text variant="body-sm" tone="secondary">
-                    {m.noAttribution}
-                  </Text>
-                ) : (
-                  data.signups_by_source.map((row) => (
-                    <Row key={row.source} label={row.source}>
-                      <Text variant="body-sm">{String(row.signups)}</Text>
-                    </Row>
-                  ))
-                )}
+              <Card asChild className="grid gap-(--w-space-2)">
+                <section>
+                  <Heading level={3} variant="heading-xs">
+                    {m.bySource}
+                  </Heading>
+                  {data.signups_by_source.length === 0 ? (
+                    <Text variant="body-sm" tone="secondary">
+                      {m.noAttribution}
+                    </Text>
+                  ) : (
+                    data.signups_by_source.map((row) => (
+                      <Row key={row.source} label={row.source}>
+                        <Text variant="body-sm">{String(row.signups)}</Text>
+                      </Row>
+                    ))
+                  )}
+                </section>
               </Card>
             </div>
           </>

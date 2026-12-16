@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Modes } from '@/components/story-kit';
 import * as A from '@/components/atoms/index';
 
-const meta = { title: 'Atoms/Price', component: A.Price } satisfies Meta;
+const meta = { title: 'Atoms/Price', tags: ['experimental'], component: A.Price } satisfies Meta;
 export default meta;
 type Story = StoryObj;
 export const Default: Story = {

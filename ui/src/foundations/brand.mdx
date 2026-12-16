@@ -1,0 +1,55 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { BrandMarks } from '@/foundations/blocks';
+
+<Meta title="Foundations/Brand" />
+
+# Brand
+
+Each brand has one mark, drawn once in its master (`src/brands/<brand>/source/mark.*`). This page
+holds the decisions about the mark itself: which brand uses it, the space it needs and the
+backgrounds it may sit on. The files a product copies into its build (favicons, app icons, the
+social card, logo rasters) are generated from the master and listed in
+[Guides/Brand files](?path=/docs/guides-brand-files--docs).
+
+<BrandMarks />
+
+## When to use which
+
+- `lumina-w` is the mark of the Lúmina W page, Blog W and Lúmina W OS.
+- `wavival` is the mark of wavival.dev.
+- In an interface, show the mark through the `Logo` molecule, which pairs it with the name.
+- Keep clear space around the mark of at least half its height (the dashed box above).
+- Never show the mark smaller than 16 px on its longest side, the size of the smallest favicon.
+
+## Tokens
+
+The brand has no tokens of its own: its colours are the roles of Colors and its type is the
+typefaces of Typography. The background a brand's opaque files are drawn on is the palette token
+in `src/brands/<brand>/brand.json` (`slate-900` for `lumina-w`, `slate-950` for `wavival`).
+
+## Modes and preferences
+
+The mark has one version for every mode: dark mode, forced colours and reduced motion do not
+change it. That is why it only goes on a background where it keeps its contrast (below).
+
+## Accessibility
+
+- **1.1.1 Non-text Content:** in `Logo` the mark is decorative (`alt=""`) because the name next
+  to it is the accessible name. A mark shown alone needs `alt` with the brand name.
+- **1.4.11 Non-text Contrast:** place the mark only on a background where it keeps 3:1; never
+  on a photo or a colour it was not drawn for.
+
+## In code
+
+- `import { Logo } from '@luminaw/ui'` for the mark with its name.
+- The files to link from a page head, a manifest or a social card, and their sizes, are in
+  [Guides/Brand files](?path=/docs/guides-brand-files--docs).
+
+## Do and don't
+
+| Do                                        | Don't                                     |
+| ----------------------------------------- | ----------------------------------------- |
+| Leave half its height of clear space      | Crowd the mark against text or an edge    |
+| Put it on the canvas or surface of a mode | Put it on a photo where it loses contrast |
+| Use `Logo` so the name travels with it    | Show the mark alone without `alt`         |
+| Use the files the library publishes       | Redraw, recolour or stretch a mark        |

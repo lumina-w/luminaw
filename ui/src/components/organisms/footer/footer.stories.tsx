@@ -1,12 +1,16 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import wavivalLogo from '@/assets/brands/wavival/logo.webp';
+import wavivalLogo from '@/brands/wavival/generated/logo-256.webp';
 import { Text } from '@/components/atoms/text/text';
 import { TextLink } from '@/components/atoms/text-link/text-link';
 import { SocialLinks } from '@/components/molecules/social-links/social-links';
 import { Footer, type FooterProps } from '@/components/organisms/footer/footer';
 import { Newsletter } from '@/components/organisms/newsletter/newsletter';
 
-const meta = { title: 'Organisms/Footer', component: Footer } satisfies Meta<typeof Footer>;
+const meta = {
+  title: 'Organisms/Footer',
+  tags: ['experimental'],
+  component: Footer,
+} satisfies Meta<typeof Footer>;
 export default meta;
 type Story = StoryObj<typeof Footer>;
 
@@ -79,11 +83,11 @@ const example: FooterProps = {
   wordmark: 'acme',
   bottom: (
     <>
-      <Text as="span" variant="caption-sm" tone="secondary">
-        © {new Date().getFullYear()} Acme
+      <Text asChild variant="caption-sm" tone="secondary">
+        <span>© {new Date().getFullYear()} Acme</span>
       </Text>
-      <Text as="span" variant="caption-sm" tone="secondary">
-        Made with care
+      <Text asChild variant="caption-sm" tone="secondary">
+        <span>Made with care</span>
       </Text>
     </>
   ),

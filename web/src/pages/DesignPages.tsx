@@ -43,64 +43,66 @@ export function DesignCatalogPage() {
   return (
     <div className="grid gap-(--w-space-4) lg:grid-cols-2">
       {data.map((system) => (
-        <Card key={system.id} as="section" className="grid gap-(--w-space-2) wrap-anywhere">
-          <div className="flex flex-wrap items-center justify-between gap-(--w-space-2)">
-            <Heading level={2} variant="heading-xs">
-              {system.docs_url ? (
-                <TextLink href={system.docs_url} target="_blank" rel="noreferrer">
-                  {system.name}
-                </TextLink>
-              ) : (
-                system.name
-              )}
+        <Card key={system.id} asChild className="grid gap-(--w-space-2) wrap-anywhere">
+          <section>
+            <div className="flex flex-wrap items-center justify-between gap-(--w-space-2)">
+              <Heading level={2} variant="heading-xs">
+                {system.docs_url ? (
+                  <TextLink href={system.docs_url} target="_blank" rel="noreferrer">
+                    {system.name}
+                  </TextLink>
+                ) : (
+                  system.name
+                )}
+              </Heading>
+              <Badge>{system.latest_version || d.noVersion}</Badge>
+            </div>
+            <Text variant="caption" tone="secondary">
+              {system.package}
+            </Text>
+            <Row label={d.tokenChanges}>
+              <Text variant="body-sm">
+                {d.tokenRow
+                  .replace('{total}', String(system.token_changes))
+                  .replace('{breaking}', String(system.breaking_changes))}
+              </Text>
+            </Row>
+            <Heading level={3} variant="heading-xs">
+              {d.releases}
             </Heading>
-            <Badge>{system.latest_version || d.noVersion}</Badge>
-          </div>
-          <Text variant="caption" tone="secondary">
-            {system.package}
-          </Text>
-          <Row label={d.tokenChanges}>
-            <Text variant="body-sm">
-              {d.tokenRow
-                .replace('{total}', String(system.token_changes))
-                .replace('{breaking}', String(system.breaking_changes))}
-            </Text>
-          </Row>
-          <Heading level={3} variant="heading-xs">
-            {d.releases}
-          </Heading>
-          {system.releases.length === 0 ? (
-            <Text variant="body-sm" tone="secondary">
-              {d.noReleases}
-            </Text>
-          ) : (
-            system.releases.map((release) => (
-              <Row key={release.id} label={release.version}>
-                <Text variant="caption" tone="secondary">
-                  {dates.day(release.released_at)}
-                </Text>
-              </Row>
-            ))
-          )}
-          <Heading level={3} variant="heading-xs">
-            {d.consumers}
-          </Heading>
-          {system.consumers.length === 0 ? (
-            <Text variant="body-sm" tone="secondary">
-              {d.noConsumers}
-            </Text>
-          ) : (
-            system.consumers.map((consumer) => (
-              <Row key={consumer.repository} label={consumer.repository}>
-                <div className="flex flex-wrap items-center gap-(--w-space-2)">
-                  <Text variant="body-sm">{consumer.version}</Text>
-                  <StatusBadge tone={consumer.behind ? 'warning' : 'success'}>
-                    {consumer.behind ? d.behind : d.current}
-                  </StatusBadge>
-                </div>
-              </Row>
-            ))
-          )}
+            {system.releases.length === 0 ? (
+              <Text variant="body-sm" tone="secondary">
+                {d.noReleases}
+              </Text>
+            ) : (
+              system.releases.map((release) => (
+                <Row key={release.id} label={release.version}>
+                  <Text variant="caption" tone="secondary">
+                    {dates.day(release.released_at)}
+                  </Text>
+                </Row>
+              ))
+            )}
+            <Heading level={3} variant="heading-xs">
+              {d.consumers}
+            </Heading>
+            {system.consumers.length === 0 ? (
+              <Text variant="body-sm" tone="secondary">
+                {d.noConsumers}
+              </Text>
+            ) : (
+              system.consumers.map((consumer) => (
+                <Row key={consumer.repository} label={consumer.repository}>
+                  <div className="flex flex-wrap items-center gap-(--w-space-2)">
+                    <Text variant="body-sm">{consumer.version}</Text>
+                    <StatusBadge tone={consumer.behind ? 'warning' : 'success'}>
+                      {consumer.behind ? d.behind : d.current}
+                    </StatusBadge>
+                  </div>
+                </Row>
+              ))
+            )}
+          </section>
         </Card>
       ))}
     </div>

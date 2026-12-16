@@ -19,7 +19,7 @@ def _counts():
 
 @override_settings(APP_ENV="local")
 class BusinessSeedTests(TestCase):
-    def test_every_model_gets_rows_and_a_second_run_creates_nothing(self):
+    def test_business_demo_models_get_rows_and_a_second_run_creates_nothing(self):
         owner = get_user_model().objects.create_user(
             username="owner", email="owner@example.com", is_staff=True, is_superuser=True
         )
@@ -32,7 +32,12 @@ class BusinessSeedTests(TestCase):
         business.seed(ctx)
         first = _counts()
         empty = [label for label, count in first.items() if count == 0]
-        self.assertEqual(empty, [])
+        # The Owner chooses which company resources to register.
+        self.assertEqual(empty, [
+            "commercial.CompanyConnection", "commercial.CompanySourceItem",
+            "commercial.CompanySourceLink", "commercial.CompanyContactVerification", "commercial.GmailLeadSource",
+            "commercial.MetaLeadSource", "commercial.MetaLeadEvent",
+        ])
 
         ctx = SeedContext(owner=owner)
         core.seed(ctx)

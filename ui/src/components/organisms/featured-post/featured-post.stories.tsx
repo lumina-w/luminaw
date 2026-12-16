@@ -1,11 +1,13 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Modes } from '@/components/story-kit';
 import { FeaturedPost } from '@/components/organisms/featured-post/featured-post';
-import logo from '@/assets/brands/wavival/logo.webp';
+import logo from '@/brands/wavival/source/mark.webp';
 
-const meta = { title: 'Organisms/FeaturedPost', component: FeaturedPost } satisfies Meta<
-  typeof FeaturedPost
->;
+const meta = {
+  title: 'Organisms/FeaturedPost',
+  tags: ['experimental'],
+  component: FeaturedPost,
+} satisfies Meta<typeof FeaturedPost>;
 export default meta;
 type Story = StoryObj;
 
