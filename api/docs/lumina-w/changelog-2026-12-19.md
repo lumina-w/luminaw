@@ -1,7 +1,14 @@
 # Lúmina W - Changelog
 
-> Última actualización: 2026-12-15
+> Última actualización: 2026-12-19
 > Generado por el sync desde `git log` de la rama de cada repo fuente.
+
+## 2026-12-19
+
+| Repo | PR | Cambio |
+|---|---|---|
+| terracore-back | - | build(ui): install chromium before the manifests in the ui image |
+| okroot-back | - | fix(ui): read the scanner macros under the kcal key the api stores |
 
 ## 2026-12-15
 
