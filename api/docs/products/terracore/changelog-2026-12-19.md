@@ -1,9 +1,15 @@
 # TerraCore - Changelog
 
-> Última actualización: 2026-12-16
+> Última actualización: 2026-12-19
 > Reemplaza a `changelog-2026-09-29.md`.
 > Fuente: `git log origin/dev` de cada repo. El job diario agrega arriba una entrada por día con cambios.
 > Esta primera versión cubre desde 2026-08-04 (último doc previo) hasta 2026-09-29; las entradas del 2026-10-04, 2026-10-06, 2026-10-09, 2026-10-19, 2026-11-09, 2026-11-12 y 2026-11-13 se agregaron a mano. Fecha = fecha del commit en `dev`.
+
+## 2026-12-19
+
+| Repo | PR | Cambio |
+|---|---|---|
+| terracore-back | - | build(ui): install chromium before the manifests in the ui image |
 
 ## 2026-12-16
 
