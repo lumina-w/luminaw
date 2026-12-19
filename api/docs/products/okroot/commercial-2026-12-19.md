@@ -1,6 +1,6 @@
 # Commercial: OKroot
 
-Última actualización: 2026-12-15
+Última actualización: 2026-12-19
 
 Fuente: documentación existente en este repo (`product`, `context`, `roadmap`, `status`, `data-model`) más las decisiones de la fundadora del 2026-09-29 y del 2026-10-02 (ver `decisions`), marcadas como [DECISIÓN]. Lo no documentado va como [PENDIENTE]. Lo que puede leerse como consejo médico, diagnóstico, tratamiento o garantía de seguridad va como [REQUIERE_REVISIÓN]. Reglas de voz en `brand`.
 
@@ -30,7 +30,7 @@ No disponibles, no comunicar como existentes: "qué hay en mi nevera" (fase 2).
 Sincronizado 2026-12-06: la exclusión de recetas por ingredientes trigger confirmados del usuario ya existe en el código (`apps/recipes/services.py`, `get_available_recipes_for_user`). Si se comunica es decisión comercial: [PENDIENTE].
 
 Funcionalidades experimentales o con contradicciones abiertas: no se convierten en claims.
-- Macros del escáner: el back guarda `kcal`, el front espera `calories` y no se muestran (`status` #1). No comunicar.
+- Macros del escáner: el código del front ya lee `kcal` como el back (`status` #1, resuelto en código el 2026-12-19); falta verificarlo en la app en vivo: [PENDIENTE]. No comunicar hasta entonces.
 - Cuota de escaneos: valor decidido (30 al mes, D2); el back, la app y la landing ya aplican y muestran 30 al mes (`status` #2, sincronizado 2026-12-06).
 - Pagos, Pro, checkout y URLs de retorno de email y pagos: No comunicar. Sincronizado 2026-12-06: las URLs del back ya apuntan a rutas del front en `app.okroot.co` y `expire_subscriptions` corre por cron a las 02:15 (`ops/install-cron.sh`); la contradicción abierta es el precio Pro (USD 4.99 mensual por Stripe en back y app frente a COP en la landing, `status` #2).
 - Confirmación de email: No comunicar. Sincronizado 2026-12-06: el front ya tiene la ruta `/confirm-email` (`product`).
@@ -157,4 +157,4 @@ Regla mientras dure el bloqueo (hasta que el producto cobre lo decidido): no pub
 16. Educación general no médica: cada pieza requiere revisión de que no sea consejo.
 17. Regla "sin claims médicos" vigente sin definición: falta criterio de qué cuenta como claim médico.
 
-*Sincronizado: 2026-12-15 | Commits revisados: okroot-back e6e8ef1, okroot-front daf3dd2, okroot-page 59a7255*
+*Sincronizado: 2026-12-19 | Commits revisados: okroot-back 9e6241d, okroot-front daf3dd2, okroot-page 59a7255*
