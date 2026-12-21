@@ -1,24 +1,27 @@
-# Reporte de sincronización (incremental, 2026-12-16)
+# Reporte de sincronizacion 2026-12-21 (incremental)
 
 ## Docs
-- Actualizados: `data-model` (StockMovement.reverses, migración inventory/0024, regla de vacunas fuera del hato y fecha posterior a la salida), `product` (reversa única de movimientos), `status` (sección nueva de `dev` del 2026-12-15).
-- Sin cambios: `context`, `design`, `commercial`. Los cambios de `ui/` (fundaciones, átomos, pruebas de Storybook y archivos de marca) y de `docs/` y `page/` no contradicen lo ya documentado; no se auditaron a fondo en modo incremental.
+- context: sin cambios.
+- status: sin cambios.
+
+## Cambios revisados
+- terracore-back `01f7882..e373393`: un commit (c1aa4af6, `build(ui): install chromium before the manifests in the ui image`) que solo toca `ui/Dockerfile`. Es un detalle de build de la imagen `ui`; ningun dato de `context` ni `status` depende de el.
 
 ## Desincronizaciones
-| Doc | Qué decía | Qué dice el repo | Acción |
+| Doc | Que decia | Que dice el repo | Accion |
 |---|---|---|---|
-| data-model | Un movimiento podía invertirse sin límite (sin campo) | `StockMovement.reverses` uno a uno; segunda reversa responde 400 | Corregido |
-| data-model | `is_expired` / `is_due_soon` sin condición del animal | Exigen `animal_in_herd` | Corregido |
+| Ninguna | | | |
 
 ## Inconsistencias en los repos
-- Ninguna nueva detectada. El defecto previo de `dose_supply` declarado dos veces sigue anotado en `data-model`; no se re-verificó.
+- Ninguna detectada.
 
-## Dudas
-- No verificado si estos cambios ya están en `stg` o `main`.
-- `context` describe reglas de vacunas y reversas en general; no se tocó, revisar si se quiere repetir allí la regla nueva.
+## Dudas para la usuaria
+- Ninguna.
+
+*Sincronizado: 2026-12-21 | Commits revisados: terracore-back e373393*
 
 ## Generado por script
 
 - Modo: incremental
-- Docs asignados a Claude: context, status, data-model, product, design, commercial
-- Docs generados por script: api/docs/products/terracore/changelog-2026-12-16.md
+- Docs asignados a Claude: context, status
+- Docs generados por script: api/docs/products/terracore/changelog-2026-12-21.md
