@@ -10,7 +10,7 @@
     },
     "terracore-back": {
       "branch": "dev",
-      "sha": "01f78826f298dff0441ea7fd88687fdd53ec9cbd"
+      "sha": "e373393e8f828f139ba92d342c7a62bb34cf4427"
     },
     "terracore-front": {
       "branch": "dev",
@@ -22,7 +22,7 @@
     },
     "okroot-back": {
       "branch": "dev",
-      "sha": "e5998ac35b967b5e0b073b8ea3a2bdfee07d62eb"
+      "sha": "9e6241db3ad2aa2ec52753a0d73ffb34cacdd3f5"
     },
     "okroot-front": {
       "branch": "dev",
