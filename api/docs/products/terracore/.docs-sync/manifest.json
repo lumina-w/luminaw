@@ -1,8 +1,8 @@
 {
   "terracore-back": {
     "branch": "dev",
-    "sha": "01f78826f298dff0441ea7fd88687fdd53ec9cbd",
-    "previous_sha": "e7567006ab19e7a1c27ad63165050cc3e569ddf7"
+    "sha": "e373393e8f828f139ba92d342c7a62bb34cf4427",
+    "previous_sha": "01f78826f298dff0441ea7fd88687fdd53ec9cbd"
   },
   "terracore-front": {
     "branch": "dev",
