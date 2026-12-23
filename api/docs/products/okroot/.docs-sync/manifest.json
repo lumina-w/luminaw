@@ -1,8 +1,8 @@
 {
   "okroot-back": {
     "branch": "dev",
-    "sha": "e5998ac35b967b5e0b073b8ea3a2bdfee07d62eb",
-    "previous_sha": "e6e8ef1603562e8c7b79554e0cfad14820a56f74"
+    "sha": "9e6241db3ad2aa2ec52753a0d73ffb34cacdd3f5",
+    "previous_sha": "e5998ac35b967b5e0b073b8ea3a2bdfee07d62eb"
   },
   "okroot-front": {
     "branch": "dev",

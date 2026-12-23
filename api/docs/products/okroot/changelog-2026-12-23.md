@@ -1,7 +1,13 @@
 # OKroot - Changelog
 
-> Última actualización: 2026-12-16
+> Última actualización: 2026-12-23
 > Generado por el sync desde `git log` de la rama de cada repo fuente.
+
+## 2026-12-23
+
+| Repo | PR | Cambio |
+|---|---|---|
+| okroot-back | - | fix(ui): read the scanner macros under the kcal key the api stores |
 
 ## 2026-12-16
 
