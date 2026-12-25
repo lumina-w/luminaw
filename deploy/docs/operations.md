@@ -70,7 +70,7 @@ Rollback: `bash deploy/scripts/deploy-app.sh <env> <older digest>` (every digest
 | `os.luminaw.co` | `luminaw-os-production-front:8080`; `/api/`, `/admin/`, `/static/` to `luminaw-os-production-web:8000` | `luminaw-os-edge` (172.30.40.0/24) | yes |
 | `app.terracoreapp.co` | `terracore-production-nginx:80` | `terracore-edge` (172.30.10.0/24) | yes |
 | `app.okroot.co`, `stg.okroot.co` | `okroot-production-nginx:80`, `okroot-staging-nginx:80` | `okroot-edge` (172.30.20.0/24) | no |
-| `app.mikairo.co` | `mikairo-production-nginx:80` | `mikairo-edge` (172.30.30.0/24) | no |
+| `app.mikairo.co`, `stg.mikairo.co` | `mikairo-production-nginx:80`, `mikairo-staging-nginx:80` | `mikairo-edge` (172.30.30.0/24) | yes |
 
 - TerraCore staging is not behind the edge: it keeps `2053:443` and its Cloudflare Origin Rule.
 - Each product joins only its own network and trusts `X-Real-IP` only from that subnet. The edge always overwrites `X-Real-IP`, `X-Forwarded-For` and `X-Forwarded-Proto: https`; `CF-Connecting-IP` is accepted only from Cloudflare's ranges and only on the hostnames Cloudflare proxies (`snippets/cloudflare-real-ip.conf`).
