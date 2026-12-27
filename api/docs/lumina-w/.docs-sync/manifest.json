@@ -11,8 +11,8 @@
   },
   "terracore-back": {
     "branch": "dev",
-    "sha": "01f78826f298dff0441ea7fd88687fdd53ec9cbd",
-    "previous_sha": "e7567006ab19e7a1c27ad63165050cc3e569ddf7"
+    "sha": "e373393e8f828f139ba92d342c7a62bb34cf4427",
+    "previous_sha": "01f78826f298dff0441ea7fd88687fdd53ec9cbd"
   },
   "terracore-front": {
     "branch": "dev",
@@ -26,8 +26,8 @@
   },
   "okroot-back": {
     "branch": "dev",
-    "sha": "e5998ac35b967b5e0b073b8ea3a2bdfee07d62eb",
-    "previous_sha": "e6e8ef1603562e8c7b79554e0cfad14820a56f74"
+    "sha": "9e6241db3ad2aa2ec52753a0d73ffb34cacdd3f5",
+    "previous_sha": "e5998ac35b967b5e0b073b8ea3a2bdfee07d62eb"
   },
   "okroot-front": {
     "branch": "dev",
