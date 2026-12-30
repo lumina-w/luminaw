@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { Index } from '@/components/atoms/index-number/index-number';
+import { IndexNumber } from '@/components/atoms/index-number';
 import { Heading, Text } from '@/components/atoms/text/text';
 import { SectionHeader } from '@/components/molecules/section-header/section-header';
 import { cn } from '@/lib/cn';
@@ -38,7 +38,7 @@ export function ProcessSteps({
       <ol className="w-process-steps__list">
         {steps.map((step, position) => (
           <li key={step.id} className="w-process-steps__step">
-            <Index value={position + 1} />
+            <IndexNumber value={position + 1} />
             <Heading level={title != null ? 3 : 2} variant="heading-sm">
               {step.title}
             </Heading>

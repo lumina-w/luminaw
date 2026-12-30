@@ -1,0 +1,235 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { IndexNumber } from '@/components/atoms/index-number';
+import * as IndexNumberStories from './index-number.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
+import { ComponentTokens, PracticeExample, PropsTable, ThemePreview } from '@/foundations/blocks';
+
+<Meta of={IndexNumberStories} />
+
+# IndexNumber
+
+## Overview
+
+**Status:** `beta`
+
+An index number shows the position of an item in a list or a process with two digits, such as 01.
+
+IndexNumber renders no other component.
+
+## When to use
+
+- **The order of steps, sections or projects:** the steps of a process, the projects of a page.
+- **A large number behind the content:** Use [Numeral](?path=/docs/atoms-numeral--docs) instead.
+- **A count of items:** Use [Badge](?path=/docs/atoms-badge--docs) instead.
+
+## Anatomy
+
+1. **Number:** the `value` with two digits, in figures of equal width.
+
+<ThemePreview of={IndexNumberStories.Playground} layout="light" />
+
+## Variants
+
+`tone` picks the colour; `accent` by default.
+
+### Accent
+
+Blue.
+
+**When to use:** the current step and the done ones, or every item of a list.
+
+**When not to use:** a step ahead; use `muted`.
+
+<ThemePreview of={IndexNumberStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Number', token: '--w-color-text-accent', utility: 'text-accent-text' }]}
+/>
+
+### Muted
+
+Grey.
+
+**When to use:** the steps ahead.
+
+**When not to use:** a disabled item.
+
+<ThemePreview of={IndexNumberStories.Muted} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Number', token: '--w-color-text-secondary', utility: 'text-fg-muted' }]}
+/>
+
+## Sizes
+
+### Default
+
+One size.
+
+**When to use:** every index number.
+
+**When not to use:** a figure that stands out; use [Stat](?path=/docs/molecules-stat--docs).
+
+<ThemePreview of={IndexNumberStories.Playground} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Type', token: '--w-font-index-size' }]} />
+
+## States
+
+IndexNumber is static: it has no hover, focus or pressed state.
+
+### Default
+
+The only state.
+
+**When to use:** always.
+
+**When not to use:** a page of a list; use Pagination.
+
+<ThemePreview of={IndexNumberStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Cursor', utility: 'cursor-auto', value: 'the one of the text' }]}
+/>
+
+## Responsive
+
+### Phone
+
+It never shrinks next to a long text.
+
+**Applies:** container below 768 px.
+
+**Behaviour:** `fixed`.
+
+<ThemePreview of={IndexNumberStories.Playground} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Number size', token: '--w-font-index-size' }]} />
+
+### Tablet
+
+Nothing changes.
+
+**Applies:** container from 768 to 1023 px.
+
+**Behaviour:** `fixed`.
+
+<ThemePreview of={IndexNumberStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Figure width', utility: 'tabular-nums', value: 'equal' }]}
+/>
+
+### Desktop
+
+Nothing changes.
+
+**Applies:** container from 1024 px.
+
+**Behaviour:** `fixed`.
+
+<ThemePreview of={IndexNumberStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Figure width', utility: 'tabular-nums', value: 'equal' }]}
+/>
+
+## Shared tokens
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Family', token: '--w-font-index-family', utility: 'font-display' }]}
+/>
+
+## Props
+
+<PropsTable of={IndexNumberStories} />
+
+Every attribute of the native `span` passes through. `className` places the number; it never changes its colour.
+
+## Accessibility
+
+- [1.4.3 Contrast (Minimum)](https://www.w3.org/TR/WCAG22/#contrast-minimum). Text has a contrast ratio of at least 4.5:1. Both tones have it on the page and on a card, in both themes.
+
+IndexNumber has no keyboard interaction.
+
+## Content
+
+- **Number:** the position, starting at 1; the zero is added.
+- **List:** the items also go in an `ol`, so the order is in the markup.
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Number the steps of a process.
+        <PracticeExample>
+          <IndexNumber value={1} />
+        </PracticeExample>
+      </td>
+      <td>
+        Number items with no order.
+        <PracticeExample>
+          <code>{'<li><IndexNumber value={1} />Blue</li>'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Pass the position.
+        <PracticeExample>
+          <code>{'<IndexNumber value={3} />'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Pass the text.
+        <PracticeExample>
+          <code>{'<IndexNumber value="03" />'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Use muted for the steps ahead.
+        <PracticeExample>
+          <span className="inline-flex gap-4">
+            <IndexNumber value={1} />
+            <IndexNumber tone="muted" value={2} />
+          </span>
+        </PracticeExample>
+      </td>
+      <td>
+        Say the state only with the colour.
+        <PracticeExample>
+          <code>{'<IndexNumber tone="muted" value={2} /> (no state in the text)'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Use an ordered list.
+        <PracticeExample>
+          <code>{'<ol><li>…</li></ol>'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Number blocks with no list.
+        <PracticeExample>
+          <code>{'<div><IndexNumber value={1} /></div>'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>

@@ -13,7 +13,7 @@ import { Badge } from '@/components/atoms/badge/badge';
 import { StatusBadge } from '@/components/atoms/status-badge';
 import { Button } from '@/components/atoms/button';
 import { IconButton } from '@/components/atoms/icon-button';
-import { Index } from '@/components/atoms/index-number/index-number';
+import { IndexNumber } from '@/components/atoms/index-number';
 import { List } from '@/components/atoms/marker/marker';
 import { StatusDot } from '@/components/atoms/status-dot/status-dot';
 import { Heading, Text } from '@/components/atoms/text/text';
@@ -264,7 +264,7 @@ export function ProjectCard({
         <Badge className="w-project-card__featured">{featuredLabel}</Badge>
       )}
       <div className="w-project-card__meta">
-        <Index value={index} />
+        <IndexNumber value={index} />
         <StatusDot>{status}</StatusDot>
       </div>
       <Heading level={2} variant="heading-xl" className="w-project-card__title">

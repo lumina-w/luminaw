@@ -32,6 +32,7 @@ All notable changes to `@lumina-w/w-ui` are documented here, in
 - **Breaking.** `Divider` has no `children` and is not announced; two of them around a text make a
   labelled one. It also takes `orientation="vertical"`.
 - **Breaking.** `FloatingButton`: `label` is now `aria-label`, and `icon` also takes a Lucide icon.
+- **Breaking.** `Index` is now `IndexNumber`, with `IndexNumberProps` and `IndexNumberTone`.
 - **Breaking.** `SocialLinks` has no `size`.
 - **Breaking.** `Spinner` draws the Lucide loader through `Icon` and its sizes are `sm` and `md`;
   `lg` is gone, so the spinner of `DataState` is now 20 px.
@@ -54,6 +55,7 @@ All notable changes to `@lumina-w/w-ui` are documented here, in
 ### Removed
 
 - **Breaking.** The `w-icon-button` classes and the `IconButtonSize` type.
+- **Breaking.** The `w-index` classes.
 - **Breaking.** The `w-numeral` class.
 - **Breaking.** The `w-floating-button` classes.
 - **Breaking.** The `w-eyebrow` classes.

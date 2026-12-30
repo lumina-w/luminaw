@@ -52,21 +52,6 @@
     }
   }
 
-  .w-index {
-    font-family: var(--w-font-index-family);
-    font-weight: var(--w-font-index-weight);
-    font-size: var(--w-font-index-size);
-    line-height: var(--w-font-index-line-height);
-    letter-spacing: var(--w-font-index-letter-spacing);
-    font-variant-numeric: tabular-nums;
-  }
-  .w-index--accent {
-    color: var(--w-color-text-accent);
-  }
-  .w-index--muted {
-    color: var(--w-color-text-secondary);
-  }
-
   .w-tone--primary {
     color: var(--w-color-text-primary);
   }

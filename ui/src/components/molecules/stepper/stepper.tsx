@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactNode } from 'react';
 import { cn } from '@/lib/cn';
-import { Index } from '@/components/atoms/index-number/index-number';
+import { IndexNumber } from '@/components/atoms/index-number';
 import { ProgressBar } from '@/components/atoms/progress-bar/progress-bar';
 import { Text } from '@/components/atoms/text/text';
 
@@ -42,7 +42,7 @@ export function Stepper({ steps, current, progressLabel, className }: StepperPro
               aria-current={state === 'current' ? 'step' : undefined}
               className={cn('w-stepper__step', `w-stepper__step--${state}`)}
             >
-              <Index value={number} tone={state === 'ahead' ? 'muted' : 'accent'} />
+              <IndexNumber value={number} tone={state === 'ahead' ? 'muted' : 'accent'} />
               <Text
                 asChild
                 variant="label-md"

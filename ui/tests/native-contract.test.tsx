@@ -34,7 +34,7 @@ import {
   Eyebrow,
   Heading,
   Icon,
-  Index,
+  IndexNumber,
   List,
   Marker,
   Numeral,
@@ -159,7 +159,7 @@ const cases: Array<[string, (native: Native) => ReactElement]> = [
     ),
   ],
   ['Icon', (native) => <Icon name="check" {...native} />],
-  ['Index', (native) => <Index value={1} {...native} />],
+  ['IndexNumber', (native) => <IndexNumber value={1} {...native} />],
   [
     'List',
     (native) => (

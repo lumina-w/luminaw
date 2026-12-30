@@ -32,8 +32,8 @@ export type {
 } from '@/components/atoms/floating-button';
 export { Icon, iconNames } from '@/components/atoms/icon';
 export type { IconProps, IconSize, IconTone, IconWeight } from '@/components/atoms/icon';
-export { Index } from '@/components/atoms/index-number/index-number';
-export type { IndexProps, IndexTone } from '@/components/atoms/index-number/index-number';
+export { IndexNumber } from '@/components/atoms/index-number';
+export type { IndexNumberProps, IndexNumberTone } from '@/components/atoms/index-number';
 export { Numeral } from '@/components/atoms/numeral';
 export type { NumeralProps } from '@/components/atoms/numeral';
 export { Spinner } from '@/components/atoms/spinner';

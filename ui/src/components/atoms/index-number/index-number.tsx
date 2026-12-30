@@ -1,18 +1,27 @@
-import type { HTMLAttributes, Ref } from 'react';
+import type { ComponentProps } from 'react';
 import { cn } from '@/lib/cn';
 
-export type IndexTone = 'accent' | 'muted';
+export type IndexNumberTone = 'accent' | 'muted';
 
-export interface IndexProps extends Omit<HTMLAttributes<HTMLSpanElement>, 'children'> {
-  ref?: Ref<HTMLSpanElement>;
-  /** Position in a list; rendered with two digits (`01`). */
+export interface IndexNumberProps extends Omit<ComponentProps<'span'>, 'children'> {
+  /** `accent` for the current or done items; `muted` for the ones ahead. */
+  tone?: IndexNumberTone;
+  /** The position in the list, shown with two digits (01). */
   value: number;
-  tone?: IndexTone;
 }
 
-export function Index({ value, tone = 'accent', className, ...props }: IndexProps) {
+const toneClasses: Record<IndexNumberTone, string> = {
+  accent: 'text-accent-text',
+  muted: 'text-fg-muted',
+};
+
+export function IndexNumber({ className, tone = 'accent', value, ...props }: IndexNumberProps) {
   return (
-    <span className={cn('w-index', `w-index--${tone}`, className)} {...props}>
+    <span
+      data-tone={tone}
+      className={cn('font-display text-index tabular-nums', toneClasses[tone], className)}
+      {...props}
+    >
       {String(value).padStart(2, '0')}
     </span>
   );

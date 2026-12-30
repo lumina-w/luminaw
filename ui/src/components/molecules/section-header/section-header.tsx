@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { cn } from '@/lib/cn';
 import { Eyebrow } from '@/components/atoms/eyebrow/eyebrow';
-import { Index } from '@/components/atoms/index-number/index-number';
+import { IndexNumber } from '@/components/atoms/index-number';
 import { Heading, type HeadingLevel, type TextStyle } from '@/components/atoms/text/text';
 
 export interface SectionHeaderProps {
@@ -30,7 +30,7 @@ export function SectionHeader({
     <div className={cn('w-section-header', className)}>
       {(label || index !== undefined) && (
         <div className="w-section-header__label">
-          {index !== undefined && <Index value={index} />}
+          {index !== undefined && <IndexNumber value={index} />}
           {label && <Eyebrow>{label}</Eyebrow>}
         </div>
       )}

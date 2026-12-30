@@ -22,7 +22,6 @@ import {
   VisuallyHidden,
   Button,
   Icon,
-  Index,
   Text,
   Heading,
   textStyles,
@@ -37,15 +36,6 @@ import {
   PasswordInput,
   Field,
 } from '@/.';
-
-describe('Index', () => {
-  it('pads the index to two digits', () => {
-    render(<Index tone="muted" value={3} />);
-    expect(screen.getByText('03')).toHaveClass('w-index--muted');
-    render(<Index value={12} />);
-    expect(screen.getByText('12')).toHaveClass('w-index--accent');
-  });
-});
 
 describe('Text and Heading', () => {
   it('renders body copy in the primary tone by default', () => {

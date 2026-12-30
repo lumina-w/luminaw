@@ -1,25 +1,20 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Modes } from '@/components/story-kit';
-import * as A from '@/components/atoms/index';
+import { IndexNumber } from '@/components/atoms/index-number';
 
-const meta = { title: 'Atoms/Index', tags: ['experimental'], component: A.Index } satisfies Meta;
+// Only Docs and Playground are listed; the other stories are tested and shown by the Docs page.
+const meta = {
+  title: 'Atoms/IndexNumber',
+  component: IndexNumber,
+  tags: ['beta'],
+  args: { value: 1 },
+} satisfies Meta<typeof IndexNumber>;
+
 export default meta;
-type Story = StoryObj;
-export const Default: Story = {
-  render: () => (
-    <Modes>
-      <div className="flex flex-wrap items-center gap-4">
-        <A.Index value={1} />
-      </div>
-    </Modes>
-  ),
-};
+type Story = StoryObj<typeof meta>;
+
+export const Playground: Story = {};
+
 export const Muted: Story = {
-  render: () => (
-    <Modes>
-      <div className="flex flex-wrap items-center gap-4">
-        <A.Index value={3} tone="muted" />
-      </div>
-    </Modes>
-  ),
+  tags: ['!dev'],
+  args: { tone: 'muted', value: 3 },
 };
