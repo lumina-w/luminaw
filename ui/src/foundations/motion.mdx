@@ -1,59 +1,171 @@
 import { Meta } from '@storybook/addon-docs/blocks';
-import { TokenTable } from '@/foundations/blocks';
+import { Spinner } from '@/components/atoms';
+import { AnimationTable, PracticeExample, TokenTable } from '@/foundations/blocks';
 
 <Meta title="Foundations/Motion" />
 
 # Motion
 
-Movement explains a change: where something came from, what opened, what is loading. It is
-short and never decorative.
+## Overview
+
+Motion communicates changes in state and hierarchy through shared duration and easing roles: where something came from, what opened, what is loading. It is short, and what it says must remain understandable when animation is disabled.
 
 ## When to use which
 
-- Pick the duration by what moves: feedback on a control is `fast`, a surface entering is
-  `slow`, a whole page changing is `page`. `spin` and `pulse` are the loops of loaders only.
-- Pick the easing by direction: `enter` for what arrives, `exit` for what leaves, `standard`
-  for what moves within the screen.
-- Animate `opacity` and `transform`; avoid animating layout.
+- **Fast:** use for feedback on a control, such as hover and press.
+- **Base and moderate:** use for ordinary state changes and small surfaces that enter: a menu, a tab panel, a toast.
+- **Slow:** use for a large surface that enters.
+- **Page:** use for a change of the whole page.
+- **Spin and pulse:** the loops of loaders only. `spin` turns the Spinner and `pulse` fades the Skeleton and the mark of PageLoader. The state also needs a static status, such as the Spinner's `label`; the loop ends when the operation ends and the component is removed.
+- **Standard:** use for what moves within the screen.
+- **Enter and exit:** use for what arrives and for what leaves.
+- Animate `opacity` and `transform` and avoid animating layout. Do not delay access to functionality merely to complete an effect.
 
 ## Tokens
 
 ### Durations
 
-<TokenTable group="motion.duration" />
+The bars share a timeline from zero to the longest duration, so their lengths show the relative duration of each role. Each preview replays its transition in a continuous loop, unless the operating system requests reduced motion. The button in the Preview header pauses and resumes every preview of the table.
+
+<TokenTable group="motion.duration" preview="duration" scale />
 
 ### Easings
 
-<TokenTable group="motion.easing" />
+Each graph plots progress against elapsed time. The looping previews share the page duration so the easing itself can be compared, and the button in the Preview header pauses them.
+
+<TokenTable group="motion.easing" preview="easing" />
+
+### Animations
+
+Each animation the component stylesheet runs combines a set of keyframes with the duration and easing roles above. The Reduced motion column shows what happens to it when reduced motion is requested. They have no custom property or utility: the component that shows one carries it.
+
+<AnimationTable
+  uses={{
+    'w-fill': 'Bar of the PageLoader filling',
+    'w-marquee-scroll': 'Marquee text crossing the page',
+    'w-pulse': 'Content that is loading: Skeleton and the mark of PageLoader',
+    'w-select-in': 'Select list entrance',
+    'w-spin': 'Spinner rotation',
+    'w-tab-in': 'Entrance of the Tabs panel that was chosen',
+    'w-toast-in': 'Toast entrance',
+    'w-tooltip-in': 'Tooltip entrance',
+    'w-tooltip-out': 'Tooltip exit',
+  }}
+/>
+
+### Timing
+
+How long content waits or stays before it changes on its own. A timing is not motion: it keeps its value under reduced motion, and a Toast pauses while the pointer or the focus is on it. Each preview plays its timing in a continuous loop, the bar on a timeline of the longest timing, unless the operating system requests reduced motion; the button in the Preview header pauses them.
+
+<TokenTable group="timing" preview="duration" />
 
 ## Modes and preferences
 
-- **Reduced motion** (`prefers-reduced-motion: reduce`) sets every duration to `0ms`, the loops
-  included: movement is removed, not slowed. A component that uses the duration tokens gets
-  this for free; one that needs movement to stay understandable (a spinner) shows a static
-  alternative.
-- **Dark mode** and **forced colours** do not change motion.
+Dark mode and forced colors retain the motion scale. Under reduced motion every duration becomes `0ms`, so transitions and entrances are instant, and every animation plays at most once: the Spinner and the Marquee stand still. The timings keep their value. A component that needs movement to be understood also shows static feedback. See [Installation](?path=/docs/guides-installation--docs) for theme configuration.
 
 ## Accessibility
 
-- **2.3.3 Animation from Interactions:** the reduced-motion rule above, checked by "remove
-  movement under prefers-reduced-motion instead of slowing it" in `tests/tokens.test.ts`.
-- **2.2.2 Pause, Stop, Hide:** only loaders loop (`spin`, `pulse`), and they stop when the work
-  ends or when the person asks for reduced motion. Nothing else moves on its own.
-- **2.3.1 Three Flashes or Below Threshold:** no token or component flashes; a change of state
-  fades or slides once. Reviewed per component.
+- [2.2.2 Pause, Stop, Hide](https://www.w3.org/TR/WCAG22/#pause-stop-hide). When nonessential automatically moving content lasts more than five seconds alongside other content, give the user a way to pause, stop or hide it. The loaders run while their operation is active, and every loop stops under reduced motion; on this page each table of looping previews has one pause button. The Marquee has no pause control yet.
+- [2.3.1 Three Flashes or Below Threshold](https://www.w3.org/TR/WCAG22/#three-flashes-or-below-threshold). No animation flashes: each one moves or fades once, turns, or pulses slower than once a second.
+- [2.3.3 Animation from Interactions](https://www.w3.org/TR/WCAG22/#animation-from-interactions). AAA, required by the corporate design-system standard. Every duration becomes `0ms` under reduced motion.
 
 ## In code
 
-- CSS: `transition: opacity var(--w-duration-fast) var(--w-easing-standard)`.
-- Tailwind: the easings are `ease-enter`, `ease-exit` and `ease-standard`; durations have no
-  utility, so read the custom property.
-- Never a literal such as `300ms` or `ease-in-out`: it ignores reduced motion.
+```css
+.feedback {
+  transition: opacity var(--w-duration-fast) var(--w-easing-standard);
+}
+```
+
+```html
+<div class="transition-opacity duration-(--w-duration-fast) ease-standard">...</div>
+```
+
+The durations already become `0ms` under reduced motion, so a transition built on them needs no media query. Never write a literal such as `300ms`: it ignores the preference.
+
+A timer in a component of the library reads its timing as a number, from the same token source as the custom property:
+
+```ts
+import { timing } from '@/tokens/timing';
+
+window.setTimeout(close, timing.toastDwell);
+```
 
 ## Do and don't
 
-| Do                                           | Don't                                       |
-| -------------------------------------------- | ------------------------------------------- |
-| Fade a dialog in with `slow` and `enter`     | Write `transition: all 0.3s`                |
-| Show a static state when movement is removed | Keep a spinner turning under reduced motion |
-| Move what changed, once                      | Animate to draw attention or decorate       |
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Choose the duration by the amount of change.
+        <PracticeExample>
+          <span>
+            <code>--w-duration-fast</code> for feedback
+          </span>
+        </PracticeExample>
+      </td>
+      <td>
+        Apply the longest duration to every interaction.
+        <PracticeExample>
+          <span>
+            <code>--w-duration-page</code> for feedback
+          </span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Use the shared easing.
+        <PracticeExample>
+          <code>{'ease-standard'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Introduce a one-off timing curve.
+        <PracticeExample>
+          <code>{'cubic-bezier(0.8, 0, 0.9, 1)'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Stop a loading animation when loading completes.
+        <PracticeExample>
+          <span className="text-success">{'Saved'}</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Keep the loop running after the work ends.
+        <PracticeExample>
+          <span className="inline-flex items-center gap-2">
+            <Spinner size="sm" />
+            {'Saved'}
+          </span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Say in text what is happening, so it reads without motion.
+        <PracticeExample>
+          <span className="inline-flex items-center gap-2">
+            <Spinner size="sm" />
+            {'Sending the proposal'}
+          </span>
+        </PracticeExample>
+      </td>
+      <td>
+        Require motion to communicate the only state change.
+        <PracticeExample>
+          <Spinner size="sm" />
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>
