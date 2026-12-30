@@ -24,7 +24,6 @@ import {
   Chip,
   Divider,
   Eyebrow,
-  FilterChip,
   FloatingButton,
   Icon,
   Index,
@@ -78,22 +77,6 @@ describe('Chips', () => {
   it('renders a static chip without a count', () => {
     const { container } = render(<Chip>React</Chip>);
     expect(container.querySelector('.w-chip__count')).toBeNull();
-  });
-
-  it('toggles a filter chip through aria-pressed', async () => {
-    const onClick = vi.fn();
-    render(
-      <FilterChip count={3} onClick={onClick} selected>
-        Design
-      </FilterChip>,
-    );
-    const chip = screen.getByRole('button', { name: 'Design 3' });
-    expect(chip).toHaveAttribute('aria-pressed', 'true');
-    expect(chip).toHaveAttribute('type', 'button');
-    await userEvent.click(chip);
-    expect(onClick).toHaveBeenCalledOnce();
-    render(<FilterChip selected={false}>Code</FilterChip>);
-    expect(screen.getByRole('button', { name: 'Code' })).toHaveAttribute('aria-pressed', 'false');
   });
 });
 

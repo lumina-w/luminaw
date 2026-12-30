@@ -113,34 +113,6 @@
     font-family: var(--w-typeface-code);
     font-size: var(--w-font-label-sm-size);
   }
-  .w-chip--filter {
-    cursor: pointer;
-    transition-property: background-color, border-color, color;
-    transition-duration: var(--w-duration-base);
-    transition-timing-function: var(--w-easing-standard);
-  }
-  .w-chip--filter:hover:not(:disabled, [aria-disabled='true']) {
-    border-color: var(--w-color-text-link);
-    color: var(--w-color-text-link);
-  }
-  .w-chip--filter[aria-pressed='true'] {
-    border-color: var(--w-color-action-primary);
-    background-color: var(--w-color-action-primary);
-    color: var(--w-color-text-on-action);
-  }
-  .w-chip--filter[aria-pressed='true']:hover:not(:disabled, [aria-disabled='true']) {
-    border-color: var(--w-color-action-primary-hover);
-    background-color: var(--w-color-action-primary-hover);
-    color: var(--w-color-text-on-action);
-  }
-  .w-chip--filter[aria-pressed='true'] .w-chip__count {
-    color: inherit;
-  }
-  .w-chip--filter:disabled,
-  .w-chip--filter[aria-disabled='true'] {
-    opacity: var(--w-opacity-disabled);
-    cursor: not-allowed;
-  }
 
   .w-divider {
     margin: 0;
@@ -5843,7 +5815,6 @@
 @layer components {
   @media (forced-colors: active) {
     /* Selected, pressed, checked and current. */
-    .w-chip--filter[aria-pressed='true'],
     .w-choice-chip:has(:checked),
     .w-tag[aria-current='page'],
     .w-nav-link--pill[aria-current='page'],

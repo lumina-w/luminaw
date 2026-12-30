@@ -25,6 +25,7 @@ All notable changes to `@lumina-w/w-ui` are documented here, in
 - **Breaking.** `Avatar` follows the shared component standard: it is decorative (`aria-hidden`), so
   `alt` is gone and the name goes in the text next to it or in the control. `name` is required with a
   photo too, and its initials show when the photo cannot load.
+- `FilterChip` leads with a check mark while it is on, so its state does not rest on colour alone.
 - **Breaking.** `SocialLinks` has no `size`.
 - **Breaking.** `Spinner` draws the Lucide loader through `Icon` and its sizes are `sm` and `md`;
   `lg` is gone, so the spinner of `DataState` is now 20 px.
@@ -47,6 +48,7 @@ All notable changes to `@lumina-w/w-ui` are documented here, in
 ### Removed
 
 - **Breaking.** The `w-icon-button` classes and the `IconButtonSize` type.
+- **Breaking.** The `w-chip--filter` class.
 - **Breaking.** The `w-status` and `w-status-dot` classes.
 - **Breaking.** The `w-badge` classes.
 - **Breaking.** The `w-status-badge` classes.

@@ -17,8 +17,10 @@ export type {
   IconButtonShape,
   IconButtonVariant,
 } from '@/components/atoms/icon-button';
-export { Chip, FilterChip } from '@/components/atoms/chip/chip';
-export type { ChipProps, FilterChipProps } from '@/components/atoms/chip/chip';
+export { Chip } from '@/components/atoms/chip/chip';
+export type { ChipProps } from '@/components/atoms/chip/chip';
+export { FilterChip } from '@/components/atoms/filter-chip';
+export type { FilterChipProps } from '@/components/atoms/filter-chip';
 export { Divider } from '@/components/atoms/divider/divider';
 export type { DividerProps, DividerVariant } from '@/components/atoms/divider/divider';
 export { Eyebrow } from '@/components/atoms/eyebrow/eyebrow';

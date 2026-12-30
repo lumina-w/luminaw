@@ -1,0 +1,417 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { FilterChip } from '@/components/atoms/filter-chip';
+import * as FilterChipStories from './filter-chip.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
+import { ComponentTokens, PracticeExample, PropsTable, ThemePreview } from '@/foundations/blocks';
+
+<Meta of={FilterChipStories} />
+
+# FilterChip
+
+## Overview
+
+**Status:** `beta`
+
+A filter chip switches one filter of a list on or off. It is a toggle button: several chips can be on at the same time, and the list changes at once.
+
+It renders an [Icon](?path=/docs/atoms-icon--docs) with a check mark while it is on, and a [Tooltip](?path=/docs/atoms-tooltip--docs) says why a disabled chip cannot be used.
+
+## When to use
+
+- **Filters that change a list at once:** the topics of a blog, the state of an agent.
+- **An answer in a form:** Use [ChoiceChip](?path=/docs/atoms-choicechip--docs) instead.
+- **A label that is not pressed:** Use [Chip](?path=/docs/atoms-chip--docs) instead.
+
+## Anatomy
+
+1. **Chip:** a native `button` with the `control` radius and a 1 px border.
+2. **Check mark:** an [Icon](?path=/docs/atoms-icon--docs) at `sm`, shown while the chip is on, hidden from assistive technology.
+3. **Text:** the `children`: the filter in one or two words.
+4. **Counter:** an optional `count` after the text, such as the results of the filter.
+5. **Tooltip:** a [Tooltip](?path=/docs/atoms-tooltip--docs) with `disabledReason` on a disabled chip.
+
+<ThemePreview of={FilterChipStories.Playground} layout="light" />
+
+## Variants
+
+### Text
+
+The filter alone.
+
+**When to use:** filters with no number to show.
+
+**When not to use:** a filter whose number of results helps to choose; pass `count`.
+
+<ThemePreview of={FilterChipStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Text', token: '--w-color-text-primary', utility: 'text-fg' },
+    { part: 'Border', token: '--w-color-border-default', utility: 'border-border' },
+  ]}
+/>
+
+### Counter
+
+With `count`, a number after the text.
+
+**When to use:** the number of results of the filter.
+
+**When not to use:** a number that changes every second.
+
+<ThemePreview of={FilterChipStories.Count} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Counter', token: '--w-color-text-secondary', utility: 'text-fg-muted' },
+    { part: 'Counter family', token: '--w-typeface-code', utility: 'font-mono' },
+    { part: 'Counter size', token: '--w-font-label-sm-size' },
+  ]}
+/>
+
+## Sizes
+
+### Default
+
+One size, 32 px high with one line of text.
+
+**When to use:** every filter chip.
+
+**When not to use:** the main action of a page; use [Button](?path=/docs/atoms-button--docs).
+
+<ThemePreview of={FilterChipStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Top and bottom padding', utility: 'py-1.5', value: '6 px' },
+    { part: 'Side padding', utility: 'px-2.5', value: '10 px' },
+  ]}
+/>
+
+## States
+
+### Off
+
+The filter does not apply.
+
+**When to use:** the start of a list with no filters.
+
+**When not to use:** a filter that cannot be used; use Disabled.
+
+<ThemePreview of={FilterChipStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Fill', utility: 'bg-transparent', value: 'none' }]}
+/>
+
+### On
+
+Filled with the action colour, with a check mark before the text.
+
+**When to use:** the filter applies to the list.
+
+**When not to use:** to show the page the person is on; use a navigation link.
+
+<ThemePreview of={FilterChipStories.Selected} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Fill and border', token: '--w-color-action-primary', utility: 'bg-action' },
+    {
+      part: 'Text, counter and check mark',
+      token: '--w-color-text-on-action',
+      utility: 'text-on-action',
+    },
+  ]}
+/>
+
+### On, with counter
+
+The counter takes the colour of the text.
+
+**When to use:** a filter that is on and has a number.
+
+**When not to use:** without `count`.
+
+<ThemePreview of={FilterChipStories.SelectedCount} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Counter', token: '--w-color-text-on-action', utility: 'text-on-action' }]}
+/>
+
+### Hover
+
+A pointer is over a chip that is off: its border and text turn blue.
+
+**When to use:** shown by the browser under a pointer.
+
+**When not to use:** a disabled chip, which does not react.
+
+<ThemePreview of={FilterChipStories.Hover} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Border', token: '--w-color-text-link', utility: 'hover:border-link' },
+    { part: 'Text', token: '--w-color-text-link', utility: 'hover:text-link' },
+  ]}
+/>
+
+### Hover, on
+
+A pointer is over a chip that is on: its fill darkens.
+
+**When to use:** shown by the browser under a pointer.
+
+**When not to use:** a disabled chip, which does not react.
+
+<ThemePreview of={FilterChipStories.SelectedHover} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    {
+      part: 'Fill and border',
+      token: '--w-color-action-primary-hover',
+      utility: 'hover:bg-action-hover',
+    },
+  ]}
+/>
+
+### Focus
+
+The chip has keyboard focus and shows the 2 px focus outline.
+
+**When to use:** shown by the browser when it is reached with the keyboard.
+
+**When not to use:** never removed or restyled.
+
+<ThemePreview of={FilterChipStories.Focus} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Focus outline width', token: '--w-focus-ring-width' },
+    { part: 'Focus outline offset', token: '--w-focus-ring-offset' },
+    { part: 'Focus outline colour', token: '--w-color-focus-ring', utility: 'outline-focus' },
+  ]}
+/>
+
+### Disabled
+
+The filter is not available: faded, focusable, with the reason in a tooltip.
+
+**When to use:** a filter with no results; pass `disabled` and `disabledReason`.
+
+**When not to use:** a filter that is only off.
+
+<ThemePreview of={FilterChipStories.Disabled} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Chip opacity', token: '--w-opacity-disabled' },
+    { part: 'Cursor', utility: 'cursor-not-allowed', value: 'not-allowed' },
+    { part: 'Tooltip', component: 'Atoms/Tooltip' },
+  ]}
+/>
+
+## Responsive
+
+### Phone
+
+The chips of a list wrap to the next line; each one keeps its size.
+
+**Applies:** container below 768 px.
+
+**Behaviour:** `fixed`.
+
+<ThemePreview of={FilterChipStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Chip', utility: 'inline-flex', value: 'width of its text' }]}
+/>
+
+### Tablet
+
+Nothing changes.
+
+**Applies:** container from 768 to 1023 px.
+
+**Behaviour:** `fixed`.
+
+<ThemePreview of={FilterChipStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Chip content', utility: 'items-center', value: 'centred' }]}
+/>
+
+### Desktop
+
+Nothing changes.
+
+**Applies:** container from 1024 px.
+
+**Behaviour:** `fixed`.
+
+<ThemePreview of={FilterChipStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Cursor', utility: 'cursor-pointer', value: 'pointer' }]}
+/>
+
+## Shared tokens
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Corners', token: '--w-radius-control', utility: 'rounded-control' },
+    { part: 'Border width', token: '--w-border-width-thin', utility: 'border' },
+    { part: 'Type', token: '--w-font-chip-size' },
+    { part: 'Check mark size', component: 'Atoms/Icon', token: '--w-size-icon-sm' },
+    { part: 'Transition duration', token: '--w-duration-base' },
+    { part: 'Transition easing', token: '--w-easing-standard' },
+  ]}
+/>
+
+## Props
+
+<PropsTable
+  of={FilterChipStories}
+  requiredWhen={{
+    disabledReason: 'When disabled is true',
+  }}
+/>
+
+`selected` is controlled: the product keeps it and changes it in `onClick`. A disabled chip requires `disabledReason`, the text of its [Tooltip](?path=/docs/atoms-tooltip--docs); it sets `aria-disabled`, not the native attribute, so the chip keeps its focus. Every other attribute goes to the `button`.
+
+## Accessibility
+
+- [1.4.1 Use of Color](https://www.w3.org/TR/WCAG22/#use-of-color). Color is not the only way to convey information. A check mark and `aria-pressed` say the chip is on, not only its fill.
+- [1.4.3 Contrast (Minimum)](https://www.w3.org/TR/WCAG22/#contrast-minimum). Text has a contrast ratio of at least 4.5:1. The text and the counter have it on and off, in both themes.
+- [1.4.13 Content on Hover or Focus](https://www.w3.org/TR/WCAG22/#content-on-hover-or-focus). Content shown on hover or focus can be dismissed and hovered, and stays visible. The tooltip of a disabled chip closes with Escape and stays open while the pointer is over it.
+- [2.1.1 Keyboard](https://www.w3.org/TR/WCAG22/#keyboard). Every function works from a keyboard. It is a native `button`, toggled with Enter and Space.
+- [2.4.7 Focus Visible](https://www.w3.org/TR/WCAG22/#focus-visible). A focused control shows a visible indicator. A 2 px outline of `focus-ring`, offset 2 px.
+- [2.5.3 Label in Name](https://www.w3.org/TR/WCAG22/#label-in-name). The accessible name contains the visible text. Its name is the visible text and counter.
+- [2.5.8 Target Size (Minimum)](https://www.w3.org/TR/WCAG22/#target-size-minimum). A target is at least 24 by 24 CSS pixels. A chip is 32 px high.
+- [4.1.2 Name, Role, Value](https://www.w3.org/TR/WCAG22/#name-role-value). Controls expose their name, role and state. It is a button with `aria-pressed`; the tooltip describes it through `aria-describedby`.
+
+<table>
+  <thead>
+    <tr>
+      <th>Key</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <kbd>Enter</kbd>
+      </td>
+      <td>Turns the filter on or off.</td>
+    </tr>
+    <tr>
+      <td>
+        <kbd>Space</kbd>
+      </td>
+      <td>Turns the filter on or off.</td>
+    </tr>
+    <tr>
+      <td>
+        <kbd>Tab</kbd>
+      </td>
+      <td>Moves focus to the chip, also when it is disabled.</td>
+    </tr>
+    <tr>
+      <td>
+        <kbd>Escape</kbd>
+      </td>
+      <td>Closes the tooltip of a disabled chip.</td>
+    </tr>
+  </tbody>
+</table>
+
+## Content
+
+- **Text:** the filter in one or two words, with no verb (Design, Security).
+- **Reason:** `disabledReason` says in one short sentence why the filter cannot be used.
+- **List:** the chips go in a list with a name, such as Filter by topic.
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Name what the filter keeps.
+        <PracticeExample>
+          <FilterChip selected>Design</FilterChip>
+        </PracticeExample>
+      </td>
+      <td>
+        Name an action.
+        <PracticeExample>
+          <code>{'<FilterChip selected={false}>Show design</FilterChip>'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Keep the same text on and off.
+        <PracticeExample>
+          <FilterChip selected={false}>Published</FilterChip>
+        </PracticeExample>
+      </td>
+      <td>
+        Change the text when it is pressed.
+        <PracticeExample>
+          <code>{'{on ? "Hide drafts" : "Show drafts"}'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Say why a filter is disabled.
+        <PracticeExample>
+          <FilterChip selected={false} disabled disabledReason="No posts yet">
+            Video
+          </FilterChip>
+        </PracticeExample>
+      </td>
+      <td>
+        Hide the reason.
+        <PracticeExample>
+          <code>{'<FilterChip disabled disabledReason="" />'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Use ChoiceChip in a form.
+        <PracticeExample>
+          <code>{'<ChoiceChip name="budget">Small</ChoiceChip>'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Send a filter chip with a form.
+        <PracticeExample>
+          <code>{'<form><FilterChip selected>Small</FilterChip></form>'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>

@@ -12,7 +12,7 @@ const stories = [
   'atoms-divider--default',
   'atoms-errortext--default',
   'atoms-eyebrow--default',
-  'atoms-filterchip--default',
+  'atoms-filterchip--playground',
   'atoms-floatingbutton--default',
   'atoms-heading--default',
   'atoms-helpertext--default',
