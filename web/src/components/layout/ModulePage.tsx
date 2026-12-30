@@ -1,4 +1,4 @@
-import { Card, EmptyState, StatusBadge, Tabs, TextLink, type TabItem } from '@luminaw/ui';
+import { Card, EmptyState, StatusBadge, Tabs, Link, type TabItem } from '@luminaw/ui';
 import { useEffect, useState, type ReactNode } from 'react';
 import { Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
@@ -113,7 +113,7 @@ function WithHelp({ help, children }: { help: HandbookArticleSummary[]; children
     <div className="grid gap-(--w-space-4)">
       <nav aria-label={t.handbook.help} className="flex flex-wrap justify-end gap-(--w-space-4)">
         {help.map((article) => (
-          <TextLink
+          <Link
             key={article.id}
             href={`/handbook/${article.slug}`}
             onClick={(event) => {
@@ -122,7 +122,7 @@ function WithHelp({ help, children }: { help: HandbookArticleSummary[]; children
             }}
           >
             {`${t.handbook.help}: ${locale === 'es' ? article.title_es : article.title_en}`}
-          </TextLink>
+          </Link>
         ))}
       </nav>
       {children}

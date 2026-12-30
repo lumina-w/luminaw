@@ -9,7 +9,7 @@ import {
   Row,
   StatusBadge,
   Text,
-  TextLink,
+  Link,
   type StatusTone,
 } from '@luminaw/ui';
 import { LoadingPage } from '@/components/layout/LoadingPage';
@@ -232,9 +232,9 @@ export function BackupsPage() {
                 </Text>
                 {drill.notes && <Text variant="body-sm">{drill.notes}</Text>}
                 {drill.evidence_url && (
-                  <TextLink href={drill.evidence_url} target="_blank" rel="noreferrer">
+                  <Link href={drill.evidence_url} externalLabel={t.common.newTab}>
                     {o.evidence}
-                  </TextLink>
+                  </Link>
                 )}
               </>
             ),
@@ -264,9 +264,9 @@ export function ObservabilityPage() {
       emptyText={o.noLinks}
       render={(link) => ({
         title: (
-          <TextLink href={link.url} target="_blank" rel="noreferrer">
+          <Link href={link.url} externalLabel={t.common.newTab}>
             {link.label}
-          </TextLink>
+          </Link>
         ),
         badge: <Badge>{o.linkKinds[link.kind]}</Badge>,
         body: (

@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import wavivalLogo from '@/brands/wavival/generated/logo-256.webp';
 import { Text } from '@/components/atoms/text/text';
-import { TextLink } from '@/components/atoms/text-link/text-link';
+import { Link } from '@/components/atoms/link';
 import { SocialLinks } from '@/components/molecules/social-links/social-links';
 import { Footer, type FooterProps } from '@/components/organisms/footer/footer';
 import { Newsletter } from '@/components/organisms/newsletter/newsletter';
@@ -51,9 +51,13 @@ const example: FooterProps = {
     {
       title: 'Resources',
       links: [
-        { href: 'https://example.com/repositories', label: 'Repositories', external: true },
+        {
+          href: 'https://example.com/repositories',
+          label: 'Repositories',
+          externalLabel: '(opens in a new tab)',
+        },
         { href: '/uses', label: 'Tools' },
-        { href: 'https://example.com/blog', label: 'Blog', external: true },
+        { href: 'https://example.com/blog', label: 'Blog', externalLabel: '(opens in a new tab)' },
         { href: '/privacy', label: 'Privacy' },
       ],
     },
@@ -61,9 +65,9 @@ const example: FooterProps = {
   feature: (
     <>
       <Text variant="body-sm">A short feature blurb with a link to a related example site.</Text>
-      <TextLink href="https://example.com" target="_blank">
+      <Link href="https://example.com" externalLabel="(opens in a new tab)">
         Visit example.com
-      </TextLink>
+      </Link>
     </>
   ),
   newsletter: (

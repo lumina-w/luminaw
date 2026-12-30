@@ -4,7 +4,7 @@ import { useState, type ReactNode } from 'react';
 import { Avatar } from '@/components/atoms/avatar/avatar';
 import { Button } from '@/components/atoms/button';
 import { Heading, Text } from '@/components/atoms/text/text';
-import { TextLink } from '@/components/atoms/text-link/text-link';
+import { Link } from '@/components/atoms/link';
 import { Composer } from '@/components/molecules/composer/composer';
 import { cn } from '@/lib/cn';
 
@@ -87,7 +87,7 @@ export function Comments({
               <Text asChild variant="label-md">
                 <span>
                   {item.author.href != null ? (
-                    <TextLink href={item.author.href}>{item.author.name}</TextLink>
+                    <Link href={item.author.href}>{item.author.name}</Link>
                   ) : (
                     item.author.name
                   )}

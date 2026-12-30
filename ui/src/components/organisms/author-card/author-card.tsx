@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { Avatar } from '@/components/atoms/avatar/avatar';
 import { Heading, Text } from '@/components/atoms/text/text';
-import { TextLink } from '@/components/atoms/text-link/text-link';
+import { Link } from '@/components/atoms/link';
 import { SocialLinks, type SocialLink } from '@/components/molecules/social-links/social-links';
 import { cn } from '@/lib/cn';
 
@@ -52,7 +52,7 @@ export function AuthorCard({
           </Text>
         ) : undefined}
         <Heading level={2} variant="heading-sm">
-          {href != null ? <TextLink href={href}>{name}</TextLink> : name}
+          {href != null ? <Link href={href}>{name}</Link> : name}
         </Heading>
         {headline != null ? (
           <Text asChild variant="body-sm" tone="secondary">

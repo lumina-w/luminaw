@@ -16,7 +16,7 @@ import { Index } from '@/components/atoms/index-number/index-number';
 import { List } from '@/components/atoms/marker/marker';
 import { StatusDot } from '@/components/atoms/status-dot/status-dot';
 import { Heading, Text } from '@/components/atoms/text/text';
-import { TextLink } from '@/components/atoms/text-link/text-link';
+import { Link } from '@/components/atoms/link';
 import { Figure, type FigureProps } from '@/components/molecules/figure/figure';
 import { Byline, type BylineProps } from '@/components/molecules/byline/byline';
 import { ChipList, type ChipListItem } from '@/components/molecules/chip-list/chip-list';
@@ -161,7 +161,7 @@ export function ArticleCard({
           )}
         </div>
         <Heading level={2} variant="display-sm" className="w-article-featured__title">
-          <TextLink href={href}>{title}</TextLink>
+          <a href={href}>{title}</a>
         </Heading>
         <Text variant="body-lg" tone="secondary" className="w-article-featured__description">
           {description}
@@ -195,14 +195,14 @@ export function ArticleCard({
       )}
       media={<Figure {...image} ratio="4/3" />}
     >
-      <TextLink className="w-article-card__category" href={category.href}>
+      <Link className="w-article-card__category" href={category.href}>
         <Text asChild variant="label-sm" tone="link">
           <span>{category.label}</span>
         </Text>
-      </TextLink>
+      </Link>
       {meta && meta.length > 0 && <Meta items={meta} />}
       <Heading level={3} variant="heading-sm" className="w-article-card__title">
-        <TextLink href={href}>{title}</TextLink>
+        <a href={href}>{title}</a>
       </Heading>
       <Text tone="secondary" className="w-article-card__description">
         {description}

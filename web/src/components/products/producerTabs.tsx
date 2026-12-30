@@ -9,7 +9,7 @@ import {
   Stat,
   StatusBadge,
   Text,
-  TextLink,
+  Link,
   type TabItem,
 } from '@luminaw/ui';
 import type { Locale, Translations } from '@/i18n/translations';
@@ -179,27 +179,27 @@ export function producerTabs({ snapshot, t, locale }: ProducerTabsInput): TabIte
             </Field>
             <Field label={c.app}>
               {product ? (
-                <TextLink href={product.app_url} external>
+                <Link href={product.app_url} externalLabel={t.common.newTab}>
                   {product.app_url}
-                </TextLink>
+                </Link>
               ) : (
                 empty
               )}
             </Field>
             <Field label={c.docs}>
               {product ? (
-                <TextLink href={product.docs_url} external>
+                <Link href={product.docs_url} externalLabel={t.common.newTab}>
                   {product.docs_url}
-                </TextLink>
+                </Link>
               ) : (
                 empty
               )}
             </Field>
             <Field label={c.supportEmail}>
               {product ? (
-                <TextLink href={`mailto:${product.support_email}`}>
+                <Link href={`mailto:${product.support_email}`}>
                   {product.support_email}
-                </TextLink>
+                </Link>
               ) : (
                 empty
               )}
@@ -229,9 +229,9 @@ export function producerTabs({ snapshot, t, locale }: ProducerTabsInput): TabIte
                 }
               >
                 {product.announcement.cta_url && (
-                  <TextLink href={product.announcement.cta_url} external>
+                  <Link href={product.announcement.cta_url} externalLabel={t.common.newTab}>
                     {text(product.announcement.cta_label) ?? product.announcement.cta_url}
-                  </TextLink>
+                  </Link>
                 )}
               </Row>
             </Section>
@@ -455,13 +455,13 @@ export function producerTabs({ snapshot, t, locale }: ProducerTabsInput): TabIte
                     className="flex-wrap wrap-anywhere"
                     actions={
                       client.url ? (
-                        <TextLink
+                        <Link
                           href={client.url}
-                          external
+                          externalLabel={t.common.newTab}
                           aria-label={`${t.common.openExternal} ${client.name}`}
                         >
                           {t.common.openExternal}
-                        </TextLink>
+                        </Link>
                       ) : undefined
                     }
                   >
@@ -500,14 +500,14 @@ export function producerTabs({ snapshot, t, locale }: ProducerTabsInput): TabIte
                           ] as const
                         ).map(([label, url]) =>
                           url ? (
-                            <TextLink
+                            <Link
                               key={label}
                               href={url}
-                              external
+                              externalLabel={t.common.newTab}
                               aria-label={`${label} ${p.environmentNames[environment.name]}`}
                             >
                               {label}
-                            </TextLink>
+                            </Link>
                           ) : null,
                         )}
                       </span>
@@ -528,13 +528,13 @@ export function producerTabs({ snapshot, t, locale }: ProducerTabsInput): TabIte
                       label={link.label}
                       className="flex-wrap wrap-anywhere"
                       actions={
-                        <TextLink
+                        <Link
                           href={link.url}
-                          external
+                          externalLabel={t.common.newTab}
                           aria-label={`${t.common.openExternal} ${link.label}`}
                         >
                           {t.common.openExternal}
-                        </TextLink>
+                        </Link>
                       }
                     >
                       <Badge>{p.linkKinds[link.kind]}</Badge>
@@ -602,9 +602,9 @@ export function producerTabs({ snapshot, t, locale }: ProducerTabsInput): TabIte
               ))}
               {product.waitlist_url && (
                 <Field label={c.waitlist}>
-                  <TextLink href={product.waitlist_url} external>
+                  <Link href={product.waitlist_url} externalLabel={t.common.newTab}>
                     {product.waitlist_url}
-                  </TextLink>
+                  </Link>
                 </Field>
               )}
             </>

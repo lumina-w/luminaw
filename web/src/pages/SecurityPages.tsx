@@ -15,7 +15,7 @@ import {
   Stat,
   StatusBadge,
   Text,
-  TextLink,
+  Link,
   Textarea,
   type StatusTone,
 } from '@luminaw/ui';
@@ -215,9 +215,9 @@ export function VulnerabilitiesPage() {
       emptyText={s.noVulnerabilities}
       render={(item, reload) => ({
         title: item.url ? (
-          <TextLink href={item.url} target="_blank" rel="noreferrer">
+          <Link href={item.url} externalLabel={t.common.newTab}>
             {item.title}
-          </TextLink>
+          </Link>
         ) : (
           item.title
         ),
@@ -349,15 +349,15 @@ export function AuditsPage() {
                 .join(' · ')}
             </Text>
             {audit.issue_url && (
-              <TextLink href={audit.issue_url} target="_blank" rel="noreferrer">
+              <Link href={audit.issue_url} externalLabel={t.common.newTab}>
                 {s.issue}
-              </TextLink>
+              </Link>
             )}
             {audit.summary && <Text variant="body-sm">{audit.summary}</Text>}
             {audit.report_url && (
-              <TextLink href={audit.report_url} target="_blank" rel="noreferrer">
+              <Link href={audit.report_url} externalLabel={t.common.newTab}>
                 {s.report}
-              </TextLink>
+              </Link>
             )}
             {owner && audit.status === 'requested' && (
               <Moves
@@ -774,9 +774,9 @@ export function PrivacyPage() {
               notice.review_due <= new Date().toISOString().slice(0, 10);
             return {
               title: notice.url ? (
-                <TextLink href={notice.url} target="_blank" rel="noreferrer">
+                <Link href={notice.url} externalLabel={t.common.newTab}>
                   {notice.title}
-                </TextLink>
+                </Link>
               ) : (
                 notice.title
               ),

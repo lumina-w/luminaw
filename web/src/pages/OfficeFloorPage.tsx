@@ -11,7 +11,7 @@ import {
   Select,
   StatusBadge,
   Text,
-  TextLink,
+  Link,
   Textarea,
 } from '@luminaw/ui';
 import { LoadingPage } from '@/components/layout/LoadingPage';
@@ -180,9 +180,9 @@ function MessageList({
                 {say(message)}
               </Text>
               {message.url && (
-                <TextLink href={message.url} target="_blank" rel="noreferrer">
+                <Link href={message.url} externalLabel={t.common.newTab}>
                   {t.office.floor.openOnGitHub}
-                </TextLink>
+                </Link>
               )}
             </div>
           </li>
@@ -293,9 +293,9 @@ function AgentChat({
           <Text variant="body-sm">
             {fill(f.currentTask, { title: agent.run.title })}{' '}
             {agent.run.url && (
-              <TextLink href={agent.run.url} target="_blank" rel="noreferrer">
+              <Link href={agent.run.url} externalLabel={t.common.newTab}>
                 {f.openOnGitHub}
-              </TextLink>
+              </Link>
             )}
           </Text>
         )}

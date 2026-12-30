@@ -24,6 +24,10 @@ All notable changes to `@lumina-w/w-ui` are documented here, in
   replaces `placement`, `describeChild={false}` replaces `kind="label"`, `content` is plain text,
   `className` goes on the inline `span` that now wraps the trigger, and `ref` is gone. The bubble
   scrolls with the page, takes the theme of its trigger and shows over a modal `dialog`.
+- **Breaking.** `Link` replaces `TextLink`: `variant` is `inline` or `standalone`, `tone="muted"` replaces
+  `variant="list"`, `aria-current` replaces `current`, and `externalLabel`, a text read by screen
+  readers, replaces `external`. A link is semibold and draws its underline on hover and focus.
+- **Breaking.** A `Footer` link takes `externalLabel` instead of `external`.
 - `VisuallyHidden` uses the Tailwind `sr-only` utility.
 
 ### Added
@@ -33,6 +37,7 @@ All notable changes to `@lumina-w/w-ui` are documented here, in
 
 ### Removed
 
+- **Breaking.** The `w-text-link` classes.
 - **Breaking.** The `w-tooltip__bubble` class and the `TooltipPlacement` type.
 - **Breaking.** `buttonClassName`, `ButtonTone` and the `w-button` and `w-dialog-trigger` classes.
 - **Breaking.** The `w-spinner` classes.

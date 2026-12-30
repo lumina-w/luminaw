@@ -13,7 +13,7 @@ import {
   Notice,
   Select,
   Text,
-  TextLink,
+  Link,
 } from '@luminaw/ui';
 import { DeleteRecordDialog } from '@/components/records/DeleteRecordDialog';
 import { useAuth } from '@/contexts/AuthContext';
@@ -245,13 +245,13 @@ export function ToolsPage() {
                 </Text>
               </div>
               <div className="flex w-full flex-wrap items-center justify-between gap-(--w-space-2)">
-                <TextLink
+                <Link
                   href={tool.url}
-                  external
+                  externalLabel={t.common.newTab}
                   aria-label={`${t.common.openExternal} ${tool.name}`}
                 >
                   {t.common.openExternal}
-                </TextLink>
+                </Link>
                 {canEdit && (
                   <div
                     className="flex gap-(--w-space-2)"

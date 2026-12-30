@@ -14,7 +14,7 @@ import {
   Select,
   StatusBadge,
   Text,
-  TextLink,
+  Link,
   Textarea,
   type StatusTone,
 } from '@luminaw/ui';
@@ -444,9 +444,9 @@ export function RepositoriesPage({ productId }: { productId?: number }) {
               <ul className="grid gap-(--w-space-1)">
                 {detail.data.pull_requests.map((pr) => (
                   <li key={pr.id}>
-                    <TextLink href={pr.url} target="_blank" rel="noreferrer">
+                    <Link href={pr.url} externalLabel={t.common.newTab}>
                       {`#${pr.number} ${pr.title}`}
-                    </TextLink>
+                    </Link>
                   </li>
                 ))}
               </ul>
@@ -461,9 +461,9 @@ export function RepositoriesPage({ productId }: { productId?: number }) {
                     <StatusBadge tone={SEVERITY_TONES[alert.severity]}>
                       {h.severities[alert.severity]}
                     </StatusBadge>
-                    <TextLink href={alert.url} target="_blank" rel="noreferrer">
+                    <Link href={alert.url} externalLabel={t.common.newTab}>
                       {`${h.alertKinds[alert.kind]}: ${alert.summary}`}
-                    </TextLink>
+                    </Link>
                   </li>
                 ))}
               </ul>
@@ -496,9 +496,9 @@ export function RepositoriesPage({ productId }: { productId?: number }) {
           {data.map((repo) => (
             <Card key={repo.id} className="grid min-w-0 gap-(--w-space-3) wrap-anywhere">
               <div className="flex flex-wrap items-center justify-between gap-(--w-space-2)">
-                <TextLink href={repo.html_url} target="_blank" rel="noreferrer">
+                <Link href={repo.html_url} externalLabel={t.common.newTab}>
                   {repo.full_name}
-                </TextLink>
+                </Link>
                 <StatusBadge tone={CI_TONES[repo.ci_status]}>
                   {`${h.ci.replace('{branch}', repo.ci_branch || repo.default_branch)}: ${h.ciStatus[repo.ci_status]}`}
                 </StatusBadge>

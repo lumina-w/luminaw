@@ -87,7 +87,7 @@ it('shows web, Gmail and opted-out WhatsApp without adopting an ambiguous email'
   await userEvent.click(screen.getByRole('button', { name: 'Commercial inbox' }));
   expect(await screen.findByText('Website inquiry')).toBeInTheDocument();
   expect(screen.getByText('Opted out')).toBeInTheDocument();
-  expect(screen.getByRole('link', { name: 'Open in Gmail' })).toBeInTheDocument();
+  expect(screen.getByRole('link', { name: 'Open in Gmail (opens in a new tab)' })).toBeInTheDocument();
   await userEvent.click(screen.getByRole('button', { name: 'Review lead link' }));
   expect(
     await screen.findByText('Several leads have this email. Select the correct one.'),

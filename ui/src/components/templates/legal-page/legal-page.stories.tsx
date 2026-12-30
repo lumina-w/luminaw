@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Heading, Text } from '@/components/atoms/text/text';
-import { TextLink } from '@/components/atoms/text-link/text-link';
+import { Link } from '@/components/atoms/link';
 import { PageHeader } from '@/components/organisms/page-header/page-header';
 import { Modes } from '@/components/story-kit';
 import { LegalPage } from '@/components/templates/legal-page/legal-page';
@@ -30,7 +30,7 @@ export const Default: Story = {
             }
           />
         }
-        footer={<TextLink href="#contact">Escribir con dudas</TextLink>}
+        footer={<Link href="#contact">Escribir con dudas</Link>}
       >
         <div className="grid gap-4">
           <Heading level={2} variant="heading-sm">

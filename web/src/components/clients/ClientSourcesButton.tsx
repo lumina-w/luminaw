@@ -1,6 +1,6 @@
 import { Search } from 'lucide-react';
 import { useEffect, useState, type FormEvent } from 'react';
-import { Badge, Button, Dialog, Field, Heading, Input, Notice, Text, TextLink } from '@luminaw/ui';
+import { Badge, Button, Dialog, Field, Heading, Input, Notice, Text, Link } from '@luminaw/ui';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { ApiError, requestNow } from '@/lib/api';
 
@@ -227,9 +227,9 @@ function ClientSourcesPanel({ clientId, readOnly }: { clientId: number; readOnly
                     className="grid gap-(--w-space-1)"
                   >
                     {item.url ? (
-                      <TextLink href={item.url} external>
+                      <Link href={item.url} externalLabel={t.common.newTab}>
                         {item.title || copy.noSubject}
-                      </TextLink>
+                      </Link>
                     ) : (
                       <Text>{copy.unavailable}</Text>
                     )}

@@ -10,7 +10,7 @@ import {
   Notice,
   Select,
   Text,
-  TextLink,
+  Link,
 } from '@luminaw/ui';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { ApiError, requestNow } from '@/lib/api';
@@ -173,14 +173,14 @@ function Inbox({
               {row.next_action && <Text>{row.next_action}</Text>}
               <div className="flex flex-wrap items-center gap-(--w-space-2)">
                 {row.lead_id && (
-                  <TextLink href={`#lead-${row.lead_id}`} onClick={close}>
+                  <Link href={`#lead-${row.lead_id}`} onClick={close}>
                     {copy.openLead}
-                  </TextLink>
+                  </Link>
                 )}
                 {row.url && (
-                  <TextLink href={row.url} external>
+                  <Link href={row.url} externalLabel={t.common.newTab}>
                     {copy.openEmail}
-                  </TextLink>
+                  </Link>
                 )}
                 {row.channel === 'whatsapp' && (
                   <Button
@@ -191,7 +191,7 @@ function Inbox({
                     {copy.openConversation}
                   </Button>
                 )}
-                {row.handoff && <TextLink href="/">{t.attention.title}</TextLink>}
+                {row.handoff && <Link href="/">{t.attention.title}</Link>}
                 {!row.lead_id && row.channel !== 'web' && (
                   <Button
                     type="button"

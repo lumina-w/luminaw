@@ -13,7 +13,7 @@ import {
   Row,
   StatusBadge,
   Text,
-  TextLink,
+  Link,
   Textarea,
 } from '@luminaw/ui';
 import { useAuth } from '@/contexts/AuthContext';
@@ -221,9 +221,9 @@ export function TaskDetailDialog({
               <ul className="grid gap-(--w-space-1)">
                 {task.evidence.map((item) => (
                   <li key={`${item.label}-${item.url}`}>
-                    <TextLink href={item.url} target="_blank" rel="noreferrer">
+                    <Link href={item.url} externalLabel={t.common.newTab}>
                       {item.label}
-                    </TextLink>
+                    </Link>
                   </li>
                 ))}
               </ul>

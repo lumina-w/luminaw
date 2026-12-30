@@ -144,7 +144,6 @@ describe('Breadcrumbs', () => {
     );
     expect(screen.getByRole('navigation', { name: 'Breadcrumb' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Home' })).toHaveAttribute('href', '/');
-    expect(screen.getByRole('link', { name: 'Home' })).toHaveClass('w-text-link--list');
     expect(screen.queryByRole('link', { name: 'Section' })).toBeNull();
     expect(screen.queryByRole('link', { name: 'Post' })).toBeNull();
     expect(screen.getByText('Post')).toHaveAttribute('aria-current', 'page');

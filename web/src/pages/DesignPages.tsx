@@ -7,7 +7,7 @@ import {
   Row,
   StatusBadge,
   Text,
-  TextLink,
+  Link,
   type StatusTone,
 } from '@luminaw/ui';
 import { LoadingPage } from '@/components/layout/LoadingPage';
@@ -48,9 +48,9 @@ export function DesignCatalogPage() {
             <div className="flex flex-wrap items-center justify-between gap-(--w-space-2)">
               <Heading level={2} variant="heading-xs">
                 {system.docs_url ? (
-                  <TextLink href={system.docs_url} target="_blank" rel="noreferrer">
+                  <Link href={system.docs_url} externalLabel={t.common.newTab}>
                     {system.name}
-                  </TextLink>
+                  </Link>
                 ) : (
                   system.name
                 )}
@@ -294,9 +294,9 @@ export function BrandAssetsPage() {
       emptyText={d.noAssets}
       render={(asset) => ({
         title: (
-          <TextLink href={asset.url} target="_blank" rel="noreferrer">
+          <Link href={asset.url} externalLabel={t.common.newTab}>
             {asset.name}
-          </TextLink>
+          </Link>
         ),
         badge: <Badge>{d.assetKinds[asset.kind]}</Badge>,
         body: (

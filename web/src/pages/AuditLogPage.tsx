@@ -9,7 +9,7 @@ import {
   Row,
   Select,
   Text,
-  TextLink,
+  Link,
 } from '@luminaw/ui';
 import { LoadingPage } from '@/components/layout/LoadingPage';
 import { useLanguage } from '@/contexts/LanguageContext';
@@ -66,9 +66,9 @@ export function AuditLogPage() {
   return (
     <div className="grid gap-(--w-space-6)">
       <div className="flex flex-wrap items-end justify-end gap-(--w-space-4)">
-        <TextLink href={`/api/v1/audit/export/${action ? `?action=${action}` : ''}`} download>
+        <Link href={`/api/v1/audit/export/${action ? `?action=${action}` : ''}`} download>
           {a.exportCsv}
-        </TextLink>
+        </Link>
         <Field label={a.filterAction}>
           {(control) => (
             <Select

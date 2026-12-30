@@ -42,7 +42,7 @@ const stories = [
   'atoms-tag--default',
   'atoms-text--default',
   'atoms-textarea--default',
-  'atoms-textlink--default',
+  'atoms-link--playground',
   'atoms-themetoggle--default',
   'atoms-tooltip--playground',
   'atoms-visuallyhidden--playground',

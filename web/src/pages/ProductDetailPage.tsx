@@ -15,7 +15,7 @@ import {
   Stat,
   StatusBadge,
   Text,
-  TextLink,
+  Link,
   type TabItem,
 } from '@luminaw/ui';
 import { DeleteRecordDialog } from '@/components/records/DeleteRecordDialog';
@@ -276,14 +276,14 @@ export function ProductDetailPage() {
                               ] as const
                             ).map(([label, url]) =>
                               url ? (
-                                <TextLink
+                                <Link
                                   key={label}
                                   href={url}
-                                  external
+                                  externalLabel={t.common.newTab}
                                   aria-label={`${label} ${p.environmentNames[environment.name]}`}
                                 >
                                   {label}
-                                </TextLink>
+                                </Link>
                               ) : null,
                             )}
                           </span>
@@ -308,13 +308,13 @@ export function ProductDetailPage() {
                           className="flex-wrap wrap-anywhere"
                           actions={
                             client.url ? (
-                              <TextLink
+                              <Link
                                 href={client.url}
-                                external
+                                externalLabel={t.common.newTab}
                                 aria-label={`${t.common.openExternal} ${client.name}`}
                               >
                                 {t.common.openExternal}
-                              </TextLink>
+                              </Link>
                             ) : undefined
                           }
                         >
@@ -339,13 +339,13 @@ export function ProductDetailPage() {
                           label={link.label}
                           className="flex-wrap wrap-anywhere"
                           actions={
-                            <TextLink
+                            <Link
                               href={link.url}
-                              external
+                              externalLabel={t.common.newTab}
                               aria-label={`${t.common.openExternal} ${link.label}`}
                             >
                               {t.common.openExternal}
-                            </TextLink>
+                            </Link>
                           }
                         >
                           <Badge>{p.linkKinds[link.kind]}</Badge>
@@ -405,13 +405,13 @@ export function ProductDetailPage() {
                     className="flex-wrap wrap-anywhere"
                     actions={
                       <div className="flex flex-wrap items-center gap-(--w-space-2)">
-                        <TextLink
+                        <Link
                           href={link.url}
-                          external
+                          externalLabel={t.common.newTab}
                           aria-label={`${t.common.openExternal} ${localizeSeededText(link.name, locale)}`}
                         >
                           {t.common.openExternal}
-                        </TextLink>
+                        </Link>
                         {canEditLinks && (
                           <div
                             className="flex gap-(--w-space-2)"

@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { Eyebrow } from '@/components/atoms/eyebrow/eyebrow';
 import { Heading, Text } from '@/components/atoms/text/text';
-import { TextLink } from '@/components/atoms/text-link/text-link';
+import { Link } from '@/components/atoms/link';
 import { Byline, type BylineProps } from '@/components/molecules/byline/byline';
 import { Meta, type MetaItem } from '@/components/molecules/meta/meta';
 import { cn } from '@/lib/cn';
@@ -39,7 +39,7 @@ export function ArticleHeader({
       {category != null ? (
         <Eyebrow>
           {category.href != null ? (
-            <TextLink href={category.href}>{category.label}</TextLink>
+            <Link href={category.href}>{category.label}</Link>
           ) : (
             category.label
           )}

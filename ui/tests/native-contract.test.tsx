@@ -28,7 +28,7 @@ import {
   Switch,
   Tag,
   Textarea,
-  TextLink,
+  Link,
   ThemeToggle,
   VisuallyHidden,
   Eyebrow,
@@ -107,11 +107,11 @@ const cases: Array<[string, (native: Native) => ReactElement]> = [
     ),
   ],
   [
-    'TextLink',
+    'Link',
     (native) => (
-      <TextLink href="/about" {...native}>
+      <Link href="/about" {...native}>
         About
-      </TextLink>
+      </Link>
     ),
   ],
   [

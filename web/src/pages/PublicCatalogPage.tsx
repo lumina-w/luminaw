@@ -10,7 +10,7 @@ import {
   SectionHeader,
   StatusBadge,
   Text,
-  TextLink,
+  Link,
   internalNavigation,
 } from '@luminaw/ui';
 import { useLanguage } from '@/contexts/LanguageContext';
@@ -91,7 +91,7 @@ export function PublicCatalogPage() {
                           <Row
                             className="wrap-anywhere"
                             label={
-                              <TextLink
+                              <Link
                                 href={`/${key}/${slug}`}
                                 onClick={(event) => {
                                   const destination = internalNavigation(event);
@@ -102,7 +102,7 @@ export function PublicCatalogPage() {
                                 }}
                               >
                                 {name}
-                              </TextLink>
+                              </Link>
                             }
                           >
                             <Code>{slug}</Code>

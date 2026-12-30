@@ -16,7 +16,7 @@ light and a dark surface side by side, with the same guidance.
 - [Floating button](#floating-button)
 - [Spinner](#spinner)
 - [Text and Heading](#text-and-heading)
-- [Text link](#text-link)
+- [Link](#link)
 - [Eyebrow and Index](#eyebrow-and-index)
 - [Chips, badges and status](#chips-badges-and-status)
 - [Divider](#divider)
@@ -202,15 +202,13 @@ visual scale stay independent.
 
 Plain HTML (Astro, Django) uses the same classes: `w-text--<style>` and `w-tone--<tone>`.
 
-## Text link
+## Link
 
-| Variant  | Use it for                                                       |
-| -------- | ---------------------------------------------------------------- |
-| `inline` | Links inside running text                                        |
-| `list`   | Footer and navigation lists; `current` marks the page on display |
-
-The uppercase action link is `Button` with `variant="ghost"` and `asChild`. `external` opens another site
-in a new tab and shows `arrow-square-out` before the text (icons always lead).
+Links to another page or place. `variant="inline"` (default) sits in running text and
+`standalone` on its own line with a 44px hit area; `tone="muted"` is for secondary links, such as
+the footer and the breadcrumbs. `externalLabel` opens another site in a new tab, shows the external
+icon after the text and says it to screen readers. `asChild` renders a router's link. An action is a
+`Button`, never a link. The full reference is its Docs page in Storybook.
 
 ## Eyebrow and Index
 

@@ -11,7 +11,7 @@ import {
   Notice,
   StatusBadge,
   Text,
-  TextLink,
+  Link,
   Textarea,
 } from '@luminaw/ui';
 import { RecordCards } from '@/components/platform/RecordCards';
@@ -90,9 +90,9 @@ export function KnowledgeLibraryPage({ stale = false }: { stale?: boolean }) {
           const due = entry.review_due === null || entry.review_due <= today;
           return {
             title: entry.url ? (
-              <TextLink href={entry.url} target="_blank" rel="noreferrer">
+              <Link href={entry.url} externalLabel={t.common.newTab}>
                 {entry.title}
-              </TextLink>
+              </Link>
             ) : (
               entry.title
             ),
@@ -229,9 +229,9 @@ export function KnowledgeAskPage() {
               {answer.citations.map((citation) => (
                 <Text key={citation.n} variant="caption" tone="secondary">
                   {citation.url ? (
-                    <TextLink href={citation.url} target="_blank" rel="noreferrer">
+                    <Link href={citation.url} externalLabel={t.common.newTab}>
                       {`[${citation.n}] ${citation.title}`}
-                    </TextLink>
+                    </Link>
                   ) : (
                     `[${citation.n}] ${citation.title}`
                   )}

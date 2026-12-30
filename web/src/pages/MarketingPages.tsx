@@ -1,4 +1,4 @@
-import { ArrowRight, Check, Link, Pencil, X } from 'lucide-react';
+import { ArrowRight, Check, Link as LinkIcon, Pencil, X } from 'lucide-react';
 import { useState } from 'react';
 import {
   Badge,
@@ -13,7 +13,7 @@ import {
   Stat,
   StatusBadge,
   Text,
-  TextLink,
+  Link,
   type StatusTone,
 } from '@luminaw/ui';
 import { LoadingPage } from '@/components/layout/LoadingPage';
@@ -403,7 +403,7 @@ export function ContentCalendarPage({ review = false }: { review?: boolean }) {
         key: 'published',
         label: m.markPublished,
         url: `${base}/mark-published/`,
-        icon: Link,
+        icon: LinkIcon,
         fields: [{ name: 'url', label: m.url, kind: 'url', max: 400 }],
       });
     return list;
@@ -457,9 +457,9 @@ export function ContentCalendarPage({ review = false }: { review?: boolean }) {
               </Text>
             )}
             {item.published_url && (
-              <TextLink href={item.published_url} target="_blank" rel="noreferrer">
+              <Link href={item.published_url} externalLabel={t.common.newTab}>
                 {m.url}
-              </TextLink>
+              </Link>
             )}
             {['idea', 'draft', 'rejected'].includes(item.status) && (
               <AgentButton
@@ -509,9 +509,9 @@ export function SocialAccountsPage() {
       emptyText={m.noAccounts}
       render={(account) => ({
         title: account.profile_url ? (
-          <TextLink href={account.profile_url} target="_blank" rel="noreferrer">
+          <Link href={account.profile_url} externalLabel={t.common.newTab}>
             {`${m.channels[account.channel]} ${account.handle}`}
-          </TextLink>
+          </Link>
         ) : (
           `${m.channels[account.channel]} ${account.handle}`
         ),
@@ -635,9 +635,9 @@ export function KeywordsPage() {
                 .join(' · ')}
             </Text>
             {keyword.target_url && (
-              <TextLink href={keyword.target_url} target="_blank" rel="noreferrer">
+              <Link href={keyword.target_url} externalLabel={t.common.newTab}>
                 {keyword.target_url}
-              </TextLink>
+              </Link>
             )}
             <Moves
               onDone={reload}

@@ -20,7 +20,6 @@ import {
   Stat,
   Stepper,
   Tag,
-  TextLink,
   ThemeToggle,
   formatPrice,
 } from '@/.';
@@ -95,19 +94,6 @@ describe('NavLink', () => {
       </NavLink>,
     );
     expect(screen.getByRole('link')).toHaveAttribute('target', 'docs');
-  });
-});
-
-describe('TextLink external', () => {
-  it('adds the icon and a new tab', () => {
-    render(
-      <TextLink external href="https://example.com">
-        Source
-      </TextLink>,
-    );
-    const link = screen.getByRole('link', { name: 'Source' });
-    expect(link).toHaveAttribute('target', '_blank');
-    expect(link.querySelector('.w-text-link__icon')).not.toBeNull();
   });
 });
 

@@ -11,7 +11,7 @@ import {
   Row,
   StatusBadge,
   Text,
-  TextLink,
+  Link,
   Textarea,
 } from '@luminaw/ui';
 import { useLanguage } from '@/contexts/LanguageContext';
@@ -149,9 +149,9 @@ export function RunDetailDialog({
             )}
           </ul>
           {run.url && (
-            <TextLink href={run.url} target="_blank" rel="noreferrer">
+            <Link href={run.url} externalLabel={t.common.newTab}>
               {run.url}
-            </TextLink>
+            </Link>
           )}
           {run.error && <Notice tone="danger">{run.error}</Notice>}
           {run.evidence.length > 0 && (
@@ -162,9 +162,9 @@ export function RunDetailDialog({
               <ul className="grid gap-(--w-space-1)">
                 {run.evidence.map((item) => (
                   <li key={`${item.label}-${item.url}`}>
-                    <TextLink href={item.url} target="_blank" rel="noreferrer">
+                    <Link href={item.url} externalLabel={t.common.newTab}>
                       {item.label}
-                    </TextLink>
+                    </Link>
                   </li>
                 ))}
               </ul>

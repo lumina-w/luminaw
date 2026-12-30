@@ -1,7 +1,7 @@
 import { Plus } from 'lucide-react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Button } from '@/components/atoms/button';
-import { TextLink } from '@/components/atoms/text-link/text-link';
+import { Link } from '@/components/atoms/link';
 import { EmptyState } from '@/components/molecules/empty-state/empty-state';
 import { Notice } from '@/components/molecules/notice/notice';
 import { Row } from '@/components/molecules/row/row';
@@ -34,7 +34,7 @@ export const Default: Story = {
           />
         }
         notices={<Notice tone="warning">Dos seguimientos vencieron ayer.</Notice>}
-        footer={<TextLink href="#help">Cómo funciona el CRM</TextLink>}
+        footer={<Link href="#help">Cómo funciona el CRM</Link>}
       >
         <Tabs
           label="Secciones del CRM"

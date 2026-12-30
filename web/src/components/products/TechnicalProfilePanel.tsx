@@ -15,7 +15,7 @@ import {
   Row,
   Select,
   Text,
-  TextLink,
+  Link,
 } from '@luminaw/ui';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { ApiError, apiRequest } from '@/lib/api';
@@ -352,9 +352,9 @@ export function TechnicalProfilePanel({
   const rowActions = (list: ListKey, index: number, name: string, url: string | null) => (
     <div className="flex flex-wrap items-center gap-(--w-space-2)">
       {url && (
-        <TextLink href={url} external aria-label={`${t.common.openExternal} ${name}`}>
+        <Link href={url} externalLabel={t.common.newTab} aria-label={`${t.common.openExternal} ${name}`}>
           {t.common.openExternal}
-        </TextLink>
+        </Link>
       )}
       {canEdit && (
         <div className="flex gap-(--w-space-2)" role="group" aria-label={t.common.actions}>

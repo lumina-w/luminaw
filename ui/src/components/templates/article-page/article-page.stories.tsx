@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Avatar } from '@/components/atoms/avatar/avatar';
 import { ProgressBar } from '@/components/atoms/progress-bar/progress-bar';
 import { Text } from '@/components/atoms/text/text';
-import { TextLink } from '@/components/atoms/text-link/text-link';
+import { Link } from '@/components/atoms/link';
 import { SectionCard } from '@/components/molecules/section-card/section-card';
 import { PageHeader } from '@/components/organisms/page-header/page-header';
 import { Modes } from '@/components/story-kit';
@@ -47,8 +47,8 @@ export const Default: Story = {
         header={header}
         toc={
           <SectionCard title="Contenido" level={2}>
-            <TextLink href="#write">Endpoints que escriben</TextLink>
-            <TextLink href="#read">Endpoints que leen</TextLink>
+            <Link href="#write">Endpoints que escriben</Link>
+            <Link href="#read">Endpoints que leen</Link>
           </SectionCard>
         }
         aside={

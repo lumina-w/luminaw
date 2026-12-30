@@ -1,5 +1,5 @@
 import { cn } from '@/lib/cn';
-import { TextLink } from '@/components/atoms/text-link/text-link';
+import { Link } from '@/components/atoms/link';
 
 export interface BreadcrumbItem {
   label: string;
@@ -31,9 +31,9 @@ export function Breadcrumbs({ items, label = 'Breadcrumb', className }: Breadcru
                   {item.label}
                 </span>
               ) : (
-                <TextLink href={item.href} variant="list">
+                <Link href={item.href} tone="muted">
                   {item.label}
-                </TextLink>
+                </Link>
               )}
             </li>
           );

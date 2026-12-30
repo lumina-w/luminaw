@@ -13,7 +13,7 @@ import {
   Stat,
   StatusBadge,
   Text,
-  TextLink,
+  Link,
   type StatusTone,
 } from '@luminaw/ui';
 import { LoadingPage } from '@/components/layout/LoadingPage';
@@ -169,9 +169,9 @@ export function ResourcesPage({ view }: { view: 'inventory' | 'status' | 'domain
                 <Badge>{p.providers[item.provider] ?? item.provider}</Badge>
               </div>
               {item.url && (
-                <TextLink href={item.url} target="_blank" rel="noreferrer">
+                <Link href={item.url} externalLabel={t.common.newTab}>
                   {item.url}
-                </TextLink>
+                </Link>
               )}
               {view !== 'inventory' && item.status_detail && (
                 <Text variant="caption">{item.status_detail}</Text>
@@ -312,9 +312,9 @@ export function SecurityAlertsPage() {
               <Badge>{h.alertKinds[alert.kind]}</Badge>
               <Badge>{alert.repository_name}</Badge>
             </div>
-            <TextLink href={alert.url} target="_blank" rel="noreferrer">
+            <Link href={alert.url} externalLabel={t.common.newTab}>
               {`#${alert.number}`}
-            </TextLink>
+            </Link>
             <Text variant="caption" tone="secondary">
               {t.platform.openedAt.replace('{date}', f.when(alert.opened_at))}
             </Text>
@@ -485,9 +485,9 @@ export function IncidentsPage() {
             )}
             {incident.root_cause && <Text variant="body-sm">{incident.root_cause}</Text>}
             {incident.postmortem_url && (
-              <TextLink href={incident.postmortem_url} target="_blank" rel="noreferrer">
+              <Link href={incident.postmortem_url} externalLabel={t.common.newTab}>
                 {p.postmortem}
-              </TextLink>
+              </Link>
             )}
             <IncidentTimeline incident={incident} onChanged={reload} />
           </>
@@ -584,9 +584,9 @@ export function DesignSystemsPage({
           <>
             <Text variant="body-sm">{system.package}</Text>
             {system.docs_url && (
-              <TextLink href={system.docs_url} target="_blank" rel="noreferrer">
+              <Link href={system.docs_url} externalLabel={t.common.newTab}>
                 {p.docs}
-              </TextLink>
+              </Link>
             )}
             {adoption ? (
               <ul>
@@ -633,9 +633,9 @@ export function EngineeringPage({ ciFirst = false }: { ciFirst?: boolean }) {
       {rows.map((row) => (
         <Card key={row.id} className="grid min-w-0 gap-(--w-space-3) wrap-anywhere">
           <div className="flex flex-wrap items-center justify-between gap-(--w-space-2)">
-            <TextLink href={row.url} target="_blank" rel="noreferrer">
+            <Link href={row.url} externalLabel={t.common.newTab}>
               {row.repository}
-            </TextLink>
+            </Link>
             <StatusBadge tone={CI_TONES[row.ci_status]}>
               {`${p.ciOn.replace('{branch}', row.ci_branch || '-')}: ${h.ciStatus[row.ci_status]}`}
             </StatusBadge>

@@ -1,13 +1,14 @@
 import type { ReactNode } from 'react';
 import { Heading, Text } from '@/components/atoms/text/text';
-import { TextLink } from '@/components/atoms/text-link/text-link';
+import { Link } from '@/components/atoms/link';
 import { cn } from '@/lib/cn';
 
 export interface FooterLink {
   href: string;
   label: string;
   current?: boolean;
-  external?: boolean;
+  /** Opens another site in a new tab and says so, such as "(opens in a new tab)". */
+  externalLabel?: string;
 }
 
 export interface FooterGroup {
@@ -63,11 +64,17 @@ export function Footer({
                     {group.title}
                   </Heading>
                   <ul className="w-footer__links">
-                    {group.links.map(({ href, label, ...link }) => (
+                    {group.links.map(({ current, externalLabel, href, label }) => (
                       <li key={href}>
-                        <TextLink href={href} variant="list" {...link}>
+                        <Link
+                          href={href}
+                          tone="muted"
+                          aria-current={current ? 'page' : undefined}
+                          className="text-body-sm aria-[current=page]:text-link"
+                          externalLabel={externalLabel}
+                        >
                           {label}
-                        </TextLink>
+                        </Link>
                       </li>
                     ))}
                   </ul>

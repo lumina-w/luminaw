@@ -33,7 +33,6 @@ import {
   Index,
   StatusBadge,
   StatusDot,
-  TextLink,
   Text,
   Heading,
   textStyles,
@@ -101,26 +100,6 @@ describe('IconButton', () => {
   it('disables and marks busy while loading', () => {
     render(<IconButton icon="moon" label="Theme" loading />);
     expect(screen.getByRole('button', { name: 'Theme' })).toHaveAttribute('aria-disabled', 'true');
-  });
-});
-
-describe('TextLink', () => {
-  it('renders an inline link by default', () => {
-    render(<TextLink href="/privacy">Privacy</TextLink>);
-    const link = screen.getByRole('link', { name: 'Privacy' });
-    expect(link).toHaveClass('w-text-link--inline');
-    expect(link).not.toHaveAttribute('aria-current');
-  });
-
-  it('marks the current page in lists and secures external links', () => {
-    render(
-      <TextLink current href="https://x.com" target="_blank" variant="list">
-        X
-      </TextLink>,
-    );
-    const link = screen.getByRole('link', { name: 'X' });
-    expect(link).toHaveAttribute('aria-current', 'page');
-    expect(link).toHaveAttribute('rel', 'noopener noreferrer');
   });
 });
 

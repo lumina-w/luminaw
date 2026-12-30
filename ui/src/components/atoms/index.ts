@@ -38,8 +38,8 @@ export { Spinner } from '@/components/atoms/spinner';
 export type { SpinnerProps, SpinnerSize } from '@/components/atoms/spinner';
 export { StatusDot } from '@/components/atoms/status-dot/status-dot';
 export type { StatusDotProps, StatusDotSize } from '@/components/atoms/status-dot/status-dot';
-export { TextLink } from '@/components/atoms/text-link/text-link';
-export type { TextLinkProps, TextLinkVariant } from '@/components/atoms/text-link/text-link';
+export { Link } from '@/components/atoms/link';
+export type { LinkProps, LinkTone, LinkVariant } from '@/components/atoms/link';
 export { Heading, Text, textStyles, textTones } from '@/components/atoms/text/text';
 export type {
   HeadingLevel,

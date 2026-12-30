@@ -11,7 +11,7 @@ import {
   Row,
   StatusBadge,
   Text,
-  TextLink,
+  Link,
   type StatusTone,
 } from '@luminaw/ui';
 import { LoadingPage } from '@/components/layout/LoadingPage';
@@ -70,9 +70,9 @@ export function EngineeringHistoryPage() {
             <section>
               <div className="flex flex-wrap items-center justify-between gap-(--w-space-2)">
                 <Heading level={2} variant="heading-xs">
-                  <TextLink href={row.url} target="_blank" rel="noreferrer">
+                  <Link href={row.url} externalLabel={t.common.newTab}>
                     {row.repository}
-                  </TextLink>
+                  </Link>
                 </Heading>
                 <StatusBadge tone={CI_TONES[row.ci_status]}>{e.ci[row.ci_status]}</StatusBadge>
               </div>
@@ -146,9 +146,9 @@ export function ReleasesPage() {
       emptyText={e.noReleases}
       render={(release) => ({
         title: (
-          <TextLink href={release.url} target="_blank" rel="noreferrer">
+          <Link href={release.url} externalLabel={t.common.newTab}>
             {`${release.repository_name} ${release.tag}`}
-          </TextLink>
+          </Link>
         ),
         badge: release.prerelease ? <Badge>{e.prerelease}</Badge> : undefined,
         body: (
@@ -190,9 +190,9 @@ export function DeploymentsPage() {
               {[deploy.creator, dates.when(deploy.created_at)].filter(Boolean).join(' · ')}
             </Text>
             {deploy.url && (
-              <TextLink href={deploy.url} target="_blank" rel="noreferrer">
+              <Link href={deploy.url} externalLabel={t.common.newTab}>
                 {deploy.url}
-              </TextLink>
+              </Link>
             )}
           </>
         ),
