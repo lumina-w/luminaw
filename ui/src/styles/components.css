@@ -674,18 +674,6 @@
     transition: width var(--w-duration-moderate) var(--w-easing-standard);
   }
 
-  .w-kbd {
-    display: inline-block;
-    padding: var(--w-inset-4xs) var(--w-inset-2xs);
-    border: var(--w-border-width-thin) solid var(--w-color-border-strong);
-    border-radius: var(--w-radius-compact);
-    background-color: var(--w-color-bg-subtle);
-    color: var(--w-color-text-primary);
-    font-family: var(--w-typeface-code);
-    font-size: var(--w-font-caption-sm-size);
-    line-height: 1.4;
-  }
-
   .w-skip-link {
     display: inline-flex;
     align-items: center;

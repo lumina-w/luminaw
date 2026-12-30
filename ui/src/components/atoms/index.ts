@@ -75,7 +75,7 @@ export type {
   RadioProps,
   TextareaProps,
 } from '@/components/atoms/form/form';
-export { Kbd } from '@/components/atoms/kbd/kbd';
+export { Kbd } from '@/components/atoms/kbd';
 export { ProgressBar } from '@/components/atoms/progress-bar/progress-bar';
 export type { ProgressBarProps } from '@/components/atoms/progress-bar/progress-bar';
 export { VisuallyHidden } from '@/components/atoms/visually-hidden';

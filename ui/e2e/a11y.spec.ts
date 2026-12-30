@@ -20,7 +20,7 @@ const stories = [
   'atoms-iconbutton--playground',
   'atoms-index--default',
   'atoms-input--default',
-  'atoms-kbd--default',
+  'atoms-kbd--playground',
   'atoms-label--default',
   'atoms-languagetoggle--default',
   'atoms-list--default',

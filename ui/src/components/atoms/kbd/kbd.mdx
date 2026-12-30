@@ -1,0 +1,260 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Kbd } from '@/components/atoms/kbd';
+import * as KbdStories from './kbd.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
+import { ComponentTokens, PracticeExample, PropsTable, ThemePreview } from '@/foundations/blocks';
+
+<Meta of={KbdStories} />
+
+# Kbd
+
+## Overview
+
+**Status:** `beta`
+
+Kbd shows a key of the keyboard, drawn as a small key, in a hint or a help text.
+
+Kbd renders no other component.
+
+## When to use
+
+- **A keyboard shortcut:** the hint of a search field, a list of shortcuts.
+- **A command or a value to type:** Use [Code](?path=/docs/atoms-code--docs) instead.
+- **Something to press on the screen:** Use [Button](?path=/docs/atoms-button--docs) instead.
+
+## Anatomy
+
+1. **Key:** a native `kbd` with a tint, a 1 px border and the `compact` radius.
+2. **Text:** the `children`: the name printed on the key.
+
+<ThemePreview of={KbdStories.Playground} layout="light" />
+
+## Variants
+
+One element per key; a combination joins them with a plus sign.
+
+### One key
+
+A single key.
+
+**When to use:** a shortcut of one key, such as Esc.
+
+**When not to use:** a combination; use one element per key.
+
+<ThemePreview of={KbdStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Fill', token: '--w-color-bg-subtle', utility: 'bg-subtle' },
+    { part: 'Border', token: '--w-color-border-strong', utility: 'border-border-strong' },
+    { part: 'Text', token: '--w-color-text-primary', utility: 'text-fg' },
+  ]}
+/>
+
+### Combination
+
+Several keys pressed together, inside a sentence.
+
+**When to use:** a shortcut such as Ctrl + K.
+
+**When not to use:** keys pressed one after another; say it in words.
+
+<ThemePreview of={KbdStories.Combination} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Key layout', utility: 'inline-block', value: 'follows the text line' }]}
+/>
+
+## Sizes
+
+### Default
+
+One size, small next to body text.
+
+**When to use:** every key.
+
+**When not to use:** a decorative keyboard.
+
+<ThemePreview of={KbdStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    {
+      part: 'Text size',
+      token: '--w-font-caption-sm-size',
+      utility: 'text-(length:--w-font-caption-sm-size)',
+    },
+    { part: 'Side padding', utility: 'px-1.5', value: '6 px' },
+    { part: 'Top and bottom padding', utility: 'py-0.5', value: '2 px' },
+  ]}
+/>
+
+## States
+
+Kbd is static: it has no hover, focus or pressed state.
+
+### Default
+
+The only state.
+
+**When to use:** always.
+
+**When not to use:** something to press; use a control.
+
+<ThemePreview of={KbdStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Cursor', utility: 'cursor-auto', value: 'the one of the text' }]}
+/>
+
+## Responsive
+
+### Phone
+
+A phone has no keyboard, so the product hides the hint there; the key itself keeps its size.
+
+**Applies:** container below 768 px.
+
+**Behaviour:** `fixed`.
+
+<ThemePreview of={KbdStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Key layout', utility: 'inline-block', value: 'follows the text line' }]}
+/>
+
+### Tablet
+
+Nothing changes.
+
+**Applies:** container from 768 to 1023 px.
+
+**Behaviour:** `fixed`.
+
+<ThemePreview of={KbdStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Key width', utility: 'inline-block', value: 'width of its text' }]}
+/>
+
+### Desktop
+
+Nothing changes.
+
+**Applies:** container from 1024 px.
+
+**Behaviour:** `fixed`.
+
+<ThemePreview of={KbdStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Line height', utility: 'leading-[1.4]', value: '1.4' }]}
+/>
+
+## Shared tokens
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Corners', token: '--w-radius-compact', utility: 'rounded-(--w-radius-compact)' },
+    { part: 'Border width', token: '--w-border-width-thin', utility: 'border' },
+    { part: 'Family', token: '--w-typeface-code', utility: 'font-mono' },
+  ]}
+/>
+
+## Props
+
+<PropsTable of={KbdStories} />
+
+Every attribute of the native `kbd` passes through. `className` places the key; it never changes its colour.
+
+## Accessibility
+
+- [1.3.1 Info and Relationships](https://www.w3.org/TR/WCAG22/#info-and-relationships). Structure shown visually is also in the markup. It is a native `kbd`.
+- [1.4.3 Contrast (Minimum)](https://www.w3.org/TR/WCAG22/#contrast-minimum). Text has a contrast ratio of at least 4.5:1. The text has it on its tint, in both themes.
+
+Kbd has no keyboard interaction.
+
+## Content
+
+- **Text:** the name printed on the key (Ctrl, Esc, K), with a capital letter.
+- **Shortcut:** the same action is always reachable without the shortcut.
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Use one element per key.
+        <PracticeExample>
+          <span>
+            <Kbd>Ctrl</Kbd> + <Kbd>K</Kbd>
+          </span>
+        </PracticeExample>
+      </td>
+      <td>
+        Join the keys.
+        <PracticeExample>
+          <Kbd>Ctrl+K</Kbd>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Write the name of the key.
+        <PracticeExample>
+          <Kbd>Esc</Kbd>
+        </PracticeExample>
+      </td>
+      <td>
+        Write what it does.
+        <PracticeExample>
+          <Kbd>Close</Kbd>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Show it as a hint.
+        <PracticeExample>
+          <span>
+            Search <Kbd>K</Kbd>
+          </span>
+        </PracticeExample>
+      </td>
+      <td>
+        Make it the only way.
+        <PracticeExample>
+          <code>{'<p>Press K to search</p>'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Use Code for a command.
+        <PracticeExample>
+          <code>{'<Code>pnpm test</Code>'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Show a command as a key.
+        <PracticeExample>
+          <Kbd>pnpm test</Kbd>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>
