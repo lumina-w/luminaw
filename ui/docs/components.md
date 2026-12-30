@@ -17,7 +17,7 @@ light and a dark surface side by side, with the same guidance.
 - [Spinner](#spinner)
 - [Text and Heading](#text-and-heading)
 - [Link](#link)
-- [Eyebrow and Index](#eyebrow-and-index)
+- [Eyebrow and IndexNumber](#eyebrow-and-indexnumber)
 - [Chips, badges and status](#chips-badges-and-status)
 - [Divider](#divider)
 - [Form controls](#form-controls)
@@ -211,11 +211,11 @@ the footer and the breadcrumbs. `externalLabel` opens another site in a new tab,
 icon after the text and says it to screen readers. `asChild` renders a router's link. An action is a
 `Button`, never a link. The full reference is its Docs page in Storybook.
 
-## Eyebrow and Index
+## Eyebrow and IndexNumber
 
 - `Eyebrow`: short label above a section title. `link` tone (blue, wavival.dev) or `muted`;
   `rule` adds the short line of Lúmina W and Blog W.
-- `Index`: two-digit position in a numbered list or process (`01`). Tones `accent` and `muted`.
+- `IndexNumber`: two-digit position in a numbered list or process (`01`). Tones `accent` and `muted`.
 
 ## Chips, badges and status
 
@@ -237,17 +237,17 @@ is decorative; communicate the state in the visible text, not by color alone.
 
 ## Divider
 
-`default` between rows, `strong` to open a section (wavival.dev's ink rule). With children it
-renders visible text between decorative rules ("Or").
+`default` between rows, `strong` to open a section (wavival.dev's ink rule), horizontal or
+vertical. It has no text: a word between two lines ("Or") is a text between two dividers.
 
 ## Form controls
 
 Label above, control, then helper or error text below. Connect them with `htmlFor`/`id` and
 `aria-describedby`.
 
-`PasswordInput` is an Input for passwords with a reveal button (`revealLabel`, pressed while the
-password shows): an eye to show it and a crossed eye to hide it, cross-faded; its icon keeps the icon blue
-(`--w-color-action-primary`), like every icon outside a button.
+A password is an `Input` with `type="password"` and `revealLabel`, which adds a button that shows
+and hides it: one name, pressed while the password shows. `trailing` puts a unit or a small control
+at the end of the field.
 
 | Atom                      | Use it for                                                                        |
 | ------------------------- | --------------------------------------------------------------------------------- |
@@ -260,7 +260,9 @@ password shows): an eye to show it and a crossed eye to hide it, cross-faded; it
 | `HelperText`, `ErrorText` | Guidance below the control; the error is announced (`role="alert"`)               |
 
 States: default, hover, focus (blue border plus focus ring), `invalid` (red border; inputs also
-turn red on `:user-invalid`) and `disabled`.
+turn red on `:user-invalid`), `readOnly` and `disabled`. A disabled control sets `aria-disabled`, not
+the native attribute: it keeps its focus, shows its `disabledReason` in a tooltip and ignores the
+person, and a form still sends its value, except the one of `Select`.
 
 Single-line fields keep their text on one line and share a minimum width. `Textarea` wraps and
 grows vertically as text is entered. Its empty height is the responsive minimum above; helper
@@ -426,7 +428,7 @@ Value, label, optional note and trend. Sizes `lg` (landing headline), `md` (resu
 ## Stepper
 
 Position in a flow split into steps (password reset, onboarding): numbered steps in one row
-with `Index`, the current one marked with `aria-current="step"`, over a `ProgressBar` named by
+with `IndexNumber`, the current one marked with `aria-current="step"`, over a `ProgressBar` named by
 `progressLabel` ("Step 1 of 2"). Steps done and the current one are brand blue, the ones ahead
 muted. It only shows where the person is: the flow moves between steps, never the stepper.
 
@@ -466,7 +468,7 @@ route never changes.
 
 Label, control, helper and error wired together: ids, `aria-describedby`, invalid and required
 state. The control comes from a render function, `{(control) => <Input {...control} />}`, so it
-works with Input, PasswordInput, Textarea, Select and Slider. Every form field uses it. Give every
+works with Input, Textarea, Select and Slider. Every form field uses it. Give every
 text field a `placeholder`, an example of what to type ("name@luminaw.co", "123456"), never the label
 again; Field hands it to the control.
 

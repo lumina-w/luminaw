@@ -20,14 +20,15 @@ function componentModules(directory: string): string[] {
   });
 }
 
-const REACT_IMPORT = /import\s*\{([^}]*)\}\s*from\s*'react'/g;
+// The hooks of the library live in `src/lib`, so a component may call one without importing React's.
+const HOOK_IMPORT = /import\s*\{([^}]*)\}\s*from\s*'(?:react|@\/lib\/[^']+)'/g;
 const INLINE_HANDLER = /\bon[A-Z]\w*=\{\s*(?:\([^)]*\)|[a-z]\w*)\s*=>/;
 const HOOK = /\buse[A-Z]\w*/;
 const TYPE_NAME = /\btype\s+\w+/g;
 
 /** A module must be a Client Component when it calls a React hook or creates an event handler. */
 function needsClient(source: string) {
-  for (const [, names = ''] of source.matchAll(REACT_IMPORT)) {
+  for (const [, names = ''] of source.matchAll(HOOK_IMPORT)) {
     if (HOOK.test(names.replace(TYPE_NAME, ''))) return true;
   }
   return INLINE_HANDLER.test(source);
