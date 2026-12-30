@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { Button } from '@/components/atoms/button';
 import { Code } from '@/components/atoms/code/code';
-import { Text } from '@/components/atoms/text/text';
+import { Text } from '@/components/atoms/text';
 import {
   CodeVerification,
   type CodeVerificationLabels,

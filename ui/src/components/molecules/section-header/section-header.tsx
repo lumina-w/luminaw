@@ -2,7 +2,8 @@ import type { ReactNode } from 'react';
 import { cn } from '@/lib/cn';
 import { Eyebrow } from '@/components/atoms/eyebrow/eyebrow';
 import { IndexNumber } from '@/components/atoms/index-number';
-import { Heading, type HeadingLevel, type TextStyle } from '@/components/atoms/text/text';
+import { Heading, type HeadingLevel } from '@/components/atoms/heading';
+import type { TextStyle } from '@/components/atoms/text';
 
 export interface SectionHeaderProps {
   title: ReactNode;

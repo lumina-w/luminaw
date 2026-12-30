@@ -20,9 +20,6 @@ import {
   VisuallyHidden,
   Button,
   Icon,
-  Text,
-  Heading,
-  textStyles,
   IconButton,
   Spinner,
   brandFiles,
@@ -33,46 +30,6 @@ import {
   Dialog,
   Field,
 } from '@/.';
-
-describe('Text and Heading', () => {
-  it('renders body copy in the primary tone by default', () => {
-    render(<Text>Copy</Text>);
-    const text = screen.getByText('Copy');
-    expect(text.tagName).toBe('P');
-    expect(text).toHaveClass('w-text--body-md', 'w-tone--primary');
-  });
-
-  it('renders any style, tone and element', () => {
-    render(
-      <Text asChild tone="link" variant="label-md">
-        <span>Blue</span>
-      </Text>,
-    );
-    expect(screen.getByText('Blue')).toHaveClass('w-text--label-md', 'w-tone--link');
-    expect(screen.getByText('Blue').tagName).toBe('SPAN');
-  });
-
-  it('maps heading levels to a default style and allows overriding it', () => {
-    render(<Heading level={2}>Section</Heading>);
-    expect(screen.getByRole('heading', { level: 2 })).toHaveClass('w-text--heading-xl');
-    render(
-      <Heading level={1} tone="accent" variant="display-2xl">
-        Hero
-      </Heading>,
-    );
-    expect(screen.getByRole('heading', { level: 1 })).toHaveClass(
-      'w-text--display-2xl',
-      'w-tone--accent',
-    );
-  });
-
-  it('lists every text style of the tokens', () => {
-    const tokens = JSON.parse(readFileSync(resolve('src/tokens/tokens.tokens.json'), 'utf8'));
-    expect([...textStyles]).toEqual(
-      Object.keys(tokens.font.style).filter((key) => !key.startsWith('$')),
-    );
-  });
-});
 
 describe('Form controls', () => {
   it('links label and input, with required and optional markers', () => {

@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
-import { Heading, Text, type HeadingLevel } from '@/components/atoms/text/text';
+import { Heading, type HeadingLevel } from '@/components/atoms/heading';
+import { Text } from '@/components/atoms/text';
 import { cn } from '@/lib/cn';
 
 export interface RecordListItem {

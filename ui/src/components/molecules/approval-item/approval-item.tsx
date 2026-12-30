@@ -1,7 +1,8 @@
 import { Check } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { Button } from '@/components/atoms/button';
-import { Heading, Text, type HeadingLevel } from '@/components/atoms/text/text';
+import { Heading, type HeadingLevel } from '@/components/atoms/heading';
+import { Text } from '@/components/atoms/text';
 import { Card } from '@/components/molecules/card/card';
 import { cn } from '@/lib/cn';
 

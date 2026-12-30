@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Avatar } from '@/components/atoms/avatar/avatar';
 import { ProgressBar } from '@/components/atoms/progress-bar/progress-bar';
-import { Text } from '@/components/atoms/text/text';
+import { Text } from '@/components/atoms/text';
 import { Link } from '@/components/atoms/link';
 import { SectionCard } from '@/components/molecules/section-card/section-card';
 import { PageHeader } from '@/components/organisms/page-header/page-header';

@@ -3,7 +3,7 @@
 import type { ReactNode } from 'react';
 import type { IconName } from '@/icons/icon-data';
 import { Icon } from '@/components/atoms/icon/icon';
-import { Text } from '@/components/atoms/text/text';
+import { Text } from '@/components/atoms/text';
 import { cn } from '@/lib/cn';
 
 export interface NotificationItem {

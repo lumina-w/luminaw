@@ -3,7 +3,8 @@
 import type { ReactNode } from 'react';
 import { Checkbox } from '@/components/atoms/checkbox';
 import { ProgressBar } from '@/components/atoms/progress-bar/progress-bar';
-import { Heading, Text } from '@/components/atoms/text/text';
+import { Heading } from '@/components/atoms/heading';
+import { Text } from '@/components/atoms/text';
 import { VisuallyHidden } from '@/components/atoms/visually-hidden/visually-hidden';
 import { Disclosure } from '@/components/molecules/disclosure/disclosure';
 import { cn } from '@/lib/cn';

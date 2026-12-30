@@ -2,7 +2,7 @@ import { ArrowRight, Calendar } from 'lucide-react';
 import { brandIcons } from '@/icons/brand-icons';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Button } from '@/components/atoms/button';
-import { Text } from '@/components/atoms/text/text';
+import { Text } from '@/components/atoms/text';
 import { Modes } from '@/components/story-kit';
 import { ContactBand } from '@/components/organisms/contact-band/contact-band';
 

@@ -3,7 +3,7 @@ import { cn } from '@/lib/cn';
 import type { IconName } from '@/icons/icon-data';
 import { Icon } from '@/components/atoms/icon/icon';
 import { Marker } from '@/components/atoms/marker';
-import { Text } from '@/components/atoms/text/text';
+import { Text } from '@/components/atoms/text';
 
 export interface MetaItem {
   /** Stable key for the item. */

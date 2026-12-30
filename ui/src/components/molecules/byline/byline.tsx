@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { cn } from '@/lib/cn';
 import { Avatar, type AvatarSize } from '@/components/atoms/avatar/avatar';
-import { Text } from '@/components/atoms/text/text';
+import { Text } from '@/components/atoms/text';
 import { Link } from '@/components/atoms/link';
 
 export interface BylineProps {

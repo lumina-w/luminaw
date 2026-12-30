@@ -1,350 +1,166 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Modes } from '@/components/story-kit';
-import * as A from '@/components/atoms/index';
+import { Text } from '@/components/atoms/text';
 
-const meta = { title: 'Atoms/Text', tags: ['experimental'], component: A.Text } satisfies Meta;
+// Only Docs and Playground are listed; the other stories are tested and shown by the Docs page.
+const meta = {
+  title: 'Atoms/Text',
+  component: Text,
+  tags: ['beta'],
+  args: { children: 'We build software for growing teams.' },
+} satisfies Meta<typeof Text>;
+
 export default meta;
-type Story = StoryObj;
-export const Default: Story = {
-  render: () => (
-    <Modes>
-      <div className="flex flex-wrap items-center gap-4">
-        <A.Text>Default copy and headings.</A.Text>
-      </div>
-    </Modes>
-  ),
-};
-export const Secondary: Story = {
-  render: () => (
-    <Modes>
-      <div className="flex flex-wrap items-center gap-4">
-        <A.Text tone="secondary">Supporting copy and metadata.</A.Text>
-      </div>
-    </Modes>
-  ),
-};
-export const Link: Story = {
-  render: () => (
-    <Modes>
-      <div className="flex flex-wrap items-center gap-4">
-        <A.Text tone="link">Highlighted words</A.Text>
-      </div>
-    </Modes>
-  ),
-};
+type Story = StoryObj<typeof meta>;
 
-export const Display2xl: Story = {
+export const Playground: Story = {};
+
+export const Display: Story = {
+  tags: ['!dev'],
   render: () => (
-    <Modes>
-      <A.Text variant="display-2xl">Example text</A.Text>
-    </Modes>
+    <div className="grid gap-3">
+      <Text variant="display-2xl">Display 2xl</Text>
+      <Text variant="display-xl">Display xl</Text>
+      <Text variant="display-lg">Display lg</Text>
+      <Text variant="display-md">Display md</Text>
+      <Text variant="display-sm">Display sm</Text>
+    </div>
   ),
 };
-
-export const DisplayXl: Story = {
+export const Headings: Story = {
+  tags: ['!dev'],
   render: () => (
-    <Modes>
-      <A.Text variant="display-xl">Example text</A.Text>
-    </Modes>
+    <div className="grid gap-3">
+      <Text variant="heading-xl">Heading xl</Text>
+      <Text variant="heading-lg">Heading lg</Text>
+      <Text variant="heading-md">Heading md</Text>
+      <Text variant="heading-sm">Heading sm</Text>
+      <Text variant="heading-xs">Heading xs</Text>
+    </div>
   ),
 };
-
-export const DisplayLg: Story = {
+export const Body: Story = {
+  tags: ['!dev'],
   render: () => (
-    <Modes>
-      <A.Text variant="display-lg">Example text</A.Text>
-    </Modes>
+    <div className="grid gap-3">
+      <Text variant="lead">Lead</Text>
+      <Text variant="body-lg">Body lg</Text>
+      <Text variant="body-md">Body md</Text>
+      <Text variant="body-sm">Body sm</Text>
+    </div>
   ),
 };
-
-export const DisplayMd: Story = {
+export const Captions: Story = {
+  tags: ['!dev'],
   render: () => (
-    <Modes>
-      <A.Text variant="display-md">Example text</A.Text>
-    </Modes>
+    <div className="grid gap-3">
+      <Text variant="caption">Caption</Text>
+      <Text variant="caption-sm">Caption sm</Text>
+      <Text variant="meta">Meta</Text>
+    </div>
   ),
 };
-
-export const DisplaySm: Story = {
+export const Labels: Story = {
+  tags: ['!dev'],
   render: () => (
-    <Modes>
-      <A.Text variant="display-sm">Example text</A.Text>
-    </Modes>
+    <div className="grid gap-3">
+      <Text variant="label-md">Label md</Text>
+      <Text variant="label-sm">Label sm</Text>
+      <Text variant="nav">Nav</Text>
+      <Text variant="button">Button</Text>
+      <Text variant="button-sm">Button sm</Text>
+      <Text variant="chip">Chip</Text>
+      <Text variant="status">Status</Text>
+    </div>
   ),
 };
-
-export const HeadingXl: Story = {
+export const Quotes: Story = {
+  tags: ['!dev'],
   render: () => (
-    <Modes>
-      <A.Text variant="heading-xl">Example text</A.Text>
-    </Modes>
+    <div className="grid gap-3">
+      <Text variant="quote-lg">Quote lg</Text>
+      <Text variant="quote-md">Quote md</Text>
+      <Text variant="quote-sm">Quote sm</Text>
+    </div>
   ),
 };
-
-export const HeadingLg: Story = {
+export const Figures: Story = {
+  tags: ['!dev'],
   render: () => (
-    <Modes>
-      <A.Text variant="heading-lg">Example text</A.Text>
-    </Modes>
+    <div className="grid gap-3">
+      <Text variant="stat-lg">Stat lg</Text>
+      <Text variant="stat-md">Stat md</Text>
+      <Text variant="stat-sm">Stat sm</Text>
+      <Text variant="numeral">Numeral</Text>
+      <Text variant="index">Index</Text>
+    </div>
   ),
 };
-
-export const HeadingMd: Story = {
+export const Codes: Story = {
+  tags: ['!dev'],
   render: () => (
-    <Modes>
-      <A.Text variant="heading-md">Example text</A.Text>
-    </Modes>
+    <div className="grid gap-3">
+      <Text variant="code">Code</Text>
+      <Text variant="code-entry">Code entry</Text>
+    </div>
   ),
 };
-
-export const HeadingSm: Story = {
+export const Supporting: Story = {
+  tags: ['!dev'],
+  args: { tone: 'secondary' },
+};
+export const Accents: Story = {
+  tags: ['!dev'],
   render: () => (
-    <Modes>
-      <A.Text variant="heading-sm">Example text</A.Text>
-    </Modes>
+    <div className="grid gap-2">
+      <Text tone="link">Link</Text>
+      <Text tone="accent">Accent</Text>
+    </div>
   ),
 };
-
-export const HeadingXs: Story = {
+export const States: Story = {
+  tags: ['!dev'],
   render: () => (
-    <Modes>
-      <A.Text variant="heading-xs">Example text</A.Text>
-    </Modes>
+    <div className="grid gap-2">
+      <Text tone="success">Success</Text>
+      <Text tone="warning">Warning</Text>
+      <Text tone="danger">Danger</Text>
+      <Text tone="info">Info</Text>
+    </div>
   ),
 };
-
-export const Lead: Story = {
-  render: () => (
-    <Modes>
-      <A.Text variant="lead">Example text</A.Text>
-    </Modes>
-  ),
-};
-
-export const BodyLg: Story = {
-  render: () => (
-    <Modes>
-      <A.Text variant="body-lg">Example text</A.Text>
-    </Modes>
-  ),
-};
-
-export const BodySm: Story = {
-  render: () => (
-    <Modes>
-      <A.Text variant="body-sm">Example text</A.Text>
-    </Modes>
-  ),
-};
-
-export const Caption: Story = {
-  render: () => (
-    <Modes>
-      <A.Text variant="caption">Example text</A.Text>
-    </Modes>
-  ),
-};
-
-export const CaptionSm: Story = {
-  render: () => (
-    <Modes>
-      <A.Text variant="caption-sm">Example text</A.Text>
-    </Modes>
-  ),
-};
-
-export const LabelMd: Story = {
-  render: () => (
-    <Modes>
-      <A.Text variant="label-md">Example text</A.Text>
-    </Modes>
-  ),
-};
-
-export const LabelSm: Story = {
-  render: () => (
-    <Modes>
-      <A.Text variant="label-sm">Example text</A.Text>
-    </Modes>
-  ),
-};
-
-export const Index: Story = {
-  render: () => (
-    <Modes>
-      <A.Text variant="index">Example text</A.Text>
-    </Modes>
-  ),
-};
-
-export const Chip: Story = {
-  render: () => (
-    <Modes>
-      <A.Text variant="chip">Example text</A.Text>
-    </Modes>
-  ),
-};
-
-export const Status: Story = {
-  render: () => (
-    <Modes>
-      <A.Text variant="status">Example text</A.Text>
-    </Modes>
-  ),
-};
-
-export const Button: Story = {
-  render: () => (
-    <Modes>
-      <A.Text variant="button">Example text</A.Text>
-    </Modes>
-  ),
-};
-
-export const ButtonSm: Story = {
-  render: () => (
-    <Modes>
-      <A.Text variant="button-sm">Example text</A.Text>
-    </Modes>
-  ),
-};
-
-export const Code: Story = {
-  render: () => (
-    <Modes>
-      <A.Text variant="code">Example text</A.Text>
-    </Modes>
-  ),
-};
-
-export const QuoteLg: Story = {
-  render: () => (
-    <Modes>
-      <A.Text variant="quote-lg">Example text</A.Text>
-    </Modes>
-  ),
-};
-
-export const QuoteMd: Story = {
-  render: () => (
-    <Modes>
-      <A.Text variant="quote-md">Example text</A.Text>
-    </Modes>
-  ),
-};
-
-export const QuoteSm: Story = {
-  render: () => (
-    <Modes>
-      <A.Text variant="quote-sm">Example text</A.Text>
-    </Modes>
-  ),
-};
-
-export const StatLg: Story = {
-  render: () => (
-    <Modes>
-      <A.Text variant="stat-lg">Example text</A.Text>
-    </Modes>
-  ),
-};
-
-export const StatMd: Story = {
-  render: () => (
-    <Modes>
-      <A.Text variant="stat-md">Example text</A.Text>
-    </Modes>
-  ),
-};
-
-export const StatSm: Story = {
-  render: () => (
-    <Modes>
-      <A.Text variant="stat-sm">Example text</A.Text>
-    </Modes>
-  ),
-};
-
-export const Numeral: Story = {
-  render: () => (
-    <Modes>
-      <A.Text variant="numeral">Example text</A.Text>
-    </Modes>
-  ),
-};
-
-export const Nav: Story = {
-  render: () => (
-    <Modes>
-      <A.Text variant="nav">Example text</A.Text>
-    </Modes>
-  ),
-};
-
-export const MetaStyle: Story = {
-  render: () => (
-    <Modes>
-      <A.Text variant="meta">Example text</A.Text>
-    </Modes>
-  ),
-};
-
-export const ToneAccent: Story = {
-  render: () => (
-    <Modes>
-      <A.Text tone="accent">Accent</A.Text>
-    </Modes>
-  ),
-};
-
-export const ToneSuccess: Story = {
-  render: () => (
-    <Modes>
-      <A.Text tone="success">Success</A.Text>
-    </Modes>
-  ),
-};
-
-export const ToneWarning: Story = {
-  render: () => (
-    <Modes>
-      <A.Text tone="warning">Warning</A.Text>
-    </Modes>
-  ),
-};
-
-export const ToneDanger: Story = {
-  render: () => (
-    <Modes>
-      <A.Text tone="danger">Danger</A.Text>
-    </Modes>
-  ),
-};
-
-export const ToneInfo: Story = {
-  render: () => (
-    <Modes>
-      <A.Text tone="info">Info</A.Text>
-    </Modes>
-  ),
-};
-
-export const ToneInverse: Story = {
-  render: () => (
-    <Modes>
+export const Inverse: Story = {
+  tags: ['!dev'],
+  args: { tone: 'inverse' },
+  decorators: [
+    (Story) => (
       <div className="bg-inverse p-4">
-        <A.Text tone="inverse">Inverse</A.Text>
+        <Story />
       </div>
-    </Modes>
-  ),
+    ),
+  ],
 };
-
-export const ToneOnAction: Story = {
-  render: () => (
-    <Modes>
+export const OnAction: Story = {
+  tags: ['!dev'],
+  args: { tone: 'on-action' },
+  decorators: [
+    (Story) => (
       <div className="bg-action p-4">
-        <A.Text tone="on-action">On action</A.Text>
+        <Story />
       </div>
-    </Modes>
-  ),
+    ),
+  ],
+};
+export const LongText: Story = {
+  tags: ['!dev'],
+  args: {
+    children:
+      'We build software for growing teams, from the first idea to the version their clients use every day.',
+  },
+  decorators: [
+    (Story) => (
+      <div className="w-60">
+        <Story />
+      </div>
+    ),
+  ],
 };

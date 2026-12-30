@@ -3,7 +3,7 @@
 import { useId, useRef, type ChangeEvent } from 'react';
 import { cn } from '@/lib/cn';
 import { Button } from '@/components/atoms/button';
-import { Text } from '@/components/atoms/text/text';
+import { Text } from '@/components/atoms/text';
 
 export interface FileUploadProps {
   label: string;

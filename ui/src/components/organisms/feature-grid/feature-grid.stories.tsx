@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Text } from '@/components/atoms/text/text';
+import { Text } from '@/components/atoms/text';
 import { Modes } from '@/components/story-kit';
 import { FeatureGrid } from '@/components/organisms/feature-grid/feature-grid';
 

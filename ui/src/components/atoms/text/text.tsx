@@ -1,5 +1,5 @@
 import { Slot } from '@radix-ui/react-slot';
-import type { ElementType, HTMLAttributes, Ref } from 'react';
+import type { ComponentProps } from 'react';
 import { cn } from '@/lib/cn';
 import { textStyleTokens } from '@/tokens/token-names';
 
@@ -44,12 +44,13 @@ export const toneClasses: Record<TextTone, string> = {
   'on-action': 'text-on-action',
 };
 
-export interface TextProps extends HTMLAttributes<HTMLElement> {
-  /** Render the only child instead of a `p`, with the text style on it. */
+export interface TextProps extends ComponentProps<'p'> {
+  /** Renders the only child instead of a `p`, with the text style on it. */
   asChild?: boolean;
-  ref?: Ref<HTMLElement>;
-  variant?: TextStyle;
+  /** The colour role: `primary` for copy, `secondary` for supporting copy, or a state. */
   tone?: TextTone;
+  /** The text style: family, size, line height, weight, letter spacing and case. */
+  variant?: TextStyle;
 }
 
 export function Text({
@@ -59,35 +60,6 @@ export function Text({
   className,
   ...props
 }: TextProps) {
-  const Root = (asChild ? Slot : 'p') as ElementType;
+  const Root = asChild ? Slot : 'p';
   return <Root className={cn(`w-text--${variant}`, `w-tone--${tone}`, className)} {...props} />;
-}
-
-export type HeadingLevel = 1 | 2 | 3 | 4 | 5 | 6;
-
-const headingStyle: Record<HeadingLevel, TextStyle> = {
-  1: 'display-sm',
-  2: 'heading-xl',
-  3: 'heading-md',
-  4: 'heading-sm',
-  5: 'heading-xs',
-  6: 'heading-xs',
-};
-
-export interface HeadingProps extends HTMLAttributes<HTMLHeadingElement> {
-  /** Document outline level; the look comes from `variant`, so both stay independent. */
-  level: HeadingLevel;
-  ref?: Ref<HTMLHeadingElement>;
-  variant?: TextStyle;
-  tone?: TextTone;
-}
-
-export function Heading({ level, variant, tone = 'primary', className, ...props }: HeadingProps) {
-  const Tag = `h${level}` as const;
-  return (
-    <Tag
-      className={cn(`w-text--${variant ?? headingStyle[level]}`, `w-tone--${tone}`, className)}
-      {...props}
-    />
-  );
 }

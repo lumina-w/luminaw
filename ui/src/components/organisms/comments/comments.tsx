@@ -3,7 +3,8 @@
 import { useState, type ReactNode } from 'react';
 import { Avatar } from '@/components/atoms/avatar/avatar';
 import { Button } from '@/components/atoms/button';
-import { Heading, Text } from '@/components/atoms/text/text';
+import { Heading } from '@/components/atoms/heading';
+import { Text } from '@/components/atoms/text';
 import { Link } from '@/components/atoms/link';
 import { Composer } from '@/components/molecules/composer/composer';
 import { cn } from '@/lib/cn';

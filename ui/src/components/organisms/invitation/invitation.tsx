@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { Avatar } from '@/components/atoms/avatar/avatar';
-import { Heading, Text } from '@/components/atoms/text/text';
+import { Heading } from '@/components/atoms/heading';
+import { Text } from '@/components/atoms/text';
 import { EmptyState } from '@/components/molecules/empty-state/empty-state';
 import { Row } from '@/components/molecules/row/row';
 import { cn } from '@/lib/cn';

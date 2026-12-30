@@ -15,7 +15,7 @@ import { Stat } from '@/components/molecules/stat/stat';
 import { Breadcrumbs } from '@/components/molecules/breadcrumbs/breadcrumbs';
 import { PageLoader } from '@/components/molecules/page-loader/page-loader';
 import { Tabs } from '@/components/molecules/tabs/tabs';
-import { Text } from '@/components/atoms/text/text';
+import { Text } from '@/components/atoms/text';
 import { Button } from '@/components/atoms/button';
 import { DropdownMenu } from '@/components/molecules/dropdown-menu/dropdown-menu';
 import { SegmentedFilter } from '@/components/molecules/segmented-filter/segmented-filter';

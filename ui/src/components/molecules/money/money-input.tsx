@@ -3,7 +3,7 @@
 import { useState, type ChangeEvent, type InputHTMLAttributes } from 'react';
 import { Input } from '@/components/atoms/input';
 import { Select } from '@/components/atoms/select';
-import { Text } from '@/components/atoms/text/text';
+import { Text } from '@/components/atoms/text';
 import { formatMoney, type MoneyAmount } from '@/components/molecules/money/money';
 import { cn } from '@/lib/cn';
 import type { DisabledState } from '@/lib/disabled';

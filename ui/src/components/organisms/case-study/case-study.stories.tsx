@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Text } from '@/components/atoms/text/text';
+import { Text } from '@/components/atoms/text';
 import { Figure } from '@/components/molecules/figure/figure';
 import { Modes } from '@/components/story-kit';
 import logo from '@/brands/wavival/source/mark.webp';

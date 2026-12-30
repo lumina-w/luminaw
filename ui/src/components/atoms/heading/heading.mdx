@@ -1,0 +1,303 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Heading } from '@/components/atoms/heading';
+import * as HeadingStories from './heading.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
+import { ComponentTokens, PracticeExample, PropsTable, ThemePreview } from '@/foundations/blocks';
+
+<Meta of={HeadingStories} />
+
+# Heading
+
+## Overview
+
+**Status:** `beta`
+
+A heading titles a page or one of its sections, with its level in the outline.
+
+Heading renders no other component and shares its styles and tones with [Text](?path=/docs/atoms-text--docs).
+
+## When to use
+
+- **The title of a page or a section:** one level 1 per page, and no level skipped.
+- **A section with an index and an introduction:** Use [SectionHeader](?path=/docs/molecules-sectionheader--docs) instead.
+- **Any other text:** Use [Text](?path=/docs/atoms-text--docs) instead.
+
+## Anatomy
+
+1. **Title:** a native `h1` to `h6`.
+
+<ThemePreview of={HeadingStories.Playground} layout="light" />
+
+## Variants
+
+`level` picks the element and its style; `variant` changes only the style.
+
+### Level 1
+
+The title of the page.
+
+**When to use:** once per page.
+
+**When not to use:** a section.
+
+<ThemePreview of={HeadingStories.Level1} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Type', token: '--w-font-display-sm-size' }]} />
+
+### Level 2
+
+The title of a section.
+
+**When to use:** the main parts of the page.
+
+**When not to use:** the title of a card.
+
+<ThemePreview of={HeadingStories.Playground} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Type', token: '--w-font-heading-xl-size' }]} />
+
+### Level 3
+
+The title of a part of a section.
+
+**When to use:** under a level 2.
+
+**When not to use:** under a level 1.
+
+<ThemePreview of={HeadingStories.Level3} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Type', token: '--w-font-heading-md-size' }]} />
+
+### Level 4
+
+The title of a card or a panel.
+
+**When to use:** under a level 3.
+
+**When not to use:** a text of the copy.
+
+<ThemePreview of={HeadingStories.Level4} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Type', token: '--w-font-heading-sm-size' }]} />
+
+### Level 5
+
+A small title.
+
+**When to use:** under a level 4.
+
+**When not to use:** the name of a field.
+
+<ThemePreview of={HeadingStories.Level5} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Type', token: '--w-font-heading-xs-size' }]} />
+
+### Level 6
+
+The last level, with the look of the fifth.
+
+**When to use:** under a level 5.
+
+**When not to use:** most pages, which do not need it.
+
+<ThemePreview of={HeadingStories.Level6} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Type', token: '--w-font-heading-xs-size' }]} />
+
+### Own style
+
+With `variant`, another look for the same level.
+
+**When to use:** a section inside a small panel.
+
+**When not to use:** to skip a level.
+
+<ThemePreview of={HeadingStories.OwnStyle} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Type', token: '--w-font-heading-sm-size' }]} />
+
+### Secondary
+
+With `tone="secondary"`, a softer colour.
+
+**When to use:** a title that must weigh less than its content.
+
+**When not to use:** the title of the page.
+
+<ThemePreview of={HeadingStories.Supporting} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Text', token: '--w-color-text-secondary' }]} />
+
+## Sizes
+
+### Default
+
+The size comes with the level or the `variant`.
+
+**When to use:** every heading.
+
+**When not to use:** a size written by hand.
+
+<ThemePreview of={HeadingStories.Playground} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Type', token: '--w-font-heading-xl-size' }]} />
+
+## States
+
+Heading is static: it has no hover, focus or pressed state.
+
+### Default
+
+The only state.
+
+**When to use:** always.
+
+**When not to use:** a title that opens its section; use [Disclosure](?path=/docs/molecules-disclosure--docs).
+
+<ThemePreview of={HeadingStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Cursor', utility: 'cursor-auto', value: 'the one of the text' }]}
+/>
+
+## Responsive
+
+### Phone
+
+It wraps and takes its smallest size.
+
+**Applies:** container below 768 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={HeadingStories.LongText} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Text wrap', utility: 'm-0', value: 'wraps' }]} />
+
+### Tablet
+
+It grows with the viewport.
+
+**Applies:** container from 768 to 1023 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={HeadingStories.LongText} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Text wrap', utility: 'm-0', value: 'wraps' }]} />
+
+### Desktop
+
+It grows up to its largest size.
+
+**Applies:** container from 1024 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={HeadingStories.LongText} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Text wrap', utility: 'm-0', value: 'wraps' }]} />
+
+## Shared tokens
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Text', token: '--w-color-text-primary' },
+    { part: 'Family', token: '--w-font-heading-xl-family', utility: 'font-display' },
+  ]}
+/>
+
+## Props
+
+<PropsTable of={HeadingStories} />
+
+Every attribute of the native heading passes through, such as an `id` for a link to the section.
+
+## Accessibility
+
+- [1.3.1 Info and Relationships](https://www.w3.org/TR/WCAG22/#info-and-relationships). Structure shown visually is also in the markup. It is a native heading with its level.
+- [1.4.3 Contrast (Minimum)](https://www.w3.org/TR/WCAG22/#contrast-minimum). Text has a contrast ratio of at least 4.5:1. The text has it, in both themes.
+- [2.4.6 Headings and Labels](https://www.w3.org/TR/WCAG22/#headings-and-labels). Headings and labels describe the topic or purpose. It says what its section holds.
+
+Heading has no keyboard interaction.
+
+## Content
+
+- **Title:** what the section holds, in one short line with no final period.
+- **Case:** sentence case.
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Follow the order.
+        <PracticeExample>
+          <span className="grid gap-2">
+            <Heading level={3}>Plans</Heading>
+            <Heading level={4}>Basic</Heading>
+          </span>
+        </PracticeExample>
+      </td>
+      <td>
+        Skip a level for its size.
+        <PracticeExample>
+          <span className="grid gap-2">
+            <Heading level={3}>Plans</Heading>
+            <Heading level={6}>Basic</Heading>
+          </span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Change the look with `variant`.
+        <PracticeExample>
+          <code>{'<Heading level={2} variant="heading-sm" />'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Change the level.
+        <PracticeExample>
+          <code>{'<Heading level={4} />'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Say what the section holds.
+        <PracticeExample>
+          <Heading level={4}>Plans and prices</Heading>
+        </PracticeExample>
+      </td>
+      <td>
+        Write a vague title.
+        <PracticeExample>
+          <Heading level={4}>More</Heading>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Write one level 1.
+        <PracticeExample>
+          <code>{'<Heading level={1}>Services</Heading>'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Write one per section.
+        <PracticeExample>
+          <code>{'<Heading level={1} /> <Heading level={1} />'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>

@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Heading, Text } from '@/components/atoms/text/text';
+import { Heading } from '@/components/atoms/heading';
+import { Text } from '@/components/atoms/text';
 import { Link } from '@/components/atoms/link';
 import { PageHeader } from '@/components/organisms/page-header/page-header';
 import { Modes } from '@/components/story-kit';

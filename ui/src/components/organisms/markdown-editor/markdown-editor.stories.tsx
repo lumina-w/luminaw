@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
-import { Text } from '@/components/atoms/text/text';
+import { Text } from '@/components/atoms/text';
 import { Modes } from '@/components/story-kit';
 import { MarkdownEditor } from '@/components/organisms/markdown-editor/markdown-editor';
 import { Prose } from '@/components/organisms/prose/prose';

@@ -1,7 +1,7 @@
 import { Mail } from 'lucide-react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Button } from '@/components/atoms/button';
-import { Text } from '@/components/atoms/text/text';
+import { Text } from '@/components/atoms/text';
 import { Modes } from '@/components/story-kit';
 import { FaqSection } from '@/components/organisms/faq-section/faq-section';
 

@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { cn } from '@/lib/cn';
 import { Icon } from '@/components/atoms/icon/icon';
-import { Text } from '@/components/atoms/text/text';
+import { Text } from '@/components/atoms/text';
 
 export type StatSize = 'sm' | 'md' | 'lg';
 

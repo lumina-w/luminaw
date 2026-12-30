@@ -12,7 +12,7 @@ import { createPortal } from 'react-dom';
 import { cn } from '@/lib/cn';
 import { timing } from '@/tokens/timing';
 import { IconButton } from '@/components/atoms/icon-button';
-import { Text } from '@/components/atoms/text/text';
+import { Text } from '@/components/atoms/text';
 
 export type ToastTone = 'info' | 'success' | 'warning' | 'danger';
 

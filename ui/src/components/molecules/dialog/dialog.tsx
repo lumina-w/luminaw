@@ -5,7 +5,7 @@ import { useEffect, useId, useRef, type ReactNode } from 'react';
 import { cn } from '@/lib/cn';
 import type { LucideIcon } from 'lucide-react';
 import { Button } from '@/components/atoms/button';
-import { Heading } from '@/components/atoms/text/text';
+import { Heading } from '@/components/atoms/heading';
 
 export interface DialogProps {
   open: boolean;

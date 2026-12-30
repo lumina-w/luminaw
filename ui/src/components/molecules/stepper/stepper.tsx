@@ -2,7 +2,7 @@ import type { CSSProperties, ReactNode } from 'react';
 import { cn } from '@/lib/cn';
 import { IndexNumber } from '@/components/atoms/index-number';
 import { ProgressBar } from '@/components/atoms/progress-bar/progress-bar';
-import { Text } from '@/components/atoms/text/text';
+import { Text } from '@/components/atoms/text';
 
 export interface StepperStep {
   /** Stable key; the label is used when it is plain text. */

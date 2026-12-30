@@ -1,7 +1,8 @@
 import { ArrowRight } from 'lucide-react';
 import type { FormHTMLAttributes, ReactNode } from 'react';
 import { Button } from '@/components/atoms/button';
-import { Heading, Text } from '@/components/atoms/text/text';
+import { Heading } from '@/components/atoms/heading';
+import { Text } from '@/components/atoms/text';
 import { cn } from '@/lib/cn';
 export interface FormProps extends Omit<FormHTMLAttributes<HTMLFormElement>, 'title'> {
   title?: string;

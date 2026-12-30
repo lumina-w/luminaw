@@ -40,6 +40,7 @@ All notable changes to `@lumina-w/w-ui` are documented here, in
 - **Breaking.** `PasswordInput` is now `Input` with `type="password"` and `revealLabel`; `Input` takes `trailing` and `readOnlyReason`.
 - **Breaking.** `CheckProps` is now `CheckboxProps`. A disabled `Input`, `Textarea`, `Checkbox`, `Radio`, `Switch`, `Slider` or `Select` sets `aria-disabled` and keeps its focus, so a form still sends its value (`Select` does not).
 - `Textarea` takes `readOnlyReason`.
+- `Text` and `Heading` live in one folder each; their props are the ones of the native element.
 - **Breaking.** `SocialLinks` has no `size`.
 - **Breaking.** `Spinner` draws the Lucide loader through `Icon` and its sizes are `sm` and `md`;
   `lg` is gone, so the spinner of `DataState` is now 20 px.

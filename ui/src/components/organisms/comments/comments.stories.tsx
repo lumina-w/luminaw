@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Badge } from '@/components/atoms/badge/badge';
-import { Text } from '@/components/atoms/text/text';
+import { Text } from '@/components/atoms/text';
 import { Modes } from '@/components/story-kit';
 import { Comments, type CommentItem } from '@/components/organisms/comments/comments';
 import { Prose } from '@/components/organisms/prose/prose';

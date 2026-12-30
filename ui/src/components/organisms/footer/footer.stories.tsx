@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import wavivalLogo from '@/brands/wavival/generated/logo-256.webp';
-import { Text } from '@/components/atoms/text/text';
+import { Text } from '@/components/atoms/text';
 import { Link } from '@/components/atoms/link';
 import { SocialLinks } from '@/components/molecules/social-links/social-links';
 import { Footer, type FooterProps } from '@/components/organisms/footer/footer';

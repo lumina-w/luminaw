@@ -3,7 +3,7 @@ import { Badge } from '@/components/atoms/badge/badge';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Avatar } from '@/components/atoms/avatar/avatar';
 import { Button } from '@/components/atoms/button';
-import { Text } from '@/components/atoms/text/text';
+import { Text } from '@/components/atoms/text';
 import { Modes } from '@/components/story-kit';
 import { PageHeader } from '@/components/organisms/page-header/page-header';
 import { StatGrid } from '@/components/organisms/stat-grid/stat-grid';

@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
-import { Text } from '@/components/atoms/text/text';
+import { Text } from '@/components/atoms/text';
 import { Money } from '@/components/molecules/money/money';
 import { StageBoard, type StageBoardColumn } from '@/components/organisms/stage-board/stage-board';
 import { Modes } from '@/components/story-kit';

@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { cn } from '@/lib/cn';
-import { Heading, Text, type HeadingLevel } from '@/components/atoms/text/text';
+import { Heading, type HeadingLevel } from '@/components/atoms/heading';
+import { Text } from '@/components/atoms/text';
 
 export interface EmptyStateProps {
   title: ReactNode;

@@ -2,7 +2,7 @@ import { ArrowRight, Calendar } from 'lucide-react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 import { Button } from '@/components/atoms/button';
-import { Text } from '@/components/atoms/text/text';
+import { Text } from '@/components/atoms/text';
 import { Modes } from '@/components/story-kit';
 import { Price } from '@/components/atoms/price/price';
 import { SegmentedFilter } from '@/components/molecules/segmented-filter/segmented-filter';

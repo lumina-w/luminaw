@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { Icon } from '@/components/atoms/icon/icon';
-import { Heading, Text } from '@/components/atoms/text/text';
+import { Heading } from '@/components/atoms/heading';
+import { Text } from '@/components/atoms/text';
 import { SectionHeader } from '@/components/molecules/section-header/section-header';
 import type { IconName } from '@/icons/icon-data';
 import { cn } from '@/lib/cn';

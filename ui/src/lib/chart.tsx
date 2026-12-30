@@ -1,6 +1,6 @@
 /* Pieces shared by the chart organisms: series types, scales, the frame and its grid. */
 import type { ReactNode } from 'react';
-import { Text } from '@/components/atoms/text/text';
+import { Text } from '@/components/atoms/text';
 import { cn } from '@/lib/cn';
 
 export type ChartTone = 1 | 2 | 3 | 4 | 5;

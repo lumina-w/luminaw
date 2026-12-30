@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { Avatar } from '@/components/atoms/avatar/avatar';
-import { Text } from '@/components/atoms/text/text';
+import { Text } from '@/components/atoms/text';
 import { cn } from '@/lib/cn';
 
 export interface ConversationMessage {

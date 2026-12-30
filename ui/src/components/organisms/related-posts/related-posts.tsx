@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
-import { Heading, Text } from '@/components/atoms/text/text';
+import { Heading } from '@/components/atoms/heading';
+import { Text } from '@/components/atoms/text';
 import { Figure } from '@/components/molecules/figure/figure';
 import { Meta, type MetaItem } from '@/components/molecules/meta/meta';
 import { cn } from '@/lib/cn';

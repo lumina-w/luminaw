@@ -42,14 +42,10 @@ export { StatusDot } from '@/components/atoms/status-dot';
 export type { StatusDotProps, StatusDotSize } from '@/components/atoms/status-dot';
 export { Link } from '@/components/atoms/link';
 export type { LinkProps, LinkTone, LinkVariant } from '@/components/atoms/link';
-export { Heading, Text, textStyles, textTones } from '@/components/atoms/text/text';
-export type {
-  HeadingLevel,
-  HeadingProps,
-  TextProps,
-  TextStyle,
-  TextTone,
-} from '@/components/atoms/text/text';
+export { Heading } from '@/components/atoms/heading';
+export type { HeadingLevel, HeadingProps } from '@/components/atoms/heading';
+export { Text, textStyles, textTones } from '@/components/atoms/text';
+export type { TextProps, TextStyle, TextTone } from '@/components/atoms/text';
 export { Avatar, initials } from '@/components/atoms/avatar/avatar';
 export type { AvatarProps, AvatarSize } from '@/components/atoms/avatar/avatar';
 export { Checkbox } from '@/components/atoms/checkbox';

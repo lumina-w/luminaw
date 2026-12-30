@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { Eyebrow } from '@/components/atoms/eyebrow/eyebrow';
-import { Heading, Text, type HeadingLevel } from '@/components/atoms/text/text';
+import { Heading, type HeadingLevel } from '@/components/atoms/heading';
+import { Text } from '@/components/atoms/text';
 import { cn } from '@/lib/cn';
 
 export interface PageHeaderProps {
