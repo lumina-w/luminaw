@@ -17,27 +17,3 @@ export function Badge({ children, variant = 'solid', className, ...spanProps }: 
     </span>
   );
 }
-
-export type StatusTone = 'success' | 'info' | 'warning' | 'danger' | 'neutral';
-
-export interface StatusBadgeProps extends HTMLAttributes<HTMLSpanElement> {
-  ref?: Ref<HTMLSpanElement>;
-  /** The state itself ("Live", "Coming soon", "Published"), never an action. */
-  children: ReactNode;
-  tone?: StatusTone;
-}
-
-/** Tinted state label with a dot: product status, post moderation, record state. */
-export function StatusBadge({
-  children,
-  tone = 'success',
-  className,
-  ...spanProps
-}: StatusBadgeProps) {
-  return (
-    <span {...spanProps} className={cn('w-status-badge', `w-status-badge--${tone}`, className)}>
-      <span aria-hidden="true" className="w-status-badge__dot" />
-      {children}
-    </span>
-  );
-}

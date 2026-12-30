@@ -96,7 +96,7 @@ Pending, in order:
 - The component docs standard, one component at a time: Tailwind utilities instead of `w-*` classes,
   Lucide icons, a Docs page, one story per state and its own test file.
   - Done: the Guides (Installation, Brand files), the eight Foundations pages, `Button`, `Icon`,
-    `Spinner`, `Tooltip`, `VisuallyHidden`, `Link`, `IconButton` and `Avatar`.
+    `Spinner`, `Tooltip`, `VisuallyHidden`, `Link`, `IconButton`, `Avatar` and `StatusBadge`.
   - Next: the other atoms, the molecules, the organisms
     and the templates. The folders left are the `legacyPages` list of `tests/docs-rules.ts`: 22 atoms,
     43 molecules, 50 organisms and 9 templates; a folder leaves the list when it migrates.

@@ -29,7 +29,6 @@ import {
   FloatingButton,
   Icon,
   Index,
-  StatusBadge,
   StatusDot,
   Text,
   Heading,
@@ -106,15 +105,6 @@ describe('Badges and status', () => {
     expect(screen.getByText('New')).toHaveClass('w-badge--solid');
     render(<Badge variant="outline">Tag</Badge>);
     expect(screen.getByText('Tag')).toHaveClass('w-badge--outline');
-  });
-
-  it('renders the status badge tone with a decorative dot', () => {
-    render(<StatusBadge>Live</StatusBadge>);
-    const badge = screen.getByText('Live');
-    expect(badge).toHaveClass('w-status-badge--success');
-    expect(badge.firstElementChild).toHaveAttribute('aria-hidden', 'true');
-    render(<StatusBadge tone="neutral">Draft</StatusBadge>);
-    expect(screen.getByText('Draft')).toHaveClass('w-status-badge--neutral');
   });
 
   it('renders the status dot tone and size', () => {

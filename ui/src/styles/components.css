@@ -142,8 +142,7 @@
     cursor: not-allowed;
   }
 
-  .w-badge,
-  .w-status-badge {
+  .w-badge {
     display: inline-flex;
     align-items: center;
     gap: var(--w-gap-xs);
@@ -171,42 +170,6 @@
   .w-badge--subtle {
     background-color: var(--w-color-accent-subtle);
     color: var(--w-color-text-link);
-  }
-
-  .w-status-badge {
-    padding: var(--w-inset-2xs) var(--w-inset-md);
-  }
-  .w-status-badge__dot {
-    flex: none;
-    width: var(--w-size-status-dot);
-    height: var(--w-size-status-dot);
-    border-radius: var(--w-radius-round);
-    background-color: currentColor;
-  }
-  .w-status-badge--success {
-    border-color: var(--w-color-status-success);
-    background-color: var(--w-color-status-success-subtle);
-    color: var(--w-color-status-success);
-  }
-  .w-status-badge--info {
-    border-color: var(--w-color-status-info);
-    background-color: var(--w-color-status-info-subtle);
-    color: var(--w-color-status-info);
-  }
-  .w-status-badge--warning {
-    border-color: var(--w-color-status-warning);
-    background-color: var(--w-color-status-warning-subtle);
-    color: var(--w-color-status-warning);
-  }
-  .w-status-badge--danger {
-    border-color: var(--w-color-status-danger);
-    background-color: var(--w-color-status-danger-subtle);
-    color: var(--w-color-status-danger);
-  }
-  .w-status-badge--neutral {
-    border-color: var(--w-color-border-strong);
-    background-color: var(--w-color-bg-subtle);
-    color: var(--w-color-text-secondary);
   }
 
   .w-status {
@@ -5989,7 +5952,6 @@
       border: var(--w-border-width-thin) solid CanvasText;
     }
     .w-status-dot,
-    .w-status-badge__dot,
     .w-marker--dot {
       forced-color-adjust: none;
       background-color: CanvasText;

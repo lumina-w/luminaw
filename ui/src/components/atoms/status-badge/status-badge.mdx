@@ -1,0 +1,323 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { StatusBadge } from '@/components/atoms/status-badge';
+import * as StatusBadgeStories from './status-badge.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
+import { ComponentTokens, PracticeExample, PropsTable, ThemePreview } from '@/foundations/blocks';
+
+<Meta of={StatusBadgeStories} />
+
+# StatusBadge
+
+## Overview
+
+**Status:** `beta`
+
+A status badge names the state of a record or a product in one or two words, such as Live, Coming soon or Rejected. It is text in a tinted label, not a control: the words carry the state, and the colour and the dot repeat it.
+
+StatusBadge renders no other component.
+
+## When to use
+
+- **The state of an item:** a product, a post or a task that has one state among a few.
+- **A property that is not a state:** Use [Badge](?path=/docs/atoms-badge--docs) instead: a category, a plan, a number of items.
+- **A state next to a name in a dense list:** Use [StatusDot](?path=/docs/atoms-statusdot--docs) instead.
+
+## Anatomy
+
+1. **Label:** an inline `span` with the `control` radius, a 1 px border and the subtle fill of its tone.
+2. **Dot:** a 7 px circle in the colour of the words, hidden from assistive technology.
+3. **Words:** the `children`, in capitals and on one line, in the colour of the tone.
+
+<ThemePreview of={StatusBadgeStories.Playground} layout="light" />
+
+## Variants
+
+`tone` picks the colour family; `success` by default.
+
+### Success
+
+The default: the good or finished state.
+
+**When to use:** Live, Published, Paid.
+
+**When not to use:** a state that is only normal, such as Draft; use `neutral`.
+
+<ThemePreview of={StatusBadgeStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    {
+      part: 'Fill',
+      token: '--w-color-status-success-subtle',
+      utility: 'bg-(--w-color-status-success-subtle)',
+    },
+    { part: 'Words, dot and border', token: '--w-color-status-success', utility: 'text-success' },
+  ]}
+/>
+
+### Info
+
+A state in progress that asks nothing.
+
+**When to use:** In review, Scheduled.
+
+**When not to use:** a finished state; use `success`.
+
+<ThemePreview of={StatusBadgeStories.Info} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    {
+      part: 'Fill',
+      token: '--w-color-status-info-subtle',
+      utility: 'bg-(--w-color-status-info-subtle)',
+    },
+    { part: 'Words, dot and border', token: '--w-color-status-info', utility: 'text-info' },
+  ]}
+/>
+
+### Warning
+
+A state that needs attention soon.
+
+**When to use:** Coming soon, Pending, Due.
+
+**When not to use:** something that already failed; use `danger`.
+
+<ThemePreview of={StatusBadgeStories.Warning} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    {
+      part: 'Fill',
+      token: '--w-color-status-warning-subtle',
+      utility: 'bg-(--w-color-status-warning-subtle)',
+    },
+    { part: 'Words, dot and border', token: '--w-color-status-warning', utility: 'text-warning' },
+  ]}
+/>
+
+### Danger
+
+A failed or rejected state.
+
+**When to use:** Rejected, Failed, Overdue.
+
+**When not to use:** a warning; use `warning`.
+
+<ThemePreview of={StatusBadgeStories.Danger} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Fill', token: '--w-color-status-danger-subtle', utility: 'bg-danger-subtle' },
+    { part: 'Words, dot and border', token: '--w-color-status-danger', utility: 'text-danger' },
+  ]}
+/>
+
+### Neutral
+
+A state with no judgement.
+
+**When to use:** Draft, Archived, Paused.
+
+**When not to use:** a state the person must notice; use another tone.
+
+<ThemePreview of={StatusBadgeStories.Neutral} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Fill', token: '--w-color-bg-subtle', utility: 'bg-subtle' },
+    { part: 'Words and dot', token: '--w-color-text-secondary', utility: 'text-fg-muted' },
+    { part: 'Border', token: '--w-color-border-strong', utility: 'border-border-strong' },
+  ]}
+/>
+
+## Sizes
+
+### Default
+
+One size, 26 px high with one line of text.
+
+**When to use:** every status badge.
+
+**When not to use:** a dense list; use [StatusDot](?path=/docs/atoms-statusdot--docs).
+
+<ThemePreview of={StatusBadgeStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Top and bottom padding', utility: 'py-1.5', value: '6 px' }]}
+/>
+
+## States
+
+StatusBadge is static: it has no hover, focus or pressed state.
+
+### Default
+
+The only state.
+
+**When to use:** always.
+
+**When not to use:** an action; use a control.
+
+<ThemePreview of={StatusBadgeStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Cursor', utility: 'cursor-auto', value: 'the one of the text' }]}
+/>
+
+## Responsive
+
+### Phone
+
+The words stay on one line; the row around the badge wraps.
+
+**Applies:** container below 768 px.
+
+**Behaviour:** `fixed`.
+
+<ThemePreview of={StatusBadgeStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Label', utility: 'whitespace-nowrap', value: 'one line' }]}
+/>
+
+### Tablet
+
+Nothing changes.
+
+**Applies:** container from 768 to 1023 px.
+
+**Behaviour:** `fixed`.
+
+<ThemePreview of={StatusBadgeStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Label layout', utility: 'inline-flex', value: 'width of its text' }]}
+/>
+
+### Desktop
+
+Nothing changes.
+
+**Applies:** container from 1024 px.
+
+**Behaviour:** `fixed`.
+
+<ThemePreview of={StatusBadgeStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Dot', utility: 'flex-none', value: 'never shrinks' }]}
+/>
+
+## Shared tokens
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Corners', token: '--w-radius-control', utility: 'rounded-control' },
+    { part: 'Border width', token: '--w-border-width-thin', utility: 'border' },
+    { part: 'Type', token: '--w-font-label-sm-size' },
+    { part: 'Letters', utility: 'uppercase', value: 'capitals' },
+    { part: 'Gap between dot and words', token: '--w-gap-xs', utility: 'gap-2' },
+    { part: 'Side padding', token: '--w-space-3', utility: 'px-3' },
+    { part: 'Dot', token: '--w-size-status-dot', utility: 'size-(--w-size-status-dot)' },
+  ]}
+/>
+
+## Props
+
+<PropsTable of={StatusBadgeStories} />
+
+Every attribute of the native `span` passes through. `className` places the badge; it never changes its colour.
+
+## Accessibility
+
+- [1.1.1 Non-text Content](https://www.w3.org/TR/WCAG22/#non-text-content). Non-text content has a text alternative. The dot is decoration and is `aria-hidden`.
+- [1.4.1 Use of Color](https://www.w3.org/TR/WCAG22/#use-of-color). Color is not the only way to convey information. The words name the state; the tone only repeats it.
+- [1.4.3 Contrast (Minimum)](https://www.w3.org/TR/WCAG22/#contrast-minimum). Text has a contrast ratio of at least 4.5:1. The words of every tone have it on their fill, in both themes.
+
+StatusBadge has no keyboard interaction.
+
+## Content
+
+- **Words:** the state itself in one or two words (Live, Coming soon), never an action.
+- **Tone:** one state keeps one tone across the product.
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Name the state.
+        <PracticeExample>
+          <StatusBadge>Published</StatusBadge>
+        </PracticeExample>
+      </td>
+      <td>
+        Name an action.
+        <PracticeExample>
+          <code>{'<StatusBadge>Publish</StatusBadge>'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Match the tone to the meaning.
+        <PracticeExample>
+          <StatusBadge tone="danger">Rejected</StatusBadge>
+        </PracticeExample>
+      </td>
+      <td>
+        Pick a tone for its colour.
+        <PracticeExample>
+          <StatusBadge tone="success">Rejected</StatusBadge>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Use one or two words.
+        <PracticeExample>
+          <StatusBadge tone="warning">Coming soon</StatusBadge>
+        </PracticeExample>
+      </td>
+      <td>
+        Write a sentence.
+        <PracticeExample>
+          <code>{'<StatusBadge>We will launch in March</StatusBadge>'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Use Badge for a property.
+        <PracticeExample>
+          <code>{'<Badge>Design</Badge>'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Use a status for a category.
+        <PracticeExample>
+          <StatusBadge>Design</StatusBadge>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>

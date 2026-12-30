@@ -1,6 +1,6 @@
 import type { HTMLAttributes, ReactNode, Ref } from 'react';
 import { cn } from '@/lib/cn';
-import type { StatusTone } from '@/components/atoms/badge/badge';
+import type { StatusTone } from '@/components/atoms/status-badge/status-badge';
 
 export type StatusDotSize = 'md' | 'lg';
 

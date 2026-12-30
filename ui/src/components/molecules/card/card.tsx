@@ -9,7 +9,8 @@ import {
   type Ref,
 } from 'react';
 import { cn } from '@/lib/cn';
-import { Badge, StatusBadge } from '@/components/atoms/badge/badge';
+import { Badge } from '@/components/atoms/badge/badge';
+import { StatusBadge } from '@/components/atoms/status-badge';
 import { Button } from '@/components/atoms/button';
 import { IconButton } from '@/components/atoms/icon-button';
 import { Index } from '@/components/atoms/index-number/index-number';

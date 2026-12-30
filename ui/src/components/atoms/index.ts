@@ -1,10 +1,7 @@
-export { Badge, StatusBadge } from '@/components/atoms/badge/badge';
-export type {
-  BadgeProps,
-  BadgeVariant,
-  StatusBadgeProps,
-  StatusTone,
-} from '@/components/atoms/badge/badge';
+export { Badge } from '@/components/atoms/badge/badge';
+export type { BadgeProps, BadgeVariant } from '@/components/atoms/badge/badge';
+export { StatusBadge } from '@/components/atoms/status-badge';
+export type { StatusBadgeProps, StatusTone } from '@/components/atoms/status-badge';
 export { Button } from '@/components/atoms/button';
 export type {
   ButtonIconProps,
