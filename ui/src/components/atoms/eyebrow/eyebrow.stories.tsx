@@ -1,40 +1,33 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Modes } from '@/components/story-kit';
-import * as A from '@/components/atoms/index';
+import { Eyebrow } from '@/components/atoms/eyebrow';
 
+// Only Docs and Playground are listed; the other stories are tested and shown by the Docs page.
 const meta = {
   title: 'Atoms/Eyebrow',
-  tags: ['experimental'],
-  component: A.Eyebrow,
-} satisfies Meta;
+  component: Eyebrow,
+  tags: ['beta'],
+  args: { children: 'Services' },
+} satisfies Meta<typeof Eyebrow>;
+
 export default meta;
-type Story = StoryObj;
-export const Default: Story = {
-  render: () => (
-    <Modes>
-      <div className="flex flex-wrap items-center gap-4">
-        <A.Eyebrow>Label</A.Eyebrow>
-      </div>
-    </Modes>
-  ),
-};
+type Story = StoryObj<typeof meta>;
+
+export const Playground: Story = {};
+
 export const Muted: Story = {
-  render: () => (
-    <Modes>
-      <div className="flex flex-wrap items-center gap-4">
-        <A.Eyebrow tone="muted">Label</A.Eyebrow>
-      </div>
-    </Modes>
-  ),
+  tags: ['!dev'],
+  args: { tone: 'muted' },
 };
-export const WithRule: Story = {
+export const Rule: Story = {
+  tags: ['!dev'],
+  args: { rule: true },
+};
+export const AboveHeading: Story = {
+  tags: ['!dev'],
   render: () => (
-    <Modes>
-      <div className="flex flex-wrap items-center gap-4">
-        <A.Eyebrow tone="muted" rule>
-          Label
-        </A.Eyebrow>
-      </div>
-    </Modes>
+    <div className="grid gap-2">
+      <Eyebrow>Services</Eyebrow>
+      <span className="font-display text-heading-lg text-fg">Software for your team</span>
+    </div>
   ),
 };

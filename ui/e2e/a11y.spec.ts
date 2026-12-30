@@ -11,7 +11,7 @@ const stories = [
   'atoms-code--playground',
   'atoms-divider--playground',
   'atoms-errortext--default',
-  'atoms-eyebrow--default',
+  'atoms-eyebrow--playground',
   'atoms-filterchip--playground',
   'atoms-floatingbutton--default',
   'atoms-heading--default',

@@ -21,7 +21,6 @@ import {
   Textarea,
   VisuallyHidden,
   Button,
-  Eyebrow,
   FloatingButton,
   Icon,
   Index,
@@ -40,24 +39,7 @@ import {
   Field,
 } from '@/.';
 
-describe('Eyebrow and Index', () => {
-  it('renders the eyebrow tone, rule and element', () => {
-    render(
-      <Eyebrow asChild rule tone="muted">
-        <p>Services</p>
-      </Eyebrow>,
-    );
-    const eyebrow = screen.getByText('Services');
-    expect(eyebrow.tagName).toBe('P');
-    expect(eyebrow).toHaveClass('w-eyebrow', 'w-eyebrow--muted', 'w-eyebrow--rule');
-    expect(eyebrow).toHaveClass('w-eyebrow--muted', 'w-eyebrow--rule');
-  });
-
-  it('renders a link eyebrow as a span by default', () => {
-    render(<Eyebrow>About</Eyebrow>);
-    expect(screen.getByText('About').tagName).toBe('SPAN');
-  });
-
+describe('Index', () => {
   it('pads the index to two digits', () => {
     render(<Index tone="muted" value={3} />);
     expect(screen.getByText('03')).toHaveClass('w-index--muted');

@@ -23,8 +23,8 @@ export { FilterChip } from '@/components/atoms/filter-chip';
 export type { FilterChipProps } from '@/components/atoms/filter-chip';
 export { Divider } from '@/components/atoms/divider';
 export type { DividerOrientation, DividerProps, DividerVariant } from '@/components/atoms/divider';
-export { Eyebrow } from '@/components/atoms/eyebrow/eyebrow';
-export type { EyebrowProps, EyebrowTone } from '@/components/atoms/eyebrow/eyebrow';
+export { Eyebrow } from '@/components/atoms/eyebrow';
+export type { EyebrowProps, EyebrowTone } from '@/components/atoms/eyebrow';
 export { FloatingButton } from '@/components/atoms/floating-button/floating-button';
 export type {
   FloatingButtonProps,

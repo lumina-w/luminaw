@@ -55,30 +55,6 @@
     }
   }
 
-  .w-eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--w-gap-sm);
-    font-family: var(--w-font-label-md-family);
-    font-weight: var(--w-font-label-md-weight);
-    font-size: var(--w-font-label-md-size);
-    line-height: var(--w-font-label-md-line-height);
-    letter-spacing: var(--w-font-label-md-letter-spacing);
-    text-transform: uppercase;
-  }
-  .w-eyebrow--link {
-    color: var(--w-color-text-link);
-  }
-  .w-eyebrow--muted {
-    color: var(--w-color-text-secondary);
-  }
-  .w-eyebrow--rule::before {
-    content: '';
-    width: var(--w-size-rule);
-    height: var(--w-border-width-thin);
-    background-color: var(--w-color-accent);
-  }
-
   .w-index {
     font-family: var(--w-font-index-family);
     font-weight: var(--w-font-index-weight);

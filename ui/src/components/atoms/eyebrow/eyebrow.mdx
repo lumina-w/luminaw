@@ -1,0 +1,266 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Eyebrow } from '@/components/atoms/eyebrow';
+import * as EyebrowStories from './eyebrow.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
+import { ComponentTokens, PracticeExample, PropsTable, ThemePreview } from '@/foundations/blocks';
+
+<Meta of={EyebrowStories} />
+
+# Eyebrow
+
+## Overview
+
+**Status:** `beta`
+
+An eyebrow is a short label above a heading that names the section or the category.
+
+Eyebrow renders no other component.
+
+## When to use
+
+- **The section or category of a heading:** Services above the title of a page, the topic above a post.
+- **The title itself:** Use [Heading](?path=/docs/atoms-heading--docs) instead.
+- **A property of an item:** Use [Badge](?path=/docs/atoms-badge--docs) instead.
+
+## Anatomy
+
+1. **Rule:** an optional short line before the text, decoration.
+2. **Text:** the `children`: one to three words, drawn in capitals.
+
+<ThemePreview of={EyebrowStories.Playground} layout="light" />
+
+## Variants
+
+`tone` picks the colour; `rule` adds a line.
+
+### Link
+
+The default: blue.
+
+**When to use:** the headers of a site or a page.
+
+**When not to use:** several labels on one screen; use `muted`.
+
+<ThemePreview of={EyebrowStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Text', token: '--w-color-text-link', utility: 'text-link' }]}
+/>
+
+### Muted
+
+Grey.
+
+**When to use:** the pages of the product and the posts of a blog.
+
+**When not to use:** a disabled label.
+
+<ThemePreview of={EyebrowStories.Muted} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Text', token: '--w-color-text-secondary', utility: 'text-fg-muted' }]}
+/>
+
+### With rule
+
+With `rule`, a 20 px line before the text.
+
+**When to use:** the first section of an editorial page.
+
+**When not to use:** every label of a page.
+
+<ThemePreview of={EyebrowStories.Rule} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Rule', token: '--w-color-accent', utility: 'before:bg-accent' },
+    { part: 'Rule width', token: '--w-size-rule', utility: 'before:w-(--w-size-rule)' },
+    {
+      part: 'Rule height',
+      token: '--w-border-width-thin',
+      utility: 'before:h-(--w-border-width-thin)',
+    },
+  ]}
+/>
+
+## Sizes
+
+### Default
+
+One size.
+
+**When to use:** every eyebrow.
+
+**When not to use:** a longer text; use [Text](?path=/docs/atoms-text--docs).
+
+<ThemePreview of={EyebrowStories.Playground} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Type', token: '--w-font-label-md-size' }]} />
+
+## States
+
+Eyebrow is static: it has no hover, focus or pressed state.
+
+### Default
+
+The only state.
+
+**When to use:** always.
+
+**When not to use:** a link; put the link in the heading.
+
+<ThemePreview of={EyebrowStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Cursor', utility: 'cursor-auto', value: 'the one of the text' }]}
+/>
+
+## Responsive
+
+### Phone
+
+A long text wraps under itself.
+
+**Applies:** container below 768 px.
+
+**Behaviour:** `fixed`.
+
+<ThemePreview of={EyebrowStories.AboveHeading} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Eyebrow layout', utility: 'inline-flex', value: 'width of its text' }]}
+/>
+
+### Tablet
+
+Nothing changes.
+
+**Applies:** container from 768 to 1023 px.
+
+**Behaviour:** `fixed`.
+
+<ThemePreview of={EyebrowStories.AboveHeading} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Rule position', utility: 'items-center', value: 'centred on the text' }]}
+/>
+
+### Desktop
+
+Nothing changes.
+
+**Applies:** container from 1024 px.
+
+**Behaviour:** `fixed`.
+
+<ThemePreview of={EyebrowStories.AboveHeading} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Distance to the heading', utility: 'gap-2', value: '8 px, set by the parent' }]}
+/>
+
+## Shared tokens
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Letters', utility: 'uppercase', value: 'capitals' },
+    { part: 'Gap after the rule', token: '--w-gap-sm', utility: 'gap-2.5' },
+  ]}
+/>
+
+## Props
+
+<PropsTable of={EyebrowStories} />
+
+Every attribute of the native `span` passes through. With `asChild` its only child takes the style, such as a `p`.
+
+## Accessibility
+
+- [1.3.1 Info and Relationships](https://www.w3.org/TR/WCAG22/#info-and-relationships). Structure shown visually is also in the markup. It is text before the heading, never a heading of its own.
+- [1.4.3 Contrast (Minimum)](https://www.w3.org/TR/WCAG22/#contrast-minimum). Text has a contrast ratio of at least 4.5:1. Both tones have it on the page and on a card, in both themes.
+
+Eyebrow has no keyboard interaction.
+
+## Content
+
+- **Text:** the section or category in one to three words, written in sentence case; the capitals are drawn.
+- **Heading:** the heading makes sense without it.
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Name the section.
+        <PracticeExample>
+          <Eyebrow>Services</Eyebrow>
+        </PracticeExample>
+      </td>
+      <td>
+        Write a sentence.
+        <PracticeExample>
+          <Eyebrow>These are the services we offer</Eyebrow>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Write in sentence case.
+        <PracticeExample>
+          <Eyebrow>Case study</Eyebrow>
+        </PracticeExample>
+      </td>
+      <td>
+        Type the capitals.
+        <PracticeExample>
+          <code>{'<Eyebrow>CASE STUDY</Eyebrow>'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Put it above a heading.
+        <PracticeExample>
+          <code>{'<Eyebrow>Blog</Eyebrow> <Heading level={1}>…</Heading>'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Use it as the heading.
+        <PracticeExample>
+          <code>{'<h2><Eyebrow>Blog</Eyebrow></h2>'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Keep one tone per page.
+        <PracticeExample>
+          <Eyebrow tone="muted">Guide</Eyebrow>
+        </PracticeExample>
+      </td>
+      <td>
+        Mix tones.
+        <PracticeExample>
+          <span className="inline-flex gap-4">
+            <Eyebrow>Guide</Eyebrow>
+            <Eyebrow tone="muted">Blog</Eyebrow>
+          </span>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>
