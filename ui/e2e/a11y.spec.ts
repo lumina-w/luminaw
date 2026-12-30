@@ -37,7 +37,7 @@ const stories = [
   'atoms-slider--default',
   'atoms-spinner--standalone',
   'atoms-statusbadge--playground',
-  'atoms-statusdot--default',
+  'atoms-statusdot--playground',
   'atoms-switch--default',
   'atoms-tag--default',
   'atoms-text--default',

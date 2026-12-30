@@ -28,7 +28,6 @@ import {
   FloatingButton,
   Icon,
   Index,
-  StatusDot,
   Text,
   Heading,
   textStyles,
@@ -95,22 +94,6 @@ describe('Chips', () => {
     expect(onClick).toHaveBeenCalledOnce();
     render(<FilterChip selected={false}>Code</FilterChip>);
     expect(screen.getByRole('button', { name: 'Code' })).toHaveAttribute('aria-pressed', 'false');
-  });
-});
-
-describe('StatusDot', () => {
-  it('renders the status dot tone and size', () => {
-    const { container } = render(
-      <StatusDot size="lg" tone="warning">
-        Paused
-      </StatusDot>,
-    );
-    expect(container.querySelector('.w-status-dot')).toHaveClass(
-      'w-status-dot--warning',
-      'w-status-dot--lg',
-    );
-    const bare = render(<StatusDot />);
-    expect(bare.container.querySelector('.w-status-dot')).toHaveClass('w-status-dot--success');
   });
 });
 

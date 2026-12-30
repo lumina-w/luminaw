@@ -1,56 +1,40 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Modes } from '@/components/story-kit';
-import * as A from '@/components/atoms/index';
+import { StatusDot } from '@/components/atoms/status-dot';
 
+// Only Docs and Playground are listed; the other stories are tested and shown by the Docs page.
 const meta = {
   title: 'Atoms/StatusDot',
-  tags: ['experimental'],
-  component: A.StatusDot,
-} satisfies Meta;
+  component: StatusDot,
+  tags: ['beta'],
+  args: { children: 'Available' },
+} satisfies Meta<typeof StatusDot>;
+
 export default meta;
-type Story = StoryObj;
-export const Default: Story = {
-  render: () => (
-    <Modes>
-      <div className="flex flex-wrap items-center gap-4">
-        <A.StatusDot>Success</A.StatusDot>
-      </div>
-    </Modes>
-  ),
-};
-export const Neutral: Story = {
-  render: () => (
-    <Modes>
-      <div className="flex flex-wrap items-center gap-4">
-        <A.StatusDot tone="neutral">Neutral</A.StatusDot>
-      </div>
-    </Modes>
-  ),
-};
+type Story = StoryObj<typeof meta>;
+
+export const Playground: Story = {};
+
 export const Info: Story = {
-  render: () => (
-    <Modes>
-      <div className="flex flex-wrap items-center gap-4">
-        <A.StatusDot tone="info">Info</A.StatusDot>
-      </div>
-    </Modes>
-  ),
+  tags: ['!dev'],
+  args: { tone: 'info', children: 'Working' },
 };
 export const Warning: Story = {
-  render: () => (
-    <Modes>
-      <div className="flex flex-wrap items-center gap-4">
-        <A.StatusDot tone="warning">Warning</A.StatusDot>
-      </div>
-    </Modes>
-  ),
+  tags: ['!dev'],
+  args: { tone: 'warning', children: 'Waiting' },
 };
 export const Danger: Story = {
-  render: () => (
-    <Modes>
-      <div className="flex flex-wrap items-center gap-4">
-        <A.StatusDot tone="danger">Danger</A.StatusDot>
-      </div>
-    </Modes>
-  ),
+  tags: ['!dev'],
+  args: { tone: 'danger', children: 'Stopped' },
+};
+export const Neutral: Story = {
+  tags: ['!dev'],
+  args: { tone: 'neutral', children: 'Offline' },
+};
+export const Large: Story = {
+  tags: ['!dev'],
+  args: { size: 'lg' },
+};
+export const DotOnly: Story = {
+  tags: ['!dev'],
+  args: { children: undefined },
 };

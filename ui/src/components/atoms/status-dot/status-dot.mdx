@@ -1,0 +1,326 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { StatusDot } from '@/components/atoms/status-dot';
+import * as StatusDotStories from './status-dot.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
+import { ComponentTokens, PracticeExample, PropsTable, ThemePreview } from '@/foundations/blocks';
+
+<Meta of={StatusDotStories} />
+
+# StatusDot
+
+## Overview
+
+**Status:** `beta`
+
+A status dot shows the state of a person, an agent or a service with a small circle and a word next to it. It takes less room than a badge.
+
+StatusDot renders no other component.
+
+## When to use
+
+- **A state in a dense place:** a list, a menu or a card, next to the name it belongs to.
+- **The state is the first thing to read:** Use [StatusBadge](?path=/docs/atoms-statusbadge--docs) instead.
+- **Decoration in a list:** Use [Marker](?path=/docs/atoms-marker--docs) instead.
+
+## Anatomy
+
+1. **Dot:** a circle in the colour of the tone, hidden from assistive technology.
+2. **Words:** the `children`, in the text colour of the page.
+
+<ThemePreview of={StatusDotStories.Playground} layout="light" />
+
+## Variants
+
+`tone` picks the colour family; `success` by default.
+
+### Success
+
+The default: ready or working well.
+
+**When to use:** Available, Online.
+
+**When not to use:** a state with no judgement; use `neutral`.
+
+<ThemePreview of={StatusDotStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Dot', token: '--w-color-status-success', utility: 'bg-success' }]}
+/>
+
+### Info
+
+Something is in progress.
+
+**When to use:** Working, Syncing.
+
+**When not to use:** a finished state; use `success`.
+
+<ThemePreview of={StatusDotStories.Info} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Dot', token: '--w-color-status-info', utility: 'bg-info' }]}
+/>
+
+### Warning
+
+It needs attention soon.
+
+**When to use:** Waiting, Slow.
+
+**When not to use:** something that already failed; use `danger`.
+
+<ThemePreview of={StatusDotStories.Warning} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Dot', token: '--w-color-status-warning', utility: 'bg-warning' }]}
+/>
+
+### Danger
+
+It failed or stopped.
+
+**When to use:** Stopped, Down.
+
+**When not to use:** a warning; use `warning`.
+
+<ThemePreview of={StatusDotStories.Danger} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Dot', token: '--w-color-status-danger', utility: 'bg-danger' }]}
+/>
+
+### Neutral
+
+A state with no judgement.
+
+**When to use:** Offline, Paused.
+
+**When not to use:** a state the person must notice; use another tone.
+
+<ThemePreview of={StatusDotStories.Neutral} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Dot', token: '--w-color-text-secondary', utility: 'bg-fg-muted' }]}
+/>
+
+### Dot only
+
+Without `children` the dot is decoration.
+
+**When to use:** the state is already in the text next to it, such as Agent, working.
+
+**When not to use:** the dot is the only sign of the state.
+
+<ThemePreview of={StatusDotStories.DotOnly} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Dot', utility: 'flex-none', value: 'never shrinks' }]}
+/>
+
+## Sizes
+
+`size` changes the dot, not the words.
+
+### Medium
+
+7 px, the default.
+
+**When to use:** next to text of the page.
+
+**When not to use:** next to a heading; use `lg`.
+
+<ThemePreview of={StatusDotStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Dot', token: '--w-size-status-dot', utility: 'size-(--w-size-status-dot)' }]}
+/>
+
+### Large
+
+8 px.
+
+**When to use:** next to a title or alone.
+
+**When not to use:** a dense list; use `md`.
+
+<ThemePreview of={StatusDotStories.Large} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Dot', token: '--w-size-status-dot-lg', utility: 'size-(--w-size-status-dot-lg)' },
+  ]}
+/>
+
+## States
+
+StatusDot is static: it has no hover, focus or pressed state.
+
+### Default
+
+The only state.
+
+**When to use:** always.
+
+**When not to use:** an action; use a control.
+
+<ThemePreview of={StatusDotStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Cursor', utility: 'cursor-auto', value: 'the one of the text' }]}
+/>
+
+## Responsive
+
+### Phone
+
+Long words wrap and the dot keeps its size.
+
+**Applies:** container below 768 px.
+
+**Behaviour:** `fixed`.
+
+<ThemePreview of={StatusDotStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Words', utility: 'text-fg', value: 'wrap to the next line' }]}
+/>
+
+### Tablet
+
+Nothing changes.
+
+**Applies:** container from 768 to 1023 px.
+
+**Behaviour:** `fixed`.
+
+<ThemePreview of={StatusDotStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Status layout', utility: 'inline-flex', value: 'width of its content' }]}
+/>
+
+### Desktop
+
+Nothing changes.
+
+**Applies:** container from 1024 px.
+
+**Behaviour:** `fixed`.
+
+<ThemePreview of={StatusDotStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Dot', utility: 'items-center', value: 'centred on the words' }]}
+/>
+
+## Shared tokens
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Dot corners', token: '--w-radius-round', utility: 'rounded-(--w-radius-round)' },
+    { part: 'Gap', token: '--w-gap-xs', utility: 'gap-2' },
+    { part: 'Words', token: '--w-color-text-primary', utility: 'text-fg' },
+    { part: 'Type', token: '--w-font-status-size' },
+  ]}
+/>
+
+## Props
+
+<PropsTable of={StatusDotStories} />
+
+Every attribute of the native `span` passes through. `className` places the status; it never changes its colour.
+
+## Accessibility
+
+- [1.1.1 Non-text Content](https://www.w3.org/TR/WCAG22/#non-text-content). Non-text content has a text alternative. The dot is decoration and is `aria-hidden`.
+- [1.4.1 Use of Color](https://www.w3.org/TR/WCAG22/#use-of-color). Color is not the only way to convey information. The words name the state; a dot with no words needs the state in the text next to it.
+- [1.4.3 Contrast (Minimum)](https://www.w3.org/TR/WCAG22/#contrast-minimum). Text has a contrast ratio of at least 4.5:1. The words have it on the page and on a card, in both themes.
+- [1.4.11 Non-text Contrast](https://www.w3.org/TR/WCAG22/#non-text-contrast). User interface components have 3:1 against their surroundings. The dot of every tone has it on the page and on a card, in both themes.
+
+StatusDot has no keyboard interaction.
+
+## Content
+
+- **Words:** the state in one or two words (Available, Working).
+- **Tone:** one state keeps one tone across the product.
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Write the state next to the dot.
+        <PracticeExample>
+          <StatusDot>Available</StatusDot>
+        </PracticeExample>
+      </td>
+      <td>
+        Leave the dot as the only sign.
+        <PracticeExample>
+          <StatusDot />
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Match the tone to the meaning.
+        <PracticeExample>
+          <StatusDot tone="danger">Stopped</StatusDot>
+        </PracticeExample>
+      </td>
+      <td>
+        Pick a tone for its colour.
+        <PracticeExample>
+          <StatusDot tone="success">Stopped</StatusDot>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Use it next to a name.
+        <PracticeExample>
+          <StatusDot tone="info">Working</StatusDot>
+        </PracticeExample>
+      </td>
+      <td>
+        Mark a list with it.
+        <PracticeExample>
+          <code>{'<li><StatusDot />First item</li>'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Use one or two words.
+        <PracticeExample>
+          <StatusDot tone="neutral">Offline</StatusDot>
+        </PracticeExample>
+      </td>
+      <td>
+        Write a sentence.
+        <PracticeExample>
+          <code>{'<StatusDot>Offline since last Tuesday at noon</StatusDot>'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>

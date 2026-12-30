@@ -142,44 +142,6 @@
     cursor: not-allowed;
   }
 
-  .w-status {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--w-gap-xs);
-    color: var(--w-color-text-primary);
-    font-family: var(--w-font-status-family);
-    font-weight: var(--w-font-status-weight);
-    font-size: var(--w-font-status-size);
-    line-height: var(--w-font-status-line-height);
-  }
-  .w-status-dot {
-    flex: none;
-    border-radius: var(--w-radius-round);
-  }
-  .w-status-dot--md {
-    width: var(--w-size-status-dot);
-    height: var(--w-size-status-dot);
-  }
-  .w-status-dot--lg {
-    width: var(--w-size-status-dot-lg);
-    height: var(--w-size-status-dot-lg);
-  }
-  .w-status-dot--success {
-    background-color: var(--w-color-status-success);
-  }
-  .w-status-dot--info {
-    background-color: var(--w-color-status-info);
-  }
-  .w-status-dot--warning {
-    background-color: var(--w-color-status-warning);
-  }
-  .w-status-dot--danger {
-    background-color: var(--w-color-status-danger);
-  }
-  .w-status-dot--neutral {
-    background-color: var(--w-color-text-secondary);
-  }
-
   .w-divider {
     margin: 0;
     border: 0;
@@ -5919,7 +5881,6 @@
     .w-skeleton {
       border: var(--w-border-width-thin) solid CanvasText;
     }
-    .w-status-dot,
     .w-marker--dot {
       forced-color-adjust: none;
       background-color: CanvasText;
