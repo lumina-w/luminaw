@@ -68,8 +68,8 @@ describe('Button', () => {
     expect(button).toHaveAttribute('aria-busy', 'true');
     expect(button).toHaveAttribute('aria-disabled', 'true');
     expect(button).toHaveClass('opacity-(--w-opacity-disabled)', 'cursor-progress');
-    expect(button.querySelector('.w-spinner')).not.toBeNull();
-    expect(button.querySelector('svg')).toBeNull();
+    expect(button.querySelectorAll('svg')).toHaveLength(1);
+    expect(button.querySelector('svg')).toHaveClass('w-spin');
     expect(button).toHaveAccessibleDescription('Sending the link');
     await user.click(button);
     expect(onClick).not.toHaveBeenCalled();

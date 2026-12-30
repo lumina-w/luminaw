@@ -30,6 +30,20 @@ export const textTones = [
 ] as const;
 export type TextTone = (typeof textTones)[number];
 
+/** The utility of each tone, shared with Icon so an icon and its words use one palette. */
+export const toneClasses: Record<TextTone, string> = {
+  primary: 'text-fg',
+  secondary: 'text-fg-muted',
+  link: 'text-link',
+  accent: 'text-accent-text',
+  success: 'text-success',
+  warning: 'text-warning',
+  danger: 'text-danger',
+  info: 'text-info',
+  inverse: 'text-fg-inverse',
+  'on-action': 'text-on-action',
+};
+
 export interface TextProps extends HTMLAttributes<HTMLElement> {
   /** Render the only child instead of a `p`, with the text style on it. */
   asChild?: boolean;

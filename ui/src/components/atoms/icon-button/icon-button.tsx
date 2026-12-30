@@ -104,7 +104,7 @@ export function IconButton(props: IconButtonProps) {
   );
   const content = (
     <>
-      {loading ? <Spinner size={size} /> : <Icon name={icon} size={size} />}
+      {loading ? <Spinner /> : <Icon name={icon} size={size} />}
       <span className="w-sr-only">{name}</span>
       {count !== undefined && (
         <>

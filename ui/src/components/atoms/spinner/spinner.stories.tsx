@@ -1,38 +1,17 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Modes } from '@/components/story-kit';
-import * as A from '@/components/atoms/index';
+import { Spinner } from '@/components/atoms/spinner';
 
+// Only Docs and Playground are listed; the other stories are tested and shown by the Docs page.
 const meta = {
   title: 'Atoms/Spinner',
-  tags: ['experimental'],
-  component: A.Spinner,
-} satisfies Meta;
+  component: Spinner,
+  tags: ['beta'],
+} satisfies Meta<typeof Spinner>;
+
 export default meta;
-type Story = StoryObj;
-export const Default: Story = {
-  render: () => (
-    <Modes>
-      <div className="flex flex-wrap items-center gap-4">
-        <A.Spinner label="Loading" />
-      </div>
-    </Modes>
-  ),
-};
-export const Small: Story = {
-  render: () => (
-    <Modes>
-      <div className="flex flex-wrap items-center gap-4">
-        <A.Spinner size="sm" label="Loading" />
-      </div>
-    </Modes>
-  ),
-};
-export const Large: Story = {
-  render: () => (
-    <Modes>
-      <div className="flex flex-wrap items-center gap-4">
-        <A.Spinner size="lg" label="Loading" />
-      </div>
-    </Modes>
-  ),
-};
+type Story = StoryObj<typeof meta>;
+
+export const Playground: Story = {};
+
+export const Small: Story = { tags: ['!dev'], args: { size: 'sm' } };
+export const Standalone: Story = { tags: ['!dev'], args: { label: 'Loading clients' } };

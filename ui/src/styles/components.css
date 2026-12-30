@@ -41,28 +41,9 @@
     border: 0;
   }
 
-  .w-spinner {
-    display: inline-block;
-    flex-shrink: 0;
-    border: var(--w-border-width-thick) solid currentColor;
-    border-right-color: transparent;
-    border-radius: var(--w-radius-round);
+  /* The turn of the Spinner's ring. */
+  .w-spin {
     animation: w-spin var(--w-duration-spin) linear infinite;
-  }
-  .w-spinner--sm {
-    width: var(--w-size-icon-sm);
-    height: var(--w-size-icon-sm);
-  }
-  .w-spinner--md {
-    width: var(--w-size-icon-md);
-    height: var(--w-size-icon-md);
-  }
-  .w-spinner--lg {
-    width: var(--w-size-icon-lg);
-    height: var(--w-size-icon-lg);
-  }
-  .w-spinner-status {
-    display: inline-flex;
   }
   @keyframes w-spin {
     to {
@@ -70,7 +51,7 @@
     }
   }
   @media (prefers-reduced-motion: reduce) {
-    .w-spinner {
+    .w-spin {
       animation: none;
     }
   }
@@ -6223,11 +6204,6 @@
     .w-progress__fill {
       forced-color-adjust: none;
       background-color: Highlight;
-    }
-    .w-spinner {
-      forced-color-adjust: none;
-      border-color: CanvasText;
-      border-right-color: transparent;
     }
     .w-slider__control {
       forced-color-adjust: none;

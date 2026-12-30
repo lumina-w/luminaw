@@ -85,7 +85,7 @@ describe('IconButton', () => {
     const link = screen.getByText('GitHub').closest('a');
     expect(link).not.toHaveAttribute('href');
     expect(link).toHaveAttribute('aria-busy', 'true');
-    expect(link?.querySelector('.w-spinner')).not.toBeNull();
+    expect(link?.querySelector('.w-spin')).not.toBeNull();
   });
 
   it('renders an external link with a safe rel', () => {
@@ -101,18 +101,6 @@ describe('IconButton', () => {
   it('disables and marks busy while loading', () => {
     render(<IconButton icon="moon" label="Theme" loading />);
     expect(screen.getByRole('button', { name: 'Theme' })).toHaveAttribute('aria-disabled', 'true');
-  });
-});
-
-describe('Spinner', () => {
-  it('is decorative without a label', () => {
-    const { container } = render(<Spinner />);
-    expect(container.firstElementChild).toHaveAttribute('aria-hidden', 'true');
-  });
-
-  it('announces a status with a label', () => {
-    render(<Spinner label="Loading" size="lg" />);
-    expect(screen.getByRole('status')).toHaveTextContent('Loading');
   });
 });
 
@@ -596,11 +584,6 @@ describe('Utilities', () => {
 });
 
 describe('Icon', () => {
-  it('is hidden from assistive tech when decorative', () => {
-    const { container } = render(<Icon name="sun" />);
-    expect(container.querySelector('svg')).toHaveAttribute('aria-hidden', 'true');
-  });
-
   it('is an image with a name when labelled', () => {
     render(<Icon label="GitHub" name="logo-github" size="lg" />);
     expect(screen.getByRole('img', { name: 'GitHub' })).toHaveClass('w-icon--lg');

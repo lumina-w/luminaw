@@ -181,7 +181,8 @@ shortcut appears after scrolling.
 ## Spinner
 
 A wait of unknown length inside a control or a region. Buttons show it on their own; a
-standalone spinner takes `label` to announce the status.
+standalone spinner takes `label` to announce the status. It has two sizes: `sm` inside a control and
+`md` alone in a region.
 
 ## Text and Heading
 

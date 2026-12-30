@@ -42,7 +42,7 @@ export function DataState({
       className={cn('w-data-state', `w-data-state--${status}`, className)}
       aria-busy={status === 'loading' || undefined}
     >
-      {status === 'loading' && (loading ?? <Spinner label={loadingLabel} size="lg" />)}
+      {status === 'loading' && (loading ?? <Spinner label={loadingLabel} />)}
       {status === 'error' && (
         <Notice tone="danger" title={error.title}>
           {error.description}

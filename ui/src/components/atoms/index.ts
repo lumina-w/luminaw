@@ -26,16 +26,16 @@ export type {
   FloatingButtonProps,
   FloatingButtonVariant,
 } from '@/components/atoms/floating-button/floating-button';
-export { Icon, iconNames } from '@/components/atoms/icon/icon';
-export type { IconProps, IconSize } from '@/components/atoms/icon/icon';
+export { Icon, iconNames } from '@/components/atoms/icon';
+export type { IconProps, IconSize, IconTone, IconWeight } from '@/components/atoms/icon';
 export { Index, Numeral } from '@/components/atoms/index-number/index-number';
 export type {
   IndexProps,
   IndexTone,
   NumeralProps,
 } from '@/components/atoms/index-number/index-number';
-export { Spinner } from '@/components/atoms/spinner/spinner';
-export type { SpinnerProps, SpinnerSize } from '@/components/atoms/spinner/spinner';
+export { Spinner } from '@/components/atoms/spinner';
+export type { SpinnerProps, SpinnerSize } from '@/components/atoms/spinner';
 export { StatusDot } from '@/components/atoms/status-dot/status-dot';
 export type { StatusDotProps, StatusDotSize } from '@/components/atoms/status-dot/status-dot';
 export { TextLink } from '@/components/atoms/text-link/text-link';

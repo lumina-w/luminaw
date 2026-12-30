@@ -1,21 +1,31 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Modes } from '@/components/story-kit';
-import * as A from '@/components/atoms/index';
+import { Mail } from 'lucide-react';
+import { Icon } from '@/components/atoms/icon';
 
-const meta = { title: 'Atoms/Icon', tags: ['experimental'], component: A.Icon } satisfies Meta;
+// Only Docs and Playground are listed; the other stories are tested and shown by the Docs page.
+const meta = {
+  title: 'Atoms/Icon',
+  component: Icon,
+  tags: ['beta'],
+  args: { icon: Mail },
+  argTypes: { icon: { control: false }, name: { control: false } },
+} satisfies Meta<typeof Icon>;
+
 export default meta;
-type Story = StoryObj;
-export const Default: Story = {
-  render: () => (
-    <Modes>
-      <ul className="grid grid-cols-4 gap-4">
-        {A.iconNames.map((name) => (
-          <li className="flex flex-col items-center gap-2 text-caption" key={name}>
-            <A.Icon name={name} size="lg" />
-            {name}
-          </li>
-        ))}
-      </ul>
-    </Modes>
-  ),
-};
+type Story = StoryObj<typeof meta>;
+
+export const Playground: Story = {};
+
+export const Small: Story = { tags: ['!dev'], args: { size: 'sm' } };
+export const Large: Story = { tags: ['!dev'], args: { size: 'lg' } };
+
+export const Primary: Story = { tags: ['!dev'], args: { tone: 'primary' } };
+export const Secondary: Story = { tags: ['!dev'], args: { tone: 'secondary' } };
+export const Link: Story = { tags: ['!dev'], args: { tone: 'link' } };
+export const Accent: Story = { tags: ['!dev'], args: { tone: 'accent' } };
+export const Success: Story = { tags: ['!dev'], args: { tone: 'success' } };
+export const Warning: Story = { tags: ['!dev'], args: { tone: 'warning' } };
+export const Danger: Story = { tags: ['!dev'], args: { tone: 'danger' } };
+export const Info: Story = { tags: ['!dev'], args: { tone: 'info' } };
+
+export const Labelled: Story = { tags: ['!dev'], args: { label: 'Email', tone: 'secondary' } };

@@ -10,8 +10,8 @@ for (const id of ['atoms-floatingbutton--default', 'atoms-floatingbutton--second
 
 test('spinner respects reduced motion', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto('/iframe.html?id=atoms-spinner--default&viewMode=story');
-  const spinner = page.locator('.w-spinner').first();
+  await page.goto('/iframe.html?id=atoms-spinner--playground&viewMode=story');
+  const spinner = page.locator('.w-spin').first();
   await expect(spinner).toBeVisible();
   await expect
     .poll(() => spinner.evaluate((node) => getComputedStyle(node).animationName))

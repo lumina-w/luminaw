@@ -18,11 +18,15 @@ All notable changes to `@lumina-w/w-ui` are documented here, in
 - **Breaking.** `ActionBar` and `Navbar` calls to action and `ConfirmDialog` take Lucide icons, and
   `loadingReason` replaces their `loadingLabel`.
 - `IconButton` lives in its own folder; its API is the same.
+- **Breaking.** `Spinner` draws the Lucide loader through `Icon` and its sizes are `sm` and `md`;
+  `lg` is gone, so the spinner of `DataState` and of a large `IconButton` is now 20 px.
 
 ### Added
 
 - `Icon` draws a Lucide icon passed in `icon`; `brandIcons` carries the brand marks.
+- `Icon` takes `tone`, a colour role shared with `Text`, and `weight="strong"` for a small check mark.
 
 ### Removed
 
 - **Breaking.** `buttonClassName`, `ButtonTone` and the `w-button` and `w-dialog-trigger` classes.
+- **Breaking.** The `w-spinner` classes.
