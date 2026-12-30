@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Input, Textarea as TextareaControl } from '@/components/atoms/form/form';
-import { Select } from '@/components/atoms/select/select';
+import { Input } from '@/components/atoms/input';
+import { Textarea as TextareaControl } from '@/components/atoms/textarea';
+import { Select } from '@/components/atoms/select';
 import { Field } from '@/components/molecules/field/field';
 import { SearchField } from '@/components/molecules/search-field/search-field';
 import { Modes } from '@/components/story-kit';

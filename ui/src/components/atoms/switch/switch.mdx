@@ -1,0 +1,419 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Switch } from '@/components/atoms/switch';
+import * as SwitchStories from './switch.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
+import { ComponentTokens, PracticeExample, PropsTable, ThemePreview } from '@/foundations/blocks';
+
+<Meta of={SwitchStories} />
+
+# Switch
+
+## Overview
+
+**Status:** `beta`
+
+A switch turns a setting on or off, and it applies at once.
+
+Switch renders no other component of its own; a [Tooltip](?path=/docs/atoms-tooltip--docs) says why a disabled one cannot change.
+
+## When to use
+
+- **A setting that applies at once:** the notifications, a feature of the account.
+- **An answer that is sent with a form:** Use [Checkbox](?path=/docs/atoms-checkbox--docs) instead.
+- **Light and dark:** Use [ThemeToggle](?path=/docs/atoms-themetoggle--docs) instead.
+
+## Anatomy
+
+1. **Row:** a native `label`; all of it can be pressed.
+2. **Text:** the `children`: the setting.
+3. **Track:** a rounded shape driven by a native `input` with the `switch` role.
+4. **Thumb:** a dot that moves to the other side.
+5. **Tooltip:** a [Tooltip](?path=/docs/atoms-tooltip--docs) with `disabledReason`.
+
+<ThemePreview of={SwitchStories.Playground} layout="light" />
+
+## Variants
+
+Switch has one variant.
+
+### Default
+
+The text first and the track after it.
+
+**When to use:** every setting.
+
+**When not to use:** a choice between two named options; use [Radio](?path=/docs/atoms-radio--docs).
+
+<ThemePreview of={SwitchStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Fill', token: '--w-color-bg-input', utility: 'bg-(--w-color-bg-input)' },
+    { part: 'Border', token: '--w-color-border-strong', utility: 'border-border-strong' },
+    { part: 'Text', token: '--w-color-text-primary', utility: 'text-fg' },
+  ]}
+/>
+
+## Sizes
+
+### Default
+
+One size.
+
+**When to use:** every switch.
+
+**When not to use:** a dense table; use Checkbox.
+
+<ThemePreview of={SwitchStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Track width', token: '--w-size-switch-width', utility: 'w-(--w-size-switch-width)' },
+    {
+      part: 'Track height',
+      token: '--w-size-switch-height',
+      utility: 'h-(--w-size-switch-height)',
+    },
+    { part: 'Row height', token: '--w-size-form-target', utility: 'min-h-(--w-size-form-target)' },
+    { part: 'Gap', utility: 'gap-3', value: '12 px' },
+  ]}
+/>
+
+## States
+
+### Off
+
+The setting is off: a grey dot on the left.
+
+**When to use:** an option that is not part of the answer.
+
+**When not to use:** an option that cannot change; use Disabled.
+
+<ThemePreview of={SwitchStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Fill', token: '--w-color-bg-input', utility: 'bg-(--w-color-bg-input)' },
+    { part: 'Border', token: '--w-color-border-strong', utility: 'border-border-strong' },
+    { part: 'Text', token: '--w-color-text-primary', utility: 'text-fg' },
+  ]}
+/>
+
+### On
+
+Filled with the action colour, with a white dot on the right.
+
+**When to use:** an option that is part of the answer.
+
+**When not to use:** to recommend an option; say it in the text.
+
+<ThemePreview of={SwitchStories.Checked} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    {
+      part: 'Fill and border',
+      token: '--w-color-action-primary',
+      utility: 'peer-checked:bg-action',
+    },
+    { part: 'Mark', token: '--w-color-text-on-action', utility: 'text-on-action' },
+  ]}
+/>
+
+### Hover
+
+A pointer is over the row: the border turns blue.
+
+**When to use:** shown by the browser under a pointer.
+
+**When not to use:** a disabled row, which does not react.
+
+<ThemePreview of={SwitchStories.Hover} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Border', token: '--w-color-text-link', utility: 'group-hover/check:border-link' },
+  ]}
+/>
+
+### Hover, on
+
+A pointer is over the row: the fill darkens.
+
+**When to use:** shown by the browser under a pointer.
+
+**When not to use:** a disabled row, which does not react.
+
+<ThemePreview of={SwitchStories.CheckedHover} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    {
+      part: 'Fill and border',
+      token: '--w-color-action-primary-hover',
+      utility: 'group-hover/check:peer-checked:bg-action-hover',
+    },
+  ]}
+/>
+
+### Focus
+
+It has keyboard focus and shows the 2 px focus outline.
+
+**When to use:** shown by the browser when it is reached with the keyboard.
+
+**When not to use:** never removed or restyled.
+
+<ThemePreview of={SwitchStories.Focus} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Focus outline width', token: '--w-focus-ring-width' },
+    { part: 'Focus outline offset', token: '--w-focus-ring-offset' },
+    { part: 'Focus outline colour', token: '--w-color-focus-ring', utility: 'outline-focus' },
+  ]}
+/>
+
+### Disabled
+
+Faded, focusable and with the reason in a tooltip.
+
+**When to use:** a option the person knows and cannot change now.
+
+**When not to use:** a option that never applies; leave it out.
+
+<ThemePreview of={SwitchStories.Disabled} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Row opacity', token: '--w-opacity-disabled' },
+    { part: 'Tooltip', component: 'Atoms/Tooltip' },
+  ]}
+/>
+
+### Disabled, on
+
+The option is part of the answer and cannot be removed.
+
+**When to use:** something always included.
+
+**When not to use:** an option the person can change.
+
+<ThemePreview of={SwitchStories.CheckedDisabled} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Row opacity', token: '--w-opacity-disabled' },
+    { part: 'Tooltip', component: 'Atoms/Tooltip' },
+  ]}
+/>
+
+## Responsive
+
+### Phone
+
+The row is 48 px high below 768 px, for a finger, and its text wraps.
+
+**Applies:** container below 768 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={SwitchStories.LongText} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    {
+      part: 'Minimum height',
+      token: '--w-size-form-target',
+      utility: 'min-h-(--w-size-form-target)',
+      value: '48 px',
+    },
+  ]}
+/>
+
+### Tablet
+
+The row is 44 px high.
+
+**Applies:** container from 768 to 1023 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={SwitchStories.LongText} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    {
+      part: 'Minimum height',
+      token: '--w-size-form-target',
+      utility: 'min-h-(--w-size-form-target)',
+      value: '44 px',
+    },
+  ]}
+/>
+
+### Desktop
+
+Nothing changes.
+
+**Applies:** container from 1024 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={SwitchStories.LongText} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Row layout', utility: 'inline-flex', value: 'width of its text' }]}
+/>
+
+## Shared tokens
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Corners', token: '--w-radius-round', utility: 'rounded-(--w-radius-round)' },
+    { part: 'Thumb size', token: '--w-size-switch-thumb' },
+    { part: 'Transition duration', token: '--w-duration-base' },
+    { part: 'Type', token: '--w-font-body-sm-size' },
+    { part: 'Border width', token: '--w-border-width-thin', utility: 'border' },
+    { part: 'Transition easing', token: '--w-easing-standard' },
+  ]}
+/>
+
+## Props
+
+<PropsTable
+  of={SwitchStories}
+  requiredWhen={{
+    disabledReason: 'When disabled is true',
+  }}
+/>
+
+`className` goes to the row and every other attribute to the native `input`. It works controlled, with `checked` and `onChange`, or uncontrolled, with `defaultChecked`. A disabled one requires `disabledReason`, the text of its [Tooltip](?path=/docs/atoms-tooltip--docs); it sets `aria-disabled`, not the native attribute, so it keeps its focus and the form still sends a chosen one.
+
+## Accessibility
+
+- [1.1.1 Non-text Content](https://www.w3.org/TR/WCAG22/#non-text-content). Non-text content has a text alternative. The drawn mark is hidden; the native control says its state.
+- [1.4.1 Use of Color](https://www.w3.org/TR/WCAG22/#use-of-color). Color is not the only way to convey information. The mark says it is chosen, not only the colour.
+- [1.4.3 Contrast (Minimum)](https://www.w3.org/TR/WCAG22/#contrast-minimum). Text has a contrast ratio of at least 4.5:1. The text has it, in both themes.
+- [1.4.11 Non-text Contrast](https://www.w3.org/TR/WCAG22/#non-text-contrast). User interface components have 3:1 against their surroundings. The control has it, chosen or not.
+- [1.4.13 Content on Hover or Focus](https://www.w3.org/TR/WCAG22/#content-on-hover-or-focus). Content shown on hover or focus can be dismissed and hovered, and stays visible. The reason of a disabled one closes with Escape.
+- [2.1.1 Keyboard](https://www.w3.org/TR/WCAG22/#keyboard). Every function works from a keyboard. It is a native control.
+- [2.4.7 Focus Visible](https://www.w3.org/TR/WCAG22/#focus-visible). A focused control shows a visible indicator. A 2 px outline of `focus-ring`, offset 2 px.
+- [2.5.3 Label in Name](https://www.w3.org/TR/WCAG22/#label-in-name). The accessible name contains the visible text. Its visible text is its name.
+- [2.5.8 Target Size (Minimum)](https://www.w3.org/TR/WCAG22/#target-size-minimum). A target is at least 24 by 24 CSS pixels. The whole row is the target, at least 44 px high.
+- [4.1.2 Name, Role, Value](https://www.w3.org/TR/WCAG22/#name-role-value). Controls expose their name, role and state. It has its role, name and state.
+
+<table>
+  <thead>
+    <tr>
+      <th>Key</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <kbd>Tab</kbd>
+      </td>
+      <td>Moves focus to the switch.</td>
+    </tr>
+    <tr>
+      <td>
+        <kbd>Space</kbd>
+      </td>
+      <td>Turns the setting on or off.</td>
+    </tr>
+    <tr>
+      <td>
+        <kbd>Escape</kbd>
+      </td>
+      <td>Closes the tooltip.</td>
+    </tr>
+  </tbody>
+</table>
+
+## Content
+
+- **Text:** the setting, not the action (Email notifications).
+- **State:** the switch says on or off; the text does not change.
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Name the setting.
+        <PracticeExample>
+          <Switch>Email notifications</Switch>
+        </PracticeExample>
+      </td>
+      <td>
+        Name the action.
+        <PracticeExample>
+          <Switch>Turn on the emails</Switch>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Apply it at once.
+        <PracticeExample>
+          <code>{'<Switch onChange={save} />'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Ask to save it.
+        <PracticeExample>
+          <code>{'<Switch /> <Button>Save</Button>'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Keep the text.
+        <PracticeExample>
+          <Switch defaultChecked>Weekly report</Switch>
+        </PracticeExample>
+      </td>
+      <td>
+        Change it with the state.
+        <PracticeExample>
+          <Switch defaultChecked>On</Switch>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Put it back and say so when it fails.
+        <PracticeExample>
+          <code>{'<Toast tone="danger" title="Not saved" />'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Leave it on.
+        <PracticeExample>
+          <code>{'catch {}'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>

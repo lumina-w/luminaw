@@ -1,0 +1,397 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Textarea } from '@/components/atoms/textarea';
+import * as TextareaStories from './textarea.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
+import { ComponentTokens, PracticeExample, PropsTable, ThemePreview } from '@/foundations/blocks';
+
+<Meta of={TextareaStories} />
+
+# Textarea
+
+## Overview
+
+**Status:** `beta`
+
+A textarea takes a text of several lines and grows with it.
+
+A [Tooltip](?path=/docs/atoms-tooltip--docs) says why a disabled or read-only field cannot change. [Field](?path=/docs/molecules-field--docs) joins it with its label, its help and its error.
+
+## When to use
+
+- **A long answer:** a message, a note, a description.
+- **One line:** Use [Input](?path=/docs/atoms-input--docs) instead.
+- **A text with format:** Use [MarkdownEditor](?path=/docs/organisms-markdowneditor--docs) instead.
+
+## Anatomy
+
+1. **Field:** a native `textarea` with a border and a fill.
+2. **Handle:** the corner that changes its height by hand.
+3. **Tooltip:** a [Tooltip](?path=/docs/atoms-tooltip--docs) with the reason of a disabled or read-only field.
+
+<ThemePreview of={TextareaStories.Playground} layout="light" />
+
+## Variants
+
+Textarea has one variant.
+
+### Default
+
+A bordered field that grows with the text.
+
+**When to use:** every long answer.
+
+**When not to use:** a value of one line; use Input.
+
+<ThemePreview of={TextareaStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Fill', token: '--w-color-bg-input', utility: 'bg-(--w-color-bg-input)' },
+    { part: 'Border', token: '--w-color-border-strong', utility: 'border-border-strong' },
+    { part: 'Text', token: '--w-color-text-primary', utility: 'text-fg' },
+    { part: 'Example', token: '--w-color-text-secondary', utility: 'placeholder:text-fg-muted' },
+  ]}
+/>
+
+## Sizes
+
+### Default
+
+`rows` sets its first height; then it grows with the text.
+
+**When to use:** every textarea.
+
+**When not to use:** a fixed box that hides the text.
+
+<ThemePreview of={TextareaStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Minimum height', token: '--w-size-input', utility: 'min-h-(--w-size-input)' },
+    { part: 'Top and bottom padding', utility: 'py-2', value: '8 px' },
+    { part: 'Type', token: '--w-font-body-md-size' },
+  ]}
+/>
+
+## States
+
+### Empty
+
+It shows its example, if it has one.
+
+**When to use:** an answer nobody has written.
+
+**When not to use:** with the label inside.
+
+<ThemePreview of={TextareaStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Example', token: '--w-color-text-secondary', utility: 'placeholder:text-fg-muted' },
+  ]}
+/>
+
+### Filled
+
+It shows the whole text.
+
+**When to use:** an answer written or saved.
+
+**When not to use:** a text that cannot change; use Read-only.
+
+<ThemePreview of={TextareaStories.Filled} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Text', token: '--w-color-text-primary', utility: 'text-fg' }]}
+/>
+
+### Hover
+
+A pointer is over the field: its border darkens.
+
+**When to use:** shown by the browser under a pointer.
+
+**When not to use:** a disabled or read-only field.
+
+<ThemePreview of={TextareaStories.Hover} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Border', token: '--w-color-text-secondary', utility: 'hover:border-fg-muted' }]}
+/>
+
+### Focus
+
+The person is writing: a blue border and the focus outline.
+
+**When to use:** shown by the browser when it has the focus.
+
+**When not to use:** never removed or restyled.
+
+<ThemePreview of={TextareaStories.Focus} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Border', token: '--w-color-text-link', utility: 'focus:border-link' },
+    { part: 'Focus outline width', token: '--w-focus-ring-width' },
+    { part: 'Focus outline offset', token: '--w-focus-ring-offset' },
+    { part: 'Focus outline colour', token: '--w-color-focus-ring', utility: 'outline-focus' },
+  ]}
+/>
+
+### Error
+
+With `invalid`, a red border.
+
+**When to use:** an answer that cannot be accepted, with an [ErrorText](?path=/docs/atoms-errortext--docs).
+
+**When not to use:** while the person writes for the first time.
+
+<ThemePreview of={TextareaStories.Invalid} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Border', token: '--w-color-status-danger', utility: 'border-danger' }]}
+/>
+
+### Read-only
+
+With `readOnly`, a tinted fill; the text can be copied.
+
+**When to use:** a text the person can read and not change.
+
+**When not to use:** a text of the page; use [Text](?path=/docs/atoms-text--docs).
+
+<ThemePreview of={TextareaStories.ReadOnly} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Fill', token: '--w-color-bg-subtle', utility: 'bg-subtle' },
+    { part: 'Tooltip', component: 'Atoms/Tooltip' },
+  ]}
+/>
+
+### Disabled
+
+Faded, focusable and with the reason in a tooltip.
+
+**When to use:** a field the person knows and cannot change now.
+
+**When not to use:** a field that never applies; leave it out.
+
+<ThemePreview of={TextareaStories.Disabled} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Field opacity', token: '--w-opacity-disabled' },
+    { part: 'Fill', token: '--w-color-bg-subtle', utility: 'bg-subtle' },
+    { part: 'Tooltip', component: 'Atoms/Tooltip' },
+  ]}
+/>
+
+## Responsive
+
+### Phone
+
+It fills its container and is 52 px high below 768 px, for a finger.
+
+**Applies:** container below 768 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={TextareaStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    {
+      part: 'Minimum height',
+      token: '--w-size-input',
+      utility: 'min-h-(--w-size-input)',
+      value: '52 px',
+    },
+  ]}
+/>
+
+### Tablet
+
+It is 48 px high.
+
+**Applies:** container from 768 to 1023 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={TextareaStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    {
+      part: 'Minimum height',
+      token: '--w-size-input',
+      utility: 'min-h-(--w-size-input)',
+      value: '48 px',
+    },
+  ]}
+/>
+
+### Desktop
+
+Nothing changes.
+
+**Applies:** container from 1024 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={TextareaStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Field width', utility: 'w-full', value: 'width of its container' }]}
+/>
+
+## Shared tokens
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Corners', token: '--w-radius-control', utility: 'rounded-control' },
+    { part: 'Border width', token: '--w-border-width-thin', utility: 'border' },
+    { part: 'Side padding', utility: 'px-3.5', value: '14 px' },
+    { part: 'Transition duration', token: '--w-duration-base' },
+    { part: 'Transition easing', token: '--w-easing-standard' },
+  ]}
+/>
+
+## Props
+
+<PropsTable
+  of={TextareaStories}
+  requiredWhen={{
+    disabledReason: 'When disabled is true',
+  }}
+/>
+
+Every attribute of the native `textarea` passes through. A disabled field requires `disabledReason`, the text of its [Tooltip](?path=/docs/atoms-tooltip--docs); it sets `aria-disabled`, not the native attribute, so it keeps its focus and the form still sends its value.
+
+## Accessibility
+
+- [1.4.3 Contrast (Minimum)](https://www.w3.org/TR/WCAG22/#contrast-minimum). Text has a contrast ratio of at least 4.5:1. The text and the example have it, in both themes.
+- [1.4.11 Non-text Contrast](https://www.w3.org/TR/WCAG22/#non-text-contrast). User interface components have 3:1 against their surroundings. The border has it, with an error too.
+- [1.4.13 Content on Hover or Focus](https://www.w3.org/TR/WCAG22/#content-on-hover-or-focus). Content shown on hover or focus can be dismissed and hovered, and stays visible. The reason of a disabled field closes with Escape.
+- [2.1.1 Keyboard](https://www.w3.org/TR/WCAG22/#keyboard). Every function works from a keyboard. It is a native field.
+- [2.4.7 Focus Visible](https://www.w3.org/TR/WCAG22/#focus-visible). A focused control shows a visible indicator. A 2 px outline of `focus-ring`, offset 2 px.
+- [3.3.1 Error Identification](https://www.w3.org/TR/WCAG22/#error-identification). An error is identified and described in text. `invalid` marks it and its error describes it.
+- [4.1.2 Name, Role, Value](https://www.w3.org/TR/WCAG22/#name-role-value). Controls expose their name, role and state. It is a text field with its name, value and state.
+
+<table>
+  <thead>
+    <tr>
+      <th>Key</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <kbd>Tab</kbd>
+      </td>
+      <td>Moves focus to the field and out of it.</td>
+    </tr>
+    <tr>
+      <td>
+        <kbd>Enter</kbd>
+      </td>
+      <td>Adds a line.</td>
+    </tr>
+    <tr>
+      <td>
+        <kbd>Escape</kbd>
+      </td>
+      <td>Closes the tooltip.</td>
+    </tr>
+  </tbody>
+</table>
+
+## Content
+
+- **Example:** `placeholder` suggests what to write, never the name of the field.
+- **Limit:** a limit of characters goes in the help, before the person writes.
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Give it a label.
+        <PracticeExample>
+          <code>{'<Field label="Message">…</Field>'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Name it with the example.
+        <PracticeExample>
+          <Textarea aria-label="Message" placeholder="Message" />
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Let it grow.
+        <PracticeExample>
+          <Textarea
+            aria-label="Note"
+            defaultValue="A long note stays visible while it is written."
+          />
+        </PracticeExample>
+      </td>
+      <td>
+        Fix its height.
+        <PracticeExample>
+          <code>{'<Textarea className="h-12" />'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Use it for sentences.
+        <PracticeExample>
+          <Textarea aria-label="Description" placeholder="What does the product do?" />
+        </PracticeExample>
+      </td>
+      <td>
+        Use it for a name.
+        <PracticeExample>
+          <Textarea aria-label="Full name" />
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Say why it is disabled.
+        <PracticeExample>
+          <code>{'disabledReason="Set by your account"'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Leave it with no reason.
+        <PracticeExample>
+          <code>{'disabledReason=""'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>

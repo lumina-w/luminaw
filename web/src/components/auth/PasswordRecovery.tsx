@@ -5,7 +5,6 @@ import {
   Dialog,
   Field,
   Input,
-  PasswordInput,
   Select,
   Stepper,
   Text,
@@ -353,8 +352,9 @@ export function PasswordResetForm({ onBack }: { onBack: () => void }) {
           <div className="grid gap-(--w-space-4) sm:grid-cols-2">
             <Field label={r.newPassword} placeholder={p.password} required>
               {(control) => (
-                <PasswordInput
+                <Input
                   {...control}
+                  type="password"
                   {...waiting}
                   name="new_password"
                   autoComplete="new-password"
@@ -366,8 +366,9 @@ export function PasswordResetForm({ onBack }: { onBack: () => void }) {
             </Field>
             <Field label={r.confirmPassword} placeholder={p.password} required>
               {(control) => (
-                <PasswordInput
+                <Input
                   {...control}
+                  type="password"
                   {...waiting}
                   name="confirm_password"
                   autoComplete="new-password"

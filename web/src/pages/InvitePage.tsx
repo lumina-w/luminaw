@@ -1,7 +1,7 @@
 import { ArrowRight } from 'lucide-react';
 import { useEffect, useState, type FormEvent } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import { Button, Field, Input, Notice, PasswordInput, Text } from '@luminaw/ui';
+import { Button, Field, Input, Notice, Text } from '@luminaw/ui';
 import { Actions } from '@/components/auth/PasswordRecovery';
 import { AuthLayout } from '@/components/layout/AuthLayout';
 import { LoadingPage } from '@/components/layout/LoadingPage';
@@ -122,8 +122,9 @@ export function InvitePage() {
           required
         >
           {(control) => (
-            <PasswordInput
+            <Input
               {...control}
+              type="password"
               name="password"
               revealLabel={t.auth.showPassword}
               autoComplete="new-password"

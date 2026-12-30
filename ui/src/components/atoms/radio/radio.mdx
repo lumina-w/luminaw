@@ -1,0 +1,444 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Radio } from '@/components/atoms/radio';
+import * as RadioStories from './radio.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
+import { ComponentTokens, PracticeExample, PropsTable, ThemePreview } from '@/foundations/blocks';
+
+<Meta of={RadioStories} />
+
+# Radio
+
+## Overview
+
+**Status:** `beta`
+
+A radio is one option of a list where only one fits.
+
+Radio renders no other component of its own; a [Tooltip](?path=/docs/atoms-tooltip--docs) says why a disabled option cannot be chosen.
+
+## When to use
+
+- **One option of two to six:** all of them visible.
+- **More than six options:** Use [Select](?path=/docs/atoms-select--docs) instead.
+- **Several options at once:** Use [Checkbox](?path=/docs/atoms-checkbox--docs) instead.
+
+## Anatomy
+
+1. **Row:** a native `label`; all of it can be pressed.
+2. **Circle:** an 18 px circle driven by a native `input`.
+3. **Dot:** an 8 px dot, shown while it is chosen.
+4. **Text:** the `children`.
+5. **Tooltip:** a [Tooltip](?path=/docs/atoms-tooltip--docs) with `disabledReason`.
+
+<ThemePreview of={RadioStories.Playground} layout="light" />
+
+## Variants
+
+The options of one question share a `name`.
+
+### One option
+
+A circle with its text at the end.
+
+**When to use:** as part of a group.
+
+**When not to use:** alone; use Checkbox.
+
+<ThemePreview of={RadioStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Fill', token: '--w-color-bg-input', utility: 'bg-(--w-color-bg-input)' },
+    { part: 'Border', token: '--w-color-border-strong', utility: 'border-border-strong' },
+    { part: 'Text', token: '--w-color-text-primary', utility: 'text-fg' },
+  ]}
+/>
+
+### Group
+
+Several options in a `fieldset` with a `legend`.
+
+**When to use:** every question.
+
+**When not to use:** options with no question.
+
+<ThemePreview of={RadioStories.Group} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Group layout', utility: 'grid', value: 'one under another' }]}
+/>
+
+## Sizes
+
+### Default
+
+One size.
+
+**When to use:** every radio.
+
+**When not to use:** an option that needs a card; use [ChoiceChip](?path=/docs/atoms-choicechip--docs).
+
+<ThemePreview of={RadioStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Circle size', token: '--w-size-checkbox', utility: 'size-(--w-size-checkbox)' },
+    { part: 'Dot size', token: '--w-size-radio-dot', utility: 'size-(--w-size-radio-dot)' },
+    { part: 'Row height', token: '--w-size-form-target', utility: 'min-h-(--w-size-form-target)' },
+    { part: 'Gap', utility: 'gap-2.5', value: '10 px' },
+  ]}
+/>
+
+## States
+
+### Not chosen
+
+The circle is empty.
+
+**When to use:** an option that is not part of the answer.
+
+**When not to use:** an option that cannot change; use Disabled.
+
+<ThemePreview of={RadioStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Fill', token: '--w-color-bg-input', utility: 'bg-(--w-color-bg-input)' },
+    { part: 'Border', token: '--w-color-border-strong', utility: 'border-border-strong' },
+    { part: 'Text', token: '--w-color-text-primary', utility: 'text-fg' },
+  ]}
+/>
+
+### Chosen
+
+Filled with the action colour, with a dot.
+
+**When to use:** an option that is part of the answer.
+
+**When not to use:** to recommend an option; say it in the text.
+
+<ThemePreview of={RadioStories.Checked} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    {
+      part: 'Fill and border',
+      token: '--w-color-action-primary',
+      utility: 'peer-checked:bg-action',
+    },
+    { part: 'Mark', token: '--w-color-text-on-action', utility: 'text-on-action' },
+  ]}
+/>
+
+### Hover
+
+A pointer is over the row: the border turns blue.
+
+**When to use:** shown by the browser under a pointer.
+
+**When not to use:** a disabled row, which does not react.
+
+<ThemePreview of={RadioStories.Hover} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Border', token: '--w-color-text-link', utility: 'group-hover/check:border-link' },
+  ]}
+/>
+
+### Hover, chosen
+
+A pointer is over the row: the fill darkens.
+
+**When to use:** shown by the browser under a pointer.
+
+**When not to use:** a disabled row, which does not react.
+
+<ThemePreview of={RadioStories.CheckedHover} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    {
+      part: 'Fill and border',
+      token: '--w-color-action-primary-hover',
+      utility: 'group-hover/check:peer-checked:bg-action-hover',
+    },
+  ]}
+/>
+
+### Focus
+
+It has keyboard focus and shows the 2 px focus outline.
+
+**When to use:** shown by the browser when it is reached with the keyboard.
+
+**When not to use:** never removed or restyled.
+
+<ThemePreview of={RadioStories.Focus} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Focus outline width', token: '--w-focus-ring-width' },
+    { part: 'Focus outline offset', token: '--w-focus-ring-offset' },
+    { part: 'Focus outline colour', token: '--w-color-focus-ring', utility: 'outline-focus' },
+  ]}
+/>
+
+### Disabled
+
+Faded, focusable and with the reason in a tooltip.
+
+**When to use:** a option the person knows and cannot change now.
+
+**When not to use:** a option that never applies; leave it out.
+
+<ThemePreview of={RadioStories.Disabled} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Row opacity', token: '--w-opacity-disabled' },
+    { part: 'Tooltip', component: 'Atoms/Tooltip' },
+  ]}
+/>
+
+### Disabled, chosen
+
+The option is part of the answer and cannot be removed.
+
+**When to use:** something always included.
+
+**When not to use:** an option the person can change.
+
+<ThemePreview of={RadioStories.CheckedDisabled} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Row opacity', token: '--w-opacity-disabled' },
+    { part: 'Tooltip', component: 'Atoms/Tooltip' },
+  ]}
+/>
+
+## Responsive
+
+### Phone
+
+The row is 48 px high below 768 px, for a finger, and its text wraps.
+
+**Applies:** container below 768 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={RadioStories.LongText} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    {
+      part: 'Minimum height',
+      token: '--w-size-form-target',
+      utility: 'min-h-(--w-size-form-target)',
+      value: '48 px',
+    },
+  ]}
+/>
+
+### Tablet
+
+The row is 44 px high.
+
+**Applies:** container from 768 to 1023 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={RadioStories.LongText} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    {
+      part: 'Minimum height',
+      token: '--w-size-form-target',
+      utility: 'min-h-(--w-size-form-target)',
+      value: '44 px',
+    },
+  ]}
+/>
+
+### Desktop
+
+Nothing changes.
+
+**Applies:** container from 1024 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={RadioStories.LongText} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Row layout', utility: 'inline-flex', value: 'width of its text' }]}
+/>
+
+## Shared tokens
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Corners', token: '--w-radius-round', utility: 'rounded-(--w-radius-round)' },
+    { part: 'Transition duration', token: '--w-duration-fast' },
+    { part: 'Type', token: '--w-font-body-sm-size' },
+    { part: 'Border width', token: '--w-border-width-thin', utility: 'border' },
+    { part: 'Transition easing', token: '--w-easing-standard' },
+  ]}
+/>
+
+## Props
+
+<PropsTable
+  of={RadioStories}
+  requiredWhen={{
+    disabledReason: 'When disabled is true',
+  }}
+/>
+
+`className` goes to the row and every other attribute to the native `input`. It works controlled, with `checked` and `onChange`, or uncontrolled, with `defaultChecked`. A disabled one requires `disabledReason`, the text of its [Tooltip](?path=/docs/atoms-tooltip--docs); it sets `aria-disabled`, not the native attribute, so it keeps its focus and the form still sends a chosen one. An error belongs to the question, so it goes in the group and not in one option.
+
+## Accessibility
+
+- [1.1.1 Non-text Content](https://www.w3.org/TR/WCAG22/#non-text-content). Non-text content has a text alternative. The drawn mark is hidden; the native control says its state.
+- [1.3.1 Info and Relationships](https://www.w3.org/TR/WCAG22/#info-and-relationships). Structure shown visually is also in the markup. The options are in a `fieldset` named by its `legend`.
+- [1.4.1 Use of Color](https://www.w3.org/TR/WCAG22/#use-of-color). Color is not the only way to convey information. The mark says it is chosen, not only the colour.
+- [1.4.3 Contrast (Minimum)](https://www.w3.org/TR/WCAG22/#contrast-minimum). Text has a contrast ratio of at least 4.5:1. The text has it, in both themes.
+- [1.4.11 Non-text Contrast](https://www.w3.org/TR/WCAG22/#non-text-contrast). User interface components have 3:1 against their surroundings. The control has it, chosen or not.
+- [1.4.13 Content on Hover or Focus](https://www.w3.org/TR/WCAG22/#content-on-hover-or-focus). Content shown on hover or focus can be dismissed and hovered, and stays visible. The reason of a disabled one closes with Escape.
+- [2.1.1 Keyboard](https://www.w3.org/TR/WCAG22/#keyboard). Every function works from a keyboard. It is a native control.
+- [2.4.7 Focus Visible](https://www.w3.org/TR/WCAG22/#focus-visible). A focused control shows a visible indicator. A 2 px outline of `focus-ring`, offset 2 px.
+- [2.5.3 Label in Name](https://www.w3.org/TR/WCAG22/#label-in-name). The accessible name contains the visible text. Its visible text is its name.
+- [2.5.8 Target Size (Minimum)](https://www.w3.org/TR/WCAG22/#target-size-minimum). A target is at least 24 by 24 CSS pixels. The whole row is the target, at least 44 px high.
+- [4.1.2 Name, Role, Value](https://www.w3.org/TR/WCAG22/#name-role-value). Controls expose their name, role and state. It has its role, name and state.
+
+<table>
+  <thead>
+    <tr>
+      <th>Key</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <kbd>Tab</kbd>
+      </td>
+      <td>Moves focus to the group.</td>
+    </tr>
+    <tr>
+      <td>
+        <kbd>Arrows</kbd>
+      </td>
+      <td>Move the choice between the options.</td>
+    </tr>
+    <tr>
+      <td>
+        <kbd>Space</kbd>
+      </td>
+      <td>Chooses the option with focus.</td>
+    </tr>
+    <tr>
+      <td>
+        <kbd>Escape</kbd>
+      </td>
+      <td>Closes the tooltip.</td>
+    </tr>
+  </tbody>
+</table>
+
+## Content
+
+- **Question:** the `legend` asks or names the choice.
+- **Text:** short and parallel options, the most common first.
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Put the options in a group.
+        <PracticeExample>
+          <code>{'<fieldset><legend>Billing</legend>…</fieldset>'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Leave them loose.
+        <PracticeExample>
+          <code>{'<Radio /> <Radio />'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Choose the common option first.
+        <PracticeExample>
+          <Radio defaultChecked>Every month</Radio>
+        </PracticeExample>
+      </td>
+      <td>
+        Hide that a choice is needed.
+        <PracticeExample>
+          <Radio>Every month</Radio>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Use it when one fits.
+        <PracticeExample>
+          <span className="grid">
+            <Radio>Yes</Radio>
+            <Radio>No</Radio>
+          </span>
+        </PracticeExample>
+      </td>
+      <td>
+        Use it when several fit.
+        <PracticeExample>
+          <span className="grid">
+            <Radio>Email</Radio>
+            <Radio>Phone</Radio>
+          </span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Say why it is disabled.
+        <PracticeExample>
+          <Radio disabled disabledReason="Not offered yet">
+            Every year
+          </Radio>
+        </PracticeExample>
+      </td>
+      <td>
+        Leave it with no reason.
+        <PracticeExample>
+          <code>{'disabledReason=""'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>

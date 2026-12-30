@@ -2,7 +2,7 @@
 
 import { useState, type FormEvent, type KeyboardEvent } from 'react';
 import { IconButton } from '@/components/atoms/icon-button';
-import { Textarea } from '@/components/atoms/form/form';
+import { Textarea } from '@/components/atoms/textarea';
 import { cn } from '@/lib/cn';
 
 export interface ComposerProps {
@@ -56,6 +56,7 @@ export function Composer({
     <form className={cn('w-composer', className)} onSubmit={send}>
       <Textarea
         aria-label={label}
+        className="min-w-0"
         rows={1}
         value={text}
         placeholder={placeholder}

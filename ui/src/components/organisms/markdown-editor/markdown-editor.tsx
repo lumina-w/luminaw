@@ -2,7 +2,7 @@
 
 import { useRef, useState, type ReactNode } from 'react';
 import { IconButton } from '@/components/atoms/icon-button';
-import { Textarea } from '@/components/atoms/form/form';
+import { Textarea } from '@/components/atoms/textarea';
 import { Tabs } from '@/components/molecules/tabs/tabs';
 import type { IconName } from '@/icons/icon-data';
 import { cn } from '@/lib/cn';
@@ -173,7 +173,7 @@ export function MarkdownEditor({
                   placeholder={placeholder}
                   rows={rows}
                   value={value}
-                  className="w-markdown-editor__field"
+                  className="rounded-t-none border-0 font-mono text-(length:--w-font-code-size) leading-(--w-font-code-line-height)"
                   onChange={(event) => onValueChange(event.target.value)}
                 />
               </div>

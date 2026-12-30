@@ -104,9 +104,6 @@ describe('disabled controls with a reason', () => {
     expect(screen.getByRole('slider', { name: 'Volume' })).toHaveAccessibleDescription(
       'Muted by the system',
     );
-    expect(
-      screen.getByRole('textbox', { name: 'Company' }).closest('.w-disabled-trigger'),
-    ).toHaveClass('w-disabled-trigger--block');
   });
 
   it('describes the input inside labelled controls', () => {

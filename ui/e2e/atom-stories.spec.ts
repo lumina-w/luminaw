@@ -10,17 +10,14 @@ test('spinner respects reduced motion', async ({ page }) => {
     .toBe('none');
 });
 
-test('native disabled fields show their reason on focus', async ({ page }) => {
+test('disabled fields keep their focus and show their reason', async ({ page }) => {
   await page.goto('/iframe.html?id=atoms-input--disabled&viewMode=story');
-  const field = page.getByRole('textbox', { name: 'Name' }).first();
-  await expect(field).toBeDisabled();
-  const descriptionId = await field.getAttribute('aria-describedby');
-  expect(descriptionId).toBeTruthy();
-  await field.locator('..').focus();
-  // The field is described by the hidden reason; the bubble is the visible copy.
+  const field = page.getByRole('textbox', { name: 'Email' });
+  await expect(field).toHaveAttribute('aria-disabled', 'true');
   await expect(field).toHaveAccessibleDescription(/Set by your account/);
+  await field.focus();
   await expect(
-    page.locator('[data-tooltip-content]', { hasText: 'Set by your account' }).first(),
+    page.locator('[data-tooltip-content][data-side]', { hasText: 'Set by your account' }),
   ).toBeVisible();
 });
 

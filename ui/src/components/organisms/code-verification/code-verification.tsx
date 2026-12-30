@@ -3,7 +3,7 @@
 import { RefreshCw, ShieldCheck } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
 import { Button } from '@/components/atoms/button';
-import { Input } from '@/components/atoms/form/form';
+import { Input } from '@/components/atoms/input';
 import { Field } from '@/components/molecules/field/field';
 import { clock, codeDigits, isCode } from '@/lib/auth';
 import { useSecondsUntil } from '@/lib/use-seconds-until';

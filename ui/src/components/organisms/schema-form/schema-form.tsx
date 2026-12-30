@@ -1,8 +1,10 @@
 'use client';
 
 import type { FormEvent, ReactNode } from 'react';
-import { Checkbox, Input, Textarea } from '@/components/atoms/form/form';
-import { Select, type SelectOption } from '@/components/atoms/select/select';
+import { Checkbox } from '@/components/atoms/checkbox';
+import { Input } from '@/components/atoms/input';
+import { Textarea } from '@/components/atoms/textarea';
+import { Select, type SelectOption } from '@/components/atoms/select';
 import { DateInput, type DateInputLabels } from '@/components/molecules/date-input/date-input';
 import { Field } from '@/components/molecules/field/field';
 import { MoneyInput } from '@/components/molecules/money/money-input';

@@ -1,6 +1,8 @@
 /* eslint-disable jsx-a11y/no-noninteractive-tabindex -- The focusable wrapper of a disabled native control. */
+import { useId } from 'react';
 import { Tooltip, type TooltipProps } from '@/components/atoms/tooltip/tooltip';
 import { cn } from '@/lib/cn';
+import { describedBy } from '@/lib/disabled';
 
 export interface DisabledReasonProps {
   /** Description id, set only while the control is disabled with a reason. */
@@ -41,4 +43,15 @@ export function DisabledReason({ id, reason, block, persistent, children }: Disa
       )}
     </Tooltip>
   );
+}
+
+/** Tooltip id for a control disabled with a reason, merged into its `aria-describedby`. */
+export function useDisabledHint(
+  disabled: boolean | undefined,
+  reason: string | undefined,
+  own: string | undefined,
+) {
+  const id = useId();
+  const hint = disabled && reason ? id : undefined;
+  return { hint, describedBy: describedBy(own, hint) };
 }

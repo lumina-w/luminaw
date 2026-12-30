@@ -3,7 +3,8 @@
 import { UserPlus } from 'lucide-react';
 import { useState, type FormEvent, type ReactNode } from 'react';
 import { Button } from '@/components/atoms/button';
-import { Checkbox, Input, PasswordInput } from '@/components/atoms/form/form';
+import { Checkbox } from '@/components/atoms/checkbox';
+import { Input } from '@/components/atoms/input';
 import { Field } from '@/components/molecules/field/field';
 import { isEmail } from '@/lib/auth';
 import {
@@ -148,8 +149,9 @@ export function SignUpForm({
           required
         >
           {(control) => (
-            <PasswordInput
+            <Input
               {...control}
+              type="password"
               name="new-password"
               autoComplete="new-password"
               revealLabel={labels.revealPassword}
@@ -165,8 +167,9 @@ export function SignUpForm({
           required
         >
           {(control) => (
-            <PasswordInput
+            <Input
               {...control}
+              type="password"
               name="confirm-password"
               autoComplete="new-password"
               revealLabel={labels.revealPassword}

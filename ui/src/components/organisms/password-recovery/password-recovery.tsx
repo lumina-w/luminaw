@@ -3,8 +3,8 @@
 import { Check, Send, ShieldCheck, User } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
 import { Button } from '@/components/atoms/button';
-import { Input, PasswordInput } from '@/components/atoms/form/form';
-import { Select } from '@/components/atoms/select/select';
+import { Input } from '@/components/atoms/input';
+import { Select } from '@/components/atoms/select';
 import { Field } from '@/components/molecules/field/field';
 import { Stepper } from '@/components/molecules/stepper/stepper';
 import { clock, codeDigits, isCode, isEmail } from '@/lib/auth';
@@ -295,8 +295,9 @@ export function PasswordRecovery({
               required
             >
               {(control) => (
-                <PasswordInput
+                <Input
                   {...control}
+                  type="password"
                   name="new-password"
                   autoComplete="new-password"
                   revealLabel={labels.revealPassword}
@@ -312,8 +313,9 @@ export function PasswordRecovery({
               required
             >
               {(control) => (
-                <PasswordInput
+                <Input
                   {...control}
+                  type="password"
                   name="confirm-password"
                   autoComplete="new-password"
                   revealLabel={labels.revealPassword}

@@ -5,63 +5,11 @@ import {
   Breadcrumbs,
   IconButton,
   PageLoader,
-  Slider,
-  Switch,
   Tabs,
   Tooltip,
   internalNavigation,
   pageLoaderTiming,
 } from '@/.';
-
-describe('Switch', () => {
-  it('is a switch named by its setting', async () => {
-    const onChange = vi.fn();
-    render(<Switch onChange={onChange}>Email notifications</Switch>);
-    const control = screen.getByRole('switch', { name: 'Email notifications' });
-    expect(control).not.toBeChecked();
-    await userEvent.click(control);
-    expect(control).toBeChecked();
-    expect(onChange).toHaveBeenCalledOnce();
-  });
-});
-
-describe('Slider', () => {
-  it('tracks its own value, fill and formatted text', () => {
-    const onValueChange = vi.fn();
-    const onChange = vi.fn();
-    render(
-      <Slider
-        aria-label="Budget"
-        defaultValue={20}
-        formatValue={(value) => `${value} pages`}
-        onChange={onChange}
-        onValueChange={onValueChange}
-        valued
-      />,
-    );
-    const slider = screen.getByRole('slider', { name: 'Budget' });
-    expect(slider).toHaveAttribute('aria-valuetext', '20 pages');
-    expect(slider.style.getPropertyValue('--_fill')).toBe('20%');
-    fireEvent.change(slider, { target: { value: '50' } });
-    expect(onValueChange).toHaveBeenCalledWith(50);
-    expect(onChange).toHaveBeenCalledOnce();
-    expect(screen.getByText('50 pages')).toBeInTheDocument();
-  });
-
-  it('shows the raw value, starts at min and survives an empty range', () => {
-    const { container } = render(
-      <>
-        <Slider aria-label="Plain" max={10} min={2} valued />
-        <Slider aria-label="Flat" max={5} min={5} value={5} />
-      </>,
-    );
-    expect(screen.getByRole('slider', { name: 'Plain' })).toHaveValue('2');
-    expect(container.querySelector('.w-slider__value')).toHaveTextContent('2');
-    expect(screen.getByRole('slider', { name: 'Flat' }).style.getPropertyValue('--_fill')).toBe(
-      '0%',
-    );
-  });
-});
 
 describe('Tooltip', () => {
   it('describes its trigger, opens on focus and closes with Escape', async () => {

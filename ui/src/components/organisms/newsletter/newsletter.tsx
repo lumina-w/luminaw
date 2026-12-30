@@ -3,7 +3,7 @@
 import { Mail } from 'lucide-react';
 import { useState, type FormEvent, type ReactNode } from 'react';
 import { Button } from '@/components/atoms/button';
-import { Input } from '@/components/atoms/form/form';
+import { Input } from '@/components/atoms/input';
 import { Heading, Text } from '@/components/atoms/text/text';
 import { Field } from '@/components/molecules/field/field';
 import { Notice } from '@/components/molecules/notice/notice';

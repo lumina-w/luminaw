@@ -1,7 +1,7 @@
 'use client';
 
 import type { ReactNode } from 'react';
-import { Checkbox } from '@/components/atoms/form/form';
+import { Checkbox } from '@/components/atoms/checkbox';
 import { Icon } from '@/components/atoms/icon/icon';
 import { VisuallyHidden } from '@/components/atoms/visually-hidden/visually-hidden';
 import { cn } from '@/lib/cn';

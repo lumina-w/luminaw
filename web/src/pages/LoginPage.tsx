@@ -1,7 +1,7 @@
 import { ArrowRight } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Button, Field, Input, PasswordInput, Text } from '@luminaw/ui';
+import { Button, Field, Input, Text } from '@luminaw/ui';
 import { Actions, PasswordResetForm } from '@/components/auth/PasswordRecovery';
 import { AuthLayout } from '@/components/layout/AuthLayout';
 import { LoadingPage } from '@/components/layout/LoadingPage';
@@ -86,8 +86,9 @@ export function LoginPage() {
         </Field>
         <Field label={t.auth.password} placeholder={t.auth.passwordPlaceholder} required>
           {(control) => (
-            <PasswordInput
+            <Input
               {...control}
+              type="password"
               name="password"
               autoComplete="current-password"
               revealLabel={t.auth.showPassword}

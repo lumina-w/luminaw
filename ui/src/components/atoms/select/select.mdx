@@ -1,0 +1,422 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Select } from '@/components/atoms/select';
+import * as SelectStories from './select.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
+import { ComponentTokens, PracticeExample, PropsTable, ThemePreview } from '@/foundations/blocks';
+
+<Meta of={SelectStories} />
+
+# Select
+
+## Overview
+
+**Status:** `beta`
+
+A select picks one option of a list that opens under the field.
+
+It renders an [Icon](?path=/docs/atoms-icon--docs) for the arrow and for the check mark of the chosen option, and a [Tooltip](?path=/docs/atoms-tooltip--docs) says why a disabled field cannot change. [Field](?path=/docs/molecules-field--docs) joins it with its label, its help and its error.
+
+## When to use
+
+- **One option of seven or more:** a country, a client, a state.
+- **Two to six options:** Use [Radio](?path=/docs/atoms-radio--docs) instead.
+- **Actions:** Use [DropdownMenu](?path=/docs/molecules-dropdownmenu--docs) instead.
+
+## Anatomy
+
+1. **Field:** a button with the chosen option or its example.
+2. **Arrow:** an [Icon](?path=/docs/atoms-icon--docs) that turns while the list is open.
+3. **List:** the options, over the page.
+4. **Option:** its label, the reason when it is disabled and an [Icon](?path=/docs/atoms-icon--docs) when it is chosen.
+5. **Tooltip:** a [Tooltip](?path=/docs/atoms-tooltip--docs) with `disabledReason` on a disabled field.
+
+<ThemePreview of={SelectStories.Playground} layout="light" />
+
+## Variants
+
+Select has one variant.
+
+### Default
+
+A bordered field that opens a list.
+
+**When to use:** every choice from a long list.
+
+**When not to use:** several options at once; use [Checkbox](?path=/docs/atoms-checkbox--docs).
+
+<ThemePreview of={SelectStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Fill', token: '--w-color-bg-input', utility: 'bg-(--w-color-bg-input)' },
+    { part: 'Border', token: '--w-color-border-strong', utility: 'border-border-strong' },
+    { part: 'Text', token: '--w-color-text-primary', utility: 'text-fg' },
+    {
+      part: 'Example',
+      token: '--w-color-text-secondary',
+      utility: 'data-placeholder:text-fg-muted',
+    },
+    { part: 'Arrow', token: '--w-color-text-secondary', utility: 'text-fg-muted' },
+  ]}
+/>
+
+## Sizes
+
+### Default
+
+One size that follows the viewport.
+
+**When to use:** every select.
+
+**When not to use:** a dense bar.
+
+<ThemePreview of={SelectStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Minimum height', token: '--w-size-input', utility: 'min-h-(--w-size-input)' },
+    {
+      part: 'Minimum width',
+      token: '--w-size-input-min-width',
+      utility: 'min-w-(--w-size-input-min-width)',
+    },
+    { part: 'Type', token: '--w-font-body-md-size' },
+    { part: 'Arrow size', component: 'Atoms/Icon', token: '--w-size-icon-sm' },
+  ]}
+/>
+
+## States
+
+### Empty
+
+It shows its example.
+
+**When to use:** a choice nobody has made.
+
+**When not to use:** a choice with a clear default; choose it.
+
+<ThemePreview of={SelectStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    {
+      part: 'Example',
+      token: '--w-color-text-secondary',
+      utility: 'data-placeholder:text-fg-muted',
+    },
+  ]}
+/>
+
+### Chosen
+
+It shows the label of the option.
+
+**When to use:** a choice made or saved.
+
+**When not to use:** a choice that cannot change; use Disabled.
+
+<ThemePreview of={SelectStories.Selected} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Text', token: '--w-color-text-primary', utility: 'text-fg' }]}
+/>
+
+### Hover
+
+A pointer is over the field: its border darkens.
+
+**When to use:** shown by the browser under a pointer.
+
+**When not to use:** a disabled field, which does not react.
+
+<ThemePreview of={SelectStories.Hover} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Border', token: '--w-color-text-secondary', utility: 'hover:border-fg-muted' }]}
+/>
+
+### Focus
+
+It has the focus or its list is open: a blue border, and the outline with the keyboard.
+
+**When to use:** shown by the browser when it has the focus.
+
+**When not to use:** never removed or restyled.
+
+<ThemePreview of={SelectStories.Focus} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Border', token: '--w-color-text-link', utility: 'focus:border-link' },
+    { part: 'Focus outline width', token: '--w-focus-ring-width' },
+    { part: 'Focus outline offset', token: '--w-focus-ring-offset' },
+    { part: 'Focus outline colour', token: '--w-color-focus-ring', utility: 'outline-focus' },
+  ]}
+/>
+
+### Error
+
+With `invalid`, a red border.
+
+**When to use:** a required choice that is missing, with an [ErrorText](?path=/docs/atoms-errortext--docs).
+
+**When not to use:** before the person sends the form.
+
+<ThemePreview of={SelectStories.Invalid} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Border', token: '--w-color-status-danger', utility: 'border-danger' }]}
+/>
+
+### Disabled
+
+Faded, focusable and with the reason in a tooltip.
+
+**When to use:** a choice the person knows and cannot change now.
+
+**When not to use:** a choice that never applies; leave it out.
+
+<ThemePreview of={SelectStories.Disabled} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Field opacity', token: '--w-opacity-disabled' },
+    { part: 'Fill', token: '--w-color-bg-subtle', utility: 'bg-subtle' },
+    { part: 'Tooltip', component: 'Atoms/Tooltip' },
+  ]}
+/>
+
+## Responsive
+
+### Phone
+
+It fills its container and is 52 px high below 768 px, for a finger.
+
+**Applies:** container below 768 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={SelectStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    {
+      part: 'Minimum height',
+      token: '--w-size-input',
+      utility: 'min-h-(--w-size-input)',
+      value: '52 px',
+    },
+  ]}
+/>
+
+### Tablet
+
+It is 48 px high.
+
+**Applies:** container from 768 to 1023 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={SelectStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    {
+      part: 'Minimum height',
+      token: '--w-size-input',
+      utility: 'min-h-(--w-size-input)',
+      value: '48 px',
+    },
+  ]}
+/>
+
+### Desktop
+
+Nothing changes.
+
+**Applies:** container from 1024 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={SelectStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Field width', utility: 'w-full', value: 'width of its container' }]}
+/>
+
+## Shared tokens
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Corners', token: '--w-radius-control', utility: 'rounded-control' },
+    { part: 'Border width', token: '--w-border-width-thin', utility: 'border' },
+    { part: 'Side padding', utility: 'px-3.5', value: '14 px' },
+    { part: 'Transition duration', token: '--w-duration-base' },
+    { part: 'Transition easing', token: '--w-easing-standard' },
+    { part: 'List fill', token: '--w-color-bg-surface', utility: 'bg-surface' },
+    { part: 'List border', token: '--w-color-border-strong', utility: 'border-border-strong' },
+    { part: 'List shadow', token: '--w-shadow-overlay', utility: 'shadow-overlay' },
+    { part: 'List layer', token: '--w-z-index-overlay', utility: 'z-(--w-z-index-overlay)' },
+    { part: 'List height', utility: 'max-h-[min(320px,…)]', value: '320 px or less' },
+    {
+      part: 'Highlighted option',
+      token: '--w-color-bg-subtle',
+      utility: 'data-highlighted:bg-subtle',
+    },
+    {
+      part: 'Chosen option',
+      token: '--w-color-text-link',
+      utility: 'data-[state=checked]:text-link',
+    },
+  ]}
+/>
+
+## Props
+
+<PropsTable
+  of={SelectStories}
+  requiredWhen={{
+    disabledReason: 'When disabled is true',
+  }}
+/>
+
+`emptyText` is required: it shows when no option can be chosen. An option may be `disabled` with its own `disabledReason`, shown under its label. A disabled field requires `disabledReason`, the text of its [Tooltip](?path=/docs/atoms-tooltip--docs); it keeps its focus and the form does not send its value.
+
+## Accessibility
+
+- [1.4.3 Contrast (Minimum)](https://www.w3.org/TR/WCAG22/#contrast-minimum). Text has a contrast ratio of at least 4.5:1. The text and the example have it, in both themes.
+- [1.4.11 Non-text Contrast](https://www.w3.org/TR/WCAG22/#non-text-contrast). User interface components have 3:1 against their surroundings. The border has it, with an error too.
+- [1.4.13 Content on Hover or Focus](https://www.w3.org/TR/WCAG22/#content-on-hover-or-focus). Content shown on hover or focus can be dismissed and hovered, and stays visible. The reason of a disabled field closes with Escape.
+- [2.1.1 Keyboard](https://www.w3.org/TR/WCAG22/#keyboard). Every function works from a keyboard. The list opens, moves and closes with the keyboard, and typing finds an option.
+- [2.4.7 Focus Visible](https://www.w3.org/TR/WCAG22/#focus-visible). A focused control shows a visible indicator. A 2 px outline of `focus-ring`, offset 2 px.
+- [3.3.1 Error Identification](https://www.w3.org/TR/WCAG22/#error-identification). An error is identified and described in text. `invalid` marks it and its error describes it.
+- [4.1.2 Name, Role, Value](https://www.w3.org/TR/WCAG22/#name-role-value). Controls expose their name, role and state. It is a list with its name, value and open state.
+
+<table>
+  <thead>
+    <tr>
+      <th>Key</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <kbd>Tab</kbd>
+      </td>
+      <td>Moves focus to the field.</td>
+    </tr>
+    <tr>
+      <td>
+        <kbd>Enter</kbd>
+      </td>
+      <td>Opens the list and chooses the option with focus.</td>
+    </tr>
+    <tr>
+      <td>
+        <kbd>Arrows</kbd>
+      </td>
+      <td>Open the list and move between options.</td>
+    </tr>
+    <tr>
+      <td>
+        <kbd>Escape</kbd>
+      </td>
+      <td>Closes the list or the tooltip.</td>
+    </tr>
+  </tbody>
+</table>
+
+## Content
+
+- **Example:** `placeholder` starts with a verb (Choose a plan).
+- **Options:** short and parallel, in an order the person expects.
+- **No options:** `emptyText` says there are none (No plans available).
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Give it a label.
+        <PracticeExample>
+          <code>{'<Field label="Plan">…</Field>'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Name it with the example.
+        <PracticeExample>
+          <code>{'<Select placeholder="Plan" />'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Use it for a long list.
+        <PracticeExample>
+          <code>{'options={countries}'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Use it for yes or no.
+        <PracticeExample>
+          <code>{'options={[yes, no]}'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Say why an option is disabled.
+        <PracticeExample>
+          <code>{'disabledReason: "Not in your plan"'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Leave it with no reason.
+        <PracticeExample>
+          <code>{'disabledReason: ""'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Choose the clear default.
+        <PracticeExample>
+          <Select
+            aria-label="Plan"
+            defaultValue="basic"
+            emptyText="None"
+            options={[
+              { value: 'basic', label: 'Basic' },
+              { value: 'pro', label: 'Pro' },
+            ]}
+          />
+        </PracticeExample>
+      </td>
+      <td>
+        Write an option that is not one.
+        <PracticeExample>
+          <code>{'{ value: "", label: "Choose…" }'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>

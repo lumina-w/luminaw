@@ -10,11 +10,10 @@ import {
 } from 'react';
 import { cn } from '@/lib/cn';
 import type { DisabledState } from '@/lib/disabled';
-import { useDisabledHint } from '@/components/atoms/form/form';
 import { Icon } from '@/components/atoms/icon/icon';
 import { IconButton } from '@/components/atoms/icon-button';
 import { Kbd } from '@/components/atoms/kbd/kbd';
-import { DisabledReason } from '@/lib/disabled-reason';
+import { DisabledReason, useDisabledHint } from '@/lib/disabled-reason';
 
 export type SearchFieldProps = Omit<
   InputHTMLAttributes<HTMLInputElement>,

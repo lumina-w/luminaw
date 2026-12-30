@@ -216,6 +216,8 @@ describe('ProcessSteps, Agenda and ProcessGuide', () => {
         steps={[{ id: 'a', name: 'Step', title: 'Step' }]}
       />,
     );
-    expect(screen.getByRole('checkbox', { name: 'Step' })).toBeDisabled();
+    const step = screen.getByRole('checkbox', { name: 'Step' });
+    expect(step).toHaveAttribute('aria-disabled', 'true');
+    expect(step).toHaveAccessibleDescription('Only the owner edits');
   });
 });

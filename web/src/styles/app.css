@@ -13,7 +13,7 @@
   gap: var(--w-space-3);
 }
 
-.mfa-code-form__row > .w-input {
+.mfa-code-form__row > [data-field] {
   flex: 1 1 0;
   min-width: 0;
 }

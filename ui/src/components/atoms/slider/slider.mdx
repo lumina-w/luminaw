@@ -1,0 +1,394 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Slider } from '@/components/atoms/slider';
+import * as SliderStories from './slider.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
+import { ComponentTokens, PracticeExample, PropsTable, ThemePreview } from '@/foundations/blocks';
+
+<Meta of={SliderStories} />
+
+# Slider
+
+## Overview
+
+**Status:** `beta`
+
+A slider picks a number from a range when the exact figure matters less than its place in it.
+
+Slider renders no other component of its own; a [Tooltip](?path=/docs/atoms-tooltip--docs) says why a disabled one cannot change.
+
+## When to use
+
+- **An approximate number:** a budget, the size of a team, a filter by amount.
+- **An exact number:** Use [Input](?path=/docs/atoms-input--docs) instead.
+- **Two to six named options:** Use [Radio](?path=/docs/atoms-radio--docs) instead.
+
+## Anatomy
+
+1. **Track:** the whole range, with the chosen part in the action colour.
+2. **Thumb:** a 20 px circle that moves.
+3. **Value:** with `valued`, the number at the end.
+4. **Tooltip:** a [Tooltip](?path=/docs/atoms-tooltip--docs) with `disabledReason`.
+
+<ThemePreview of={SliderStories.Playground} layout="light" />
+
+## Variants
+
+`valued` shows the value and `formatValue` says it in words.
+
+### Default
+
+The track alone.
+
+**When to use:** next to a figure that already changes with it.
+
+**When not to use:** when the person needs the number; use `valued`.
+
+<ThemePreview of={SliderStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Chosen part', token: '--w-color-action-primary' },
+    { part: 'Track', token: '--w-color-border-strong' },
+    { part: 'Thumb fill', token: '--w-color-bg-surface' },
+  ]}
+/>
+
+### With value
+
+With `valued`, the number at the end.
+
+**When to use:** most sliders.
+
+**When not to use:** a number with a unit; add `formatValue`.
+
+<ThemePreview of={SliderStories.WithValue} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Value', token: '--w-color-text-primary', utility: 'text-fg' },
+    { part: 'Value size', token: '--w-font-meta-size' },
+  ]}
+/>
+
+### In words
+
+With `formatValue`, the value with its unit, shown and read.
+
+**When to use:** pages, people, money.
+
+**When not to use:** a plain number.
+
+<ThemePreview of={SliderStories.InWords} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Value width', utility: 'min-w-[4ch]', value: '4 characters or more' }]}
+/>
+
+## Sizes
+
+### Default
+
+One size; it fills its container.
+
+**When to use:** every slider.
+
+**When not to use:** a space under 160 px.
+
+<ThemePreview of={SliderStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Track height', token: '--w-size-slider-track' },
+    { part: 'Thumb size', token: '--w-size-slider-thumb' },
+    { part: 'Target height', token: '--w-size-form-target', utility: 'h-(--w-size-form-target)' },
+  ]}
+/>
+
+## States
+
+### Default
+
+The value can change.
+
+**When to use:** always.
+
+**When not to use:** a value that cannot change; use Disabled.
+
+<ThemePreview of={SliderStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Thumb border', token: '--w-color-action-primary' }]}
+/>
+
+### Hover
+
+A pointer is over the slider: the thumb grows.
+
+**When to use:** shown by the browser under a pointer.
+
+**When not to use:** a disabled slider, which does not react.
+
+<ThemePreview of={SliderStories.Hover} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Growth', utility: 'scale-110', value: '1.1 times' },
+    { part: 'Transition duration', token: '--w-duration-fast' },
+  ]}
+/>
+
+### Focus
+
+It has keyboard focus and shows the 2 px focus outline.
+
+**When to use:** shown by the browser when it is reached with the keyboard.
+
+**When not to use:** never removed or restyled.
+
+<ThemePreview of={SliderStories.Focus} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Focus outline width', token: '--w-focus-ring-width' },
+    { part: 'Focus outline offset', token: '--w-focus-ring-offset' },
+    { part: 'Focus outline colour', token: '--w-color-focus-ring', utility: 'outline-focus' },
+  ]}
+/>
+
+### Disabled
+
+Faded, focusable and with the reason in a tooltip.
+
+**When to use:** a value the person knows and cannot change now.
+
+**When not to use:** a value that never applies; leave it out.
+
+<ThemePreview of={SliderStories.Disabled} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Slider opacity', token: '--w-opacity-disabled' },
+    { part: 'Tooltip', component: 'Atoms/Tooltip' },
+  ]}
+/>
+
+## Responsive
+
+### Phone
+
+It fills its container and its target is 48 px high below 768 px.
+
+**Applies:** container below 768 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={SliderStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    {
+      part: 'Target height',
+      token: '--w-size-form-target',
+      utility: 'h-(--w-size-form-target)',
+      value: '48 px',
+    },
+  ]}
+/>
+
+### Tablet
+
+Its target is 44 px high.
+
+**Applies:** container from 768 to 1023 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={SliderStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    {
+      part: 'Target height',
+      token: '--w-size-form-target',
+      utility: 'h-(--w-size-form-target)',
+      value: '44 px',
+    },
+  ]}
+/>
+
+### Desktop
+
+Nothing changes.
+
+**Applies:** container from 1024 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={SliderStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Slider width', utility: 'w-full', value: 'width of its container' }]}
+/>
+
+## Shared tokens
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Corners', token: '--w-radius-round' },
+    { part: 'Gap', utility: 'gap-3', value: '12 px' },
+    { part: 'Value family', token: '--w-font-meta-family', utility: 'font-mono' },
+  ]}
+/>
+
+## Props
+
+<PropsTable
+  of={SliderStories}
+  requiredWhen={{
+    disabledReason: 'When disabled is true',
+  }}
+/>
+
+`className` goes to the row and every other attribute to the native `input`. It works controlled, with `value` and `onValueChange`, or uncontrolled, with `defaultValue`. A disabled slider requires `disabledReason`, the text of its [Tooltip](?path=/docs/atoms-tooltip--docs); it keeps its focus and the form still sends its value.
+
+## Accessibility
+
+- [1.4.3 Contrast (Minimum)](https://www.w3.org/TR/WCAG22/#contrast-minimum). Text has a contrast ratio of at least 4.5:1. The value has it, in both themes.
+- [1.4.11 Non-text Contrast](https://www.w3.org/TR/WCAG22/#non-text-contrast). User interface components have 3:1 against their surroundings. The track has it, in both themes.
+- [1.4.13 Content on Hover or Focus](https://www.w3.org/TR/WCAG22/#content-on-hover-or-focus). Content shown on hover or focus can be dismissed and hovered, and stays visible. The reason of a disabled slider closes with Escape.
+- [2.1.1 Keyboard](https://www.w3.org/TR/WCAG22/#keyboard). Every function works from a keyboard. It is a native range.
+- [2.4.7 Focus Visible](https://www.w3.org/TR/WCAG22/#focus-visible). A focused control shows a visible indicator. A 2 px outline of `focus-ring`, offset 2 px.
+- [2.5.8 Target Size (Minimum)](https://www.w3.org/TR/WCAG22/#target-size-minimum). A target is at least 24 by 24 CSS pixels. Its target is at least 44 px high.
+- [4.1.2 Name, Role, Value](https://www.w3.org/TR/WCAG22/#name-role-value). Controls expose their name, role and state. It is a slider with its name, range and value.
+
+<table>
+  <thead>
+    <tr>
+      <th>Key</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <kbd>Tab</kbd>
+      </td>
+      <td>Moves focus to the slider.</td>
+    </tr>
+    <tr>
+      <td>
+        <kbd>Arrows</kbd>
+      </td>
+      <td>Change the value by one step.</td>
+    </tr>
+    <tr>
+      <td>
+        <kbd>Home</kbd>
+      </td>
+      <td>Goes to the lowest value.</td>
+    </tr>
+    <tr>
+      <td>
+        <kbd>End</kbd>
+      </td>
+      <td>Goes to the highest value.</td>
+    </tr>
+    <tr>
+      <td>
+        <kbd>Escape</kbd>
+      </td>
+      <td>Closes the tooltip.</td>
+    </tr>
+  </tbody>
+</table>
+
+## Content
+
+- **Name:** a [Label](?path=/docs/atoms-label--docs) or an `aria-label` with what is measured.
+- **Value:** `formatValue` adds the unit (8 pages, COP 2.000.000).
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Show the value.
+        <PracticeExample>
+          <Slider aria-label="Pages" defaultValue={8} max={20} valued />
+        </PracticeExample>
+      </td>
+      <td>
+        Let the person guess it.
+        <PracticeExample>
+          <Slider aria-label="Pages" defaultValue={8} max={20} />
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Say the unit.
+        <PracticeExample>
+          <Slider
+            aria-label="Pages"
+            defaultValue={8}
+            max={20}
+            formatValue={(value) => `${value} pages`}
+            valued
+          />
+        </PracticeExample>
+      </td>
+      <td>
+        Show a bare number.
+        <PracticeExample>
+          <Slider aria-label="Pages" defaultValue={8} max={20} valued />
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Use steps that make sense.
+        <PracticeExample>
+          <code>{'step={100000}'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Use one step per unit.
+        <PracticeExample>
+          <code>{'max={5000000} step={1}'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Use Input for an exact figure.
+        <PracticeExample>
+          <code>{'<Input inputMode="numeric" />'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Ask for a year.
+        <PracticeExample>
+          <code>{'<Slider min={1920} max={2026} />'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>

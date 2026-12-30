@@ -52,16 +52,16 @@ export type {
 } from '@/components/atoms/text/text';
 export { Avatar, initials } from '@/components/atoms/avatar/avatar';
 export type { AvatarProps, AvatarSize } from '@/components/atoms/avatar/avatar';
-export { Checkbox, Input, PasswordInput, Radio, Textarea } from '@/components/atoms/form/form';
-export { Select } from '@/components/atoms/select/select';
-export type { SelectOption, SelectProps } from '@/components/atoms/select/select';
-export type {
-  CheckProps,
-  InputProps,
-  PasswordInputProps,
-  RadioProps,
-  TextareaProps,
-} from '@/components/atoms/form/form';
+export { Checkbox } from '@/components/atoms/checkbox';
+export type { CheckboxProps } from '@/components/atoms/checkbox';
+export { Input } from '@/components/atoms/input';
+export type { InputProps } from '@/components/atoms/input';
+export { Radio } from '@/components/atoms/radio';
+export type { RadioProps } from '@/components/atoms/radio';
+export { Textarea } from '@/components/atoms/textarea';
+export type { TextareaProps } from '@/components/atoms/textarea';
+export { Select } from '@/components/atoms/select';
+export type { SelectOption, SelectProps } from '@/components/atoms/select';
 export { Kbd } from '@/components/atoms/kbd';
 export { ProgressBar } from '@/components/atoms/progress-bar';
 export type { ProgressBarProps } from '@/components/atoms/progress-bar';
@@ -87,10 +87,10 @@ export { ThemeToggle } from '@/components/atoms/theme-toggle';
 export type { Theme, ThemeToggleProps } from '@/components/atoms/theme-toggle';
 export { Skeleton } from '@/components/atoms/skeleton';
 export type { SkeletonProps, SkeletonShape } from '@/components/atoms/skeleton';
-export { Slider } from '@/components/atoms/slider/slider';
-export type { SliderProps } from '@/components/atoms/slider/slider';
-export { Switch } from '@/components/atoms/switch/switch';
-export type { SwitchProps } from '@/components/atoms/switch/switch';
+export { Slider } from '@/components/atoms/slider';
+export type { SliderProps } from '@/components/atoms/slider';
+export { Switch } from '@/components/atoms/switch';
+export type { SwitchProps } from '@/components/atoms/switch';
 export { Tooltip } from '@/components/atoms/tooltip';
 export type { TooltipProps, TooltipSide } from '@/components/atoms/tooltip';
 export { ErrorText } from '@/components/atoms/error-text';

@@ -1,0 +1,428 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Input } from '@/components/atoms/input';
+import * as InputStories from './input.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
+import { ComponentTokens, PracticeExample, PropsTable, ThemePreview } from '@/foundations/blocks';
+
+<Meta of={InputStories} />
+
+# Input
+
+## Overview
+
+**Status:** `beta`
+
+An input takes one line of text: a name, an email, a number, a password.
+
+It renders an [IconButton](?path=/docs/atoms-iconbutton--docs) that shows a password, and a [Tooltip](?path=/docs/atoms-tooltip--docs) says why a disabled or read-only field cannot change. [Field](?path=/docs/molecules-field--docs) joins it with its label, its help and its error.
+
+## When to use
+
+- **One line of text:** a name, an email, a code.
+- **Several lines:** Use [Textarea](?path=/docs/atoms-textarea--docs) instead.
+- **One option of a known list:** Use [Select](?path=/docs/atoms-select--docs) instead.
+
+## Anatomy
+
+1. **Box:** the border and the fill, at least 48 px high.
+2. **Field:** a native `input`.
+3. **Show button:** with `revealLabel`, an [IconButton](?path=/docs/atoms-iconbutton--docs) that shows and hides the password.
+4. **End:** with `trailing`, a unit or a small control.
+5. **Tooltip:** a [Tooltip](?path=/docs/atoms-tooltip--docs) with the reason of a disabled or read-only field.
+
+<ThemePreview of={InputStories.Playground} layout="light" />
+
+## Variants
+
+`type` picks the keyboard of the phone and what the browser checks.
+
+### Text
+
+One line, `text` by default.
+
+**When to use:** most values.
+
+**When not to use:** a long answer; use Textarea.
+
+<ThemePreview of={InputStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Fill', token: '--w-color-bg-input', utility: 'bg-(--w-color-bg-input)' },
+    { part: 'Border', token: '--w-color-border-strong', utility: 'border-border-strong' },
+    { part: 'Text', token: '--w-color-text-primary', utility: 'text-fg' },
+    { part: 'Example', token: '--w-color-text-secondary', utility: 'placeholder:text-fg-muted' },
+  ]}
+/>
+
+### Password
+
+With `type="password"` and `revealLabel`, a button shows what was typed.
+
+**When to use:** every password.
+
+**When not to use:** a code sent by email; show it.
+
+<ThemePreview of={InputStories.Password} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Button', component: 'Atoms/IconButton' }]} />
+
+### With a unit
+
+With `trailing`, a unit at the end.
+
+**When to use:** an amount or a measure.
+
+**When not to use:** a text the person must read first; put it in the label.
+
+<ThemePreview of={InputStories.Trailing} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'End padding', utility: 'pe-3.5', value: '14 px' }]}
+/>
+
+## Sizes
+
+### Default
+
+One size that follows the viewport.
+
+**When to use:** every field.
+
+**When not to use:** a filter in a dense bar.
+
+<ThemePreview of={InputStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Minimum height', token: '--w-size-input', utility: 'min-h-(--w-size-input)' },
+    {
+      part: 'Minimum width',
+      token: '--w-size-input-min-width',
+      utility: 'min-w-(--w-size-input-min-width)',
+    },
+    { part: 'Type', token: '--w-font-body-md-size' },
+  ]}
+/>
+
+## States
+
+### Empty
+
+It shows its example, if it has one.
+
+**When to use:** a value nobody has written.
+
+**When not to use:** with the label inside.
+
+<ThemePreview of={InputStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Example', token: '--w-color-text-secondary', utility: 'placeholder:text-fg-muted' },
+  ]}
+/>
+
+### Filled
+
+It shows the value.
+
+**When to use:** a value written or saved.
+
+**When not to use:** a value that cannot change; use Read-only.
+
+<ThemePreview of={InputStories.Filled} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Text', token: '--w-color-text-primary', utility: 'text-fg' }]}
+/>
+
+### Hover
+
+A pointer is over the field: its border darkens.
+
+**When to use:** shown by the browser under a pointer.
+
+**When not to use:** a disabled or read-only field.
+
+<ThemePreview of={InputStories.Hover} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Border', token: '--w-color-text-secondary', utility: 'hover:border-fg-muted' }]}
+/>
+
+### Focus
+
+The person is writing: a blue border and the focus outline.
+
+**When to use:** shown by the browser when it has the focus.
+
+**When not to use:** never removed or restyled.
+
+<ThemePreview of={InputStories.Focus} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Border', token: '--w-color-text-link', utility: 'border-link' },
+    { part: 'Focus outline width', token: '--w-focus-ring-width' },
+    { part: 'Focus outline offset', token: '--w-focus-ring-offset' },
+    { part: 'Focus outline colour', token: '--w-color-focus-ring', utility: 'outline-focus' },
+  ]}
+/>
+
+### Error
+
+With `invalid`, a red border.
+
+**When to use:** a value that cannot be accepted, with an [ErrorText](?path=/docs/atoms-errortext--docs).
+
+**When not to use:** while the person writes for the first time.
+
+<ThemePreview of={InputStories.Invalid} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Border', token: '--w-color-status-danger', utility: 'border-danger' }]}
+/>
+
+### Read-only
+
+With `readOnly`, a tinted fill; the value can be copied.
+
+**When to use:** a value the person can read and not change.
+
+**When not to use:** a value that does not matter; leave it out.
+
+<ThemePreview of={InputStories.ReadOnly} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Fill', token: '--w-color-bg-subtle', utility: 'bg-subtle' },
+    { part: 'Tooltip', component: 'Atoms/Tooltip' },
+  ]}
+/>
+
+### Disabled
+
+Faded, focusable and with the reason in a tooltip.
+
+**When to use:** a field the person knows and cannot change now.
+
+**When not to use:** a field that never applies; leave it out.
+
+<ThemePreview of={InputStories.Disabled} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Field opacity', token: '--w-opacity-disabled' },
+    { part: 'Fill', token: '--w-color-bg-subtle', utility: 'bg-subtle' },
+    { part: 'Tooltip', component: 'Atoms/Tooltip' },
+  ]}
+/>
+
+## Responsive
+
+### Phone
+
+It fills its container and is 52 px high below 768 px, for a finger.
+
+**Applies:** container below 768 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={InputStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    {
+      part: 'Minimum height',
+      token: '--w-size-input',
+      utility: 'min-h-(--w-size-input)',
+      value: '52 px',
+    },
+  ]}
+/>
+
+### Tablet
+
+It is 48 px high.
+
+**Applies:** container from 768 to 1023 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={InputStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    {
+      part: 'Minimum height',
+      token: '--w-size-input',
+      utility: 'min-h-(--w-size-input)',
+      value: '48 px',
+    },
+  ]}
+/>
+
+### Desktop
+
+Nothing changes.
+
+**Applies:** container from 1024 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={InputStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Field width', utility: 'w-full', value: 'width of its container' }]}
+/>
+
+## Shared tokens
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Corners', token: '--w-radius-control', utility: 'rounded-control' },
+    { part: 'Border width', token: '--w-border-width-thin', utility: 'border' },
+    { part: 'Side padding', utility: 'px-3.5', value: '14 px' },
+    { part: 'Transition duration', token: '--w-duration-base' },
+    { part: 'Transition easing', token: '--w-easing-standard' },
+  ]}
+/>
+
+## Props
+
+<PropsTable
+  of={InputStories}
+  requiredWhen={{
+    disabledReason: 'When disabled is true',
+  }}
+/>
+
+`className` goes to the box and every other attribute to the native `input`. A disabled field requires `disabledReason`, the text of its [Tooltip](?path=/docs/atoms-tooltip--docs); it sets `aria-disabled`, not the native attribute, so it keeps its focus and the form still sends its value.
+
+## Accessibility
+
+- [1.3.5 Identify Input Purpose](https://www.w3.org/TR/WCAG22/#identify-input-purpose). The purpose of a field about the person is in the markup. `autoComplete` reaches the native field.
+- [1.4.3 Contrast (Minimum)](https://www.w3.org/TR/WCAG22/#contrast-minimum). Text has a contrast ratio of at least 4.5:1. The text and the example have it, in both themes.
+- [1.4.11 Non-text Contrast](https://www.w3.org/TR/WCAG22/#non-text-contrast). User interface components have 3:1 against their surroundings. The border has it, with an error too.
+- [1.4.13 Content on Hover or Focus](https://www.w3.org/TR/WCAG22/#content-on-hover-or-focus). Content shown on hover or focus can be dismissed and hovered, and stays visible. The reason of a disabled field closes with Escape.
+- [2.1.1 Keyboard](https://www.w3.org/TR/WCAG22/#keyboard). Every function works from a keyboard. It is a native field.
+- [2.4.7 Focus Visible](https://www.w3.org/TR/WCAG22/#focus-visible). A focused control shows a visible indicator. A 2 px outline of `focus-ring` around the box, offset 2 px.
+- [3.3.1 Error Identification](https://www.w3.org/TR/WCAG22/#error-identification). An error is identified and described in text. `invalid` marks it and its error describes it.
+- [4.1.2 Name, Role, Value](https://www.w3.org/TR/WCAG22/#name-role-value). Controls expose their name, role and state. It is a text field with its name, value and state.
+
+<table>
+  <thead>
+    <tr>
+      <th>Key</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <kbd>Tab</kbd>
+      </td>
+      <td>Moves focus to the field, and then to its button.</td>
+    </tr>
+    <tr>
+      <td>
+        <kbd>Escape</kbd>
+      </td>
+      <td>Closes the tooltip.</td>
+    </tr>
+  </tbody>
+</table>
+
+## Content
+
+- **Example:** `placeholder` shows the format, never the name of the field.
+- **Reason:** `disabledReason` and `readOnlyReason` say why in one short sentence.
+- **Show button:** `revealLabel` names the state (Show password) and does not change.
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Give it a label.
+        <PracticeExample>
+          <code>{'<Field label="Email">…</Field>'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Name it with the example.
+        <PracticeExample>
+          <Input aria-label="Email" placeholder="Email" />
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Use the type of the value.
+        <PracticeExample>
+          <code>{'<Input type="email" autoComplete="email" />'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Use text for all.
+        <PracticeExample>
+          <code>{'<Input type="text" />'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Say why it is disabled.
+        <PracticeExample>
+          <Input
+            aria-label="Email"
+            disabled
+            disabledReason="Set by your account"
+            value="ana@example.com"
+          />
+        </PracticeExample>
+      </td>
+      <td>
+        Leave it with no reason.
+        <PracticeExample>
+          <code>{'<Input disabled disabledReason="" />'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Say what is wrong.
+        <PracticeExample>
+          <code>{'<Input invalid /> <ErrorText>…</ErrorText>'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Show only a red border.
+        <PracticeExample>
+          <Input aria-label="Email" invalid defaultValue="ana@" />
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>

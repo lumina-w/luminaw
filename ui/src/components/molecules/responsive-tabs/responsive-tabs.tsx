@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Select } from '@/components/atoms/select/select';
+import { Select } from '@/components/atoms/select';
 import { Tabs, type TabsProps } from '@/components/molecules/tabs/tabs';
 import { cn } from '@/lib/cn';
 

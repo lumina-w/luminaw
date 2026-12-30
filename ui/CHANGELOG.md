@@ -37,6 +37,9 @@ All notable changes to `@lumina-w/w-ui` are documented here, in
 - **Breaking.** The `text` shape of `Skeleton` is now `line`; `width` and `height` also take px.
 - `Label` takes `disabled`.
 - `ErrorText` shows an icon before the text.
+- **Breaking.** `PasswordInput` is now `Input` with `type="password"` and `revealLabel`; `Input` takes `trailing` and `readOnlyReason`.
+- **Breaking.** `CheckProps` is now `CheckboxProps`. A disabled `Input`, `Textarea`, `Checkbox`, `Radio`, `Switch`, `Slider` or `Select` sets `aria-disabled` and keeps its focus, so a form still sends its value (`Select` does not).
+- `Textarea` takes `readOnlyReason`.
 - **Breaking.** `SocialLinks` has no `size`.
 - **Breaking.** `Spinner` draws the Lucide loader through `Icon` and its sizes are `sm` and `md`;
   `lg` is gone, so the spinner of `DataState` is now 20 px.
@@ -59,6 +62,7 @@ All notable changes to `@lumina-w/w-ui` are documented here, in
 ### Removed
 
 - **Breaking.** The `w-icon-button` classes and the `IconButtonSize` type.
+- **Breaking.** The `w-input`, `w-password-input`, `w-textarea`, `w-check`, `w-switch`, `w-slider` and `w-select` classes.
 - **Breaking.** The `w-label`, `w-helper-text` and `w-error-text` classes, and the `FieldTextProps` type.
 - **Breaking.** The `w-language-toggle` class.
 - **Breaking.** The `w-nav-link` classes.

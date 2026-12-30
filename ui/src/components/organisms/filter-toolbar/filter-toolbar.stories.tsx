@@ -2,7 +2,7 @@ import { Plus } from 'lucide-react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 import { Button } from '@/components/atoms/button';
-import { Select } from '@/components/atoms/select/select';
+import { Select } from '@/components/atoms/select';
 import { SearchField } from '@/components/molecules/search-field/search-field';
 import { SegmentedFilter } from '@/components/molecules/segmented-filter/segmented-filter';
 import { FilterToolbar } from '@/components/organisms/filter-toolbar/filter-toolbar';

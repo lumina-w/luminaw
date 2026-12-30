@@ -3,10 +3,9 @@
 import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import { cn } from '@/lib/cn';
 import type { DisabledState } from '@/lib/disabled';
-import { useDisabledHint } from '@/components/atoms/form/form';
 import { Icon } from '@/components/atoms/icon/icon';
 import { IconButton } from '@/components/atoms/icon-button';
-import { DisabledReason } from '@/lib/disabled-reason';
+import { DisabledReason, useDisabledHint } from '@/lib/disabled-reason';
 
 export type DateInputLabels = {
   /** Name of the button that opens the calendar ("Choose date"). */
@@ -205,11 +204,7 @@ export function DateInput({
           aria-haspopup="dialog"
           aria-invalid={invalid || undefined}
           aria-required={required || undefined}
-          className={cn(
-            'w-input',
-            'w-date-input__button',
-            !selected && 'w-date-input__button--placeholder',
-          )}
+          className={cn('w-date-input__button', !selected && 'w-date-input__button--placeholder')}
           disabled={disabled}
           id={controlId}
           onClick={() => (open ? setOpen(false) : openCalendar())}

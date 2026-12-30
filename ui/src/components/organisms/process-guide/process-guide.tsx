@@ -1,7 +1,7 @@
 'use client';
 
 import type { ReactNode } from 'react';
-import { Checkbox } from '@/components/atoms/form/form';
+import { Checkbox } from '@/components/atoms/checkbox';
 import { ProgressBar } from '@/components/atoms/progress-bar/progress-bar';
 import { Heading, Text } from '@/components/atoms/text/text';
 import { VisuallyHidden } from '@/components/atoms/visually-hidden/visually-hidden';
@@ -73,6 +73,7 @@ export function ProcessGuide({
             )}
           >
             <Checkbox
+              className="w-process-guide__check"
               checked={step.done === true}
               disabled={onToggle == null}
               disabledReason={readOnlyReason ?? ''}

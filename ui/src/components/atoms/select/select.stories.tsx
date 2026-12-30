@@ -1,91 +1,51 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Modes } from '@/components/story-kit';
-import * as A from '@/components/atoms/index';
+import { Select } from '@/components/atoms/select';
 
-const meta = { title: 'Atoms/Select', tags: ['experimental'], component: A.Select } satisfies Meta;
+// Only Docs and Playground are listed; the other stories are tested and shown by the Docs page.
+const meta = {
+  title: 'Atoms/Select',
+  component: Select,
+  tags: ['beta'],
+  args: {
+    'aria-label': 'Plan',
+    emptyText: 'No plans available',
+    options: [
+      { value: 'basic', label: 'Basic' },
+      { value: 'pro', label: 'Pro' },
+    ],
+    placeholder: 'Choose a plan',
+  },
+  decorators: [
+    (Story) => (
+      <div className="w-60">
+        <Story />
+      </div>
+    ),
+  ],
+} satisfies Meta<typeof Select>;
+
 export default meta;
-type Story = StoryObj;
-export const Default: Story = {
-  render: () => (
-    <Modes>
-      <div className="flex flex-wrap items-center gap-4">
-        <A.Select
-          aria-label="Plan"
-          emptyText="No plans available"
-          placeholder="Choose a plan"
-          options={[
-            { value: 'basic', label: 'Basic' },
-            { value: 'pro', label: 'Pro' },
-          ]}
-        />
-      </div>
-    </Modes>
-  ),
-};
+type Story = StoryObj<typeof Select>;
+
+export const Playground: Story = {};
+
 export const Selected: Story = {
-  render: () => (
-    <Modes>
-      <div className="flex flex-wrap items-center gap-4">
-        <A.Select
-          aria-label="Plan"
-          defaultValue="basic"
-          emptyText="No plans available"
-          options={[
-            { value: 'basic', label: 'Basic' },
-            { value: 'pro', label: 'Pro' },
-          ]}
-        />
-      </div>
-    </Modes>
-  ),
+  tags: ['!dev'],
+  args: { defaultValue: 'basic' },
 };
-export const Disabled: Story = {
-  render: () => (
-    <Modes>
-      <div className="flex flex-wrap items-center gap-4">
-        <A.Select
-          aria-label="Plan"
-          disabled
-          disabledReason="Plan is locked"
-          emptyText="No plans available"
-          options={[{ value: 'basic', label: 'Basic' }]}
-          placeholder="Plan is locked"
-        />
-      </div>
-    </Modes>
-  ),
+export const Hover: Story = {
+  tags: ['!dev'],
+  parameters: { pseudo: { hover: ['button'] } },
 };
-export const NoOptionsAvailable: Story = {
-  render: () => (
-    <Modes>
-      <div className="flex flex-wrap items-center gap-4">
-        <A.Select
-          aria-label="Plan"
-          emptyText="No plans available"
-          options={[
-            { value: 'basic', label: 'Basic', disabled: true, disabledReason: 'Already assigned' },
-            { value: 'pro', label: 'Pro', disabled: true, disabledReason: 'Coming soon' },
-          ]}
-          placeholder="Choose a plan"
-        />
-      </div>
-    </Modes>
-  ),
+export const Focus: Story = {
+  tags: ['!dev'],
+  parameters: { pseudo: { focus: ['button'], focusVisible: ['button'] } },
 };
 export const Invalid: Story = {
-  render: () => (
-    <Modes>
-      <div className="grid max-w-sm gap-2">
-        <A.Select
-          aria-describedby="plan-error"
-          aria-label="Plan"
-          emptyText="No plans available"
-          invalid
-          options={[{ value: 'basic', label: 'Basic' }]}
-          placeholder="Choose a plan"
-        />
-        <A.ErrorText id="plan-error">Choose a plan to continue.</A.ErrorText>
-      </div>
-    </Modes>
-  ),
+  tags: ['!dev'],
+  args: { invalid: true },
+};
+export const Disabled: Story = {
+  tags: ['!dev'],
+  args: { defaultValue: 'basic', disabled: true, disabledReason: 'Locked after checkout' },
 };

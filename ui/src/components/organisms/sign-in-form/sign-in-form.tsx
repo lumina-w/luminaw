@@ -3,7 +3,7 @@
 import { ArrowRight, UserPlus } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
 import { Button } from '@/components/atoms/button';
-import { Input, PasswordInput } from '@/components/atoms/form/form';
+import { Input } from '@/components/atoms/input';
 import { Field } from '@/components/molecules/field/field';
 import { isEmail } from '@/lib/auth';
 import {
@@ -112,8 +112,9 @@ export function SignInForm({
         </Field>
         <Field label={labels.password} placeholder={labels.passwordPlaceholder} required>
           {(control) => (
-            <PasswordInput
+            <Input
               {...control}
+              type="password"
               name="password"
               autoComplete="current-password"
               revealLabel={labels.revealPassword}

@@ -1,8 +1,8 @@
 'use client';
 
 import { useState, type ChangeEvent, type InputHTMLAttributes } from 'react';
-import { Input } from '@/components/atoms/form/form';
-import { Select } from '@/components/atoms/select/select';
+import { Input } from '@/components/atoms/input';
+import { Select } from '@/components/atoms/select';
 import { Text } from '@/components/atoms/text/text';
 import { formatMoney, type MoneyAmount } from '@/components/molecules/money/money';
 import { cn } from '@/lib/cn';
@@ -100,7 +100,7 @@ export function MoneyInput({
         {currencies && currencies.length > 1 ? (
           <Select
             aria-label={currencyLabel}
-            className="w-money-input__currency"
+            className="w-auto min-w-0 flex-none"
             emptyText=""
             options={currencies.map((code) => ({ value: code, label: code }))}
             value={currency}
@@ -113,6 +113,7 @@ export function MoneyInput({
         )}
         <Input
           {...props}
+          className="min-w-0 tabular-nums"
           disabled={disabled ?? false}
           disabledReason={disabledReason ?? ''}
           inputMode="decimal"

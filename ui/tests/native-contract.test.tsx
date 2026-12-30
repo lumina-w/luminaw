@@ -21,7 +21,6 @@ import {
   Label,
   LanguageToggle,
   NavLink,
-  PasswordInput,
   Radio,
   Slider,
   StatusBadge,
@@ -210,9 +209,9 @@ type Control = Omit<Native, 'ref'> & { ref: Ref<never> };
 const controls: Array<[string, string, (native: Control) => ReactElement]> = [
   ['Input', 'input', (native) => <Input aria-label="Email" {...native} />],
   [
-    'PasswordInput',
+    'Input of a password',
     'input',
-    (native) => <PasswordInput aria-label="Password" revealLabel="Show" {...native} />,
+    (native) => <Input aria-label="Password" type="password" revealLabel="Show" {...native} />,
   ],
   ['Textarea', 'textarea', (native) => <Textarea aria-label="Message" {...native} />],
   ['Checkbox', 'input', (native) => <Checkbox {...native}>Terms</Checkbox>],

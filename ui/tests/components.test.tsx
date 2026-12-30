@@ -1,5 +1,5 @@
 import { Mail, Trash2 } from 'lucide-react';
-import { act, fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
@@ -9,7 +9,6 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import {
   AvatarUpload,
-  Select,
   Checkbox,
   ErrorText,
   HelperText,
@@ -32,7 +31,6 @@ import {
   ConfirmDialog,
   Card,
   Dialog,
-  PasswordInput,
   Field,
 } from '@/.';
 
@@ -107,7 +105,10 @@ describe('Form controls', () => {
       </>,
     );
     expect(screen.getByRole('textbox', { name: 'Email' })).toHaveAttribute('aria-invalid', 'true');
-    expect(screen.getByRole('textbox', { name: 'Message' })).toHaveClass('w-textarea');
+    expect(screen.getByRole('textbox', { name: 'Message' })).toHaveAttribute(
+      'aria-invalid',
+      'true',
+    );
     expect(screen.getByRole('alert')).toHaveTextContent('Enter a valid email');
     expect(screen.getByText('We reply in one day')).toHaveAttribute('id', 'h');
   });
@@ -130,132 +131,6 @@ describe('Form controls', () => {
     expect(screen.getByRole('checkbox', { name: 'News' })).not.toHaveAttribute('aria-invalid');
     await userEvent.click(screen.getByText('Idea'));
     expect(screen.getByRole('radio', { name: 'Idea' })).toBeChecked();
-  });
-});
-
-describe('Select', () => {
-  const options = [
-    { value: 'a', label: 'Alpha' },
-    { value: 'b', label: 'Beta', disabled: true, disabledReason: 'Not in your plan' },
-    { value: 'c', label: 'Gamma' },
-  ];
-
-  it('shows the placeholder, opens on click and picks an option', async () => {
-    const user = userEvent.setup();
-    render(
-      <Select
-        aria-label="Plan"
-        emptyText="No plans available"
-        invalid
-        options={options}
-        placeholder="Choose"
-      />,
-    );
-    const combobox = screen.getByRole('combobox', { name: 'Plan' });
-    expect(combobox).toHaveTextContent('Choose');
-    expect(combobox).toHaveAttribute('aria-invalid', 'true');
-    expect(combobox).toHaveAttribute('aria-expanded', 'false');
-    await user.click(combobox);
-    expect(combobox).toHaveAttribute('aria-expanded', 'true');
-    await user.click(screen.getByRole('option', { name: 'Gamma' }));
-    expect(combobox).toHaveTextContent('Gamma');
-    expect(combobox).toHaveAttribute('aria-expanded', 'false');
-  });
-
-  it('announces a required selection', () => {
-    render(<Select aria-label="Plan" emptyText="No plans" options={[]} required />);
-    expect(screen.getByRole('combobox', { name: 'Plan' })).toHaveAttribute('aria-required', 'true');
-  });
-
-  it('shows the reason of a disabled option and never picks it', async () => {
-    const user = userEvent.setup();
-    const onValueChange = vi.fn();
-    render(
-      <Select
-        aria-label="Plan"
-        emptyText="No plans available"
-        onValueChange={onValueChange}
-        options={options}
-      />,
-    );
-    await user.click(screen.getByRole('combobox', { name: 'Plan' }));
-    const beta = screen.getByRole('option', { name: 'Beta' });
-    expect(beta).toHaveAttribute('data-disabled');
-    expect(beta).toHaveAccessibleDescription('Not in your plan');
-    await user.click(beta);
-    expect(onValueChange).not.toHaveBeenCalled();
-  });
-
-  it('works with the keyboard and submits the value with a form', async () => {
-    const user = userEvent.setup();
-    const onValueChange = vi.fn();
-    render(
-      <form>
-        <Select
-          aria-label="Plan"
-          emptyText="No plans available"
-          name="plan"
-          onValueChange={onValueChange}
-          options={options}
-        />
-      </form>,
-    );
-    const combobox = screen.getByRole('combobox', { name: 'Plan' });
-    act(() => combobox.focus());
-    await user.keyboard('{Enter}');
-    expect(combobox).toHaveAttribute('aria-expanded', 'true');
-    await user.keyboard('{Escape}');
-    expect(combobox).toHaveAttribute('aria-expanded', 'false');
-    await user.keyboard('{ArrowDown}');
-    expect(combobox).toHaveAttribute('aria-expanded', 'true');
-    await user.keyboard('g');
-    await user.keyboard('{Enter}');
-    expect(onValueChange).toHaveBeenLastCalledWith('c');
-    expect(document.querySelector('input[name="plan"]')).toHaveValue('c');
-  });
-
-  it('respects a controlled value and a controlled open state', async () => {
-    const user = userEvent.setup();
-    const onOpenChange = vi.fn();
-    render(
-      <Select
-        aria-label="Plan"
-        emptyText="No plans available"
-        id="plan"
-        onOpenChange={onOpenChange}
-        open
-        options={options}
-        value="c"
-      />,
-    );
-    // Open, the list hides the rest of the page from assistive technology.
-    const combobox = screen.getByRole('combobox', { name: 'Plan', hidden: true });
-    expect(combobox).toHaveAttribute('id', 'plan');
-    expect(combobox).toHaveAttribute('aria-expanded', 'true');
-    await user.click(screen.getByRole('option', { name: 'Alpha' }));
-    expect(combobox).toHaveTextContent('Gamma');
-    expect(onOpenChange).toHaveBeenCalledWith(false);
-  });
-
-  it('says so when no option can be picked', () => {
-    render(
-      <Select
-        aria-label="Plan"
-        defaultOpen
-        emptyText="No plans available"
-        options={[{ value: 'x', label: 'Only', disabled: true, disabledReason: 'Sold out' }]}
-      />,
-    );
-    expect(screen.getByRole('option', { name: 'No plans available' })).toHaveAttribute(
-      'aria-disabled',
-      'true',
-    );
-  });
-
-  it('passes its ref to the trigger', () => {
-    const ref = { current: null as HTMLButtonElement | null };
-    render(<Select aria-label="Plan" emptyText="None" options={options} ref={ref} />);
-    expect(ref.current).toBe(screen.getByRole('combobox', { name: 'Plan' }));
   });
 });
 
@@ -385,28 +260,6 @@ describe('SSR', () => {
     );
     expect(markup).toContain('data-button');
     expect(markup).toContain('data-icon-button');
-  });
-});
-
-describe('PasswordInput', () => {
-  it('reveals and hides what was typed', async () => {
-    render(
-      <PasswordInput aria-label="Password" revealLabel="Show password" defaultValue="secret" />,
-    );
-    const input = screen.getByLabelText('Password');
-    const toggle = screen.getByRole('button', { name: 'Show password' });
-    expect(input).toHaveAttribute('type', 'password');
-    expect(toggle).toHaveAttribute('aria-pressed', 'false');
-    await userEvent.click(toggle);
-    expect(input).toHaveAttribute('type', 'text');
-    expect(toggle).toHaveAttribute('aria-pressed', 'true');
-  });
-
-  it('shows an eye to reveal and a crossed eye to hide', () => {
-    render(<PasswordInput aria-label="Password" revealLabel="Show password" />);
-    const toggle = screen.getByRole('button', { name: 'Show password' });
-    expect(toggle.querySelector('.w-password-input__icon--show')).not.toBeNull();
-    expect(toggle.querySelector('.w-password-input__icon--hide')).not.toBeNull();
   });
 });
 
