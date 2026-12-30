@@ -17,6 +17,8 @@ export interface ComposerProps {
   disabled?: boolean;
   disabledReason?: string;
   pending?: boolean;
+  /** What is running while `pending` ("Sending"); `sendLabel` by default. */
+  pendingReason?: string;
   className?: string;
 }
 
@@ -30,6 +32,7 @@ export function Composer({
   disabled = false,
   disabledReason,
   pending = false,
+  pendingReason = sendLabel,
   className,
 }: ComposerProps) {
   const [text, setText] = useState('');
@@ -64,10 +67,12 @@ export function Composer({
       <IconButton
         type="submit"
         icon="paper-plane-tilt"
-        label={sendLabel}
+        aria-label={sendLabel}
         loading={pending}
+        loadingReason={pendingReason}
         disabled={empty || disabled}
         disabledReason={disabled ? (disabledReason ?? '') : emptyReason}
+        variant="secondary"
       />
     </form>
   );

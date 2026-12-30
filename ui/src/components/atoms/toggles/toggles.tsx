@@ -1,8 +1,9 @@
 'use client';
 
-import type { AnchorHTMLAttributes, ButtonHTMLAttributes, Ref } from 'react';
+import { Moon, Sun } from 'lucide-react';
+import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ComponentProps, Ref } from 'react';
+import { IconButton } from '@/components/atoms/icon-button/icon-button';
 import { cn } from '@/lib/cn';
-import { Icon } from '@/components/atoms/icon/icon';
 
 type LanguageToggleBase = {
   /** Visible language code of the other version ("EN"). */
@@ -59,36 +60,36 @@ export function LanguageToggle(props: LanguageToggleProps) {
 export type Theme = 'light' | 'dark';
 
 export interface ThemeToggleProps extends Omit<
-  ButtonHTMLAttributes<HTMLButtonElement>,
-  'children' | 'onChange'
+  ComponentProps<'button'>,
+  'aria-label' | 'children' | 'disabled' | 'onChange'
 > {
-  ref?: Ref<HTMLButtonElement>;
-  theme: Theme;
-  onThemeChange: (theme: Theme) => void;
-  /** Accessible name, a state: pressed means the dark theme is on. */
+  /** The accessible name, a state (Dark theme): pressed means it is on. */
   label: string;
+  /** Called with the theme to change to; the product stores and applies it. */
+  onThemeChange: (theme: Theme) => void;
+  /** The theme on display. */
+  theme: Theme;
 }
 
-/** Shows the action available for the current theme; pressed while dark mode is on. */
 export function ThemeToggle({
-  theme,
-  onThemeChange,
-  label,
   className,
-  type = 'button',
+  label,
+  onThemeChange,
+  theme,
   ...props
 }: ThemeToggleProps) {
   const dark = theme === 'dark';
   return (
-    <button
-      aria-pressed={dark}
-      className={cn('w-icon-button', 'w-icon-button--md', 'w-theme-toggle', className)}
+    <IconButton
+      aria-label={label}
+      // The page itself shows the state, so the button keeps its resting colours while pressed.
+      className={cn('bg-surface text-fg', className)}
+      icon={Moon}
       onClick={() => onThemeChange(dark ? 'light' : 'dark')}
-      type={type}
+      pressed={dark}
+      pressedIcon={Sun}
+      variant="secondary"
       {...props}
-    >
-      <Icon name={dark ? 'sun' : 'moon'} />
-      <span className="w-sr-only">{label}</span>
-    </button>
+    />
   );
 }

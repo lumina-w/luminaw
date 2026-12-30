@@ -1,6 +1,6 @@
 import type { IconName } from '@/icons/icon-data';
 import { cn } from '@/lib/cn';
-import { IconButton, type IconButtonSize } from '@/components/atoms/icon-button';
+import { IconButton } from '@/components/atoms/icon-button';
 import { Tooltip } from '@/components/atoms/tooltip/tooltip';
 
 export interface SocialLink {
@@ -11,19 +11,20 @@ export interface SocialLink {
 export interface SocialLinksProps {
   links: readonly SocialLink[];
   label: string;
-  size?: IconButtonSize;
   className?: string;
 }
 
 /** A labelled group of links to social profiles. */
-export function SocialLinks({ links, label, size = 'md', className }: SocialLinksProps) {
+export function SocialLinks({ links, label, className }: SocialLinksProps) {
   return (
     <nav aria-label={label} className={cn('w-social-links', className)}>
       <ul>
         {links.map((link) => (
           <li key={link.href}>
             <Tooltip content={link.label} describeChild={false}>
-              <IconButton href={link.href} icon={link.icon} label={link.label} size={size} />
+              <IconButton asChild icon={link.icon} variant="secondary">
+                <a href={link.href}>{link.label}</a>
+              </IconButton>
             </Tooltip>
           </li>
         ))}

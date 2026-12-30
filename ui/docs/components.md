@@ -163,13 +163,14 @@ only child; an external one carries `target="_blank"` and `rel="noopener norefer
 
 ## Icon button
 
-Actions with a universal icon and no room for text: theme, menu, share, social profiles.
-`md` (44px) in bars, `lg` (50px) in heroes and footers. `label` is required and becomes the
-accessible name.
+Actions with a universal icon and no room for text: close, menu, share, social profiles. Always
+44px. `aria-label` is required and becomes the accessible name. The full reference is its Docs
+page in Storybook.
 
-- Toggle: `pressed` sets `aria-pressed`. If the name changes with the state, pass
-  `pressedLabel` ("Save" to "Saved") and the name carries the state instead.
-- Counter: `count` shows a number after the icon (likes, comments) and is read after the label.
+- Variants: `ghost` in toolbars, `secondary` on its own, `danger` to delete, `field` inside a field.
+- Toggle: `pressed` sets `aria-pressed` and `pressedIcon` swaps the glyph; the name never changes.
+- Counter: `count` shows a number after the icon (likes, comments) and is read after the name.
+- Link: `asChild` with a link, whose text becomes the name.
 
 ## Floating button
 
@@ -285,8 +286,8 @@ group related choices with a fieldset and legend. Set `required` on mandatory co
 connect guidance or errors with `aria-describedby`. `Select` exposes `required` to assistive
 technology, but its value must also be validated on form submission.
 
-Accessible names and content come from props: `IconButton`, `FloatingButton`, `ThemeToggle` and
-`ProgressBar` require `label`; `LanguageToggle` requires `code`, `language` and `lang`. An
+Accessible names and content come from props: `IconButton` requires `aria-label`;
+`FloatingButton`, `ThemeToggle` and `ProgressBar` require `label`; `LanguageToggle` requires `code`, `language` and `lang`. An
 informative `Icon` needs `label`; omit it for a decorative icon. Links need an `href` and meaningful
 children, and `Heading` needs the level appropriate to the page. `Spinner` takes a label when it is
 responsible for announcing loading; decorative markers and skeletons are hidden from assistive

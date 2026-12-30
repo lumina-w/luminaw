@@ -120,7 +120,8 @@ export function Sidebar({
             <IconButton
               className="w-sidebar__collapse"
               icon={collapsed ? 'arrow-right' : 'arrow-left'}
-              label={collapsed ? expandLabel : collapseLabel}
+              aria-label={collapsed ? expandLabel : collapseLabel}
+              variant="secondary"
               onClick={() => setCollapsed(!collapsed)}
             />
           </div>

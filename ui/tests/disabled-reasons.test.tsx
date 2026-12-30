@@ -41,17 +41,17 @@ describe('disabled controls with a reason', () => {
     const onClick = vi.fn();
     render(
       <IconButton
+        asChild
         disabled
         disabledReason="Sign in to share"
-        href="/share"
         icon="share-network"
-        label="Share"
         onClick={onClick}
-      />,
+      >
+        <a href="/share">Share</a>
+      </IconButton>,
     );
     const link = screen.getByRole('link', { name: 'Share' });
-    expect(link).not.toHaveAttribute('href');
-    expect(link).toHaveAttribute('tabindex', '0');
+    expect(link).toHaveAttribute('aria-disabled', 'true');
     expect(link).toHaveAccessibleDescription('Sign in to share');
     await userEvent.click(link);
     expect(onClick).not.toHaveBeenCalled();

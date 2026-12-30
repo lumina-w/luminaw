@@ -30,6 +30,7 @@ export function SyncStatus() {
   const { online } = useConnectivity();
   const { pending, failed, syncing, syncedAt } = useSyncState();
   const [open, setOpen] = useState(false);
+  const [hinted, setHinted] = useState(false);
   const copy = t.offline;
   const waiting = pending.length > 0;
   const count = (template: string, one: string, n: number) =>
@@ -128,6 +129,7 @@ export function SyncStatus() {
     label = copy.status.synced;
   }
 
+  const busy = online && syncing;
   const dates = dateFormatter(locale, auth.user?.timezone);
   const stateName = {
     synced: copy.status.synced,
@@ -149,12 +151,21 @@ export function SyncStatus() {
 
   return (
     <>
-      <Tooltip content={label} describeChild={false} side="bottom">
+      {/* While it syncs, the button shows its own tooltip with the same text. */}
+      <Tooltip
+        content={label}
+        describeChild={false}
+        side="bottom"
+        open={hinted && !busy}
+        onOpenChange={setHinted}
+      >
         <IconButton
           icon={icon}
-          label={label}
+          aria-label={label}
           count={badge}
-          loading={online && syncing}
+          loading={busy}
+          loadingReason={label}
+          variant="secondary"
           onClick={() => setOpen(true)}
         />
       </Tooltip>

@@ -1,0 +1,551 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Calendar, Eye, Trash2 } from 'lucide-react';
+import { Button } from '@/components/atoms/button';
+import { IconButton } from '@/components/atoms/icon-button';
+import * as IconButtonStories from './icon-button.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
+import { ComponentTokens, PracticeExample, PropsTable, ThemePreview } from '@/foundations/blocks';
+
+<Meta of={IconButtonStories} />
+
+# IconButton
+
+## Overview
+
+**Status:** `beta`
+
+An icon button runs an action shown only by an icon, such as closing a dialog or showing a password. It is 44 px, square or round, and its name comes from `aria-label`, which its type requires.
+
+An [Icon](?path=/docs/atoms-icon--docs) is its visible content, a [Spinner](?path=/docs/atoms-spinner--docs) takes the icon's place while the action runs, and a [Tooltip](?path=/docs/atoms-tooltip--docs) says why the button is disabled or what is running.
+
+## When to use
+
+- **A well-known action in tight space:** close, search, more options.
+- **A toggle:** show a password or save an article, with `pressed`.
+- **An action the icon alone does not explain:** Use [Button](?path=/docs/atoms-button--docs) with a label instead.
+- **Moving to another page with text:** Use [Link](?path=/docs/atoms-link--docs) instead.
+
+## Anatomy
+
+1. **Container:** a 44 px square or circle, transparent or outlined.
+2. **Icon:** an [Icon](?path=/docs/atoms-icon--docs) at `md`, hidden from assistive technology, in the colour of the variant. With `pressedIcon` both glyphs are drawn on top of each other and cross-fade when `pressed` changes.
+3. **Counter:** an optional number after the icon, passed in `count`; the button then grows with it.
+4. **Spinner:** a [Spinner](?path=/docs/atoms-spinner--docs) at `md` in the place of the icon while `loading`.
+5. **Tooltip:** a [Tooltip](?path=/docs/atoms-tooltip--docs) on a disabled or loading button, with its `disabledReason` or `loadingReason`.
+6. **Name of a link:** with `asChild`, the text of the link in a [VisuallyHidden](?path=/docs/atoms-visuallyhidden--docs).
+
+<ThemePreview of={IconButtonStories.Playground} layout="light" />
+
+## Variants
+
+### Ghost
+
+No container until the pointer is over it; the quiet default.
+
+**When to use:** a toolbar or the header of a dialog.
+
+**When not to use:** a standalone action over busy content; use `secondary` instead. Inside a field; use `field`.
+
+<ThemePreview of={IconButtonStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Icon', token: '--w-color-text-secondary', utility: 'text-fg-muted' },
+    { part: 'Icon on hover', token: '--w-color-text-primary', utility: 'hover:text-fg' },
+    { part: 'Fill on hover', token: '--w-color-bg-subtle', utility: 'hover:bg-subtle' },
+  ]}
+/>
+
+### Secondary
+
+An outlined container, so the button reads as a control on its own.
+
+**When to use:** an action outside a toolbar, such as the menu of a header or the save button of a card.
+
+**When not to use:** a row of many actions, where the outlines add noise; use `ghost` instead.
+
+<ThemePreview of={IconButtonStories.Secondary} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Container fill', token: '--w-color-bg-surface', utility: 'bg-surface' },
+    { part: 'Container border', token: '--w-color-border-strong', utility: 'border-border-strong' },
+    { part: 'Container border width', token: '--w-border-width-thin', utility: 'border' },
+    { part: 'Icon', token: '--w-color-text-primary', utility: 'text-fg' },
+    { part: 'Fill on hover', token: '--w-color-bg-subtle', utility: 'hover:bg-subtle' },
+  ]}
+/>
+
+### Danger
+
+A ghost in the danger colours, for an action that deletes.
+
+**When to use:** the trash icon of a row; the deletion then asks for confirmation or can be undone.
+
+**When not to use:** closing, clearing or removing a filter; use `ghost` or `field` instead.
+
+<ThemePreview of={IconButtonStories.Danger} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Icon', token: '--w-color-status-danger', utility: 'text-danger' },
+    {
+      part: 'Fill on hover and pressed',
+      token: '--w-color-status-danger-subtle',
+      utility: 'hover:bg-danger-subtle',
+    },
+  ]}
+/>
+
+### Field
+
+A control inside a field. It never has a fill, so it does not cover the text.
+
+**When to use:** an action that lives inside an input, such as showing a password or clearing a search.
+
+**When not to use:** outside a field, where nothing shows that it is a button; use `ghost` or `secondary` instead.
+
+<ThemePreview of={IconButtonStories.Field} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Icon', token: '--w-color-text-secondary', utility: 'text-fg-muted' },
+    {
+      part: 'Icon on hover and pressed',
+      token: '--w-color-text-primary',
+      utility: 'hover:text-fg',
+    },
+  ]}
+/>
+
+### Counter
+
+A number after the icon, separated by a line in the same colour.
+
+**When to use:** an action whose number helps to decide, such as changes waiting or likes.
+
+**When not to use:** a count that is not about the action; show it as text next to the button instead.
+
+<ThemePreview of={IconButtonStories.Count} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Counter type', token: '--w-font-label-md-size' },
+    { part: 'Counter family', token: '--w-typeface-code', utility: 'font-mono' },
+    { part: 'Gap between icon and counter', token: '--w-gap-xs', utility: 'gap-2' },
+    { part: 'Container padding', token: '--w-space-3', utility: 'px-3' },
+  ]}
+/>
+
+### Link
+
+With `asChild` the button gives its look to a link, and the text of the link names it.
+
+**When to use:** a destination known by its mark, such as a social profile.
+
+**When not to use:** an action in the current view; leave `asChild` out.
+
+<ThemePreview of={IconButtonStories.AsLink} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    {
+      part: 'Name',
+      component: 'Atoms/VisuallyHidden',
+      utility: 'sr-only',
+      value: 'read by screen readers only',
+    },
+  ]}
+/>
+
+## Sizes
+
+There is one size, 44 px, so every icon button meets the target size. `shape` sets the corners.
+
+### Square
+
+The default: its corners match the buttons and fields of the same row.
+
+**When to use:** next to buttons and fields.
+
+**When not to use:** a standalone round action over a photo; use `circle` instead.
+
+<ThemePreview of={IconButtonStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Corners', token: '--w-radius-control', utility: 'rounded-control' }]}
+/>
+
+### Circle
+
+A round button, shown here with `secondary`.
+
+**When to use:** a standalone round action over a card or a photo.
+
+**When not to use:** a toolbar next to square controls; use `square` instead.
+
+<ThemePreview of={IconButtonStories.Circle} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Corners', token: '--w-radius-round' }]} />
+
+## States
+
+### Default
+
+The action is available and nothing is over it or focusing it.
+
+**When to use:** every icon button whose action can run now.
+
+**When not to use:** an action that cannot run yet; use Disabled instead.
+
+<ThemePreview of={IconButtonStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Cursor', utility: 'cursor-pointer', value: 'pointer' }]}
+/>
+
+### Hover
+
+A pointer is over it: it takes a soft fill, and `field` only darkens its icon.
+
+**When to use:** shown by the browser on any available button under a pointer.
+
+**When not to use:** a disabled or loading button, which does not react.
+
+<ThemePreview of={IconButtonStories.Hover} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Fill, ghost and secondary', token: '--w-color-bg-subtle', utility: 'hover:bg-subtle' },
+    {
+      part: 'Fill, danger',
+      token: '--w-color-status-danger-subtle',
+      utility: 'hover:bg-danger-subtle',
+    },
+  ]}
+/>
+
+### Focus
+
+The button has keyboard focus and shows the 2 px focus outline.
+
+**When to use:** shown by the browser when the button is reached with the keyboard, also when it is disabled or loading.
+
+**When not to use:** never removed or restyled.
+
+<ThemePreview of={IconButtonStories.Focus} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Focus outline width', token: '--w-focus-ring-width' },
+    { part: 'Focus outline offset', token: '--w-focus-ring-offset' },
+    { part: 'Focus outline colour', token: '--w-color-focus-ring', utility: 'outline-focus' },
+  ]}
+/>
+
+### Active
+
+The pointer or a key holds the button: it shrinks to 94%.
+
+**When to use:** shown while the button is held; with reduced motion only the colour changes.
+
+**When not to use:** to mark a toggle that is on; use Pressed instead.
+
+<ThemePreview of={IconButtonStories.Active} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Container scale', utility: 'active:scale-[0.94]', value: '0.94' }]}
+/>
+
+### Pressed
+
+A toggle that is on: a tinted fill, a blue icon and, with `pressedIcon`, another glyph.
+
+**When to use:** a toggle, such as show password, while it is on.
+
+**When not to use:** a plain action; leave `pressed` out.
+
+<ThemePreview of={IconButtonStories.Pressed} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Fill', token: '--w-color-accent-subtle', utility: 'bg-accent-subtle' },
+    { part: 'Icon', token: '--w-color-text-link', utility: 'text-link' },
+  ]}
+/>
+
+### Pressed, secondary
+
+The same toggle on the outlined variant: the fill changes and the border stays.
+
+**When to use:** a toggle on an outlined button.
+
+**When not to use:** a plain action; leave `pressed` out.
+
+<ThemePreview of={IconButtonStories.SecondaryPressed} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Container border', token: '--w-color-border-strong', utility: 'border-border-strong' },
+  ]}
+/>
+
+### Pressed, field
+
+The toggle inside a field: no fill, a darker icon and the other glyph.
+
+**When to use:** the password toggle of an input while the password shows.
+
+**When not to use:** outside a field; use the pressed state of `ghost` or `secondary` instead.
+
+<ThemePreview of={IconButtonStories.FieldPressed} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Icon', token: '--w-color-text-primary', utility: 'text-fg' }]}
+/>
+
+### Disabled
+
+The action is not available yet: faded, focusable, with the reason in a tooltip.
+
+**When to use:** an action that needs something first; pass `disabled` and `disabledReason`.
+
+**When not to use:** an action that is running; use Loading instead.
+
+<ThemePreview of={IconButtonStories.Disabled} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Container opacity', token: '--w-opacity-disabled' },
+    { part: 'Cursor', utility: 'cursor-not-allowed', value: 'not-allowed' },
+    { part: 'Tooltip', component: 'Atoms/Tooltip' },
+  ]}
+/>
+
+### Loading
+
+The action is running: it looks disabled and a spinner replaces the icon.
+
+**When to use:** from the click until the action ends; pass `loading` and `loadingReason`.
+
+**When not to use:** a wait of the whole page; use PageLoader or a Skeleton instead.
+
+<ThemePreview of={IconButtonStories.Loading} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Spinner', component: 'Atoms/Spinner' },
+    { part: 'Cursor', utility: 'cursor-progress', value: 'progress' },
+  ]}
+/>
+
+## Responsive
+
+### Phone
+
+Below 768 px the button keeps its 44 px and never shrinks in a row.
+
+**Applies:** container below 768 px.
+
+**Behaviour:** `fixed`.
+
+<ThemePreview of={IconButtonStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Container', utility: 'shrink-0', value: 'never shrinks' }]}
+/>
+
+### Tablet
+
+From 768 px nothing changes from Phone.
+
+**Applies:** container from 768 to 1023 px.
+
+**Behaviour:** `fixed`.
+
+<ThemePreview of={IconButtonStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Container layout', utility: 'inline-flex', value: '44 px' }]}
+/>
+
+### Desktop
+
+From 1024 px nothing changes from Tablet.
+
+**Applies:** container from 1024 px.
+
+**Behaviour:** `fixed`.
+
+<ThemePreview of={IconButtonStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Icon', utility: 'items-center', value: 'centred' }]}
+/>
+
+## Shared tokens
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Container', token: '--w-size-touch-target', utility: 'size-touch' },
+    { part: 'Icon and Spinner size', component: 'Atoms/Icon', token: '--w-size-icon-md' },
+    { part: 'Transition duration', token: '--w-duration-base' },
+    { part: 'Transition easing', token: '--w-easing-standard' },
+  ]}
+/>
+
+## Props
+
+<PropsTable
+  of={IconButtonStories}
+  requiredWhen={{
+    'aria-label': 'Unless asChild is true',
+    children: 'When asChild is true',
+    disabledReason: 'When disabled is true',
+    loadingReason: 'When loading is true',
+  }}
+/>
+
+A disabled or loading icon button requires `disabledReason` or `loadingReason`, the text of its [Tooltip](?path=/docs/atoms-tooltip--docs); with both, the tooltip shows `disabledReason`. `disabled` sets `aria-disabled`, not the native attribute, so the button keeps its focus and its name. `pressed` makes a toggle: `true` and `false` both set `aria-pressed`, and leaving it out makes a plain action. Every attribute of the native `button` passes through; `type` defaults to `button`. An external link in `asChild` carries `target="_blank"` and `rel="noopener noreferrer"`.
+
+## Accessibility
+
+- [1.1.1 Non-text Content](https://www.w3.org/TR/WCAG22/#non-text-content). Non-text content has a text alternative. `aria-label` is required by the type and names the button; the icon is hidden.
+- [1.4.11 Non-text Contrast](https://www.w3.org/TR/WCAG22/#non-text-contrast). User interface components have 3:1 against their surroundings. The icon of every variant and the border of `secondary` have it on the page, on a card and on their own fills, in both themes.
+- [1.4.13 Content on Hover or Focus](https://www.w3.org/TR/WCAG22/#content-on-hover-or-focus). Content shown on hover or focus can be dismissed and hovered, and stays visible. The tooltip of a disabled or loading button closes with Escape and stays open while the pointer is over it.
+- [2.1.1 Keyboard](https://www.w3.org/TR/WCAG22/#keyboard). Every function works from a keyboard. It is a native `button`, activated with Enter and Space.
+- [2.4.7 Focus Visible](https://www.w3.org/TR/WCAG22/#focus-visible). A focused control shows a visible indicator. A 2 px outline of `focus-ring`, offset 2 px.
+- [2.5.8 Target Size (Minimum)](https://www.w3.org/TR/WCAG22/#target-size-minimum). A target is at least 24 by 24 CSS pixels. Every icon button is at least 44 by 44.
+- [4.1.2 Name, Role, Value](https://www.w3.org/TR/WCAG22/#name-role-value). Controls expose their name, role and state. `aria-label` names it, `aria-pressed`, `aria-disabled` and `aria-busy` expose its state, and the tooltip describes it through `aria-describedby`.
+
+<table>
+  <thead>
+    <tr>
+      <th>Key</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <kbd>Enter</kbd>
+      </td>
+      <td>Activates the button.</td>
+    </tr>
+    <tr>
+      <td>
+        <kbd>Space</kbd>
+      </td>
+      <td>Activates the button.</td>
+    </tr>
+    <tr>
+      <td>
+        <kbd>Tab</kbd>
+      </td>
+      <td>Moves focus to the button, also when it is disabled or loading.</td>
+    </tr>
+    <tr>
+      <td>
+        <kbd>Escape</kbd>
+      </td>
+      <td>Closes the tooltip of a disabled or loading button.</td>
+    </tr>
+  </tbody>
+</table>
+
+It follows the WAI-ARIA Authoring Practices [button pattern](https://www.w3.org/WAI/ARIA/apg/patterns/button/).
+
+## Content
+
+- **Name:** the action as a verb (Close, Show password), translated by the product.
+- **Toggle:** the same name in both states; `aria-pressed` says whether it is on.
+- **Reasons:** `disabledReason` says what enables the button and `loadingReason` what is running, in one short sentence.
+- **Counter:** a whole number; the name says what it counts.
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Name the action.
+        <PracticeExample>
+          <code>{'<IconButton icon={X} aria-label="Close" />'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Name the glyph.
+        <PracticeExample>
+          <code>{'<IconButton icon={X} aria-label="X icon" />'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Keep one name for a toggle.
+        <PracticeExample>
+          <IconButton aria-label="Show password" icon={Eye} pressed />
+        </PracticeExample>
+      </td>
+      <td>
+        Swap the name on every press.
+        <PracticeExample>
+          <code>{'aria-label={shown ? "Hide" : "Show"}'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Use a familiar icon.
+        <PracticeExample>
+          <IconButton aria-label="Open the calendar" icon={Calendar} variant="secondary" />
+        </PracticeExample>
+      </td>
+      <td>
+        Use an icon alone for an action that cannot be undone.
+        <PracticeExample>
+          <IconButton aria-label="Delete account" icon={Trash2} variant="danger" />
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Use Button when the action needs words.
+        <PracticeExample>
+          <Button variant="dangerGhost">Delete account</Button>
+        </PracticeExample>
+      </td>
+      <td>
+        Shrink an icon button below 44 px.
+        <PracticeExample>
+          <code>{'<IconButton className="size-6" />'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>

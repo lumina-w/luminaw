@@ -1,154 +1,216 @@
 'use client';
 
+import { Slot } from '@radix-ui/react-slot';
 import {
-  useId,
-  type AnchorHTMLAttributes,
-  type ButtonHTMLAttributes,
+  Children,
+  cloneElement,
+  type ComponentProps,
+  isValidElement,
   type MouseEvent,
-  type Ref,
+  type ReactElement,
+  type ReactNode,
 } from 'react';
-import type { IconName } from '@/icons/icon-data';
-import { cn } from '@/lib/cn';
-import { describedBy, type DisabledState } from '@/lib/disabled';
-import { externalRel } from '@/lib/link';
+import type { ButtonLoadingProps } from '@/components/atoms/button/button';
 import { Icon } from '@/components/atoms/icon/icon';
 import { Spinner } from '@/components/atoms/spinner/spinner';
-import { DisabledReason } from '@/lib/disabled-reason';
+import { VisuallyHidden } from '@/components/atoms/visually-hidden/visually-hidden';
+import { cn } from '@/lib/cn';
+import type { DisabledState } from '@/lib/disabled';
+import { type Glyph, glyphProps } from '@/lib/glyph';
+import { InactiveTooltip, useInactive } from '@/lib/inactive';
 
-type NativeButton = Omit<
-  ButtonHTMLAttributes<HTMLButtonElement>,
-  'children' | 'className' | 'disabled'
-> & {
-  ref?: Ref<HTMLButtonElement>;
-  href?: undefined;
-};
-type NativeLink = Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'children' | 'className'> & {
-  ref?: Ref<HTMLAnchorElement>;
-  /** Renders an `<a>`; external links (`target="_blank"`) get `rel="noopener noreferrer"`. */
-  href: string;
-};
-const blockClick = (event: MouseEvent) => event.preventDefault();
+export type IconButtonShape = 'square' | 'circle';
+export type IconButtonVariant = 'danger' | 'field' | 'ghost' | 'secondary';
 
-/** Shared wiring of a disabled or loading button or link. */
-function useInert(disabled: boolean | undefined, loading: boolean, reason: string | undefined) {
-  const id = useId();
-  const inert = Boolean(disabled || loading);
-  /** Tooltip id, only while disabled with a reason. */
-  const hint = disabled && reason ? id : undefined;
-  const aria = (own: string | undefined) => ({
-    'aria-busy': loading || undefined,
-    'aria-disabled': inert || undefined,
-    'aria-describedby': describedBy(own, hint),
-  });
-  return { inert, hint, aria };
-}
-
-export type IconButtonSize = 'md' | 'lg';
-
-type IconButtonContentProps = {
-  /** Accessible name, rendered as visually hidden text. */
-  label: string;
-  icon: IconName;
-  size?: IconButtonSize;
-  /** Visible counter next to the icon (likes, comments); read after the label. */
-  count?: number;
-  loading?: boolean;
-  className?: string;
-};
-
-type IconButtonToggleProps =
+/** An icon button is named by `aria-label`, or by the text of the link it is drawn on. */
+export type IconButtonNameProps =
   | {
-      /** Toggle state (`aria-pressed`): theme switch, like, save. */
-      pressed?: boolean;
-      pressedLabel?: never;
+      /** The accessible name: an icon button has no visible text. */
+      'aria-label': string;
+      asChild?: false;
+      children?: never;
     }
   | {
-      /** Toggle state; required when the accessible name changes in the pressed state. */
-      pressed: boolean;
+      'aria-label'?: never;
       /**
-       * Name while pressed, stating the state ("Saved" for "Save"). When set, the name carries
-       * the state and `aria-pressed` is left out, so screen readers do not announce it twice.
+       * Gives the look and behaviour of the button to its only child, a link or a router link. The
+       * text of the child names it and is read by screen readers only.
        */
-      pressedLabel: string;
+      asChild: true;
+      /** The link, with its name as text. */
+      children: ReactElement;
     };
 
-type IconButtonControlProps =
-  | (NativeButton & DisabledState & IconButtonToggleProps)
-  | (NativeLink & DisabledState & { pressed?: never; pressedLabel?: never });
+interface IconButtonOwnProps {
+  /** A visible counter after the icon, such as likes; read after the name. */
+  count?: number;
+  /**
+   * The Lucide icon, drawn by Icon at `md` and hidden from assistive technology. A name of the
+   * earlier icon set also works until every component uses Lucide.
+   */
+  icon: Glyph;
+  /**
+   * Makes it a toggle: sets `aria-pressed` and the pressed colours of the variant. Leave it out
+   * for a plain action; `false` is a toggle that is off.
+   */
+  pressed?: boolean;
+  /** The icon while `pressed`, such as EyeOff for Eye; the two cross-fade. */
+  pressedIcon?: Glyph;
+  /** `square` with the `control` radius, or `circle`; both are 44 px. */
+  shape?: IconButtonShape;
+  /**
+   * `ghost` has no fill until hover; `secondary` is outlined on a surface; `danger` is a ghost in
+   * the danger colours, for an action that deletes; `field` is only for a control inside a field,
+   * such as the password toggle of Input, and never has a fill.
+   */
+  variant?: IconButtonVariant;
+}
 
-export type IconButtonProps = IconButtonContentProps & IconButtonControlProps;
+export type IconButtonProps = Omit<
+  ComponentProps<'button'>,
+  'aria-label' | 'children' | 'disabled'
+> &
+  IconButtonNameProps &
+  DisabledState &
+  ButtonLoadingProps &
+  IconButtonOwnProps;
 
-export function IconButton(props: IconButtonProps) {
-  const {
-    label,
-    pressedLabel,
-    icon,
-    size = 'md',
-    pressed,
-    count,
-    loading = false,
-    className,
-    disabled,
-    disabledReason,
-    ...rest
-  } = props;
-  const { inert, hint, aria } = useInert(disabled, loading, disabledReason);
-  const name = pressed && pressedLabel ? pressedLabel : label;
-  const ariaPressed = pressedLabel ? undefined : pressed;
-  const classes = cn(
-    'w-icon-button',
-    `w-icon-button--${size}`,
-    pressed && 'w-icon-button--pressed',
-    count !== undefined && 'w-icon-button--count',
-    className,
+const variantClasses: Record<IconButtonVariant, string> = {
+  danger:
+    'bg-transparent text-danger not-data-inactive:hover:bg-danger-subtle not-data-inactive:active:bg-danger-subtle',
+  field: 'bg-transparent text-fg-muted not-data-inactive:hover:text-fg',
+  ghost:
+    'bg-transparent text-fg-muted not-data-inactive:hover:bg-subtle not-data-inactive:hover:text-fg not-data-inactive:active:bg-subtle',
+  secondary:
+    'border border-border-strong bg-surface text-fg not-data-inactive:hover:bg-subtle not-data-inactive:active:bg-subtle',
+};
+
+const pressedClasses: Record<IconButtonVariant, string> = {
+  danger: 'bg-danger-subtle',
+  field: 'text-fg',
+  ghost: 'bg-accent-subtle text-link',
+  secondary: 'bg-accent-subtle text-link',
+};
+
+const fade =
+  'text-inherit transition-[opacity,scale] duration-(--w-duration-base) ease-standard motion-reduce:transition-none';
+
+/** The glyph, or two glyphs that cross-fade on `pressed`, so the swap eases in and out. */
+function PressedGlyph({
+  icon,
+  pressed,
+  pressedIcon,
+}: Pick<IconButtonOwnProps, 'icon' | 'pressed' | 'pressedIcon'>) {
+  if (!pressedIcon) return <Icon {...glyphProps(icon)} className="text-inherit" />;
+  return (
+    <span className="relative inline-flex">
+      <Icon
+        {...glyphProps(icon)}
+        className={cn(fade, pressed ? 'scale-75 opacity-0' : 'scale-100 opacity-100')}
+      />
+      <Icon
+        {...glyphProps(pressedIcon)}
+        className={cn(
+          'absolute inset-0',
+          fade,
+          pressed ? 'scale-100 opacity-100' : 'scale-75 opacity-0',
+        )}
+      />
+    </span>
   );
-  const content = (
+}
+
+export function IconButton({
+  'aria-label': label,
+  asChild = false,
+  children,
+  className,
+  count,
+  disabled = false,
+  disabledReason,
+  icon,
+  loading = false,
+  loadingReason,
+  onClick,
+  pressed,
+  pressedIcon,
+  shape = 'square',
+  type = 'button',
+  variant = 'ghost',
+  ...props
+}: IconButtonProps) {
+  const inactive = disabled || loading;
+  const state = useInactive(
+    disabled ? disabledReason : loading && loadingReason,
+    props['aria-describedby'],
+  );
+  const counted = count !== undefined;
+  const content = (name: ReactNode) => (
     <>
-      {loading ? <Spinner /> : <Icon name={icon} size={size} />}
-      <span className="w-sr-only">{name}</span>
-      {count !== undefined && (
+      {loading ? (
+        <Spinner />
+      ) : (
+        <PressedGlyph icon={icon} pressed={pressed} pressedIcon={pressedIcon} />
+      )}
+      {name}
+      {counted && (
         <>
           {' '}
-          <span className="w-icon-button__count">{count}</span>
+          <span className="border-s border-current ps-2 font-mono text-(length:--w-font-label-md-size) leading-none">
+            {count}
+          </span>
         </>
       )}
     </>
   );
-
-  if (rest.href !== undefined) {
-    const { href, target, rel, onClick, ...anchor } = rest;
-    return (
-      <DisabledReason id={hint} reason={disabledReason}>
-        <a
-          className={classes}
-          href={inert ? undefined : href}
-          rel={inert ? undefined : externalRel(target, rel)}
-          role={inert ? 'link' : undefined}
-          tabIndex={inert ? 0 : undefined}
-          target={inert ? undefined : target}
-          {...anchor}
-          {...aria(anchor['aria-describedby'])}
-          onClick={inert ? blockClick : onClick}
-        >
-          {content}
-        </a>
-      </DisabledReason>
-    );
-  }
-
-  const { type = 'button', onClick, ...button } = rest;
+  // With asChild the child keeps its element and props; its text becomes the hidden name.
+  const child = asChild ? Children.only(children) : null;
+  const Root = asChild ? Slot : 'button';
   return (
-    <DisabledReason id={hint} reason={disabledReason}>
-      <button
-        aria-pressed={ariaPressed}
-        className={classes}
-        type={type}
-        {...button}
-        {...aria(button['aria-describedby'])}
-        onClick={inert ? blockClick : onClick}
+    <InactiveTooltip
+      id={state.id}
+      keep={Boolean(disabledReason || loadingReason)}
+      reason={state.reason}
+    >
+      <Root
+        type={asChild ? undefined : type}
+        aria-label={counted && label ? `${label} ${count}` : label}
+        aria-pressed={pressed}
+        {...props}
+        aria-busy={loading || undefined}
+        aria-describedby={state.describedBy}
+        aria-disabled={inactive || undefined}
+        data-icon-button={variant}
+        data-inactive={inactive || undefined}
+        className={cn(
+          'inline-flex size-touch shrink-0 cursor-pointer items-center justify-center p-0 no-underline transition-[background-color,border-color,color,scale] duration-(--w-duration-base) ease-standard motion-safe:not-data-inactive:active:scale-[0.94]',
+          shape === 'circle' ? 'rounded-(--w-radius-round)' : 'rounded-control',
+          variantClasses[variant],
+          pressed && pressedClasses[variant],
+          pressed &&
+            'forced-colors:bg-[Highlight] forced-colors:text-[HighlightText] forced-colors:forced-color-adjust-none',
+          counted && 'w-auto min-w-touch gap-2 px-3',
+          inactive && 'opacity-(--w-opacity-disabled)',
+          loading && 'cursor-progress',
+          disabled && 'cursor-not-allowed',
+          className,
+        )}
+        onClick={(event: MouseEvent<HTMLButtonElement>) => {
+          if (inactive) {
+            event.preventDefault();
+            return;
+          }
+          onClick?.(event);
+        }}
       >
-        {content}
-      </button>
-    </DisabledReason>
+        {isValidElement<{ children?: ReactNode }>(child)
+          ? cloneElement(
+              child,
+              undefined,
+              content(<VisuallyHidden>{child.props.children}</VisuallyHidden>),
+            )
+          : content(null)}
+      </Root>
+    </InactiveTooltip>
   );
 }

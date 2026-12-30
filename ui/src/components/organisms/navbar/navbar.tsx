@@ -183,7 +183,8 @@ export function Navbar({
         <span ref={toggleRef} className="w-navbar__toggle">
           <IconButton
             icon={open ? 'x' : 'list'}
-            label={open ? closeLabel : openLabel}
+            aria-label={open ? closeLabel : openLabel}
+            variant="secondary"
             aria-controls={menuId}
             aria-expanded={open}
             onClick={() => setOpen(!open)}

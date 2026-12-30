@@ -168,9 +168,10 @@ export function DropdownMenu({
           className={cn('w-menu__trigger', triggerClassName)}
           icon={icon}
           id={`${id}-trigger`}
-          label={label}
+          aria-label={label}
           onClick={() => (open ? close(false) : openMenu(enabled[0]))}
           onKeyDown={onTriggerKeyDown}
+          variant="secondary"
         />
       ) : (
         <Button

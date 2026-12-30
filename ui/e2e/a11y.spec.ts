@@ -17,7 +17,7 @@ const stories = [
   'atoms-heading--default',
   'atoms-helpertext--default',
   'atoms-icon--playground',
-  'atoms-iconbutton--default',
+  'atoms-iconbutton--playground',
   'atoms-index--default',
   'atoms-input--default',
   'atoms-kbd--default',

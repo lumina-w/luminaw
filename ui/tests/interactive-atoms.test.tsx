@@ -125,7 +125,7 @@ describe('Tooltip', () => {
   it('hides a label tooltip from screen readers', () => {
     render(
       <Tooltip content="Share" defaultOpen describeChild={false} side="bottom">
-        <IconButton icon="share-network" label="Share" />
+        <IconButton icon="share-network" aria-label="Share" />
       </Tooltip>,
     );
     expect(screen.getByRole('button', { name: 'Share' })).not.toHaveAttribute('aria-describedby');

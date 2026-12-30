@@ -74,7 +74,7 @@ const cases: Array<[string, (native: Native) => ReactElement]> = [
       </Button>
     ),
   ],
-  ['IconButton', (native) => <IconButton icon="check" label="Done" {...native} />],
+  ['IconButton', (native) => <IconButton icon="check" aria-label="Done" {...native} />],
   ['Chip', (native) => <Chip {...native}>Design</Chip>],
   [
     'FilterChip',

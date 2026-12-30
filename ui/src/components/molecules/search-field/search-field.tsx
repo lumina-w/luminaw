@@ -128,9 +128,9 @@ export function SearchField({
         />
         {canClear ? (
           <IconButton
-            label={clearLabel}
+            aria-label={clearLabel}
             icon="x"
-            size="md"
+            variant="field"
             className="w-search__clear"
             onClick={clear}
           />

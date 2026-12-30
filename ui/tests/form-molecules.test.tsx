@@ -506,7 +506,7 @@ describe('Navbar account menu', () => {
     const { container } = render(
       <Navbar
         {...props}
-        status={<IconButton icon="cloud-check" label="Synced" />}
+        status={<IconButton icon="cloud-check" aria-label="Synced" />}
         search={<span data-testid="search" />}
         account={{ label: 'Alex Rivera', items: [] }}
       />,
@@ -524,7 +524,7 @@ describe('Navbar account menu', () => {
       />,
     );
     const trigger = screen.getAllByRole('button', { name: 'Alex Rivera' })[0] as HTMLElement;
-    expect(trigger).toHaveClass('w-icon-button');
+    expect(trigger).toHaveAttribute('data-icon-button');
     expect(trigger).toHaveAttribute('aria-haspopup', 'menu');
   });
 

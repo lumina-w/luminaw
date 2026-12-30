@@ -4,6 +4,7 @@ import { useEffect, useState, useSyncExternalStore } from 'react';
 import { IconButton } from '@/components/atoms/icon-button';
 import type { IconName } from '@/icons/icon-data';
 import { cn } from '@/lib/cn';
+import { externalRel } from '@/lib/link';
 import { timing } from '@/tokens/timing';
 
 export type ShareNetwork = 'x' | 'linkedin' | 'facebook' | 'whatsapp' | 'email';
@@ -86,27 +87,28 @@ export function ShareActions({
       {nativeLabel != null && canShare ? (
         <IconButton
           icon="share-network"
-          label={nativeLabel}
+          aria-label={nativeLabel}
+          variant="secondary"
           onClick={() => {
             navigator.share({ url, title }).catch(() => undefined);
           }}
         />
       ) : undefined}
       {targets.map((target) => (
-        <IconButton
-          key={target.network}
-          icon={icons[target.network]}
-          label={target.label}
-          href={shareHref(target.network, url, title)}
-          target={target.network === 'email' ? undefined : '_blank'}
-        />
+        <IconButton key={target.network} asChild icon={icons[target.network]} variant="secondary">
+          <a
+            href={shareHref(target.network, url, title)}
+            {...(target.network !== 'email' && { rel: externalRel('_blank'), target: '_blank' })}
+          >
+            {target.label}
+          </a>
+        </IconButton>
       ))}
       {copyLabel != null ? (
         <IconButton
           icon={copied ? 'check' : 'link'}
-          label={copyLabel}
-          pressed={copied}
-          pressedLabel={copiedLabel ?? copyLabel}
+          aria-label={copied ? (copiedLabel ?? copyLabel) : copyLabel}
+          variant="secondary"
           onClick={() => {
             navigator.clipboard
               .writeText(url)

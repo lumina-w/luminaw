@@ -175,9 +175,11 @@ export function ArticleCard({
               </Button>
             )}
             <IconButton
-              label={saveLabel}
-              icon={saved ? 'bookmark-simple-fill' : 'bookmark-simple'}
+              aria-label={saveLabel}
+              icon="bookmark-simple"
               pressed={saved}
+              pressedIcon="bookmark-simple-fill"
+              variant="secondary"
               onClick={onSave}
             />
           </div>
@@ -210,9 +212,11 @@ export function ArticleCard({
       <div className="w-article-card__footer">
         <Byline {...author} />
         <IconButton
-          label={saveLabel}
-          icon={saved ? 'bookmark-simple-fill' : 'bookmark-simple'}
+          aria-label={saveLabel}
+          icon="bookmark-simple"
           pressed={saved}
+          pressedIcon="bookmark-simple-fill"
+          variant="secondary"
           onClick={onSave}
         />
       </div>

@@ -160,7 +160,7 @@ export function MarkdownEditor({
                     <IconButton
                       key={tool.action}
                       icon={tool.icon}
-                      label={labels.actions[tool.action]}
+                      aria-label={labels.actions[tool.action]}
                       onClick={() => run(tool.action)}
                     />
                   ))}

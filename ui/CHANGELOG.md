@@ -17,9 +17,14 @@ All notable changes to `@lumina-w/w-ui` are documented here, in
   utilities, so a consumer must scan the library's `dist` with `@source`.
 - **Breaking.** `ActionBar` and `Navbar` calls to action and `ConfirmDialog` take Lucide icons, and
   `loadingReason` replaces their `loadingLabel`.
-- `IconButton` lives in its own folder; its API is the same.
+- **Breaking.** `IconButton` follows the shared component standard: `aria-label` replaces `label`,
+  `variant` is `ghost` (the default), `secondary`, `danger` or `field`, `shape` is `square` or
+  `circle`, `pressedIcon` cross-fades with the icon, `asChild` with a link replaces `href`, and
+  `loading` takes `loadingReason`. It is always 44 px, so `size` is gone, and so is `pressedLabel`:
+  a toggle keeps one name. A pressed button is tinted instead of filled.
+- **Breaking.** `SocialLinks` has no `size`.
 - **Breaking.** `Spinner` draws the Lucide loader through `Icon` and its sizes are `sm` and `md`;
-  `lg` is gone, so the spinner of `DataState` and of a large `IconButton` is now 20 px.
+  `lg` is gone, so the spinner of `DataState` is now 20 px.
 - **Breaking.** `Tooltip` follows the shared component standard: `side` (`top`, `right`, `bottom`, `left`)
   replaces `placement`, `describeChild={false}` replaces `kind="label"`, `content` is plain text,
   `className` goes on the inline `span` that now wraps the trigger, and `ref` is gone. The bubble
@@ -33,10 +38,12 @@ All notable changes to `@lumina-w/w-ui` are documented here, in
 ### Added
 
 - `Icon` draws a Lucide icon passed in `icon`; `brandIcons` carries the brand marks.
+- `Composer` takes `pendingReason`, what is running while it sends.
 - `Icon` takes `tone`, a colour role shared with `Text`, and `weight="strong"` for a small check mark.
 
 ### Removed
 
+- **Breaking.** The `w-icon-button` classes and the `IconButtonSize` type.
 - **Breaking.** The `w-text-link` classes.
 - **Breaking.** The `w-tooltip__bubble` class and the `TooltipPlacement` type.
 - **Breaking.** `buttonClassName`, `ButtonTone` and the `w-button` and `w-dialog-trigger` classes.

@@ -92,7 +92,7 @@ export function Toast({
         </Text>
         <div className="w-toast__body">{children}</div>
       </div>
-      <IconButton className="w-toast__close" icon="x" label={closeLabel} onClick={dismiss} />
+      <IconButton className="w-toast__close" icon="x" aria-label={closeLabel} onClick={dismiss} />
     </div>
   );
 }

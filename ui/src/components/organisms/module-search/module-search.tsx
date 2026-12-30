@@ -154,8 +154,9 @@ export function ModuleSearch({
         aria-haspopup="dialog"
         className="w-module-search__trigger"
         icon="magnifying-glass"
-        label={label}
+        aria-label={label}
         onClick={show}
+        variant="secondary"
       />
       <dialog
         aria-label={label}

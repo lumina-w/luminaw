@@ -96,7 +96,12 @@ export const SignedInSyncStatus = preview({
   links: [],
   status: (
     <Tooltip content="3 changes waiting to sync" describeChild={false}>
-      <IconButton icon="cloud-arrow-up" label="3 changes waiting to sync" count={3} />
+      <IconButton
+        icon="cloud-arrow-up"
+        aria-label="Changes waiting to sync"
+        count={3}
+        variant="secondary"
+      />
     </Tooltip>
   ),
   search: <ModuleSearch {...moduleSearchExample} shortcut={false} />,

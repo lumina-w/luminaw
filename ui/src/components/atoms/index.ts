@@ -14,7 +14,12 @@ export type {
   ButtonVariant,
 } from '@/components/atoms/button';
 export { IconButton } from '@/components/atoms/icon-button';
-export type { IconButtonProps, IconButtonSize } from '@/components/atoms/icon-button';
+export type {
+  IconButtonNameProps,
+  IconButtonProps,
+  IconButtonShape,
+  IconButtonVariant,
+} from '@/components/atoms/icon-button';
 export { Chip, FilterChip } from '@/components/atoms/chip/chip';
 export type { ChipProps, FilterChipProps } from '@/components/atoms/chip/chip';
 export { Divider } from '@/components/atoms/divider/divider';

@@ -249,7 +249,8 @@ export function DateInput({
           <div className="w-date-input__header">
             <IconButton
               icon="caret-left"
-              label={labels.previousMonth}
+              aria-label={labels.previousMonth}
+              variant="secondary"
               onClick={() => setFocus(shiftMonth(focus, -1))}
             />
             <span aria-live="polite" className="w-date-input__title" id={titleId}>
@@ -257,7 +258,8 @@ export function DateInput({
             </span>
             <IconButton
               icon="caret-right"
-              label={labels.nextMonth}
+              aria-label={labels.nextMonth}
+              variant="secondary"
               onClick={() => setFocus(shiftMonth(focus, 1))}
             />
           </div>

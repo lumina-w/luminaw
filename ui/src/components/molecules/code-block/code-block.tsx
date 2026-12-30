@@ -53,10 +53,9 @@ export function CodeBlock({
             <IconButton
               className="w-code-block__copy"
               icon={copied ? 'check' : 'copy'}
-              label={copyLabel}
+              aria-label={copied ? copiedLabel : copyLabel}
               onClick={copy}
-              pressed={copied}
-              pressedLabel={copiedLabel}
+              variant="secondary"
             />
           )}
         </figcaption>

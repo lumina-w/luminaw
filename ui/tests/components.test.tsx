@@ -48,61 +48,6 @@ import {
   Field,
 } from '@/.';
 
-describe('IconButton', () => {
-  it('uses the label as accessible name', () => {
-    render(<IconButton icon="list" label="Menu" size="lg" />);
-    expect(screen.getByRole('button', { name: 'Menu' })).toHaveClass('w-icon-button--lg');
-  });
-
-  it('exposes a toggle with aria-pressed', () => {
-    render(<IconButton icon="heart" label="Like" pressed={false} />);
-    expect(screen.getByRole('button', { name: 'Like' })).toHaveAttribute('aria-pressed', 'false');
-  });
-
-  it('names the pressed state instead of aria-pressed when given a state label', () => {
-    render(<IconButton icon="bookmark-simple-fill" label="Save" pressed pressedLabel="Saved" />);
-    const button = screen.getByRole('button', { name: 'Saved' });
-    expect(button).not.toHaveAttribute('aria-pressed');
-    expect(button).toHaveClass('w-icon-button--pressed');
-  });
-
-  it('reads the count after the label', () => {
-    render(<IconButton count={12} icon="heart-fill" label="Likes" />);
-    expect(screen.getByRole('button', { name: 'Likes 12' })).toHaveClass('w-icon-button--count');
-  });
-
-  it('renders a link and blocks it while loading', () => {
-    render(
-      <IconButton
-        href="https://github.com"
-        icon="logo-github"
-        label="GitHub"
-        loading
-        target="_blank"
-      />,
-    );
-    const link = screen.getByText('GitHub').closest('a');
-    expect(link).not.toHaveAttribute('href');
-    expect(link).toHaveAttribute('aria-busy', 'true');
-    expect(link?.querySelector('.w-spin')).not.toBeNull();
-  });
-
-  it('renders an external link with a safe rel', () => {
-    render(
-      <IconButton href="https://github.com" icon="logo-github" label="GitHub" target="_blank" />,
-    );
-    expect(screen.getByRole('link', { name: 'GitHub' })).toHaveAttribute(
-      'rel',
-      'noopener noreferrer',
-    );
-  });
-
-  it('disables and marks busy while loading', () => {
-    render(<IconButton icon="moon" label="Theme" loading />);
-    expect(screen.getByRole('button', { name: 'Theme' })).toHaveAttribute('aria-disabled', 'true');
-  });
-});
-
 describe('Eyebrow and Index', () => {
   it('renders the eyebrow tone, rule and element', () => {
     render(
@@ -618,12 +563,12 @@ describe('SSR', () => {
     const markup = renderToStaticMarkup(
       <>
         <Button icon={Mail}>Send</Button>
-        <IconButton icon="moon" label="Theme" />
+        <IconButton icon="moon" aria-label="Theme" />
         <Spinner label="Loading" />
       </>,
     );
     expect(markup).toContain('data-button');
-    expect(markup).toContain('w-icon-button');
+    expect(markup).toContain('data-icon-button');
   });
 });
 

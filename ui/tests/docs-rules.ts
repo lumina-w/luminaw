@@ -214,7 +214,6 @@ export const legacyPages: ReadonlySet<string> = new Set([
   'atoms/eyebrow',
   'atoms/floating-button',
   'atoms/form',
-  'atoms/icon-button',
   'atoms/index-number',
   'atoms/kbd',
   'atoms/marker',
