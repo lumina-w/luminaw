@@ -26,7 +26,7 @@ const stories = [
   'atoms-list--default',
   'atoms-marker--default',
   'atoms-navlink--default',
-  'atoms-numeral--default',
+  'atoms-numeral--playground',
   'atoms-price--default',
   'atoms-progressbar--default',
   'atoms-radio--default',

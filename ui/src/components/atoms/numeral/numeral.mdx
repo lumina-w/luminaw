@@ -1,0 +1,223 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Numeral } from '@/components/atoms/numeral';
+import * as NumeralStories from './numeral.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
+import { ComponentTokens, PracticeExample, PropsTable, ThemePreview } from '@/foundations/blocks';
+
+<Meta of={NumeralStories} />
+
+# Numeral
+
+## Overview
+
+**Status:** `beta`
+
+A numeral is a very large and faint number behind a section or a card. It is decoration.
+
+Numeral renders no other component.
+
+## When to use
+
+- **A number behind an editorial section:** the steps of a process, the chapters of a page.
+- **A number the person needs to read:** Use [IndexNumber](?path=/docs/atoms-indexnumber--docs) instead.
+- **A figure:** Use [Stat](?path=/docs/molecules-stat--docs) instead.
+
+## Anatomy
+
+1. **Number:** the `value` with two digits, drawn by CSS and hidden from assistive technology.
+
+<ThemePreview of={NumeralStories.Playground} layout="light" />
+
+## Variants
+
+Numeral has one variant.
+
+### Default
+
+The number alone.
+
+**When to use:** as a background of a section.
+
+**When not to use:** on top of a text; it goes behind.
+
+<ThemePreview of={NumeralStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Number', token: '--w-color-text-primary', utility: 'text-fg' },
+    { part: 'Opacity', utility: 'opacity-[0.07]', value: '0.07' },
+  ]}
+/>
+
+## Sizes
+
+### Default
+
+One size, that follows the viewport.
+
+**When to use:** every numeral.
+
+**When not to use:** a small number; use [IndexNumber](?path=/docs/atoms-indexnumber--docs).
+
+<ThemePreview of={NumeralStories.Playground} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Type', token: '--w-font-numeral-size' }]} />
+
+## States
+
+Numeral is static: it has no hover, focus or pressed state.
+
+### Default
+
+The only state.
+
+**When to use:** always.
+
+**When not to use:** a control.
+
+<ThemePreview of={NumeralStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Pointer', utility: 'pointer-events-none', value: 'ignored' },
+    { part: 'Selection', utility: 'select-none', value: 'none' },
+  ]}
+/>
+
+## Responsive
+
+### Phone
+
+The size shrinks with the viewport.
+
+**Applies:** container below 768 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={NumeralStories.Behind} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Type', token: '--w-font-numeral-size' }]} />
+
+### Tablet
+
+It grows with the viewport.
+
+**Applies:** container from 768 to 1023 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={NumeralStories.Behind} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Number position', utility: 'absolute', value: 'set by the parent' }]}
+/>
+
+### Desktop
+
+It stops growing.
+
+**Applies:** container from 1024 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={NumeralStories.Behind} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Number position', utility: 'absolute', value: 'set by the parent' }]}
+/>
+
+## Shared tokens
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Family', token: '--w-font-numeral-family', utility: 'font-display' }]}
+/>
+
+## Props
+
+<PropsTable of={NumeralStories} />
+
+Every attribute of the native `span` passes through. `className` places the number behind the content.
+
+## Accessibility
+
+- [1.1.1 Non-text Content](https://www.w3.org/TR/WCAG22/#non-text-content). Non-text content has a text alternative. The number is decoration and is `aria-hidden`; the text it repeats is on the page.
+
+Numeral has no keyboard interaction.
+
+## Content
+
+- **Number:** the position of the section, the same as its visible text or order.
+- **Meaning:** the page makes sense without it.
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Repeat a number already in the text.
+        <PracticeExample>
+          <code>{'<Numeral value={1} /> <Heading>1. Discover</Heading>'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Give the only number.
+        <PracticeExample>
+          <code>{'<Numeral value={24} /> <Text>clients</Text>'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Place it behind the text.
+        <PracticeExample>
+          <code>{'<Numeral className="absolute top-0 right-4" value={1} />'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Cover the text.
+        <PracticeExample>
+          <code>{'<Numeral className="z-10" value={1} />'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Use one per section.
+        <PracticeExample>
+          <Numeral value={1} />
+        </PracticeExample>
+      </td>
+      <td>
+        Use it in each row of a list.
+        <PracticeExample>
+          <code>{'<li><Numeral value={1} /></li>'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Use IndexNumber in a list.
+        <PracticeExample>
+          <code>{'<IndexNumber value={1} />'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Shrink the numeral.
+        <PracticeExample>
+          <code>{'<Numeral className="text-index" value={1} />'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>

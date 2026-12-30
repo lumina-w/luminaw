@@ -32,12 +32,10 @@ export type {
 } from '@/components/atoms/floating-button';
 export { Icon, iconNames } from '@/components/atoms/icon';
 export type { IconProps, IconSize, IconTone, IconWeight } from '@/components/atoms/icon';
-export { Index, Numeral } from '@/components/atoms/index-number/index-number';
-export type {
-  IndexProps,
-  IndexTone,
-  NumeralProps,
-} from '@/components/atoms/index-number/index-number';
+export { Index } from '@/components/atoms/index-number/index-number';
+export type { IndexProps, IndexTone } from '@/components/atoms/index-number/index-number';
+export { Numeral } from '@/components/atoms/numeral';
+export type { NumeralProps } from '@/components/atoms/numeral';
 export { Spinner } from '@/components/atoms/spinner';
 export type { SpinnerProps, SpinnerSize } from '@/components/atoms/spinner';
 export { StatusDot } from '@/components/atoms/status-dot';

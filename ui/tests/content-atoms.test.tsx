@@ -12,7 +12,6 @@ import {
   Meta,
   NavLink,
   Notice,
-  Numeral,
   Price,
   Quote,
   Stat,
@@ -275,14 +274,6 @@ describe('Stepper', () => {
       <Stepper current={9} progressLabel="Done" steps={[{ label: 'One' }, { label: 'Two' }]} />,
     );
     expect(screen.getByText('Two').closest('li')).toHaveAttribute('aria-current', 'step');
-  });
-});
-
-describe('Numeral', () => {
-  it('pads and hides the number', () => {
-    const { container } = render(<Numeral value={3} />);
-    expect(container.firstElementChild).toHaveAttribute('aria-hidden', 'true');
-    expect(container.firstElementChild).toHaveAttribute('data-value', '03');
   });
 });
 
