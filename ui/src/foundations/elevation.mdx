@@ -1,66 +1,150 @@
 import { Meta } from '@storybook/addon-docs/blocks';
-import { TokenTable } from '@/foundations/blocks';
+import { PracticeExample, TokenTable } from '@/foundations/blocks';
 
 <Meta title="Foundations/Elevation" />
 
 # Elevation
 
-Surfaces are flat. A shadow appears only on what floats over the page, and the stacking order
-is a fixed list of layers.
+## Overview
+
+Elevation describes surface separation and the relative order of content, floating controls and overlays. Surfaces are flat: a shadow appears only on what floats over the page, and the stacking order is a fixed list of layers.
 
 ## When to use which
 
-- A card or a panel has no shadow: its border separates it.
-- `shadow-overlay` is for what opens over the page: dialogs, menus, popovers, toasts.
-- `shadow-floating` is for the floating button.
-- `shadow-featured` is not depth: it draws the accent bar of a featured card.
-- A component takes the layer of its kind (`header`, `overlay`, `modal`, `toast`) and never a
-  number of its own.
+- **None:** cards, panels and every ordinary surface. A border separates them from the page.
+- **Featured:** not depth: it draws the accent bar inside the top edge of the highlighted plan of Pricing.
+- **Floating:** controls that stay over the content: FloatingButton and the button of AvatarUpload.
+- **Overlay:** what opens over the page: DropdownMenu, Select, DateInput, Tooltip and Toast.
+- **Opacity:** `disabled` dims a control that cannot be used, always together with the native `disabled` or `aria-disabled` state. Disabled controls are exempt from the contrast minimums of WCAG 1.4.3 and 1.4.11, so this is the only opacity role.
+- **Stacking:** content sits on `base` and lifts over its neighbors with `raised`. Above it, in order: `floating`, `header`, `overlay` (menus, popovers and tooltips), `modal`, `toast` and `loader`. Dialog and ModuleSearch are native modal dialogs, which the browser already draws above every layer. A z-index only orders elements in the relevant stacking context.
+- **Forced colors:** shadows disappear and backgrounds take the system colors, so every floating surface needs a border there. See [Colors](?path=/docs/foundations-colors--docs) and [Shape](?path=/docs/foundations-shape--docs).
 
 ## Tokens
 
-### Shadows
-
-<TokenTable group="shadow" preview="shadow" />
-
 ### Layers
 
-<TokenTable group="z-index" />
+<TokenTable group="z-index" preview="layer" scale />
 
-### Blur and opacity
+### Shadows
 
-<TokenTable group="blur" />
+<TokenTable group="shadow" preview="shadow" byMode />
 
-<TokenTable group="opacity" />
+### Opacity
+
+<TokenTable group="opacity" preview="opacity" />
+
+The scrim is a translucent color in [Colors](?path=/docs/foundations-colors--docs). The only blur, `--w-blur-header` (14 px), goes behind a translucent sticky header; no library component uses it.
 
 ## Modes and preferences
 
-- **Dark mode** keeps the same shadows and layers; the border that separates a surface takes
-  the colour of its mode.
-- **Forced colours** remove shadows, so anything that floats also has a border, and stays
-  apart from the page without depth.
-- **Reduced motion** does not change elevation; what animates the entrance of an overlay
-  follows the motion tokens.
+Dark mode keeps the same shadows and layers; the border that separates a surface takes the color of its mode. Reduced motion leaves elevation and layer values unchanged. Forced colors drop the shadows, so what floats needs the border described above.
 
 ## Accessibility
 
-- **2.4.11 Focus Not Obscured (Minimum):** the fixed header sits on its own layer, and the page
-  scrolls with `layout-scroll-padding` (88px) at the top, so an element reached by keyboard is
-  never hidden under it. A dialog takes the `modal` layer, above everything except toasts.
-- **1.4.11 Non-text Contrast:** a floating surface keeps a border that reaches 3:1 when shadows
-  are removed under forced colours. `pnpm run test:visual` screenshots every atom in forced
-  colours; an overlay is reviewed with its component.
+- [1.4.11 Non-text Contrast](https://www.w3.org/TR/WCAG22/#non-text-contrast). A boundary that identifies an interactive surface or its state must meet 3:1. A shadow is decorative and disappears under forced colors, so it never is that boundary. Not yet verified by a test: a forced-colors check of the floating surfaces, added as each one moves to the docs standard.
+- [2.4.11 Focus Not Obscured (Minimum)](https://www.w3.org/TR/WCAG22/#focus-not-obscured-minimum). Keep the focused item at least partly visible under the sticky header. The page scrolls with `--w-layout-scroll-padding`, which is taller than the header, and the layer order keeps overlays, dialogs and toasts above it.
 
 ## In code
 
-- CSS: `var(--w-shadow-overlay)`, `var(--w-z-index-modal)`.
-- Tailwind: `shadow-overlay`, `shadow-featured`. Layers have no utility: read the custom
-  property.
+Library components already carry their shadow and layer. A new floating surface in the library takes the same three pieces:
+
+```html
+<div class="z-(--w-z-index-overlay) border border-border-strong bg-surface shadow-overlay">...</div>
+```
+
+Pick the layer by role (`overlay` for a menu or panel, `modal` for a dialog). Load the package styles first ([Installation](?path=/docs/guides-installation--docs)).
 
 ## Do and don't
 
-| Do                                            | Don't                                  |
-| --------------------------------------------- | -------------------------------------- |
-| Separate a card from the page with its border | Give a card a shadow to lift it        |
-| Put a dialog on the `modal` layer             | Set `z-index: 9999` to win a stack     |
-| Keep a border on a menu that floats           | Rely on the shadow alone to outline it |
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Separate a card from the page with its border.
+        <PracticeExample>
+          <div className="bg-canvas p-3">
+            <div className="border border-border bg-surface p-3">{'Surface'}</div>
+          </div>
+        </PracticeExample>
+      </td>
+      <td>
+        Add a shadow to every surface.
+        <PracticeExample>
+          <div className="bg-canvas p-3">
+            <div className="bg-surface p-3 shadow-overlay">{'Surface'}</div>
+          </div>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Use the assigned stacking role.
+        <PracticeExample>
+          <code>{'z-index: var(--w-z-index-modal)'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Keep increasing arbitrary z-index numbers.
+        <PracticeExample>
+          <code>{'z-index: 99999'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Keep a border on what floats.
+        <PracticeExample>
+          <div className="border border-border-strong bg-surface p-2 shadow-overlay">{'Menu'}</div>
+        </PracticeExample>
+      </td>
+      <td>
+        Rely on the shadow as the only boundary.
+        <PracticeExample>
+          <div className="bg-surface p-2 shadow-overlay">{'Menu'}</div>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Keep focus visible under a sticky layer.
+        <PracticeExample>
+          <div className="grid gap-2">
+            <span className="bg-subtle p-2">{'Header'}</span>
+            <span
+              className="p-2"
+              style={{
+                outline: 'var(--w-focus-ring-width) solid var(--w-color-focus-ring)',
+                outlineOffset: 'var(--w-focus-ring-offset)',
+              }}
+            >
+              {'Focus'}
+            </span>
+          </div>
+        </PracticeExample>
+      </td>
+      <td>
+        Let a sticky layer cover the focused item completely.
+        <PracticeExample>
+          <div className="relative">
+            <span
+              className="block p-2"
+              style={{
+                outline: 'var(--w-focus-ring-width) solid var(--w-color-focus-ring)',
+                outlineOffset: 'var(--w-focus-ring-offset)',
+              }}
+            >
+              {'Focus'}
+            </span>
+            <span className="absolute inset-0 bg-canvas p-2">{'Header'}</span>
+          </div>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>
