@@ -1,90 +1,177 @@
 import { Meta } from '@storybook/addon-docs/blocks';
-import { TokenTable, TypeSpecimens } from '@/foundations/blocks';
+import {
+  LetterSpacings,
+  NumericSpecimens,
+  PracticeExample,
+  TextStyles,
+  TokenTable,
+  TypeSpecimens,
+} from '@/foundations/blocks';
 
 <Meta title="Foundations/Typography" />
 
 # Typography
 
-Type is set through **text styles**: a family, weight, size, line height, tracking and case
-that belong together. A component never sets those properties one by one; it uses a style, as
-the class `w-text--<style>`, the `Text` and `Heading` atoms, or the Tailwind utility
-`text-<style>`.
+## Overview
+
+Typography establishes a readable type scale, font families, weights and line heights. The library self-hosts Raleway and Poppins; code uses the monospace font of the system. In an interface, set text through the `Text` and `Heading` atoms, which apply a text style and keep the heading level separate from it.
 
 ## When to use which
 
-- **Display** styles open a page. One per page.
-- **Heading** styles title sections and cards. The level of the HTML heading (`h1` to `h6`)
-  follows the outline of the page, not the size: pick the style for the look and the element
-  for the structure.
-- **Body** styles are for reading; `body-md` is the default.
-- **Label**, **button**, **nav** and **meta** are uppercase with wide tracking: keep them to a
-  few words.
-- Large styles are fluid: they grow with the viewport between a minimum and a maximum, so no
-  breakpoint overrides are needed.
+- **Code and fixed-width values:** use the `code` family where character alignment conveys information.
+- **Display:** use Raleway for display titles, headings and large figures. The shipped weights go from 600 to 800. Keep one display style per page.
+- **Interface:** use Poppins for body copy, controls, helper text and labels; the shipped weights are 400, 500 and 600. `body-md` is the default.
+- **Uppercase:** label, button, `nav` and `meta` styles are uppercase or widely spaced: keep them to a few words.
+- **Numbers:** use tabular numerals for counters and aligned values. Choose a `stat` style for larger numerical emphasis.
+- **Scale:** pick a text style by role. Large styles are fluid: they grow with the viewport between a minimum and a maximum, so no breakpoint override is needed. Use semantic heading levels in document order independently of visual size.
+- **Outside a style:** the page body, the logo wordmark and a selected option read a family role (`typeface-*`) or a weight role (`weight-*`), never a primitive family or weight.
 
 ## Tokens
 
-### Styles
+### Text styles
+
+A text style composes a family, a size with its line height, a weight, letter spacing and case into one role. Components use a text style; the primitives below exist to build them. The Text and Heading `variant` takes the same name as the utility and the class `w-text--<style>`.
+
+<TextStyles />
+
+### Text sizes
 
 <TypeSpecimens />
 
-### Typefaces and weights outside a style
+### Numeric styles
 
-A few parts are not set in a text style: the page body, code, the logo wordmark, a selected
-option that turns heavier. They read a **typeface** or **weight** role, never a family or a
-weight from the primitives below.
+<NumericSpecimens />
 
-<TokenTable group="typeface" />
-
-<TokenTable group="weight" />
+The figures of `stat`, `numeral` and `index` use Raleway. `code-entry` is the one-time code field. Use `tabular-nums` for numbers that must align.
 
 ### Families
 
-The primitive families the roles and the text styles point at.
+<TokenTable group={['typeface', 'font.family']} preview="font" />
 
-<TokenTable group="font.family" />
+### Letter spacing
+
+Each text style carries its own letter spacing, relative to its size: large titles close up and short uppercase labels open. There is no separate scale.
+
+<LetterSpacings />
 
 ### Weights
 
-<TokenTable group="font.weight" />
+<TokenTable group={['weight', 'font.weight']} preview="weight" scale />
+
+The self-hosted font files are exported through `@luminaw/ui/fonts/*`. Use the font stylesheet instead of importing a separate CDN font.
 
 ## Modes and preferences
 
-- **Dark mode** changes only the colour of text, through the colour roles; sizes and weights
-  stay the same.
-- **Forced colours** paint text in the system text colour.
-- **Reduced motion** does not change type.
-- **Viewport:** large styles are fluid (`clamp()`), between a minimum and a maximum.
+Typography retains the scale in light and dark modes, under reduced motion and forced colors. Font fallback follows each family stack. The layout must accommodate user font enlargement and spacing overrides without truncating meaningful content.
 
 ## Accessibility
 
-- **1.3.1 Info and Relationships:** the HTML heading level follows the outline of the page, not
-  the size: `Heading` takes `level` (the element) and `variant` (the style) apart. Reviewed per
-  page; axe's heading-order rule is a best practice outside the WCAG tags the suite runs.
-- **1.4.4 Resize Text:** sizes are written in `px` in the token source and reach CSS in `rem`
-  (16px root), the fluid ones clamped between `rem` limits, so text grows to 200% with browser
-  zoom and also follows the default font size the person sets in the browser. Spacing stays in
-  `px`, so the layout holds while text grows. Checked by "emit every font size in rem" in
-  `tests/tokens.test.ts`.
-- **1.4.12 Text Spacing:** no style fixes the height of its box, so text with 1.5 line height,
-  0.12em letter spacing and 0.16em word spacing still fits. Reviewed per component; no test
-  checks it yet.
-- Body text keeps `layout-reading` (47.5rem) as its longest line, for a comfortable line
-  length.
+- [1.3.1 Info and Relationships](https://www.w3.org/TR/WCAG22/#info-and-relationships). Encode heading levels and document relationships semantically: the heading level follows the outline, never the text style. Heading takes the level in `level` and the look in `variant`, so the two never have to match; keeping the outline in order is the job of the screen that uses it.
+- [1.4.4 Resize Text](https://www.w3.org/TR/WCAG22/#resize-text). Text must remain usable at 200 percent enlargement. Font sizes reach CSS in `rem`, so they scale with browser zoom and with a larger default font size set in the browser's settings.
+- [1.4.12 Text Spacing](https://www.w3.org/TR/WCAG22/#text-spacing). Content remains usable when users set line height to 1.5 times the font size, paragraph spacing to 2 times, letter spacing to 0.12em and word spacing to 0.16em. No text style fixes the height of its box. Not yet verified by a test: a check with the text-spacing overrides applied to each component, added as its page moves to the docs standard.
 
 ## In code
 
-- Atoms: `<Text variant="body-md">`, `<Heading level={2} variant="heading-md">`.
-- CSS class: `w-text--<style>`, for example `w-text--label`.
-- Tailwind: `text-<style>` sets size, line height, tracking and weight together, for example
-  `text-body-md`; `font-body` for the body typeface.
-- Never set `font-size`, `line-height` or `letter-spacing` one by one in a component.
+```tsx
+import { Heading, Text } from '@luminaw/ui';
+
+<Heading level={2} variant="heading-md">Invoices</Heading>
+<Text>Supporting text.</Text>
+<Text variant="caption" tone="secondary">Updated today</Text>
+```
+
+Outside the atoms, apply a style with its utility or its class, which set every property together:
+
+```html
+<p class="text-body-md">Supporting text.</p>
+<span class="w-text--stat-md tabular-nums">128</span>
+```
+
+Never set `font-size`, `line-height` or `letter-spacing` one by one in a component. Load the package styles first ([Installation](?path=/docs/guides-installation--docs)).
 
 ## Do and don't
 
-| Do                                                 | Don't                                        |
-| -------------------------------------------------- | -------------------------------------------- |
-| Pick the heading element by the outline            | Use `h1` because the text must be large      |
-| Set text with `text-body-md` or a `Text` atom      | Set `font-size: 15px` on one paragraph       |
-| Keep labels and buttons to a few words in capitals | Write a whole sentence in an uppercase style |
-| Keep one display style per page                    | Stack two display styles in a hero           |
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Choose semantic heading levels by document structure.
+        <PracticeExample>
+          <code>{'<Heading level={2} variant="heading-md">'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Select an HTML heading solely for its visual size.
+        <PracticeExample>
+          <code>{'<h5>Section heading</h5>'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Use a shipped weight for each family.
+        <PracticeExample>
+          <span
+            style={{
+              fontFamily: 'var(--w-font-family-body)',
+              fontWeight: 'var(--w-font-weight-semibold)',
+            }}
+          >
+            {'Poppins 600'}
+          </span>
+        </PracticeExample>
+      </td>
+      <td>
+        Request an unshipped weight and rely on browser synthesis.
+        <PracticeExample>
+          <span style={{ fontFamily: 'var(--w-font-family-body)', fontWeight: 900 }}>
+            {'Poppins 900'}
+          </span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Keep labels and buttons to a few words.
+        <PracticeExample>
+          <span className="text-label-md">{'Next step'}</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Write a whole sentence in an uppercase style.
+        <PracticeExample>
+          <span className="text-label-md">
+            {'The invoice is sent when the client accepts the proposal'}
+          </span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Allow text and its container to grow.
+        <PracticeExample>
+          <div className="border border-border-strong p-2" style={{ maxWidth: 96 }}>
+            {'Monthly revenue'}
+          </div>
+        </PracticeExample>
+      </td>
+      <td>
+        Clip meaningful text inside a fixed-height box.
+        <PracticeExample>
+          <div
+            className="overflow-hidden border border-border-strong"
+            style={{ width: 96, height: 20 }}
+          >
+            {'Monthly revenue'}
+          </div>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>
