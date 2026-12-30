@@ -59,11 +59,7 @@ export function Invitation({
       <header className="w-invitation__header">
         {inviter != null ? (
           <span aria-hidden="true">
-            {inviter.src != null ? (
-              <Avatar alt={inviter.name} name={inviter.name} src={inviter.src} size="lg" />
-            ) : (
-              <Avatar name={inviter.name} size="lg" />
-            )}
+            <Avatar name={inviter.name} src={inviter.src} size="lg" />
           </span>
         ) : undefined}
         <Heading level={1} variant="heading-lg">

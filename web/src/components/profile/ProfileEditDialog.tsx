@@ -168,11 +168,7 @@ function PhotoSection({ user, jobTitle }: { user: UserSummary; jobTitle: string 
 
   return (
     <div className="grid justify-items-center gap-(--w-space-2) text-center">
-      {user.photo_url ? (
-        <AvatarUpload src={user.photo_url} alt={name} name={name} {...uploadProps} />
-      ) : (
-        <AvatarUpload name={name} {...uploadProps} />
-      )}
+      <AvatarUpload src={user.photo_url ?? undefined} name={name} {...uploadProps} />
       <Text asChild variant="label-md">
         <span>{name}</span>
       </Text>

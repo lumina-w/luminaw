@@ -142,7 +142,7 @@ const cases: Array<[string, (native: Native) => ReactElement]> = [
     ),
   ],
   ['VisuallyHidden', (native) => <VisuallyHidden {...native}>Hidden</VisuallyHidden>],
-  ['Avatar with a photo', (native) => <Avatar alt="Ana" src="/ana.png" {...native} />],
+  ['Avatar with a photo', (native) => <Avatar name="Ana Torres" src="/ana.png" {...native} />],
   ['Avatar with initials', (native) => <Avatar name="Ana Torres" {...native} />],
   ['Bento', (native) => <Bento {...native}>Cells</Bento>],
   ['Card', (native) => <Card {...native}>Content</Card>],

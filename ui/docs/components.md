@@ -299,11 +299,11 @@ content and context in which they are used.
 ## Avatar
 
 A person: author, commenter, signed-in user. Always round. Sizes `sm` 28px, `md` 40px, `lg`
-56px, `xl` 104px. Photo with `src`, otherwise initials on the brand tint. Photos require an
-`alt` prop; use descriptive text for an informative photo or `alt=""` when decorative. Without
-a photo, `name` is required and provides both the initials and accessible name.
+56px, `xl` 104px. Photo with `src`, otherwise, or when it cannot load, the initials of `name` on
+the brand tint. It is decorative: write the name next to it, or name the control it sits in.
 Photos load lazily and asynchronously by default, with intrinsic dimensions to prevent layout
-shift; set `loading="eager"` for an above-the-fold image that needs priority.
+shift; set `loading="eager"` for an above-the-fold image that needs priority. The full reference
+is its Docs page in Storybook.
 
 `AvatarUpload` is the avatar of a person changing their own photo: a round button on the surface
 colour (bordered, so it reads on any photo or initials) with the `upload-simple` icon sits on the avatar's lower edge and opens the file selector. Name the

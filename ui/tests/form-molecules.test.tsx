@@ -581,7 +581,7 @@ describe('Navbar account menu', () => {
         account={{ label: 'Account', identity: { name: 'Alex Rivera' }, items: [] }}
       />,
     );
-    expect(container.querySelector('.w-menu__identity .w-avatar')).toHaveTextContent('AR');
+    expect(container.querySelector('.w-menu__identity-avatar')).toHaveTextContent('AR');
     expect(screen.getAllByRole('button', { name: 'Alex Rivera' }).length).toBeGreaterThan(0);
   });
 

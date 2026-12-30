@@ -8,7 +8,6 @@ import { mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import {
-  Avatar,
   AvatarUpload,
   Select,
   Checkbox,
@@ -21,7 +20,6 @@ import {
   Radio,
   Textarea,
   VisuallyHidden,
-  initials,
   Badge,
   Button,
   Chip,
@@ -402,43 +400,13 @@ describe('Select', () => {
   });
 });
 
-describe('Avatar', () => {
-  it('derives initials', () => {
-    expect(initials('ana maria torres')).toBe('AT');
-    expect(initials('Acme')).toBe('A');
-    expect(initials('  ')).toBe('');
-  });
-
-  it('renders initials as a named image', () => {
-    render(<Avatar name="Ana Torres" size="xl" />);
-    expect(screen.getByRole('img', { name: 'Ana Torres' })).toHaveClass('w-avatar--xl');
-  });
-
-  it('renders a photo with alt text', () => {
-    render(<Avatar alt="Ana" src="/a.png" />);
-    const image = screen.getByRole('img', { name: 'Ana' });
-    expect(image).toHaveAttribute('src', '/a.png');
-    expect(image).toHaveAttribute('width', '40');
-    expect(image).toHaveAttribute('height', '40');
-    expect(image).toHaveAttribute('loading', 'lazy');
-    expect(image).toHaveAttribute('decoding', 'async');
-  });
-
-  it('allows a custom or empty alternative text for the photo', () => {
-    const { rerender } = render(<Avatar alt="Portrait of Ana at work" src="/a.png" />);
-    expect(screen.getByRole('img', { name: 'Portrait of Ana at work' })).toBeInTheDocument();
-    rerender(<Avatar alt="" src="/a.png" />);
-    expect(document.querySelector('img')).toHaveAttribute('alt', '');
-  });
-});
-
 describe('AvatarUpload', () => {
   it('opens the file selector from the button on the avatar and passes the files', () => {
     const onFiles = vi.fn();
     const { container } = render(
       <AvatarUpload name="Ana Torres" size="xl" uploadLabel="Change photo" onFiles={onFiles} />,
     );
-    expect(screen.getByRole('img', { name: 'Ana Torres' })).toHaveClass('w-avatar--xl');
+    expect(screen.getByText('AT')).toHaveAttribute('data-size', 'xl');
     const input = container.querySelector('input[type="file"]') as HTMLInputElement;
     const pick = vi.spyOn(input, 'click');
     fireEvent.click(screen.getByRole('button', { name: 'Change photo' }));

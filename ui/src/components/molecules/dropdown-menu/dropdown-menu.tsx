@@ -142,11 +142,7 @@ export function DropdownMenu({
           type="button"
         >
           <span aria-hidden="true" className="w-menu__identity-avatar">
-            {identity.src ? (
-              <Avatar alt="" loading="eager" size="sm" src={identity.src} />
-            ) : (
-              <Avatar name={identity.name} size="sm" />
-            )}
+            <Avatar name={identity.name} loading="eager" size="sm" src={identity.src} />
           </span>
           <span className="w-menu__identity-text">
             <span className="w-menu__identity-name">{identity.name}</span>

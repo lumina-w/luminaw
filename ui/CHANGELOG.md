@@ -22,6 +22,9 @@ All notable changes to `@lumina-w/w-ui` are documented here, in
   `circle`, `pressedIcon` cross-fades with the icon, `asChild` with a link replaces `href`, and
   `loading` takes `loadingReason`. It is always 44 px, so `size` is gone, and so is `pressedLabel`:
   a toggle keeps one name. A pressed button is tinted instead of filled.
+- **Breaking.** `Avatar` follows the shared component standard: it is decorative (`aria-hidden`), so
+  `alt` is gone and the name goes in the text next to it or in the control. `name` is required with a
+  photo too, and its initials show when the photo cannot load.
 - **Breaking.** `SocialLinks` has no `size`.
 - **Breaking.** `Spinner` draws the Lucide loader through `Icon` and its sizes are `sm` and `md`;
   `lg` is gone, so the spinner of `DataState` is now 20 px.
@@ -44,6 +47,7 @@ All notable changes to `@lumina-w/w-ui` are documented here, in
 ### Removed
 
 - **Breaking.** The `w-icon-button` classes and the `IconButtonSize` type.
+- **Breaking.** The `w-avatar` classes.
 - **Breaking.** The `w-text-link` classes.
 - **Breaking.** The `w-tooltip__bubble` class and the `TooltipPlacement` type.
 - **Breaking.** `buttonClassName`, `ButtonTone` and the `w-button` and `w-dialog-trigger` classes.

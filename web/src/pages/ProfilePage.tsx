@@ -145,11 +145,7 @@ export function ProfilePage() {
   const profileTab = (
     <Card className="grid gap-(--w-space-6) wrap-anywhere">
       <div className="flex flex-wrap items-center gap-(--w-space-4)">
-        {user.photo_url ? (
-          <Avatar src={user.photo_url} alt={name} name={name} size="xl" />
-        ) : (
-          <Avatar name={name} size="xl" />
-        )}
+        <Avatar src={user.photo_url ?? undefined} name={name} size="xl" />
         <div className="grid min-w-0 flex-1 justify-items-start gap-(--w-space-2)">
           <Heading level={2} variant="heading-sm">
             {name}

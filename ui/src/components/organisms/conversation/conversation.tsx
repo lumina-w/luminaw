@@ -50,12 +50,7 @@ export function Conversation({
             key={message.id}
             className={cn('w-conversation__message', message.own && 'w-conversation__message--own')}
           >
-            {!message.own &&
-              (message.avatarSrc ? (
-                <Avatar src={message.avatarSrc} alt={message.author} size="sm" />
-              ) : (
-                <Avatar name={message.author} size="sm" />
-              ))}
+            {!message.own && <Avatar name={message.author} src={message.avatarSrc} size="sm" />}
             <div className="w-conversation__bubble">
               <div className="w-conversation__meta">
                 <Text asChild variant="label-sm">

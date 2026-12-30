@@ -39,11 +39,7 @@ export function AuthorCard({
   return (
     <section className={cn('w-author-card', className)} aria-label={name}>
       <span aria-hidden="true">
-        {src != null ? (
-          <Avatar alt={name} name={name} size="lg" src={src} />
-        ) : (
-          <Avatar name={name} size="lg" />
-        )}
+        <Avatar name={name} size="lg" src={src} />
       </span>
       <div className="w-author-card__body">
         {label != null ? (

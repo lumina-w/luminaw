@@ -76,11 +76,7 @@ export function Comments({
       <li key={item.id} className="w-comments__item">
         <article className="w-comment" aria-label={item.author.name}>
           <span aria-hidden="true">
-            {item.author.src != null ? (
-              <Avatar alt={item.author.name} name={item.author.name} src={item.author.src} />
-            ) : (
-              <Avatar name={item.author.name} />
-            )}
+            <Avatar name={item.author.name} src={item.author.src} />
           </span>
           <div className="w-comment__main">
             <div className="w-comment__head">

@@ -778,41 +778,6 @@
     color: var(--w-color-status-danger);
   }
 
-  .w-avatar {
-    display: inline-flex;
-    flex: none;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-    border-radius: var(--w-radius-round);
-    background-color: var(--w-color-accent-subtle);
-    color: var(--w-color-text-link);
-    font-family: var(--w-typeface-brand);
-    font-weight: var(--w-weight-mark);
-    line-height: 1;
-    object-fit: cover;
-  }
-  .w-avatar--sm {
-    width: var(--w-size-avatar-sm);
-    height: var(--w-size-avatar-sm);
-    font-size: calc(var(--w-size-avatar-sm) * 0.4);
-  }
-  .w-avatar--md {
-    width: var(--w-size-avatar-md);
-    height: var(--w-size-avatar-md);
-    font-size: calc(var(--w-size-avatar-md) * 0.36);
-  }
-  .w-avatar--lg {
-    width: var(--w-size-avatar-lg);
-    height: var(--w-size-avatar-lg);
-    font-size: calc(var(--w-size-avatar-lg) * 0.34);
-  }
-  .w-avatar--xl {
-    width: var(--w-size-avatar-xl);
-    height: var(--w-size-avatar-xl);
-    font-size: calc(var(--w-size-avatar-xl) * 0.28);
-  }
-
   .w-avatar-upload {
     position: relative;
     display: inline-flex;
@@ -6020,7 +5985,6 @@
     /* Shapes drawn only by a fill. */
     .w-badge--solid,
     .w-badge--subtle,
-    .w-avatar,
     .w-skeleton {
       border: var(--w-border-width-thin) solid CanvasText;
     }

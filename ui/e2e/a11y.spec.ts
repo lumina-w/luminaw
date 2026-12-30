@@ -2,7 +2,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
 const stories = [
-  'atoms-avatar--default',
+  'atoms-avatar--playground',
   'atoms-badge--default',
   'atoms-button--playground',
   'atoms-checkbox--default',
