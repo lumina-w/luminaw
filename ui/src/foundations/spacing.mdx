@@ -1,84 +1,211 @@
 import { Meta } from '@storybook/addon-docs/blocks';
-import { TokenTable } from '@/foundations/blocks';
+import { Search } from 'lucide-react';
+import { Icon } from '@/components/atoms';
+import { PracticeExample, ResponsiveSpacing, TokenTable } from '@/foundations/blocks';
 
 <Meta title="Foundations/Spacing" />
 
 # Spacing
 
-Space is measured in steps of 4px. Page rhythm (gutters, section padding, fixed regions) and
-the sizes of controls have their own named tokens, so a product never invents a measure.
+## Overview
+
+Spacing governs the distance between elements, available content width and shared control sizes. The primitive scale uses four-pixel steps with a few intermediate values; gap, inset and offset give each step a role.
 
 ## When to use which
 
-- **Layout** tokens place sections on the page: the container width, the gutter, the vertical
-  padding of a section. They are fluid where the design grows with the viewport.
-- **Size** tokens fix the dimensions of a part: a control height, an icon, an avatar. Every
-  interactive target is at least `touch-target` (44px).
-- **Gap**, **inset** and **offset** tokens space the inside of a component: the distance
-  between siblings, the padding of a box, and how far a part sits from its place. They share
-  one set of size names, so `gap-md` and `inset-md` are the same measure today and can
-  diverge when a role needs it.
-- The **scale** is the primitive those roles point at. Components never read it.
+- **Control sizes:** `control-sm` (40 px) for compact controls and dense app screens, `control-md` (44 px) by default, `control-lg` (50 px) for large buttons in marketing sections and `input` (48 px) for text inputs and selects. `touch-target` (44 px) is the minimum hit area of every interactive element. The icon drawing may be smaller than its target.
+- **Gap roles:** the space between siblings, such as an icon and its label or the rows of a form. Gap, inset and offset share one set of size names, so `gap-md` and `inset-md` are the same measure today and can diverge when a role needs it.
+- **Inset roles:** the padding inside an element. `field`, `button-sm` and `button-lg` belong to the control they name.
+- **Offset roles:** how far a part sits from its place, such as a menu from its trigger or a surface that slides in.
+- **Container roles:** `container` sets the outer content width, `reading` the longest line of text, `panel-narrow` a single-column panel such as sign-in and `rail` a side column. Prefer them over a fixed ad hoc width.
+- **Gutter and sections:** use `gutter` for the horizontal page padding and `section` or `section-compact` for the vertical rhythm. They grow with the viewport, so a product adds no breakpoint to change them.
+- **Responsive layout:** design the base layout to reflow below the first breakpoint. Use the ordered breakpoints for layout changes and avoid tying a content width to a specific device.
+- **Space scale:** the primitive the roles point at. A component of the library reads the roles, never the scale.
 
 ## Tokens
 
-### Layout
+### Gap roles
 
-<TokenTable group="layout" preview="bar" />
+<TokenTable group="gap" preview="space" scale />
 
-### Sizes
+### Inset roles
 
-<TokenTable group="size" preview="box" />
+<TokenTable group="inset" preview="space" scale />
 
-### Gap
+### Offset roles
 
-<TokenTable group="gap" preview="bar" />
+<TokenTable group="offset" preview="space" scale />
 
-### Inset
+### Layout roles
 
-<TokenTable group="inset" preview="bar" />
+Container widths are drawn at their actual size when the column has room; in a narrower column every ruler of the table shrinks by the same factor, so they still compare, and the Value column gives the real width. The fluid gutter and section previews use a 360 px phone.
 
-### Offset
+<TokenTable group="layout" preview="layout" />
 
-<TokenTable group="offset" preview="bar" />
+### Responsive values
+
+Mobile uses the base layout below `md` (768 px), tablet starts at `md` and desktop at `lg` (1024 px); the examples use viewports of 360, 768 and 1440 px. Select a device to resolve every role at that width, and a role to draw its real dimension above the table.
+
+<ResponsiveSpacing />
+
+The gap, inset and offset roles, the primitive scale and the shared control heights are fixed across devices. The container maximums are also fixed; their rendered widths shrink to fit the available space.
+
+### Shared sizes
+
+<TokenTable
+  group="size"
+  only={['touch-target', 'form-target', 'control-sm', 'control-md', 'control-lg', 'input']}
+  preview="size"
+/>
+
+The icon sizes are in [Iconography](?path=/docs/foundations-iconography--docs). The sizes of a single component, such as the Avatar or the Switch, are documented on its page.
 
 ### Scale
 
-<TokenTable group="space" preview="bar" />
+<TokenTable group="space" preview="space" scale uses={false} />
 
 ### Breakpoints
 
-<TokenTable group="breakpoint" />
+<TokenTable group="breakpoint" preview="breakpoint" scale />
+
+Breakpoint widths are drawn at their actual size when the column has room; otherwise every ruler shrinks by the same factor and the Value column gives the real width.
+
+The breakpoints are available as responsive prefixes in Tailwind. Native CSS media conditions use the literal value because custom properties are not available in media query conditions.
 
 ## Modes and preferences
 
-Space does not change with dark mode, forced colours or reduced motion. It changes with the
-viewport only: the gutter and the section padding are fluid (`clamp()`), so a product needs no
-breakpoint override for them.
+Spacing and breakpoint values remain unchanged across light and dark modes, reduced motion and forced colors. Spacing stays in px while text is in rem, so the layout holds when the user changes the font size and content reflows instead of scaling every gap.
 
 ## Accessibility
 
-- **2.5.8 Target Size (Minimum):** the AA minimum is 24px; every interactive target here is at
-  least `touch-target` (44px), which also meets the 2.5.5 enhanced size. axe runs its
-  `target-size` rule on every story in both modes (`e2e/a11y.spec.ts`).
-- **1.4.10 Reflow:** layout tokens are fluid and `layout-reading` caps long text, so content
-  reflows at 320 CSS pixels without horizontal scrolling. The molecules with a layout of their
-  own are tested at 320px in `e2e/molecule-interactions.spec.ts`; the rest are reviewed per
-  component.
+- [1.4.10 Reflow](https://www.w3.org/TR/WCAG22/#reflow). Content must reflow at 320 CSS px without horizontal scrolling, except content that inherently requires two-dimensional layout, such as a data table. The base layout works below the first breakpoint and the gutters are fluid. Not yet verified by a test: a 320 px reflow check of the templates, added when the templates move to the docs standard.
+- [2.5.8 Target Size (Minimum)](https://www.w3.org/TR/WCAG22/#target-size-minimum). The AA criterion specifies 24 CSS px targets with defined exceptions. `touch-target` is 44 CSS px and `control-md` reaches it.
 
 ## In code
 
-- CSS: `var(--w-gap-md)`, `var(--w-inset-md)`, `var(--w-layout-gutter)`.
-- Tailwind: `px-gutter`, `py-section`, `h-touch`, `max-w-content`. Gap, inset and offset have
-  no utility: read the custom property.
-- Never a value of the scale (`--w-space-3`) in a component: `tests/tokens.test.ts` fails when a
-  component reads a primitive.
+```css
+.content {
+  max-inline-size: var(--w-layout-container);
+  padding-inline: var(--w-layout-gutter);
+}
+.row {
+  display: flex;
+  gap: var(--w-gap-md);
+}
+```
+
+```html
+<section class="px-gutter py-section">
+  <div class="mx-auto flex max-w-content flex-col gap-4 md:flex-row">...</div>
+</section>
+```
+
+The Tailwind spacing base is 4 px, so `gap-4` is the 16 px step. The page roles and control heights have their own utilities: `px-gutter`, `py-section`, `max-w-content`, `size-touch`, `h-control-md`. Gap, inset and offset have none; use their custom properties. See [Installation](?path=/docs/guides-installation--docs) for the CSS and Tailwind entry points.
 
 ## Do and don't
 
-| Do                                         | Don't                                       |
-| ------------------------------------------ | ------------------------------------------- |
-| Space siblings with a `gap-*` role         | Use `--w-space-3` or `12px` in a component  |
-| Give every control at least `touch-target` | Shrink an icon button to 24px to save space |
-| Let the gutter flow with the viewport      | Add a breakpoint to change the page padding |
-| Ask for a new role when none fits          | Invent a measure for one screen             |
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Use an established container or gutter role.
+        <PracticeExample>
+          <div className="border border-border-strong" style={{ width: 192, maxWidth: '100%' }}>
+            <div className="bg-subtle p-2" style={{ marginInline: 'var(--w-gap-lg)' }}>
+              {'Content'}
+            </div>
+          </div>
+        </PracticeExample>
+      </td>
+      <td>
+        Assign a fixed width to a responsive page.
+        <PracticeExample>
+          <div
+            className="overflow-hidden border border-border-strong"
+            style={{ width: 192, maxWidth: '100%' }}
+          >
+            <div
+              className="bg-subtle p-2 text-start"
+              style={{ width: 'var(--w-layout-container)' }}
+            >
+              {'Fixed-width content'}
+            </div>
+          </div>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Use gap for siblings and inset for a surface.
+        <PracticeExample>
+          <div
+            className="flex bg-subtle"
+            style={{ gap: 'var(--w-gap-xs)', padding: 'var(--w-inset-lg)' }}
+          >
+            <span className="size-4 bg-action" />
+            <span className="size-4 bg-action" />
+          </div>
+        </PracticeExample>
+      </td>
+      <td>
+        Introduce a one-off spacing value for every layout.
+        <PracticeExample>
+          <div className="flex bg-subtle" style={{ gap: 3, padding: 7 }}>
+            <span className="size-4 bg-action" />
+            <span className="size-4 bg-action" />
+          </div>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Keep targets large enough for touch.
+        <PracticeExample>
+          <span className="inline-grid size-touch place-items-center rounded-control border border-border-strong">
+            <Icon icon={Search} />
+          </span>
+        </PracticeExample>
+      </td>
+      <td>
+        Use the icon drawing size as the target size.
+        <PracticeExample>
+          <span className="inline-grid size-5 place-items-center border border-border-strong">
+            <Icon icon={Search} />
+          </span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Let the base layout reflow below <code>sm</code>.
+        <PracticeExample>
+          <div
+            className="flex flex-wrap gap-2 border border-border-strong p-2"
+            style={{ width: 80 }}
+          >
+            <span className="size-8 bg-action" />
+            <span className="size-8 bg-action" />
+          </div>
+        </PracticeExample>
+      </td>
+      <td>
+        Assume a wide viewport.
+        <PracticeExample>
+          <div
+            className="flex gap-2 overflow-hidden border border-border-strong p-2"
+            style={{ width: 80 }}
+          >
+            <span className="size-8 shrink-0 bg-action" />
+            <span className="size-8 shrink-0 bg-action" />
+          </div>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>
