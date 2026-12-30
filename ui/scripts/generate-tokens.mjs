@@ -161,6 +161,7 @@ const staticEntries = [
     'z-index',
     'motion.duration',
     'motion.easing',
+    'timing',
   ].flatMap(plainEntries),
 ];
 
@@ -353,6 +354,17 @@ write(
     ...custom('semantic'),
   ].slice(0, -1),
 );
+
+// Timings run in JavaScript timers, so they reach components as numbers and not only as CSS.
+const camel = (name) => name.replace(/-([a-z])/g, (_, letter) => letter.toUpperCase());
+write('src/tokens/timing.ts', [
+  HEADER,
+  '',
+  '/** Milliseconds content waits or stays. Kept under reduced motion: a timing is not motion. */',
+  'export const timing = {',
+  ...group('timing').map((entry) => `  ${camel(key(entry))}: ${entry.token.$value.value},`),
+  '} as const;',
+]);
 
 for (const entry of all) {
   if (!entry.type) throw new Error(`${entry.path.join('.')} has no $type`);

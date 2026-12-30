@@ -4,6 +4,7 @@ import { useEffect, useState, useSyncExternalStore } from 'react';
 import { IconButton } from '@/components/atoms/icon-button';
 import type { IconName } from '@/icons/icon-data';
 import { cn } from '@/lib/cn';
+import { timing } from '@/tokens/timing';
 
 export type ShareNetwork = 'x' | 'linkedin' | 'facebook' | 'whatsapp' | 'email';
 
@@ -76,7 +77,7 @@ export function ShareActions({
 
   useEffect(() => {
     if (!copied) return undefined;
-    const timer = window.setTimeout(() => setCopied(false), 2000);
+    const timer = window.setTimeout(() => setCopied(false), timing.copiedDwell);
     return () => window.clearTimeout(timer);
   }, [copied]);
 

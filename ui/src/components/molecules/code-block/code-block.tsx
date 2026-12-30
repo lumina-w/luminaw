@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { cn } from '@/lib/cn';
+import { timing } from '@/tokens/timing';
 import { IconButton } from '@/components/atoms/icon-button';
 
 export interface CodeBlockProps {
@@ -30,7 +31,7 @@ export function CodeBlock({
 
   useEffect(() => {
     if (!copied) return;
-    const timer = window.setTimeout(() => setCopied(false), 2000);
+    const timer = window.setTimeout(() => setCopied(false), timing.copiedDwell);
     return () => window.clearTimeout(timer);
   }, [copied]);
 

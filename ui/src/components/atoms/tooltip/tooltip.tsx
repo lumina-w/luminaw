@@ -5,6 +5,7 @@ import * as TooltipPrimitive from '@radix-ui/react-tooltip';
 import { Slot } from '@radix-ui/react-slot';
 import { useId, type ReactElement, type ReactNode, type Ref } from 'react';
 import { cn } from '@/lib/cn';
+import { timing } from '@/tokens/timing';
 
 /** `right` suits a narrow rail (a collapsed sidebar), where a centered bubble would be cut off. */
 export type TooltipPlacement = 'top' | 'bottom' | 'right';
@@ -39,8 +40,6 @@ export interface TooltipProps {
 const GAP = 8;
 /** Space kept between the bubble and the viewport edge, in pixels. */
 const EDGE = 8;
-/** Pause before the bubble opens on hover, in milliseconds; focus opens it at once. */
-const DELAY = 200;
 
 /**
  * Bubble shown on hover and keyboard focus, on the Radix tooltip primitive: it stays while the
@@ -67,7 +66,7 @@ export function Tooltip({
   const describes = kind === 'description';
 
   return (
-    <TooltipPrimitive.Provider delayDuration={DELAY}>
+    <TooltipPrimitive.Provider delayDuration={timing.tooltipDelay}>
       <TooltipPrimitive.Root defaultOpen={defaultOpen} onOpenChange={onOpenChange} open={open}>
         <TooltipPrimitive.Trigger asChild>
           <TriggerChild description={describes && id === undefined ? descriptionId : undefined}>

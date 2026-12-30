@@ -413,6 +413,9 @@
   --w-easing-standard: cubic-bezier(0.2, 0, 0, 1);
   --w-easing-enter: cubic-bezier(0, 0, 0.2, 1);
   --w-easing-exit: cubic-bezier(0.4, 0, 1, 1);
+  --w-timing-tooltip-delay: 200ms;
+  --w-timing-copied-dwell: 2000ms;
+  --w-timing-toast-dwell: 5000ms;
   --w-color-bg-canvas: var(--w-palette-slate-50);
   --w-color-bg-surface: var(--w-palette-white);
   --w-color-bg-subtle: rgb(64 123 255 / 0.06);

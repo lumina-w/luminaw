@@ -66,6 +66,13 @@ export const nonTextPairs: ContrastPair[] = [
   ]),
 ];
 
+/** Edges that only separate content, measured to show where they cannot identify a control. */
+export const decorativePairs: ContrastPair[] = [
+  pair('border-default', 'bg-canvas'),
+  pair('border-default', 'bg-surface'),
+  pair('border-default', 'bg-subtle'),
+];
+
 const channels = (hex: string) =>
   hex
     .replace('#', '')

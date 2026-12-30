@@ -44,7 +44,7 @@ WCAG ratios. Values from the other three products only enter where wavival.dev h
 Every token is a CSS custom property with the `--w-` prefix:
 `--w-<category>-<role>[-<variant>]`. Categories: `palette`, `color`, `font`, `font-family`,
 `font-weight`, `typeface`, `weight`, `space`, `layout`, `size`, `radius`, `border`, `shadow`, `blur`, `opacity`,
-`focus`, `duration`, `easing`, `breakpoint`, `z-index`.
+`focus`, `duration`, `easing`, `timing`, `breakpoint`, `z-index`.
 
 - `palette` holds raw primitives (`--w-palette-blue-700`). Components never read them.
 - `color` holds semantic roles, the only colors components use (`--w-color-text-link`).
@@ -70,7 +70,7 @@ Two tiers exist today, used in one direction:
   (`none`, `xs`, `sm`, `full`). Raw values, named by what they are. Components never read
   them (`tests/tokens.test.ts`).
 - **Semantic**: everything else (`color`, `font.style`, `typeface`, `weight`, `gap`, `inset`, `offset`, `layout`, `size`, `radius.surface`,
-  `radius.control`, `radius.round`, `radius.compact`, `radius.mark`, `border`, `shadow`, `blur`, `opacity`, `focus`, `motion`, `breakpoint`,
+  `radius.control`, `radius.round`, `radius.compact`, `radius.mark`, `border`, `shadow`, `blur`, `opacity`, `focus`, `motion`, `timing`, `breakpoint`,
   `z-index`). A role, named by what it is for; light and dark change only these.
 
 Components read semantic tokens only. `tests/tokens.test.ts` checks it and keeps the count of
@@ -200,6 +200,8 @@ in the shared scale; they sit within 4px of `display-xl` or `heading-lg` and map
 - `blur-header` 14px, `opacity-disabled` 0.45, `focus-ring-width` 2px, `focus-ring-offset` 2px.
 - `duration`: `fast` 160ms, `base` 200ms, `moderate` 240ms, `slow` 300ms, `page` 600ms, `spin` 700ms (one spinner turn), `pulse` 1400ms (one breath of the loader mark and skeletons); all
   drop to 0ms under `prefers-reduced-motion`.
+- `timing`: `tooltip-delay` 200ms, `copied-dwell` 2000ms, `toast-dwell` 5000ms: how long content waits or stays.
+  Not motion, so they keep their value under `prefers-reduced-motion`; components read them as numbers from `src/tokens/timing.ts`.
 - `easing`: `standard`, `enter`, `exit`.
 - `breakpoint`: `sm` 640, `md` 768, `nav` 900, `lg` 1024, `xl` 1280, `2xl` 1536px.
 - `z-index`: `base` 0, `raised` 10, `floating` 40, `header` 50, `overlay` 60, `modal` 70, `toast` 80, `loader` 90.

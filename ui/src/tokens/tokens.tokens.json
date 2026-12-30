@@ -2908,6 +2908,36 @@
       "$description": "Gap between an element and its focus outline."
     }
   },
+  "timing": {
+    "$type": "duration",
+    "$description": "How long content waits or stays. Not motion: a timing keeps its value under prefers-reduced-motion.",
+    "$extensions": {
+      "co.luminaw": {
+        "tier": "semantic"
+      }
+    },
+    "tooltip-delay": {
+      "$value": {
+        "value": 200,
+        "unit": "ms"
+      },
+      "$description": "Wait before a Tooltip opens on hover; focus opens it at once."
+    },
+    "copied-dwell": {
+      "$value": {
+        "value": 2000,
+        "unit": "ms"
+      },
+      "$description": "Time the copied notice stays in CodeBlock and ShareActions."
+    },
+    "toast-dwell": {
+      "$value": {
+        "value": 5000,
+        "unit": "ms"
+      },
+      "$description": "Time a Toast stays before it closes itself; a danger toast stays until closed."
+    }
+  },
   "motion": {
     "duration": {
       "$type": "duration",

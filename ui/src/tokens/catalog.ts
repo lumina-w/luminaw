@@ -1,4 +1,4 @@
-import source from '@/tokens/tokens.tokens.json';
+import source from '@/tokens/tokens.tokens.json' with { type: 'json' };
 
 /**
  * The token source read for people: names, descriptions and printable values. Storybook
@@ -157,6 +157,7 @@ export type ScaleGroup =
   | 'focus'
   | 'motion.duration'
   | 'motion.easing'
+  | 'timing'
   | 'breakpoint'
   | 'z-index';
 

@@ -99,6 +99,7 @@ describe('generated files', () => {
       'src/styles/typography.css',
       'src/styles/theme.css',
       'src/tokens/token-names.ts',
+      'src/tokens/timing.ts',
       'src/icons/icon-data.ts',
     ];
     const before = files.map(read);
@@ -268,6 +269,7 @@ describe('token catalog', () => {
       'focus',
       'motion.duration',
       'motion.easing',
+      'timing',
       'breakpoint',
       'z-index',
     ];

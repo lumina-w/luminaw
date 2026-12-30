@@ -10,6 +10,7 @@ import {
 } from 'react';
 import { createPortal } from 'react-dom';
 import { cn } from '@/lib/cn';
+import { timing } from '@/tokens/timing';
 import { IconButton } from '@/components/atoms/icon-button';
 import { Text } from '@/components/atoms/text/text';
 
@@ -42,7 +43,7 @@ export function Toast({
   tone = 'success',
   title,
   children,
-  duration = tone === 'danger' ? 0 : 5000,
+  duration = tone === 'danger' ? 0 : timing.toastDwell,
   onClose,
   closeLabel = 'Close',
   className,
