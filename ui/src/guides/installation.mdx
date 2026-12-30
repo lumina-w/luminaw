@@ -1,0 +1,330 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Button, Icon } from '@/components/atoms';
+import { PracticeExample, PreviewCell } from '@/foundations/blocks';
+import { brandIcons } from '@/icons/brand-icons';
+
+<Meta title="Guides/Installation" />
+
+# Installation
+
+Lúmina W UI is the React design-system package of every Lúmina W surface. It exposes the components, framework-neutral CSS tokens, a Tailwind theme, self-hosted fonts and the files of both brands. Lúmina OS, the company page and the blog consume the same library.
+
+## Workspace access
+
+The package lives in the monorepo. A consumer inside it declares a workspace dependency, together with the peer dependencies the library expects and the icon set its components take:
+
+```json
+{
+  "dependencies": {
+    "@luminaw/ui": "workspace:^",
+    "lucide-react": "1.95.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  }
+}
+```
+
+- **React:** `react` and `react-dom` 19 are peer dependencies; the consumer provides one copy. The CSS, fonts, icons and brand files work without React.
+- **Lucide:** components such as Icon and Button take a Lucide icon component, which the consumer imports from `lucide-react`. Use the version the library pins, so there is one copy of the icon set.
+- **Other repositories:** wavival.dev and wavival-os install the tarball attached to each `ui-vX.Y.Z` release.
+
+Every entry point resolves to the package's `dist/` folder. Turborepo builds the library before the `dev` and `build` tasks of a consumer that depends on it, so no manual step is needed. To build it on its own, run `pnpm --filter @luminaw/ui run build` from the repository root.
+
+## Entry points
+
+<table>
+  <thead>
+    <tr>
+      <th>Package entry</th>
+      <th>Use</th>
+      <th>Example</th>
+      <th>Preview</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <code>@luminaw/ui</code>
+      </td>
+      <td>
+        Every component (atoms, molecules, organisms and templates), their prop types, the icons of
+        other companies (<code>brandIcons</code>) and the names of the brands and their files.
+      </td>
+      <td>
+        <code>{"import { Button } from '@luminaw/ui'"}</code>
+      </td>
+      <PreviewCell>
+        <Button>{'Example'}</Button>
+      </PreviewCell>
+    </tr>
+    <tr>
+      <td>
+        <code>@luminaw/ui/brands/*</code>
+      </td>
+      <td>Browser and installation icons, marks and share card of each brand.</td>
+      <td>
+        <a href="?path=/docs/guides-brand-files--docs">Brand files</a>
+      </td>
+      <PreviewCell>
+        <img src="brands/lumina-w/icon-192.png" width={48} height={48} alt="Application icon" />
+      </PreviewCell>
+    </tr>
+    <tr>
+      <td>
+        <code>@luminaw/ui/fonts.css</code>
+      </td>
+      <td>Self-hosted typeface declarations.</td>
+      <td>
+        <a href="?path=/docs/foundations-typography--docs">Typography</a>
+      </td>
+      <PreviewCell>
+        <div style={{ fontFamily: 'var(--w-font-family-display)', fontWeight: 600 }}>
+          {'Raleway'}
+        </div>
+        <div style={{ fontFamily: 'var(--w-font-family-body)' }}>{'Poppins'}</div>
+      </PreviewCell>
+    </tr>
+    <tr>
+      <td>
+        <code>@luminaw/ui/fonts/*</code>
+      </td>
+      <td>Font files by package subpath, for an explicitly justified preload.</td>
+      <td>
+        <code>poppins-400.woff2</code>
+      </td>
+      <PreviewCell>
+        <span style={{ fontFamily: 'var(--w-font-family-body)' }}>{'Aa 123'}</span>
+      </PreviewCell>
+    </tr>
+    <tr>
+      <td>
+        <code>@luminaw/ui/icons/*</code>
+      </td>
+      <td>Icons as files, for surfaces without React. In React, use Lucide.</td>
+      <td>
+        <a href="?path=/docs/foundations-iconography--docs">Iconography</a>
+      </td>
+      <PreviewCell>
+        <Icon icon={brandIcons.github} size="lg" />
+      </PreviewCell>
+    </tr>
+    <tr>
+      <td>
+        <code>@luminaw/ui/styles.css</code>
+      </td>
+      <td>
+        Compiled stylesheet with the tokens, the base styles and the styles of every component. The
+        fonts are apart.
+      </td>
+      <td>
+        For a consumer that does not compile Tailwind over the library, such as the Django
+        templates.
+      </td>
+      <PreviewCell>
+        <span className="rounded-control bg-action px-3 py-2 text-on-action">{'Action'}</span>
+      </PreviewCell>
+    </tr>
+    <tr>
+      <td>
+        <code>@luminaw/ui/theme.css</code>
+      </td>
+      <td>
+        Tailwind v4 theme mappings and utilities, with the base styles: page colors, text selection
+        and the focus outline.
+      </td>
+      <td>For a consumer's own Tailwind build.</td>
+      <PreviewCell>
+        <div className="border border-border bg-surface p-3 text-fg shadow-overlay">
+          {'Surface'}
+        </div>
+      </PreviewCell>
+    </tr>
+    <tr>
+      <td>
+        <code>@luminaw/ui/tokens.css</code>
+      </td>
+      <td>Framework-neutral custom properties, modes and reduced-motion values.</td>
+      <td>
+        <code>var(--w-color-action-primary)</code>
+      </td>
+      <PreviewCell>
+        <span aria-hidden="true" className="block h-6 w-12 bg-action" />
+      </PreviewCell>
+    </tr>
+    <tr>
+      <td>
+        <code>@luminaw/ui/tokens.tokens.json</code>
+      </td>
+      <td>The token source in the DTCG format, for scripts and design tools.</td>
+      <td>
+        <code>color.action.primary</code>
+      </td>
+      <PreviewCell>
+        <code>{'{ "$value": "4px" }'}</code>
+      </PreviewCell>
+    </tr>
+  </tbody>
+</table>
+
+## CSS integration
+
+Choose the entry point that matches the consuming application. Load one instance of the library styles at the application root.
+
+### Framework-neutral CSS
+
+For a site that manages its own stylesheet and needs the shared values:
+
+```css
+@import '@luminaw/ui/fonts.css';
+@import '@luminaw/ui/tokens.css';
+
+.example {
+  background: var(--w-color-bg-surface);
+  color: var(--w-color-text-primary);
+}
+```
+
+### Tailwind v4
+
+For a consumer compiling utilities against the library's theme:
+
+```css
+@import 'tailwindcss';
+@import '@luminaw/ui/fonts.css';
+@import '@luminaw/ui/tokens.css' layer(base);
+@import '@luminaw/ui/theme.css';
+@import '@luminaw/ui/styles.css' layer(wui);
+@source '../node_modules/@luminaw/ui/dist'; /* allow-parent-path: relative to the consumer's stylesheet */
+```
+
+The theme maps the semantic custom properties to utility names such as `bg-surface`, `text-fg` and `rounded-control`. `styles.css` adds the component classes in a layer of its own, so the utilities of the consumer win over them; declare the order of the layers first. Tailwind skips `node_modules`, so the `@source` line adds the library's compiled components. Its path is relative to the stylesheet: the example assumes a stylesheet one folder below the consumer's root. [Colors](?path=/docs/foundations-colors--docs), [Spacing](?path=/docs/foundations-spacing--docs) and [Typography](?path=/docs/foundations-typography--docs) list each public variable and its utility.
+
+### Compiled stylesheet
+
+For a consumer using the precompiled library stylesheet:
+
+```ts
+import '@luminaw/ui/fonts.css';
+import '@luminaw/ui/styles.css';
+```
+
+This stylesheet already includes the tokens, the base styles and the component styles. Use the Tailwind integration when a consumer needs to compile additional utility classes.
+
+## React and Astro
+
+React applications import the components from `@luminaw/ui`. In the Next.js App Router, the interactive components already start with `'use client'`, so a Server Component imports them directly. Astro sites render the same components through the React integration:
+
+```js
+// astro.config.mjs
+import react from '@astrojs/react';
+
+export default { integrations: [react()] };
+```
+
+```astro
+---
+import { Divider } from '@luminaw/ui';
+import { ContactForm } from '@/components/contact-form';
+---
+
+<Divider />
+<ContactForm client:visible />
+```
+
+A library component without client interaction renders as static HTML, with no directive. Astro cannot pass functions to a hydrated component, so interactive parts live in a React component of the site that composes library components and owns their handlers; only that island takes a `client:*` directive, so the page ships only the JavaScript it needs. Static CSS, brand files and font files never need hydration; see [Brand files](?path=/docs/guides-brand-files--docs).
+
+## Themes and user preferences
+
+Apply an explicit theme to the document root when the consumer has a user-selected preference.
+
+```html
+<html data-theme="dark">
+  <!-- Application content -->
+</html>
+```
+
+Without an attribute the page is light. `data-theme="dark"` or the `.dark` class is dark, and `data-theme="system"` follows the operating system. Set the attribute before the first paint, from an inline script in the document head that reads the stored preference, so the page does not flash in the other theme; the library does not ship that script. A block that keeps one mode inside a page of the other sets `data-surface="dark"` or `data-surface="light"`. The Tailwind `dark:` variant follows only `.dark` and `data-theme="dark"`, so use the semantic color roles for automatic mode switching.
+
+Reduced-motion duration overrides are built into the token stylesheet. Interactive components must also respect keyboard access, forced colors and text scaling. See [Motion](?path=/docs/foundations-motion--docs), [Colors](?path=/docs/foundations-colors--docs) and [Spacing](?path=/docs/foundations-spacing--docs).
+
+## Token source and verification
+
+The source is `src/tokens/tokens.tokens.json`; `tokens.css`, `theme.css` and `typography.css` in `src/styles/` are generated from it and never edited by hand. `test` fails when a generated file is stale, when a color pair of `src/tokens/contrast.ts` is below its WCAG minimum or when a component uses a primitive.
+
+Regenerate and verify the existing sources from the repository root.
+
+```sh
+pnpm --filter @luminaw/ui run brand:build
+pnpm --filter @luminaw/ui run brand:check
+pnpm --filter @luminaw/ui run tokens:build
+pnpm --filter @luminaw/ui run test
+```
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Use the package and its documented subpaths.
+        <PracticeExample>
+          <code>{'@luminaw/ui/icons/logo-github.svg'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Import files from the private source tree.
+        <PracticeExample>
+          <code>{'ui/src/assets/…'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Load the fonts, the tokens and the styles once, at the root.
+        <PracticeExample>
+          <code>{'web/src/styles/app.css'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Import a stylesheet again in each screen.
+        <PracticeExample>
+          <code>{'settings-page.tsx: styles.css'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Read semantic variables and preserve the user's theme preference.
+        <PracticeExample>
+          <code>{'color: var(--w-color-text-primary)'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Duplicate token values or introduce a separate product palette.
+        <PracticeExample>
+          <code>{'color: #101828'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Propose missing components in the library.
+        <PracticeExample>
+          <code>{'@luminaw/ui'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Build local look-alikes in a consumer.
+        <PracticeExample>
+          <code>{'web/src/components/custom-button.tsx'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>
