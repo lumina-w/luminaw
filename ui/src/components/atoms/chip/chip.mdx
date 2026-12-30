@@ -1,0 +1,257 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Chip } from '@/components/atoms/chip';
+import * as ChipStories from './chip.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
+import { ComponentTokens, PracticeExample, PropsTable, ThemePreview } from '@/foundations/blocks';
+
+<Meta of={ChipStories} />
+
+# Chip
+
+## Overview
+
+**Status:** `beta`
+
+A chip names a tool, a technology or a topic of an item. It is text in a small outlined label, not a control.
+
+Chip renders no other component.
+
+## When to use
+
+- **The tools or topics of an item:** the technologies of a project, the topics of a talk.
+- **A filter that is pressed:** Use [FilterChip](?path=/docs/atoms-filterchip--docs) instead.
+- **An answer in a form:** Use [ChoiceChip](?path=/docs/atoms-choicechip--docs) instead.
+- **A topic that opens its page:** Use [Tag](?path=/docs/atoms-tag--docs) instead.
+
+## Anatomy
+
+1. **Label:** an inline `span` with the `control` radius, a 1 px border and no fill.
+2. **Text:** the `children`: the name in one or two words.
+3. **Counter:** an optional `count` after the text, such as the posts of a topic.
+
+<ThemePreview of={ChipStories.Playground} layout="light" />
+
+## Variants
+
+### Text
+
+The name alone.
+
+**When to use:** the tools of a project.
+
+**When not to use:** the state of the project; use [StatusBadge](?path=/docs/atoms-statusbadge--docs).
+
+<ThemePreview of={ChipStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Text', token: '--w-color-text-primary', utility: 'text-fg' },
+    { part: 'Border', token: '--w-color-border-default', utility: 'border-border' },
+  ]}
+/>
+
+### Counter
+
+With `count`, a number after the text.
+
+**When to use:** how many items share the topic.
+
+**When not to use:** a number with no relation to the text.
+
+<ThemePreview of={ChipStories.Count} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Counter', token: '--w-color-text-secondary', utility: 'text-fg-muted' },
+    { part: 'Counter family', token: '--w-typeface-code', utility: 'font-mono' },
+    { part: 'Counter size', token: '--w-font-label-sm-size' },
+  ]}
+/>
+
+## Sizes
+
+### Default
+
+One size for every use.
+
+**When to use:** every chip.
+
+**When not to use:** a label that must stand out; use [Badge](?path=/docs/atoms-badge--docs).
+
+<ThemePreview of={ChipStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Top and bottom padding', utility: 'py-1.5', value: '6 px' },
+    { part: 'Side padding', utility: 'px-2.5', value: '10 px' },
+  ]}
+/>
+
+## States
+
+Chip is static: it has no hover, focus or pressed state.
+
+### Default
+
+The only state.
+
+**When to use:** always.
+
+**When not to use:** a filter or a link; use FilterChip or Tag.
+
+<ThemePreview of={ChipStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Cursor', utility: 'cursor-auto', value: 'the one of the text' }]}
+/>
+
+## Responsive
+
+### Phone
+
+The chips of a list wrap to the next line; each one keeps its size.
+
+**Applies:** container below 768 px.
+
+**Behaviour:** `fixed`.
+
+<ThemePreview of={ChipStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Label', utility: 'inline-flex', value: 'width of its text' }]}
+/>
+
+### Tablet
+
+Nothing changes.
+
+**Applies:** container from 768 to 1023 px.
+
+**Behaviour:** `fixed`.
+
+<ThemePreview of={ChipStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Text', utility: 'items-center', value: 'centred' }]}
+/>
+
+### Desktop
+
+Nothing changes.
+
+**Applies:** container from 1024 px.
+
+**Behaviour:** `fixed`.
+
+<ThemePreview of={ChipStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Gap before the counter', utility: 'gap-1.5', value: '6 px' }]}
+/>
+
+## Shared tokens
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Corners', token: '--w-radius-control', utility: 'rounded-control' },
+    { part: 'Border width', token: '--w-border-width-thin', utility: 'border' },
+    { part: 'Fill', utility: 'bg-transparent', value: 'none' },
+    { part: 'Type', token: '--w-font-chip-size' },
+  ]}
+/>
+
+## Props
+
+<PropsTable of={ChipStories} />
+
+Every attribute of the native `span` passes through. `className` places the chip; it never changes its colour.
+
+## Accessibility
+
+- [1.4.3 Contrast (Minimum)](https://www.w3.org/TR/WCAG22/#contrast-minimum). Text has a contrast ratio of at least 4.5:1. The text and the counter have it on the page and on a card, in both themes.
+
+Chip has no keyboard interaction.
+
+## Content
+
+- **Text:** the name as it is written (React, PostgreSQL), in one or two words.
+- **List:** several chips go in a list with a name, such as Technologies.
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Name a tool or a topic.
+        <PracticeExample>
+          <Chip>React</Chip>
+        </PracticeExample>
+      </td>
+      <td>
+        Name a state.
+        <PracticeExample>
+          <Chip>Published</Chip>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Use FilterChip to filter.
+        <PracticeExample>
+          <code>{'<FilterChip selected>Design</FilterChip>'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Listen to clicks on a chip.
+        <PracticeExample>
+          <code>{'<Chip onClick={filter}>Design</Chip>'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Say what the counter counts near the list.
+        <PracticeExample>
+          <Chip count={8}>Design</Chip>
+        </PracticeExample>
+      </td>
+      <td>
+        Write the number in the text.
+        <PracticeExample>
+          <code>{'<Chip>Design (8)</Chip>'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Keep one name per chip.
+        <PracticeExample>
+          <span className="inline-flex gap-2">
+            <Chip>React</Chip>
+            <Chip>Astro</Chip>
+          </span>
+        </PracticeExample>
+      </td>
+      <td>
+        Join several names.
+        <PracticeExample>
+          <Chip>React, Astro and Vue</Chip>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>

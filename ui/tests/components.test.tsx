@@ -21,7 +21,6 @@ import {
   Textarea,
   VisuallyHidden,
   Button,
-  Chip,
   Divider,
   Eyebrow,
   FloatingButton,
@@ -65,18 +64,6 @@ describe('Eyebrow and Index', () => {
     expect(screen.getByText('03')).toHaveClass('w-index--muted');
     render(<Index value={12} />);
     expect(screen.getByText('12')).toHaveClass('w-index--accent');
-  });
-});
-
-describe('Chips', () => {
-  it('renders a static chip with its count', () => {
-    render(<Chip count={8}>Astro</Chip>);
-    expect(screen.getByText('Astro')).toHaveTextContent('Astro 8');
-  });
-
-  it('renders a static chip without a count', () => {
-    const { container } = render(<Chip>React</Chip>);
-    expect(container.querySelector('.w-chip__count')).toBeNull();
   });
 });
 

@@ -1,22 +1,29 @@
-import type { HTMLAttributes, ReactNode, Ref } from 'react';
+import type { ComponentProps, ReactNode } from 'react';
 import { cn } from '@/lib/cn';
 
-export interface ChipProps extends Omit<HTMLAttributes<HTMLSpanElement>, 'ref'> {
-  ref?: Ref<HTMLSpanElement>;
+export interface ChipProps extends ComponentProps<'span'> {
+  /** The tag, tool or technology, one or two words. */
   children: ReactNode;
-  /** Visible counter (posts per tag); read after the text. */
+  /** A visible counter, such as the posts of a tag; read after the text. */
   count?: number;
 }
 
-/** Static label for a tag, tool or technology. */
-export function Chip({ children, count, className, ...spanProps }: ChipProps) {
+export function Chip({ children, className, count, ...props }: ChipProps) {
   return (
-    <span {...spanProps} className={cn('w-chip', className)}>
+    <span
+      {...props}
+      className={cn(
+        'inline-flex items-center gap-1.5 rounded-control border border-border bg-transparent px-2.5 py-1.5 font-body text-chip text-fg',
+        className,
+      )}
+    >
       {children}
       {count !== undefined && (
         <>
           {' '}
-          <span className="w-chip__count">{count}</span>
+          <span className="font-mono text-(length:--w-font-label-sm-size) text-fg-muted">
+            {count}
+          </span>
         </>
       )}
     </span>

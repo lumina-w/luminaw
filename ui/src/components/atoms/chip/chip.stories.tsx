@@ -1,25 +1,20 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Modes } from '@/components/story-kit';
-import * as A from '@/components/atoms/index';
+import { Chip } from '@/components/atoms/chip';
 
-const meta = { title: 'Atoms/Chip', tags: ['experimental'], component: A.Chip } satisfies Meta;
+// Only Docs and Playground are listed; the other stories are tested and shown by the Docs page.
+const meta = {
+  title: 'Atoms/Chip',
+  component: Chip,
+  tags: ['beta'],
+  args: { children: 'Design' },
+} satisfies Meta<typeof Chip>;
+
 export default meta;
-type Story = StoryObj;
-export const Default: Story = {
-  render: () => (
-    <Modes>
-      <div className="flex flex-wrap items-center gap-4">
-        <A.Chip>Design</A.Chip>
-      </div>
-    </Modes>
-  ),
-};
-export const WithCount: Story = {
-  render: () => (
-    <Modes>
-      <div className="flex flex-wrap items-center gap-4">
-        <A.Chip count={8}>Design</A.Chip>
-      </div>
-    </Modes>
-  ),
+type Story = StoryObj<typeof meta>;
+
+export const Playground: Story = {};
+
+export const Count: Story = {
+  tags: ['!dev'],
+  args: { count: 8 },
 };

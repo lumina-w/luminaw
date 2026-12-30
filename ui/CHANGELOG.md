@@ -48,6 +48,7 @@ All notable changes to `@lumina-w/w-ui` are documented here, in
 ### Removed
 
 - **Breaking.** The `w-icon-button` classes and the `IconButtonSize` type.
+- **Breaking.** The `w-chip` classes.
 - **Breaking.** The `w-chip--filter` class.
 - **Breaking.** The `w-status` and `w-status-dot` classes.
 - **Breaking.** The `w-badge` classes.
