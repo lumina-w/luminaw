@@ -1,67 +1,153 @@
 import { Meta } from '@storybook/addon-docs/blocks';
-import { TokenTable } from '@/foundations/blocks';
+import { PracticeExample, TokenTable } from '@/foundations/blocks';
 
 <Meta title="Foundations/Shape" />
 
 # Shape
 
-The system is square. Surfaces have no radius and controls have a barely softened corner; a
-full radius is kept for what is round by nature (avatars, dots, pills). Borders, not shadows,
-separate one surface from the next.
+## Overview
+
+The system is square: surfaces have no radius and controls have a barely softened corner. Borders, not shadows, separate one surface from the next. Select a radius by the role of the element and maintain a visible focus boundary.
 
 ## When to use which
 
-- A surface (card, panel, dialog) uses `radius-surface`; a control (button, input, chip) uses
-  `radius-control`. What is round by nature uses `radius-round`, a small box in a line of
-  text (code, a key) `radius-compact`, and a mark inside content (a skeleton line, a chart
-  swatch) `radius-mark`. Components read these roles, never the scale, so changing the shape
-  of the whole system is a change to a few tokens.
-- `width-thin` draws every edge. `width-thick` marks what is active or selected, together
-  with another cue. `width-bar` is the accent bar of a quote or a notice.
-- The keyboard focus outline is the same on every interactive element: never restyle it in a
-  component.
+- **Border width:** `width-thin` (1 px) for every edge; `width-thick` (2 px) for what is active or selected, such as the current Tab, always with another cue; `width-bar` (4 px) for the accent bar of a quote, Notice or Toast. `ring-width` (2 px) is the keyboard focus outline, drawn `ring-offset` (2 px) away from the element. The colors are `border-default`, `border-strong`, `accent` and `focus-ring` in [Colors](?path=/docs/foundations-colors--docs). Focus is shown by the outline, never by a thicker border.
+- **Compact:** use for small boxes that sit in a line of text or a dense bar: Code, Kbd and the pill NavLink.
+- **Control:** use for interactive controls and input fields: Button, IconButton, Input, Select, chips and Tag.
+- **Mark:** use for marks drawn inside content: Skeleton lines, chart swatches and cohort cells.
+- **Round:** use for what is round by nature: Avatar, StatusDot, Switch, Slider and Spinner.
+- **Surface:** use for cards, panels, dialogs and every other surface.
+- Components read these roles, never the scale (`none`, `xs`, `sm`, `full`), so changing the shape of the whole system is a change to a few tokens.
 
 ## Tokens
 
-### Radius
+### Radii
 
-<TokenTable group="radius" preview="radius" />
+<TokenTable group="radius" preview="radius" scale />
 
-### Border
+### Border widths
 
-<TokenTable group="border" preview="border" />
+<TokenTable group={['border', 'focus']} preview="border" scale />
 
-### Focus outline
-
-<TokenTable group="focus" />
+The base styles draw every `:focus-visible` outline with `--w-focus-ring-width` in `--w-color-focus-ring`, offset by `--w-focus-ring-offset`. A component never restyles it.
 
 ## Modes and preferences
 
-- **Dark mode** keeps every shape; borders and the focus outline take the colour roles of the
-  mode.
-- **Forced colours** keep borders and paint the focus outline in the system `Highlight`
-  colour.
-- **Reduced motion** does not change shape.
+Radii and widths stay constant across light and dark modes and reduced motion; borders and the outline take the color roles of the mode. Under forced colors the focus outline is drawn in the system `Highlight` color, and a control keeps the border that identifies it.
 
 ## Accessibility
 
-- **2.4.7 Focus Visible:** every element that takes keyboard focus shows the outline of
-  `focus-ring-width` and `focus-ring-offset` in the `focus-ring` colour, set once for
-  `:focus-visible`. Under forced colours it stays visible, checked by "keep the focus outline in
-  system colours under forced-colors" in `tests/tokens.test.ts`.
-- **1.4.11 Non-text Contrast:** the `focus-ring` colour and the borders that identify a control
-  reach 3:1 on every background of both modes, checked by the non-text contrast tests.
+- [1.4.11 Non-text Contrast](https://www.w3.org/TR/WCAG22/#non-text-contrast). Required control boundaries and focus states need 3:1 with adjacent colors. `border-strong` and `focus-ring` pass on every background of both modes.
+- [2.4.7 Focus Visible](https://www.w3.org/TR/WCAG22/#focus-visible). Provide a visible indicator when the user navigates by keyboard. The base styles draw a 2 px outline on every `:focus-visible` element.
 
 ## In code
 
-- CSS: `var(--w-radius-control)`, `var(--w-border-width-thin)`, the focus outline comes from
-  the stylesheet and needs nothing.
-- Tailwind: `rounded-control`, `rounded-surface`.
+```css
+.control {
+  border-radius: var(--w-radius-control);
+  border: var(--w-border-width-thin) solid var(--w-color-border-strong);
+}
+```
+
+```html
+<div class="rounded-surface border border-border bg-surface">...</div>
+```
+
+The focus outline needs no rule of its own: the base styles already draw it. Tailwind has no theme scale for border widths: use `border-(length:--w-border-width-bar)` when a utility is needed.
 
 ## Do and don't
 
-| Do                                                    | Don't                                        |
-| ----------------------------------------------------- | -------------------------------------------- |
-| Give a button `radius-control`                        | Round a card to make it feel friendly        |
-| Mark the selected tab with `width-thick` and a colour | Show selection with a thicker border alone   |
-| Keep the shared focus outline                         | Remove `outline` or replace it with a shadow |
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Use the control radius for inputs and buttons.
+        <PracticeExample>
+          <div className="flex gap-2">
+            <span className="rounded-control border border-border-strong p-2">{'Name'}</span>
+            <span className="rounded-control bg-action p-2 text-on-action">{'Save'}</span>
+          </div>
+        </PracticeExample>
+      </td>
+      <td>
+        Give each control a different radius.
+        <PracticeExample>
+          <div className="flex gap-2">
+            <span className="border border-border-strong p-2">{'Name'}</span>
+            <span className="rounded-full bg-action p-2 text-on-action">{'Save'}</span>
+          </div>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Keep surfaces square.
+        <PracticeExample>
+          <div className="rounded-surface border border-border-strong p-4">{'Panel'}</div>
+        </PracticeExample>
+      </td>
+      <td>
+        Round a card to make it look friendlier.
+        <PracticeExample>
+          <div className="border border-border-strong p-4" style={{ borderRadius: 24 }}>
+            {'Panel'}
+          </div>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Keep the shared focus outline.
+        <PracticeExample>
+          <span
+            className="inline-block rounded-control border border-border-strong p-2"
+            style={{
+              outline: 'var(--w-focus-ring-width) solid var(--w-color-focus-ring)',
+              outlineOffset: 'var(--w-focus-ring-offset)',
+            }}
+          >
+            {'Save'}
+          </span>
+        </PracticeExample>
+      </td>
+      <td>
+        Remove the outline without a visible replacement.
+        <PracticeExample>
+          <span className="inline-block rounded-control border border-border-strong p-2">
+            {'Save'}
+          </span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Mark the selected item with a thick border and another cue.
+        <PracticeExample>
+          <span
+            className="inline-block p-2 text-link"
+            style={{ borderBottom: 'var(--w-border-width-thick) solid var(--w-color-accent)' }}
+          >
+            {'Invoices'}
+          </span>
+        </PracticeExample>
+      </td>
+      <td>
+        Introduce an undocumented one-off border width.
+        <PracticeExample>
+          <span
+            className="inline-block p-2"
+            style={{ borderBottom: '7px solid var(--w-color-accent)' }}
+          >
+            {'Invoices'}
+          </span>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>
