@@ -1,321 +1,1298 @@
 import { AnchorMdx, Story, useOf } from '@storybook/addon-docs/blocks';
 import {
+  createContext,
   Fragment,
+  useContext,
   useEffect,
+  useLayoutEffect,
   useRef,
+  useState,
   type ComponentProps,
-  type CSSProperties,
   type ReactNode,
 } from 'react';
-import { Icon, iconNames } from '@/components/atoms/icon/icon';
-import { type BrandFile, brandFiles, brands } from '@/brands';
+import {
+  ArrowDown,
+  ArrowLeft,
+  ArrowRight,
+  ArrowUp,
+  Briefcase,
+  Calculator,
+  Calendar,
+  Check,
+  ChevronDown,
+  Clock,
+  Copy,
+  CornerDownRight,
+  Cpu,
+  ExternalLink,
+  Eye,
+  EyeOff,
+  FileText,
+  Link,
+  List,
+  Lock,
+  LogOut,
+  Mail,
+  Pencil,
+  Play,
+  Plus,
+  RefreshCw,
+  Save,
+  Search,
+  Send,
+  ShieldCheck,
+  Sparkles,
+  Trash2,
+  Upload,
+  User,
+  UserPlus,
+  Users,
+  X,
+} from 'lucide-react';
+import { brandFiles, brands, type BrandFile, type BrandName } from '@/brands';
+import { Icon } from '@/components/atoms/icon/icon';
+import { brandNames } from '@/components/molecules/logo/logo';
+import { SegmentedFilter } from '@/components/molecules/segmented-filter/segmented-filter';
+import { markColors } from '@/foundations/mark-colors';
+import { brandIcons } from '@/icons/brand-icons';
 import { cn } from '@/lib/cn';
+import componentCss from '@/styles/components.css?raw';
 import themeCss from '@/styles/theme.css?raw';
 import tokenCss from '@/styles/tokens.css?raw';
 import {
   colorCatalog,
-  groupDescription,
   paletteCatalog,
   scaleCatalog,
   textStyleCatalog,
   type ScaleGroup,
 } from '@/tokens/catalog';
-import { modes, pairContrast, type ContrastPair } from '@/tokens/contrast';
+import {
+  contrast,
+  decorativePairs,
+  modes,
+  nonTextPairs,
+  pairContrast,
+  textPairs,
+  type ContrastPair,
+  type Mode,
+} from '@/tokens/contrast';
 import { brandFileUsage } from '@/tokens/usage';
 
 /*
- * Blocks of the Foundations pages in Storybook. Every value they print comes from the token
- * source through the catalog, so a page cannot drift from the tokens. Not part of the package.
+ * Blocks of the Guides and Foundations pages. Every value they print is read from the token
+ * source or the generated stylesheets, so a page cannot drift from the tokens. Not part of the
+ * package.
  */
 
-/** Opts a block out of the Storybook docs typography, so it shows the library's own. */
-function Block({ children }: { children: ReactNode }) {
-  return <div className="sb-unstyled my-6 font-body text-fg">{children}</div>;
-}
+const byName = (a: string, b: string) => a.localeCompare(b, 'en');
 
-const cell = 'border-b border-border px-3 py-2 text-center align-middle text-caption';
-const head = `${cell} text-label-sm uppercase text-fg-muted`;
+/** Storybook clamps an image to its column, which would squash a mark drawn at a set height. */
+const unclamped = { maxWidth: 'none' };
 
-function Table({ columns, children }: { columns: string[]; children: ReactNode }) {
+/** The frame every generated table shares. */
+function DocsTable({ columns, children }: { columns: ReactNode[]; children: ReactNode }) {
   return (
-    <div className="border border-border bg-surface">
-      <table className="w-full border-collapse">
+    <div className="max-w-full overflow-x-auto">
+      <table>
         <thead>
           <tr>
-            {columns.map((column) => (
-              <th className={head} key={column} scope="col">
-                {column}
-              </th>
+            {columns.map((column, index) => (
+              <th key={index}>{column}</th>
             ))}
           </tr>
         </thead>
-        <tbody>{children}</tbody>
+        {children}
       </table>
     </div>
   );
 }
 
-/** Every colour role with its light and dark value, painted on that mode's canvas. */
-export function ColorRoles({ filter }: { filter?: (name: string) => boolean }) {
-  const roles = filter ? colorCatalog.filter((role) => filter(role.name)) : colorCatalog;
+/**
+ * A mode value under its sample. It reads on one line when the column has room; otherwise it
+ * wraps only between its parts (the layers of a shadow, its color).
+ */
+function InlineValue({
+  text,
+  at = /(?<=,)\s+(?![^(]*\))|\s+(?=#|rgb\()/,
+}: {
+  text: string;
+  at?: RegExp;
+}) {
   return (
-    <Block>
-      <ul className="grid gap-4 md:grid-cols-2">
-        {roles.map((role) => (
-          <li className="grid gap-3 border border-border bg-surface p-4" key={role.name}>
-            <div className="grid grid-cols-2 gap-3">
-              {modes.map((mode) => (
-                <div className="grid gap-1" key={mode}>
-                  <span
-                    aria-hidden="true"
-                    className="block h-12 border border-border bg-canvas"
-                    data-surface={mode}
-                    style={{
-                      backgroundImage: `linear-gradient(var(--w-color-${role.name}), var(--w-color-${role.name}))`,
-                    }}
-                  />
-                  <span className="font-mono text-caption-sm text-fg-muted">
-                    {mode}: {role[mode].alias?.replace('palette.', '') ?? role[mode].css}
-                  </span>
-                </div>
-              ))}
-            </div>
-            <div>
-              <p className="font-mono text-caption text-fg">--w-color-{role.name}</p>
-              <p className="text-caption text-fg-muted">{role.description}</p>
-            </div>
-          </li>
-        ))}
-      </ul>
-    </Block>
+    <code style={{ whiteSpace: 'normal' }}>
+      {text.split(at).map((part, index) => (
+        <Fragment key={index}>
+          {index > 0 && ' '}
+          <span style={{ whiteSpace: 'nowrap', font: 'inherit' }}>{part}</span>
+        </Fragment>
+      ))}
+    </code>
   );
 }
 
-/** The raw palette. It feeds the colour roles; components never read it. */
-export function Palette() {
+function Utilities({ utilities }: { utilities: string[] }) {
+  if (utilities.length === 0) return <span>CSS variable</span>;
   return (
-    <Block>
-      <ul className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-        {paletteCatalog.map((entry) => (
-          <li className="grid content-start gap-2 text-caption" key={entry.name}>
-            <span
-              aria-hidden="true"
-              className="block h-14 border border-border"
-              style={{ background: entry.hex }}
-            />
-            <span className="font-mono text-fg">
-              {entry.name} {entry.hex}
-            </span>
-            <span className="text-fg-muted">{entry.description}</span>
-          </li>
-        ))}
-      </ul>
-    </Block>
+    <div className="grid gap-1">
+      {utilities.map((utility) => (
+        <BreakableCode key={utility} text={utility} />
+      ))}
+    </div>
   );
 }
 
-/** The pairs the tests check, with the ratio each one reaches in light and dark. */
-export function ContrastPairs({ pairs, minimum }: { pairs: ContrastPair[]; minimum: number }) {
+/**
+ * A published value as a number at a viewport width: pixels for a length (`1.5rem`, a `clamp()`
+ * with a `vw` middle), milliseconds for a duration, the number itself for a layer or a weight.
+ * NaN for anything that is not a measure (a color, a curve).
+ */
+export function measureAt(value: string, viewport: number): number {
+  const fluid = value.match(/^clamp\(([^,]+),\s*([\d.]+)vw,\s*([^)]+)\)$/);
+  if (fluid)
+    return Math.min(
+      Math.max(measureAt(fluid[1]!, viewport), (parseFloat(fluid[2]!) * viewport) / 100),
+      measureAt(fluid[3]!, viewport),
+    );
+  const single = value.trim().match(/^(-?[\d.]+)(px|rem|ms)?$/);
+  if (!single) return NaN;
+  return parseFloat(single[1]!) * (single[2] === 'rem' ? 16 : 1);
+}
+
+/** The viewport the fluid previews are drawn at: a phone. */
+const PHONE = 360;
+/** The viewport fluid tokens are ordered at: wide enough for every one to reach its maximum. */
+const WIDE = 1600;
+
+/**
+ * The factor every horizontal ruler of a table is drawn at: 1 (actual size) while the longest one
+ * fits the column, less in a narrower column, the same for every row so the rulers still compare.
+ */
+const RulerScale = createContext(1);
+
+/** The ruler factor for a row `available` px wide whose longest ruler is `longest` px. */
+export function rulerScale(available: number, longest: number): number {
+  return longest > 0 && available > 0 ? Math.min(1, available / longest) : 1;
+}
+
+/** Measures its box and scales every ruler inside it to fit, leaving room for the cell padding. */
+function RulerBox({
+  longest,
+  className,
+  children,
+  ...props
+}: ComponentProps<'div'> & { longest: number }) {
+  const box = useRef<HTMLDivElement>(null);
+  const [factor, setFactor] = useState(1);
+  useLayoutEffect(() => {
+    const element = box.current;
+    if (!element || longest === 0) return;
+    const observer = new ResizeObserver(() =>
+      setFactor(rulerScale(element.clientWidth - 48, longest)),
+    );
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, [longest]);
   return (
-    <Block>
-      <Table columns={['Foreground', 'Background', 'Light', 'Dark', 'Minimum']}>
-        {pairs.map((pair) => (
-          <tr key={`${pair.foreground}/${pair.background}`}>
-            <td className={`${cell} font-mono`}>{pair.foreground}</td>
-            <td className={`${cell} font-mono`}>{pair.background}</td>
-            {modes.map((mode) => (
-              <td className={cell} key={mode}>
-                <span
-                  className="inline-block border border-border px-2 py-1 font-mono"
-                  data-surface={mode}
-                  style={{
-                    backgroundColor: `var(--w-color-bg-canvas)`,
-                    backgroundImage: `linear-gradient(var(--w-color-${pair.background}), var(--w-color-${pair.background}))`,
-                    color: `var(--w-color-${pair.foreground})`,
-                  }}
-                >
-                  {pairContrast(pair, mode).toFixed(2)}:1
-                </span>
-              </td>
-            ))}
-            <td className={cell}>{minimum}:1</td>
-          </tr>
-        ))}
-      </Table>
-    </Block>
+    <div {...props} className={cn('max-w-full', className)} ref={box}>
+      <RulerScale.Provider value={factor}>{children}</RulerScale.Provider>
+    </div>
   );
 }
 
-/** Every text style, set in itself, with its specification and where it goes. */
-export function TypeSpecimens() {
+function SpacingRuler({ length, vertical = false }: { length: number; vertical?: boolean }) {
+  const scale = useContext(RulerScale);
+  const tick = 'var(--w-space-3)';
+  const line = 'var(--w-border-width-thin) solid var(--w-color-accent)';
   return (
-    <Block>
-      <div className="grid gap-8">
-        {textStyleCatalog.map((style) => (
-          <section className="grid gap-2 border-b border-border pb-6" key={style.name}>
-            <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-              <span className="font-mono text-caption text-fg">{style.name}</span>
-              <span className="font-mono text-caption-sm text-fg-muted">
-                {style.family} {style.weight} · {style.size} · line {style.lineHeight} · tracking{' '}
-                {style.letterSpacing}
-                {style.textTransform !== 'none' && ` · ${style.textTransform}`}
-              </span>
-            </div>
-            <p className="text-caption text-fg-muted">{style.description}</p>
-            <p className={`w-text--${style.name} text-fg`}>
-              The quick brown fox jumps over the lazy dog
-            </p>
-          </section>
-        ))}
+    <div
+      aria-hidden="true"
+      data-spacing-ruler=""
+      style={{
+        width: vertical ? tick : length * scale,
+        height: vertical ? length : tick,
+        position: 'relative',
+        flexShrink: 0,
+      }}
+    >
+      <span
+        style={{
+          position: 'absolute',
+          ...(vertical
+            ? { top: 0, bottom: 0, left: '50%', borderLeft: line }
+            : { left: 0, right: 0, top: '50%', borderTop: line }),
+        }}
+      />
+      {(['start', 'end'] as const).map((end) => (
+        <span
+          key={end}
+          style={{
+            position: 'absolute',
+            ...(vertical
+              ? {
+                  left: 0,
+                  right: 0,
+                  [end === 'start' ? 'top' : 'bottom']: 0,
+                  borderTop: line,
+                  transform: end === 'start' ? 'translateY(-50%)' : 'translateY(50%)',
+                }
+              : {
+                  top: 0,
+                  bottom: 0,
+                  [end === 'start' ? 'left' : 'right']: 0,
+                  borderLeft: line,
+                  transform: end === 'start' ? 'translateX(-50%)' : 'translateX(50%)',
+                }),
+          }}
+        />
+      ))}
+    </div>
+  );
+}
+
+function SpacingMeasure(props: { length: number; vertical?: boolean }) {
+  return (
+    <div style={{ width: 'max-content', padding: 'var(--w-space-1)' }}>
+      <SpacingRuler {...props} />
+    </div>
+  );
+}
+
+const MOTION_PREVIEW_HOLD_MS = 700;
+const MotionPaused = createContext(false);
+
+// One control per table pauses every looping preview in it (WCAG 2.2.2). It reads as a link, not
+// a button, so it stays quieter than the table; it is still a button, because it acts in place.
+function MotionPauseButton({ paused, onToggle }: { paused: boolean; onToggle: () => void }) {
+  return (
+    <button
+      type="button"
+      onClick={onToggle}
+      data-motion-pause=""
+      className="min-h-6 cursor-pointer text-link underline underline-offset-2 hover:text-link-hover"
+    >
+      {paused ? 'Play animations' : 'Pause animations'}
+    </button>
+  );
+}
+
+function DurationGraph({ duration, longest }: { duration: number; longest: number }) {
+  return (
+    <div
+      role="img"
+      aria-label={`${duration}ms on a ${longest} ms timeline`}
+      style={{ display: 'grid', gap: 'var(--w-gap-xs)' }}
+    >
+      <div className="h-2 rounded-full bg-border">
+        <span
+          className="block h-full rounded-full bg-accent"
+          style={{ width: `${(duration / longest) * 100}%` }}
+        />
       </div>
-    </Block>
+      <div className="flex justify-between text-caption text-fg-muted">
+        <span>0 ms</span>
+        <span>{longest} ms</span>
+      </div>
+    </div>
   );
 }
 
-type Preview = 'bar' | 'box' | 'radius' | 'border' | 'shadow' | 'duration' | 'easing' | 'none';
+function EasingGraph({ name, easing }: { name: string; easing: string }) {
+  const [x1 = 0, y1 = 0, x2 = 1, y2 = 1] = (easing.match(/-?\d*\.?\d+/g) ?? []).map(Number);
+  const path = `M 0 100 C ${x1 * 100} ${100 - y1 * 100}, ${x2 * 100} ${100 - y2 * 100}, 100 0`;
+  return (
+    <div
+      role="img"
+      aria-label={`${name} easing: ${easing}. Horizontal axis is elapsed time and vertical axis is completion.`}
+    >
+      <div className="text-caption text-fg-muted">Progress</div>
+      <svg
+        aria-hidden="true"
+        viewBox="-4 -4 108 108"
+        className="block w-full"
+        style={{ maxHeight: 'calc(var(--w-space-12) * 3)' }}
+      >
+        <path
+          d="M 0 0 V 100 H 100"
+          fill="none"
+          stroke="var(--w-color-border-strong)"
+          strokeWidth={1}
+        />
+        <path
+          d="M 0 50 H 100 M 50 0 V 100"
+          fill="none"
+          stroke="var(--w-color-border-default)"
+          strokeWidth={0.75}
+          strokeDasharray="3 3"
+        />
+        <path
+          d={path}
+          fill="none"
+          stroke="var(--w-color-accent)"
+          strokeWidth={2}
+          strokeLinecap="round"
+        />
+        <circle cx={0} cy={100} r={2} fill="var(--w-color-accent)" />
+        <circle cx={100} cy={0} r={2} fill="var(--w-color-accent)" />
+      </svg>
+      <div className="flex justify-between text-caption text-fg-muted">
+        <span>0%</span>
+        <span>Time</span>
+        <span>100%</span>
+      </div>
+    </div>
+  );
+}
 
-const previewStyle = (preview: Preview, property: string): CSSProperties | undefined => {
+function MotionPreview({
+  duration,
+  easing,
+  children,
+}: {
+  duration: number;
+  easing: string;
+  children: ReactNode;
+}) {
+  const [phase, setPhase] = useState<'start' | 'moving'>('start');
+  const paused = useContext(MotionPaused);
+
+  useEffect(() => {
+    if (paused || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    // Each cycle plays start to end with the token, holds, then snaps back without a transition.
+    const delay = phase === 'start' ? MOTION_PREVIEW_HOLD_MS : duration + MOTION_PREVIEW_HOLD_MS;
+    const timer = window.setTimeout(() => setPhase(phase === 'start' ? 'moving' : 'start'), delay);
+    return () => window.clearTimeout(timer);
+  }, [phase, duration, paused]);
+
+  const shown = paused ? 'start' : phase;
+  const moving = shown === 'moving';
+  return (
+    <div
+      style={{ display: 'grid', gap: 'var(--w-gap-md)', minWidth: 'calc(var(--w-space-12) * 4)' }}
+    >
+      {children}
+      <div aria-hidden="true" className="relative h-6 rounded-full bg-border">
+        <span
+          data-motion-preview={shown}
+          className="absolute top-0 size-6 rounded-full bg-accent"
+          style={{
+            left: moving ? 'calc(100% - var(--w-space-6))' : 0,
+            transitionProperty: moving ? 'left' : 'none',
+            transitionDuration: `${duration}ms`,
+            transitionTimingFunction: easing,
+          }}
+        />
+      </div>
+    </div>
+  );
+}
+
+type PreviewKind =
+  | 'border'
+  | 'breakpoint'
+  | 'duration'
+  | 'easing'
+  | 'font'
+  | 'icon'
+  | 'layer'
+  | 'layout'
+  | 'opacity'
+  | 'radius'
+  | 'shadow'
+  | 'size'
+  | 'space'
+  | 'weight';
+
+type CatalogToken = ReturnType<typeof scaleCatalog>[number] & { group: ScaleGroup };
+
+const published = (token: { property: string }, mode: Mode = 'light') =>
+  resolveVariable(token.property, mode);
+
+const isVertical = (kind: PreviewKind, name: string) =>
+  kind === 'size' ? !name.includes('width') : /^(header|scroll|section)/.test(name);
+
+function LayerPreview({ name }: { name: string }) {
+  return (
+    <div aria-hidden="true" className="relative isolate size-13">
+      {scaleCatalog('z-index').map((layer, index) => (
+        <span
+          key={layer.name}
+          className={cn(
+            'absolute size-6 border border-border-strong',
+            layer.name === name ? 'bg-accent' : 'bg-surface',
+          )}
+          style={{
+            left: `calc(var(--w-space-1) * ${index})`,
+            top: `calc(var(--w-space-1) * ${index})`,
+            zIndex: `var(${layer.property})`,
+          }}
+        />
+      ))}
+    </div>
+  );
+}
+
+function TokenPreview({
+  kind,
+  token,
+  longest,
+  mode = 'light',
+}: {
+  kind: PreviewKind;
+  token: CatalogToken;
+  /** The longest duration of the table, the end of its timeline. */
+  longest: number;
+  mode?: Mode;
+}) {
+  const { name, property } = token;
   const value = `var(${property})`;
-  switch (preview) {
-    case 'bar':
-      return { width: value, height: 'var(--w-size-skeleton-line)' };
-    case 'box':
-      return { width: value, height: value };
-    case 'radius':
-      return { width: '3rem', height: '3rem', borderRadius: value };
+  const length = measureAt(published(token), PHONE);
+  switch (kind) {
+    case 'icon':
+      return (
+        <Search
+          aria-hidden="true"
+          className="text-fg"
+          strokeWidth={1.75}
+          style={{ width: value, height: value }}
+        />
+      );
+    case 'font':
+    case 'weight':
+      return (
+        <span
+          className="text-heading-sm"
+          style={{
+            // Only Raleway ships the bold weights; Poppins stops at 600.
+            fontFamily:
+              kind === 'font' ? value : `var(--w-font-family-${length > 600 ? 'display' : 'body'})`,
+            fontWeight: kind === 'weight' ? value : 'var(--w-font-weight-semibold)',
+          }}
+        >
+          Aa 123
+        </span>
+      );
+    case 'duration':
+      return (
+        <MotionPreview duration={length} easing="var(--w-easing-standard)">
+          <DurationGraph duration={length} longest={longest} />
+        </MotionPreview>
+      );
+    case 'easing':
+      return (
+        <MotionPreview
+          duration={measureAt(resolveVariable('--w-duration-page', 'light'), PHONE)}
+          easing={value}
+        >
+          <EasingGraph name={name} easing={published(token)} />
+        </MotionPreview>
+      );
+    case 'layer':
+      return <LayerPreview name={name} />;
+    case 'breakpoint':
+    case 'space':
+      return <SpacingMeasure length={length} />;
+    case 'layout':
+    case 'size':
+      return <SpacingMeasure length={length} vertical={isVertical(kind, name)} />;
     case 'border':
-      return { width: '3rem', height: '0', borderTopWidth: value, borderTopStyle: 'solid' };
+      // The offset is the gap of the focus outline, so it is drawn as one.
+      return token.group === 'focus' ? (
+        <span
+          aria-hidden="true"
+          className="block h-6 w-12 bg-subtle"
+          style={{
+            outline: 'var(--w-focus-ring-width) solid var(--w-color-focus-ring)',
+            outlineOffset: 'var(--w-focus-ring-offset)',
+          }}
+        />
+      ) : (
+        <span
+          aria-hidden="true"
+          className="block h-6 w-12 border-solid border-border-strong bg-surface"
+          style={{ borderWidth: value }}
+        />
+      );
     case 'shadow':
-      return { width: '4rem', height: '3rem', boxShadow: value };
+      return (
+        <div data-theme={mode} className="bg-canvas p-4">
+          <span
+            aria-hidden="true"
+            className="block h-6 w-12 bg-surface"
+            style={{ boxShadow: value }}
+          />
+        </div>
+      );
     default:
-      return undefined;
+      return (
+        <span
+          aria-hidden="true"
+          className="block h-6 w-12 bg-accent"
+          style={kind === 'radius' ? { borderRadius: value } : { opacity: value }}
+        />
+      );
   }
-};
+}
 
-/** A token group as a table: custom property, value, a drawing of it and what it is for. */
+/**
+ * A token group as a table: custom property, Tailwind utility, value, what it is for and a
+ * drawing. The wide previews (layout, breakpoints) take the row under their token.
+ */
 export function TokenTable({
   group,
-  preview = 'none',
   only,
+  preview,
+  scale = false,
+  byMode = false,
+  uses = true,
 }: {
-  group: ScaleGroup;
-  preview?: Preview;
-  /** Keeps the tokens whose name starts with this. */
-  only?: string;
+  group: ScaleGroup | ScaleGroup[];
+  /** Keeps these tokens, by name. */
+  only?: string[];
+  preview: PreviewKind;
+  /** Orders the rows by value instead of by name. */
+  scale?: boolean;
+  /** Shows the light and the dark value apart, each with its sample. */
+  byMode?: boolean;
+  /** Prints the description of each token; off for a scale whose steps have no use of their own. */
+  uses?: boolean;
 }) {
-  const drawn = preview !== 'none' && preview !== 'duration' && preview !== 'easing';
+  const [paused, setPaused] = useState(false);
+  const rows: CatalogToken[] = [group]
+    .flat()
+    .flatMap((path) => scaleCatalog(path).map((token) => ({ ...token, group: path })))
+    .filter(({ name }) => !only || only.includes(name))
+    .sort((a, b) =>
+      scale
+        ? measureAt(published(a), WIDE) - measureAt(published(b), WIDE)
+        : byName(a.property, b.property),
+    );
+  const wide = preview === 'layout' || preview === 'breakpoint';
+  const loops = preview === 'duration' || preview === 'easing';
+  const lengths = rows.map((token) => measureAt(published(token), PHONE)).filter(Number.isFinite);
+  const longest = Math.max(0, ...lengths);
+  // Type samples read from the start of their cell, like the Typography tables.
+  const typographic = preview === 'font' || preview === 'weight';
+  const columns = [
+    'CSS custom property',
+    'Tailwind',
+    ...(byMode ? ['Light', 'Dark'] : ['Value']),
+    ...(uses ? ['Use'] : []),
+    ...(wide || byMode
+      ? []
+      : [
+          loops ? (
+            <div key="preview" className="flex flex-wrap items-center justify-center gap-2">
+              Preview
+              <MotionPauseButton paused={paused} onToggle={() => setPaused(!paused)} />
+            </div>
+          ) : (
+            'Preview'
+          ),
+        ]),
+  ];
+  // Storybook styles the bare elements of a docs page; sb-unstyled keeps each sample's own type.
+  const sample = (token: CatalogToken, mode?: Mode) => (
+    <div className="sb-unstyled">
+      <TokenPreview kind={preview} token={token} longest={longest} mode={mode} />
+    </div>
+  );
+
   return (
-    <Block>
-      <p className="mb-3 text-caption text-fg-muted">{groupDescription(group)}</p>
-      <Table columns={['Token', 'Value', ...(drawn ? ['Preview'] : []), 'Tier', 'Use']}>
-        {scaleCatalog(group)
-          .filter((token) => !only || token.name.startsWith(only))
-          .map((token) => (
-            <tr key={token.name}>
-              <td className={`${cell} font-mono`}>{token.property}</td>
-              <td className={`${cell} font-mono`}>{token.value}</td>
-              {drawn && (
-                <td className={cell}>
-                  {/* A measure wider than the column is clipped; the value column says how wide. */}
-                  <span className="block w-40 overflow-hidden p-1">
-                    <span
-                      aria-hidden="true"
-                      className={
-                        preview === 'shadow' || preview === 'radius'
-                          ? 'block border border-border bg-surface'
-                          : preview === 'border'
-                            ? 'block border-border-emphasis'
-                            : 'block bg-accent'
-                      }
-                      style={previewStyle(preview, token.property)}
-                    />
-                  </span>
-                </td>
-              )}
-              <td className={cell}>{token.tier}</td>
-              <td className={cell}>{token.description}</td>
+    <RulerBox longest={wide ? longest : 0}>
+      <MotionPaused.Provider value={paused}>
+        <DocsTable columns={columns}>
+          <tbody>
+            {rows.map((token) => (
+              <Fragment key={token.property}>
+                <tr>
+                  <td>
+                    <BreakableCode text={token.property} />
+                  </td>
+                  <td>
+                    <Utilities utilities={tailwindUtilities(token.property)} />
+                  </td>
+                  {byMode ? (
+                    modes.map((mode) => (
+                      // The sample sits above its value, so a long shadow never widens the
+                      // table past the column.
+                      <PreviewCell key={mode}>
+                        {sample(token, mode)}
+                        <InlineValue text={published(token, mode)} />
+                      </PreviewCell>
+                    ))
+                  ) : (
+                    <td>
+                      <BreakableCode text={published(token)} />
+                    </td>
+                  )}
+                  {uses && <td>{token.description}</td>}
+                  {!wide &&
+                    !byMode &&
+                    (typographic ? (
+                      <td>{sample(token)}</td>
+                    ) : (
+                      <PreviewCell>{sample(token)}</PreviewCell>
+                    ))}
+                </tr>
+                {wide && (
+                  <tr>
+                    <td colSpan={columns.length}>{sample(token)}</td>
+                  </tr>
+                )}
+              </Fragment>
+            ))}
+          </tbody>
+        </DocsTable>
+      </MotionPaused.Provider>
+    </RulerBox>
+  );
+}
+
+const devices = [
+  { label: 'Mobile', width: PHONE },
+  { label: 'Tablet', width: 768 },
+  { label: 'Desktop', width: 1440 },
+];
+const responsiveRoles = [
+  'container',
+  'reading',
+  'panel-narrow',
+  'rail',
+  'gutter',
+  'section',
+  'section-compact',
+  'header-height',
+];
+const rounded = (length: number) => Math.round(length * 10) / 10;
+
+/** Every layout role resolved at the width of a phone, a tablet and a desktop. */
+export function ResponsiveSpacing() {
+  const [selected, setSelected] = useState(0);
+  const [role, setRole] = useState('gutter');
+  const { label, width } = devices[selected]!;
+  const layout = scaleCatalog('layout');
+  const lengthOf = (name: string) => {
+    const token = layout.find((entry) => entry.name === name)!;
+    // A maximum width shrinks to the room there is.
+    return Math.min(width, measureAt(published(token), width));
+  };
+  const property = (name: string) => `--w-layout-${name}`;
+  return (
+    <div data-spacing-document="">
+      <div className="sb-unstyled flex flex-wrap items-center gap-2 pb-3 text-body-sm">
+        <span aria-hidden="true">Preview</span>
+        <SegmentedFilter
+          label="Preview"
+          value={String(selected)}
+          onValueChange={(value) => setSelected(Number(value))}
+          options={devices.map((device, index) => ({ label: device.label, value: String(index) }))}
+        />
+      </div>
+      <RulerBox
+        longest={isVertical('layout', role) ? 0 : lengthOf(role)}
+        className="mb-3 border border-border p-3"
+        data-responsive-spacing-preview=""
+      >
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <BreakableCode text={property(role)} />
+          <span>{rounded(lengthOf(role))} px</span>
+        </div>
+        <SpacingMeasure length={lengthOf(role)} vertical={isVertical('layout', role)} />
+      </RulerBox>
+      <DocsTable columns={['Role', `${label} (${width}px)`]}>
+        <tbody>
+          {responsiveRoles.map((name) => (
+            <tr key={name}>
+              <td>
+                <button
+                  type="button"
+                  aria-pressed={role === name}
+                  className={cn(
+                    'min-h-6 cursor-pointer rounded-control border px-2 py-1',
+                    role === name
+                      ? 'border-accent bg-surface text-link'
+                      : 'border-transparent text-fg',
+                  )}
+                  onClick={() => setRole(name)}
+                >
+                  <BreakableCode text={property(name)} />
+                </button>
+              </td>
+              <td>{rounded(lengthOf(name))} px</td>
             </tr>
           ))}
-      </Table>
-    </Block>
+        </tbody>
+      </DocsTable>
+    </div>
   );
 }
 
-/** Every icon of the set with its name, in the three sizes components use. */
-export function IconCatalog() {
+const productColor = (name: string) => name.startsWith('chart-');
+
+/** Every color role with its utilities and its light and dark value. */
+export function ColorRoles({ product = false }: { product?: boolean }) {
   return (
-    <Block>
-      <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-        {iconNames.map((name) => (
-          <li className="flex items-center gap-3 border border-border bg-surface p-3" key={name}>
-            <Icon name={name} size="lg" />
-            <span className="font-mono text-caption-sm text-fg">{name}</span>
-          </li>
-        ))}
-      </ul>
-    </Block>
+    <DocsTable columns={['CSS custom property', 'Tailwind', 'Light', 'Dark']}>
+      <tbody>
+        {colorCatalog
+          .filter(({ name }) => productColor(name) === product)
+          .sort((a, b) => byName(a.name, b.name))
+          .map(({ name, light, dark }) => (
+            <tr key={name}>
+              <td>
+                <BreakableCode text={`--w-color-${name}`} />
+              </td>
+              <td>
+                <Utilities utilities={tailwindUtilities(`--w-color-${name}`)} />
+              </td>
+              {[light, dark].map(({ css }, index) => (
+                <PreviewCell key={modes[index]} inline>
+                  <ColorValue value={css} inline />
+                </PreviewCell>
+              ))}
+            </tr>
+          ))}
+      </tbody>
+    </DocsTable>
   );
 }
 
-const brandBoxes: Partial<Record<BrandFile, { height: number; width: number }>> = {
-  'favicon-16x16.png': { height: 32, width: 32 },
-  'favicon-32x32.png': { height: 32, width: 32 },
-  'favicon.ico': { height: 48, width: 48 },
-  'og-image.png': { height: 101, width: 192 },
+/** The raw palette the roles point at. Components never read it. */
+export function Palette() {
+  return (
+    <DocsTable columns={['CSS custom property', 'Tailwind', 'Value']}>
+      <tbody>
+        {paletteCatalog.map(({ name, hex }) => (
+          <tr key={name}>
+            <td>
+              <BreakableCode text={`--w-palette-${name}`} />
+            </td>
+            <td>
+              <Utilities utilities={tailwindUtilities(`--w-palette-${name}`)} />
+            </td>
+            <td>
+              <ColorValue value={hex} />
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </DocsTable>
+  );
+}
+
+type TextStyle = (typeof textStyleCatalog)[number];
+const numericStyles = new Set(['stat-lg', 'stat-md', 'stat-sm', 'numeral', 'index', 'code-entry']);
+const stylePart = (style: TextStyle, part: string) => `--w-font-${style.name}-${part}`;
+const styleValue = (style: TextStyle, part: string) =>
+  resolveVariable(stylePart(style, part), 'light');
+const textStyles = (numeric: boolean) =>
+  textStyleCatalog
+    .filter(({ name }) => numericStyles.has(name) === numeric)
+    .sort(
+      (a, b) =>
+        measureAt(styleValue(a, 'size'), WIDE) - measureAt(styleValue(b, 'size'), WIDE) ||
+        byName(a.name, b.name),
+    );
+
+/** Every text style that is not a figure: its composition, its use and a sample at its size. */
+export function TextStyles() {
+  const columns = ['CSS custom property', 'Tailwind', 'Value', 'Use'];
+  return (
+    <DocsTable columns={columns}>
+      <tbody>
+        {textStyles(false).map((style) => (
+          <Fragment key={style.name}>
+            <tr>
+              <td>
+                <BreakableCode text={`--w-font-${style.name}-*`} />
+              </td>
+              <td>
+                <BreakableCode text={`text-${style.name}`} />
+              </td>
+              <td>
+                <span className="grid gap-1">
+                  <BreakableCode text={`${style.family} ${style.weight}`} />
+                  <BreakableCode text={`${styleValue(style, 'size')} / ${style.lineHeight}`} />
+                  {style.textTransform !== 'none' && <code>{style.textTransform}</code>}
+                </span>
+              </td>
+              <td>{style.description}</td>
+            </tr>
+            <tr>
+              <td colSpan={columns.length}>
+                {/* An inline sample would sit on the line of the cell, taller than a small style. */}
+                <span className={`sb-unstyled block text-fg w-text--${style.name}`}>Lúmina W</span>
+              </td>
+            </tr>
+          </Fragment>
+        ))}
+      </tbody>
+    </DocsTable>
+  );
+}
+
+function TextSizeTable({ numeric = false }: { numeric?: boolean }) {
+  return (
+    <DocsTable columns={['CSS custom property', 'Tailwind', 'Size', 'Line height', 'Preview']}>
+      <tbody>
+        {textStyles(numeric).map((style) => (
+          <tr key={style.name}>
+            <td>
+              <div className="grid gap-1">
+                <BreakableCode text={stylePart(style, 'size')} />
+                <BreakableCode text={stylePart(style, 'line-height')} />
+              </div>
+            </td>
+            <td>
+              <BreakableCode text={`text-${style.name}`} />
+            </td>
+            <td>
+              <BreakableCode text={styleValue(style, 'size')} />
+            </td>
+            <td>
+              <code>{style.lineHeight}</code>
+            </td>
+            <td>
+              <span
+                className={`sb-unstyled block text-fg w-text--${style.name}`}
+                data-type-sample=""
+              >
+                {numeric ? '128' : 'Aa'}
+              </span>
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </DocsTable>
+  );
+}
+
+export function TypeSpecimens() {
+  return <TextSizeTable />;
+}
+
+export function NumericSpecimens() {
+  return <TextSizeTable numeric />;
+}
+
+/** The letter spacing each text style carries, from the tightest to the widest. */
+export function LetterSpacings() {
+  const spacing = (style: TextStyle) => parseFloat(style.letterSpacing);
+  return (
+    <DocsTable columns={['CSS custom property', 'Tailwind', 'Value', 'Preview']}>
+      <tbody>
+        {[...textStyleCatalog]
+          .sort((a, b) => spacing(a) - spacing(b) || byName(a.name, b.name))
+          .map((style) => (
+            <tr key={style.name}>
+              <td>
+                <BreakableCode text={stylePart(style, 'letter-spacing')} />
+              </td>
+              <td>
+                <BreakableCode text={`text-${style.name}`} />
+              </td>
+              <td>
+                <code>{style.letterSpacing}</code>
+              </td>
+              <td>
+                <span
+                  className="sb-unstyled text-body-lg text-fg"
+                  style={{
+                    fontFamily: `var(${stylePart(style, 'family')})`,
+                    letterSpacing: `var(${stylePart(style, 'letter-spacing')})`,
+                  }}
+                >
+                  Aa 123
+                </span>
+              </td>
+            </tr>
+          ))}
+      </tbody>
+    </DocsTable>
+  );
+}
+
+const REDUCED_MOTION = '@media (prefers-reduced-motion: reduce)';
+
+/** The body of every reduced-motion block of a stylesheet, joined. */
+function reducedMotionRules(css: string): string {
+  return css
+    .split(REDUCED_MOTION)
+    .slice(1)
+    .map((rest) => {
+      let depth = 0;
+      for (let index = 0; index < rest.length; index += 1) {
+        if (rest[index] === '{') depth += 1;
+        if (rest[index] === '}' && (depth -= 1) === 0) return rest.slice(0, index);
+      }
+      return rest;
+    })
+    .join('\n');
+}
+
+/** Every animation the component stylesheet runs, with the part it runs on. */
+export function componentAnimations(source: string) {
+  const css = source.replace(/\/\*[\s\S]*?\*\//g, '');
+  const reduced = reducedMotionRules(css);
+  const rules = css.matchAll(/([^{};]+)\{([^{}]*?\banimation:\s*(w-[a-z-]+)([^;]*);[^{}]*)\}/g);
+  return Array.from(rules, ([, selector = '', , keyframes = '', timing = '']) => {
+    const part = selector.replace(/\s+/g, ' ').trim();
+    const stopped = new RegExp(`\\${part.split(' ').at(-1)} \\{[^}]*animation: none`);
+    return {
+      keyframes,
+      part,
+      value: timing.replace(/\s+/g, ' ').trim(),
+      reduced: stopped.test(reduced) ? 'Stopped' : 'Duration 0 ms, plays once',
+    };
+  }).sort((a, b) => byName(a.keyframes, b.keyframes) || byName(a.part, b.part));
+}
+
+export function AnimationTable({ uses }: { uses: Record<string, string> }) {
+  return (
+    <DocsTable columns={['Keyframes', 'CSS selector', 'Value', 'Reduced motion', 'Use']}>
+      <tbody>
+        {componentAnimations(componentCss).map(({ keyframes, part, value, reduced }) => (
+          <tr key={`${keyframes} ${part}`}>
+            <td>
+              <BreakableCode text={keyframes} />
+            </td>
+            <td>
+              <BreakableCode text={part} />
+            </td>
+            <td>
+              <InlineValue text={value} at={/\s+(?![^(]*\))/} />
+            </td>
+            <td>{reduced}</td>
+            <td>{uses[keyframes]}</td>
+          </tr>
+        ))}
+      </tbody>
+    </DocsTable>
+  );
+}
+
+export function IconCatalog() {
+  const icons = {
+    ArrowDown,
+    ArrowLeft,
+    ArrowRight,
+    ArrowUp,
+    Briefcase,
+    Calculator,
+    Calendar,
+    Check,
+    ChevronDown,
+    Clock,
+    Copy,
+    CornerDownRight,
+    Cpu,
+    ExternalLink,
+    Eye,
+    EyeOff,
+    FileText,
+    Link,
+    List,
+    Lock,
+    LogOut,
+    Mail,
+    Pencil,
+    Play,
+    Plus,
+    RefreshCw,
+    Save,
+    Search,
+    Send,
+    ShieldCheck,
+    Sparkles,
+    Trash2,
+    Upload,
+    User,
+    UserPlus,
+    Users,
+    X,
+  };
+  return (
+    <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3">
+      {Object.entries(icons).map(([name, icon]) => (
+        <li className="flex min-w-0 items-center gap-2" key={name}>
+          <Icon icon={icon} size="lg" />
+          {/* A long name such as CornerDownRight wraps between its words on a phone. */}
+          <BreakableCode className="min-w-0" text={name} />
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** The company marks the package publishes, which Lucide does not have. */
+export function ProductIcons({ uses }: { uses: Record<keyof typeof brandIcons, string> }) {
+  return (
+    <DocsTable columns={['Export', 'File', 'Use', 'Preview']}>
+      <tbody>
+        {(Object.keys(brandIcons) as (keyof typeof brandIcons)[]).map((name) => (
+          <tr key={name}>
+            <td>
+              <BreakableCode text={`brandIcons.${name}`} />
+            </td>
+            <td>
+              <BreakableCode text={`icons/logo-${name}.svg`} />
+            </td>
+            <td>{uses[name]}</td>
+            <PreviewCell>
+              <Icon icon={brandIcons[name]} size="lg" />
+            </PreviewCell>
+          </tr>
+        ))}
+      </tbody>
+    </DocsTable>
+  );
+}
+
+type ContrastKind = 'decorative' | 'non-text' | 'text';
+const minimumContrast = { 'non-text': 3, text: 4.5 };
+
+function PairPreview({
+  foreground,
+  background,
+  mode,
+  kind,
+}: ContrastPair & { mode: Mode; kind: ContrastKind }) {
+  const fill = `var(--w-color-${background})`;
+  return (
+    <div
+      data-theme={mode}
+      data-contrast-pair=""
+      className="sb-unstyled grid min-h-10 place-items-center border border-border bg-canvas p-2"
+      // A translucent role is painted over the canvas of its mode, as on a page.
+      style={{
+        backgroundImage: `linear-gradient(${fill}, ${fill})`,
+        color: `var(--w-color-${foreground})`,
+      }}
+    >
+      {kind === 'text' ? (
+        <span aria-hidden="true" className="text-body-lg">
+          Aa
+        </span>
+      ) : kind === 'non-text' ? (
+        <Icon icon={Search} size="lg" />
+      ) : (
+        <span aria-hidden="true" className="block size-6 bg-current" />
+      )}
+    </div>
+  );
+}
+
+const iconVariants: [label: string, foreground: string, background: string][] = [
+  ['Default', 'text-primary', 'bg-canvas'],
+  ['Default', 'text-primary', 'bg-surface'],
+  ['Default', 'text-primary', 'bg-subtle'],
+  ['Default, in a field', 'text-primary', 'bg-input'],
+  ['Muted', 'text-secondary', 'bg-surface'],
+  ['Link', 'text-link', 'bg-canvas'],
+  ['Link', 'text-link', 'bg-surface'],
+  ['Accent', 'accent', 'bg-surface'],
+  ['Selected', 'text-accent', 'accent-subtle'],
+  ['Inverse', 'text-inverse', 'bg-inverse'],
+  ['On action', 'text-on-action', 'action-primary'],
+  ['On danger action', 'text-on-action', 'action-danger'],
+  ['Success', 'status-success', 'bg-surface'],
+  ['Success message', 'status-success', 'status-success-subtle'],
+  ['Warning', 'status-warning', 'bg-surface'],
+  ['Warning message', 'status-warning', 'status-warning-subtle'],
+  ['Danger', 'status-danger', 'bg-surface'],
+  ['Danger message', 'status-danger', 'status-danger-subtle'],
+  ['Information', 'status-info', 'bg-surface'],
+  ['Information message', 'status-info', 'status-info-subtle'],
+];
+
+export function IconColors() {
+  return (
+    <DocsTable columns={['Use', 'Icon / background', 'Light', 'Dark']}>
+      <tbody>
+        {iconVariants.map(([label, foreground, background]) => (
+          <tr key={`${foreground}/${background}`}>
+            <td>{label}</td>
+            <td>
+              <BreakableCode className="block" text={foreground} />
+              <BreakableCode className="block" text={background} />
+            </td>
+            {modes.map((mode) => (
+              <PreviewCell key={mode} inline>
+                <PairPreview {...{ foreground, background, mode }} kind="non-text" />
+                <span>{pairContrast({ foreground, background }, mode).toFixed(2)}:1</span>
+              </PreviewCell>
+            ))}
+          </tr>
+        ))}
+      </tbody>
+    </DocsTable>
+  );
+}
+
+const contrastLabel: Record<ContrastKind, string> = {
+  decorative: 'Decorative',
+  'non-text': '3:1',
+  text: '4.5:1',
 };
 
-// Each brand's master, the one file every published file is generated from.
-const brandMasters = import.meta.glob<string>('@/brands/*/source/mark.*', {
-  eager: true,
-  import: 'default',
-});
-const masterOf = (brand: string) =>
-  Object.entries(brandMasters).find(([path]) => path.includes(`/brands/${brand}/source/`))?.[1];
-
-/** Each mark from its master, with the clear space of half its height drawn around it. */
-export function BrandMarks() {
+/** The pairs the tests check, with the ratio each one reaches in light and dark. */
+export function ContrastPairs() {
+  const pairs = [
+    ...textPairs.map((pair) => ({ ...pair, kind: 'text' as const })),
+    ...nonTextPairs.map((pair) => ({ ...pair, kind: 'non-text' as const })),
+    ...decorativePairs.map((pair) => ({ ...pair, kind: 'decorative' as const })),
+  ].sort((a, b) => byName(a.foreground, b.foreground) || byName(a.background, b.background));
   return (
-    <Block>
-      <ul className="flex flex-wrap items-end gap-10">
-        {brands.map((brand) => (
-          <li className="flex flex-col items-center gap-2 text-caption" key={brand}>
-            <span className="border border-dashed border-border p-6">
-              <img alt={brand} className="block h-12 w-auto" src={masterOf(brand)} />
-            </span>
-            <span className="font-mono text-fg">{brand}</span>
-          </li>
+    <DocsTable columns={['Foreground / background', 'Minimum', 'Light', 'Dark']}>
+      <tbody>
+        {pairs.map(({ foreground, background, kind }) => (
+          <tr key={`${foreground}/${background}`}>
+            <td>
+              <BreakableCode className="block" text={`--w-color-${foreground}`} />
+              <BreakableCode className="block" text={`--w-color-${background}`} />
+            </td>
+            <td>{contrastLabel[kind]}</td>
+            {modes.map((mode) => {
+              const ratio = pairContrast({ foreground, background }, mode);
+              const result =
+                kind === 'decorative'
+                  ? 'not required'
+                  : ratio >= minimumContrast[kind]
+                    ? 'Pass'
+                    : 'Below minimum';
+              return (
+                <PreviewCell key={mode} inline>
+                  <PairPreview {...{ foreground, background, mode, kind }} />
+                  <span>
+                    {ratio.toFixed(2)}:1 ({result})
+                  </span>
+                </PreviewCell>
+              );
+            })}
+          </tr>
         ))}
-      </ul>
-    </Block>
+      </tbody>
+    </DocsTable>
   );
 }
 
-/** The files each brand publishes, generated from its master and served by Storybook. */
-export function BrandAssets() {
+const canvasLabel: Record<Mode, string> = { light: 'Light canvas', dark: 'Dark canvas' };
+const brandModes = brands.flatMap((brand) => modes.map((mode) => ({ brand, mode })));
+
+/** A mark on the canvas of a mode, drawn with the same theme tokens as the interface. */
+export function MarkTile({
+  brand,
+  mode,
+  alt = '',
+}: {
+  brand: BrandName;
+  mode: Mode;
+  alt?: string;
+}) {
   return (
-    <Block>
-      <div className="grid gap-10">
-        {brands.map((brand) => (
-          <section className="grid gap-4" key={brand}>
-            <h3 className="w-text--heading-sm">{brand}</h3>
-            <ul className="flex flex-wrap items-end gap-6">
-              {brandFiles.map((file) => (
-                <li className="flex w-48 flex-col items-center gap-2 text-caption" key={file}>
-                  <img
-                    alt={`${brand} ${file}`}
-                    className="object-contain"
-                    src={`brands/${brand}/${file}`}
-                    style={brandBoxes[file] ?? { height: 96, width: 96 }}
-                  />
-                  <span className="font-mono text-fg">{file}</span>
-                  <span className="text-center text-fg-muted">{brandFileUsage[file]}</span>
-                </li>
-              ))}
-            </ul>
-          </section>
+    <div data-theme={mode} className="grid place-items-center border border-border bg-canvas p-4">
+      <img
+        src={`brands/${brand}/logo-256.webp`}
+        alt={alt}
+        className="h-12 w-auto"
+        style={unclamped}
+      />
+    </div>
+  );
+}
+
+export function BrandMarks() {
+  return (
+    <DocsTable columns={['Mark', 'Export', 'Surface', 'Preview']}>
+      <tbody>
+        {brandModes.map(({ brand, mode }) => (
+          <tr key={`${brand} ${mode}`}>
+            <td>{brandNames[brand]}</td>
+            <td>
+              <BreakableCode text={`brands/${brand}/logo-256.webp`} />
+            </td>
+            <td>{canvasLabel[mode]}</td>
+            <PreviewCell>
+              <MarkTile brand={brand} mode={mode} alt={brandNames[brand]} />
+            </PreviewCell>
+          </tr>
         ))}
-      </div>
-    </Block>
+      </tbody>
+    </DocsTable>
+  );
+}
+
+export function BrandContrast() {
+  const canvas = colorCatalog.find(({ name }) => name === 'bg-canvas')!;
+  const ratio = (color: string, mode: Mode) => `${contrast(color, canvas[mode].hex).toFixed(2)}:1`;
+  return (
+    <DocsTable
+      columns={['Mark', 'Background', 'Lightest part', 'Main part', 'Darkest part', 'Preview']}
+    >
+      <tbody>
+        {brandModes.map(({ brand, mode }) => (
+          <tr key={`${brand} ${mode}`}>
+            <td>{brandNames[brand]}</td>
+            <td>{canvasLabel[mode]}</td>
+            <td>{ratio(markColors[brand].lightest, mode)}</td>
+            <td>{ratio(markColors[brand].main, mode)}</td>
+            <td>{ratio(markColors[brand].darkest, mode)}</td>
+            <PreviewCell>
+              <MarkTile brand={brand} mode={mode} />
+            </PreviewCell>
+          </tr>
+        ))}
+      </tbody>
+    </DocsTable>
+  );
+}
+
+const px = (side: number) => `${side} × ${side}`;
+const brandFormats: Record<BrandFile, string> = {
+  'apple-touch-icon.png': `PNG, ${px(180)}`,
+  'favicon-16x16.png': `PNG, ${px(16)}`,
+  'favicon-32x32.png': `PNG, ${px(32)}`,
+  'favicon.ico': `ICO, ${[16, 32, 48].map(px).join(', ')}`,
+  'icon-192.png': `PNG, ${px(192)}`,
+  'icon-512.png': `PNG, ${px(512)}`,
+  'icon-maskable-192.png': `PNG, ${px(192)}`,
+  'icon-maskable-512.png': `PNG, ${px(512)}`,
+  'logo-128.webp': 'WebP, longest side 128',
+  'logo-256.webp': 'WebP, longest side 256',
+  'logo-512.png': 'PNG, longest side 512',
+  'logo-512.webp': 'WebP, longest side 512',
+  'og-image.png': 'PNG, 1200 × 630',
+};
+
+/** Every file a brand publishes, with the artwork of each brand. */
+export function BrandFiles() {
+  return (
+    <DocsTable columns={['File', 'Format and size', 'Use', 'Preview']}>
+      <tbody>
+        {brandFiles.map((file) => (
+          <tr key={file}>
+            <td>
+              <span className="block">{file}</span>
+              <BreakableCode className="block" text={`@luminaw/ui/brands/<brand>/${file}`} />
+            </td>
+            <td>{brandFormats[file]}</td>
+            <td>{brandFileUsage[file]}</td>
+            <PreviewCell>
+              {brands.map((brand) => (
+                <a href={`brands/${brand}/${file}`} key={brand}>
+                  <img
+                    src={`brands/${brand}/${file}`}
+                    alt={`${brandNames[brand]}, ${file}`}
+                    className={cn('w-auto', file.startsWith('favicon') ? 'h-6' : 'h-12')}
+                    style={unclamped}
+                  />
+                </a>
+              ))}
+            </PreviewCell>
+          </tr>
+        ))}
+      </tbody>
+    </DocsTable>
   );
 }
 
@@ -384,17 +1361,29 @@ const themeAliases = Array.from(
 
 /** The Tailwind utilities the theme maps a token to; none when only the custom property exists. */
 function tailwindUtilities(variable: string): string[] {
+  // The breakpoints other than `nav` equal Tailwind's own, so their variants exist without an alias.
+  if (variable.startsWith('--w-breakpoint-'))
+    return [`${variable.slice('--w-breakpoint-'.length)}:`];
   return themeAliases
     .filter((entry) => entry.variable === variable)
     .flatMap(({ alias }) => {
       if (alias.startsWith('color-')) {
         const color = alias.slice('color-'.length);
+        if (color === 'focus') return ['outline-focus'];
         if (color.startsWith('border')) return [`border-${color}`];
         if (/^(fg|on-|link)|-text$/.test(color)) return [`text-${color}`];
+        if (/^(canvas|surface|subtle|header|inverse|scrim|action)|-subtle$/.test(color))
+          return [`bg-${color}`];
         return [`bg-${color}`, `text-${color}`];
       }
       if (alias.startsWith('radius-')) return [`rounded-${alias.slice('radius-'.length)}`];
-      if (alias.startsWith('spacing-')) return [`size-${alias.slice('spacing-'.length)}`];
+      if (alias.startsWith('container-')) return [`max-w-${alias.slice('container-'.length)}`];
+      if (alias.startsWith('spacing-')) {
+        const size = alias.slice('spacing-'.length);
+        if (size === 'gutter') return ['px-gutter'];
+        if (size.startsWith('section')) return [`py-${size}`];
+        return [`${/^(control|header)/.test(size) ? 'h' : 'size'}-${size}`];
+      }
       return [alias];
     });
 }
@@ -426,16 +1415,22 @@ export function BreakableCode({ text, className }: { text: string; className?: s
   );
 }
 
-/** A color swatch with its value. */
-function ColorValue({ value }: { value: string }) {
+/** A color swatch with its value; `inline` (Foundations Light and Dark cells) keeps both on one line. */
+function ColorValue({ value, inline = false }: { value: string; inline?: boolean }) {
   return (
-    <span className="inline-flex flex-wrap items-center justify-center gap-2">
+    <span
+      className={cn('inline-flex items-center justify-center gap-2', inline ? '' : 'flex-wrap')}
+    >
       <span
         aria-hidden="true"
         className="inline-block size-6 shrink-0 border border-border-strong"
         style={{ backgroundColor: value }}
       />
-      <BreakableCode text={value} />
+      {inline ? (
+        <code style={{ whiteSpace: 'nowrap' }}>{value}</code>
+      ) : (
+        <BreakableCode text={value} />
+      )}
     </span>
   );
 }
@@ -483,15 +1478,7 @@ function ComponentTokenUtilities({ variable }: { variable: string }) {
   if (isTextStyle(variable))
     return <BreakableCode text={`text-${variable.slice('--w-font-'.length)}`} />;
   if (!publishedVariables.has(variable)) throw new Error(`Unpublished token: ${variable}`);
-  const utilities = tailwindUtilities(variable);
-  if (utilities.length === 0) return <span>CSS variable</span>;
-  return (
-    <div className="grid gap-1">
-      {utilities.map((utility) => (
-        <BreakableCode key={utility} text={utility} />
-      ))}
-    </div>
-  );
+  return <Utilities utilities={tailwindUtilities(variable)} />;
 }
 
 /**

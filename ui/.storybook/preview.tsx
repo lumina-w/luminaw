@@ -51,12 +51,13 @@ function markDocsSection() {
 }
 
 /**
- * On a Foundations page, labels every table cell with its column name (and the rows a story adds
+ * On a Foundations or Guides page, labels every table cell with its column name (and the rows a story adds
  * later), so the tables can stack on a phone like the component tables.
  */
-function FoundationsTableLabels() {
+function WrittenPageTableLabels() {
   useEffect(() => {
-    if (document.documentElement.getAttribute('data-docs-section') !== 'foundations') return;
+    const section = document.documentElement.getAttribute('data-docs-section');
+    if (section !== 'foundations' && section !== 'guides') return;
     const root = document.querySelector('.sbdocs-content');
     if (!root) return;
     labelTableCells(root);
@@ -87,7 +88,7 @@ const preview: Preview = {
           <DocsContainer context={context} theme={themes.light}>
             {children}
             <DocsContents />
-            <FoundationsTableLabels />
+            <WrittenPageTableLabels />
           </DocsContainer>
         );
       },
