@@ -201,7 +201,7 @@ describe('Phase 4 screens', () => {
     await user.type(screen.getByRole('textbox', { name: /Question/ }), 'How do deploys work?');
     await user.click(screen.getByRole('button', { name: 'Ask' }));
     expect(await screen.findByText('They need the owner approval [1].')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: '[1] Deploy' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: '[1] Deploy (opens in a new tab)' })).toHaveAttribute(
       'href',
       'https://github.com/x',
     );

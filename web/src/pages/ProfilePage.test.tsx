@@ -221,7 +221,7 @@ describe('ProfilePage', () => {
     }
     dialog = await openEditorTab('Account');
     for (const name of [/^email/i, /^username/i, /^role/i, /job title/i]) {
-      expect(dialog.getByRole('textbox', { name })).toBeDisabled();
+      expect(dialog.getByRole('textbox', { name })).toHaveAttribute('aria-disabled', 'true');
     }
     dialog = await openEditorTab('Preferences');
     await userEvent.click(dialog.getByRole('combobox', { name: /language/i }));
@@ -313,7 +313,10 @@ describe('ProfilePage', () => {
     await userEvent.clear(email);
     await userEvent.type(email, 'sam.rivera@gmail.com');
     expect(dialog.getByRole('textbox', { name: /^username/i })).toHaveValue('sam.rivera');
-    expect(dialog.getByRole('textbox', { name: /^username/i })).toBeDisabled();
+    expect(dialog.getByRole('textbox', { name: /^username/i })).toHaveAttribute(
+      'aria-disabled',
+      'true',
+    );
     await userEvent.type(dialog.getByRole('textbox', { name: /authenticator code/i }), '123456');
     await userEvent.click(dialog.getByRole('button', { name: 'Save changes' }));
     expect(await toast('Use your @luminaw.co company email.')).toBeInTheDocument();

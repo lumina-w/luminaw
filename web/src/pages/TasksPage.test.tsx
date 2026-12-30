@@ -146,6 +146,8 @@ describe('TasksPage', () => {
       evidence: [{ label: 'PR', url: 'https://github.com/x/y/pull/1' }],
       note: '',
     });
-    expect(await within(dialog).findByRole('link', { name: 'PR' })).toBeInTheDocument();
+    expect(
+      await within(dialog).findByRole('link', { name: 'PR (opens in a new tab)' }),
+    ).toBeInTheDocument();
   });
 });

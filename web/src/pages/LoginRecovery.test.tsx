@@ -225,7 +225,7 @@ describe('Password recovery from the sign-in page', () => {
     await userEvent.type(form.getByRole('textbox', { name: /authenticator app/i }), '123456');
     await userEvent.click(form.getByRole('button', { name: 'Verify' }));
     expect(await toast('The email or the code is not valid.')).toBeInTheDocument();
-    expect(form.getByLabelText(/^new password/i)).toBeDisabled();
+    expect(form.getByLabelText(/^new password/i)).toHaveAttribute('aria-disabled', 'true');
   });
 
   it('asks the only owner for help in a dialog over the form', async () => {
