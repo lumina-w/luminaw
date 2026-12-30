@@ -1,0 +1,293 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { ThemeToggle } from '@/components/atoms/theme-toggle';
+import * as ThemeToggleStories from './theme-toggle.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
+import { ComponentTokens, PracticeExample, PropsTable, ThemePreview } from '@/foundations/blocks';
+
+<Meta of={ThemeToggleStories} />
+
+# ThemeToggle
+
+## Overview
+
+**Status:** `beta`
+
+A theme toggle changes the product between its light and dark themes.
+
+It is an [IconButton](?path=/docs/atoms-iconbutton--docs) that keeps one name and is pressed while the dark theme is on.
+
+## When to use
+
+- **A product with two themes:** one toggle in the header or the settings.
+- **A choice with the theme of the system:** Use [Select](?path=/docs/atoms-select--docs) with three options instead.
+- **Another setting:** Use [Switch](?path=/docs/atoms-switch--docs) instead.
+
+## Anatomy
+
+1. **Button:** an [IconButton](?path=/docs/atoms-iconbutton--docs) with the `secondary` variant.
+2. **Icon:** a moon in the light theme and a sun in the dark one.
+
+<ThemePreview of={ThemeToggleStories.Playground} layout="light" />
+
+## Variants
+
+ThemeToggle has one variant.
+
+### Default
+
+An outlined icon button.
+
+**When to use:** the header or the settings.
+
+**When not to use:** inside a menu; use an item with a text.
+
+<ThemePreview of={ThemeToggleStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Fill', token: '--w-color-bg-surface', utility: 'bg-surface' },
+    { part: 'Border', component: 'Atoms/IconButton' },
+    { part: 'Icon', token: '--w-color-text-primary', utility: 'text-fg' },
+  ]}
+/>
+
+## Sizes
+
+### Default
+
+One size, 44 px.
+
+**When to use:** every theme toggle.
+
+**When not to use:** a dense toolbar.
+
+<ThemePreview of={ThemeToggleStories.Playground} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Button size', component: 'Atoms/IconButton' }]} />
+
+## States
+
+### Light
+
+The light theme is on: a moon, not pressed.
+
+**When to use:** while the page is light.
+
+**When not to use:** to say the theme in words; the page shows it.
+
+<ThemePreview of={ThemeToggleStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Icon', token: '--w-color-text-primary', utility: 'text-fg' }]}
+/>
+
+### Dark
+
+The dark theme is on: a sun, pressed.
+
+**When to use:** while the page is dark.
+
+**When not to use:** to say the theme in words; the page shows it.
+
+<ThemePreview of={ThemeToggleStories.Dark} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Icon', token: '--w-color-text-primary', utility: 'text-fg' }]}
+/>
+
+### Hover
+
+A pointer is over the button.
+
+**When to use:** shown by the browser under a pointer.
+
+**When not to use:** as decoration.
+
+<ThemePreview of={ThemeToggleStories.Hover} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Fill', component: 'Atoms/IconButton' }]} />
+
+### Focus
+
+The button has keyboard focus and shows the 2 px focus outline.
+
+**When to use:** shown by the browser when it is reached with the keyboard.
+
+**When not to use:** never removed or restyled.
+
+<ThemePreview of={ThemeToggleStories.Focus} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Focus outline width', token: '--w-focus-ring-width' },
+    { part: 'Focus outline offset', token: '--w-focus-ring-offset' },
+    { part: 'Focus outline colour', token: '--w-color-focus-ring', utility: 'outline-focus' },
+  ]}
+/>
+
+## Responsive
+
+### Phone
+
+It keeps its size for a finger.
+
+**Applies:** container below 768 px.
+
+**Behaviour:** `fixed`.
+
+<ThemePreview of={ThemeToggleStories.Playground} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Button size', component: 'Atoms/IconButton' }]} />
+
+### Tablet
+
+Nothing changes.
+
+**Applies:** container from 768 to 1023 px.
+
+**Behaviour:** `fixed`.
+
+<ThemePreview of={ThemeToggleStories.Playground} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Button size', component: 'Atoms/IconButton' }]} />
+
+### Desktop
+
+Nothing changes.
+
+**Applies:** container from 1024 px.
+
+**Behaviour:** `fixed`.
+
+<ThemePreview of={ThemeToggleStories.Playground} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Button size', component: 'Atoms/IconButton' }]} />
+
+## Shared tokens
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Fill', token: '--w-color-bg-surface', utility: 'bg-surface' },
+    { part: 'Icon', token: '--w-color-text-primary', utility: 'text-fg' },
+  ]}
+/>
+
+## Props
+
+<PropsTable of={ThemeToggleStories} />
+
+The product stores the theme and applies it to the page; the button only asks for the change. Every other attribute goes to the native `button`.
+
+## Accessibility
+
+- [1.1.1 Non-text Content](https://www.w3.org/TR/WCAG22/#non-text-content). Non-text content has a text alternative. The icon is hidden and the button has a name.
+- [1.4.11 Non-text Contrast](https://www.w3.org/TR/WCAG22/#non-text-contrast). User interface components have 3:1 against their surroundings. The icon and the border have it, in both themes.
+- [2.1.1 Keyboard](https://www.w3.org/TR/WCAG22/#keyboard). Every function works from a keyboard. It is a native button, pressed with Enter or Space.
+- [2.4.7 Focus Visible](https://www.w3.org/TR/WCAG22/#focus-visible). A focused control shows a visible indicator. A 2 px outline of `focus-ring`, offset 2 px.
+- [4.1.2 Name, Role, Value](https://www.w3.org/TR/WCAG22/#name-role-value). Controls expose their name, role and state. It is a button with one name and a pressed state.
+
+<table>
+  <thead>
+    <tr>
+      <th>Key</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <kbd>Tab</kbd>
+      </td>
+      <td>Moves focus to the button.</td>
+    </tr>
+    <tr>
+      <td>
+        <kbd>Enter</kbd>
+      </td>
+      <td>Changes the theme.</td>
+    </tr>
+    <tr>
+      <td>
+        <kbd>Space</kbd>
+      </td>
+      <td>Changes the theme.</td>
+    </tr>
+  </tbody>
+</table>
+
+## Content
+
+- **Name:** `label` names the state that turns on (Dark theme), never an action that changes.
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Name the state.
+        <PracticeExample>
+          <ThemeToggle label="Dark theme" onThemeChange={() => {}} theme="light" />
+        </PracticeExample>
+      </td>
+      <td>
+        Change the name.
+        <PracticeExample>
+          <code>{'label={dark ? "Use light" : "Use dark"}'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Remember the choice.
+        <PracticeExample>
+          <code>{'onThemeChange={saveTheme}'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Ask on every visit.
+        <PracticeExample>
+          <code>{'useState("light")'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Start with the theme of the system.
+        <PracticeExample>
+          <code>{'(prefers-color-scheme: dark)'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Start always in light.
+        <PracticeExample>
+          <code>{'theme="light"'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Show one toggle.
+        <PracticeExample>
+          <ThemeToggle label="Dark theme" onThemeChange={() => {}} theme="light" />
+        </PracticeExample>
+      </td>
+      <td>
+        Show two buttons.
+        <PracticeExample>
+          <code>{'<Button>Light</Button> <Button>Dark</Button>'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>

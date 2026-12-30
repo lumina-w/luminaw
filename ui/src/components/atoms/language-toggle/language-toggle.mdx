@@ -1,0 +1,314 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { LanguageToggle } from '@/components/atoms/language-toggle';
+import * as LanguageToggleStories from './language-toggle.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
+import { ComponentTokens, PracticeExample, PropsTable, ThemePreview } from '@/foundations/blocks';
+
+<Meta of={LanguageToggleStories} />
+
+# LanguageToggle
+
+## Overview
+
+**Status:** `beta`
+
+A language toggle changes the site or the app to its other language. It shows the code of the language it leads to.
+
+It adds the name of the language for a screen reader through [VisuallyHidden](?path=/docs/atoms-visuallyhidden--docs).
+
+## When to use
+
+- **A product in two languages:** one toggle in the header or the settings.
+- **Three or more languages:** Use [Select](?path=/docs/atoms-select--docs) instead.
+- **Light and dark:** Use [ThemeToggle](?path=/docs/atoms-themetoggle--docs) instead.
+
+## Anatomy
+
+1. **Control:** a native `a` with `href`, or a native `button` without it.
+2. **Code:** the two letters of the other language.
+3. **Name:** the language in itself, in a [VisuallyHidden](?path=/docs/atoms-visuallyhidden--docs), read before the code.
+
+<ThemePreview of={LanguageToggleStories.Playground} layout="light" />
+
+## Variants
+
+`href` decides the element.
+
+### Link
+
+With `href`, a link to the same page in the other language.
+
+**When to use:** a site with one address per language.
+
+**When not to use:** an app that changes its texts in place.
+
+<ThemePreview of={LanguageToggleStories.Playground} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Element', value: 'a' }]} />
+
+### Button
+
+Without `href`, a button.
+
+**When to use:** an app that changes its texts in place.
+
+**When not to use:** a site with one address per language.
+
+<ThemePreview of={LanguageToggleStories.AsButton} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Element', value: 'button' }]} />
+
+## Sizes
+
+### Default
+
+One size, 44 px high.
+
+**When to use:** every language toggle.
+
+**When not to use:** a list of languages; use Select.
+
+<ThemePreview of={LanguageToggleStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Minimum size', token: '--w-size-touch-target', utility: 'h-touch min-w-touch' },
+    { part: 'Side padding', utility: 'px-2.5', value: '10 px' },
+    { part: 'Type', token: '--w-font-nav-size' },
+  ]}
+/>
+
+## States
+
+### Default
+
+The other language is available.
+
+**When to use:** always.
+
+**When not to use:** a language that is not ready; leave it out.
+
+<ThemePreview of={LanguageToggleStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Fill', token: '--w-color-bg-surface', utility: 'bg-surface' },
+    { part: 'Border', token: '--w-color-border-strong', utility: 'border-border-strong' },
+    { part: 'Text', token: '--w-color-text-primary', utility: 'text-fg' },
+  ]}
+/>
+
+### Hover
+
+A pointer is over the control: it takes a tint.
+
+**When to use:** shown by the browser under a pointer.
+
+**When not to use:** as decoration.
+
+<ThemePreview of={LanguageToggleStories.Hover} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Fill', token: '--w-color-bg-subtle', utility: 'hover:bg-subtle' }]}
+/>
+
+### Focus
+
+It has keyboard focus and shows the 2 px focus outline.
+
+**When to use:** shown by the browser when it is reached with the keyboard.
+
+**When not to use:** never removed or restyled.
+
+<ThemePreview of={LanguageToggleStories.Focus} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Focus outline width', token: '--w-focus-ring-width' },
+    { part: 'Focus outline offset', token: '--w-focus-ring-offset' },
+    { part: 'Focus outline colour', token: '--w-color-focus-ring', utility: 'outline-focus' },
+  ]}
+/>
+
+## Responsive
+
+### Phone
+
+It keeps its size for a finger.
+
+**Applies:** container below 768 px.
+
+**Behaviour:** `fixed`.
+
+<ThemePreview of={LanguageToggleStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Minimum size', token: '--w-size-touch-target', utility: 'h-touch min-w-touch' }]}
+/>
+
+### Tablet
+
+Nothing changes.
+
+**Applies:** container from 768 to 1023 px.
+
+**Behaviour:** `fixed`.
+
+<ThemePreview of={LanguageToggleStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Control layout', utility: 'inline-flex', value: 'width of its text' }]}
+/>
+
+### Desktop
+
+Nothing changes.
+
+**Applies:** container from 1024 px.
+
+**Behaviour:** `fixed`.
+
+<ThemePreview of={LanguageToggleStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Control layout', utility: 'inline-flex', value: 'width of its text' }]}
+/>
+
+## Shared tokens
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Corners', token: '--w-radius-control', utility: 'rounded-control' },
+    { part: 'Text weight', token: '--w-weight-mark', utility: 'font-(weight:--w-weight-mark)' },
+    { part: 'Transition duration', token: '--w-duration-base' },
+    { part: 'Transition easing', token: '--w-easing-standard' },
+  ]}
+/>
+
+## Props
+
+<PropsTable of={LanguageToggleStories} />
+
+Every other attribute goes to the native `a` or `button`. The product stores the choice and changes its texts.
+
+## Accessibility
+
+- [1.4.3 Contrast (Minimum)](https://www.w3.org/TR/WCAG22/#contrast-minimum). Text has a contrast ratio of at least 4.5:1. The code has it at rest and under a pointer, in both themes.
+- [1.4.11 Non-text Contrast](https://www.w3.org/TR/WCAG22/#non-text-contrast). User interface components have 3:1 against their surroundings. The border has it, in both themes.
+- [2.1.1 Keyboard](https://www.w3.org/TR/WCAG22/#keyboard). Every function works from a keyboard. It is a native link or button.
+- [2.4.4 Link Purpose (In Context)](https://www.w3.org/TR/WCAG22/#link-purpose-in-context). The purpose of a link is clear from its text or context. It names the language it leads to.
+- [2.4.7 Focus Visible](https://www.w3.org/TR/WCAG22/#focus-visible). A focused control shows a visible indicator. A 2 px outline of `focus-ring`, offset 2 px.
+- [2.5.3 Label in Name](https://www.w3.org/TR/WCAG22/#label-in-name). The accessible name contains the visible text. The name ends with the visible code.
+- [2.5.8 Target Size (Minimum)](https://www.w3.org/TR/WCAG22/#target-size-minimum). A target is at least 24 by 24 CSS pixels. It is at least 44 px wide and high.
+- [3.1.2 Language of Parts](https://www.w3.org/TR/WCAG22/#language-of-parts). Text in another language is marked with that language. The name and the code carry the `lang` of their language.
+- [4.1.2 Name, Role, Value](https://www.w3.org/TR/WCAG22/#name-role-value). Controls expose their name, role and state. It is a link or a button with a name.
+
+<table>
+  <thead>
+    <tr>
+      <th>Key</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <kbd>Tab</kbd>
+      </td>
+      <td>Moves focus to the control.</td>
+    </tr>
+    <tr>
+      <td>
+        <kbd>Enter</kbd>
+      </td>
+      <td>Changes the language.</td>
+    </tr>
+    <tr>
+      <td>
+        <kbd>Space</kbd>
+      </td>
+      <td>Changes the language when it is a button.</td>
+    </tr>
+  </tbody>
+</table>
+
+## Content
+
+- **Code:** the language it leads to, not the one on display.
+- **Name:** written in its own language (Español, English).
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Show the language it leads to.
+        <PracticeExample>
+          <LanguageToggle code="ES" lang="es" language="Español" href="#es" />
+        </PracticeExample>
+      </td>
+      <td>
+        Show both.
+        <PracticeExample>
+          <LanguageToggle code="EN/ES" lang="es" language="Español" href="#es" />
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Write the name in its language.
+        <PracticeExample>
+          <code>{'language="Español"'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Translate it.
+        <PracticeExample>
+          <code>{'language="Spanish"'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Keep the person on the same page.
+        <PracticeExample>
+          <code>{'href="/es/pricing"'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Send them to the start.
+        <PracticeExample>
+          <code>{'href="/es"'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Use the code.
+        <PracticeExample>
+          <LanguageToggle code="EN" lang="en" language="English" href="#en" />
+        </PracticeExample>
+      </td>
+      <td>
+        Use a flag.
+        <PracticeExample>
+          <code>{'<img alt="" src="flag.svg" />'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>

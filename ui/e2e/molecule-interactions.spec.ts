@@ -88,7 +88,7 @@ test('sidebar icons sit on the text center and collapsed tooltips open to the ri
       const box = element.getBoundingClientRect();
       return box.top + box.height / 2;
     };
-    const label = node.querySelector('.w-nav-link__label')!;
+    const label = node.querySelector('[data-nav-label]')!;
     return { icon: center(label.querySelector('svg')!), label: center(label) };
   });
   expect(Math.abs(centers.icon - centers.label)).toBeLessThanOrEqual(1);

@@ -5,9 +5,7 @@ import {
   useId,
   useRef,
   useState,
-  type HTMLAttributes,
   type InputHTMLAttributes,
-  type LabelHTMLAttributes,
   type ReactNode,
   type Ref,
   type TextareaHTMLAttributes,
@@ -27,34 +25,6 @@ export function useDisabledHint(
   const id = useId();
   const hint = disabled && reason ? id : undefined;
   return { hint, describedBy: describedBy(own, hint) };
-}
-
-export interface LabelProps extends LabelHTMLAttributes<HTMLLabelElement> {
-  ref?: Ref<HTMLLabelElement>;
-  children: ReactNode;
-  /** Shows the required asterisk; the control itself still needs `required`. */
-  required?: boolean;
-  /** Text after the label for optional fields ("Optional"). */
-  optionalText?: string;
-}
-
-export function Label({ children, required, optionalText, className, ...props }: LabelProps) {
-  return (
-    <label className={cn('w-label', className)} {...props}>
-      {children}
-      {required && (
-        <span aria-hidden="true" className="w-label__required">
-          *
-        </span>
-      )}
-      {optionalText && !required && (
-        <>
-          {' '}
-          <span className="w-label__optional">({optionalText})</span>
-        </>
-      )}
-    </label>
-  );
 }
 
 export type InputProps = Omit<InputHTMLAttributes<HTMLInputElement>, 'disabled'> &
@@ -218,29 +188,5 @@ export function Radio({ children, className, disabled, disabledReason, ...props 
         <span>{children}</span>
       </label>
     </DisabledReason>
-  );
-}
-
-export interface FieldTextProps extends HTMLAttributes<HTMLParagraphElement> {
-  ref?: Ref<HTMLParagraphElement>;
-  /** Referenced by the control's `aria-describedby`. */
-  id: string;
-  children: ReactNode;
-}
-
-export function HelperText({ id, children, className, ...props }: FieldTextProps) {
-  return (
-    <p {...props} className={cn('w-helper-text', className)} id={id}>
-      {children}
-    </p>
-  );
-}
-
-/** Field error, announced when it appears. */
-export function ErrorText({ id, children, className, ...props }: FieldTextProps) {
-  return (
-    <p {...props} className={cn('w-error-text', className)} id={id} role="alert">
-      {children}
-    </p>
   );
 }

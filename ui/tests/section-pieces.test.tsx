@@ -110,7 +110,7 @@ describe('section pieces', () => {
     );
 
     const link = screen.getByRole('link', { name: 'Products' });
-    expect(link.querySelector('.w-nav-link__label svg')).not.toBeNull();
+    expect(link.querySelector('[data-nav-label] svg')).not.toBeNull();
     await user.click(screen.getByRole('button', { name: 'Collapse sidebar' }));
     screen.getByRole('link', { name: 'Products' }).focus();
     const bubble = await screen.findByText('Products', { selector: '[data-tooltip-content]' });

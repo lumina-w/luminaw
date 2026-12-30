@@ -1,0 +1,291 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Label } from '@/components/atoms/label';
+import * as LabelStories from './label.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
+import { ComponentTokens, PracticeExample, PropsTable, ThemePreview } from '@/foundations/blocks';
+
+<Meta of={LabelStories} />
+
+# Label
+
+## Overview
+
+**Status:** `beta`
+
+A label names a field of a form.
+
+Label renders no other component. [Field](?path=/docs/molecules-field--docs) joins it with a control, its help and its error.
+
+## When to use
+
+- **A text field, a select or a slider:** one visible label per field.
+- **A checkbox, a radio or a switch:** Its own text is the label; pass it as `children`.
+- **A group of options:** Use a `fieldset` with a `legend` instead.
+
+## Anatomy
+
+1. **Label:** a native `label` linked to the field with `htmlFor`.
+2. **Text:** the `children`, drawn in capitals.
+3. **Asterisk:** with `required`, a red mark hidden from assistive technology.
+4. **Optional word:** with `optionalText`, a word in brackets.
+
+<ThemePreview of={LabelStories.Playground} layout="light" />
+
+## Variants
+
+A form marks the required fields or the optional ones, whichever are fewer.
+
+### Default
+
+The name alone.
+
+**When to use:** most fields.
+
+**When not to use:** a field whose need is not clear.
+
+<ThemePreview of={LabelStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Text', token: '--w-color-text-primary', utility: 'text-fg' }]}
+/>
+
+### Required
+
+With `required`, a red asterisk.
+
+**When to use:** a form where few fields are required.
+
+**When not to use:** without `required` on the control.
+
+<ThemePreview of={LabelStories.Required} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Asterisk', token: '--w-color-status-danger', utility: 'text-danger' },
+    { part: 'Asterisk size', utility: 'text-[length:1.25em]', value: '1.25 em' },
+  ]}
+/>
+
+### Optional
+
+With `optionalText`, a word in brackets.
+
+**When to use:** a form where few fields are optional.
+
+**When not to use:** a required field.
+
+<ThemePreview of={LabelStories.Optional} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Optional word', token: '--w-color-text-secondary', utility: 'text-fg-muted' },
+    { part: 'Optional word family', token: '--w-font-caption-sm-family', utility: 'font-body' },
+  ]}
+/>
+
+## Sizes
+
+### Default
+
+One size.
+
+**When to use:** every field.
+
+**When not to use:** the title of a group; use [Heading](?path=/docs/atoms-heading--docs).
+
+<ThemePreview of={LabelStories.Playground} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Type', token: '--w-font-label-sm-size' }]} />
+
+## States
+
+### Default
+
+The field can be filled in.
+
+**When to use:** always.
+
+**When not to use:** a field that is not available.
+
+<ThemePreview of={LabelStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Text', token: '--w-color-text-primary', utility: 'text-fg' }]}
+/>
+
+### Disabled
+
+With `disabled`, a softer text that still reads well.
+
+**When to use:** next to a disabled field.
+
+**When not to use:** a read-only field.
+
+<ThemePreview of={LabelStories.Disabled} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Text', token: '--w-color-text-secondary', utility: 'text-fg-muted' },
+    { part: 'Cursor', utility: 'cursor-not-allowed', value: 'not-allowed' },
+  ]}
+/>
+
+## Responsive
+
+### Phone
+
+A long name wraps over the field.
+
+**Applies:** container below 768 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={LabelStories.LongText} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Label layout', utility: 'inline-flex', value: 'wraps' }]}
+/>
+
+### Tablet
+
+Nothing changes.
+
+**Applies:** container from 768 to 1023 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={LabelStories.LongText} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Label layout', utility: 'inline-flex', value: 'wraps' }]}
+/>
+
+### Desktop
+
+Nothing changes.
+
+**Applies:** container from 1024 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={LabelStories.LongText} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Label layout', utility: 'inline-flex', value: 'wraps' }]}
+/>
+
+## Shared tokens
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Letters', utility: 'uppercase', value: 'capitals' },
+    { part: 'Family', token: '--w-font-label-sm-family', utility: 'font-display' },
+    { part: 'Gap between parts', utility: 'gap-1', value: '4 px' },
+  ]}
+/>
+
+## Props
+
+<PropsTable of={LabelStories} />
+
+Every attribute of the native `label` passes through; `htmlFor` takes the `id` of the control.
+
+## Accessibility
+
+- [1.3.1 Info and Relationships](https://www.w3.org/TR/WCAG22/#info-and-relationships). Structure shown visually is also in the markup. It is linked to its field in the markup.
+- [1.4.3 Contrast (Minimum)](https://www.w3.org/TR/WCAG22/#contrast-minimum). Text has a contrast ratio of at least 4.5:1. Every part has it, in both themes, disabled too.
+- [2.4.6 Headings and Labels](https://www.w3.org/TR/WCAG22/#headings-and-labels). Headings and labels describe the topic or purpose. It names the field.
+- [3.3.2 Labels or Instructions](https://www.w3.org/TR/WCAG22/#labels-or-instructions). A field that needs input has a label or instructions. The field keeps a visible label while it is filled in.
+
+Label has no keyboard interaction.
+
+## Content
+
+- **Name:** one to three words, with no colon, written in sentence case.
+- **Optional word:** the same word in every field of the form.
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Name the field.
+        <PracticeExample>
+          <Label htmlFor="do-1">Email</Label>
+        </PracticeExample>
+      </td>
+      <td>
+        Give an order.
+        <PracticeExample>
+          <Label htmlFor="dont-1">Please enter your email here:</Label>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Keep it visible.
+        <PracticeExample>
+          <code>{'<Label htmlFor="email">Email</Label>'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Use only a placeholder.
+        <PracticeExample>
+          <code>{'<Input placeholder="Email" />'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Mark the exception.
+        <PracticeExample>
+          <Label htmlFor="do-3" optionalText="Optional">
+            Company
+          </Label>
+        </PracticeExample>
+      </td>
+      <td>
+        Mark both kinds.
+        <PracticeExample>
+          <span className="grid gap-2">
+            <Label htmlFor="dont-3" required>
+              Email
+            </Label>
+            <Label htmlFor="dont-4" optionalText="Optional">
+              Company
+            </Label>
+          </span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Require the control too.
+        <PracticeExample>
+          <code>{'<Label required /> <Input required />'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Require only the label.
+        <PracticeExample>
+          <code>{'<Label required /> <Input />'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>

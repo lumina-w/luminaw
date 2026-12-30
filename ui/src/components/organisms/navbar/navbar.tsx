@@ -3,13 +3,10 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { Button } from '@/components/atoms/button';
 import { IconButton } from '@/components/atoms/icon-button';
-import {
-  LanguageToggle,
-  ThemeToggle,
-  type LanguageToggleProps,
-  type Theme,
-} from '@/components/atoms/toggles/toggles';
-import { NavLink } from '@/components/atoms/nav-link/nav-link';
+import { LanguageToggle, type LanguageToggleProps } from '@/components/atoms/language-toggle';
+import { ThemeToggle, type Theme } from '@/components/atoms/theme-toggle';
+import { NavLink } from '@/components/atoms/nav-link';
+import { navLinkBarClasses } from '@/components/atoms/nav-link/nav-link';
 import {
   DropdownMenu,
   type DropdownMenuIdentity,
@@ -148,7 +145,10 @@ export function Navbar({
                 {'items' in link ? (
                   <DropdownMenu
                     label={link.label}
-                    triggerClassName="w-nav-link w-nav-link--bar h-auto min-h-touch bg-transparent p-0 text-nav text-fg-muted not-data-inactive:hover:bg-transparent hover:text-link"
+                    triggerClassName={cn(
+                      navLinkBarClasses,
+                      'h-auto min-h-touch bg-transparent p-0 not-data-inactive:hover:bg-transparent',
+                    )}
                     items={link.items.map((item) => ({
                       href: item.href,
                       label: item.label,

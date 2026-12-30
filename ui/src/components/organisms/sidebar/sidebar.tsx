@@ -5,7 +5,7 @@ import { IconButton } from '@/components/atoms/icon-button';
 import type { IconName } from '@/icons/icon-data';
 import { Icon } from '@/components/atoms/icon/icon';
 import { Disclosure } from '@/components/molecules/disclosure/disclosure';
-import { NavLink } from '@/components/atoms/nav-link/nav-link';
+import { NavLink } from '@/components/atoms/nav-link';
 import { Tooltip } from '@/components/atoms/tooltip/tooltip';
 import { cn } from '@/lib/cn';
 import type { DisabledState } from '@/lib/disabled';

@@ -1,0 +1,464 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { NavLink } from '@/components/atoms/nav-link';
+import * as NavLinkStories from './nav-link.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
+import { ComponentTokens, PracticeExample, PropsTable, ThemePreview } from '@/foundations/blocks';
+
+<Meta of={NavLinkStories} />
+
+# NavLink
+
+## Overview
+
+**Status:** `beta`
+
+A navigation link takes the person to a section of the site or the app, and marks the one on display.
+
+It renders an [Icon](?path=/docs/atoms-icon--docs) before an external link, and a [Tooltip](?path=/docs/atoms-tooltip--docs) says why a disabled one goes nowhere.
+
+## When to use
+
+- **The main navigation:** the header of a site, the side bar of an app.
+- **A link inside a text:** Use [Link](?path=/docs/atoms-link--docs) instead.
+- **Panels of one page:** Use [Tabs](?path=/docs/molecules-tabs--docs) instead.
+
+## Anatomy
+
+1. **Link:** a native `a`, at least 44 px high.
+2. **Icon:** an [Icon](?path=/docs/atoms-icon--docs) at `sm` with `external`, before the label.
+3. **Label:** the `children`: the destination, with an optional icon before it.
+4. **State:** an optional `badge` at the end.
+5. **Tooltip:** a [Tooltip](?path=/docs/atoms-tooltip--docs) with `disabledReason` on a disabled link.
+
+<ThemePreview of={NavLinkStories.Playground} layout="light" />
+
+## Variants
+
+`variant` follows the place; `bar` by default.
+
+### Bar
+
+Text in capitals with a line under it.
+
+**When to use:** the header of a site.
+
+**When not to use:** the side bar of an app; use `pill`.
+
+<ThemePreview of={NavLinkStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Text', token: '--w-color-text-secondary', utility: 'text-fg-muted' },
+    { part: 'Type', token: '--w-font-nav-size' },
+  ]}
+/>
+
+### Pill
+
+Text in a rounded row that takes a tint.
+
+**When to use:** the side bar of an app.
+
+**When not to use:** the header of a site; use `bar`.
+
+<ThemePreview of={NavLinkStories.Pill} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Text', token: '--w-color-text-secondary', utility: 'text-fg-muted' },
+    { part: 'Text weight', token: '--w-weight-nav', utility: 'font-(weight:--w-weight-nav)' },
+    { part: 'Corners', token: '--w-radius-compact', utility: 'rounded-(--w-radius-compact)' },
+  ]}
+/>
+
+### External
+
+With `external`, it opens another site in a new tab, with an icon first.
+
+**When to use:** documentation or a store on another site.
+
+**When not to use:** a page of this site.
+
+<ThemePreview of={NavLinkStories.External} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Icon size', component: 'Atoms/Icon', token: '--w-size-icon-sm' }]}
+/>
+
+### With a state
+
+With `badge`, a short state at the end.
+
+**When to use:** a new or planned section.
+
+**When not to use:** a count that changes; put it in the page.
+
+<ThemePreview of={NavLinkStories.WithBadge} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'State position', utility: 'ms-auto', value: 'at the end' }]}
+/>
+
+## Sizes
+
+### Default
+
+One size per variant, at least 44 px high.
+
+**When to use:** every navigation link.
+
+**When not to use:** a list of footer links; use Link.
+
+<ThemePreview of={NavLinkStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Minimum height', token: '--w-size-touch-target', utility: 'min-h-touch' }]}
+/>
+
+## States
+
+### Default
+
+The link can be followed.
+
+**When to use:** a section that is not on display.
+
+**When not to use:** the page on display; use `current`.
+
+<ThemePreview of={NavLinkStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Text', token: '--w-color-text-secondary', utility: 'text-fg-muted' }]}
+/>
+
+### Current, bar
+
+With `current`, dark text over a blue line.
+
+**When to use:** the page on display.
+
+**When not to use:** two links at once.
+
+<ThemePreview of={NavLinkStories.Current} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Text', token: '--w-color-text-primary', utility: 'text-fg' },
+    { part: 'Line', token: '--w-color-accent', utility: 'after:bg-accent' },
+    {
+      part: 'Line height',
+      token: '--w-border-width-thick',
+      utility: 'after:h-(--w-border-width-thick)',
+    },
+  ]}
+/>
+
+### Current, pill
+
+With `current`, blue text on a tint, in a heavier weight.
+
+**When to use:** the page on display.
+
+**When not to use:** two links at once.
+
+<ThemePreview of={NavLinkStories.PillCurrent} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Fill', token: '--w-color-accent-subtle', utility: 'bg-accent-subtle' },
+    { part: 'Text', token: '--w-color-text-link', utility: 'text-link' },
+    {
+      part: 'Text weight',
+      token: '--w-weight-selected',
+      utility: 'font-(weight:--w-weight-selected)',
+    },
+  ]}
+/>
+
+### Hover, bar
+
+A pointer is over the link: the text turns blue and the line grows.
+
+**When to use:** shown by the browser under a pointer.
+
+**When not to use:** a disabled link, which does not react.
+
+<ThemePreview of={NavLinkStories.Hover} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Text', token: '--w-color-text-link', utility: 'hover:text-link' },
+    { part: 'Line duration', token: '--w-duration-slow' },
+  ]}
+/>
+
+### Hover, pill
+
+A pointer is over the link: it takes a tint.
+
+**When to use:** shown by the browser under a pointer.
+
+**When not to use:** a disabled link, which does not react.
+
+<ThemePreview of={NavLinkStories.PillHover} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Fill', token: '--w-color-bg-subtle', utility: 'hover:bg-subtle' },
+    { part: 'Text', token: '--w-color-text-primary', utility: 'hover:text-fg' },
+  ]}
+/>
+
+### Focus
+
+The link has keyboard focus and shows the 2 px focus outline.
+
+**When to use:** shown by the browser when it is reached with the keyboard.
+
+**When not to use:** never removed or restyled.
+
+<ThemePreview of={NavLinkStories.Focus} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Focus outline width', token: '--w-focus-ring-width' },
+    { part: 'Focus outline offset', token: '--w-focus-ring-offset' },
+    { part: 'Focus outline colour', token: '--w-color-focus-ring', utility: 'outline-focus' },
+  ]}
+/>
+
+### Disabled
+
+The section is not ready: faded, focusable, with the reason in a tooltip.
+
+**When to use:** a section the person knows and cannot open yet.
+
+**When not to use:** a section that will never open; leave it out.
+
+<ThemePreview of={NavLinkStories.Disabled} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Link opacity', token: '--w-opacity-disabled' },
+    { part: 'Cursor', utility: 'cursor-not-allowed', value: 'not-allowed' },
+    { part: 'Tooltip', component: 'Atoms/Tooltip' },
+  ]}
+/>
+
+## Responsive
+
+### Phone
+
+It keeps its height for a finger; the header puts the links in a menu.
+
+**Applies:** container below 768 px.
+
+**Behaviour:** `fixed`.
+
+<ThemePreview of={NavLinkStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Minimum height', token: '--w-size-touch-target', utility: 'min-h-touch' }]}
+/>
+
+### Tablet
+
+Nothing changes.
+
+**Applies:** container from 768 to 1023 px.
+
+**Behaviour:** `fixed`.
+
+<ThemePreview of={NavLinkStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Link layout', utility: 'inline-flex', value: 'width of its content' }]}
+/>
+
+### Desktop
+
+Nothing changes.
+
+**Applies:** container from 1024 px.
+
+**Behaviour:** `fixed`.
+
+<ThemePreview of={NavLinkStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Link layout', utility: 'inline-flex', value: 'width of its content' }]}
+/>
+
+## Shared tokens
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Gap between parts', utility: 'gap-1.5', value: '6 px' },
+    { part: 'Transition duration', token: '--w-duration-base' },
+    { part: 'Transition easing', token: '--w-easing-standard' },
+  ]}
+/>
+
+## Props
+
+<PropsTable
+  of={NavLinkStories}
+  requiredWhen={{
+    disabledReason: 'When disabled is true',
+  }}
+/>
+
+Every other attribute goes to the native `a`. A disabled link requires `disabledReason`, the text of its [Tooltip](?path=/docs/atoms-tooltip--docs); it loses its `href` and keeps its focus.
+
+## Accessibility
+
+- [1.4.1 Use of Color](https://www.w3.org/TR/WCAG22/#use-of-color). Color is not the only way to convey information. `aria-current="page"` says which page is on display.
+- [1.4.3 Contrast (Minimum)](https://www.w3.org/TR/WCAG22/#contrast-minimum). Text has a contrast ratio of at least 4.5:1. The text has it in every state, in both themes.
+- [1.4.13 Content on Hover or Focus](https://www.w3.org/TR/WCAG22/#content-on-hover-or-focus). Content shown on hover or focus can be dismissed and hovered, and stays visible. The reason of a disabled link closes with Escape.
+- [2.1.1 Keyboard](https://www.w3.org/TR/WCAG22/#keyboard). Every function works from a keyboard. It is a native link, followed with Enter.
+- [2.4.4 Link Purpose (In Context)](https://www.w3.org/TR/WCAG22/#link-purpose-in-context). The purpose of a link is clear from its text or context. Its text names the section and its state.
+- [2.4.7 Focus Visible](https://www.w3.org/TR/WCAG22/#focus-visible). A focused control shows a visible indicator. A 2 px outline of `focus-ring`, offset 2 px.
+- [2.5.8 Target Size (Minimum)](https://www.w3.org/TR/WCAG22/#target-size-minimum). A target is at least 24 by 24 CSS pixels. It is at least 44 px high.
+- [4.1.2 Name, Role, Value](https://www.w3.org/TR/WCAG22/#name-role-value). Controls expose their name, role and state. It is a link with its name and its current or disabled state.
+
+<table>
+  <thead>
+    <tr>
+      <th>Key</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <kbd>Tab</kbd>
+      </td>
+      <td>Moves focus to the link.</td>
+    </tr>
+    <tr>
+      <td>
+        <kbd>Enter</kbd>
+      </td>
+      <td>Follows the link.</td>
+    </tr>
+    <tr>
+      <td>
+        <kbd>Escape</kbd>
+      </td>
+      <td>Closes the tooltip of a disabled link.</td>
+    </tr>
+  </tbody>
+</table>
+
+## Content
+
+- **Label:** the section in one or two words.
+- **State:** one word (Beta, Planned).
+- **Reason:** `disabledReason` says in one short sentence when or why.
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Mark one current page.
+        <PracticeExample>
+          <NavLink current href="#a">
+            Home
+          </NavLink>
+        </PracticeExample>
+      </td>
+      <td>
+        Mark two.
+        <PracticeExample>
+          <span className="inline-flex gap-4">
+            <NavLink current href="#a">
+              Home
+            </NavLink>
+            <NavLink current href="#b">
+              Blog
+            </NavLink>
+          </span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Use one or two words.
+        <PracticeExample>
+          <NavLink href="#services">Services</NavLink>
+        </PracticeExample>
+      </td>
+      <td>
+        Write a phrase.
+        <PracticeExample>
+          <NavLink href="#services">See everything we do</NavLink>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Say why it is disabled.
+        <PracticeExample>
+          <NavLink disabled disabledReason="Opens in March" href="#r">
+            Reports
+          </NavLink>
+        </PracticeExample>
+      </td>
+      <td>
+        Leave it with no reason.
+        <PracticeExample>
+          <code>{'<NavLink disabled disabledReason="" />'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Use one variant per navigation.
+        <PracticeExample>
+          <span className="inline-flex gap-2">
+            <NavLink variant="pill" href="#a">
+              Home
+            </NavLink>
+            <NavLink variant="pill" href="#b">
+              Team
+            </NavLink>
+          </span>
+        </PracticeExample>
+      </td>
+      <td>
+        Mix them.
+        <PracticeExample>
+          <span className="inline-flex gap-2">
+            <NavLink variant="pill" href="#a">
+              Home
+            </NavLink>
+            <NavLink href="#b">Team</NavLink>
+          </span>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>

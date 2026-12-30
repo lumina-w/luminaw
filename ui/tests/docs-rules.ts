@@ -206,12 +206,10 @@ export const standardSections = [
  */
 export const legacyPages: ReadonlySet<string> = new Set([
   'atoms/form',
-  'atoms/nav-link',
   'atoms/select',
   'atoms/slider',
   'atoms/switch',
   'atoms/text',
-  'atoms/toggles',
   'molecules/action-bar',
   'molecules/approval-item',
   'molecules/avatar-upload',

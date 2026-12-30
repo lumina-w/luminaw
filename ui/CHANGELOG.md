@@ -35,6 +35,8 @@ All notable changes to `@lumina-w/w-ui` are documented here, in
 - **Breaking.** `Index` is now `IndexNumber`, with `IndexNumberProps` and `IndexNumberTone`.
 - `ProgressBar` takes `max` and `valueText`, for a count of steps.
 - **Breaking.** The `text` shape of `Skeleton` is now `line`; `width` and `height` also take px.
+- `Label` takes `disabled`.
+- `ErrorText` shows an icon before the text.
 - **Breaking.** `SocialLinks` has no `size`.
 - **Breaking.** `Spinner` draws the Lucide loader through `Icon` and its sizes are `sm` and `md`;
   `lg` is gone, so the spinner of `DataState` is now 20 px.
@@ -57,6 +59,9 @@ All notable changes to `@lumina-w/w-ui` are documented here, in
 ### Removed
 
 - **Breaking.** The `w-icon-button` classes and the `IconButtonSize` type.
+- **Breaking.** The `w-label`, `w-helper-text` and `w-error-text` classes, and the `FieldTextProps` type.
+- **Breaking.** The `w-language-toggle` class.
+- **Breaking.** The `w-nav-link` classes.
 - **Breaking.** The `w-tag` classes.
 - **Breaking.** The `w-skeleton` classes.
 - **Breaking.** The `w-progress` classes.

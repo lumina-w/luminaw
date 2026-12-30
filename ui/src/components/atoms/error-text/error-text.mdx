@@ -1,0 +1,238 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { ErrorText } from '@/components/atoms/error-text';
+import * as ErrorTextStories from './error-text.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
+import { ComponentTokens, PracticeExample, PropsTable, ThemePreview } from '@/foundations/blocks';
+
+<Meta of={ErrorTextStories} />
+
+# ErrorText
+
+## Overview
+
+**Status:** `beta`
+
+An error text says what is wrong with a field and how to fix it.
+
+It renders an [Icon](?path=/docs/atoms-icon--docs) before the text. [Field](?path=/docs/molecules-field--docs) links it to the control and marks the control as invalid.
+
+## When to use
+
+- **A value that cannot be accepted:** under the field that has it.
+- **An error of the whole form:** Use [Notice](?path=/docs/molecules-notice--docs) instead.
+- **An instruction:** Use [HelperText](?path=/docs/atoms-helpertext--docs) instead.
+
+## Anatomy
+
+1. **Text:** a native `p` with `role="alert"`.
+2. **Icon:** an [Icon](?path=/docs/atoms-icon--docs) at `sm`, hidden from assistive technology.
+
+<ThemePreview of={ErrorTextStories.Playground} layout="light" />
+
+## Variants
+
+ErrorText has one variant.
+
+### Default
+
+A red text with an icon first.
+
+**When to use:** a field with an error.
+
+**When not to use:** a warning that lets the person go on.
+
+<ThemePreview of={ErrorTextStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Text and icon', token: '--w-color-status-danger', utility: 'text-danger' },
+    { part: 'Icon size', component: 'Atoms/Icon', token: '--w-size-icon-sm' },
+  ]}
+/>
+
+## Sizes
+
+### Default
+
+One size.
+
+**When to use:** every error of a field.
+
+**When not to use:** an error of the page.
+
+<ThemePreview of={ErrorTextStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Type', token: '--w-font-caption-sm-size' },
+    { part: 'Gap', utility: 'gap-1.5', value: '6 px' },
+  ]}
+/>
+
+## States
+
+ErrorText is static: it has no hover, focus or pressed state.
+
+### Default
+
+The only state.
+
+**When to use:** always.
+
+**When not to use:** while the person is still typing for the first time.
+
+<ThemePreview of={ErrorTextStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Cursor', utility: 'cursor-auto', value: 'the one of the text' }]}
+/>
+
+## Responsive
+
+### Phone
+
+A long text wraps under itself and the icon stays on the first line.
+
+**Applies:** container below 768 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={ErrorTextStories.LongText} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Text layout', utility: 'flex', value: 'wraps under itself' }]}
+/>
+
+### Tablet
+
+Nothing changes.
+
+**Applies:** container from 768 to 1023 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={ErrorTextStories.LongText} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Text layout', utility: 'flex', value: 'wraps under itself' }]}
+/>
+
+### Desktop
+
+Nothing changes.
+
+**Applies:** container from 1024 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={ErrorTextStories.LongText} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Text layout', utility: 'flex', value: 'wraps under itself' }]}
+/>
+
+## Shared tokens
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Family', token: '--w-font-caption-sm-family', utility: 'font-body' },
+    { part: 'Icon alignment', utility: 'h-lh', value: 'centred on the first line' },
+  ]}
+/>
+
+## Props
+
+<PropsTable of={ErrorTextStories} />
+
+The control names this `id` in its `aria-describedby`. Every attribute of the native `p` passes through, except `role`.
+
+## Accessibility
+
+- [1.1.1 Non-text Content](https://www.w3.org/TR/WCAG22/#non-text-content). Non-text content has a text alternative. The icon is hidden; the text says the error.
+- [1.3.1 Info and Relationships](https://www.w3.org/TR/WCAG22/#info-and-relationships). Structure shown visually is also in the markup. The control links it with `aria-describedby`.
+- [1.4.1 Use of Color](https://www.w3.org/TR/WCAG22/#use-of-color). Color is not the only way to convey information. The icon and the words say it, not only the red.
+- [1.4.3 Contrast (Minimum)](https://www.w3.org/TR/WCAG22/#contrast-minimum). Text has a contrast ratio of at least 4.5:1. The text has it, in both themes.
+- [3.3.1 Error Identification](https://www.w3.org/TR/WCAG22/#error-identification). An error is identified and described in text. It says in words what is wrong.
+- [4.1.3 Status Messages](https://www.w3.org/TR/WCAG22/#status-messages). A status message is announced without moving focus. `role="alert"` announces it with no change of focus.
+
+ErrorText has no keyboard interaction.
+
+## Content
+
+- **Text:** what is wrong and how to fix it, in one sentence with a final period.
+- **Tone:** no blame and no codes.
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Say how to fix it.
+        <PracticeExample>
+          <ErrorText id="do-1">Write 8 characters or more.</ErrorText>
+        </PracticeExample>
+      </td>
+      <td>
+        Say only that it failed.
+        <PracticeExample>
+          <ErrorText id="dont-1">Invalid value.</ErrorText>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Show it after the person leaves the field.
+        <PracticeExample>
+          <code>{'onBlur={validate}'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Show it at the first letter.
+        <PracticeExample>
+          <code>{'onChange={validate}'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Show it only with an error.
+        <PracticeExample>
+          <code>{'{error && <ErrorText>…</ErrorText>}'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Keep it empty.
+        <PracticeExample>
+          <code>{'<ErrorText id="error"></ErrorText>'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Mark the control too.
+        <PracticeExample>
+          <code>{'<Input invalid aria-describedby="error" />'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Leave the control as valid.
+        <PracticeExample>
+          <code>{'<Input /> <ErrorText />'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>

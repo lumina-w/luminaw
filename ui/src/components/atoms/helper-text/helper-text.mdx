@@ -1,0 +1,215 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { HelperText } from '@/components/atoms/helper-text';
+import * as HelperTextStories from './helper-text.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
+import { ComponentTokens, PracticeExample, PropsTable, ThemePreview } from '@/foundations/blocks';
+
+<Meta of={HelperTextStories} />
+
+# HelperText
+
+## Overview
+
+**Status:** `beta`
+
+A helper text gives one short instruction under a field.
+
+HelperText renders no other component. [Field](?path=/docs/molecules-field--docs) links it to the control.
+
+## When to use
+
+- **Something the person needs before typing:** the format, why it is asked, what happens next.
+- **What is wrong with the value:** Use [ErrorText](?path=/docs/atoms-errortext--docs) instead.
+- **An example of the value:** Use the `placeholder` of the control instead.
+
+## Anatomy
+
+1. **Text:** a native `p` in the secondary colour.
+
+<ThemePreview of={HelperTextStories.Playground} layout="light" />
+
+## Variants
+
+HelperText has one variant.
+
+### Default
+
+One sentence under the field.
+
+**When to use:** a field that needs an instruction.
+
+**When not to use:** every field; most need none.
+
+<ThemePreview of={HelperTextStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Text', token: '--w-color-text-secondary', utility: 'text-fg-muted' }]}
+/>
+
+## Sizes
+
+### Default
+
+One size.
+
+**When to use:** every helper text.
+
+**When not to use:** a paragraph of the page; use [Text](?path=/docs/atoms-text--docs).
+
+<ThemePreview of={HelperTextStories.Playground} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Type', token: '--w-font-caption-sm-size' }]} />
+
+## States
+
+HelperText is static: it has no hover, focus or pressed state.
+
+### Default
+
+The only state.
+
+**When to use:** always.
+
+**When not to use:** a text that changes while the person types.
+
+<ThemePreview of={HelperTextStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Cursor', utility: 'cursor-auto', value: 'the one of the text' }]}
+/>
+
+## Responsive
+
+### Phone
+
+A long text wraps under the field.
+
+**Applies:** container below 768 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={HelperTextStories.LongText} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Text wrap', utility: 'm-0', value: 'wraps' }]} />
+
+### Tablet
+
+Nothing changes.
+
+**Applies:** container from 768 to 1023 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={HelperTextStories.LongText} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Text wrap', utility: 'm-0', value: 'wraps' }]} />
+
+### Desktop
+
+Nothing changes.
+
+**Applies:** container from 1024 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={HelperTextStories.LongText} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Text wrap', utility: 'm-0', value: 'wraps' }]} />
+
+## Shared tokens
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Family', token: '--w-font-caption-sm-family', utility: 'font-body' }]}
+/>
+
+## Props
+
+<PropsTable of={HelperTextStories} />
+
+The control names this `id` in its `aria-describedby`. Every attribute of the native `p` passes through.
+
+## Accessibility
+
+- [1.3.1 Info and Relationships](https://www.w3.org/TR/WCAG22/#info-and-relationships). Structure shown visually is also in the markup. The control links it with `aria-describedby`.
+- [1.4.3 Contrast (Minimum)](https://www.w3.org/TR/WCAG22/#contrast-minimum). Text has a contrast ratio of at least 4.5:1. The text has it, in both themes.
+- [3.3.2 Labels or Instructions](https://www.w3.org/TR/WCAG22/#labels-or-instructions). A field that needs input has a label or instructions. It gives the instruction the field needs.
+
+HelperText has no keyboard interaction.
+
+## Content
+
+- **Text:** one short sentence with a final period.
+- **Moment:** visible before the person types, not after an error.
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Say what helps.
+        <PracticeExample>
+          <HelperText id="do-1">8 characters or more.</HelperText>
+        </PracticeExample>
+      </td>
+      <td>
+        Repeat the label.
+        <PracticeExample>
+          <HelperText id="dont-1">Enter your password.</HelperText>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Keep it visible with the error.
+        <PracticeExample>
+          <code>{'<HelperText /> <ErrorText />'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Replace it with the error.
+        <PracticeExample>
+          <code>{'{error ? <ErrorText /> : <HelperText />}'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Write one sentence.
+        <PracticeExample>
+          <HelperText id="do-3">We never share it.</HelperText>
+        </PracticeExample>
+      </td>
+      <td>
+        Write a paragraph.
+        <PracticeExample>
+          <HelperText id="dont-3">
+            {'We ask for several reasons. First, to contact you. Second, for invoices.'}
+          </HelperText>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Link it to the control.
+        <PracticeExample>
+          <code>{'<Input aria-describedby="help" />'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Leave it loose.
+        <PracticeExample>
+          <code>{'<HelperText id="help" /> <Input />'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>

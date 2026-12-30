@@ -96,11 +96,11 @@ Pending, in order:
 - The component docs standard, one component at a time: Tailwind utilities instead of `w-*` classes,
   Lucide icons, a Docs page, one story per state and its own test file.
   - Done: the Guides (Installation, Brand files), the eight Foundations pages, `Button`, `Icon`,
-    `Spinner`, `Tooltip`, `VisuallyHidden`, `Link`, `IconButton`, `Avatar`, `StatusBadge`, `Badge`, `StatusDot`, `FilterChip`, `Chip`, `ChoiceChip`, `Code`, `Kbd`, `Divider`, `Eyebrow`, `FloatingButton`, `Numeral`, `IndexNumber`, `Marker`, `List`, `Price`, `ProgressBar`, `Skeleton` and `Tag`.
+    `Spinner`, `Tooltip`, `VisuallyHidden`, `Link`, `IconButton`, `Avatar`, `StatusBadge`, `Badge`, `StatusDot`, `FilterChip`, `Chip`, `ChoiceChip`, `Code`, `Kbd`, `Divider`, `Eyebrow`, `FloatingButton`, `Numeral`, `IndexNumber`, `Marker`, `List`, `Price`, `ProgressBar`, `Skeleton`, `Tag`, `NavLink`, `LanguageToggle`, `ThemeToggle`, `Label`, `HelperText` and `ErrorText`.
   - Next: the other atoms, the molecules, the organisms
-    and the templates. The folders left are the `legacyPages` list of `tests/docs-rules.ts`: 7 atoms,
+    and the templates. The folders left are the `legacyPages` list of `tests/docs-rules.ts`: 5 atoms,
     43 molecules, 50 organisms and 9 templates; a folder leaves the list when it migrates.
-  - Folders that hold several components are split first: `form`, `text` and `toggles` in atoms; `card`, `chip-list`, `cookie-consent`,
+  - Folders that hold several components are split first: `form`, `text` and in atoms; `card`, `chip-list`, `cookie-consent`,
     `dialog`, `disclosure`, `money`, `section-header` and `toast` in molecules.
   - The `test:visual` baselines are not updated for these changes.
   - `Marquee` has no pause control (WCAG 2.2.2), and parts of the Lúmina W mark are under 3:1.

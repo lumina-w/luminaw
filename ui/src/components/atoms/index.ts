@@ -52,23 +52,12 @@ export type {
 } from '@/components/atoms/text/text';
 export { Avatar, initials } from '@/components/atoms/avatar/avatar';
 export type { AvatarProps, AvatarSize } from '@/components/atoms/avatar/avatar';
-export {
-  Checkbox,
-  ErrorText,
-  HelperText,
-  Input,
-  Label,
-  PasswordInput,
-  Radio,
-  Textarea,
-} from '@/components/atoms/form/form';
+export { Checkbox, Input, PasswordInput, Radio, Textarea } from '@/components/atoms/form/form';
 export { Select } from '@/components/atoms/select/select';
 export type { SelectOption, SelectProps } from '@/components/atoms/select/select';
 export type {
   CheckProps,
-  FieldTextProps,
   InputProps,
-  LabelProps,
   PasswordInputProps,
   RadioProps,
   TextareaProps,
@@ -86,18 +75,16 @@ export { List } from '@/components/atoms/list';
 export type { ListMarker, ListProps } from '@/components/atoms/list';
 export { Marker } from '@/components/atoms/marker';
 export type { MarkerProps, MarkerShape, MarkerSize, MarkerTone } from '@/components/atoms/marker';
-export { NavLink } from '@/components/atoms/nav-link/nav-link';
-export type { NavLinkProps, NavLinkVariant } from '@/components/atoms/nav-link/nav-link';
+export { NavLink } from '@/components/atoms/nav-link';
+export type { NavLinkProps, NavLinkVariant } from '@/components/atoms/nav-link';
 export { Price, formatPrice } from '@/components/atoms/price';
 export type { Currency, PriceProps } from '@/components/atoms/price';
 export { Tag } from '@/components/atoms/tag';
 export type { TagProps, TagVariant } from '@/components/atoms/tag';
-export { LanguageToggle, ThemeToggle } from '@/components/atoms/toggles/toggles';
-export type {
-  LanguageToggleProps,
-  Theme,
-  ThemeToggleProps,
-} from '@/components/atoms/toggles/toggles';
+export { LanguageToggle } from '@/components/atoms/language-toggle';
+export type { LanguageToggleProps } from '@/components/atoms/language-toggle';
+export { ThemeToggle } from '@/components/atoms/theme-toggle';
+export type { Theme, ThemeToggleProps } from '@/components/atoms/theme-toggle';
 export { Skeleton } from '@/components/atoms/skeleton';
 export type { SkeletonProps, SkeletonShape } from '@/components/atoms/skeleton';
 export { Slider } from '@/components/atoms/slider/slider';
@@ -106,3 +93,9 @@ export { Switch } from '@/components/atoms/switch/switch';
 export type { SwitchProps } from '@/components/atoms/switch/switch';
 export { Tooltip } from '@/components/atoms/tooltip';
 export type { TooltipProps, TooltipSide } from '@/components/atoms/tooltip';
+export { ErrorText } from '@/components/atoms/error-text';
+export type { ErrorTextProps } from '@/components/atoms/error-text';
+export { HelperText } from '@/components/atoms/helper-text';
+export type { HelperTextProps } from '@/components/atoms/helper-text';
+export { Label } from '@/components/atoms/label';
+export type { LabelProps } from '@/components/atoms/label';

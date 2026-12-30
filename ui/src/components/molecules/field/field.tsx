@@ -2,7 +2,9 @@
 
 import { useId, type ReactNode } from 'react';
 import { cn } from '@/lib/cn';
-import { ErrorText, HelperText, Label } from '@/components/atoms/form/form';
+import { ErrorText } from '@/components/atoms/error-text';
+import { HelperText } from '@/components/atoms/helper-text';
+import { Label } from '@/components/atoms/label';
 
 export interface FieldControlProps {
   id: string;
