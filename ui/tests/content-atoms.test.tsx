@@ -2,7 +2,6 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import {
-  ChoiceChip,
   Code,
   CodeBlock,
   Figure,
@@ -300,23 +299,6 @@ describe('Numeral', () => {
     const { container } = render(<Numeral value={3} />);
     expect(container.firstElementChild).toHaveAttribute('aria-hidden', 'true');
     expect(container.firstElementChild).toHaveAttribute('data-value', '03');
-  });
-});
-
-describe('ChoiceChip', () => {
-  it('works as a radio by default and as a checkbox', async () => {
-    render(
-      <>
-        <ChoiceChip name="budget" value="s">
-          Small
-        </ChoiceChip>
-        <ChoiceChip type="checkbox">Web</ChoiceChip>
-      </>,
-    );
-    const radio = screen.getByRole('radio', { name: 'Small' });
-    await userEvent.click(screen.getByText('Small'));
-    expect(radio).toBeChecked();
-    expect(screen.getByRole('checkbox', { name: 'Web' })).not.toBeChecked();
   });
 });
 

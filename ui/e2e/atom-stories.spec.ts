@@ -41,10 +41,8 @@ test('secondary floating button links back to the top', async ({ page }) => {
 
 test('multiple choice chips allow independent selections', async ({ page }) => {
   await page.goto('/iframe.html?id=atoms-choicechip--multiple&viewMode=story');
-  const light = page.getByRole('region', { name: 'light surface' });
-  const dark = page.getByRole('region', { name: 'dark surface' });
-  await light.getByRole('checkbox', { name: 'Design' }).check();
-  await expect(light.getByRole('checkbox', { name: 'Development' })).toBeChecked();
-  await expect(light.getByRole('checkbox', { name: 'Design' })).toBeChecked();
-  await expect(dark.getByRole('checkbox', { name: 'Design' })).not.toBeChecked();
+  await page.getByRole('checkbox', { name: 'Design' }).check();
+  await expect(page.getByRole('checkbox', { name: 'Development' })).toBeChecked();
+  await expect(page.getByRole('checkbox', { name: 'Design' })).toBeChecked();
+  await expect(page.getByRole('checkbox', { name: 'Security' })).not.toBeChecked();
 });

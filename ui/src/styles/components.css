@@ -1207,54 +1207,6 @@
     content: attr(data-value);
   }
 
-  .w-choice-chip {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    min-height: var(--w-size-form-target);
-    padding: var(--w-inset-xs) var(--w-inset-field);
-    border: var(--w-border-width-thin) solid var(--w-color-border-strong);
-    border-radius: var(--w-radius-control);
-    background-color: var(--w-color-bg-input);
-    color: var(--w-color-text-primary);
-    font-family: var(--w-font-caption-family);
-    font-size: var(--w-font-caption-size);
-    line-height: 1.3;
-    cursor: pointer;
-    transition-property: background-color, border-color, color;
-    transition-duration: var(--w-duration-base);
-    transition-timing-function: var(--w-easing-standard);
-  }
-  .w-choice-chip__input {
-    position: absolute;
-    inset: 0;
-    margin: 0;
-    opacity: 0;
-    cursor: inherit;
-  }
-  .w-choice-chip:hover:not(:has(:disabled)) {
-    border-color: var(--w-color-text-link);
-    color: var(--w-color-text-link);
-  }
-  .w-choice-chip:has(:checked) {
-    border-color: var(--w-color-action-primary);
-    background-color: var(--w-color-action-primary);
-    color: var(--w-color-text-on-action);
-    font-weight: var(--w-weight-selected);
-  }
-  .w-choice-chip:has(:checked):hover:not(:has(:disabled)) {
-    border-color: var(--w-color-action-primary-hover);
-    background-color: var(--w-color-action-primary-hover);
-  }
-  .w-choice-chip:has(:focus-visible) {
-    outline: var(--w-focus-ring-width) solid var(--w-color-focus-ring);
-    outline-offset: var(--w-focus-ring-offset);
-  }
-  .w-choice-chip:has(:disabled) {
-    opacity: var(--w-opacity-disabled);
-    cursor: not-allowed;
-  }
-
   .w-logo {
     display: inline-flex;
     align-items: center;
@@ -5795,7 +5747,6 @@
 @layer components {
   @media (forced-colors: active) {
     /* Selected, pressed, checked and current. */
-    .w-choice-chip:has(:checked),
     .w-tag[aria-current='page'],
     .w-nav-link--pill[aria-current='page'],
     .w-select__option[data-state='checked'] {

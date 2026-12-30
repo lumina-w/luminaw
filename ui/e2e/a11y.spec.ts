@@ -7,7 +7,7 @@ const stories = [
   'atoms-button--playground',
   'atoms-checkbox--default',
   'atoms-chip--playground',
-  'atoms-choicechip--default',
+  'atoms-choicechip--playground',
   'atoms-code--default',
   'atoms-divider--default',
   'atoms-errortext--default',
