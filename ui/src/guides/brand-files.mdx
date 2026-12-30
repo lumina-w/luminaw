@@ -1,45 +1,49 @@
 import { Meta } from '@storybook/addon-docs/blocks';
-import { BrandAssets } from '@/foundations/blocks';
+import { BrandFiles, PracticeExample } from '@/foundations/blocks';
 
 <Meta title="Guides/Brand files" />
 
 # Brand files
 
-Each brand publishes the same set of files as package subpaths
-(`@luminaw/ui/brands/<brand>/<file>`), all generated from its master. The library is the only
-source: a product copies or imports these files and never keeps its own. How the mark itself is
-used is in [Foundations/Brand](?path=/docs/foundations-brand--docs).
+Each brand, `lumina-w` and `wavival`, publishes the same set of files: browser and installation icons, the mark at three sizes and one share card. Every site takes them from `@luminaw/ui/brands/*`. See [Brand](?path=/docs/foundations-brand--docs) for how to use the marks.
 
-## How they are made
+## Files
 
-The master is `src/brands/<brand>/source/mark.*`, the largest raster of the mark until a vector
-`mark.svg` replaces it. `pnpm run brand:build` trims its margin and writes every file below into
-`src/brands/<brand>/generated/`; never edit those by hand. A unit test runs `brand:check` and fails
-when a file no longer matches its master.
+<BrandFiles />
 
-- Icons with purpose `any` and favicons: the mark fills 90% of the side, on transparency.
-- `apple-touch-icon.png`: 75% of the side, on the brand background (iOS paints transparency black).
-- Maskable icons: the mark's diagonal is 72% of the side, inside the 80% safe circle.
-- `logo-*`: the mark alone, its longest side at 128, 256 or 512 px.
-- `og-image.png`: 1200 x 630, the mark within 600 x 315 at the centre.
+The ICO holds three frames: 16 px for standard browser tabs, 32 px for higher-density tabs and 48 px for larger browser and shortcut surfaces. The browser selects the frame it needs.
 
-## The files
+Every file comes from the master of its brand, so the mark keeps its proportions at every size:
 
-<BrandAssets />
+- **Regular icons and favicons:** the mark fills 90 percent of the icon, on transparency.
+- **Apple touch icon:** an opaque square in the background of the brand, with the mark at 75 percent of the icon. iOS paints transparency black and applies its own rounded mask.
+- **Maskable icons:** an opaque square, with the mark's diagonal at 72 percent of the icon, inside the central safe circle with a diameter of 80 percent.
+- **Mark:** the mark alone, its longest side at 128, 256 or 512 px.
+- **Share card:** the mark within 600 × 315 px at the center of the card.
 
 ## In a page
 
-A product that serves the files from its own root copies the brand's folder into `public/` when
-it builds. Then the page head links them:
+`luminaw-brand` copies the files of one brand to the public folder of the site. The page and the blog run it before `dev` and `build`, so each origin serves its own copy from its root:
+
+```json
+{
+  "scripts": {
+    "dev": "luminaw-brand lumina-w public && astro dev",
+    "build": "luminaw-brand lumina-w public && astro build"
+  }
+}
+```
+
+The document head references the favicons and the Apple touch icon. The manifest URL in the example is the owning site's own manifest; adjust it to the consumer's configured route.
 
 ```html
 <link rel="icon" href="/favicon.ico" sizes="48x48" />
 <link rel="icon" type="image/png" href="/favicon-32x32.png" sizes="32x32" />
-<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-<meta property="og:image" content="https://<domain>/og-image.png" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+<link rel="manifest" href="/manifest.webmanifest" />
 ```
 
-The web app manifest lists both purposes:
+A manifest lists the regular and the maskable icons apart. The two regular PNG sizes meet Chromium's installation requirements; the maskable files provide the adaptive Android treatment. [Chrome web app manifest guidance](https://web.dev/learn/pwa/web-app-manifest).
 
 ```json
 {
@@ -62,5 +66,109 @@ The web app manifest lists both purposes:
 }
 ```
 
-A mark inside the page uses `logo-128.webp` with `srcset` of `logo-256.webp 2x` and
-`logo-512.webp 4x`, or better the `Logo` molecule.
+A page points its share tags at the card, with an absolute URL and a text alternative that describes it:
+
+```html
+<meta property="og:image" content="https://example.com/og-image.png" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="…" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://example.com/og-image.png" />
+```
+
+A mark inside the page uses the `Logo` molecule, or `logo-128.webp` with a `srcset` of `logo-256.webp 2x` and `logo-512.webp 4x`.
+
+## Regenerating
+
+The files of a brand have two masters: the mark in `src/brands/<brand>/source/`, the largest raster of it until a vector replaces it, and the background color in `src/brands/<brand>/brand.json`. After changing either:
+
+1. Run `pnpm --filter @luminaw/ui run brand:build` from the repository root.
+2. Commit the regenerated files in `src/brands/<brand>/generated/`.
+
+Never edit a generated file by hand. A unit test runs `brand:check`, so a master changed without regenerating fails until the files match.
+
+For package setup and framework-specific styles, see [Installation](?path=/docs/guides-installation--docs).
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Use the ICO for the document favicon and the PNG touch icon for iOS.
+        <PracticeExample>
+          <div className="flex items-center gap-2">
+            <img src="brands/lumina-w/favicon.ico" width={16} height={16} alt="" />
+            <img src="brands/lumina-w/apple-touch-icon.png" width={48} height={48} alt="" />
+          </div>
+        </PracticeExample>
+      </td>
+      <td>
+        Link the share card as an icon.
+        <PracticeExample>
+          <code>{'<link rel="icon" href="/og-image.png" />'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Use the regular and the maskable icons in the manifest.
+        <PracticeExample>
+          <div className="flex items-center gap-2">
+            <img src="brands/lumina-w/icon-192.png" width={32} height={32} alt="" />
+            <img src="brands/lumina-w/icon-512.png" width={32} height={32} alt="" />
+            <img src="brands/lumina-w/icon-maskable-512.png" width={32} height={32} alt="" />
+          </div>
+        </PracticeExample>
+      </td>
+      <td>
+        Upscale a favicon for an installation surface.
+        <PracticeExample>
+          <code>{'16 × 16 → 512 × 512'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Show the mark with its name, as the Logo molecule does.
+        <PracticeExample mode="light">
+          <div className="flex items-center gap-2">
+            <img src="brands/lumina-w/logo-128.webp" className="h-6 w-auto" alt="" />
+            {'Lúmina W'}
+          </div>
+        </PracticeExample>
+      </td>
+      <td>
+        Use a maskable icon as a header or footer symbol.
+        <PracticeExample mode="light">
+          <div className="flex items-center gap-2">
+            <img src="brands/lumina-w/icon-maskable-512.png" width={24} height={24} alt="" />
+            {'Lúmina W'}
+          </div>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Regenerate the central files and let each build copy them.
+        <PracticeExample>
+          <code>{'pnpm --filter @luminaw/ui run brand:build'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Keep manually maintained icon copies in a consumer.
+        <PracticeExample>
+          <code>{'page/public/icons/'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>
