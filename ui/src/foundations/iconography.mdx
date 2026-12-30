@@ -1,61 +1,170 @@
 import { Meta } from '@storybook/addon-docs/blocks';
-import { IconCatalog, TokenTable } from '@/foundations/blocks';
+import { Search } from 'lucide-react';
+import {
+  IconCatalog,
+  IconColors,
+  PracticeExample,
+  ProductIcons,
+  TokenTable,
+} from '@/foundations/blocks';
 
 <Meta title="Foundations/Iconography" />
 
 # Iconography
 
-The icons are [Phosphor](https://phosphoricons.com) glyphs drawn with `currentColor`, used
-through the `Icon` atom or as files (`@luminaw/ui/icons/<name>.svg`). An icon supports a
-label; it rarely replaces it.
+## Overview
+
+All interface icons come from Lucide React and use a consistent 1.75-unit stroke. Icons communicate meaning through familiar shapes and an appropriate size. In an interface, render a glyph through the `Icon` atom and an icon-only control through the `IconButton` atom.
 
 ## When to use which
 
-- An icon with no visible text next to it needs a `label`, which becomes its accessible name.
-- An icon next to visible text is decorative: leave `label` out and it is hidden from
-  assistive technology.
-- An icon takes the colour of its text. Standalone icons use the link colour.
-- Pick the size by where it sits: `icon-sm` in chips, tags and captions, `icon-compact` in
-  compact buttons, `icon-md` by default (buttons, inputs, navigation), `icon-lg` for standalone
-  icons and icon buttons.
-- Names describe the glyph, never its use: `mailbox`, not `send-email`.
+- **Actions:** use a Lucide icon whose meaning matches the action; pair ambiguous actions with a visible label.
+- **Brand:** use the `Logo` molecule for product identity. See [Brand](?path=/docs/foundations-brand--docs).
+- **Color:** icons inherit the foreground role of their surrounding text or control. Use a status role only for a status, together with its text.
+- **Companies:** use the product icons below for the mark of another company. They keep its geometry and take the color of the text.
+- **Interaction:** decorative icons are hidden from assistive technology. A meaningful icon or icon-only action requires an accessible name. The clickable target is independent of icon size; see [Spacing](?path=/docs/foundations-spacing--docs).
+- **Sizes:** use `icon-sm` in chips, tags and captions, `icon-compact` in compact buttons, `icon-md` for standard interface icons (buttons, inputs, navigation) and `icon-lg` for standalone icons and icon buttons. The Icon `size` prop takes `sm`, `md` and `lg`.
 
 ## Tokens
 
 ### Sizes
 
-<TokenTable group="size" only="icon-" preview="box" />
+<TokenTable
+  group="size"
+  only={['icon-sm', 'icon-compact', 'icon-md', 'icon-lg']}
+  preview="icon"
+  scale
+/>
+
+Every icon is drawn with a 1.75 stroke on a 24 px grid. The stroke has no token: the Icon atom applies `strokeWidth={1.75}` itself, so set it by hand only where Lucide is rendered outside Icon.
+
+### Color variants
+
+The Search icon demonstrates how the same glyph inherits a semantic foreground on its intended background. Use the ordinary foreground on neutral surfaces, the link color for actionable icons and the content color of the action inside filled controls. Each example displays the measured contrast against its background. Meaningful icons require at least 3:1.
+
+<IconColors />
 
 ### Catalog
 
+The following Lucide exports are used in the current product design. The displayed name is the exact React import name, and every icon a library component or its stories import is listed (a test checks it). Additional icons must use the same icon family and stroke convention.
+
 <IconCatalog />
+
+### Product icons
+
+Marks of other companies, which Lucide does not have. They are published as components in `brandIcons` and as files under `@luminaw/ui/icons/*`, and `Icon` renders them like any other icon.
+
+<ProductIcons
+  uses={{
+    github: 'Link to a GitHub profile or repository',
+    google: 'Sign-in with Google and links to its services',
+    linkedin: 'Link to a LinkedIn profile, and sharing on LinkedIn',
+    whatsapp: 'Contact by WhatsApp, and sharing on WhatsApp',
+  }}
+/>
 
 ## Modes and preferences
 
-- **Dark mode** needs nothing: icons are drawn with `currentColor` and follow the text role.
-- **Forced colours** paint them in the system text colour, for the same reason.
-- **Reduced motion** does not apply; icons do not move.
+Light and dark modes change the inherited foreground role. Lucide glyphs and the product icons draw in `currentColor`, so under forced colors they take the system foreground of their text or control with no extra work. Static icons are unaffected by reduced motion. Loading indicators are governed by [Motion](?path=/docs/foundations-motion--docs).
 
 ## Accessibility
 
-- **1.1.1 Non-text Content:** `Icon` with a `label` renders `role="img"` and `aria-label`;
-  without one it is `aria-hidden`. Every story runs axe (`e2e/a11y.spec.ts`).
-- **1.4.11 Non-text Contrast:** an icon that carries meaning on its own takes a text or link
-  role, which reaches 3:1 on its background in both modes (`tests/tokens.test.ts`).
-- **2.5.3 Label in Name:** when a control shows text next to its icon, the accessible name
-  starts with that text; the icon does not add its own name.
+- [1.1.1 Non-text Content](https://www.w3.org/TR/WCAG22/#non-text-content). Provide a name for an icon that communicates meaning independently, and hide icons that only accompany visible text. Icon is decorative (`aria-hidden`) without `label` and an image with that name when it has one.
+- [1.4.11 Non-text Contrast](https://www.w3.org/TR/WCAG22/#non-text-contrast). Meaningful graphical elements require 3:1 with their adjacent colors; every variant in Color variants shows its measured ratio.
+- [2.5.3 Label in Name](https://www.w3.org/TR/WCAG22/#label-in-name). The accessible name of a control with visible text includes that text. A [Button](?path=/docs/atoms-button--docs) with an icon and text takes its name from the text, so the icon stays decorative.
 
 ## In code
 
-- `<Icon name="mailbox" />` next to text, `<Icon name="mailbox" label="Inbox" />` alone.
-- CSS: `var(--w-size-icon-md)` for a part that must match an icon.
-- File: `@luminaw/ui/icons/<name>.svg`.
+```tsx
+import { Search } from 'lucide-react';
+import { Icon, brandIcons } from '@luminaw/ui';
+
+// Decorative, beside visible text
+<Icon icon={Search} />;
+
+// Meaningful on its own
+<Icon icon={Search} label="Search" size="sm" />;
+
+// Mark of another company
+<Icon icon={brandIcons.github} />;
+```
+
+A text-labeled button keeps its icon decorative because the button's text provides its name. An icon-only control always carries a name.
+
+Icon also accepts `name`, the older icon set of the library, until every screen uses Lucide; do not add new uses. Load the package first ([Installation](?path=/docs/guides-installation--docs)).
 
 ## Do and don't
 
-| Do                                       | Don't                                        |
-| ---------------------------------------- | -------------------------------------------- |
-| Give an icon-only button a `label`       | Ship an icon-only control with no name       |
-| Let the icon take the colour of its text | Colour an icon to carry a meaning alone      |
-| Name the glyph by its shape              | Name it by the action of one screen          |
-| Ask for a glyph that is missing          | Paste an SVG from another set into a product |
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Choose the Lucide icon by its meaning.
+        <PracticeExample>
+          <span className="inline-flex items-center gap-2">
+            <Search size={20} strokeWidth={1.75} />
+            {'Search'}
+          </span>
+        </PracticeExample>
+      </td>
+      <td>
+        Mix icon families or draw custom interface glyphs.
+        <PracticeExample>
+          <code>{'<CustomSearchGlyph />'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Use a consistent 1.75 stroke.
+        <PracticeExample>
+          <Search size={24} strokeWidth={1.75} />
+        </PracticeExample>
+      </td>
+      <td>
+        Change the stroke thickness for one component.
+        <PracticeExample>
+          <Search size={24} strokeWidth={3} />
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Keep a 20 px icon inside a 44 px touch target.
+        <PracticeExample>
+          <span className="inline-grid size-touch place-items-center rounded-control border border-border-strong">
+            <Search size={20} strokeWidth={1.75} />
+          </span>
+        </PracticeExample>
+      </td>
+      <td>
+        Treat a small icon as the complete touch target.
+        <PracticeExample>
+          <span className="inline-grid size-5 place-items-center border border-border-strong">
+            <Search size={20} strokeWidth={1.75} />
+          </span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Provide an accessible name for an icon that stands alone.
+        <PracticeExample>
+          <code>{'<Icon icon={Search} label="Search" />'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Depend on the visual shape to communicate the action.
+        <PracticeExample>
+          <code>{'<button><Search /></button>'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>
