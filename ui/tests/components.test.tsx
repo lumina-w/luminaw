@@ -20,7 +20,6 @@ import {
   Radio,
   Textarea,
   VisuallyHidden,
-  Badge,
   Button,
   Chip,
   Divider,
@@ -99,14 +98,7 @@ describe('Chips', () => {
   });
 });
 
-describe('Badges and status', () => {
-  it('renders badge variants', () => {
-    render(<Badge>New</Badge>);
-    expect(screen.getByText('New')).toHaveClass('w-badge--solid');
-    render(<Badge variant="outline">Tag</Badge>);
-    expect(screen.getByText('Tag')).toHaveClass('w-badge--outline');
-  });
-
+describe('StatusDot', () => {
   it('renders the status dot tone and size', () => {
     const { container } = render(
       <StatusDot size="lg" tone="warning">

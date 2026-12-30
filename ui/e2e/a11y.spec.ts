@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 
 const stories = [
   'atoms-avatar--playground',
-  'atoms-badge--default',
+  'atoms-badge--playground',
   'atoms-button--playground',
   'atoms-checkbox--default',
   'atoms-chip--default',

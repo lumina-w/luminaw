@@ -1,0 +1,276 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Badge } from '@/components/atoms/badge';
+import * as BadgeStories from './badge.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
+import { ComponentTokens, PracticeExample, PropsTable, ThemePreview } from '@/foundations/blocks';
+
+<Meta of={BadgeStories} />
+
+# Badge
+
+## Overview
+
+**Status:** `beta`
+
+A badge names one property of an item in one or two words, such as New, Featured or a category. It is text in a small label, not a control.
+
+Badge renders no other component.
+
+## When to use
+
+- **A property of an item:** new, featured, a category, a short number of items.
+- **The state of an item:** Use [StatusBadge](?path=/docs/atoms-statusbadge--docs) instead.
+- **A tool, a technology or a filter:** Use [Chip](?path=/docs/atoms-chip--docs) or [FilterChip](?path=/docs/atoms-filterchip--docs) instead.
+- **A topic that opens its page:** Use [Tag](?path=/docs/atoms-tag--docs) instead.
+
+## Anatomy
+
+1. **Label:** an inline `span` with the `control` radius and a 1 px border.
+2. **Words:** the `children`, in capitals and on one line.
+
+<ThemePreview of={BadgeStories.Playground} layout="light" />
+
+## Variants
+
+`variant` sets the weight of the badge on the page.
+
+### Solid
+
+The default: filled with the action colour.
+
+**When to use:** the one property that must stand out, such as Featured.
+
+**When not to use:** several badges in a row; use `subtle`.
+
+<ThemePreview of={BadgeStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Fill', token: '--w-color-action-primary', utility: 'bg-action' },
+    { part: 'Words', token: '--w-color-text-on-action', utility: 'text-on-action' },
+  ]}
+/>
+
+### Outline
+
+A blue border with no fill.
+
+**When to use:** a category over a photo caption or a plain surface.
+
+**When not to use:** a dense list, where the borders add noise; use `subtle`.
+
+<ThemePreview of={BadgeStories.Outline} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Border', token: '--w-color-text-link', utility: 'border-link' },
+    { part: 'Words', token: '--w-color-text-link', utility: 'text-link' },
+  ]}
+/>
+
+### Subtle
+
+A blue tint.
+
+**When to use:** a property inside a row, a table or a menu.
+
+**When not to use:** the only badge of a page that must stand out; use `solid`.
+
+<ThemePreview of={BadgeStories.Subtle} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Fill', token: '--w-color-accent-subtle', utility: 'bg-accent-subtle' },
+    { part: 'Words', token: '--w-color-text-link', utility: 'text-link' },
+  ]}
+/>
+
+## Sizes
+
+### Default
+
+One size, 22 px high with one line of text.
+
+**When to use:** every badge.
+
+**When not to use:** a label that must be read from afar; use [Text](?path=/docs/atoms-text--docs).
+
+<ThemePreview of={BadgeStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Top and bottom padding', token: '--w-space-1', utility: 'py-1' },
+    { part: 'Side padding', utility: 'px-2.5', value: '10 px' },
+  ]}
+/>
+
+## States
+
+Badge is static: it has no hover, focus or pressed state.
+
+### Default
+
+The only state.
+
+**When to use:** always.
+
+**When not to use:** an action; use a control.
+
+<ThemePreview of={BadgeStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Cursor', utility: 'cursor-auto', value: 'the one of the text' }]}
+/>
+
+## Responsive
+
+### Phone
+
+The words stay on one line; the row around the badge wraps.
+
+**Applies:** container below 768 px.
+
+**Behaviour:** `fixed`.
+
+<ThemePreview of={BadgeStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Label', utility: 'whitespace-nowrap', value: 'one line' }]}
+/>
+
+### Tablet
+
+Nothing changes.
+
+**Applies:** container from 768 to 1023 px.
+
+**Behaviour:** `fixed`.
+
+<ThemePreview of={BadgeStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Label layout', utility: 'inline-flex', value: 'width of its text' }]}
+/>
+
+### Desktop
+
+Nothing changes.
+
+**Applies:** container from 1024 px.
+
+**Behaviour:** `fixed`.
+
+<ThemePreview of={BadgeStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Words', utility: 'items-center', value: 'centred' }]}
+/>
+
+## Shared tokens
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Corners', token: '--w-radius-control', utility: 'rounded-control' },
+    { part: 'Border width', token: '--w-border-width-thin', utility: 'border' },
+    { part: 'Type', token: '--w-font-label-sm-size' },
+    { part: 'Letters', utility: 'uppercase', value: 'capitals' },
+  ]}
+/>
+
+## Props
+
+<PropsTable of={BadgeStories} />
+
+Every attribute of the native `span` passes through. `className` places the badge; it never changes its colour.
+
+## Accessibility
+
+- [1.4.3 Contrast (Minimum)](https://www.w3.org/TR/WCAG22/#contrast-minimum). Text has a contrast ratio of at least 4.5:1. The words of every variant have it on their fill, on the page and on a card, in both themes.
+
+Badge has no keyboard interaction.
+
+## Content
+
+- **Words:** one property in one or two words (New, Featured), never an action.
+- **Number:** a number alone needs its meaning in the text next to it.
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Name a property.
+        <PracticeExample>
+          <Badge>Featured</Badge>
+        </PracticeExample>
+      </td>
+      <td>
+        Name an action.
+        <PracticeExample>
+          <code>{'<Badge>Buy now</Badge>'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Use StatusBadge for a state.
+        <PracticeExample>
+          <code>{'<StatusBadge>Live</StatusBadge>'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Use a badge for a state.
+        <PracticeExample>
+          <Badge>Live</Badge>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Use one solid badge per item.
+        <PracticeExample>
+          <Badge>New</Badge>
+        </PracticeExample>
+      </td>
+      <td>
+        Fill every badge of a row.
+        <PracticeExample>
+          <span className="inline-flex gap-1">
+            <Badge>New</Badge>
+            <Badge>Web</Badge>
+            <Badge>API</Badge>
+          </span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Use one or two words.
+        <PracticeExample>
+          <Badge variant="subtle">Beta</Badge>
+        </PracticeExample>
+      </td>
+      <td>
+        Write a sentence.
+        <PracticeExample>
+          <code>{'<Badge>Try it before it launches</Badge>'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>

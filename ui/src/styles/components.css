@@ -142,36 +142,6 @@
     cursor: not-allowed;
   }
 
-  .w-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--w-gap-xs);
-    border: var(--w-border-width-thin) solid transparent;
-    border-radius: var(--w-radius-control);
-    font-family: var(--w-font-label-sm-family);
-    font-weight: var(--w-font-label-sm-weight);
-    font-size: var(--w-font-label-sm-size);
-    line-height: var(--w-font-label-sm-line-height);
-    letter-spacing: var(--w-font-label-sm-letter-spacing);
-    text-transform: uppercase;
-    white-space: nowrap;
-  }
-  .w-badge {
-    padding: var(--w-inset-3xs) var(--w-inset-sm);
-  }
-  .w-badge--solid {
-    background-color: var(--w-color-action-primary);
-    color: var(--w-color-text-on-action);
-  }
-  .w-badge--outline {
-    border-color: var(--w-color-text-link);
-    color: var(--w-color-text-link);
-  }
-  .w-badge--subtle {
-    background-color: var(--w-color-accent-subtle);
-    color: var(--w-color-text-link);
-  }
-
   .w-status {
     display: inline-flex;
     align-items: center;
@@ -5946,8 +5916,6 @@
     }
 
     /* Shapes drawn only by a fill. */
-    .w-badge--solid,
-    .w-badge--subtle,
     .w-skeleton {
       border: var(--w-border-width-thin) solid CanvasText;
     }
