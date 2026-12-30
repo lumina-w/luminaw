@@ -1788,22 +1788,11 @@
     width: max-content;
     min-width: 100%;
   }
-  /* Placed by the Radix tooltip in a portal; it only fades in and out. */
-  .w-tooltip__bubble {
-    z-index: var(--w-z-index-overlay);
-    width: max-content;
-    max-width: 16rem;
-    padding: var(--w-inset-2xs) var(--w-inset-sm);
-    border-radius: var(--w-radius-control);
-    background-color: var(--w-color-bg-inverse);
-    box-shadow: var(--w-shadow-overlay);
-    color: var(--w-color-text-inverse);
-    font-family: var(--w-font-caption-sm-family);
-    font-size: var(--w-font-caption-sm-size);
-    line-height: var(--w-font-caption-sm-line-height);
+  /* The Tooltip bubble only fades in and out; everything else is a utility on the component. */
+  .w-tooltip-motion {
     animation: w-tooltip-in var(--w-duration-fast) var(--w-easing-enter);
   }
-  .w-tooltip__bubble[data-state='closed'] {
+  .w-tooltip-motion[data-state='closed'] {
     animation: w-tooltip-out var(--w-duration-fast) var(--w-easing-exit);
   }
   @keyframes w-tooltip-in {
@@ -6187,7 +6176,6 @@
     /* Shapes drawn only by a fill. */
     .w-badge--solid,
     .w-badge--subtle,
-    .w-tooltip__bubble,
     .w-avatar,
     .w-skeleton {
       border: var(--w-border-width-thin) solid CanvasText;

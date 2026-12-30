@@ -14,7 +14,7 @@ import { useDisabledHint } from '@/components/atoms/form/form';
 import { Icon } from '@/components/atoms/icon/icon';
 import { IconButton } from '@/components/atoms/icon-button';
 import { Kbd } from '@/components/atoms/kbd/kbd';
-import { DisabledReason } from '@/components/atoms/tooltip/tooltip';
+import { DisabledReason } from '@/lib/disabled-reason';
 
 export type SearchFieldProps = Omit<
   InputHTMLAttributes<HTMLInputElement>,

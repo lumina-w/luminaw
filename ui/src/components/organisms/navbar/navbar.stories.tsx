@@ -95,7 +95,7 @@ export const SignedInSyncStatus = preview({
   cta: undefined,
   links: [],
   status: (
-    <Tooltip content="3 changes waiting to sync" kind="label">
+    <Tooltip content="3 changes waiting to sync" describeChild={false}>
       <IconButton icon="cloud-arrow-up" label="3 changes waiting to sync" count={3} />
     </Tooltip>
   ),

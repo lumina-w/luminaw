@@ -5,7 +5,7 @@ import { cn } from '@/lib/cn';
 import { describedBy, type DisabledState } from '@/lib/disabled';
 import { externalRel } from '@/lib/link';
 import { Icon } from '@/components/atoms/icon/icon';
-import { DisabledReason } from '@/components/atoms/tooltip/tooltip';
+import { DisabledReason } from '@/lib/disabled-reason';
 
 /**
  * - bar: site header links (marketing sites, landing pages). An underline grows on hover and a

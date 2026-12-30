@@ -1,15 +1,9 @@
-import type { HTMLAttributes, ReactNode, Ref } from 'react';
+import type { ComponentProps } from 'react';
 import { cn } from '@/lib/cn';
 
-export interface VisuallyHiddenProps extends HTMLAttributes<HTMLSpanElement> {
-  ref?: Ref<HTMLSpanElement>;
-  children: ReactNode;
-}
+export type VisuallyHiddenProps = ComponentProps<'span'>;
 
-export function VisuallyHidden({ children, className, ...props }: VisuallyHiddenProps) {
-  return (
-    <span {...props} className={cn('w-sr-only', className)}>
-      {children}
-    </span>
-  );
+/** Text that assistive technology reads and the screen does not show. */
+export function VisuallyHidden({ className, ...props }: VisuallyHiddenProps) {
+  return <span className={cn('sr-only', className)} {...props} />;
 }

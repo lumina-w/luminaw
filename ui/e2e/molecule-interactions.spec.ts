@@ -101,7 +101,7 @@ test('sidebar icons sit on the text center and collapsed tooltips open to the ri
   expect(Math.abs(icon!.x + icon!.width / 2 - (box!.x + box!.width / 2))).toBeLessThanOrEqual(1);
 
   await collapsed.hover();
-  const bubble = page.locator('.w-tooltip__bubble[data-side="right"]', { hasText: 'Members' });
+  const bubble = page.locator('[data-tooltip-content][data-side="right"]', { hasText: 'Members' });
   await expect(bubble).toBeVisible();
   const bubbleBox = await bubble.boundingBox();
   expect(bubbleBox!.x).toBeGreaterThanOrEqual(box!.x + box!.width);
@@ -113,7 +113,7 @@ test('sidebar icons sit on the text center and collapsed tooltips open to the ri
     Math.abs(plannedIcon!.x + plannedIcon!.width / 2 - (plannedBox!.x + plannedBox!.width / 2)),
   ).toBeLessThanOrEqual(1);
   await planned.hover();
-  const reason = page.locator('.w-tooltip__bubble', { hasText: 'Coming in a later release' });
+  const reason = page.locator('[data-tooltip-content]', { hasText: 'Coming in a later release' });
   const shown = reason.filter({ visible: true });
   await expect(shown).toHaveCount(1);
   await expect(shown).toHaveAttribute('data-side', 'right');

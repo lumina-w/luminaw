@@ -96,12 +96,12 @@ describe('Tooltip', () => {
     expect(button).toHaveAccessibleDescription('Takes two minutes');
     act(() => button.focus());
     expect(
-      await screen.findByText('Takes two minutes', { selector: '.w-tooltip__bubble' }),
+      await screen.findByText('Takes two minutes', { selector: '[data-tooltip-content]' }),
     ).toBeVisible();
     // Open, the trigger is still described once.
     expect(button).toHaveAccessibleDescription('Takes two minutes');
     await userEvent.keyboard('{Escape}');
-    expect(document.querySelector('.w-tooltip__bubble')).toBeNull();
+    expect(document.querySelector('[data-tooltip-content]')).toBeNull();
   });
 
   it('follows a controlled open state', () => {
@@ -111,7 +111,7 @@ describe('Tooltip', () => {
         <button type="button">Save</button>
       </Tooltip>,
     );
-    expect(document.querySelector('.w-tooltip__bubble')).toBeNull();
+    expect(document.querySelector('[data-tooltip-content]')).toBeNull();
     act(() => screen.getByRole('button', { name: 'Save' }).focus());
     expect(onOpenChange).toHaveBeenCalledWith(true);
     rerender(
@@ -119,18 +119,18 @@ describe('Tooltip', () => {
         <button type="button">Save</button>
       </Tooltip>,
     );
-    expect(document.querySelector('.w-tooltip__bubble')).toHaveTextContent('Saved');
+    expect(document.querySelector('[data-tooltip-content]')).toHaveTextContent('Saved');
   });
 
   it('hides a label tooltip from screen readers', () => {
     render(
-      <Tooltip content="Share" defaultOpen kind="label" placement="bottom">
+      <Tooltip content="Share" defaultOpen describeChild={false} side="bottom">
         <IconButton icon="share-network" label="Share" />
       </Tooltip>,
     );
     expect(screen.getByRole('button', { name: 'Share' })).not.toHaveAttribute('aria-describedby');
     expect(screen.queryByRole('tooltip')).toBeNull();
-    expect(document.querySelector('.w-tooltip__bubble')).toHaveAttribute('aria-hidden', 'true');
+    expect(document.querySelector('[data-tooltip-content]')).toHaveAttribute('aria-hidden', 'true');
   });
 });
 

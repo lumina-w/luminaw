@@ -20,6 +20,11 @@ All notable changes to `@lumina-w/w-ui` are documented here, in
 - `IconButton` lives in its own folder; its API is the same.
 - **Breaking.** `Spinner` draws the Lucide loader through `Icon` and its sizes are `sm` and `md`;
   `lg` is gone, so the spinner of `DataState` and of a large `IconButton` is now 20 px.
+- **Breaking.** `Tooltip` follows the shared component standard: `side` (`top`, `right`, `bottom`, `left`)
+  replaces `placement`, `describeChild={false}` replaces `kind="label"`, `content` is plain text,
+  `className` goes on the inline `span` that now wraps the trigger, and `ref` is gone. The bubble
+  scrolls with the page, takes the theme of its trigger and shows over a modal `dialog`.
+- `VisuallyHidden` uses the Tailwind `sr-only` utility.
 
 ### Added
 
@@ -28,5 +33,6 @@ All notable changes to `@lumina-w/w-ui` are documented here, in
 
 ### Removed
 
+- **Breaking.** The `w-tooltip__bubble` class and the `TooltipPlacement` type.
 - **Breaking.** `buttonClassName`, `ButtonTone` and the `w-button` and `w-dialog-trigger` classes.
 - **Breaking.** The `w-spinner` classes.

@@ -141,7 +141,9 @@ export function Button({
   if (!disabledReason && !loadingReason) return button;
   return (
     <Tooltip
-      content={reason}
+      className={fullWidth ? 'w-full' : undefined}
+      content={reason ?? ''}
+      describeChild={false}
       id={reasonId}
       open={open && reason !== undefined}
       onOpenChange={setOpen}

@@ -6,7 +6,7 @@ import { cn } from '@/lib/cn';
 import type { DisabledState } from '@/lib/disabled';
 import { useDisabledHint } from '@/components/atoms/form/form';
 import { Icon } from '@/components/atoms/icon/icon';
-import { DisabledReason } from '@/components/atoms/tooltip/tooltip';
+import { DisabledReason } from '@/lib/disabled-reason';
 
 /** A disabled option shows its reason under its label. */
 export type SelectOption = DisabledState & {

@@ -10,7 +10,7 @@ import {
 import { cn } from '@/lib/cn';
 import type { DisabledState } from '@/lib/disabled';
 import { useDisabledHint } from '@/components/atoms/form/form';
-import { DisabledReason } from '@/components/atoms/tooltip/tooltip';
+import { DisabledReason } from '@/lib/disabled-reason';
 
 export type SliderProps = Omit<
   InputHTMLAttributes<HTMLInputElement>,

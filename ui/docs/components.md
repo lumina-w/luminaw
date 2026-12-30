@@ -367,14 +367,13 @@ with `size="xl"` in profile editors instead of a `FileUpload`.
 ## Tooltip
 
 A short hint on hover and keyboard focus, on the Radix tooltip: it fades in and out, stays
-while the pointer is on it and closes with Escape. `kind="label"` names an icon-only button for
-sighted users (the button already carries the same name, so the bubble is hidden from screen
-readers); `description` (default) adds a hint to a control that has a visible name, through a
-hidden copy of the text that is always in the document, so the control is described whether
-the bubble is open or not. Never put links or actions inside; use a dropdown menu for those.
-The bubble opens in a portal, flips to the other side when there is no room and keeps 8px from
-the viewport edge. `open`, `defaultOpen` and `onOpenChange` control it; the child must take a
-`ref`, as every library control does.
+while the pointer is on it and closes with Escape. It wraps its trigger in an inline `span` and
+describes it through a hidden copy of the text that is always in the document. `side` places the
+bubble; `describeChild={false}` leaves the description out, for an icon-only button whose name
+already says the same or a control that links the tooltip's `id` itself. Never put links or actions
+inside; use a dropdown menu for those. The bubble opens in a portal, inside the modal dialog when the
+trigger is in one, flips to the other side when there is no room and keeps 8px from the viewport
+edge. The full reference is its Docs page in Storybook.
 
 ## Skeleton
 
@@ -505,7 +504,6 @@ Disabled controls require `disabledReason`, which explains why the action is una
 The reason appears in a tooltip and contributes to the accessible description. Disabled buttons,
 icon buttons and filter chips remain keyboard focusable while blocking activation; native form
 controls retain their disabled behavior and their tooltip wrapper can receive keyboard focus.
-For an IconButton wrapped in a label Tooltip, the disabled reason replaces the visible label bubble.
 
 ## Date input
 

@@ -12,7 +12,7 @@ import type { IconName } from '@/icons/icon-data';
 import { cn } from '@/lib/cn';
 import type { DisabledState } from '@/lib/disabled';
 import { Icon } from '@/components/atoms/icon/icon';
-import { DisabledReason } from '@/components/atoms/tooltip/tooltip';
+import { DisabledReason } from '@/lib/disabled-reason';
 
 /** A disabled tab shows its `disabledReason` in a tooltip. */
 export type TabItem = DisabledState & {

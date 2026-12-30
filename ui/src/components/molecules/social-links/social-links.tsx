@@ -22,7 +22,7 @@ export function SocialLinks({ links, label, size = 'md', className }: SocialLink
       <ul>
         {links.map((link) => (
           <li key={link.href}>
-            <Tooltip content={link.label} kind="label">
+            <Tooltip content={link.label} describeChild={false}>
               <IconButton href={link.href} icon={link.icon} label={link.label} size={size} />
             </Tooltip>
           </li>

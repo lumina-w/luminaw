@@ -230,8 +230,6 @@ export const legacyPages: ReadonlySet<string> = new Set([
   'atoms/text',
   'atoms/text-link',
   'atoms/toggles',
-  'atoms/tooltip',
-  'atoms/visually-hidden',
   'molecules/action-bar',
   'molecules/approval-item',
   'molecules/avatar-upload',

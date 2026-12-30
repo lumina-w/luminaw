@@ -579,7 +579,7 @@ describe('Utilities', () => {
       </>,
     );
     expect(screen.getByText('K').tagName).toBe('KBD');
-    expect(screen.getByText('Hidden')).toHaveClass('w-sr-only');
+    expect(screen.getByText('Hidden')).toHaveClass('sr-only');
   });
 });
 

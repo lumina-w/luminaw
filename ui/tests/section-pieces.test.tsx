@@ -91,7 +91,7 @@ describe('section pieces', () => {
     expect(collapsed).toHaveAccessibleDescription('Marketing: Arrives in Phase 5');
     collapsed.focus();
     const bubbles = await screen.findAllByText('Marketing: Arrives in Phase 5', {
-      selector: '.w-tooltip__bubble',
+      selector: '[data-tooltip-content]',
     });
     expect(bubbles).toHaveLength(1);
   });
@@ -113,7 +113,7 @@ describe('section pieces', () => {
     expect(link.querySelector('.w-nav-link__label svg')).not.toBeNull();
     await user.click(screen.getByRole('button', { name: 'Collapse sidebar' }));
     screen.getByRole('link', { name: 'Products' }).focus();
-    const bubble = await screen.findByText('Products', { selector: '.w-tooltip__bubble' });
+    const bubble = await screen.findByText('Products', { selector: '[data-tooltip-content]' });
     expect(bubble).toHaveAttribute('data-side', 'right');
   });
 

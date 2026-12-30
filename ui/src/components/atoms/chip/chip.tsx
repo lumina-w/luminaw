@@ -10,7 +10,7 @@ import {
 } from 'react';
 import { cn } from '@/lib/cn';
 import { describedBy, type DisabledState } from '@/lib/disabled';
-import { DisabledReason } from '@/components/atoms/tooltip/tooltip';
+import { DisabledReason } from '@/lib/disabled-reason';
 
 export interface ChipProps extends Omit<HTMLAttributes<HTMLSpanElement>, 'ref'> {
   ref?: Ref<HTMLSpanElement>;

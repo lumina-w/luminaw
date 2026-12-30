@@ -149,7 +149,7 @@ export function SyncStatus() {
 
   return (
     <>
-      <Tooltip content={label} kind="label" placement="bottom">
+      <Tooltip content={label} describeChild={false} side="bottom">
         <IconButton
           icon={icon}
           label={label}

@@ -13,7 +13,7 @@ import { describedBy, type DisabledState } from '@/lib/disabled';
 import { externalRel } from '@/lib/link';
 import { Icon } from '@/components/atoms/icon/icon';
 import { Spinner } from '@/components/atoms/spinner/spinner';
-import { DisabledReason } from '@/components/atoms/tooltip/tooltip';
+import { DisabledReason } from '@/lib/disabled-reason';
 
 type NativeButton = Omit<
   ButtonHTMLAttributes<HTMLButtonElement>,

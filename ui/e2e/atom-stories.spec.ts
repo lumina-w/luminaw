@@ -28,7 +28,7 @@ test('native disabled fields show their reason on focus', async ({ page }) => {
   // The field is described by the hidden reason; the bubble is the visible copy.
   await expect(field).toHaveAccessibleDescription(/Set by your account/);
   await expect(
-    page.locator('.w-tooltip__bubble', { hasText: 'Set by your account' }).first(),
+    page.locator('[data-tooltip-content]', { hasText: 'Set by your account' }).first(),
   ).toBeVisible();
 });
 

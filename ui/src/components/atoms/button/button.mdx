@@ -28,7 +28,7 @@ A button starts an action in the current view: it saves, sends, confirms or dele
 2. **Icon:** an [Icon](?path=/docs/atoms-icon--docs) at `sm` before the label, decorative, in the label colour; required on `primary`, `secondary` and `danger`, never on `ghost` and `dangerGhost`.
 3. **Spinner:** a [Spinner](?path=/docs/atoms-spinner--docs) at `sm` in the place of the icon while `loading`, on every variant.
 4. **Label:** the visible text, passed as children; it names the button.
-5. **Tooltip:** a [Tooltip](?path=/docs/atoms-tooltip--docs) on a disabled or loading button, with its `disabledReason` or `loadingReason`; it adds no element around the button.
+5. **Tooltip:** a [Tooltip](?path=/docs/atoms-tooltip--docs) on a disabled or loading button, with its `disabledReason` or `loadingReason`; it wraps the button in an inline `span`, as wide as its container with `fullWidth`.
 
 <ThemePreview of={ButtonStories.Playground} layout="light" />
 

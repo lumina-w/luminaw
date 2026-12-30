@@ -235,7 +235,12 @@ export function DropdownMenu({
             );
           return reasonId ? (
             <span className="w-option-tooltip" key={item.label}>
-              <Tooltip content={item.disabledReason} id={reasonId}>
+              <Tooltip
+                className="w-full"
+                content={item.disabledReason ?? ''}
+                describeChild={false}
+                id={reasonId}
+              >
                 {element}
               </Tooltip>
             </span>

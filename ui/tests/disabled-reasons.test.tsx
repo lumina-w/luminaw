@@ -57,13 +57,14 @@ describe('disabled controls with a reason', () => {
     expect(onClick).not.toHaveBeenCalled();
   });
 
-  it('renders no tooltip while enabled', () => {
-    const { container } = render(
+  it('renders no tooltip while enabled', async () => {
+    render(
       <Button disabledReason="Not used" icon={Check}>
         Save
       </Button>,
     );
-    expect(container.querySelector('.w-tooltip')).toBeNull();
+    await userEvent.tab();
+    expect(document.querySelector('[data-tooltip-content]')).toBeNull();
     expect(screen.getByRole('button', { name: 'Save' })).not.toHaveAttribute('aria-describedby');
   });
 
@@ -221,11 +222,11 @@ describe('Tooltip', () => {
 
   it('renders an open bubble in a portal on the side asked', () => {
     const { container } = render(
-      <Tooltip content="Hint" defaultOpen placement="bottom">
+      <Tooltip content="Hint" defaultOpen side="bottom">
         <button type="button">Go</button>
       </Tooltip>,
     );
-    const bubble = document.querySelector('.w-tooltip__bubble');
+    const bubble = document.querySelector('[data-tooltip-content]');
     expect(bubble).toHaveTextContent('Hint');
     expect(bubble).toHaveAttribute('data-side', 'bottom');
     expect(container.contains(bubble)).toBe(false);

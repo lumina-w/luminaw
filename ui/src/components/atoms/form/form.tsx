@@ -15,7 +15,7 @@ import {
 import { cn } from '@/lib/cn';
 import { mergeRefs } from '@/lib/merge-refs';
 import { describedBy, type DisabledState } from '@/lib/disabled';
-import { DisabledReason } from '@/components/atoms/tooltip/tooltip';
+import { DisabledReason } from '@/lib/disabled-reason';
 import { Icon } from '@/components/atoms/icon/icon';
 
 /** Tooltip id for a control disabled with a reason, merged into its `aria-describedby`. */

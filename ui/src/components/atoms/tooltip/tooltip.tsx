@@ -1,150 +1,144 @@
 'use client';
 
-/* eslint-disable jsx-a11y/no-noninteractive-tabindex -- The focusable wrapper of a disabled native control. */
-import * as TooltipPrimitive from '@radix-ui/react-tooltip';
-import { Slot } from '@radix-ui/react-slot';
-import { useId, type ReactElement, type ReactNode, type Ref } from 'react';
+import * as RadixTooltip from '@radix-ui/react-tooltip';
+import { cloneElement, type ReactElement, useId, useLayoutEffect, useRef, useState } from 'react';
+import { VisuallyHidden } from '@/components/atoms/visually-hidden/visually-hidden';
 import { cn } from '@/lib/cn';
+import { createFloatingLayer } from '@/lib/floating-layer';
 import { timing } from '@/tokens/timing';
 
-/** `right` suits a narrow rail (a collapsed sidebar), where a centered bubble would be cut off. */
-export type TooltipPlacement = 'top' | 'bottom' | 'right';
+/** The theme of the closest `data-theme` scope around a node. */
+const scopeTheme = (node: Element | null) =>
+  node?.closest('[data-theme]')?.getAttribute('data-theme') ?? undefined;
+
+/**
+ * One layer for every bubble of a document, or of the modal dialog the trigger sits in: a bubble
+ * left in the body would stay under the dialog, which the browser paints in its top layer.
+ */
+function tooltipLayer(trigger: Element): HTMLElement {
+  const host = trigger.closest<HTMLElement>('dialog') ?? trigger.ownerDocument.body;
+  const existing = host.querySelector<HTMLElement>(':scope > [data-tooltip-layer]');
+  if (existing) return existing;
+  const layer = createFloatingLayer(host, 'var(--w-z-index-overlay)');
+  layer.setAttribute('data-tooltip-layer', '');
+  return layer;
+}
+
+export type TooltipSide = 'top' | 'right' | 'bottom' | 'left';
 
 export interface TooltipProps {
-  /** Short text, one line. Never put links or actions inside. */
-  content: ReactNode;
-  /** One focusable element that takes a ref: an IconButton, a button, a link. */
-  children: ReactElement<{ 'aria-describedby'?: string }>;
   /**
-   * `description` (default) links the text with `aria-describedby`. `label` is for an
-   * icon-only control whose name already says the same: the text is then left out of the
-   * accessibility tree so the name is not read twice.
+   * Flips the bubble to the other side when the viewport has no room. Turn it off to keep the side
+   * fixed, as in a documentation example that shows one side.
    */
-  kind?: 'description' | 'label';
-  placement?: TooltipPlacement;
+  avoidCollisions?: boolean;
   /**
-   * Description id. Pass it when the described control is nested inside `children` (a
-   * checkbox inside its label): that control then sets `aria-describedby` itself.
+   * The trigger: one focusable element, such as a disabled Button or an info icon. It is wrapped
+   * in an inline `span` that receives the hover and focus events.
+   */
+  children: ReactElement<{ 'aria-describedby'?: string }>;
+  /** Classes for the wrapper, such as `w-full` around a full-width trigger. */
+  className?: string;
+  /**
+   * The text, passed by the product in its language. Keep it to one short sentence. It is shown in
+   * the bubble and kept in the page in a VisuallyHidden span as the trigger's description.
+   */
+  content: string;
+  /**
+   * Opens the tooltip on the first render while it stays uncontrolled; hover, focus and Escape
+   * still change it.
+   */
+  defaultOpen?: boolean;
+  /**
+   * Links the description to `children` with `aria-describedby`. Turn it off when the
+   * focusable element sits deeper inside `children` and links `id` itself.
+   */
+  describeChild?: boolean;
+  /**
+   * The id of the hidden description, for a focusable element that links it itself; a generated id
+   * otherwise.
    */
   id?: string;
-  open?: boolean;
-  defaultOpen?: boolean;
+  /** Called when the tooltip opens or closes, for a controlled `open`. */
   onOpenChange?: (open: boolean) => void;
-  /** Merged onto the bubble. */
-  className?: string;
-  /** The bubble, while it is shown. */
-  ref?: Ref<HTMLDivElement>;
+  /** Keeps the tooltip open or closed, whatever the pointer and the focus do. */
+  open?: boolean;
+  /**
+   * Where the bubble sits, 4 px from the trigger and centred on it; it flips to the opposite side
+   * when there is no room.
+   */
+  side?: TooltipSide;
 }
 
-/** Gap between the trigger and the bubble, in pixels: the `offset-xs` token. */
-const GAP = 8;
-/** Space kept between the bubble and the viewport edge, in pixels. */
-const EDGE = 8;
-
 /**
- * Bubble shown on hover and keyboard focus, on the Radix tooltip primitive: it stays while the
- * pointer is over it, closes with Escape (WCAG 1.4.13) and is placed in a portal, so no
- * scrolling container clips it and it flips to stay in the viewport.
- *
- * The description lives in a hidden element that is always in the document, so the trigger is
- * described whether the bubble is open or not, and a screen reader hears it once.
+ * A short text that describes its trigger, built on the Radix tooltip primitive. It opens on
+ * hover and on focus, stays open while the pointer is over it, and closes with Escape (WCAG
+ * 1.4.13). The bubble renders in a portal, in a layer at the end of the body that scrolls with the
+ * page, so no overflow, table cell, card or preview frame clips it and it never trails its trigger,
+ * and it takes the theme of the trigger's closest `data-theme` scope. The description is always in
+ * the page, so a screen reader hears it on focus without waiting for the bubble.
  */
 export function Tooltip({
-  content,
+  avoidCollisions = true,
   children,
-  kind = 'description',
-  placement = 'top',
-  id,
-  open,
-  defaultOpen,
-  onOpenChange,
   className,
-  ref,
+  content,
+  defaultOpen = false,
+  describeChild = true,
+  id,
+  onOpenChange,
+  open,
+  side = 'top',
 }: TooltipProps) {
-  const autoId = useId();
-  const descriptionId = id ?? autoId;
-  const describes = kind === 'description';
+  const generatedId = useId();
+  const descriptionId = id ?? generatedId;
+  const describedBy = [children.props['aria-describedby'], descriptionId].filter(Boolean).join(' ');
+  const trigger = useRef<HTMLSpanElement>(null);
+  // The portal leaves the trigger's theme scope, so the bubble carries that scope's theme itself.
+  // It is read again on every opening, so a theme switched after mount reaches the bubble.
+  const [theme, setTheme] = useState<string>();
+  const [layer, setLayer] = useState<HTMLElement>();
+  useLayoutEffect(() => {
+    setTheme(scopeTheme(trigger.current));
+    if (trigger.current) setLayer(tooltipLayer(trigger.current));
+  }, []);
+  useLayoutEffect(() => {
+    if (open) setTheme(scopeTheme(trigger.current));
+  }, [open]);
+  const changeOpen = (next: boolean) => {
+    if (next) setTheme(scopeTheme(trigger.current));
+    onOpenChange?.(next);
+  };
 
   return (
-    <TooltipPrimitive.Provider delayDuration={timing.tooltipDelay}>
-      <TooltipPrimitive.Root defaultOpen={defaultOpen} onOpenChange={onOpenChange} open={open}>
-        <TooltipPrimitive.Trigger asChild>
-          <TriggerChild description={describes && id === undefined ? descriptionId : undefined}>
-            {children}
-          </TriggerChild>
-        </TooltipPrimitive.Trigger>
-        {describes && (
-          <span hidden id={descriptionId}>
-            {content}
+    <RadixTooltip.Provider delayDuration={timing.tooltipDelay}>
+      <RadixTooltip.Root defaultOpen={defaultOpen} open={open} onOpenChange={changeOpen}>
+        <RadixTooltip.Trigger asChild>
+          <span
+            ref={trigger}
+            data-tooltip-trigger=""
+            className={cn('relative inline-flex', className)}
+          >
+            {describeChild ? cloneElement(children, { 'aria-describedby': describedBy }) : children}
+            <VisuallyHidden id={descriptionId}>{content}</VisuallyHidden>
           </span>
-        )}
-        <TooltipPrimitive.Portal>
-          <TooltipPrimitive.Content
-            aria-hidden
-            className={cn('w-tooltip__bubble', className)}
-            collisionPadding={EDGE}
+        </RadixTooltip.Trigger>
+        <RadixTooltip.Portal container={layer}>
+          <RadixTooltip.Content
             data-tooltip-content=""
-            ref={ref}
-            side={placement}
-            sideOffset={GAP}
+            data-theme={theme}
+            side={side}
+            sideOffset={4}
+            avoidCollisions={avoidCollisions}
+            collisionPadding={8}
+            // The description above is the accessible one; this copy only shows it.
+            aria-hidden
+            className="w-tooltip-motion z-(--w-z-index-overlay) w-max max-w-60 rounded-control bg-inverse px-2 py-1 font-body text-caption-sm text-fg-inverse shadow-overlay forced-colors:border forced-colors:border-[CanvasText]"
           >
             {content}
-          </TooltipPrimitive.Content>
-        </TooltipPrimitive.Portal>
-      </TooltipPrimitive.Root>
-    </TooltipPrimitive.Provider>
-  );
-}
-
-interface TriggerChildProps {
-  /** The always-present description, added to the child's own `aria-describedby`. */
-  description: string | undefined;
-  children: ReactElement;
-  'aria-describedby'?: string;
-}
-
-/**
- * Passes the trigger props Radix gives (handlers, ref, state) on to the child, except the
- * description Radix adds while open: the hidden description already says it, and a screen
- * reader would read it twice.
- */
-function TriggerChild({ description, children, ...props }: TriggerChildProps) {
-  delete props['aria-describedby'];
-  return (
-    <Slot {...props} aria-describedby={description} data-tooltip-trigger="">
-      {children}
-    </Slot>
-  );
-}
-
-export interface DisabledReasonProps {
-  /** Description id, set only while the control is disabled with a reason. */
-  id: string | undefined;
-  reason: string | undefined;
-  /** Full-width wrapper for fields (inputs, selects, sliders). */
-  block?: boolean;
-  /** Keep the reason reachable when a native disabled control cannot receive focus. */
-  persistent?: boolean;
-  children: TooltipProps['children'];
-}
-
-/** Wraps a disabled control in a tooltip that says why it is disabled. */
-export function DisabledReason({ id, reason, block, persistent, children }: DisabledReasonProps) {
-  if (!id || !reason) return children;
-  return (
-    <Tooltip content={reason} id={id}>
-      {persistent ? (
-        // A disabled native control cannot receive focus; its wrapper takes it and the reason.
-        <span
-          aria-describedby={id}
-          className={cn('w-disabled-trigger', block && 'w-disabled-trigger--block')}
-          tabIndex={0}
-        >
-          {children}
-        </span>
-      ) : (
-        children
-      )}
-    </Tooltip>
+          </RadixTooltip.Content>
+        </RadixTooltip.Portal>
+      </RadixTooltip.Root>
+    </RadixTooltip.Provider>
   );
 }

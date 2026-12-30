@@ -74,7 +74,8 @@ export type {
 export { Kbd } from '@/components/atoms/kbd/kbd';
 export { ProgressBar } from '@/components/atoms/progress-bar/progress-bar';
 export type { ProgressBarProps } from '@/components/atoms/progress-bar/progress-bar';
-export { VisuallyHidden } from '@/components/atoms/visually-hidden/visually-hidden';
+export { VisuallyHidden } from '@/components/atoms/visually-hidden';
+export type { VisuallyHiddenProps } from '@/components/atoms/visually-hidden';
 export { ChoiceChip } from '@/components/atoms/choice-chip/choice-chip';
 export type { ChoiceChipProps } from '@/components/atoms/choice-chip/choice-chip';
 export { Code } from '@/components/atoms/code/code';
@@ -106,5 +107,5 @@ export { Slider } from '@/components/atoms/slider/slider';
 export type { SliderProps } from '@/components/atoms/slider/slider';
 export { Switch } from '@/components/atoms/switch/switch';
 export type { SwitchProps } from '@/components/atoms/switch/switch';
-export { Tooltip } from '@/components/atoms/tooltip/tooltip';
-export type { TooltipPlacement, TooltipProps } from '@/components/atoms/tooltip/tooltip';
+export { Tooltip } from '@/components/atoms/tooltip';
+export type { TooltipProps, TooltipSide } from '@/components/atoms/tooltip';
