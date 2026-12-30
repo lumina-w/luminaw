@@ -21,7 +21,6 @@ import {
   Textarea,
   VisuallyHidden,
   Button,
-  Divider,
   Eyebrow,
   FloatingButton,
   Icon,
@@ -64,19 +63,6 @@ describe('Eyebrow and Index', () => {
     expect(screen.getByText('03')).toHaveClass('w-index--muted');
     render(<Index value={12} />);
     expect(screen.getByText('12')).toHaveClass('w-index--accent');
-  });
-});
-
-describe('Divider', () => {
-  it('renders a rule', () => {
-    render(<Divider variant="strong" />);
-    expect(screen.getByRole('separator')).toHaveClass('w-divider--strong');
-  });
-
-  it('keeps the text of a labelled divider accessible', () => {
-    render(<Divider>Or</Divider>);
-    expect(screen.getByText('Or')).toBeVisible();
-    expect(screen.queryByRole('separator')).not.toBeInTheDocument();
   });
 });
 

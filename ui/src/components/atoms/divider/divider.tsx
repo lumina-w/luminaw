@@ -1,34 +1,44 @@
-import type { HTMLAttributes, ReactNode, Ref } from 'react';
+import type { ComponentProps } from 'react';
 import { cn } from '@/lib/cn';
 
-/** `default` separates rows; `strong` opens a section (an ink rule). */
+export type DividerOrientation = 'horizontal' | 'vertical';
 export type DividerVariant = 'default' | 'strong';
 
-export interface DividerProps extends HTMLAttributes<HTMLElement> {
-  /** The `hr`, or the `div` when it carries text. */
-  ref?: Ref<HTMLElement>;
+export interface DividerProps extends Omit<ComponentProps<'hr'>, 'children'> {
+  /** `horizontal` separates stacked blocks; `vertical` separates items of a row. */
+  orientation?: DividerOrientation;
+  /** `default` separates rows; `strong` opens a section with an ink rule. */
   variant?: DividerVariant;
-  /** Centered text between two rules (an "or" in a sign-in form). */
-  children?: ReactNode;
 }
 
-export function Divider({ variant = 'default', children, className, ref, ...props }: DividerProps) {
-  if (children === undefined) {
-    return (
-      <hr
-        className={cn('w-divider', `w-divider--${variant}`, className)}
-        ref={ref as Ref<HTMLHRElement>}
-        {...props}
-      />
-    );
-  }
+const orientationClasses: Record<DividerOrientation, string> = {
+  horizontal: 'h-0 w-full border-t',
+  vertical: 'h-auto w-0 self-stretch border-s',
+};
+
+const variantClasses: Record<DividerVariant, string> = {
+  default: 'border-border',
+  strong: 'border-border-emphasis',
+};
+
+/** A decorative rule: headings and landmarks give the structure, so it is not announced. */
+export function Divider({
+  className,
+  orientation = 'horizontal',
+  variant = 'default',
+  ...props
+}: DividerProps) {
   return (
-    <div
-      className={cn('w-divider', 'w-divider--label', `w-divider--${variant}`, className)}
-      ref={ref as Ref<HTMLDivElement>}
+    <hr
       {...props}
-    >
-      <span className="w-divider__label">{children}</span>
-    </div>
+      aria-hidden="true"
+      data-orientation={orientation}
+      className={cn(
+        'm-0 border-0',
+        orientationClasses[orientation],
+        variantClasses[variant],
+        className,
+      )}
+    />
   );
 }

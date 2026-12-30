@@ -62,7 +62,11 @@ export function SocialSignIn({ providers, labels, onProvider, busy }: SocialSign
           </Button>
         ))}
       </div>
-      <Divider>{labels.divider}</Divider>
+      <div className="flex items-center gap-3 font-display text-label-sm text-fg-muted uppercase">
+        <Divider className="w-auto flex-1" />
+        {labels.divider}
+        <Divider className="w-auto flex-1" />
+      </div>
     </div>
   );
 }

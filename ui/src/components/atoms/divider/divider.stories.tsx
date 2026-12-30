@@ -1,44 +1,39 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Modes } from '@/components/story-kit';
-import * as A from '@/components/atoms/index';
+import { Divider } from '@/components/atoms/divider';
 
+// Only Docs and Playground are listed; the other stories are tested and shown by the Docs page.
 const meta = {
   title: 'Atoms/Divider',
-  tags: ['experimental'],
-  component: A.Divider,
-} satisfies Meta;
+  component: Divider,
+  tags: ['beta'],
+  decorators: [
+    (Story) => (
+      <div className="w-60">
+        <Story />
+      </div>
+    ),
+  ],
+} satisfies Meta<typeof Divider>;
+
 export default meta;
-type Story = StoryObj;
-export const Default: Story = {
-  render: () => (
-    <Modes>
-      <div className="flex flex-wrap items-center gap-4">
-        <div className="w-full">
-          <A.Divider />
-        </div>
-      </div>
-    </Modes>
-  ),
-};
+type Story = StoryObj<typeof meta>;
+
+export const Playground: Story = {};
+
 export const Strong: Story = {
-  render: () => (
-    <Modes>
-      <div className="flex flex-wrap items-center gap-4">
-        <div className="w-full">
-          <A.Divider variant="strong" />
-        </div>
-      </div>
-    </Modes>
-  ),
+  tags: ['!dev'],
+  args: { variant: 'strong' },
 };
-export const Labelled: Story = {
-  render: () => (
-    <Modes>
-      <div className="flex flex-wrap items-center gap-4">
-        <div className="w-full">
-          <A.Divider>Or</A.Divider>
-        </div>
+export const Vertical: Story = {
+  tags: ['!dev'],
+  args: { orientation: 'vertical' },
+  decorators: [
+    (Story) => (
+      <div className="flex h-8 items-center gap-4 font-body text-body-sm text-fg">
+        <span>Draft</span>
+        <Story />
+        <span>4 min</span>
       </div>
-    </Modes>
-  ),
+    ),
+  ],
 };

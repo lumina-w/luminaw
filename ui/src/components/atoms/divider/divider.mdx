@@ -1,0 +1,263 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Divider } from '@/components/atoms/divider';
+import * as DividerStories from './divider.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
+import { ComponentTokens, PracticeExample, PropsTable, ThemePreview } from '@/foundations/blocks';
+
+<Meta of={DividerStories} />
+
+# Divider
+
+## Overview
+
+**Status:** `beta`
+
+A divider is a thin rule that separates blocks of content or items of a row.
+
+Divider renders no other component.
+
+## When to use
+
+- **Two groups that space alone does not separate:** the parts of a profile, the rows of a card.
+- **Groups with a title:** Use a [Heading](?path=/docs/atoms-heading--docs) and space instead.
+- **The edge of a card or a table:** the card and the table have their own border.
+
+## Anatomy
+
+1. **Rule:** a native `hr` of 1 px, hidden from assistive technology: headings and landmarks give the structure.
+
+<ThemePreview of={DividerStories.Playground} layout="light" />
+
+## Variants
+
+`variant` picks the colour and `orientation` the direction.
+
+### Default
+
+A soft rule.
+
+**When to use:** separating rows or groups of the same section.
+
+**When not to use:** the start of a section; use `strong`.
+
+<ThemePreview of={DividerStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Rule', token: '--w-color-border-default', utility: 'border-border' }]}
+/>
+
+### Strong
+
+An ink rule.
+
+**When to use:** opening a section of an editorial page.
+
+**When not to use:** every row of a list; use the default.
+
+<ThemePreview of={DividerStories.Strong} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Rule', token: '--w-color-border-emphasis', utility: 'border-border-emphasis' }]}
+/>
+
+### Vertical
+
+With `orientation="vertical"`, a rule between items of a row, as high as the row.
+
+**When to use:** facts or actions side by side.
+
+**When not to use:** a list that wraps on a phone.
+
+<ThemePreview of={DividerStories.Vertical} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Rule layout', utility: 'self-stretch', value: 'height of the row' }]}
+/>
+
+## Sizes
+
+### Default
+
+One thickness.
+
+**When to use:** every divider.
+
+**When not to use:** a thicker rule; use space or a heading.
+
+<ThemePreview of={DividerStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Thickness', token: '--w-border-width-thin', utility: 'border-t' }]}
+/>
+
+## States
+
+Divider is static: it has no hover, focus or pressed state.
+
+### Default
+
+The only state.
+
+**When to use:** always.
+
+**When not to use:** a handle to resize; use a control.
+
+<ThemePreview of={DividerStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Cursor', utility: 'cursor-auto', value: 'the one of the page' }]}
+/>
+
+## Responsive
+
+### Phone
+
+It fills the width of its container.
+
+**Applies:** container below 768 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={DividerStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Rule width', utility: 'w-full', value: 'width of its container' }]}
+/>
+
+### Tablet
+
+Nothing changes.
+
+**Applies:** container from 768 to 1023 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={DividerStories.Playground} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Rule margin', utility: 'm-0', value: 'none' }]} />
+
+### Desktop
+
+Nothing changes.
+
+**Applies:** container from 1024 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={DividerStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Rule height', utility: 'h-0', value: 'the border alone' }]}
+/>
+
+## Shared tokens
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Border style', utility: 'border-solid', value: 'solid' }]}
+/>
+
+## Props
+
+<PropsTable of={DividerStories} />
+
+Every attribute of the native `hr` passes through, except `children`. `className` places the rule, such as the space around it; it never changes its colour.
+
+## Accessibility
+
+- [1.3.1 Info and Relationships](https://www.w3.org/TR/WCAG22/#info-and-relationships). Structure shown visually is also in the markup. The rule is decoration; the headings and the landmarks give the structure.
+
+Divider has no keyboard interaction.
+
+## Content
+
+- **Text:** a divider has no text.
+- **Number:** one rule between two groups, never one per line of text.
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Separate two groups.
+        <PracticeExample>
+          <span className="grid w-full gap-2">
+            <span>Profile</span>
+            <Divider />
+            <span>Security</span>
+          </span>
+        </PracticeExample>
+      </td>
+      <td>
+        Rule every line.
+        <PracticeExample>
+          <span className="grid w-full gap-2">
+            <span>Name</span>
+            <Divider />
+            <span>Email</span>
+            <Divider />
+          </span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Use space first.
+        <PracticeExample>
+          <code>{'<div className="grid gap-8">…</div>'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Add a rule inside a card edge.
+        <PracticeExample>
+          <code>{'<Card><Divider />…</Card>'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Use strong to open a section.
+        <PracticeExample>
+          <Divider variant="strong" />
+        </PracticeExample>
+      </td>
+      <td>
+        Use strong between rows.
+        <PracticeExample>
+          <span className="grid w-full gap-2">
+            <span>Row</span>
+            <Divider variant="strong" />
+            <span>Row</span>
+          </span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Give a title to a group with a heading.
+        <PracticeExample>
+          <code>{'<Heading level={2}>Security</Heading>'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Use the rule as the title.
+        <PracticeExample>
+          <code>{'<Divider>Security</Divider>'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>

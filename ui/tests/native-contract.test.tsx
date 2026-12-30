@@ -147,7 +147,6 @@ const cases: Array<[string, (native: Native) => ReactElement]> = [
   ['Bento', (native) => <Bento {...native}>Cells</Bento>],
   ['Card', (native) => <Card {...native}>Content</Card>],
   ['Divider', (native) => <Divider {...native} />],
-  ['Divider with text', (native) => <Divider {...native}>or</Divider>],
   ['Eyebrow', (native) => <Eyebrow {...native}>Services</Eyebrow>],
   [
     'Heading',

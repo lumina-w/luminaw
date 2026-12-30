@@ -9,7 +9,7 @@ const stories = [
   'atoms-chip--playground',
   'atoms-choicechip--playground',
   'atoms-code--playground',
-  'atoms-divider--default',
+  'atoms-divider--playground',
   'atoms-errortext--default',
   'atoms-eyebrow--default',
   'atoms-filterchip--playground',

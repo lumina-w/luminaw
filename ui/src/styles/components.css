@@ -94,38 +94,6 @@
     color: var(--w-color-text-secondary);
   }
 
-  .w-divider {
-    margin: 0;
-    border: 0;
-    border-top: var(--w-border-width-thin) solid var(--w-color-border-default);
-  }
-  .w-divider--strong {
-    border-top-color: var(--w-color-border-emphasis);
-  }
-  .w-divider--label {
-    display: flex;
-    align-items: center;
-    gap: var(--w-gap-md);
-    border-top: 0;
-    color: var(--w-color-text-secondary);
-    font-family: var(--w-font-label-sm-family);
-    font-weight: var(--w-font-label-sm-weight);
-    font-size: var(--w-font-label-sm-size);
-    line-height: var(--w-font-label-sm-line-height);
-    letter-spacing: var(--w-font-label-sm-letter-spacing);
-    text-transform: uppercase;
-  }
-  .w-divider--label::before,
-  .w-divider--label::after {
-    content: '';
-    flex: 1;
-    border-top: var(--w-border-width-thin) solid var(--w-color-border-default);
-  }
-  .w-divider--label.w-divider--strong::before,
-  .w-divider--label.w-divider--strong::after {
-    border-top-color: var(--w-color-border-emphasis);
-  }
-
   .w-floating-button {
     display: inline-flex;
     align-items: center;

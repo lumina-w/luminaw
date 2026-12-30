@@ -29,6 +29,8 @@ All notable changes to `@lumina-w/w-ui` are documented here, in
 - `ChoiceChip` leads with a check mark while it is chosen. A disabled one sets `aria-disabled`
   instead of the native attribute, so it keeps its focus and its place in the form data.
 - `Code` breaks a value longer than the line instead of widening the page.
+- **Breaking.** `Divider` has no `children` and is not announced; two of them around a text make a
+  labelled one. It also takes `orientation="vertical"`.
 - **Breaking.** `SocialLinks` has no `size`.
 - **Breaking.** `Spinner` draws the Lucide loader through `Icon` and its sizes are `sm` and `md`;
   `lg` is gone, so the spinner of `DataState` is now 20 px.
@@ -51,6 +53,7 @@ All notable changes to `@lumina-w/w-ui` are documented here, in
 ### Removed
 
 - **Breaking.** The `w-icon-button` classes and the `IconButtonSize` type.
+- **Breaking.** The `w-divider` classes.
 - **Breaking.** The `w-kbd` class.
 - **Breaking.** The `w-code` class.
 - **Breaking.** The `w-choice-chip` classes.
