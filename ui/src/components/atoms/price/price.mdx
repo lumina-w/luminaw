@@ -1,0 +1,263 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Price } from '@/components/atoms/price';
+import * as PriceStories from './price.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
+import { ComponentTokens, PracticeExample, PropsTable, ThemePreview } from '@/foundations/blocks';
+
+<Meta of={PriceStories} />
+
+# Price
+
+## Overview
+
+**Status:** `beta`
+
+A price shows an amount of money with the code of its currency, so pesos and dollars are never confused.
+
+Price renders no other component.
+
+## When to use
+
+- **An amount to pay:** the price of a plan, the total of an invoice.
+- **An amount to type:** Use [Money](?path=/docs/molecules-money--docs) instead.
+- **A figure that is not money:** Use [Stat](?path=/docs/molecules-stat--docs) instead.
+
+## Anatomy
+
+1. **Amount:** the number with the symbol and the separators of its market.
+2. **Code:** COP or USD, always visible.
+3. **Period:** an optional `period`, such as / month.
+
+<ThemePreview of={PriceStories.Playground} layout="light" />
+
+## Variants
+
+`currency` picks the symbol, the separators and the decimals.
+
+### Pesos
+
+`COP`: a point for thousands and no decimals.
+
+**When to use:** prices for Colombia.
+
+**When not to use:** an amount in dollars.
+
+<ThemePreview of={PriceStories.Playground} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Decimals', value: 'none' }]} />
+
+### Dollars
+
+`USD`: a comma for thousands and up to two decimals.
+
+**When to use:** prices for other markets.
+
+**When not to use:** an amount in pesos.
+
+<ThemePreview of={PriceStories.Dollars} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Decimals', value: 'up to 2' }]} />
+
+### With period
+
+With `period`, how often it is paid.
+
+**When to use:** a subscription.
+
+**When not to use:** a single payment.
+
+<ThemePreview of={PriceStories.Period} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Code and period', token: '--w-color-text-secondary', utility: 'text-fg-muted' },
+    {
+      part: 'Code and period weight',
+      token: '--w-weight-emphasis',
+      utility: 'font-(weight:--w-weight-emphasis)',
+    },
+  ]}
+/>
+
+## Sizes
+
+### Default
+
+The amount takes the size of the text around it; the code is 0.7 of it.
+
+**When to use:** every price.
+
+**When not to use:** a fixed size; change the text around it.
+
+<ThemePreview of={PriceStories.InHeading} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Code and period size', utility: 'text-[length:0.7em]', value: '0.7 em' }]}
+/>
+
+## States
+
+Price is static: it has no hover, focus or pressed state.
+
+### Default
+
+The only state.
+
+**When to use:** always.
+
+**When not to use:** an amount to edit; use an input.
+
+<ThemePreview of={PriceStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Cursor', utility: 'cursor-auto', value: 'the one of the text' }]}
+/>
+
+## Responsive
+
+### Phone
+
+The amount never breaks in two lines.
+
+**Applies:** container below 768 px.
+
+**Behaviour:** `fixed`.
+
+<ThemePreview of={PriceStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Price wrap', utility: 'whitespace-nowrap', value: 'one line' }]}
+/>
+
+### Tablet
+
+Nothing changes.
+
+**Applies:** container from 768 to 1023 px.
+
+**Behaviour:** `fixed`.
+
+<ThemePreview of={PriceStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Figure width', utility: 'tabular-nums', value: 'equal' }]}
+/>
+
+### Desktop
+
+Nothing changes.
+
+**Applies:** container from 1024 px.
+
+**Behaviour:** `fixed`.
+
+<ThemePreview of={PriceStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Figure width', utility: 'tabular-nums', value: 'equal' }]}
+/>
+
+## Shared tokens
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Figure width', utility: 'tabular-nums', value: 'equal' }]}
+/>
+
+## Props
+
+<PropsTable of={PriceStories} />
+
+`formatPrice(amount, currency, locale)` returns the amount as text, for a chart or a title. Every attribute of the native `span` passes through.
+
+## Accessibility
+
+- [1.4.3 Contrast (Minimum)](https://www.w3.org/TR/WCAG22/#contrast-minimum). Text has a contrast ratio of at least 4.5:1. The amount and the code have it on the page and on a card, in both themes.
+- [1.4.4 Resize Text](https://www.w3.org/TR/WCAG22/#resize-text). Text can grow to 200% with no loss of content. The sizes are relative, so the price grows with the text.
+
+Price has no keyboard interaction.
+
+## Content
+
+- **Amount:** in the currency, not in cents.
+- **Period:** a slash and the period in the language of the product (/ month).
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Pass the number.
+        <PracticeExample>
+          <Price amount={450000} currency="COP" />
+        </PracticeExample>
+      </td>
+      <td>
+        Pass a text.
+        <PracticeExample>
+          <code>{'<Price amount="$450.000" />'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Show the code.
+        <PracticeExample>
+          <Price amount={49} currency="USD" />
+        </PracticeExample>
+      </td>
+      <td>
+        Write the symbol alone.
+        <PracticeExample>
+          <span>$49</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Say how often it is paid.
+        <PracticeExample>
+          <Price amount={49} currency="USD" period="/ month" />
+        </PracticeExample>
+      </td>
+      <td>
+        Leave the period out.
+        <PracticeExample>
+          <code>{'<Price amount={49} currency="USD" /> (a subscription)'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Use one currency per list.
+        <PracticeExample>
+          <span className="inline-flex gap-4">
+            <Price amount={49} currency="USD" />
+            <Price amount={99} currency="USD" />
+          </span>
+        </PracticeExample>
+      </td>
+      <td>
+        Mix currencies.
+        <PracticeExample>
+          <span className="inline-flex gap-4">
+            <Price amount={49} currency="USD" />
+            <Price amount={99000} currency="COP" />
+          </span>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>

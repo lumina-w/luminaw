@@ -1,0 +1,302 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Skeleton } from '@/components/atoms/skeleton';
+import * as SkeletonStories from './skeleton.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
+import { ComponentTokens, PracticeExample, PropsTable, ThemePreview } from '@/foundations/blocks';
+
+<Meta of={SkeletonStories} />
+
+# Skeleton
+
+## Overview
+
+**Status:** `beta`
+
+A skeleton holds the place of content that is loading with its shape, so the page does not jump.
+
+Skeleton renders no other component.
+
+## When to use
+
+- **Content with a known shape:** the rows of a list, a card, a person.
+- **A short action:** Use the `loading` state of [Button](?path=/docs/atoms-button--docs) instead.
+- **A wait with no known shape:** Use [Spinner](?path=/docs/atoms-spinner--docs) instead.
+
+## Anatomy
+
+1. **Shape:** a line, a block or a circle that fades in and out, hidden from assistive technology.
+
+<ThemePreview of={SkeletonStories.Playground} layout="light" />
+
+## Variants
+
+`shape` picks the form; `line` by default.
+
+### Line
+
+One row of text.
+
+**When to use:** a title or a value.
+
+**When not to use:** a paragraph; pass `lines`.
+
+<ThemePreview of={SkeletonStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Shape fill', token: '--w-color-border-default', utility: 'bg-border' },
+    { part: 'Shape corners', token: '--w-radius-mark', utility: 'rounded-(--w-radius-mark)' },
+  ]}
+/>
+
+### Lines
+
+With `lines`, several rows; the last one is shorter.
+
+**When to use:** a paragraph.
+
+**When not to use:** the rows of a table; use one per cell.
+
+<ThemePreview of={SkeletonStories.Lines} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Last row width', utility: 'last:w-3/5', value: '60%' },
+    { part: 'Gap between rows', utility: 'gap-2', value: '8 px' },
+  ]}
+/>
+
+### Block
+
+A rectangle.
+
+**When to use:** an image, a chart or a card.
+
+**When not to use:** text; use `line`.
+
+<ThemePreview of={SkeletonStories.Block} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Shape corners', token: '--w-radius-control', utility: 'rounded-control' }]}
+/>
+
+### Circle
+
+A circle.
+
+**When to use:** an avatar.
+
+**When not to use:** an icon.
+
+<ThemePreview of={SkeletonStories.Circle} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Shape corners', token: '--w-radius-round', utility: 'rounded-(--w-radius-round)' },
+  ]}
+/>
+
+## Sizes
+
+`width` and `height` take a number of px or a CSS length.
+
+### Default
+
+Each shape has the size of what it replaces: a 12 px line, a block 128 px high, a 40 px circle.
+
+**When to use:** most content.
+
+**When not to use:** content with another size; pass it.
+
+<ThemePreview of={SkeletonStories.Block} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Line height', token: '--w-size-skeleton-line', utility: 'h-(--w-size-skeleton-line)' },
+    { part: 'Block height', utility: 'h-32', value: '128 px' },
+    { part: 'Circle size', token: '--w-size-avatar-md', utility: 'size-(--w-size-avatar-md)' },
+  ]}
+/>
+
+### Custom
+
+With `width` and `height`.
+
+**When to use:** content with a known size.
+
+**When not to use:** a line; its height is the one of the text.
+
+<ThemePreview of={SkeletonStories.CustomSize} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Block size', value: '48 px high, half the width' }]}
+/>
+
+## States
+
+A skeleton has no hover or focus state.
+
+### Loading
+
+It fades in and out until the content arrives.
+
+**When to use:** while the content loads.
+
+**When not to use:** after an error; say what failed.
+
+<ThemePreview of={SkeletonStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Fade duration', token: '--w-duration-pulse' },
+    { part: 'Fade easing', token: '--w-easing-standard' },
+  ]}
+/>
+
+## Responsive
+
+### Phone
+
+A line and a block fill their container.
+
+**Applies:** container below 768 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={SkeletonStories.Lines} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Shape width', utility: 'w-full', value: 'width of its container' }]}
+/>
+
+### Tablet
+
+Nothing changes.
+
+**Applies:** container from 768 to 1023 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={SkeletonStories.Lines} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Shape width', utility: 'w-full', value: 'width of its container' }]}
+/>
+
+### Desktop
+
+Nothing changes.
+
+**Applies:** container from 1024 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={SkeletonStories.Lines} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Shape width', utility: 'w-full', value: 'width of its container' }]}
+/>
+
+## Shared tokens
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Shape fill', token: '--w-color-border-default', utility: 'bg-border' }]}
+/>
+
+## Props
+
+<PropsTable of={SkeletonStories} />
+
+Every attribute of the native `span` passes through. The fade stops when the person asks for less motion.
+
+## Accessibility
+
+- [1.1.1 Non-text Content](https://www.w3.org/TR/WCAG22/#non-text-content). Non-text content has a text alternative. The shape is `aria-hidden`; the region that loads sets `aria-busy` and says what it waits for.
+
+Skeleton has no keyboard interaction.
+
+## Content
+
+- **Text:** a skeleton has no text; the region around it says what is loading.
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Copy the shape of the content.
+        <PracticeExample>
+          <span className="flex w-full items-center gap-2">
+            <Skeleton shape="circle" />
+            <Skeleton className="flex-1" lines={2} />
+          </span>
+        </PracticeExample>
+      </td>
+      <td>
+        Use one block for all.
+        <PracticeExample>
+          <Skeleton shape="block" height={48} />
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Say what is loading in the region.
+        <PracticeExample>
+          <code>{'<section aria-busy="true" aria-label="Clients">…</section>'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Leave the region silent.
+        <PracticeExample>
+          <code>{'<div><Skeleton /></div>'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Show as many rows as fit.
+        <PracticeExample>
+          <Skeleton lines={3} />
+        </PracticeExample>
+      </td>
+      <td>
+        Show one row for a page.
+        <PracticeExample>
+          <Skeleton />
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Remove it when the content arrives.
+        <PracticeExample>
+          <code>{'{data ? <List>…</List> : <Skeleton />}'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Keep it after an error.
+        <PracticeExample>
+          <code>{'{error && <Skeleton />}'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>

@@ -1,0 +1,305 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { List } from '@/components/atoms/list';
+import * as ListStories from './list.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
+import { ComponentTokens, PracticeExample, PropsTable, ThemePreview } from '@/foundations/blocks';
+
+<Meta of={ListStories} />
+
+# List
+
+## Overview
+
+**Status:** `beta`
+
+A list shows short items with a mark before each one.
+
+List renders no other component.
+
+## When to use
+
+- **Two or more short items with no order:** what a plan includes, the features of a product.
+- **Steps with an order:** Use an `ol` with [IndexNumber](?path=/docs/atoms-indexnumber--docs) instead.
+- **Records with data:** Use [DataTable](?path=/docs/organisms-datatable--docs) instead.
+
+## Anatomy
+
+1. **List:** a native `ul`.
+2. **Item:** each `li` passed as `children`.
+3. **Mark:** a shape before the item, drawn by CSS and not read.
+
+<ThemePreview of={ListStories.Playground} layout="light" />
+
+## Variants
+
+`marker` picks the mark; `dash` by default.
+
+### Dash
+
+A short blue line.
+
+**When to use:** editorial text.
+
+**When not to use:** what a plan includes; use `check`.
+
+<ThemePreview of={ListStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Mark', token: '--w-color-accent', utility: 'before:bg-accent' },
+    { part: 'Mark width', token: '--w-size-marker-md', utility: 'before:w-(--w-size-marker-md)' },
+  ]}
+/>
+
+### Diamond
+
+A small blue diamond.
+
+**When to use:** a list next to facts with diamonds.
+
+**When not to use:** mixed with another mark.
+
+<ThemePreview of={ListStories.Diamond} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Mark', token: '--w-color-accent', utility: 'before:bg-accent' },
+    { part: 'Mark size', token: '--w-size-marker-sm', utility: 'before:size-(--w-size-marker-sm)' },
+  ]}
+/>
+
+### Dot
+
+A blue dot.
+
+**When to use:** the features of a card.
+
+**When not to use:** a state; use [StatusDot](?path=/docs/atoms-statusdot--docs).
+
+<ThemePreview of={ListStories.Dot} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Mark', token: '--w-color-accent', utility: 'before:bg-accent' },
+    { part: 'Mark size', utility: 'before:size-1.5', value: '6 px' },
+  ]}
+/>
+
+### Check
+
+A check mark.
+
+**When to use:** what is included or done.
+
+**When not to use:** tasks to tick; use [Checkbox](?path=/docs/atoms-checkbox--docs).
+
+<ThemePreview of={ListStories.Check} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Mark', token: '--w-color-text-link', utility: 'before:bg-link' },
+    { part: 'Mark size', token: '--w-size-icon-sm', utility: 'before:size-(--w-size-icon-sm)' },
+  ]}
+/>
+
+## Sizes
+
+### Default
+
+One size.
+
+**When to use:** every list.
+
+**When not to use:** long paragraphs; use [Text](?path=/docs/atoms-text--docs).
+
+<ThemePreview of={ListStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Type', token: '--w-font-body-sm-size' },
+    { part: 'Space between items', utility: 'gap-2.5', value: '10 px' },
+    { part: 'Space for the mark', utility: 'ps-6', value: '24 px' },
+  ]}
+/>
+
+## States
+
+List is static: it has no hover, focus or pressed state.
+
+### Default
+
+The only state.
+
+**When to use:** always.
+
+**When not to use:** items to press; put a link in each one.
+
+<ThemePreview of={ListStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Cursor', utility: 'cursor-auto', value: 'the one of the text' }]}
+/>
+
+## Responsive
+
+### Phone
+
+A long item wraps under its own text.
+
+**Applies:** container below 768 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={ListStories.LongText} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Item text', utility: 'ps-6', value: 'wraps under itself' }]}
+/>
+
+### Tablet
+
+Nothing changes.
+
+**Applies:** container from 768 to 1023 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={ListStories.LongText} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'List layout', utility: 'grid', value: 'one column' }]}
+/>
+
+### Desktop
+
+Nothing changes.
+
+**Applies:** container from 1024 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={ListStories.LongText} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'List layout', utility: 'grid', value: 'one column' }]}
+/>
+
+## Shared tokens
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Text', token: '--w-color-text-primary', utility: 'text-fg' },
+    { part: 'Line height', utility: 'leading-[1.55]', value: '1.55' },
+  ]}
+/>
+
+## Props
+
+<PropsTable of={ListStories} />
+
+Every attribute of the native `ul` passes through. `className` places the list.
+
+## Accessibility
+
+- [1.3.1 Info and Relationships](https://www.w3.org/TR/WCAG22/#info-and-relationships). Structure shown visually is also in the markup. It is a native `ul` with `li` items.
+- [1.4.3 Contrast (Minimum)](https://www.w3.org/TR/WCAG22/#contrast-minimum). Text has a contrast ratio of at least 4.5:1. The text has it on the page and on a card, in both themes.
+
+List has no keyboard interaction.
+
+## Content
+
+- **Items:** short, parallel and with the same kind of word at the start.
+- **Period:** no final period unless the items are sentences.
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Write parallel items.
+        <PracticeExample>
+          <List>
+            <li>Create tasks</li>
+            <li>Assign people</li>
+          </List>
+        </PracticeExample>
+      </td>
+      <td>
+        Mix structures.
+        <PracticeExample>
+          <List>
+            <li>Create tasks</li>
+            <li>The assignment of people</li>
+          </List>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Use check for what is included.
+        <PracticeExample>
+          <List marker="check">
+            <li>Support by email</li>
+          </List>
+        </PracticeExample>
+      </td>
+      <td>
+        Use check for what is missing.
+        <PracticeExample>
+          <List marker="check">
+            <li>No support</li>
+          </List>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        List two or more items.
+        <PracticeExample>
+          <List marker="dot">
+            <li>Web</li>
+            <li>Cloud</li>
+          </List>
+        </PracticeExample>
+      </td>
+      <td>
+        List one item.
+        <PracticeExample>
+          <List marker="dot">
+            <li>Web</li>
+          </List>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Pass li elements.
+        <PracticeExample>
+          <code>{'<List><li>Web</li></List>'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Pass text.
+        <PracticeExample>
+          <code>{'<List>- Web</List>'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>

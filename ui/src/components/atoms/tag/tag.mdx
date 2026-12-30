@@ -1,0 +1,363 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Tag } from '@/components/atoms/tag';
+import * as TagStories from './tag.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
+import { ComponentTokens, PracticeExample, PropsTable, ThemePreview } from '@/foundations/blocks';
+
+<Meta of={TagStories} />
+
+# Tag
+
+## Overview
+
+**Status:** `beta`
+
+A tag is a link to the page of a topic, drawn as a small outlined label.
+
+Tag renders no other component.
+
+## When to use
+
+- **The topics of a post or an item:** each one opens the list of its topic.
+- **A label with no page:** Use [Chip](?path=/docs/atoms-chip--docs) or [Badge](?path=/docs/atoms-badge--docs) instead.
+- **A filter of the list on screen:** Use [FilterChip](?path=/docs/atoms-filterchip--docs) instead.
+
+## Anatomy
+
+1. **Tag:** a native `a` with a 1 px border and the `control` radius.
+2. **Text:** the `children`: the topic, drawn in capitals.
+
+<ThemePreview of={TagStories.Playground} layout="light" />
+
+## Variants
+
+`variant` picks the weight; `outline` by default.
+
+### Outline
+
+Blue text and border.
+
+**When to use:** the topics of one post.
+
+**When not to use:** a list with many tags; use `ghost`.
+
+<ThemePreview of={TagStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Text', token: '--w-color-text-link', utility: 'text-link' },
+    { part: 'Border', token: '--w-color-text-link', utility: 'border-link' },
+  ]}
+/>
+
+### Ghost
+
+Grey text and border.
+
+**When to use:** the tags of each card of a list.
+
+**When not to use:** a disabled tag.
+
+<ThemePreview of={TagStories.Ghost} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Text', token: '--w-color-text-secondary', utility: 'text-fg-muted' },
+    { part: 'Border', token: '--w-color-border-strong', utility: 'border-border-strong' },
+  ]}
+/>
+
+## Sizes
+
+### Default
+
+One size; its target is at least 24 px high.
+
+**When to use:** every tag.
+
+**When not to use:** the main action of a page; use [Button](?path=/docs/atoms-button--docs).
+
+<ThemePreview of={TagStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Type', token: '--w-font-label-sm-size' },
+    { part: 'Side padding', utility: 'px-2.5', value: '10 px' },
+    { part: 'Top and bottom padding', utility: 'py-1', value: '4 px' },
+    { part: 'Target height', utility: 'before:h-6', value: '24 px' },
+  ]}
+/>
+
+## States
+
+### Default
+
+The link can be followed.
+
+**When to use:** always.
+
+**When not to use:** the topic on display; use `current`.
+
+<ThemePreview of={TagStories.Playground} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Fill', value: 'none' }]} />
+
+### Current
+
+With `current`, filled with the action colour.
+
+**When to use:** the page of that topic.
+
+**When not to use:** a selected filter; use FilterChip.
+
+<ThemePreview of={TagStories.Current} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Fill and border', token: '--w-color-action-primary', utility: 'bg-action' },
+    { part: 'Text', token: '--w-color-text-on-action', utility: 'text-on-action' },
+  ]}
+/>
+
+### Hover
+
+A pointer is over the tag: it fills.
+
+**When to use:** shown by the browser under a pointer.
+
+**When not to use:** as decoration.
+
+<ThemePreview of={TagStories.Hover} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Fill and border', token: '--w-color-action-primary', utility: 'hover:bg-action' },
+    { part: 'Text', token: '--w-color-text-on-action', utility: 'hover:text-on-action' },
+  ]}
+/>
+
+### Hover, current
+
+A pointer is over the current tag: its fill darkens.
+
+**When to use:** shown by the browser under a pointer.
+
+**When not to use:** as decoration.
+
+<ThemePreview of={TagStories.CurrentHover} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    {
+      part: 'Fill and border',
+      token: '--w-color-action-primary-hover',
+      utility: 'hover:bg-action-hover',
+    },
+  ]}
+/>
+
+### Focus
+
+The tag has keyboard focus and shows the 2 px focus outline.
+
+**When to use:** shown by the browser when it is reached with the keyboard.
+
+**When not to use:** never removed or restyled.
+
+<ThemePreview of={TagStories.Focus} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Focus outline width', token: '--w-focus-ring-width' },
+    { part: 'Focus outline offset', token: '--w-focus-ring-offset' },
+    { part: 'Focus outline colour', token: '--w-color-focus-ring', utility: 'outline-focus' },
+  ]}
+/>
+
+## Responsive
+
+### Phone
+
+The tags of a list wrap to the next line; each one keeps its size.
+
+**Applies:** container below 768 px.
+
+**Behaviour:** `fixed`.
+
+<ThemePreview of={TagStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Text wrap', utility: 'whitespace-nowrap', value: 'one line' }]}
+/>
+
+### Tablet
+
+Nothing changes.
+
+**Applies:** container from 768 to 1023 px.
+
+**Behaviour:** `fixed`.
+
+<ThemePreview of={TagStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Tag layout', utility: 'inline-flex', value: 'width of its text' }]}
+/>
+
+### Desktop
+
+Nothing changes.
+
+**Applies:** container from 1024 px.
+
+**Behaviour:** `fixed`.
+
+<ThemePreview of={TagStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Tag layout', utility: 'inline-flex', value: 'width of its text' }]}
+/>
+
+## Shared tokens
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Corners', token: '--w-radius-control', utility: 'rounded-control' },
+    { part: 'Border width', token: '--w-border-width-thin', utility: 'border' },
+    { part: 'Letters', utility: 'uppercase', value: 'capitals' },
+    { part: 'Transition duration', token: '--w-duration-base' },
+    { part: 'Transition easing', token: '--w-easing-standard' },
+  ]}
+/>
+
+## Props
+
+<PropsTable of={TagStories} />
+
+Every attribute of the native `a` passes through. `className` places the tag; it never changes its colour.
+
+## Accessibility
+
+- [1.4.1 Use of Color](https://www.w3.org/TR/WCAG22/#use-of-color). Color is not the only way to convey information. `aria-current="page"` says which topic is on display.
+- [1.4.3 Contrast (Minimum)](https://www.w3.org/TR/WCAG22/#contrast-minimum). Text has a contrast ratio of at least 4.5:1. The text has it in every state, in both themes.
+- [2.1.1 Keyboard](https://www.w3.org/TR/WCAG22/#keyboard). Every function works from a keyboard. It is a native link, followed with Enter.
+- [2.4.4 Link Purpose (In Context)](https://www.w3.org/TR/WCAG22/#link-purpose-in-context). The purpose of a link is clear from its text or context. Its text is the topic.
+- [2.4.7 Focus Visible](https://www.w3.org/TR/WCAG22/#focus-visible). A focused control shows a visible indicator. A 2 px outline of `focus-ring`, offset 2 px.
+- [2.5.8 Target Size (Minimum)](https://www.w3.org/TR/WCAG22/#target-size-minimum). A target is at least 24 by 24 CSS pixels. The target is at least 24 px high.
+- [4.1.2 Name, Role, Value](https://www.w3.org/TR/WCAG22/#name-role-value). Controls expose their name, role and state. It is a link with its name and current state.
+
+<table>
+  <thead>
+    <tr>
+      <th>Key</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <kbd>Tab</kbd>
+      </td>
+      <td>Moves focus to the tag.</td>
+    </tr>
+    <tr>
+      <td>
+        <kbd>Enter</kbd>
+      </td>
+      <td>Opens the page of the topic.</td>
+    </tr>
+  </tbody>
+</table>
+
+## Content
+
+- **Text:** the topic in one or two words, written in sentence case.
+- **List:** several tags go in a list with a name, such as Topics.
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Link to the topic.
+        <PracticeExample>
+          <Tag href="#security">Security</Tag>
+        </PracticeExample>
+      </td>
+      <td>
+        Use it with no page.
+        <PracticeExample>
+          <code>{'<Tag href="#">Security</Tag>'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Mark the current topic.
+        <PracticeExample>
+          <Tag current href="#security">
+            Security
+          </Tag>
+        </PracticeExample>
+      </td>
+      <td>
+        Mark two topics.
+        <PracticeExample>
+          <span className="inline-flex gap-2">
+            <Tag current href="#a">
+              Web
+            </Tag>
+            <Tag current href="#b">
+              Cloud
+            </Tag>
+          </span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Use one or two words.
+        <PracticeExample>
+          <Tag href="#web">Web</Tag>
+        </PracticeExample>
+      </td>
+      <td>
+        Write a phrase.
+        <PracticeExample>
+          <Tag href="#web">How to build web apps</Tag>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Use FilterChip to filter.
+        <PracticeExample>
+          <code>{'<FilterChip selected>Web</FilterChip>'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Cancel the link to filter.
+        <PracticeExample>
+          <code>{'<Tag href="#" onClick={filter}>Web</Tag>'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>

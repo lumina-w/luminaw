@@ -1,0 +1,274 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { ProgressBar } from '@/components/atoms/progress-bar';
+import * as ProgressBarStories from './progress-bar.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
+import { ComponentTokens, PracticeExample, PropsTable, ThemePreview } from '@/foundations/blocks';
+
+<Meta of={ProgressBarStories} />
+
+# ProgressBar
+
+## Overview
+
+**Status:** `beta`
+
+A progress bar shows how much of a known total is done.
+
+ProgressBar renders no other component.
+
+## When to use
+
+- **A measured advance:** the reading of a post, the steps of a setup, the use of a limit.
+- **A wait with no known end:** Use [Spinner](?path=/docs/atoms-spinner--docs) instead.
+- **Content that is loading:** Use [Skeleton](?path=/docs/atoms-skeleton--docs) instead.
+
+## Anatomy
+
+1. **Track:** the whole width, in the border colour.
+2. **Fill:** the part that is done, in the brand blue.
+
+<ThemePreview of={ProgressBarStories.Playground} layout="light" />
+
+## Variants
+
+The value is a percentage, or a part of `max`.
+
+### Percentage
+
+From 0 to 100.
+
+**When to use:** the reading of a page.
+
+**When not to use:** a count of steps; use `max`.
+
+<ThemePreview of={ProgressBarStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Fill', token: '--w-color-accent', utility: 'bg-accent' },
+    { part: 'Track', token: '--w-color-border-default', utility: 'bg-border' },
+  ]}
+/>
+
+### Steps
+
+With `max` and `valueText`, a count said in words.
+
+**When to use:** the steps of a process.
+
+**When not to use:** a percentage.
+
+<ThemePreview of={ProgressBarStories.Steps} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Fill', token: '--w-color-accent', utility: 'bg-accent' }]}
+/>
+
+## Sizes
+
+### Default
+
+One size, 2 px high.
+
+**When to use:** every progress bar.
+
+**When not to use:** a chart; use [BarChart](?path=/docs/organisms-barchart--docs).
+
+<ThemePreview of={ProgressBarStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Bar height', token: '--w-size-progress', utility: 'h-(--w-size-progress)' }]}
+/>
+
+## States
+
+The bar has no hover or focus state; its value changes.
+
+### Empty
+
+Nothing is done.
+
+**When to use:** before the first step.
+
+**When not to use:** an unknown value; use Spinner.
+
+<ThemePreview of={ProgressBarStories.Empty} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Fill width', value: '0%' }]} />
+
+### In progress
+
+A part is done.
+
+**When to use:** while it advances.
+
+**When not to use:** a finished task.
+
+<ThemePreview of={ProgressBarStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Transition duration', token: '--w-duration-moderate' },
+    { part: 'Transition easing', token: '--w-easing-standard' },
+  ]}
+/>
+
+### Complete
+
+All is done.
+
+**When to use:** at the end, with a text that says it.
+
+**When not to use:** as the only sign that it ended.
+
+<ThemePreview of={ProgressBarStories.Complete} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Fill width', value: '100%' }]} />
+
+## Responsive
+
+### Phone
+
+It fills its container.
+
+**Applies:** container below 768 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={ProgressBarStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Bar width', utility: 'w-full', value: 'width of its container' }]}
+/>
+
+### Tablet
+
+Nothing changes.
+
+**Applies:** container from 768 to 1023 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={ProgressBarStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Bar width', utility: 'w-full', value: 'width of its container' }]}
+/>
+
+### Desktop
+
+Nothing changes.
+
+**Applies:** container from 1024 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={ProgressBarStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Bar width', utility: 'w-full', value: 'width of its container' }]}
+/>
+
+## Shared tokens
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Overflow', utility: 'overflow-hidden', value: 'hidden' }]}
+/>
+
+## Props
+
+<PropsTable of={ProgressBarStories} />
+
+A value outside the range is clamped. Every other attribute goes to the root `div`. The fill does not animate when the person asks for less motion.
+
+## Accessibility
+
+- [1.1.1 Non-text Content](https://www.w3.org/TR/WCAG22/#non-text-content). Non-text content has a text alternative. `label` and the value say what the bar draws.
+- [1.4.11 Non-text Contrast](https://www.w3.org/TR/WCAG22/#non-text-contrast). User interface components have 3:1 against their surroundings. The fill has it on the page and on a card, in both themes; the soft track is decoration.
+- [4.1.2 Name, Role, Value](https://www.w3.org/TR/WCAG22/#name-role-value). Controls expose their name, role and state. It is a `progressbar` with its name, range and value.
+
+ProgressBar has no keyboard interaction.
+
+## Content
+
+- **Name:** what advances (Reading progress), with no number.
+- **Value in words:** `valueText` for a unit other than a percentage (3 of 8 steps).
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Name what advances.
+        <PracticeExample>
+          <code>{'<ProgressBar label="Reading progress" value={40} />'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Name the component.
+        <PracticeExample>
+          <code>{'<ProgressBar label="Bar" value={40} />'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Show the figure next to it when it matters.
+        <PracticeExample>
+          <span className="grid w-full gap-2">
+            <span>3 of 8 steps</span>
+            <ProgressBar label="Setup" max={8} value={3} />
+          </span>
+        </PracticeExample>
+      </td>
+      <td>
+        Let the bar carry an exact figure.
+        <PracticeExample>
+          <ProgressBar label="Setup" value={37.5} />
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Use Spinner for an unknown wait.
+        <PracticeExample>
+          <code>{'<Spinner label="Loading" />'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Invent a value.
+        <PracticeExample>
+          <code>{'<ProgressBar label="Loading" value={90} />'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Pass max for a count.
+        <PracticeExample>
+          <code>{'<ProgressBar max={8} value={3} />'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Pass a fraction.
+        <PracticeExample>
+          <code>{'<ProgressBar value={0.375} />'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>

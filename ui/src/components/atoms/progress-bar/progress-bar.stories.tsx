@@ -1,44 +1,35 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Modes } from '@/components/story-kit';
-import * as A from '@/components/atoms/index';
+import { ProgressBar } from '@/components/atoms/progress-bar';
 
+// Only Docs and Playground are listed; the other stories are tested and shown by the Docs page.
 const meta = {
   title: 'Atoms/ProgressBar',
-  tags: ['experimental'],
-  component: A.ProgressBar,
-} satisfies Meta;
+  component: ProgressBar,
+  tags: ['beta'],
+  args: { label: 'Reading progress', value: 40 },
+  decorators: [
+    (Story) => (
+      <div className="w-60">
+        <Story />
+      </div>
+    ),
+  ],
+} satisfies Meta<typeof ProgressBar>;
+
 export default meta;
-type Story = StoryObj;
-export const Default: Story = {
-  render: () => (
-    <Modes>
-      <div className="flex flex-wrap items-center gap-4">
-        <div className="w-full">
-          <A.ProgressBar label="Reading progress" value={0} />
-        </div>
-      </div>
-    </Modes>
-  ),
-};
-export const Progress: Story = {
-  render: () => (
-    <Modes>
-      <div className="flex flex-wrap items-center gap-4">
-        <div className="w-full">
-          <A.ProgressBar label="Reading progress" value={40} />
-        </div>
-      </div>
-    </Modes>
-  ),
+type Story = StoryObj<typeof meta>;
+
+export const Playground: Story = {};
+
+export const Empty: Story = {
+  tags: ['!dev'],
+  args: { value: 0 },
 };
 export const Complete: Story = {
-  render: () => (
-    <Modes>
-      <div className="flex flex-wrap items-center gap-4">
-        <div className="w-full">
-          <A.ProgressBar label="Loading" value={100} />
-        </div>
-      </div>
-    </Modes>
-  ),
+  tags: ['!dev'],
+  args: { value: 100 },
+};
+export const Steps: Story = {
+  tags: ['!dev'],
+  args: { label: 'Setup', max: 8, value: 3, valueText: '3 of 8 steps' },
 };

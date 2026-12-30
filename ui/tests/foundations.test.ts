@@ -40,7 +40,6 @@ describe('foundation tokens', () => {
     expect(loops.map(({ keyframes }) => keyframes)).toEqual([
       'w-marquee-scroll',
       'w-pulse',
-      'w-pulse',
       'w-spin',
     ]);
     const stopped = loops.filter((animation) => animation.reduced === 'Stopped');

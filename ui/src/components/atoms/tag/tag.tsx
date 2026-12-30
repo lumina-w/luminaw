@@ -1,30 +1,44 @@
-import type { AnchorHTMLAttributes, ReactNode, Ref } from 'react';
+import type { ComponentProps, ReactNode } from 'react';
 import { cn } from '@/lib/cn';
 
-/** `outline` is the default blue tag; `ghost` a quieter one for dense lists. */
 export type TagVariant = 'outline' | 'ghost';
 
-export interface TagProps extends AnchorHTMLAttributes<HTMLAnchorElement> {
-  ref?: Ref<HTMLAnchorElement>;
-  href: string;
+export interface TagProps extends ComponentProps<'a'> {
+  /** The topic, one or two words. */
   children: ReactNode;
-  variant?: TagVariant;
-  /** The tag whose page is on display; filled with the brand blue. */
+  /** The tag whose page is on display; sets `aria-current="page"` and the action fill. */
   current?: boolean;
+  /** The page of the topic. */
+  href: string;
+  /** `outline` is the blue tag; `ghost` a quieter one for dense lists. */
+  variant?: TagVariant;
 }
 
-/** Linked topic tag (blog post tags, tag index). A static label is `Badge`. */
+const variantClasses: Record<TagVariant, string> = {
+  ghost: 'border-border-strong text-fg-muted',
+  outline: 'border-link text-link',
+};
+
 export function Tag({
-  variant = 'outline',
-  current = false,
-  className,
   children,
+  className,
+  current = false,
+  variant = 'outline',
   ...props
 }: TagProps) {
   return (
     <a
       aria-current={current ? 'page' : undefined}
-      className={cn('w-tag', `w-tag--${variant}`, className)}
+      data-tag={variant}
+      className={cn(
+        'inline-flex items-center rounded-control border px-2.5 py-1 font-display text-label-sm whitespace-nowrap uppercase no-underline transition-[background-color,border-color,color] duration-(--w-duration-base) ease-standard',
+        "relative before:absolute before:inset-x-0 before:top-1/2 before:h-6 before:-translate-y-1/2 before:content-['']",
+        variantClasses[variant],
+        'hover:border-action hover:bg-action hover:text-on-action',
+        current &&
+          'border-action bg-action text-on-action hover:border-action-hover hover:bg-action-hover forced-colors:border-[Highlight] forced-colors:bg-[Highlight] forced-colors:text-[HighlightText] forced-colors:forced-color-adjust-none',
+        className,
+      )}
       {...props}
     >
       {children}

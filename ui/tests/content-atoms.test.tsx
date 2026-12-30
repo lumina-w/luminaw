@@ -5,20 +5,15 @@ import {
   CodeBlock,
   Figure,
   LanguageToggle,
-  List,
   Logo,
   brandNames,
-  Marker,
   Meta,
   NavLink,
   Notice,
-  Price,
   Quote,
   Stat,
   Stepper,
-  Tag,
   ThemeToggle,
-  formatPrice,
 } from '@/.';
 
 describe('LanguageToggle', () => {
@@ -94,57 +89,6 @@ describe('NavLink', () => {
   });
 });
 
-describe('Tag', () => {
-  it('links and marks the current tag', () => {
-    render(
-      <>
-        <Tag current href="/tags/ai">
-          AI
-        </Tag>
-        <Tag href="/tags/web" variant="ghost">
-          Web
-        </Tag>
-      </>,
-    );
-    expect(screen.getByRole('link', { name: 'AI' })).toHaveAttribute('aria-current', 'page');
-    expect(screen.getByRole('link', { name: 'Web' })).toHaveClass('w-tag--ghost');
-  });
-});
-
-describe('Price', () => {
-  it('formats COP without decimals and USD with its symbol', () => {
-    expect(formatPrice(1500000, 'COP')).toMatch(/1\.500\.000/);
-    expect(formatPrice(49.5, 'USD')).toBe('$49.5');
-    expect(formatPrice(1200, 'USD', 'es-CO')).toMatch(/1\.200/);
-  });
-
-  it('shows the currency code and period', () => {
-    const { container } = render(<Price amount={49} currency="USD" period="/ month" />);
-    expect(container.textContent).toBe('$49 USD / month');
-    render(<Price amount={10} currency="COP" />);
-    expect(screen.getByText('COP')).toHaveClass('w-price__currency');
-  });
-});
-
-describe('Marker and List', () => {
-  it('hides the marker and applies shape, size and tone', () => {
-    const { container } = render(<Marker shape="dot" size="md" tone="success" />);
-    const marker = container.firstElementChild!;
-    expect(marker).toHaveAttribute('aria-hidden', 'true');
-    expect(marker).toHaveClass('w-marker--dot', 'w-marker--md', 'w-marker--success');
-  });
-
-  it('renders a list with its marker', () => {
-    render(
-      <List marker="check">
-        <li>One</li>
-      </List>,
-    );
-    expect(screen.getByRole('list')).toHaveClass('w-list--check');
-    expect(screen.getByRole('listitem')).toHaveTextContent('One');
-  });
-});
-
 describe('Meta', () => {
   it('separates items with hidden markers', () => {
     const { container } = render(
@@ -156,7 +100,7 @@ describe('Meta', () => {
       />,
     );
     expect(container.textContent).toBe('May 4  6 min');
-    expect(container.querySelectorAll('.w-marker')).toHaveLength(1);
+    expect(container.querySelectorAll('[data-marker]')).toHaveLength(1);
     expect(container.querySelectorAll('svg')).toHaveLength(1);
   });
 });

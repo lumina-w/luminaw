@@ -16,7 +16,6 @@ import {
   Input,
   Kbd,
   Label,
-  ProgressBar,
   Radio,
   Textarea,
   VisuallyHidden,
@@ -312,17 +311,6 @@ describe('AvatarUpload', () => {
 });
 
 describe('Utilities', () => {
-  it('clamps the progress value', () => {
-    render(
-      <>
-        <ProgressBar label="Up" value={140} />
-        <ProgressBar label="Down" value={-5} />
-      </>,
-    );
-    expect(screen.getByRole('progressbar', { name: 'Up' })).toHaveAttribute('aria-valuenow', '100');
-    expect(screen.getByRole('progressbar', { name: 'Down' })).toHaveAttribute('aria-valuenow', '0');
-  });
-
   it('renders kbd and hidden text', () => {
     render(
       <>

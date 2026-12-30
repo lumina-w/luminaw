@@ -555,19 +555,6 @@
     cursor: progress;
   }
 
-  .w-progress {
-    width: 100%;
-    height: var(--w-size-progress);
-    overflow: hidden;
-    background-color: var(--w-color-border-default);
-  }
-  .w-progress__fill {
-    display: block;
-    height: 100%;
-    background-color: var(--w-color-accent);
-    transition: width var(--w-duration-moderate) var(--w-easing-standard);
-  }
-
   .w-skip-link {
     display: inline-flex;
     align-items: center;
@@ -695,141 +682,6 @@
     background-color: var(--w-color-accent-subtle);
     color: var(--w-color-text-link);
     font-weight: var(--w-weight-selected);
-  }
-
-  .w-tag {
-    display: inline-flex;
-    align-items: center;
-    padding: var(--w-inset-3xs) var(--w-inset-sm);
-    border: var(--w-border-width-thin) solid var(--w-color-text-link);
-    border-radius: var(--w-radius-control);
-    color: var(--w-color-text-link);
-    font-family: var(--w-font-label-sm-family);
-    font-weight: var(--w-font-label-sm-weight);
-    font-size: var(--w-font-label-sm-size);
-    line-height: var(--w-font-label-sm-line-height);
-    letter-spacing: var(--w-font-label-sm-letter-spacing);
-    text-transform: uppercase;
-    text-decoration: none;
-    white-space: nowrap;
-    transition-property: background-color, border-color, color;
-    transition-duration: var(--w-duration-base);
-    transition-timing-function: var(--w-easing-standard);
-  }
-  .w-tag--ghost {
-    border-color: var(--w-color-border-strong);
-    color: var(--w-color-text-secondary);
-  }
-  .w-tag:hover,
-  .w-tag[aria-current='page'] {
-    border-color: var(--w-color-action-primary);
-    background-color: var(--w-color-action-primary);
-    color: var(--w-color-text-on-action);
-  }
-  .w-tag[aria-current='page']:hover {
-    border-color: var(--w-color-action-primary-hover);
-    background-color: var(--w-color-action-primary-hover);
-  }
-
-  .w-price {
-    font-variant-numeric: tabular-nums;
-    white-space: nowrap;
-  }
-  .w-price__currency,
-  .w-price__period {
-    color: var(--w-color-text-secondary);
-    font-size: 0.7em;
-    font-weight: var(--w-weight-emphasis);
-  }
-
-  .w-marker {
-    display: inline-block;
-    flex: none;
-    vertical-align: middle;
-    background-color: currentColor;
-  }
-  .w-marker--sm {
-    --_marker-size: var(--w-size-marker-sm);
-  }
-  .w-marker--md {
-    --_marker-size: var(--w-size-marker-md);
-  }
-  .w-marker--diamond,
-  .w-marker--dot {
-    width: var(--_marker-size);
-    height: var(--_marker-size);
-  }
-  .w-marker--diamond {
-    transform: rotate(45deg);
-  }
-  .w-marker--dot {
-    border-radius: var(--w-radius-round);
-  }
-  .w-marker--dash {
-    width: calc(var(--_marker-size) * 1.5);
-    height: var(--w-border-width-thin);
-  }
-  .w-marker--accent {
-    color: var(--w-color-accent);
-  }
-  .w-marker--muted {
-    color: var(--w-color-text-secondary);
-  }
-  .w-marker--success {
-    color: var(--w-color-status-success);
-  }
-  .w-marker--warning {
-    color: var(--w-color-status-warning);
-  }
-  .w-marker--danger {
-    color: var(--w-color-status-danger);
-  }
-
-  .w-list {
-    display: grid;
-    gap: var(--w-gap-sm);
-    margin: 0;
-    padding: 0;
-    color: var(--w-color-text-primary);
-    font-family: var(--w-font-body-sm-family);
-    font-size: var(--w-font-body-sm-size);
-    line-height: 1.55;
-    list-style: none;
-  }
-  .w-list > li {
-    position: relative;
-    padding-left: var(--w-inset-2xl);
-  }
-  .w-list > li::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    background-color: var(--w-color-accent);
-  }
-  .w-list--dash > li::before {
-    top: 0.78em;
-    width: var(--w-size-marker-md);
-    height: var(--w-border-width-thin);
-  }
-  .w-list--diamond > li::before {
-    top: 0.6em;
-    width: var(--w-size-marker-sm);
-    height: var(--w-size-marker-sm);
-    transform: rotate(45deg);
-  }
-  .w-list--dot > li::before {
-    top: 8px;
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-  }
-  .w-list--check > li::before {
-    top: 0.25em;
-    width: var(--w-size-icon-sm);
-    height: var(--w-size-icon-sm);
-    background-color: var(--w-color-text-link);
-    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M229.66 77.66l-128 128a8 8 0 0 1-11.32 0l-56-56a8 8 0 0 1 11.32-11.32L96 188.69 218.34 66.34a8 8 0 0 1 11.32 11.32Z'/%3E%3C/svg%3E")
-      center / contain no-repeat;
   }
 
   .w-meta {
@@ -1231,32 +1083,6 @@
     50% {
       opacity: 0.55;
     }
-  }
-  .w-skeleton-lines {
-    display: grid;
-    gap: var(--w-gap-xs);
-  }
-  .w-skeleton {
-    display: block;
-    background-color: var(--w-color-border-default);
-    animation: w-pulse var(--w-duration-pulse) var(--w-easing-standard) infinite;
-  }
-  .w-skeleton--text {
-    height: var(--w-size-skeleton-line);
-    border-radius: var(--w-radius-mark);
-  }
-  .w-skeleton--text:last-child:not(:first-child) {
-    width: 60%;
-  }
-  .w-skeleton--block {
-    width: 100%;
-    height: 8rem;
-    border-radius: var(--w-radius-control);
-  }
-  .w-skeleton--circle {
-    width: var(--w-size-avatar-md);
-    height: var(--w-size-avatar-md);
-    border-radius: var(--w-radius-round);
   }
 
   .w-disabled-reason {
@@ -4557,7 +4383,7 @@
     inset-inline: 0;
     z-index: 50;
   }
-  .w-reading-progress .w-progress {
+  .w-reading-progress [role='progressbar'] {
     border-radius: 0;
   }
 
@@ -5605,7 +5431,6 @@
 @layer components {
   @media (forced-colors: active) {
     /* Selected, pressed, checked and current. */
-    .w-tag[aria-current='page'],
     .w-nav-link--pill[aria-current='page'],
     .w-select__option[data-state='checked'] {
       forced-color-adjust: none;
@@ -5638,20 +5463,6 @@
     }
 
     /* Shapes drawn only by a fill. */
-    .w-skeleton {
-      border: var(--w-border-width-thin) solid CanvasText;
-    }
-    .w-marker--dot {
-      forced-color-adjust: none;
-      background-color: CanvasText;
-    }
-    .w-progress {
-      border: var(--w-border-width-thin) solid CanvasText;
-    }
-    .w-progress__fill {
-      forced-color-adjust: none;
-      background-color: Highlight;
-    }
     .w-slider__control {
       forced-color-adjust: none;
       --w-color-border-strong: GrayText;

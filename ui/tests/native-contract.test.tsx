@@ -172,7 +172,7 @@ const cases: Array<[string, (native: Native) => ReactElement]> = [
   ['Numeral', (native) => <Numeral value={1} {...native} />],
   ['Price', (native) => <Price amount={10} currency="USD" {...native} />],
   ['ProgressBar', (native) => <ProgressBar label="Progress" value={40} {...native} />],
-  ['Skeleton text', (native) => <Skeleton {...native} />],
+  ['Skeleton line', (native) => <Skeleton {...native} />],
   ['Skeleton block', (native) => <Skeleton shape="block" {...native} />],
   ['Spinner', (native) => <Spinner {...native} />],
   ['Spinner with a label', (native) => <Spinner label="Loading" {...native} />],

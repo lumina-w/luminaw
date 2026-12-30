@@ -2,7 +2,7 @@ import { Fragment, type ReactNode } from 'react';
 import { cn } from '@/lib/cn';
 import type { IconName } from '@/icons/icon-data';
 import { Icon } from '@/components/atoms/icon/icon';
-import { Marker } from '@/components/atoms/marker/marker';
+import { Marker } from '@/components/atoms/marker';
 import { Text } from '@/components/atoms/text/text';
 
 export interface MetaItem {

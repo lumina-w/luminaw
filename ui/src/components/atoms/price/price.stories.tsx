@@ -1,25 +1,32 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Modes } from '@/components/story-kit';
-import * as A from '@/components/atoms/index';
+import { Price } from '@/components/atoms/price';
 
-const meta = { title: 'Atoms/Price', tags: ['experimental'], component: A.Price } satisfies Meta;
+// Only Docs and Playground are listed; the other stories are tested and shown by the Docs page.
+const meta = {
+  title: 'Atoms/Price',
+  component: Price,
+  tags: ['beta'],
+  args: { amount: 450000, currency: 'COP' },
+} satisfies Meta<typeof Price>;
+
 export default meta;
-type Story = StoryObj;
-export const Default: Story = {
-  render: () => (
-    <Modes>
-      <div className="flex flex-wrap items-center gap-4">
-        <A.Price amount={1500000} currency="COP" period="/ month" />
-      </div>
-    </Modes>
-  ),
+type Story = StoryObj<typeof meta>;
+
+export const Playground: Story = {};
+
+export const Dollars: Story = {
+  tags: ['!dev'],
+  args: { amount: 49.5, currency: 'USD' },
 };
-export const Usd: Story = {
-  render: () => (
-    <Modes>
-      <div className="flex flex-wrap items-center gap-4">
-        <A.Price amount={390} currency="USD" period="/ month" />
-      </div>
-    </Modes>
+export const Period: Story = {
+  tags: ['!dev'],
+  args: { period: '/ month' },
+};
+export const InHeading: Story = {
+  tags: ['!dev'],
+  render: (args) => (
+    <span className="font-display text-heading-lg text-fg">
+      <Price {...args} />
+    </span>
   ),
 };

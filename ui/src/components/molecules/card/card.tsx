@@ -14,7 +14,7 @@ import { StatusBadge } from '@/components/atoms/status-badge';
 import { Button } from '@/components/atoms/button';
 import { IconButton } from '@/components/atoms/icon-button';
 import { IndexNumber } from '@/components/atoms/index-number';
-import { List } from '@/components/atoms/marker/marker';
+import { List } from '@/components/atoms/list';
 import { StatusDot } from '@/components/atoms/status-dot/status-dot';
 import { Heading, Text } from '@/components/atoms/text/text';
 import { Link } from '@/components/atoms/link';

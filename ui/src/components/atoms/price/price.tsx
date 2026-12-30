@@ -1,15 +1,16 @@
-import type { HTMLAttributes, Ref } from 'react';
+import type { ComponentProps } from 'react';
 import { cn } from '@/lib/cn';
 
 export type Currency = 'COP' | 'USD';
 
-export interface PriceProps extends Omit<HTMLAttributes<HTMLSpanElement>, 'children'> {
-  ref?: Ref<HTMLSpanElement>;
+export interface PriceProps extends Omit<ComponentProps<'span'>, 'children'> {
+  /** The amount in the currency, not in cents. */
   amount: number;
+  /** The currency code, always visible, so COP and USD are never confused. */
   currency: Currency;
-  /** Decides separators and symbol placement; defaults to the currency's own market. */
+  /** Decides separators and symbol; the market of the currency by default. */
   locale?: string;
-  /** Billing period after the amount ("/ month"). */
+  /** The billing period after the amount (/ month), in the product's language. */
   period?: string;
 }
 
@@ -25,16 +26,21 @@ export function formatPrice(amount: number, currency: Currency, locale?: string)
   }).format(amount);
 }
 
-/** Amount with its currency code, so COP and USD are never confused. */
-export function Price({ amount, currency, locale, period, className, ...props }: PriceProps) {
+const detailClasses = 'text-[length:0.7em] font-(weight:--w-weight-emphasis) text-fg-muted';
+
+export function Price({ amount, className, currency, locale, period, ...props }: PriceProps) {
   return (
-    <span {...props} className={cn('w-price', className)} data-currency={currency}>
-      <span className="w-price__amount">{formatPrice(amount, currency, locale)}</span>{' '}
-      <span className="w-price__currency">{currency}</span>
+    <span
+      {...props}
+      data-currency={currency}
+      className={cn('whitespace-nowrap tabular-nums', className)}
+    >
+      <span>{formatPrice(amount, currency, locale)}</span>{' '}
+      <span className={detailClasses}>{currency}</span>
       {period && (
         <>
           {' '}
-          <span className="w-price__period">{period}</span>
+          <span className={detailClasses}>{period}</span>
         </>
       )}
     </span>

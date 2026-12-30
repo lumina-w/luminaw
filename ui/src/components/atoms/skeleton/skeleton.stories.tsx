@@ -1,44 +1,38 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Modes } from '@/components/story-kit';
-import * as A from '@/components/atoms/index';
+import { Skeleton } from '@/components/atoms/skeleton';
 
+// Only Docs and Playground are listed; the other stories are tested and shown by the Docs page.
 const meta = {
   title: 'Atoms/Skeleton',
-  tags: ['experimental'],
-  component: A.Skeleton,
-} satisfies Meta;
-export default meta;
-type Story = StoryObj;
-export const Default: Story = {
-  render: () => (
-    <Modes>
-      <div className="flex flex-wrap items-center gap-4">
-        <div aria-busy="true" className="w-full">
-          <A.Skeleton lines={3} />
-        </div>
+  component: Skeleton,
+  tags: ['beta'],
+  decorators: [
+    (Story) => (
+      <div className="w-60">
+        <Story />
       </div>
-    </Modes>
-  ),
+    ),
+  ],
+} satisfies Meta<typeof Skeleton>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Playground: Story = {};
+
+export const Lines: Story = {
+  tags: ['!dev'],
+  args: { lines: 3 },
 };
 export const Block: Story = {
-  render: () => (
-    <Modes>
-      <div className="flex flex-wrap items-center gap-4">
-        <div aria-busy="true" className="w-full">
-          <A.Skeleton height="6rem" shape="block" />
-        </div>
-      </div>
-    </Modes>
-  ),
+  tags: ['!dev'],
+  args: { shape: 'block' },
 };
 export const Circle: Story = {
-  render: () => (
-    <Modes>
-      <div className="flex flex-wrap items-center gap-4">
-        <div aria-busy="true">
-          <A.Skeleton shape="circle" />
-        </div>
-      </div>
-    </Modes>
-  ),
+  tags: ['!dev'],
+  args: { shape: 'circle' },
+};
+export const CustomSize: Story = {
+  tags: ['!dev'],
+  args: { shape: 'block', height: 48, width: '50%' },
 };

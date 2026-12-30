@@ -5,7 +5,6 @@ import {
   Breadcrumbs,
   IconButton,
   PageLoader,
-  Skeleton,
   Slider,
   Switch,
   Tabs,
@@ -61,27 +60,6 @@ describe('Slider', () => {
     expect(screen.getByRole('slider', { name: 'Flat' }).style.getPropertyValue('--_fill')).toBe(
       '0%',
     );
-  });
-});
-
-describe('Skeleton', () => {
-  it('renders text lines, blocks and circles hidden from assistive tech', () => {
-    const { container } = render(
-      <>
-        <Skeleton lines={3} width="50%" />
-        <Skeleton height="64px" shape="block" />
-        <Skeleton shape="circle" width="40px" />
-      </>,
-    );
-    expect(container.querySelectorAll('.w-skeleton--text')).toHaveLength(3);
-    expect(container.querySelector('.w-skeleton--block')).toHaveStyle({ height: '64px' });
-    expect(container.querySelector('.w-skeleton--circle')).toHaveStyle({
-      width: '40px',
-      height: '40px',
-    });
-    container
-      .querySelectorAll(':scope > span')
-      .forEach((node) => expect(node).toHaveAttribute('aria-hidden', 'true'));
   });
 });
 

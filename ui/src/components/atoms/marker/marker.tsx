@@ -1,57 +1,60 @@
-import type { HTMLAttributes, ReactNode, Ref } from 'react';
+import type { ComponentProps } from 'react';
 import { cn } from '@/lib/cn';
 
 export type MarkerShape = 'diamond' | 'dot' | 'dash';
 export type MarkerSize = 'sm' | 'md';
 export type MarkerTone = 'accent' | 'muted' | 'success' | 'warning' | 'danger';
 
-export interface MarkerProps extends Omit<HTMLAttributes<HTMLSpanElement>, 'children'> {
-  ref?: Ref<HTMLSpanElement>;
+export interface MarkerProps extends Omit<ComponentProps<'span'>, 'children'> {
+  /** `diamond` separates facts, `dot` marks an item, `dash` leads a line. */
   shape?: MarkerShape;
+  /** `sm` 5 px or `md` 8 px; a dash is one and a half times as wide. */
   size?: MarkerSize;
+  /** The colour; it never carries the meaning alone. */
   tone?: MarkerTone;
 }
 
-/**
- * Decorative shape, hidden from assistive technology: separator between meta items (diamond),
- * unread or legend dot (dot), list bullet (dash).
- */
+const sizeClasses: Record<MarkerShape, Record<MarkerSize, string>> = {
+  dash: {
+    md: 'h-(--w-border-width-thin) w-[calc(var(--w-size-marker-md)*1.5)]',
+    sm: 'h-(--w-border-width-thin) w-[calc(var(--w-size-marker-sm)*1.5)]',
+  },
+  diamond: {
+    md: 'size-(--w-size-marker-md) rotate-45',
+    sm: 'size-(--w-size-marker-sm) rotate-45',
+  },
+  dot: {
+    md: 'size-(--w-size-marker-md) rounded-(--w-radius-round)',
+    sm: 'size-(--w-size-marker-sm) rounded-(--w-radius-round)',
+  },
+};
+
+const toneClasses: Record<MarkerTone, string> = {
+  accent: 'bg-accent',
+  danger: 'bg-danger',
+  muted: 'bg-fg-muted',
+  success: 'bg-success',
+  warning: 'bg-warning',
+};
+
 export function Marker({
+  className,
   shape = 'diamond',
   size = 'sm',
   tone = 'muted',
-  className,
   ...props
 }: MarkerProps) {
   return (
     <span
       {...props}
       aria-hidden="true"
+      data-marker={shape}
       className={cn(
-        'w-marker',
-        `w-marker--${shape}`,
-        `w-marker--${size}`,
-        `w-marker--${tone}`,
+        'inline-block flex-none align-middle forced-colors:bg-[CanvasText] forced-colors:forced-color-adjust-none',
+        sizeClasses[shape][size],
+        toneClasses[tone],
         className,
       )}
     />
-  );
-}
-
-export type ListMarker = 'dash' | 'diamond' | 'check' | 'dot';
-
-export interface ListProps extends HTMLAttributes<HTMLUListElement> {
-  ref?: Ref<HTMLUListElement>;
-  /** `li` elements. */
-  children: ReactNode;
-  marker?: ListMarker;
-}
-
-/** Bulleted list with brand blue markers (service features, plan contents). */
-export function List({ marker = 'dash', className, children, ...props }: ListProps) {
-  return (
-    <ul className={cn('w-list', `w-list--${marker}`, className)} {...props}>
-      {children}
-    </ul>
   );
 }

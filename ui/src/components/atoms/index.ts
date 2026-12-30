@@ -74,37 +74,32 @@ export type {
   TextareaProps,
 } from '@/components/atoms/form/form';
 export { Kbd } from '@/components/atoms/kbd';
-export { ProgressBar } from '@/components/atoms/progress-bar/progress-bar';
-export type { ProgressBarProps } from '@/components/atoms/progress-bar/progress-bar';
+export { ProgressBar } from '@/components/atoms/progress-bar';
+export type { ProgressBarProps } from '@/components/atoms/progress-bar';
 export { VisuallyHidden } from '@/components/atoms/visually-hidden';
 export type { VisuallyHiddenProps } from '@/components/atoms/visually-hidden';
 export { ChoiceChip } from '@/components/atoms/choice-chip';
 export type { ChoiceChipProps } from '@/components/atoms/choice-chip';
 export { Code } from '@/components/atoms/code';
 export type { CodeProps } from '@/components/atoms/code';
-export { List, Marker } from '@/components/atoms/marker/marker';
-export type {
-  ListMarker,
-  ListProps,
-  MarkerProps,
-  MarkerShape,
-  MarkerSize,
-  MarkerTone,
-} from '@/components/atoms/marker/marker';
+export { List } from '@/components/atoms/list';
+export type { ListMarker, ListProps } from '@/components/atoms/list';
+export { Marker } from '@/components/atoms/marker';
+export type { MarkerProps, MarkerShape, MarkerSize, MarkerTone } from '@/components/atoms/marker';
 export { NavLink } from '@/components/atoms/nav-link/nav-link';
 export type { NavLinkProps, NavLinkVariant } from '@/components/atoms/nav-link/nav-link';
-export { Price, formatPrice } from '@/components/atoms/price/price';
-export type { Currency, PriceProps } from '@/components/atoms/price/price';
-export { Tag } from '@/components/atoms/tag/tag';
-export type { TagProps, TagVariant } from '@/components/atoms/tag/tag';
+export { Price, formatPrice } from '@/components/atoms/price';
+export type { Currency, PriceProps } from '@/components/atoms/price';
+export { Tag } from '@/components/atoms/tag';
+export type { TagProps, TagVariant } from '@/components/atoms/tag';
 export { LanguageToggle, ThemeToggle } from '@/components/atoms/toggles/toggles';
 export type {
   LanguageToggleProps,
   Theme,
   ThemeToggleProps,
 } from '@/components/atoms/toggles/toggles';
-export { Skeleton } from '@/components/atoms/skeleton/skeleton';
-export type { SkeletonProps, SkeletonShape } from '@/components/atoms/skeleton/skeleton';
+export { Skeleton } from '@/components/atoms/skeleton';
+export type { SkeletonProps, SkeletonShape } from '@/components/atoms/skeleton';
 export { Slider } from '@/components/atoms/slider/slider';
 export type { SliderProps } from '@/components/atoms/slider/slider';
 export { Switch } from '@/components/atoms/switch/switch';

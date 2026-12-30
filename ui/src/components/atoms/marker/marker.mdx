@@ -1,0 +1,348 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Marker } from '@/components/atoms/marker';
+import * as MarkerStories from './marker.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
+import { ComponentTokens, PracticeExample, PropsTable, ThemePreview } from '@/foundations/blocks';
+
+<Meta of={MarkerStories} />
+
+# Marker
+
+## Overview
+
+**Status:** `beta`
+
+A marker is a small shape that separates facts of a line or leads one. It is decoration.
+
+Marker renders no other component.
+
+## When to use
+
+- **Facts on one line:** the date and the reading time of a post.
+- **The items of a list:** Use [List](?path=/docs/atoms-list--docs) instead.
+- **The state of something:** Use [StatusDot](?path=/docs/atoms-statusdot--docs) instead.
+
+## Anatomy
+
+1. **Shape:** a filled shape, hidden from assistive technology.
+
+<ThemePreview of={MarkerStories.Playground} layout="light" />
+
+## Variants
+
+`shape` picks the form and `tone` the colour; a grey diamond by default.
+
+### Diamond
+
+A square turned 45 degrees.
+
+**When to use:** between facts of a line.
+
+**When not to use:** before an item of a list.
+
+<ThemePreview of={MarkerStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Marker', utility: 'rotate-45', value: '45 degrees' },
+    { part: 'Marker fill', token: '--w-color-text-secondary', utility: 'bg-fg-muted' },
+  ]}
+/>
+
+### Dot
+
+A circle.
+
+**When to use:** before a short item.
+
+**When not to use:** a state; use StatusDot.
+
+<ThemePreview of={MarkerStories.Dot} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Marker corners', token: '--w-radius-round', utility: 'rounded-(--w-radius-round)' },
+  ]}
+/>
+
+### Dash
+
+A short line, one and a half times as wide.
+
+**When to use:** leading a line of text.
+
+**When not to use:** separating blocks; use [Divider](?path=/docs/atoms-divider--docs).
+
+<ThemePreview of={MarkerStories.Dash} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Marker height', token: '--w-border-width-thin', utility: 'h-(--w-border-width-thin)' },
+  ]}
+/>
+
+### Accent
+
+Brand blue.
+
+**When to use:** an editorial page.
+
+**When not to use:** every marker of a page.
+
+<ThemePreview of={MarkerStories.Accent} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Marker', token: '--w-color-accent', utility: 'bg-accent' }]}
+/>
+
+### Success
+
+Green.
+
+**When to use:** next to a text that says it went well.
+
+**When not to use:** as the only sign of it.
+
+<ThemePreview of={MarkerStories.Success} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Marker', token: '--w-color-status-success', utility: 'bg-success' }]}
+/>
+
+### Warning
+
+Orange.
+
+**When to use:** next to a text that asks for attention.
+
+**When not to use:** as the only sign of it.
+
+<ThemePreview of={MarkerStories.Warning} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Marker', token: '--w-color-status-warning', utility: 'bg-warning' }]}
+/>
+
+### Danger
+
+Red.
+
+**When to use:** next to a text that says it failed.
+
+**When not to use:** as the only sign of it.
+
+<ThemePreview of={MarkerStories.Danger} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Marker', token: '--w-color-status-danger', utility: 'bg-danger' }]}
+/>
+
+## Sizes
+
+`size` changes both sides; `sm` by default.
+
+### Small
+
+5 px.
+
+**When to use:** next to small text.
+
+**When not to use:** next to a heading; use `md`.
+
+<ThemePreview of={MarkerStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Marker size', token: '--w-size-marker-sm', utility: 'size-(--w-size-marker-sm)' },
+  ]}
+/>
+
+### Medium
+
+8 px.
+
+**When to use:** next to body text or a heading.
+
+**When not to use:** a dense line; use `sm`.
+
+<ThemePreview of={MarkerStories.Medium} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Marker size', token: '--w-size-marker-md', utility: 'size-(--w-size-marker-md)' },
+  ]}
+/>
+
+## States
+
+Marker is static: it has no hover, focus or pressed state.
+
+### Default
+
+The only state.
+
+**When to use:** always.
+
+**When not to use:** something to press; use a control.
+
+<ThemePreview of={MarkerStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Cursor', utility: 'cursor-auto', value: 'the one of the text' }]}
+/>
+
+## Responsive
+
+### Phone
+
+The facts wrap and the marker keeps its size.
+
+**Applies:** container below 768 px.
+
+**Behaviour:** `fixed`.
+
+<ThemePreview of={MarkerStories.BetweenFacts} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Marker', utility: 'flex-none', value: 'never shrinks' }]}
+/>
+
+### Tablet
+
+Nothing changes.
+
+**Applies:** container from 768 to 1023 px.
+
+**Behaviour:** `fixed`.
+
+<ThemePreview of={MarkerStories.BetweenFacts} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Marker layout', utility: 'inline-block', value: 'inside the line' }]}
+/>
+
+### Desktop
+
+Nothing changes.
+
+**Applies:** container from 1024 px.
+
+**Behaviour:** `fixed`.
+
+<ThemePreview of={MarkerStories.BetweenFacts} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Marker position', utility: 'align-middle', value: 'centred on the line' }]}
+/>
+
+## Shared tokens
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Marker layout', utility: 'inline-block', value: 'inside the line' }]}
+/>
+
+## Props
+
+<PropsTable of={MarkerStories} />
+
+Every attribute of the native `span` passes through, except `children`. `className` places the marker.
+
+## Accessibility
+
+- [1.1.1 Non-text Content](https://www.w3.org/TR/WCAG22/#non-text-content). Non-text content has a text alternative. The marker is decoration and is `aria-hidden`.
+
+Marker has no keyboard interaction.
+
+## Content
+
+- **Text:** a marker has no text; the words around it carry the meaning.
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Separate facts.
+        <PracticeExample>
+          <span className="inline-flex items-center gap-2">
+            May 4 <Marker /> 6 min
+          </span>
+        </PracticeExample>
+      </td>
+      <td>
+        Separate paragraphs.
+        <PracticeExample>
+          <code>{'<p>…</p><Marker /><p>…</p>'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Say the state in words.
+        <PracticeExample>
+          <span className="inline-flex items-center gap-2">
+            <Marker shape="dot" tone="danger" /> Failed
+          </span>
+        </PracticeExample>
+      </td>
+      <td>
+        Say it with the colour alone.
+        <PracticeExample>
+          <Marker shape="dot" tone="danger" />
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Keep one shape per line.
+        <PracticeExample>
+          <span className="inline-flex items-center gap-2">
+            A <Marker /> B <Marker /> C
+          </span>
+        </PracticeExample>
+      </td>
+      <td>
+        Mix shapes.
+        <PracticeExample>
+          <span className="inline-flex items-center gap-2">
+            A <Marker /> B <Marker shape="dot" /> C
+          </span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Use List for items.
+        <PracticeExample>
+          <code>{'<List marker="dot">…</List>'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Build a list by hand.
+        <PracticeExample>
+          <code>{'<div><Marker /> First</div>'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>
