@@ -18,14 +18,14 @@ export const Default: Story = {
           <FloatingButton
             href="https://example.com/help"
             icon="article"
-            label="Help"
+            aria-label="Help"
             target="_blank"
             variant="secondary"
           />
           <FloatingButton
             href="https://example.com"
             icon="chat-circle"
-            label="Contact"
+            aria-label="Contact"
             target="_blank"
           />
         </FloatingActions>

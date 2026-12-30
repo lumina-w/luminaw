@@ -25,11 +25,11 @@ export { Divider } from '@/components/atoms/divider';
 export type { DividerOrientation, DividerProps, DividerVariant } from '@/components/atoms/divider';
 export { Eyebrow } from '@/components/atoms/eyebrow';
 export type { EyebrowProps, EyebrowTone } from '@/components/atoms/eyebrow';
-export { FloatingButton } from '@/components/atoms/floating-button/floating-button';
+export { FloatingButton } from '@/components/atoms/floating-button';
 export type {
   FloatingButtonProps,
   FloatingButtonVariant,
-} from '@/components/atoms/floating-button/floating-button';
+} from '@/components/atoms/floating-button';
 export { Icon, iconNames } from '@/components/atoms/icon';
 export type { IconProps, IconSize, IconTone, IconWeight } from '@/components/atoms/icon';
 export { Index, Numeral } from '@/components/atoms/index-number/index-number';

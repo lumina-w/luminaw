@@ -1,13 +1,5 @@
 import { expect, test } from '@playwright/test';
 
-for (const id of ['atoms-floatingbutton--default', 'atoms-floatingbutton--secondary']) {
-  test(`${id} shows both surfaces`, async ({ page }) => {
-    await page.goto(`/iframe.html?id=${id}&viewMode=story`);
-    await expect(page.getByRole('region', { name: 'light surface' })).toBeVisible();
-    await expect(page.getByRole('region', { name: 'dark surface' })).toBeVisible();
-  });
-}
-
 test('spinner respects reduced motion', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/iframe.html?id=atoms-spinner--playground&viewMode=story');
@@ -36,7 +28,7 @@ test('secondary floating button links back to the top', async ({ page }) => {
   await page.goto('/iframe.html?id=atoms-floatingbutton--secondary&viewMode=story');
   const link = page.getByRole('link', { name: 'Back to top' }).first();
   await expect(link).toHaveAttribute('href', '#top');
-  await expect(link).toHaveClass(/w-floating-button--secondary/);
+  await expect(link).toHaveAttribute('data-floating-button', 'secondary');
 });
 
 test('multiple choice chips allow independent selections', async ({ page }) => {

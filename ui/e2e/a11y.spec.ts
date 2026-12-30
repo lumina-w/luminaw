@@ -13,7 +13,7 @@ const stories = [
   'atoms-errortext--default',
   'atoms-eyebrow--playground',
   'atoms-filterchip--playground',
-  'atoms-floatingbutton--default',
+  'atoms-floatingbutton--playground',
   'atoms-heading--default',
   'atoms-helpertext--default',
   'atoms-icon--playground',

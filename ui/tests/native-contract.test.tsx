@@ -88,7 +88,9 @@ const cases: Array<[string, (native: Native) => ReactElement]> = [
   ['Kbd', (native) => <Kbd {...native}>K</Kbd>],
   [
     'FloatingButton',
-    (native) => <FloatingButton href="/chat" icon="info" label="Chat" target="_self" {...native} />,
+    (native) => (
+      <FloatingButton href="/chat" icon="info" aria-label="Chat" target="_self" {...native} />
+    ),
   ],
   [
     'NavLink',

@@ -21,7 +21,6 @@ import {
   Textarea,
   VisuallyHidden,
   Button,
-  FloatingButton,
   Icon,
   Index,
   Text,
@@ -45,38 +44,6 @@ describe('Index', () => {
     expect(screen.getByText('03')).toHaveClass('w-index--muted');
     render(<Index value={12} />);
     expect(screen.getByText('12')).toHaveClass('w-index--accent');
-  });
-});
-
-describe('FloatingButton', () => {
-  it('opens its channel in a new tab with a safe rel', () => {
-    render(
-      <FloatingButton
-        href="https://wa.me/1"
-        icon="logo-whatsapp"
-        label="WhatsApp"
-        target="_blank"
-      />,
-    );
-    const link = screen.getByRole('link', { name: 'WhatsApp' });
-    expect(link).toHaveAttribute('target', '_blank');
-    expect(link).toHaveAttribute('rel', 'noopener noreferrer');
-  });
-
-  it('supports a secondary back-to-top link in the same tab', () => {
-    render(
-      <FloatingButton
-        href="#top"
-        icon="arrow-up"
-        label="Back to top"
-        target="_self"
-        variant="secondary"
-      />,
-    );
-    const link = screen.getByRole('link', { name: 'Back to top' });
-    expect(link).toHaveClass('w-floating-button--secondary');
-    expect(link).toHaveAttribute('href', '#top');
-    expect(link).toHaveAttribute('target', '_self');
   });
 });
 

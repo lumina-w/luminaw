@@ -1,0 +1,355 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { ArrowUp } from 'lucide-react';
+import { FloatingButton } from '@/components/atoms/floating-button';
+import * as FloatingButtonStories from './floating-button.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
+import { ComponentTokens, PracticeExample, PropsTable, ThemePreview } from '@/foundations/blocks';
+
+<Meta of={FloatingButtonStories} />
+
+# FloatingButton
+
+## Overview
+
+**Status:** `beta`
+
+A floating button is a link with only an icon that stays in a corner over the page, such as the contact channel of a site.
+
+It renders its icon through [Icon](?path=/docs/atoms-icon--docs). [FloatingActions](?path=/docs/molecules-floatingactions--docs) places it on the page.
+
+## When to use
+
+- **One destination useful on every part of a page:** a chat with sales, back to the top.
+- **An action of the page:** Use [Button](?path=/docs/atoms-button--docs) instead.
+- **An icon next to content:** Use [IconButton](?path=/docs/atoms-iconbutton--docs) instead.
+
+## Anatomy
+
+1. **Button:** a native `a` of 56 px with the `control` radius and a shadow.
+2. **Icon:** an [Icon](?path=/docs/atoms-icon--docs) at `lg`: a Lucide icon or a brand mark, hidden from assistive technology.
+
+<ThemePreview of={FloatingButtonStories.Playground} layout="light" />
+
+## Variants
+
+`variant` picks the weight; `primary` by default.
+
+### Primary
+
+Filled with the action colour.
+
+**When to use:** the main contact channel; one per page.
+
+**When not to use:** a second button of the stack; use `secondary`.
+
+<ThemePreview of={FloatingButtonStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Fill', token: '--w-color-action-primary', utility: 'bg-action' },
+    { part: 'Icon', token: '--w-color-text-on-action', utility: 'text-on-action' },
+  ]}
+/>
+
+### Secondary
+
+Outlined on a surface.
+
+**When to use:** back to the top, help.
+
+**When not to use:** the main channel; use `primary`.
+
+<ThemePreview of={FloatingButtonStories.Secondary} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Fill', token: '--w-color-bg-surface', utility: 'bg-surface' },
+    { part: 'Border', token: '--w-color-border-strong', utility: 'border-border-strong' },
+    { part: 'Icon', token: '--w-color-text-primary', utility: 'text-fg' },
+  ]}
+/>
+
+## Sizes
+
+### Default
+
+One size, 56 px.
+
+**When to use:** every floating button.
+
+**When not to use:** a toolbar; use [IconButton](?path=/docs/atoms-iconbutton--docs).
+
+<ThemePreview of={FloatingButtonStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Button size', token: '--w-size-fab', utility: 'size-(--w-size-fab)' },
+    { part: 'Icon size', component: 'Atoms/Icon', token: '--w-size-icon-lg' },
+  ]}
+/>
+
+## States
+
+### Default
+
+The link can be followed.
+
+**When to use:** always.
+
+**When not to use:** something that is loading; leave it out until it works.
+
+<ThemePreview of={FloatingButtonStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Shadow', token: '--w-shadow-floating', utility: 'shadow-(--w-shadow-floating)' }]}
+/>
+
+### Hover
+
+A pointer is over a primary button: its fill darkens.
+
+**When to use:** shown by the browser under a pointer.
+
+**When not to use:** as decoration.
+
+<ThemePreview of={FloatingButtonStories.Hover} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Fill', token: '--w-color-action-primary-hover', utility: 'hover:bg-action-hover' },
+  ]}
+/>
+
+### Hover, secondary
+
+A pointer is over a secondary button: its border and icon turn blue.
+
+**When to use:** shown by the browser under a pointer.
+
+**When not to use:** as decoration.
+
+<ThemePreview of={FloatingButtonStories.SecondaryHover} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Border', token: '--w-color-text-link', utility: 'hover:border-link' },
+    { part: 'Icon', token: '--w-color-text-link', utility: 'hover:text-link' },
+  ]}
+/>
+
+### Focus
+
+The link has keyboard focus and shows an ink outline, visible over any content.
+
+**When to use:** shown by the browser when it is reached with the keyboard.
+
+**When not to use:** never removed or restyled.
+
+<ThemePreview of={FloatingButtonStories.Focus} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Focus outline width', token: '--w-focus-ring-width' },
+    { part: 'Focus outline offset', utility: 'focus-visible:outline-offset-3', value: '3 px' },
+    {
+      part: 'Focus outline colour',
+      token: '--w-color-border-emphasis',
+      utility: 'focus-visible:outline-border-emphasis',
+    },
+  ]}
+/>
+
+## Responsive
+
+### Phone
+
+It keeps its size and the stack leaves room for the safe area of the phone.
+
+**Applies:** container below 768 px.
+
+**Behaviour:** `fixed`.
+
+<ThemePreview of={FloatingButtonStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Button size', token: '--w-size-fab', utility: 'size-(--w-size-fab)' }]}
+/>
+
+### Tablet
+
+Nothing changes.
+
+**Applies:** container from 768 to 1023 px.
+
+**Behaviour:** `fixed`.
+
+<ThemePreview of={FloatingButtonStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Button layout', utility: 'inline-flex', value: 'width of its size' }]}
+/>
+
+### Desktop
+
+Nothing changes.
+
+**Applies:** container from 1024 px.
+
+**Behaviour:** `fixed`.
+
+<ThemePreview of={FloatingButtonStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Icon position', utility: 'items-center', value: 'centred' }]}
+/>
+
+## Shared tokens
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Corners', token: '--w-radius-control', utility: 'rounded-control' },
+    { part: 'Transition duration', token: '--w-duration-base' },
+    { part: 'Transition easing', token: '--w-easing-standard' },
+  ]}
+/>
+
+## Props
+
+<PropsTable of={FloatingButtonStories} />
+
+`target` is required, so each use decides where the destination opens; `_blank` adds `rel="noopener noreferrer"`. Every other attribute goes to the `a`.
+
+## Accessibility
+
+- [1.1.1 Non-text Content](https://www.w3.org/TR/WCAG22/#non-text-content). Non-text content has a text alternative. The icon is hidden and the link has a name.
+- [1.4.11 Non-text Contrast](https://www.w3.org/TR/WCAG22/#non-text-contrast). User interface components have 3:1 against their surroundings. The icon, the outline and the focus have it, in both themes.
+- [2.1.1 Keyboard](https://www.w3.org/TR/WCAG22/#keyboard). Every function works from a keyboard. It is a native link, followed with Enter.
+- [2.4.4 Link Purpose (In Context)](https://www.w3.org/TR/WCAG22/#link-purpose-in-context). The purpose of a link is clear from its text or context. `aria-label` says where it goes.
+- [2.4.7 Focus Visible](https://www.w3.org/TR/WCAG22/#focus-visible). A focused control shows a visible indicator. A 2 px ink outline, offset 3 px.
+- [2.5.8 Target Size (Minimum)](https://www.w3.org/TR/WCAG22/#target-size-minimum). A target is at least 24 by 24 CSS pixels. It is 56 px wide and high.
+- [4.1.2 Name, Role, Value](https://www.w3.org/TR/WCAG22/#name-role-value). Controls expose their name, role and state. It is a link with a name.
+
+<table>
+  <thead>
+    <tr>
+      <th>Key</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <kbd>Tab</kbd>
+      </td>
+      <td>Moves focus to the link.</td>
+    </tr>
+    <tr>
+      <td>
+        <kbd>Enter</kbd>
+      </td>
+      <td>Follows the link.</td>
+    </tr>
+  </tbody>
+</table>
+
+## Content
+
+- **Name:** `aria-label` starts with a verb and names the channel (Chat on WhatsApp).
+- **Icon:** the mark of the channel or a well known icon.
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Name the destination.
+        <PracticeExample>
+          <FloatingButton
+            aria-label="Chat on WhatsApp"
+            href="#contact"
+            icon="logo-whatsapp"
+            target="_self"
+          />
+        </PracticeExample>
+      </td>
+      <td>
+        Name the icon.
+        <PracticeExample>
+          <code>{'<FloatingButton aria-label="Icon" />'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Show one primary button.
+        <PracticeExample>
+          <FloatingButton
+            aria-label="Chat on WhatsApp"
+            href="#contact"
+            icon="logo-whatsapp"
+            target="_self"
+          />
+        </PracticeExample>
+      </td>
+      <td>
+        Compete with two.
+        <PracticeExample>
+          <span className="inline-flex gap-2">
+            <FloatingButton
+              aria-label="Chat on WhatsApp"
+              href="#contact"
+              icon="logo-whatsapp"
+              target="_self"
+            />
+            <FloatingButton aria-label="Back to top" href="#top" icon={ArrowUp} target="_self" />
+          </span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Link to a destination.
+        <PracticeExample>
+          <code>{'<FloatingButton href="/help" … />'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Save a form with it.
+        <PracticeExample>
+          <code>{'<FloatingButton href="#" onClick={save} />'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Let FloatingActions place it.
+        <PracticeExample>
+          <code>{'<FloatingActions label="Contact">…</FloatingActions>'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Fix its position by hand.
+        <PracticeExample>
+          <code>{'<FloatingButton className="fixed bottom-4" />'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>

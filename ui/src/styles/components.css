@@ -12,9 +12,6 @@
     color: var(--w-color-action-primary);
     fill: currentColor;
   }
-  .w-floating-button .w-icon {
-    color: inherit;
-  }
   .w-icon--sm {
     width: var(--w-size-icon-sm);
     height: var(--w-size-icon-sm);
@@ -70,38 +67,6 @@
     color: var(--w-color-text-secondary);
   }
 
-  .w-floating-button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: var(--w-size-fab);
-    height: var(--w-size-fab);
-    border-radius: var(--w-radius-control);
-    background-color: var(--w-color-action-primary);
-    box-shadow: var(--w-shadow-floating);
-    color: var(--w-color-text-on-action);
-    transition:
-      background-color var(--w-duration-base) var(--w-easing-standard),
-      color var(--w-duration-base) var(--w-easing-standard),
-      border-color var(--w-duration-base) var(--w-easing-standard);
-  }
-  .w-floating-button:hover {
-    background-color: var(--w-color-action-primary-hover);
-  }
-  .w-floating-button--secondary {
-    border: var(--w-border-width-thin) solid var(--w-color-border-strong);
-    background-color: var(--w-color-bg-surface);
-    color: var(--w-color-text-primary);
-  }
-  .w-floating-button--secondary:hover {
-    border-color: var(--w-color-text-link);
-    background-color: var(--w-color-bg-surface);
-    color: var(--w-color-text-link);
-  }
-  .w-floating-button:focus-visible {
-    outline-color: var(--w-color-border-emphasis);
-    outline-offset: 3px;
-  }
   .w-tone--primary {
     color: var(--w-color-text-primary);
   }
