@@ -6,5 +6,6 @@ export * from '@/components/organisms';
 export * from '@/components/templates';
 export { brandFiles, brands } from '@/brands';
 export type { BrandFile, BrandName } from '@/brands';
+export { brandIcons } from '@/icons/brand-icons';
 export { iconData } from '@/icons/icon-data';
 export type { IconName } from '@/icons/icon-data';

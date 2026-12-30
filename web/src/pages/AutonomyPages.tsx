@@ -1,3 +1,4 @@
+import { ArrowDown, ArrowUp, Check, Send, X } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
 import {
   Badge,
@@ -161,7 +162,7 @@ function AgentCard({
                     key: 'promote',
                     label: a.requestPromotion,
                     url: '/api/v1/autonomy/promotions/',
-                    icon: 'arrow-up' as const,
+                    icon: ArrowUp,
                     primary: next.eligible,
                     body: { agent: agent.id, to_level: next.level },
                     fields: [
@@ -201,7 +202,7 @@ function AgentCard({
                     key: 'lower',
                     label: a.lower,
                     url: `/api/v1/autonomy/agents/${agent.id}/lower/`,
-                    icon: 'arrow-down' as const,
+                    icon: ArrowDown,
                     fields: [{ name: 'reason', label: a.lowerReason, required: true, max: 300 }],
                   },
                 ]
@@ -282,7 +283,7 @@ export function RunReviewsPage() {
                   key: 'review',
                   label: a.review,
                   url: `/api/v1/autonomy/runs/${run.id}/review/`,
-                  icon: 'check',
+                  icon: Check,
                   primary: !run.review,
                   fields: [
                     {
@@ -391,7 +392,7 @@ export function PromotionsPage() {
                     key: 'reject',
                     label: a.reject,
                     url: `/api/v1/autonomy/promotions/${promotion.id}/reject/`,
-                    icon: 'x',
+                    icon: X,
                     fields: [{ name: 'note', label: a.decisionNote, kind: 'textarea' }],
                   },
                 ]}
@@ -449,9 +450,9 @@ function CompanyBudget({ value, onSaved }: { value: string | null; onSaved: () =
         <Button
           type="submit"
           variant="secondary"
-          icon="check"
+          icon={Check}
           loading={saving}
-          loadingLabel={t.work.saving}
+          loadingReason={t.work.saving}
         >
           {a.saveBudget}
         </Button>
@@ -502,7 +503,7 @@ export function AICostsPage() {
             />
           )}
         </Field>
-        <Button type="submit" variant="secondary" icon="check">
+        <Button type="submit" variant="secondary" icon={Check}>
           {a.apply}
         </Button>
       </form>
@@ -612,7 +613,7 @@ export function AICostsPage() {
                         key: 'use',
                         label: a.useModel.replace('{model}', row.suggested_model),
                         url: '/api/v1/autonomy/model-routes/',
-                        icon: 'arrow-down',
+                        icon: ArrowDown,
                         body: { action: row.action, model: row.suggested_model, enabled: true },
                       },
                     ]}
@@ -659,7 +660,7 @@ export function AICostsPage() {
                           label: route.enabled ? a.disable : a.enable,
                           url: `/api/v1/autonomy/model-routes/${route.id}/`,
                           method: 'PATCH',
-                          icon: route.enabled ? 'x' : 'check',
+                          icon: route.enabled ? X : Check,
                           body: { enabled: !route.enabled },
                         },
                       ]}
@@ -705,7 +706,7 @@ export function WorkflowsPage() {
                     key: `start-${workflow.key}`,
                     label: a.start,
                     url: '/api/v1/autonomy/workflows/',
-                    icon: 'paper-plane-tilt',
+                    icon: Send,
                     primary: true,
                     body: { template: workflow.key },
                     fields: Object.entries(workflow.inputs).map(([name, spec]) =>

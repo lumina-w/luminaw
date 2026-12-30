@@ -1,3 +1,4 @@
+import { Check, List, Plus, X } from 'lucide-react';
 import { useEffect, useState, type FormEvent } from 'react';
 import {
   Badge,
@@ -119,7 +120,7 @@ export function ObjectivesPage() {
           <Button
             type="button"
             variant="secondary"
-            icon="plus"
+            icon={Plus}
             onClick={() => {
               setTitle('');
               setDescription('');
@@ -185,16 +186,16 @@ export function ObjectivesPage() {
             </Field>
           </div>
           <div className="flex flex-nowrap justify-center gap-(--w-space-3)">
-            <Button type="button" variant="secondary" icon="x" onClick={() => setShowForm(false)}>
+            <Button type="button" variant="secondary" icon={X} onClick={() => setShowForm(false)}>
               {t.common.cancel}
             </Button>
             <Button
               type="submit"
-              icon="check"
+              icon={Check}
               disabled={!title.trim()}
               disabledReason={t.common.completeFields}
               loading={saving}
-              loadingLabel={w.saving}
+              loadingReason={w.saving}
             >
               {t.common.create}
             </Button>
@@ -267,7 +268,7 @@ export function ObjectivesPage() {
                   type="button"
                   size="sm"
                   variant="secondary"
-                  icon="list-bullets"
+                  icon={List}
                   onClick={() => setSelected(objective)}
                   aria-label={`${w.seeTask} ${objective.title}`}
                 >

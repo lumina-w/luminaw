@@ -84,6 +84,7 @@ export function Tooltip({
             aria-hidden
             className={cn('w-tooltip__bubble', className)}
             collisionPadding={EDGE}
+            data-tooltip-content=""
             ref={ref}
             side={placement}
             sideOffset={GAP}
@@ -111,7 +112,7 @@ interface TriggerChildProps {
 function TriggerChild({ description, children, ...props }: TriggerChildProps) {
   delete props['aria-describedby'];
   return (
-    <Slot {...props} aria-describedby={description}>
+    <Slot {...props} aria-describedby={description} data-tooltip-trigger="">
       {children}
     </Slot>
   );

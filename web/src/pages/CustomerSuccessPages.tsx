@@ -1,3 +1,15 @@
+import {
+  ArrowLeft,
+  ArrowRight,
+  Check,
+  Clock,
+  Cpu,
+  EyeOff,
+  Globe,
+  MessageCircle,
+  Pencil,
+  Send,
+} from 'lucide-react';
 import { useEffect, useState, type FormEvent } from 'react';
 import {
   Badge,
@@ -185,7 +197,7 @@ function TicketCard({ ticket, reload }: { ticket: Ticket; reload: () => void }) 
     key,
     label,
     url: `${base}/messages/`,
-    icon: key === 'note' ? 'pencil-simple' : 'paper-plane-tilt',
+    icon: key === 'note' ? Pencil : Send,
     primary: key === 'reply',
     fields: [{ name: 'body', label: s.message, kind: 'textarea', required: true }],
     initial:
@@ -202,15 +214,15 @@ function TicketCard({ ticket, reload }: { ticket: Ticket; reload: () => void }) 
     : ticket.status === 'resolved'
       ? [
           { key: 'close', label: s.close, url: `${base}/close/` },
-          { key: 'reopen', label: s.reopen, url: `${base}/reopen/`, icon: 'arrow-left' },
+          { key: 'reopen', label: s.reopen, url: `${base}/reopen/`, icon: ArrowLeft },
         ]
-      : [{ key: 'reopen', label: s.reopen, url: `${base}/reopen/`, icon: 'arrow-left' }];
+      : [{ key: 'reopen', label: s.reopen, url: `${base}/reopen/`, icon: ArrowLeft }];
   if (active && !ticket.engineering_task && ['bug', 'incident'].includes(ticket.category))
     moves.push({
       key: 'escalate',
       label: s.escalate,
       url: `${base}/escalate/`,
-      icon: 'arrow-right',
+      icon: ArrowRight,
     });
 
   return (
@@ -277,7 +289,7 @@ function TicketCard({ ticket, reload }: { ticket: Ticket; reload: () => void }) 
           type="button"
           size="sm"
           variant="secondary"
-          icon="chat-circle"
+          icon={MessageCircle}
           onClick={() => setOpen(!open)}
         >
           {s.conversation}
@@ -398,7 +410,7 @@ export function SupportPolicyPage() {
           ))}
           {owner && (
             <div>
-              <Button type="submit" icon="check" loading={saving} loadingLabel={t.work.saving}>
+              <Button type="submit" icon={Check} loading={saving} loadingReason={t.work.saving}>
                 {t.phase5.save}
               </Button>
             </div>
@@ -488,7 +500,7 @@ export function OnboardingPage() {
                       key: `step-${step.id}`,
                       label: step.done_at ? s.undo : s.markDone,
                       url: `/api/v1/support/onboardings/${onboarding.id}/step/`,
-                      icon: step.done_at ? 'arrow-left' : 'check',
+                      icon: step.done_at ? ArrowLeft : Check,
                       body: { step: step.id, done: !step.done_at },
                     },
                   ]}
@@ -570,7 +582,7 @@ export function ChurnRiskPage() {
                 key: 'recompute',
                 label: s.recompute,
                 url: '/api/v1/support/churn-risks/recompute/',
-                icon: 'clock',
+                icon: Clock,
               },
             ]}
           />
@@ -685,7 +697,7 @@ export function CancellationsPage() {
                         label: s.editReason,
                         url: `${base}/`,
                         method: 'PATCH',
-                        icon: 'pencil-simple',
+                        icon: Pencil,
                         fields: [
                           { name: 'reason', label: s.reason, kind: 'textarea', required: true },
                         ],
@@ -698,7 +710,7 @@ export function CancellationsPage() {
                               key: 'recover',
                               label: s.recover,
                               url: `${base}/recover/`,
-                              icon: 'cpu' as const,
+                              icon: Cpu,
                             },
                           ]),
                       {
@@ -786,7 +798,7 @@ export function HelpCenterPage() {
                   label: t.phase5.edit,
                   url: `/api/v1/support/help-articles/${article.id}/`,
                   method: 'PATCH',
-                  icon: 'pencil-simple',
+                  icon: Pencil,
                   fields: fields.filter((field) => field.name !== 'product'),
                   initial: {
                     title: article.title,
@@ -801,7 +813,7 @@ export function HelpCenterPage() {
                   label: article.published ? s.unpublish : s.publish,
                   url: `/api/v1/support/help-articles/${article.id}/`,
                   method: 'PATCH',
-                  icon: article.published ? 'eye-slash' : 'globe',
+                  icon: article.published ? EyeOff : Globe,
                   body: { published: !article.published },
                 },
               ]}

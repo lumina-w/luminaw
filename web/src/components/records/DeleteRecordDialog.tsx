@@ -49,7 +49,7 @@ export function DeleteRecordDialog({ path, name, onClose, onDeleted }: DeleteRec
       }
       tone="danger"
       loading={deleting}
-      loadingLabel={t.common.deleting}
+      loadingReason={t.common.deleting}
       confirmLabel={t.common.delete}
       cancelLabel={t.common.cancel}
       onClose={close}

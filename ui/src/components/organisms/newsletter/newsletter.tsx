@@ -1,7 +1,8 @@
 'use client';
 
+import { Mail } from 'lucide-react';
 import { useState, type FormEvent, type ReactNode } from 'react';
-import { Button } from '@/components/atoms/button/button';
+import { Button } from '@/components/atoms/button';
 import { Input } from '@/components/atoms/form/form';
 import { Heading, Text } from '@/components/atoms/text/text';
 import { Field } from '@/components/molecules/field/field';
@@ -96,9 +97,10 @@ export function Newsletter({
             </Field>
             <Button
               type="submit"
-              icon="envelope"
+              size="lg"
+              icon={Mail}
               loading={status === 'pending'}
-              loadingLabel={labels.pending}
+              loadingReason={labels.pending}
             >
               {labels.submit}
             </Button>

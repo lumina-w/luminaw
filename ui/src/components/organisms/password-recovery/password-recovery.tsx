@@ -1,7 +1,8 @@
 'use client';
 
+import { Check, Send, ShieldCheck, User } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
-import { Button } from '@/components/atoms/button/button';
+import { Button } from '@/components/atoms/button';
 import { Input, PasswordInput } from '@/components/atoms/form/form';
 import { Select } from '@/components/atoms/select/select';
 import { Field } from '@/components/molecules/field/field';
@@ -221,9 +222,9 @@ export function PasswordRecovery({
             <div className="w-auth-actions">
               <Button
                 type="button"
-                icon="paper-plane-tilt"
+                icon={Send}
                 loading={sending}
-                loadingLabel={labels.sendingCode}
+                loadingReason={labels.sendingCode}
                 disabled={!canSend}
                 disabledReason={labels.fillRequired}
                 onClick={sendCode}
@@ -254,9 +255,9 @@ export function PasswordRecovery({
                 </Field>
                 <Button
                   type="submit"
-                  icon="shield-check"
+                  icon={ShieldCheck}
                   loading={verifying}
-                  loadingLabel={labels.verifying}
+                  loadingReason={labels.verifying}
                   disabled={!canVerify}
                   disabledReason={labels.fillRequired}
                 >
@@ -268,9 +269,8 @@ export function PasswordRecovery({
                   <Button
                     type="button"
                     variant="ghost"
-                    icon="arrows-clockwise"
                     loading={sending}
-                    loadingLabel={labels.sendingCode}
+                    loadingReason={labels.sendingCode}
                     disabled={secondsLeft > 0}
                     disabledReason={resendLabel}
                     onClick={sendCode}
@@ -326,9 +326,9 @@ export function PasswordRecovery({
           <div className="w-auth-actions">
             <Button
               type="submit"
-              icon="check"
+              icon={Check}
               loading={saving}
-              loadingLabel={labels.saving}
+              loadingReason={labels.saving}
               disabled={!resetFilled}
               disabledReason={labels.fillRequired}
             >
@@ -341,12 +341,12 @@ export function PasswordRecovery({
       {(lostAccess || cancel) && (
         <div className="w-auth-actions">
           {cancel && (
-            <Button type="button" variant="tertiary" onClick={onCancel}>
+            <Button type="button" variant="ghost" onClick={onCancel}>
               {labels.cancel}
             </Button>
           )}
           {lostAccess && (
-            <Button type="button" variant="secondary" icon="user" onClick={onLostAccess}>
+            <Button type="button" variant="secondary" icon={User} onClick={onLostAccess}>
               {labels.lostAccess}
             </Button>
           )}

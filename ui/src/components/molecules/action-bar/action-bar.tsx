@@ -1,6 +1,6 @@
-import type { IconName } from '@/icons/icon-data';
+import type { LucideIcon } from 'lucide-react';
 import type { DisabledState } from '@/lib/disabled';
-import { Button, type ButtonTone } from '@/components/atoms/button/button';
+import { Button, type ButtonIconProps } from '@/components/atoms/button';
 import { DropdownMenu } from '@/components/molecules/dropdown-menu/dropdown-menu';
 import { cn } from '@/lib/cn';
 
@@ -8,12 +8,13 @@ export type ActionBarAction = DisabledState & {
   id: string;
   /** Starts with its verb ("Approve", "Send to agent"). */
   label: string;
-  icon: IconName;
+  icon: LucideIcon;
   onSelect?: () => void;
   href?: string;
-  tone?: ButtonTone;
+  tone?: 'default' | 'danger';
   loading?: boolean;
-  loadingLabel?: string;
+  /** What is running, in the tooltip of the button; without it, the label. */
+  loadingReason?: string;
 };
 
 export interface ActionBarProps {
@@ -77,31 +78,29 @@ export function ActionBar({
         .map((action, index) => ({ action, index }))
         .reverse()
         .map(({ action, index }) => {
-          const { id, label: text, icon, onSelect, href, tone, ...state } = action;
-          const variant = index === 0 ? 'primary' : 'secondary';
+          const { id, label: text, icon, onSelect, href, tone } = action;
+          // A destructive action that is not the main one stays quiet: danger text, no icon.
+          const look: ButtonIconProps =
+            tone === 'danger'
+              ? index === 0
+                ? { variant: 'danger', icon }
+                : { variant: 'dangerGhost' }
+              : { variant: index === 0 ? 'primary' : 'secondary', icon };
+          const { disabled, disabledReason, loading = false, loadingReason = text } = action;
+          const state = disabled ? { disabled, disabledReason } : {};
+          const shared = {
+            ...look,
+            ...state,
+            loading,
+            loadingReason,
+            size: 'sm',
+          } as const;
           return href ? (
-            <Button
-              key={id}
-              href={href}
-              icon={icon}
-              variant={variant}
-              tone={tone}
-              size="sm"
-              {...state}
-            >
-              {text}
+            <Button key={id} asChild {...shared}>
+              <a href={href}>{text}</a>
             </Button>
           ) : (
-            <Button
-              key={id}
-              type="button"
-              icon={icon}
-              variant={variant}
-              tone={tone}
-              size="sm"
-              onClick={onSelect}
-              {...state}
-            >
+            <Button key={id} onClick={onSelect} {...shared}>
               {text}
             </Button>
           );

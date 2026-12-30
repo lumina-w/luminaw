@@ -1,3 +1,4 @@
+import { ArrowLeft, Check, Send, ShieldCheck, X } from 'lucide-react';
 import { Children, useEffect, useState, type FormEvent, type ReactNode } from 'react';
 import {
   Button,
@@ -252,9 +253,9 @@ export function PasswordResetForm({ onBack }: { onBack: () => void }) {
                 <Button
                   type="button"
                   variant="secondary"
-                  icon="paper-plane-tilt"
+                  icon={Send}
                   loading={sendingCode}
-                  loadingLabel={r.sendingCode}
+                  loadingReason={r.sendingCode}
                   disabled={verified || !validEmail}
                   disabledReason={verified ? r.alreadyVerified : r.emailFirst}
                   onClick={() => void sendCode()}
@@ -286,9 +287,9 @@ export function PasswordResetForm({ onBack }: { onBack: () => void }) {
                   <Button
                     type="button"
                     variant="primary"
-                    icon="shield-check"
+                    icon={ShieldCheck}
                     loading={verifying}
-                    loadingLabel={r.verifying}
+                    loadingReason={r.verifying}
                     disabled={verified || !canVerify}
                     disabledReason={verified ? r.alreadyVerified : t.common.completeFields}
                     onClick={() => void verify()}
@@ -311,7 +312,7 @@ export function PasswordResetForm({ onBack }: { onBack: () => void }) {
                   <Button
                     type="button"
                     variant="secondary"
-                    icon="paper-plane-tilt"
+                    icon={Send}
                     disabled
                     disabledReason={r.codeAlreadySent}
                   >
@@ -319,9 +320,9 @@ export function PasswordResetForm({ onBack }: { onBack: () => void }) {
                   </Button>
                   <Button
                     type="button"
-                    variant="tertiary"
+                    variant="ghost"
                     loading={sendingCode}
-                    loadingLabel={r.sendingCode}
+                    loadingReason={r.sendingCode}
                     disabled={secondsLeft > 0}
                     disabledReason={r.resendWait}
                     onClick={() => void sendCode()}
@@ -333,7 +334,7 @@ export function PasswordResetForm({ onBack }: { onBack: () => void }) {
             </Reveal>
           </div>
           <Actions>
-            <Button type="button" variant="secondary" icon="arrow-left" onClick={onBack}>
+            <Button type="button" variant="secondary" icon={ArrowLeft} onClick={onBack}>
               {r.backToSignIn}
             </Button>
           </Actions>
@@ -341,7 +342,7 @@ export function PasswordResetForm({ onBack }: { onBack: () => void }) {
             <Text asChild variant="body-sm" tone="secondary">
               <span>{r.lostAccess}</span>
             </Text>
-            <Button type="button" variant="tertiary" onClick={() => setAsking(true)}>
+            <Button type="button" variant="ghost" onClick={() => setAsking(true)}>
               {r.askAdmin}
             </Button>
           </div>
@@ -378,14 +379,14 @@ export function PasswordResetForm({ onBack }: { onBack: () => void }) {
             </Field>
           </div>
           <Actions>
-            <Button type="button" variant="secondary" icon="arrow-left" onClick={onBack}>
+            <Button type="button" variant="secondary" icon={ArrowLeft} onClick={onBack}>
               {r.backToSignIn}
             </Button>
             <Button
               type="submit"
-              icon="check"
+              icon={Check}
               loading={saving}
-              loadingLabel={r.submitting}
+              loadingReason={r.submitting}
               disabled={!complete}
               disabledReason={t.common.completeFields}
             >
@@ -542,14 +543,14 @@ function OwnerRequestForm({ onClose }: { onClose: () => void }) {
         </Field>
       </div>
       <Actions>
-        <Button type="button" variant="secondary" icon="x" onClick={onClose}>
+        <Button type="button" variant="secondary" icon={X} onClick={onClose}>
           {r.cancel}
         </Button>
         <Button
           type="submit"
-          icon="paper-plane-tilt"
+          icon={Send}
           loading={sending}
-          loadingLabel={r.sending}
+          loadingReason={r.sending}
           disabled={!complete}
           disabledReason={t.common.completeFields}
         >

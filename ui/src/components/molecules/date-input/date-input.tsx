@@ -5,7 +5,7 @@ import { cn } from '@/lib/cn';
 import type { DisabledState } from '@/lib/disabled';
 import { useDisabledHint } from '@/components/atoms/form/form';
 import { Icon } from '@/components/atoms/icon/icon';
-import { IconButton } from '@/components/atoms/button/button';
+import { IconButton } from '@/components/atoms/icon-button';
 import { DisabledReason } from '@/components/atoms/tooltip/tooltip';
 
 export type DateInputLabels = {

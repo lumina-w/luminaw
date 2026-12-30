@@ -1,3 +1,4 @@
+import { Check, Plus, X } from 'lucide-react';
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
 import {
   Badge,
@@ -180,16 +181,16 @@ function RowDialog({
           ))}
         </div>
         <div className="flex flex-nowrap justify-center gap-(--w-space-3)">
-          <Button type="button" variant="secondary" icon="x" onClick={onClose}>
+          <Button type="button" variant="secondary" icon={X} onClick={onClose}>
             {t.common.cancel}
           </Button>
           <Button
             type="submit"
-            icon="check"
+            icon={Check}
             disabled={!valid}
             disabledReason={t.common.completeFields}
             loading={saving}
-            loadingLabel={c.saving}
+            loadingReason={c.saving}
           >
             {t.common.save}
           </Button>
@@ -361,7 +362,6 @@ export function TechnicalProfilePanel({
             type="button"
             variant="ghost"
             size="sm"
-            icon="pencil-simple"
             aria-label={`${t.common.edit} ${name}`}
             onClick={() => {
               setSaved(false);
@@ -372,10 +372,8 @@ export function TechnicalProfilePanel({
           </Button>
           <Button
             type="button"
-            variant="ghost"
+            variant="dangerGhost"
             size="sm"
-            icon="trash"
-            tone="danger"
             aria-label={`${t.common.delete} ${name}`}
             onClick={() => {
               setSaved(false);
@@ -396,7 +394,7 @@ export function TechnicalProfilePanel({
         <Button
           type="button"
           variant="secondary"
-          icon="plus"
+          icon={Plus}
           onClick={() => {
             setSaved(false);
             setEditing({ list, index: null, initial: preset });
@@ -563,7 +561,7 @@ export function TechnicalProfilePanel({
         }
         tone="danger"
         loading={removing}
-        loadingLabel={t.common.deleting}
+        loadingReason={t.common.deleting}
         confirmLabel={t.common.delete}
         cancelLabel={t.common.cancel}
         onClose={() => setDeleting(null)}

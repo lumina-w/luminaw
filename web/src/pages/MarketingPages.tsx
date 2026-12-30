@@ -1,3 +1,4 @@
+import { ArrowRight, Check, Link, Pencil, X } from 'lucide-react';
 import { useState } from 'react';
 import {
   Badge,
@@ -125,7 +126,7 @@ export function MarketingOverviewPage() {
               )}
             </Field>
           ))}
-          <Button type="submit" variant="secondary" icon="check">
+          <Button type="submit" variant="secondary" icon={Check}>
             {t.phase5.apply}
           </Button>
         </form>
@@ -362,7 +363,7 @@ export function ContentCalendarPage({ review = false }: { review?: boolean }) {
         key: 'edit',
         label: t.phase5.edit,
         url: `${base}/`,
-        icon: 'pencil-simple',
+        icon: Pencil,
         method: 'PATCH',
         fields: fields.filter((field) => !['campaign', 'product'].includes(field.name)),
         initial: {
@@ -386,7 +387,7 @@ export function ContentCalendarPage({ review = false }: { review?: boolean }) {
         key: 'reject',
         label: m.reject,
         url: `${base}/reject/`,
-        icon: 'x',
+        icon: X,
         fields: [{ name: 'note', label: m.rejectNote, kind: 'textarea', required: true, max: 300 }],
       });
     }
@@ -395,14 +396,14 @@ export function ContentCalendarPage({ review = false }: { review?: boolean }) {
         key: 'now',
         label: m.publishNow,
         url: `${base}/publish-now/`,
-        icon: 'arrow-right',
+        icon: ArrowRight,
       });
     if (item.status === 'approved' || item.status === 'failed')
       list.push({
         key: 'published',
         label: m.markPublished,
         url: `${base}/mark-published/`,
-        icon: 'link',
+        icon: Link,
         fields: [{ name: 'url', label: m.url, kind: 'url', max: 400 }],
       });
     return list;
@@ -645,7 +646,7 @@ export function KeywordsPage() {
                   key: 'position',
                   label: m.recordPosition,
                   url: `/api/v1/marketing/keywords/${keyword.id}/position/`,
-                  icon: 'pencil-simple',
+                  icon: Pencil,
                   fields: [
                     {
                       name: 'position',

@@ -1,3 +1,4 @@
+import { Check, CornerDownRight } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import {
   Badge,
@@ -196,7 +197,7 @@ export function ResourcesPage({ view }: { view: 'inventory' | 'status' | 'domain
                     type="button"
                     size="sm"
                     variant="secondary"
-                    icon="arrow-bend-down-right"
+                    icon={CornerDownRight}
                     onClick={() => void checkNow(item, reload)}
                     aria-label={`${p.checkNow} ${item.name}`}
                   >
@@ -272,7 +273,7 @@ export function OpsAlertsPage() {
                   type="button"
                   size="sm"
                   variant="secondary"
-                  icon="check"
+                  icon={Check}
                   onClick={() => void resolve(alert, reload)}
                   aria-label={`${p.resolve} ${alert.title}`}
                 >
@@ -398,7 +399,7 @@ export function ChecklistPage() {
                     type="button"
                     size="sm"
                     variant="secondary"
-                    icon="check"
+                    icon={Check}
                     onClick={() => void answer(row, 'pass', reload)}
                     aria-label={`${p.pass}: ${row.label}`}
                   >
@@ -408,7 +409,6 @@ export function ChecklistPage() {
                     type="button"
                     size="sm"
                     variant="ghost"
-                    icon="x"
                     onClick={() => void answer(row, 'fail', reload)}
                     aria-label={`${p.fail}: ${row.label}`}
                   >

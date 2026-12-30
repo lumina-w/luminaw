@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { Button } from '@/components/atoms/button/button';
+import { Button } from '@/components/atoms/button';
 import { Text } from '@/components/atoms/text/text';
 import { cn } from '@/lib/cn';
 
@@ -16,7 +16,7 @@ export interface FilterToolbarProps {
   actions?: ReactNode;
   /** The result count ("38 prospects"), announced politely when it changes. */
   summary?: ReactNode;
-  /** Shows a tertiary button that resets every filter. */
+  /** Shows a ghost button that resets every filter. */
   onClear?: () => void;
   clearLabel?: string;
   className?: string;
@@ -55,7 +55,7 @@ export function FilterToolbar({
             </Text>
           )}
           {onClear && clearLabel && (
-            <Button variant="tertiary" size="sm" onClick={onClear}>
+            <Button variant="ghost" size="sm" onClick={onClear}>
               {clearLabel}
             </Button>
           )}

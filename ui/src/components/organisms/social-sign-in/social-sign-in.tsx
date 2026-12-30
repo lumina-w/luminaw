@@ -1,8 +1,9 @@
 'use client';
 
-import { Button } from '@/components/atoms/button/button';
+import type { LucideIcon } from 'lucide-react';
+import { Button } from '@/components/atoms/button';
 import { Divider } from '@/components/atoms/divider/divider';
-import type { IconName } from '@/icons/icon-data';
+import { brandIcons } from '@/icons/brand-icons';
 
 export type SocialProvider = 'google' | 'github' | 'linkedin';
 
@@ -22,10 +23,10 @@ export interface SocialSignInProps {
   busy?: string;
 }
 
-const providerIcon: Record<SocialProvider, IconName> = {
-  google: 'logo-google',
-  github: 'logo-github',
-  linkedin: 'logo-linkedin',
+const providerIcon: Record<SocialProvider, LucideIcon> = {
+  google: brandIcons.google,
+  github: brandIcons.github,
+  linkedin: brandIcons.linkedin,
 };
 
 /** Brand names are proper nouns: shown as they are in every language. */
@@ -50,14 +51,14 @@ export function SocialSignIn({ providers, labels, onProvider, busy }: SocialSign
             key={provider}
             type="button"
             variant="secondary"
-            className="w-auth-social__provider"
+            className="w-full min-w-0 px-2"
             icon={providerIcon[provider]}
             aria-label={labels.providers[provider] ?? providerName[provider]}
             disabled={busy !== undefined}
             disabledReason={busy ?? ''}
             onClick={() => onProvider(provider)}
           >
-            {providerName[provider]}
+            <span className="w-auth-social__name">{providerName[provider]}</span>
           </Button>
         ))}
       </div>

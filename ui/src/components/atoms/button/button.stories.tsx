@@ -1,126 +1,64 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Modes } from '@/components/story-kit';
-import * as A from '@/components/atoms/index';
+import { Save, Send, Trash2 } from 'lucide-react';
+import { Button } from '@/components/atoms/button';
 
-const meta = { title: 'Atoms/Button', tags: ['experimental'], component: A.Button } satisfies Meta;
+// Only Docs and Playground are listed; the other stories are tested and shown by the Docs page.
+const meta = {
+  title: 'Atoms/Button',
+  component: Button,
+  tags: ['beta'],
+  args: { children: 'Save changes', icon: Save },
+  argTypes: { icon: { control: false } },
+} satisfies Meta<typeof Button>;
+
 export default meta;
-type Story = StoryObj;
-export const Default: Story = {
-  render: () => (
-    <Modes>
-      <div className="flex flex-wrap items-center gap-4">
-        <>
-          <A.Button icon="arrow-right">Default</A.Button>
-          <A.Button icon="arrow-right" size="md">
-            Medium
-          </A.Button>
-          <A.Button icon="arrow-right" size="sm">
-            Compact
-          </A.Button>
-          <A.Button disabled disabledReason="Complete the form first" icon="arrow-right">
-            Disabled
-          </A.Button>
-          <A.Button icon="paper-plane-tilt" loading loadingLabel="Sending">
-            Send
-          </A.Button>
-        </>
-      </div>
-    </Modes>
-  ),
-};
+type Story = StoryObj<typeof meta>;
+
+export const Playground: Story = {};
+
 export const Secondary: Story = {
-  render: () => (
-    <Modes>
-      <div className="flex flex-wrap items-center gap-4">
-        <>
-          <A.Button icon="arrow-right" variant="secondary">
-            Default
-          </A.Button>
-          <A.Button icon="arrow-right" variant="secondary" size="md">
-            Medium
-          </A.Button>
-          <A.Button
-            icon="arrow-right"
-            variant="secondary"
-            disabled
-            disabledReason="Complete the form first"
-          >
-            Disabled
-          </A.Button>
-          <A.Button icon="arrow-right" variant="secondary" loading loadingLabel="Sending">
-            Send
-          </A.Button>
-        </>
-      </div>
-    </Modes>
-  ),
+  tags: ['!dev'],
+  args: { variant: 'secondary', icon: Send, children: 'Send link' },
 };
 export const Ghost: Story = {
-  render: () => (
-    <Modes>
-      <div className="flex flex-wrap items-center gap-4">
-        <>
-          <A.Button icon="arrow-right" variant="ghost">
-            Default
-          </A.Button>
-          <A.Button icon="arrow-right" variant="ghost" size="md">
-            Medium
-          </A.Button>
-          <A.Button
-            icon="arrow-right"
-            variant="ghost"
-            disabled
-            disabledReason="Complete the form first"
-          >
-            Disabled
-          </A.Button>
-          <A.Button icon="arrow-right" variant="ghost" loading loadingLabel="Sending">
-            Send
-          </A.Button>
-        </>
-      </div>
-    </Modes>
-  ),
-};
-export const Tertiary: Story = {
-  render: () => (
-    <Modes>
-      <div className="flex flex-wrap items-center gap-4">
-        <>
-          <A.Button variant="tertiary">Default</A.Button>
-          <A.Button variant="tertiary" disabled disabledReason="No more posts to load">
-            Disabled
-          </A.Button>
-          <A.Button variant="tertiary" loading loadingLabel="Loading">
-            Load more
-          </A.Button>
-        </>
-      </div>
-    </Modes>
-  ),
+  tags: ['!dev'],
+  args: { variant: 'ghost', icon: undefined, children: 'Cancel' },
 };
 export const Danger: Story = {
-  render: () => (
-    <Modes>
-      <div className="flex flex-wrap-reverse items-center gap-4">
-        <>
-          <A.Button icon="trash" tone="danger" variant="ghost" size="sm">
-            Delete
-          </A.Button>
-          <A.Button icon="trash" tone="danger" variant="secondary" size="md">
-            Delete
-          </A.Button>
-          <A.Button icon="trash" tone="danger">
-            Delete
-          </A.Button>
-          <A.Button icon="trash" tone="danger" disabled disabledReason="Other records still use it">
-            Delete
-          </A.Button>
-          <A.Button icon="trash" tone="danger" loading loadingLabel="Deleting">
-            Delete
-          </A.Button>
-        </>
+  tags: ['!dev'],
+  args: { variant: 'danger', icon: Trash2, children: 'Delete account' },
+};
+export const DangerGhost: Story = {
+  tags: ['!dev'],
+  args: { variant: 'dangerGhost', icon: undefined, children: 'Delete account' },
+};
+
+export const Small: Story = { tags: ['!dev'], args: { size: 'sm' } };
+export const Large: Story = { tags: ['!dev'], args: { size: 'lg' } };
+// A full-width button fills its container, so its preview gives it one to fill.
+export const FullWidth: Story = {
+  tags: ['!dev'],
+  args: { fullWidth: true },
+  decorators: [
+    (Story) => (
+      <div className="w-72">
+        <Story />
       </div>
-    </Modes>
-  ),
+    ),
+  ],
+};
+
+export const Hover: Story = { tags: ['!dev'], parameters: { pseudo: { hover: ['button'] } } };
+export const Focus: Story = {
+  tags: ['!dev'],
+  parameters: { pseudo: { focusVisible: ['button'] } },
+};
+export const Active: Story = { tags: ['!dev'], parameters: { pseudo: { active: ['button'] } } };
+export const Disabled: Story = {
+  tags: ['!dev'],
+  args: { disabled: true, disabledReason: 'Fill in every field first' },
+};
+export const Loading: Story = {
+  tags: ['!dev'],
+  args: { loading: true, loadingReason: 'Saving your changes' },
 };

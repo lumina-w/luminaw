@@ -1,3 +1,4 @@
+import { Calculator } from 'lucide-react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Modes } from '@/components/story-kit';
 import * as A from '@/components/atoms/index';
@@ -14,7 +15,7 @@ export const Default: Story = {
     <Modes>
       <div className="flex flex-wrap items-center gap-4">
         <A.Tooltip content="Takes about two minutes">
-          <A.Button icon="calculator" size="md" variant="secondary">
+          <A.Button icon={Calculator} size="md" variant="secondary">
             Quote
           </A.Button>
         </A.Tooltip>

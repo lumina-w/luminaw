@@ -1,3 +1,4 @@
+import { Check, X } from 'lucide-react';
 import { useState } from 'react';
 import {
   Badge,
@@ -279,7 +280,7 @@ export function TechDebtPage() {
                           key: 'wont',
                           label: e.wontFix,
                           url: `/api/v1/engineering/debt/${item.id}/wont-fix/`,
-                          icon: 'x' as const,
+                          icon: X,
                         },
                       ]
                     : []),
@@ -339,9 +340,9 @@ export function StandardsPage() {
               <Button
                 type="button"
                 variant="secondary"
-                icon="check"
+                icon={Check}
                 loading={checking}
-                loadingLabel={t.work.saving}
+                loadingReason={t.work.saving}
                 onClick={() => void check()}
               >
                 {e.checkNow}
@@ -472,7 +473,7 @@ export function ArchitecturePage() {
                     key: 'reject',
                     label: e.reject,
                     url: `/api/v1/engineering/proposals/${item.id}/reject/`,
-                    icon: 'x',
+                    icon: X,
                   },
                 ]}
               />

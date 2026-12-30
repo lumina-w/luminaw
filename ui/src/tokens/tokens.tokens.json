@@ -536,12 +536,13 @@
     },
     "action-danger": {
       "$value": "{palette.red-700}",
-      "$description": "Red fill of destructive primary buttons: confirm a delete or a revoke. Same red in both themes so white text keeps its contrast; secondary and ghost danger buttons use status-danger instead.",
+      "$description": "Red fill of the danger button: confirm a delete or a revoke. Same red in both themes so white text keeps its contrast; the danger ghost button uses status-danger instead.",
       "$extensions": {
         "co.luminaw": {
           "modes": {
             "dark": "{palette.red-700}"
-          }
+          },
+          "tailwind": "color-action-danger"
         }
       }
     },
@@ -552,7 +553,8 @@
         "co.luminaw": {
           "modes": {
             "dark": "{palette.red-800}"
-          }
+          },
+          "tailwind": "color-action-danger-hover"
         }
       }
     },
@@ -657,7 +659,8 @@
         "co.luminaw": {
           "modes": {
             "dark": "{palette.red-950}"
-          }
+          },
+          "tailwind": "color-danger-subtle"
         }
       }
     },
@@ -2347,21 +2350,36 @@
         "value": 40,
         "unit": "px"
       },
-      "$description": "Height of compact buttons and controls in dense app screens."
+      "$description": "Height of compact buttons and controls in dense app screens.",
+      "$extensions": {
+        "co.luminaw": {
+          "tailwind": "spacing-control-sm"
+        }
+      }
     },
     "control-md": {
       "$value": {
         "value": 44,
         "unit": "px"
       },
-      "$description": "Default height of buttons and controls."
+      "$description": "Default height of buttons and controls.",
+      "$extensions": {
+        "co.luminaw": {
+          "tailwind": "spacing-control-md"
+        }
+      }
     },
     "control-lg": {
       "$value": {
         "value": 50,
         "unit": "px"
       },
-      "$description": "Height of large buttons in marketing sections."
+      "$description": "Height of large buttons in marketing sections.",
+      "$extensions": {
+        "co.luminaw": {
+          "tailwind": "spacing-control-lg"
+        }
+      }
     },
     "input": {
       "$value": {

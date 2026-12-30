@@ -1,9 +1,10 @@
 'use client';
 
+import { Check, Trash2 } from 'lucide-react';
 import { useEffect, useId, useRef, type ReactNode } from 'react';
 import { cn } from '@/lib/cn';
-import type { IconName } from '@/icons/icon-data';
-import { Button, type ButtonTone } from '@/components/atoms/button/button';
+import type { LucideIcon } from 'lucide-react';
+import { Button } from '@/components/atoms/button';
 import { Heading } from '@/components/atoms/text/text';
 
 export interface DialogProps {
@@ -90,15 +91,15 @@ export interface ConfirmDialogProps extends Omit<DialogProps, 'children'> {
   onConfirm: () => void;
   /**
    * `danger` for a destructive confirmation (delete, revoke): the confirm button turns red and
-   * its icon defaults to `trash`. Say what will be lost in `children`.
+   * its icon defaults to `Trash2`. Say what will be lost in `children`.
    */
-  tone?: ButtonTone;
-  /** Icon of the confirm button. Defaults to `check`, or `trash` with `tone="danger"`. */
-  confirmIcon?: IconName;
+  tone?: 'default' | 'danger';
+  /** Icon of the confirm button. Defaults to `Check`, or `Trash2` with `tone="danger"`. */
+  confirmIcon?: LucideIcon;
   /** While the confirmed action runs: the confirm button shows a spinner and blocks repeats. */
   loading?: boolean;
-  /** Confirm label while loading, naming the state in progress ("Deleting"). */
-  loadingLabel?: ReactNode;
+  /** What is running ("Deleting"), in the tooltip of the confirm button; without it, its label. */
+  loadingReason?: string;
 }
 /** Confirmation leaves the action and close state under the caller's control. */
 export function ConfirmDialog({
@@ -112,21 +113,21 @@ export function ConfirmDialog({
   tone = 'default',
   confirmIcon,
   loading = false,
-  loadingLabel,
+  loadingReason,
   className,
 }: ConfirmDialogProps) {
   return (
     <Dialog open={open} title={title} onClose={onClose} className={className}>
       <div>{children}</div>
       <div className="w-dialog__actions">
-        <Button icon="x" variant="ghost" onClick={onClose}>
+        <Button variant="ghost" onClick={onClose}>
           {cancelLabel}
         </Button>
         <Button
-          icon={confirmIcon ?? (tone === 'danger' ? 'trash' : 'check')}
-          tone={tone}
+          icon={confirmIcon ?? (tone === 'danger' ? Trash2 : Check)}
+          variant={tone === 'danger' ? 'danger' : 'primary'}
           loading={loading}
-          loadingLabel={loadingLabel}
+          loadingReason={loadingReason ?? confirmLabel}
           onClick={onConfirm}
         >
           {confirmLabel}

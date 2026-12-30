@@ -1,3 +1,4 @@
+import { Mail } from 'lucide-react';
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
@@ -147,7 +148,7 @@ describe('DropdownMenu', () => {
       />,
     );
     const trigger = screen.getByRole('button', { name: 'Account' });
-    expect(trigger).toHaveClass('w-button--ghost');
+    expect(trigger).toHaveAttribute('data-button', 'ghost');
     await userEvent.click(trigger);
     await new Promise(requestAnimationFrame);
     expect(screen.getByRole('menuitem', { name: 'Soon' })).toHaveFocus();
@@ -476,7 +477,7 @@ describe('Navbar account menu', () => {
     render(
       <Navbar
         {...props}
-        cta={{ href: '/contact', label: 'Contact', icon: 'envelope' }}
+        cta={{ href: '/contact', label: 'Contact', icon: Mail }}
         account={{
           label: 'Alex Rivera',
           items: [
@@ -585,7 +586,7 @@ describe('Navbar account menu', () => {
   });
 
   it('keeps the CTA when there is no account', () => {
-    render(<Navbar {...props} cta={{ href: '/contact', label: 'Contact', icon: 'envelope' }} />);
+    render(<Navbar {...props} cta={{ href: '/contact', label: 'Contact', icon: Mail }} />);
     expect(screen.getAllByRole('link', { name: 'Contact' }).length).toBeGreaterThan(0);
   });
 });

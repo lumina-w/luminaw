@@ -1,7 +1,8 @@
 'use client';
 
+import { ArrowRight, UserPlus } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
-import { Button } from '@/components/atoms/button/button';
+import { Button } from '@/components/atoms/button';
 import { Input, PasswordInput } from '@/components/atoms/form/form';
 import { Field } from '@/components/molecules/field/field';
 import { isEmail } from '@/lib/auth';
@@ -52,7 +53,7 @@ export interface SignInFormProps {
 
 /**
  * Email and password in one column, then the buttons stacked at full width: sign in (primary),
- * create an account (secondary) and forgot password (tertiary).
+ * create an account (secondary) and forgot password (ghost).
  */
 export function SignInForm({
   labels,
@@ -124,20 +125,20 @@ export function SignInForm({
       </div>
       <div className="w-auth-actions">
         {onForgotPassword && labels.forgotPassword && (
-          <Button type="button" variant="tertiary" onClick={onForgotPassword}>
+          <Button type="button" variant="ghost" onClick={onForgotPassword}>
             {labels.forgotPassword}
           </Button>
         )}
         {onCreateAccount && labels.createAccount && (
-          <Button type="button" variant="secondary" icon="user-plus" onClick={onCreateAccount}>
+          <Button type="button" variant="secondary" icon={UserPlus} onClick={onCreateAccount}>
             {labels.createAccount}
           </Button>
         )}
         <Button
           type="submit"
-          icon="arrow-right"
+          icon={ArrowRight}
           loading={pending}
-          loadingLabel={labels.pending}
+          loadingReason={labels.pending}
           disabled={!filled}
           disabledReason={labels.fillRequired}
         >

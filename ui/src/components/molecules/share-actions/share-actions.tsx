@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState, useSyncExternalStore } from 'react';
-import { IconButton } from '@/components/atoms/button/button';
+import { IconButton } from '@/components/atoms/icon-button';
 import type { IconName } from '@/icons/icon-data';
 import { cn } from '@/lib/cn';
 

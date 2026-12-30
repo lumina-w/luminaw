@@ -401,7 +401,10 @@ describe('interactive molecules', () => {
     render(
       <FileUpload label="Choose image" accept="image/png" onFiles={onFiles} hint="PNG only" />,
     );
-    expect(screen.getByRole('button', { name: 'Choose image' })).toHaveClass('w-button--tertiary');
+    expect(screen.getByRole('button', { name: 'Choose image' })).toHaveAttribute(
+      'data-button',
+      'ghost',
+    );
     await userEvent.upload(screen.getByLabelText('Choose image'), file);
     expect(onFiles).toHaveBeenCalledWith([file]);
     expect(screen.getByLabelText('Choose image')).toHaveAccessibleDescription('PNG only');

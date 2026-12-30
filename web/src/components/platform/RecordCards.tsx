@@ -1,3 +1,4 @@
+import { Check, Plus, X } from 'lucide-react';
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
 import {
   Button,
@@ -157,16 +158,16 @@ export function RecordForm({
           ))}
         </div>
         <div className="flex flex-nowrap justify-center gap-(--w-space-3)">
-          <Button type="button" variant="secondary" icon="x" onClick={onClose}>
+          <Button type="button" variant="secondary" icon={X} onClick={onClose}>
             {t.common.cancel}
           </Button>
           <Button
             type="submit"
-            icon="check"
+            icon={Check}
             disabled={!ready}
             disabledReason={t.common.completeFields}
             loading={saving}
-            loadingLabel={t.work.saving}
+            loadingReason={t.work.saving}
           >
             {submitLabel ?? t.common.create}
           </Button>
@@ -241,7 +242,7 @@ export function RecordCards<T extends { id: number | null }>({
         <div className="flex flex-wrap items-end justify-end gap-(--w-space-4)">
           {toolbar}
           {owner && createUrl && fields && (
-            <Button type="button" variant="secondary" icon="plus" onClick={() => setOpen(true)}>
+            <Button type="button" variant="secondary" icon={Plus} onClick={() => setOpen(true)}>
               {createLabel}
             </Button>
           )}

@@ -1,3 +1,4 @@
+import { ExternalLink } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
 import {
   Badge,
@@ -166,19 +167,17 @@ export function AttentionPanel({ product, limit }: AttentionPanelProps) {
                     actions={
                       <div className="flex flex-wrap items-center gap-(--w-space-2)">
                         {href && (
-                          <Button
-                            href={href}
-                            variant="secondary"
-                            icon="arrow-square-out"
-                            size="sm"
-                            {...(item.url ? { target: '_blank', rel: 'noreferrer' } : {})}
-                          >
-                            {a.actions[item.action] ?? a.open}
+                          <Button asChild variant="secondary" icon={ExternalLink} size="sm">
+                            <a
+                              href={href}
+                              {...(item.url ? { target: '_blank', rel: 'noreferrer' } : {})}
+                            >
+                              {a.actions[item.action] ?? a.open}
+                            </a>
                           </Button>
                         )}
                         <Button
                           variant="ghost"
-                          icon="clock"
                           size="sm"
                           onClick={() => snooze(item, item.snoozed_until ? 0 : 24)}
                         >
@@ -221,7 +220,7 @@ export function AttentionPanel({ product, limit }: AttentionPanelProps) {
 
         {limit && items.length > limit && (
           <div>
-            <Button variant="tertiary" onClick={() => setExpanded((value) => !value)}>
+            <Button variant="ghost" onClick={() => setExpanded((value) => !value)}>
               {expanded ? a.showLess : a.showAll.replace('{count}', numbers.format(items.length))}
             </Button>
           </div>

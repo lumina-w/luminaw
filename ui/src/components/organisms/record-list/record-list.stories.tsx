@@ -1,7 +1,8 @@
+import { Check } from 'lucide-react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Avatar } from '@/components/atoms/avatar/avatar';
 import { Badge } from '@/components/atoms/badge/badge';
-import { Button } from '@/components/atoms/button/button';
+import { Button } from '@/components/atoms/button';
 import { Text } from '@/components/atoms/text/text';
 import { RecordList } from '@/components/organisms/record-list/record-list';
 import { Modes } from '@/components/story-kit';
@@ -20,7 +21,7 @@ const items = [
       </Text>
     ),
     actions: (
-      <Button variant="secondary" size="sm" icon="check">
+      <Button variant="secondary" size="sm" icon={Check}>
         Aprobar
       </Button>
     ),

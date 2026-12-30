@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
-import { Button } from '@/components/atoms/button/button';
+import { Button } from '@/components/atoms/button';
 import {
   SchemaForm,
   type SchemaField,
@@ -70,7 +70,7 @@ function Example() {
       columns={2}
       optionalText="Opcional"
       submitLabel="Guardar prospecto"
-      cancel={<Button variant="tertiary">Cancelar</Button>}
+      cancel={<Button variant="ghost">Cancelar</Button>}
       onSubmit={(next) => setErrors(next.name ? {} : { name: 'Escribe el nombre.' })}
     />
   );

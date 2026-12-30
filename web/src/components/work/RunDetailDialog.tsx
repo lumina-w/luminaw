@@ -1,3 +1,4 @@
+import { Send, X } from 'lucide-react';
 import { useEffect, useState, type FormEvent } from 'react';
 import {
   Badge,
@@ -210,7 +211,7 @@ export function RunDetailDialog({
                   type="button"
                   variant="secondary"
                   size="sm"
-                  icon="x"
+                  icon={X}
                   disabled={busy || run.cancel_requested}
                   disabledReason={g.cancelRequested}
                   onClick={() => void send('cancel')}
@@ -220,7 +221,7 @@ export function RunDetailDialog({
                 <Button
                   type="submit"
                   size="sm"
-                  icon="paper-plane-tilt"
+                  icon={Send}
                   disabled={busy || !text.trim()}
                   disabledReason={t.common.completeFields}
                 >

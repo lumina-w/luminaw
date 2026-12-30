@@ -133,7 +133,12 @@ nobody has used yet is predictable. The roadmap lists the components still to al
 
 ## Buttons
 
-Every tier carries an icon, always before the label, except `tertiary`, which never has one.
+The page of the component (`src/components/atoms/button/button.mdx`, Atoms/Button in Storybook) is
+the reference: variants, sizes, states, props and accessibility. This section keeps the rules
+that span several components.
+
+`primary`, `secondary` and `danger` always lead with a Lucide icon (`icon={Save}`); `ghost` and
+`dangerGhost` never carry one. The types enforce both.
 
 Every button label starts with the verb of its action, in one form per language, with no
 variations: the infinitive in Spanish ("Guardar", "Agregar", "Restablecer", "Pedir ayuda") and
@@ -141,51 +146,20 @@ the imperative in English ("Save", "Add", "Reset", "Ask for help"). Never a conj
 pronominal form ("Guarda", "Restablécela"), a question or a noun alone. Loading and state labels
 keep naming the state on display ("Guardando", "Saved").
 
-| Variant     | Use it for                                                                                  | Avoid                                      |
-| ----------- | ------------------------------------------------------------------------------------------- | ------------------------------------------ |
-| `primary`   | The one main action of a view or section: quote, contact, publish, sign in                  | More than one per section                  |
-| `secondary` | An alternative next to a primary, or a main action that should not compete with the content | Destructive confirmations without a dialog |
-| `ghost`     | Low-emphasis actions inside toolbars, cards and menus: edit, filter, cancel                 | The main call to action                    |
-| `tertiary`  | Underlined blue text that closes a block or a list: view all, read more                     | Icons; actions inside forms                |
-| `skip`      | Keyboard shortcut to the main content, revealed on focus                                    | General page actions                       |
-
-| Size | Height | Use it for                            |
-| ---- | ------ | ------------------------------------- |
-| `lg` | 50px   | Heroes, sections and forms (default)  |
-| `md` | 44px   | Cards, dialogs and dense sections     |
-| `sm` | 44px   | Bars and tables, where width is tight |
-
-### Tone
-
-`tone` is independent of the tier and marks what the action does, not how loud it is.
-
-| Tone      | Use it for                                                                              | Avoid                                                                          |
-| --------- | --------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
-| `default` | Every action that creates, saves, navigates or opens                                    |                                                                                |
-| `danger`  | Actions that destroy or take away: delete a record, revoke an invitation, remove access | Cancel, close or undo (they lose nothing); more than one danger action per row |
-
-- `primary` + `danger` fills with `action-danger` (the same red in both themes) and white text. Use
-  it only as the confirm button of a `ConfirmDialog`, never as the first click.
-- `secondary` and `ghost` + `danger` color their text and border with `status-danger` and tint
-  with `status-danger-subtle` on hover. Use `ghost` for the row or card action that opens the
-  confirmation (`<Button variant="ghost" size="sm" tone="danger" icon="trash">Delete</Button>`).
-- A delete carries the `trash` icon; revoke or remove access keeps the icon of its object.
-- `tertiary` has no danger tone (the prop is typed out).
-- A destructive action is always confirmed: the trigger opens a `ConfirmDialog` with
-  `tone="danger"`, which names what will be lost.
+A destructive action is always confirmed: the trigger is `dangerGhost` and opens a
+`ConfirmDialog` with `tone="danger"`, whose confirm button is `danger` and which names what will
+be lost.
 
 Order: buttons side by side always sit by variant from right to left: `primary` on the right,
-then `secondary`, `ghost` and `tertiary` on the left. Write them in that visual order, lowest
+then `secondary` and `ghost` on the left. Write them in that visual order, lowest
 first, so the source follows the screen. In a form every button sits on the right in that
 order, and when the row wraps the `primary` keeps the top line (`flex-wrap: wrap-reverse`).
 Stacked in a column, the `primary` goes on top: groups that stack on phones (`Hero`,
 `ContactBand`) reverse the column for it. Components that build
 their own buttons (`ActionBar`, `ApprovalItem`, `Dialog`, `CookieConsent`) already place them.
 
-States: hover, focus (ring), `disabled`, `loading` (`aria-busy`, `loadingLabel` with the state
-in progress). Loading replaces the icon with a spinner; tertiary instead animates its underline
-from left to right and never displays an icon. With `href` the button renders a link; external
-links (`target="_blank"`) get `rel="noopener noreferrer"`.
+A link that must look like an action uses `asChild` with the anchor or the router link as its
+only child; an external one carries `target="_blank"` and `rel="noopener noreferrer"`.
 
 ## Icon button
 
@@ -234,7 +208,7 @@ Plain HTML (Astro, Django) uses the same classes: `w-text--<style>` and `w-tone-
 | `inline` | Links inside running text                                        |
 | `list`   | Footer and navigation lists; `current` marks the page on display |
 
-The uppercase action link is `Button` with `variant="tertiary"`. `external` opens another site
+The uppercase action link is `Button` with `variant="ghost"` and `asChild`. `external` opens another site
 in a new tab and shows `arrow-square-out` before the text (icons always lead).
 
 ## Eyebrow and Index
@@ -618,13 +592,12 @@ opening another in the same render cross-fades between them. `ConfirmDialog` add
 and cancellation actions and closes the same way.
 
 - `tone="danger"` is for destructive confirmations: the confirm button becomes a red primary
-  with the `trash` icon (override it with `confirmIcon`, for example for a revoke). The title asks
+  with the `Trash2` icon (override it with `confirmIcon`, for example for a revoke). The title asks
   the question with the record's name ("Delete Acme?") and the body says what is lost and that it
   cannot be undone. The confirm label repeats the verb ("Delete"), never "OK" or "Yes".
-- `loading` with `loadingLabel` ("Deleting") shows a spinner on the confirm button and blocks a
+- `loading` with `loadingReason` ("Deleting") shows a spinner on the confirm button and blocks a
   second click while the caller's request runs; the caller closes the dialog when it succeeds and
-  shows the error inside `children` (a danger `Notice`) when it fails. Use `w-dialog-trigger` on a button that opens a dialog
-  for a consistent minimum width and wrapping long labels. `Pagination` is controlled by the caller and
+  shows the error inside `children` (a danger `Notice`) when it fails. `Pagination` is controlled by the caller and
   requires localized labels for navigation, page numbers and the disabled navigation tooltips.
   Previous and next remain visible even at the first or last page. Below 640px the page numbers
   take their own row, centred, above previous and next.
@@ -632,7 +605,7 @@ and cancellation actions and closes the same way.
 ## Floating actions and upload
 
 `FloatingActions` positions a group of shortcuts. The product supplies their behavior.
-`FileUpload` opens the file selector with a tertiary button and passes selected files to the caller,
+`FileUpload` opens the file selector with a ghost button and passes selected files to the caller,
 which handles validation and upload.
 
 ## Project brief and bento
@@ -789,7 +762,7 @@ Layout:
   `PasswordRecovery`); `SignInForm` keeps one column.
 - A code input and its submit button share a row, two columns, one below the breakpoint.
 - Every other button sits on the right, by variant from right to left: primary, secondary,
-  tertiary; when the row wraps, the primary keeps the top line. A form never shows two buttons
+  ghost; when the row wraps, the primary keeps the top line. A form never shows two buttons
   of the same tier side by side; a further action takes `ghost` (resend in the recovery).
 - `SignInForm` and `SignUpForm` take optional identity providers (`providers`, `socialLabels`,
   `onProvider`): any of Google, GitHub and LinkedIn above the form, one equal column each at

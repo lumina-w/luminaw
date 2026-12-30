@@ -1,5 +1,6 @@
+import { Check, Cpu, type LucideIcon } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import { Button, Notice, type IconName, type StatusTone } from '@luminaw/ui';
+import { Button, Notice, type StatusTone } from '@luminaw/ui';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { apiRequest } from '@/lib/api';
 import { isPending } from '@/lib/outbox';
@@ -56,7 +57,7 @@ export interface Move {
   key: string;
   label: string;
   url: string;
-  icon?: IconName;
+  icon?: LucideIcon;
   primary?: boolean;
   /** Ask for these fields in a dialog before posting. */
   fields?: FieldSpec[];
@@ -105,9 +106,9 @@ export function Moves({ moves, onDone }: { moves: Move[]; onDone: () => void }) 
             type="button"
             size="sm"
             variant={move.primary ? 'primary' : 'secondary'}
-            icon={move.icon ?? 'check'}
+            icon={move.icon ?? Check}
             loading={busy === move.key}
-            loadingLabel={t.work.saving}
+            loadingReason={t.work.saving}
             onClick={() => void run(move)}
           >
             {move.label}
@@ -178,9 +179,9 @@ export function AgentButton({
         <Button
           type="button"
           size="sm"
-          icon="cpu"
+          icon={Cpu}
           loading={busy}
-          loadingLabel={t.work.saving}
+          loadingReason={t.work.saving}
           onClick={() => void ask()}
         >
           {label}

@@ -1,3 +1,4 @@
+import { Check, ExternalLink } from 'lucide-react';
 import { useEffect, useState, type FormEvent } from 'react';
 import {
   Badge,
@@ -107,7 +108,7 @@ export function OfficeLivePage() {
                             type="button"
                             size="sm"
                             variant="secondary"
-                            icon="arrow-square-out"
+                            icon={ExternalLink}
                             onClick={() => setOpenRun(run.id)}
                             aria-label={`${t.work.seeTask} ${run.task_title}`}
                           >
@@ -357,7 +358,7 @@ export function CompanySettingsPage() {
             ))}
           </div>
           <div className="flex justify-end">
-            <Button type="submit" icon="check" loading={saving} loadingLabel={t.work.saving}>
+            <Button type="submit" icon={Check} loading={saving} loadingReason={t.work.saving}>
               {t.common.save}
             </Button>
           </div>

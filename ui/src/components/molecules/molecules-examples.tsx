@@ -16,7 +16,7 @@ import { Breadcrumbs } from '@/components/molecules/breadcrumbs/breadcrumbs';
 import { PageLoader } from '@/components/molecules/page-loader/page-loader';
 import { Tabs } from '@/components/molecules/tabs/tabs';
 import { Text } from '@/components/atoms/text/text';
-import { Button } from '@/components/atoms/button/button';
+import { Button } from '@/components/atoms/button';
 import { DropdownMenu } from '@/components/molecules/dropdown-menu/dropdown-menu';
 import { SegmentedFilter } from '@/components/molecules/segmented-filter/segmented-filter';
 import { Accordion, Disclosure } from '@/components/molecules/disclosure/disclosure';
@@ -41,8 +41,8 @@ export const Logos: Story = {
         <Logo
           brand="lumina-w"
           product={
-            <Button href="#docs" variant="tertiary">
-              Docs
+            <Button asChild variant="ghost">
+              <a href="#docs">Docs</a>
             </Button>
           }
           size="sm"
@@ -51,8 +51,8 @@ export const Logos: Story = {
         <Logo
           brand="lumina-w"
           product={
-            <Button href="#app" variant="tertiary">
-              App
+            <Button asChild variant="ghost">
+              <a href="#app">App</a>
             </Button>
           }
           size="sm"

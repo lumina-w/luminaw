@@ -5,6 +5,7 @@
 @import '@luminaw/ui/tokens.css' layer(base);
 @import '@luminaw/ui/theme.css';
 @import '@luminaw/ui/styles.css' layer(wui);
+@source '../../node_modules/@luminaw/ui/dist'; /* allow-parent-path: Tailwind skips node_modules, so the library's compiled components are added by path */
 
 .mfa-code-form__row {
   display: flex;

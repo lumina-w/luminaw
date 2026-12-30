@@ -1,3 +1,4 @@
+import { Copy, Mail, Plus, X } from 'lucide-react';
 import { useEffect, useState, type FormEvent } from 'react';
 import {
   Badge,
@@ -139,7 +140,7 @@ export function InvitationsPage() {
   return (
     <div className="grid gap-(--w-space-6)">
       <div className="flex flex-wrap items-center justify-end gap-(--w-space-4)">
-        <Button type="button" variant="secondary" icon="plus" onClick={openForm}>
+        <Button type="button" variant="secondary" icon={Plus} onClick={openForm}>
           {p.invite}
         </Button>
       </div>
@@ -189,16 +190,16 @@ export function InvitationsPage() {
             <GrantsFields value={grants} products={products} onChange={setGrants} />
           </div>
           <div className="flex flex-nowrap justify-center gap-(--w-space-3)">
-            <Button type="button" variant="secondary" icon="x" onClick={() => setShowForm(false)}>
+            <Button type="button" variant="secondary" icon={X} onClick={() => setShowForm(false)}>
               {t.common.cancel}
             </Button>
             <Button
               type="submit"
-              icon="envelope"
+              icon={Mail}
               disabled={!canSubmit}
               disabledReason={t.common.completeFields}
               loading={submitting}
-              loadingLabel={p.inviting}
+              loadingReason={p.inviting}
             >
               {p.invite}
             </Button>
@@ -231,7 +232,7 @@ export function InvitationsPage() {
             </Text>
             <Button
               type="button"
-              icon="copy"
+              icon={Copy}
               onClick={() => void navigator.clipboard?.writeText(issued.invite_url)}
             >
               {p.copyLink}
@@ -276,7 +277,6 @@ export function InvitationsPage() {
                     type="button"
                     size="sm"
                     variant="ghost"
-                    icon="x"
                     onClick={() => void revoke(invitation)}
                   >
                     {p.revoke}

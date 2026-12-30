@@ -1,3 +1,4 @@
+import { Plus, X } from 'lucide-react';
 import {
   Badge,
   Card,
@@ -240,7 +241,7 @@ export function KPIsPage() {
                     key: 'value',
                     label: e.enterValue,
                     url: `/api/v1/executive/kpis/${kpi.id}/values/`,
-                    icon: 'plus',
+                    icon: Plus,
                     fields: [
                       {
                         name: 'period',
@@ -339,7 +340,7 @@ export function DecisionsPage() {
                           key: 'reverse',
                           label: e.reverse,
                           url: `/api/v1/executive/decisions/${decision.id}/reverse/`,
-                          icon: 'x',
+                          icon: X,
                           fields: [
                             { name: 'text', label: e.why, kind: 'textarea', required: true },
                           ],

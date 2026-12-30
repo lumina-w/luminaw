@@ -1,3 +1,4 @@
+import { Copy, Cpu, Search } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
 import {
   Badge,
@@ -63,7 +64,7 @@ export function KnowledgeLibraryPage({ stale = false }: { stale?: boolean }) {
         initial={{ kind: 'policy', review_every_days: '180' }}
         toolbar={
           owner && !stale ? (
-            <Button type="button" variant="secondary" icon="copy" onClick={() => void sync()}>
+            <Button type="button" variant="secondary" icon={Copy} onClick={() => void sync()}>
               {k.rebuild}
             </Button>
           ) : undefined
@@ -209,11 +210,11 @@ export function KnowledgeAskPage() {
             <div>
               <Button
                 type="submit"
-                icon="cpu"
+                icon={Cpu}
                 disabled={!question.trim()}
                 disabledReason={t.common.completeFields}
                 loading={busy === 'ask'}
-                loadingLabel={t.work.saving}
+                loadingReason={t.work.saving}
               >
                 {k.askButton}
               </Button>
@@ -258,12 +259,12 @@ export function KnowledgeAskPage() {
             </Field>
             <Button
               type="submit"
-              icon="magnifying-glass"
+              icon={Search}
               variant="secondary"
               disabled={!query.trim()}
               disabledReason={t.common.completeFields}
               loading={busy === 'search'}
-              loadingLabel={t.work.saving}
+              loadingReason={t.work.saving}
             >
               {k.searchButton}
             </Button>

@@ -1,7 +1,7 @@
 'use client';
 
 import { useRef, useState, type ReactNode } from 'react';
-import { IconButton } from '@/components/atoms/button/button';
+import { IconButton } from '@/components/atoms/icon-button';
 import { Textarea } from '@/components/atoms/form/form';
 import { Tabs } from '@/components/molecules/tabs/tabs';
 import type { IconName } from '@/icons/icon-data';

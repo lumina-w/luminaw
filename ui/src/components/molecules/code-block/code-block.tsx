@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { cn } from '@/lib/cn';
-import { IconButton } from '@/components/atoms/button/button';
+import { IconButton } from '@/components/atoms/icon-button';
 
 export interface CodeBlockProps {
   children: string;

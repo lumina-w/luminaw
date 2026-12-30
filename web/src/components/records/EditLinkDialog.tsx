@@ -1,3 +1,4 @@
+import { Check, X } from 'lucide-react';
 import { useEffect, useState, type FormEvent } from 'react';
 import { Button, Dialog, Field, Input, Notice, Text, Textarea } from '@luminaw/ui';
 import { useLanguage } from '@/contexts/LanguageContext';
@@ -102,16 +103,16 @@ export function EditLinkDialog({ link, onClose, onSaved, onRequested }: EditLink
           </Field>
         </div>
         <div className="flex flex-nowrap justify-center gap-(--w-space-3)">
-          <Button type="button" variant="secondary" icon="x" onClick={onClose}>
+          <Button type="button" variant="secondary" icon={X} onClick={onClose}>
             {t.common.cancel}
           </Button>
           <Button
             type="submit"
-            icon="check"
+            icon={Check}
             disabled={!canSubmit}
             disabledReason={t.common.completeFields}
             loading={submitting}
-            loadingLabel={t.products.saving}
+            loadingReason={t.products.saving}
           >
             {t.common.save}
           </Button>

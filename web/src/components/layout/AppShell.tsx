@@ -1,3 +1,4 @@
+import { LogOut } from 'lucide-react';
 import {
   Breadcrumbs,
   ConfirmDialog,
@@ -298,7 +299,7 @@ export function AppShell() {
           open={confirmingSignOut}
           title={t.offline.status.signOutTitle}
           tone="danger"
-          confirmIcon="sign-out"
+          confirmIcon={LogOut}
           confirmLabel={t.offline.status.signOutConfirm}
           cancelLabel={t.offline.status.signOutCancel}
           onConfirm={() => {

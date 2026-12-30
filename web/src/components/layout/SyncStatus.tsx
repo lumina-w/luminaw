@@ -1,3 +1,4 @@
+import { RefreshCw } from 'lucide-react';
 import { Button, Dialog, Icon, IconButton, List, Text, Tooltip, type IconName } from '@luminaw/ui';
 import { useEffect, useRef, useState } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
@@ -201,7 +202,7 @@ export function SyncStatus() {
                     </span>
                     <Button
                       type="button"
-                      variant="tertiary"
+                      variant="ghost"
                       size="sm"
                       onClick={() => discardFailed(item.id)}
                     >
@@ -245,9 +246,9 @@ export function SyncStatus() {
             <Button
               type="button"
               size="sm"
-              icon="arrows-clockwise"
+              icon={RefreshCw}
               loading={online && syncing}
-              loadingLabel={copy.status.syncing}
+              loadingReason={copy.status.syncing}
               disabled={!online || !waiting}
               disabledReason={!online ? copy.disabledReason : copy.status.nothingToSync}
               onClick={() => void syncOutbox().catch(() => {})}

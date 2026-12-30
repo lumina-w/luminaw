@@ -1,6 +1,7 @@
+import { Plus } from 'lucide-react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import luminaWIcon from '@/brands/lumina-w/generated/icon-192.png';
-import { Button } from '@/components/atoms/button/button';
+import { Button } from '@/components/atoms/button';
 import { Breadcrumbs } from '@/components/molecules/breadcrumbs/breadcrumbs';
 import { EmptyState } from '@/components/molecules/empty-state/empty-state';
 import { Logo } from '@/components/molecules/logo/logo';
@@ -42,7 +43,7 @@ const page = (
       <PageHeader
         title="Prospectos"
         description="A quién contactar y cuándo."
-        actions={<Button icon="plus">Crear prospecto</Button>}
+        actions={<Button icon={Plus}>Crear prospecto</Button>}
       />
     }
   >

@@ -1,3 +1,4 @@
+import { ArrowRight } from 'lucide-react';
 import { useEffect, useState, type FormEvent } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { Button, Field, Input, Notice, PasswordInput, Text } from '@luminaw/ui';
@@ -134,11 +135,11 @@ export function InvitePage() {
         <Actions>
           <Button
             type="submit"
-            icon="arrow-right"
+            icon={ArrowRight}
             disabled={!canSubmit}
             disabledReason={t.common.completeFields}
             loading={submitting}
-            loadingLabel={i.creating}
+            loadingReason={i.creating}
           >
             {i.create}
           </Button>

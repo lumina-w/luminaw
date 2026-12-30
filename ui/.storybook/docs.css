@@ -1,0 +1,298 @@
+.sbdocs-wrapper.sbdocs-wrapper {
+  background-color: var(--w-color-bg-surface);
+  color: var(--w-color-text-primary);
+}
+
+.sbdocs-content.sbdocs-content {
+  color: var(--w-color-text-primary);
+}
+
+/* A page wider than its column shows the page behind the docs column past its edge;
+   it takes the column's colour, so the whole width reads as one surface. */
+html:has(.sbdocs-wrapper),
+body:has(.sbdocs-wrapper) {
+  background-color: var(--w-color-bg-surface);
+}
+
+/* A preview cell (PreviewCell in blocks.tsx) is as wide as its example, which it centers both
+   ways; the text columns share the rest. */
+.sbdocs-content.sbdocs-content td[data-preview-cell]:not([data-theme-preview] *) {
+  vertical-align: middle;
+  width: 1%;
+}
+
+/* Previews and samples (sb-unstyled) keep the component's own colour and margins. */
+.sbdocs-content :is(h1, h2, h3, h4, h5, h6, p, li, td, th, blockquote):not(.sb-unstyled *) {
+  color: inherit;
+}
+
+.sbdocs-content :is(a, a code):not(.sb-unstyled *) {
+  color: var(--w-color-text-link);
+}
+
+/* Table rules style the page's own tables, never one a component renders inside a preview
+   (Calendar). Owner rules, checked in tests/docs-rules.ts: every docs table takes the full width
+   of its column, everything in it (header cells included) is centered both ways, and text wraps
+   only between words, never cut or broken inside one (code breaks at its separators through the
+   <wbr> of BreakableCode). */
+.sbdocs-content.sbdocs-content table:not([data-theme-preview] *) {
+  width: 100%;
+}
+.sbdocs-content.sbdocs-content table :is(th, td):not([data-theme-preview] *) {
+  color: var(--w-color-text-primary);
+  border-color: var(--w-color-border-default);
+  text-align: center;
+  vertical-align: middle;
+  overflow-wrap: normal;
+  word-break: keep-all;
+  hyphens: none;
+}
+
+/* One width set per table kind, the same on every page: ComponentTokens sets its columns in a
+   colgroup, the Props table below, the keyboard table 30 % for the key, Do and don't half each. */
+.sbdocs-content.sbdocs-content table[data-table-kind]:not([data-theme-preview] *) {
+  table-layout: fixed;
+}
+.sbdocs-content
+  table:has(> thead > tr > th:first-child:nth-last-child(2)):not(:has(td > kbd))
+  > thead
+  > tr
+  > th:not([data-theme-preview] *) {
+  width: 50%;
+}
+
+/* Tailwind's preflight drops list markers; numbered lists such as Anatomy keep them. */
+.sbdocs-content ol:not(.sb-unstyled *) {
+  list-style: decimal;
+}
+
+.sbdocs-content table :is(thead, tbody) > tr:not([data-theme-preview] *) {
+  background-color: var(--w-color-bg-surface);
+  border-color: var(--w-color-border-default);
+}
+
+.sbdocs-content table tbody > tr:nth-child(even):not([data-theme-preview] *) {
+  background-color: var(--w-color-bg-subtle);
+}
+
+.sbdocs-content :not(pre) > code:not(.sb-unstyled *) {
+  color: inherit;
+  background-color: var(--w-color-bg-subtle);
+  border-color: var(--w-color-border-default);
+}
+
+/* Component pages never scroll sideways (only Guides and Foundations may): their tables take
+   the column width and long code wraps at its separators instead of widening a cell. */
+.sbdocs-content :is(td, th) code:not(.sb-unstyled *) {
+  white-space: normal;
+  overflow-wrap: normal;
+  word-break: keep-all;
+}
+
+/* A component page (it carries a Props table) fits its column: tables take the column width
+   with fixed layouts, and the examples inside shrink to their cell. */
+.sbdocs-content:has([data-props-table]) table:not([data-theme-preview] *) {
+  width: 100%;
+  table-layout: fixed;
+}
+
+/* Every preview centers its example both ways: the story wrappers inside a card stretch to it, so
+   the decorator in preview.tsx can center. */
+/* A preview is the containing block of the panels that float in it (Popover, Menu): the panel is
+   placed and clipped inside its own card and never covers the next column. A Tooltip bubble
+   renders in a portal outside the preview, so it is never clipped (owner rule). */
+.sbdocs-content [data-theme-preview] {
+  contain: layout paint;
+}
+/* The panel's height follows the window (Radix measures the room left below it); in a preview it
+   keeps its full height whatever the scroll. */
+.sbdocs-content [data-theme-preview] [data-radix-popper-content-wrapper] > * {
+  max-height: none;
+}
+.sbdocs-content [data-theme-preview],
+.sbdocs-content [data-theme-preview] > .sb-story,
+.sbdocs-content [data-theme-preview] > .sb-story > div {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+/* Storybook styles the cells of every table inside a docs table, previews included (its
+   :where(table:not(.sb-unstyled)) tr td reaches a Calendar day through the docs table around it).
+   Reverting to the layered styles gives those cells back the component's own padding and border. */
+.sbdocs-content.sbdocs-content [data-theme-preview] :is(table, tr, th, td) {
+  all: revert-layer;
+}
+
+/* Keyboard tables: a narrow Key column. */
+.sbdocs-content:has([data-props-table])
+  table:has(td > kbd)
+  th:first-child:not([data-theme-preview] *) {
+  width: 30%;
+}
+
+/* Props: Name, Required, Type, Default, Description. Default holds a whole literal such as
+   "horizontal", which never breaks, so it gets the width Required does not need. */
+.sbdocs-content [data-props-table] th:nth-child(1):not([data-theme-preview] *) {
+  width: 20%;
+}
+.sbdocs-content [data-props-table] th:nth-child(2):not([data-theme-preview] *) {
+  width: 13%;
+}
+.sbdocs-content [data-props-table] th:nth-child(3):not([data-theme-preview] *) {
+  width: 20%;
+}
+.sbdocs-content [data-props-table] th:nth-child(4):not([data-theme-preview] *) {
+  width: 18%;
+}
+
+/* Below 640 px of docs column (720 px of window, the column has 40 px of padding on each side and
+   the Contents list only shows from 1024 px) a Do and don't table stacks: each example takes the
+   whole column, Do above Don't, labelled in place of the hidden header row. */
+@media (max-width: 719.98px) {
+  .sbdocs-content table:has([data-practice-example]) thead {
+    display: none;
+  }
+  .sbdocs-content table:has([data-practice-example]) :is(tbody, tr, td) {
+    display: block;
+    width: 100%;
+  }
+  .sbdocs-content table:has([data-practice-example]) td::before {
+    display: block;
+    margin-bottom: 0.25rem;
+    font-weight: 600;
+  }
+  .sbdocs-content table:has([data-practice-example]) td:nth-child(1)::before {
+    content: 'Do';
+  }
+  .sbdocs-content table:has([data-practice-example]) td:nth-child(2)::before {
+    content: "Don't";
+  }
+}
+
+/* Below 640 px of docs column a ComponentTokens or Props table has no room for its five or six
+   columns: each row becomes a card and each filled cell a block, its column name above its value
+   in place of the hidden header row. The doubled class and :not() outrank the 1% width a preview
+   cell takes in a table row. */
+@media (max-width: 719.98px) {
+  .sbdocs-content
+    :is(table[data-table-kind='component-tokens'], [data-props-table] table)
+    :is(colgroup, thead) {
+    display: none;
+  }
+  .sbdocs-content
+    :is(table[data-table-kind='component-tokens'], [data-props-table] table)
+    :is(tbody, tr) {
+    display: block;
+    width: 100%;
+  }
+  .sbdocs-content
+    :is(table[data-table-kind='component-tokens'], [data-props-table] table)
+    tbody
+    > tr {
+    border-width: 1px;
+    border-style: solid;
+  }
+  .sbdocs-content
+    :is(table[data-table-kind='component-tokens'], [data-props-table] table)
+    tbody
+    > tr
+    + tr {
+    border-top-width: 0;
+  }
+  .sbdocs-content.sbdocs-content
+    :is(table[data-table-kind='component-tokens'], [data-props-table] table)
+    td:not([data-theme-preview] *) {
+    display: block;
+    width: 100%;
+    border-width: 0;
+  }
+  .sbdocs-content.sbdocs-content
+    :is(table[data-table-kind='component-tokens'], [data-props-table] table)
+    td:not([data-theme-preview] *):is(:empty, :has(> div:empty), :has(> code:empty)) {
+    display: none;
+  }
+  .sbdocs-content
+    :is(table[data-table-kind='component-tokens'], [data-props-table] table)
+    td::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 0.25rem;
+    font-weight: 600;
+  }
+}
+
+/* Foundations only. */
+
+/* Code blocks never scroll sideways: a long line wraps between words, and only a single token
+   longer than the block (a quoted variable on a phone) breaks inside itself. Every element of
+   the block takes it, Storybook's own line wrapper included. */
+[data-docs-section='foundations'] .sbdocs-content [data-radix-scroll-area-content] {
+  min-width: 0 !important;
+}
+[data-docs-section='foundations'] .sbdocs-content pre,
+[data-docs-section='foundations'] .sbdocs-content pre * {
+  white-space: pre-wrap !important;
+  overflow-wrap: anywhere;
+}
+
+/* Below 640 px of docs column a Foundations table stacks like a ComponentTokens table: each row a
+   card, each cell a block with its column name (data-label, from docs-table-labels.ts) above its
+   value. Do and don't tables keep their own stacking. */
+@media (max-width: 719.98px) {
+  [data-docs-section='foundations']
+    .sbdocs-content
+    table:not(:has([data-practice-example])):not([data-theme-preview] *)
+    :is(colgroup, thead) {
+    display: none;
+  }
+  [data-docs-section='foundations']
+    .sbdocs-content
+    table:not(:has([data-practice-example])):not([data-theme-preview] *)
+    > tbody,
+  [data-docs-section='foundations']
+    .sbdocs-content
+    table:not(:has([data-practice-example])):not([data-theme-preview] *)
+    > tbody
+    > tr {
+    display: block;
+    width: 100%;
+  }
+  [data-docs-section='foundations']
+    .sbdocs-content
+    table:not(:has([data-practice-example])):not([data-theme-preview] *)
+    > tbody
+    > tr {
+    border-width: 1px;
+    border-style: solid;
+  }
+  [data-docs-section='foundations']
+    .sbdocs-content
+    table:not(:has([data-practice-example])):not([data-theme-preview] *)
+    > tbody
+    > tr
+    + tr {
+    border-top-width: 0;
+  }
+  [data-docs-section='foundations']
+    .sbdocs-content.sbdocs-content
+    table:not(:has([data-practice-example])):not([data-theme-preview] *)
+    > tbody
+    > tr
+    > td {
+    display: block;
+    width: 100%;
+    border-width: 0;
+  }
+  [data-docs-section='foundations']
+    .sbdocs-content
+    table:not(:has([data-practice-example])):not([data-theme-preview] *)
+    > tbody
+    > tr
+    > td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 0.25rem;
+    font-weight: 600;
+  }
+}

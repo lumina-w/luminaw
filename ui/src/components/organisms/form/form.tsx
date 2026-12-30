@@ -1,5 +1,6 @@
+import { ArrowRight } from 'lucide-react';
 import type { FormHTMLAttributes, ReactNode } from 'react';
-import { Button } from '@/components/atoms/button/button';
+import { Button } from '@/components/atoms/button';
 import { Heading, Text } from '@/components/atoms/text/text';
 import { cn } from '@/lib/cn';
 export interface FormProps extends Omit<FormHTMLAttributes<HTMLFormElement>, 'title'> {
@@ -42,7 +43,7 @@ export function Form({
       <div className="w-form-layout__fields">{children}</div>
       <div className="w-form-layout__actions">
         {cancel}
-        <Button type="submit" icon="arrow-right" loading={pending} loadingLabel={pendingLabel}>
+        <Button type="submit" icon={ArrowRight} loading={pending} loadingReason={pendingLabel}>
           {submitLabel}
         </Button>
       </div>

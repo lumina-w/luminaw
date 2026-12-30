@@ -1,3 +1,4 @@
+import { Check, Plus, X } from 'lucide-react';
 import { localizeSeededText } from '@/i18n/translations';
 import { LoadingPage } from '@/components/layout/LoadingPage';
 import { Link, useParams } from 'react-router-dom';
@@ -107,7 +108,7 @@ export function ServicesPage() {
           <Button
             type="button"
             variant="secondary"
-            icon="plus"
+            icon={Plus}
             disabled={submitting}
             disabledReason={t.services.saving}
             aria-expanded={showForm}
@@ -184,16 +185,16 @@ export function ServicesPage() {
               </div>
             </div>
             <div className="flex flex-nowrap justify-center gap-(--w-space-3)">
-              <Button type="button" variant="secondary" icon="x" onClick={() => setShowForm(false)}>
+              <Button type="button" variant="secondary" icon={X} onClick={() => setShowForm(false)}>
                 {t.common.cancel}
               </Button>
               <Button
                 type="submit"
-                icon="check"
+                icon={Check}
                 disabled={!canSubmitCreate}
                 disabledReason={t.common.completeFields}
                 loading={submitting}
-                loadingLabel={t.services.saving}
+                loadingReason={t.services.saving}
               >
                 {t.common.save}
               </Button>
@@ -240,7 +241,6 @@ export function ServicesPage() {
                     type="button"
                     variant="ghost"
                     size="sm"
-                    icon="pencil-simple"
                     aria-label={`${t.common.edit} ${localizeSeededText(service.name, locale)}`}
                     onClick={() => openForm(service)}
                   >
@@ -248,10 +248,8 @@ export function ServicesPage() {
                   </Button>
                   <Button
                     type="button"
-                    variant="ghost"
+                    variant="dangerGhost"
                     size="sm"
-                    icon="trash"
-                    tone="danger"
                     aria-label={`${t.common.delete} ${localizeSeededText(service.name, locale)}`}
                     onClick={() => setDeleting(service)}
                   >

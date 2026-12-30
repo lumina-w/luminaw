@@ -1,3 +1,4 @@
+import { ArrowRight, Check } from 'lucide-react';
 import { render } from '@testing-library/react';
 import type { ReactElement, Ref } from 'react';
 import { describe, expect, it } from 'vitest';
@@ -60,7 +61,7 @@ const cases: Array<[string, (native: Native) => ReactElement]> = [
   [
     'Button',
     (native) => (
-      <Button icon="check" {...native}>
+      <Button icon={Check} {...native}>
         Save
       </Button>
     ),
@@ -68,8 +69,8 @@ const cases: Array<[string, (native: Native) => ReactElement]> = [
   [
     'Button as a link',
     (native) => (
-      <Button href="/plans" icon="arrow-right" {...native}>
-        Plans
+      <Button asChild icon={ArrowRight} {...native}>
+        <a href="/plans">Plans</a>
       </Button>
     ),
   ],

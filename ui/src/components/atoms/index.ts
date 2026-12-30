@@ -5,15 +5,16 @@ export type {
   StatusBadgeProps,
   StatusTone,
 } from '@/components/atoms/badge/badge';
-export { Button, IconButton, buttonClassName } from '@/components/atoms/button/button';
+export { Button } from '@/components/atoms/button';
 export type {
+  ButtonIconProps,
+  ButtonLoadingProps,
   ButtonProps,
   ButtonSize,
-  ButtonTone,
   ButtonVariant,
-  IconButtonProps,
-  IconButtonSize,
-} from '@/components/atoms/button/button';
+} from '@/components/atoms/button';
+export { IconButton } from '@/components/atoms/icon-button';
+export type { IconButtonProps, IconButtonSize } from '@/components/atoms/icon-button';
 export { Chip, FilterChip } from '@/components/atoms/chip/chip';
 export type { ChipProps, FilterChipProps } from '@/components/atoms/chip/chip';
 export { Divider } from '@/components/atoms/divider/divider';

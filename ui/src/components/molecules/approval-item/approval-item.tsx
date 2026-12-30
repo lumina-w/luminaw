@@ -1,5 +1,6 @@
+import { Check } from 'lucide-react';
 import type { ReactNode } from 'react';
-import { Button } from '@/components/atoms/button/button';
+import { Button } from '@/components/atoms/button';
 import { Heading, Text, type HeadingLevel } from '@/components/atoms/text/text';
 import { Card } from '@/components/molecules/card/card';
 import { cn } from '@/lib/cn';
@@ -64,13 +65,11 @@ export function ApprovalItem({
           <div className="w-approval-item__actions">
             <Button
               type="button"
-              variant="secondary"
-              tone="danger"
-              icon="x"
+              variant="dangerGhost"
               size="sm"
               onClick={onReject}
               loading={deciding === 'reject'}
-              loadingLabel={decidingLabel}
+              loadingReason={decidingLabel ?? rejectLabel}
               disabled={deciding === 'approve'}
               disabledReason={decidingLabel ?? ''}
             >
@@ -78,11 +77,11 @@ export function ApprovalItem({
             </Button>
             <Button
               type="button"
-              icon="check"
+              icon={Check}
               size="sm"
               onClick={onApprove}
               loading={deciding === 'approve'}
-              loadingLabel={decidingLabel}
+              loadingReason={decidingLabel ?? approveLabel}
               disabled={deciding === 'reject'}
               disabledReason={decidingLabel ?? ''}
             >

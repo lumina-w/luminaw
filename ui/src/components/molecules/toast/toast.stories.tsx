@@ -1,5 +1,6 @@
+import { Link } from 'lucide-react';
 import type { Meta } from '@storybook/react-vite';
-import { Button } from '@/components/atoms/button/button';
+import { Button } from '@/components/atoms/button';
 import { Toast, ToastRegion, useToasts } from '@/components/molecules/toast/toast';
 import { Modes } from '@/components/story-kit';
 
@@ -48,7 +49,7 @@ function ToastDemo() {
   return (
     <>
       <Button
-        icon="link"
+        icon={Link}
         onClick={() => show({ title: 'Link copied', children: 'The link is ready to share.' })}
         size="md"
         variant="secondary"

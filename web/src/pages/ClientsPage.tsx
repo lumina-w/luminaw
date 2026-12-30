@@ -1,3 +1,4 @@
+import { Check, Plus, X } from 'lucide-react';
 import { LoadingPage } from '@/components/layout/LoadingPage';
 import { useEffect, useState, type FormEvent } from 'react';
 import {
@@ -110,7 +111,7 @@ export function ClientsPage() {
           <Button
             type="button"
             variant="secondary"
-            icon="plus"
+            icon={Plus}
             disabled={submitting}
             disabledReason={t.clients.saving}
             aria-expanded={showForm}
@@ -188,16 +189,16 @@ export function ClientsPage() {
               </div>
             </div>
             <div className="flex flex-nowrap justify-center gap-(--w-space-3)">
-              <Button type="button" variant="secondary" icon="x" onClick={() => setShowForm(false)}>
+              <Button type="button" variant="secondary" icon={X} onClick={() => setShowForm(false)}>
                 {t.common.cancel}
               </Button>
               <Button
                 type="submit"
-                icon="check"
+                icon={Check}
                 disabled={!canSubmitCreate}
                 disabledReason={t.common.completeFields}
                 loading={submitting}
-                loadingLabel={t.clients.saving}
+                loadingReason={t.clients.saving}
               >
                 {t.common.save}
               </Button>
@@ -233,7 +234,6 @@ export function ClientsPage() {
                           type="button"
                           variant="ghost"
                           size="sm"
-                          icon="pencil-simple"
                           aria-label={`${t.common.edit} ${client.name}`}
                           onClick={() => openForm(client)}
                         >
@@ -241,10 +241,8 @@ export function ClientsPage() {
                         </Button>
                         <Button
                           type="button"
-                          variant="ghost"
+                          variant="dangerGhost"
                           size="sm"
-                          icon="trash"
-                          tone="danger"
                           aria-label={`${t.common.delete} ${client.name}`}
                           onClick={() => setDeleting(client)}
                         >

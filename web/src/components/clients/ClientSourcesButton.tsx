@@ -1,3 +1,4 @@
+import { Search } from 'lucide-react';
 import { useEffect, useState, type FormEvent } from 'react';
 import { Badge, Button, Dialog, Field, Heading, Input, Notice, Text, TextLink } from '@luminaw/ui';
 import { useLanguage } from '@/contexts/LanguageContext';
@@ -49,7 +50,6 @@ export function ClientSourcesButton({
         type="button"
         variant="ghost"
         size="sm"
-        icon="link"
         aria-label={`${t.clientSources.title} · ${name}`}
         onClick={() => setOpen(true)}
       >
@@ -130,7 +130,7 @@ function ClientSourcesPanel({ clientId, readOnly }: { clientId: number; readOnly
       {error && (
         <Notice tone="danger">
           {copy.errors[error as keyof typeof copy.errors] ?? copy.errors.generic}{' '}
-          <Button type="button" variant="tertiary" onClick={refresh}>
+          <Button type="button" variant="ghost" onClick={refresh}>
             {t.companyConnections.retry}
           </Button>
         </Notice>
@@ -166,7 +166,6 @@ function ClientSourcesPanel({ clientId, readOnly }: { clientId: number; readOnly
                     <Button
                       type="button"
                       variant="ghost"
-                      icon={contact.verified ? 'x' : 'check'}
                       disabled={loading || saving}
                       disabledReason={copy.loading}
                       onClick={() =>
@@ -197,7 +196,7 @@ function ClientSourcesPanel({ clientId, readOnly }: { clientId: number; readOnly
                   />
                 )}
               </Field>
-              <Button type="submit" variant="secondary" icon="magnifying-glass">
+              <Button type="submit" variant="secondary" icon={Search}>
                 {copy.find}
               </Button>
             </form>
@@ -253,7 +252,6 @@ function ClientSourcesPanel({ clientId, readOnly }: { clientId: number; readOnly
                           type="button"
                           variant="ghost"
                           size="sm"
-                          icon={item.link_id ? 'x' : 'link'}
                           disabled={loading || saving}
                           disabledReason={copy.loading}
                           aria-label={`${item.link_id ? copy.unlink : copy.link} · ${item.title || copy.unavailable}`}

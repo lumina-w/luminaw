@@ -1,3 +1,4 @@
+import { Check, Plus, X } from 'lucide-react';
 import { LoadingPage } from '@/components/layout/LoadingPage';
 import { useEffect, useState, type FormEvent } from 'react';
 import {
@@ -122,7 +123,7 @@ export function ProcessesPage() {
           <Button
             type="button"
             variant="secondary"
-            icon="plus"
+            icon={Plus}
             disabled={submitting}
             disabledReason={t.processes.saving}
             aria-expanded={showForm}
@@ -183,16 +184,16 @@ export function ProcessesPage() {
               </Field>
             </div>
             <div className="flex flex-nowrap justify-center gap-(--w-space-3)">
-              <Button type="button" variant="secondary" icon="x" onClick={() => setShowForm(false)}>
+              <Button type="button" variant="secondary" icon={X} onClick={() => setShowForm(false)}>
                 {t.common.cancel}
               </Button>
               <Button
                 type="submit"
-                icon="check"
+                icon={Check}
                 disabled={!canSubmitCreate}
                 disabledReason={t.common.completeFields}
                 loading={submitting}
-                loadingLabel={t.processes.saving}
+                loadingReason={t.processes.saving}
               >
                 {t.common.save}
               </Button>
@@ -249,7 +250,6 @@ export function ProcessesPage() {
                     type="button"
                     variant="ghost"
                     size="sm"
-                    icon="pencil-simple"
                     aria-label={`${t.common.edit} ${guide.title}`}
                     onClick={() => openForm(guide)}
                   >
@@ -257,10 +257,8 @@ export function ProcessesPage() {
                   </Button>
                   <Button
                     type="button"
-                    variant="ghost"
+                    variant="dangerGhost"
                     size="sm"
-                    icon="trash"
-                    tone="danger"
                     aria-label={`${t.common.delete} ${guide.title}`}
                     onClick={() => setDeleting(guide)}
                   >

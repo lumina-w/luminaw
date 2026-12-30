@@ -11,6 +11,8 @@ export default defineConfig({
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),
+      '@scripts': fileURLToPath(new URL('./scripts', import.meta.url)),
+      '@tests': fileURLToPath(new URL('./tests', import.meta.url)),
     },
   },
   build: {
@@ -31,6 +33,8 @@ export default defineConfig({
         'react/jsx-runtime',
         'react/jsx-dev-runtime',
         /^@radix-ui\//,
+        'lucide-react',
+        'tailwind-merge',
       ],
       output: {
         preserveModules: true,

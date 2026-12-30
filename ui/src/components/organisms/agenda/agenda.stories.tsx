@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Badge } from '@/components/atoms/badge/badge';
-import { Button } from '@/components/atoms/button/button';
+import { Button } from '@/components/atoms/button';
 import { Modes } from '@/components/story-kit';
 import { Agenda } from '@/components/organisms/agenda/agenda';
 
@@ -31,7 +31,7 @@ export const Default: Story = {
                 tone: 'danger',
                 status: <Badge variant="subtle">Vencido</Badge>,
                 actions: (
-                  <Button variant="tertiary" size="sm">
+                  <Button variant="ghost" size="sm">
                     Marcar hecho
                   </Button>
                 ),

@@ -1,7 +1,8 @@
 'use client';
 
+import { UserPlus } from 'lucide-react';
 import { useState, type FormEvent, type ReactNode } from 'react';
-import { Button } from '@/components/atoms/button/button';
+import { Button } from '@/components/atoms/button';
 import { Checkbox, Input, PasswordInput } from '@/components/atoms/form/form';
 import { Field } from '@/components/molecules/field/field';
 import { isEmail } from '@/lib/auth';
@@ -188,15 +189,15 @@ export function SignUpForm({
       </div>
       <div className="w-auth-actions">
         {onSignIn && labels.signIn && (
-          <Button type="button" variant="tertiary" onClick={onSignIn}>
+          <Button type="button" variant="ghost" onClick={onSignIn}>
             {labels.signIn}
           </Button>
         )}
         <Button
           type="submit"
-          icon="user-plus"
+          icon={UserPlus}
           loading={pending}
-          loadingLabel={labels.pending}
+          loadingReason={labels.pending}
           disabled={!filled}
           disabledReason={labels.fillRequired}
         >

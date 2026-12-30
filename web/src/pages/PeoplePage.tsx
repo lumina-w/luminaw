@@ -1,3 +1,4 @@
+import { Check, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import {
   Badge,
@@ -234,12 +235,12 @@ export function PeoplePage() {
               <GrantsFields value={grants} products={products} onChange={setGrants} />
             </div>
             <div className="flex flex-wrap justify-end gap-(--w-space-3)">
-              <Button type="button" variant="secondary" icon="x" onClick={() => setEditing(null)}>
+              <Button type="button" variant="secondary" icon={X} onClick={() => setEditing(null)}>
                 {t.common.cancel}
               </Button>
               <Button
                 type="button"
-                icon="check"
+                icon={Check}
                 disabled={
                   grants.sections.length === 0 ||
                   names.full_name.trim().split(/\s+/).length < 2 ||
@@ -247,7 +248,7 @@ export function PeoplePage() {
                 }
                 disabledReason={t.common.completeFields}
                 loading={saving}
-                loadingLabel={p.saving}
+                loadingReason={p.saving}
                 onClick={() => void save()}
               >
                 {t.common.save}
@@ -310,7 +311,6 @@ export function PeoplePage() {
                       type="button"
                       size="sm"
                       variant="ghost"
-                      icon="pencil-simple"
                       aria-label={`${t.common.edit} ${person.full_name}`}
                       onClick={() => openEdit(person)}
                     >
@@ -323,7 +323,7 @@ export function PeoplePage() {
                       type="button"
                       size="sm"
                       variant={change === 'approve' ? 'primary' : 'secondary'}
-                      icon={change === 'approve' || change === 'reactivate' ? 'check' : 'x'}
+                      icon={change === 'approve' || change === 'reactivate' ? Check : X}
                       aria-label={`${p.transitions[change]} ${person.full_name}`}
                       onClick={() => void transition(person, change)}
                     >

@@ -1,5 +1,6 @@
+import { Briefcase, Calendar } from 'lucide-react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Button } from '@/components/atoms/button/button';
+import { Button } from '@/components/atoms/button';
 import { Figure } from '@/components/molecules/figure/figure';
 import { Modes } from '@/components/story-kit';
 import logo from '@/brands/wavival/source/mark.webp';
@@ -14,11 +15,11 @@ type Story = StoryObj;
 
 const actions = (
   <>
-    <Button variant="secondary" icon="briefcase" href="#work">
-      Ver proyectos
+    <Button asChild variant="secondary" icon={Briefcase}>
+      <a href="#work">Ver proyectos</a>
     </Button>
-    <Button icon="calendar-blank" href="#agenda">
-      Agendar una llamada
+    <Button asChild icon={Calendar}>
+      <a href="#agenda">Agendar una llamada</a>
     </Button>
   </>
 );

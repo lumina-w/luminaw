@@ -5,3 +5,24 @@ All notable changes to `@lumina-w/w-ui` are documented here, in
 [Semantic Versioning](https://semver.org/). Each release adds its
 `## [X.Y.Z] - YYYY-MM-DD` section; the notes of v3.9.0 and earlier are on the
 [GitHub releases](https://github.com/lumina-w/w-ui/releases) page.
+
+## [Unreleased]
+
+### Changed
+
+- **Breaking.** `Button` follows the shared component standard: variants `primary`, `secondary`,
+  `ghost`, `danger` and `dangerGhost` (replacing `tone` and `tertiary`), `md` (44 px) as the
+  default size, `sm` 40 px with a 44 px hit area, a Lucide component in `icon`, `asChild`
+  instead of `href`, and `loadingReason` instead of `loadingLabel`. Its styles are Tailwind
+  utilities, so a consumer must scan the library's `dist` with `@source`.
+- **Breaking.** `ActionBar` and `Navbar` calls to action and `ConfirmDialog` take Lucide icons, and
+  `loadingReason` replaces their `loadingLabel`.
+- `IconButton` lives in its own folder; its API is the same.
+
+### Added
+
+- `Icon` draws a Lucide icon passed in `icon`; `brandIcons` carries the brand marks.
+
+### Removed
+
+- **Breaking.** `buttonClassName`, `ButtonTone` and the `w-button` and `w-dialog-trigger` classes.

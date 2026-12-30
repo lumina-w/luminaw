@@ -1,3 +1,4 @@
+import { Check, Plus, X } from 'lucide-react';
 import { useEffect, useState, type FormEvent } from 'react';
 import {
   Button,
@@ -221,7 +222,7 @@ export function LeadsPage() {
                 {lead.stage !== 'qualified' && (
                   <Button
                     type="button"
-                    icon="check"
+                    icon={Check}
                     disabled={pending}
                     disabledReason={t.sales.saving}
                     onClick={() => void changeStage(lead, 'qualified')}
@@ -232,7 +233,7 @@ export function LeadsPage() {
                 {lead.stage !== 'disqualified' && (
                   <Button
                     type="button"
-                    icon="x"
+                    icon={X}
                     variant="secondary"
                     disabled={pending}
                     disabledReason={t.sales.saving}
@@ -244,7 +245,7 @@ export function LeadsPage() {
                 {lead.stage !== 'new' && (
                   <Button
                     type="button"
-                    icon="check"
+                    icon={Check}
                     variant="secondary"
                     disabled={pending}
                     disabledReason={t.sales.saving}
@@ -256,7 +257,7 @@ export function LeadsPage() {
                 {lead.stage === 'qualified' && (
                   <Button
                     type="button"
-                    icon="plus"
+                    icon={Plus}
                     onClick={() => {
                       setSelected(lead);
                       setClient('none');
@@ -311,7 +312,7 @@ export function LeadsPage() {
           </Field>
           <Button
             type="submit"
-            icon="check"
+            icon={Check}
             disabled={pending || !date || !nextAction.trim()}
             disabledReason={t.common.completeFields}
           >

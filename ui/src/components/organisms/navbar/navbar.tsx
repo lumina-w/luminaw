@@ -1,7 +1,8 @@
 'use client';
 
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
-import { Button, IconButton } from '@/components/atoms/button/button';
+import { Button } from '@/components/atoms/button';
+import { IconButton } from '@/components/atoms/icon-button';
 import {
   LanguageToggle,
   ThemeToggle,
@@ -14,7 +15,7 @@ import {
   type DropdownMenuIdentity,
   type DropdownMenuItem,
 } from '@/components/molecules/dropdown-menu/dropdown-menu';
-import type { IconName } from '@/icons/icon-data';
+import type { LucideIcon } from 'lucide-react';
 import { cn } from '@/lib/cn';
 
 export interface NavbarLink {
@@ -47,7 +48,7 @@ export interface NavbarProps {
   openLabel: string;
   closeLabel: string;
   /** Primary action for visitors. Ignored when `account` is given. */
-  cta?: { href: string; label: string; icon: IconName };
+  cta?: { href: string; label: string; icon: LucideIcon };
   /** Signed-in apps (OS, dashboards): the account menu replaces the CTA. */
   account?: NavbarAccount;
   /** App search (`ModuleSearch`), shown on desktop and mobile next to the menu toggle. */
@@ -126,13 +127,13 @@ export function Navbar({
       />
     ) : cta ? (
       <Button
-        href={cta.href}
+        asChild
         icon={cta.icon}
         size="sm"
         className="w-navbar__cta"
         onClick={mobile ? () => setOpen(false) : undefined}
       >
-        {cta.label}
+        <a href={cta.href}>{cta.label}</a>
       </Button>
     ) : null;
 
@@ -147,8 +148,7 @@ export function Navbar({
                 {'items' in link ? (
                   <DropdownMenu
                     label={link.label}
-                    triggerClassName="w-nav-link w-nav-link--bar w-navbar__dropdown-trigger"
-                    size="sm"
+                    triggerClassName="w-nav-link w-nav-link--bar h-auto min-h-touch bg-transparent p-0 text-nav text-fg-muted not-data-inactive:hover:bg-transparent hover:text-link"
                     items={link.items.map((item) => ({
                       href: item.href,
                       label: item.label,

@@ -1,3 +1,4 @@
+import { Check, FileText } from 'lucide-react';
 import { useState } from 'react';
 import {
   Badge,
@@ -323,9 +324,9 @@ function Moves({
             type="button"
             size="sm"
             variant={move.primary ? 'primary' : 'secondary'}
-            icon="check"
+            icon={Check}
             loading={busy === move.key}
-            loadingLabel={t.work.saving}
+            loadingReason={t.work.saving}
             onClick={() => void run(move.key, move.url)}
           >
             {move.label}
@@ -626,12 +627,7 @@ export function ExchangeRatesPage() {
         revision={revision}
         toolbar={
           owner ? (
-            <Button
-              type="button"
-              variant="ghost"
-              icon="arrow-bend-down-right"
-              onClick={() => void fetchTrm()}
-            >
+            <Button type="button" variant="ghost" onClick={() => void fetchTrm()}>
               {f.fetchTrm}
             </Button>
           ) : undefined
@@ -688,9 +684,9 @@ export function FinanceReportsPage() {
           <Button
             type="button"
             variant="secondary"
-            icon="file-text"
+            icon={FileText}
             loading={busy}
-            loadingLabel={t.work.saving}
+            loadingReason={t.work.saving}
             onClick={() => void compose()}
           >
             {f.writeReport}

@@ -1,3 +1,4 @@
+import { Check, ExternalLink, Plus, X } from 'lucide-react';
 import { useEffect, useState, type FormEvent } from 'react';
 import {
   Badge,
@@ -158,7 +159,7 @@ export function TasksPage({
           )}
         </Field>
         {owner && (
-          <Button type="button" variant="secondary" icon="plus" onClick={openForm}>
+          <Button type="button" variant="secondary" icon={Plus} onClick={openForm}>
             {w.newTask}
           </Button>
         )}
@@ -208,16 +209,16 @@ export function TasksPage({
             )}
           </div>
           <div className="flex flex-nowrap justify-center gap-(--w-space-3)">
-            <Button type="button" variant="secondary" icon="x" onClick={() => setShowForm(false)}>
+            <Button type="button" variant="secondary" icon={X} onClick={() => setShowForm(false)}>
               {t.common.cancel}
             </Button>
             <Button
               type="submit"
-              icon="check"
+              icon={Check}
               disabled={!fields.title.trim() || !paramsComplete(fields, catalog)}
               disabledReason={t.common.completeFields}
               loading={saving}
-              loadingLabel={w.saving}
+              loadingReason={w.saving}
             >
               {t.common.create}
             </Button>
@@ -267,7 +268,7 @@ export function TasksPage({
                   type="button"
                   size="sm"
                   variant="secondary"
-                  icon="arrow-square-out"
+                  icon={ExternalLink}
                   onClick={() => setOpenTask(task.id)}
                   aria-label={`${w.seeTask} ${task.title}`}
                 >

@@ -1,5 +1,6 @@
+import { Mail } from 'lucide-react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Button } from '@/components/atoms/button/button';
+import { Button } from '@/components/atoms/button';
 import { Text } from '@/components/atoms/text/text';
 import { Modes } from '@/components/story-kit';
 import { FaqSection } from '@/components/organisms/faq-section/faq-section';
@@ -36,8 +37,8 @@ export const Default: Story = {
         aside={
           <div style={{ display: 'grid', gap: 'var(--w-gap-md)', justifyItems: 'start' }}>
             <Text variant="heading-sm">¿Otra pregunta?</Text>
-            <Button variant="secondary" icon="envelope" href="#contact">
-              Escribirnos
+            <Button asChild variant="secondary" icon={Mail}>
+              <a href="#contact">Escribirnos</a>
             </Button>
           </div>
         }

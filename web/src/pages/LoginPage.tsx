@@ -1,3 +1,4 @@
+import { ArrowRight } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Button, Field, Input, PasswordInput, Text } from '@luminaw/ui';
@@ -98,11 +99,11 @@ export function LoginPage() {
         <Actions>
           <Button
             type="submit"
-            icon="arrow-right"
+            icon={ArrowRight}
             loading={submitting}
             disabled={!canSubmit}
             disabledReason={t.common.completeFields}
-            loadingLabel={t.auth.signingIn}
+            loadingReason={t.auth.signingIn}
           >
             {t.auth.signIn}
           </Button>
@@ -111,7 +112,7 @@ export function LoginPage() {
           <Text asChild variant="body-sm" tone="secondary">
             <span>{t.auth.forgotPassword}</span>
           </Text>
-          <Button type="button" variant="tertiary" onClick={() => setView('reset')}>
+          <Button type="button" variant="ghost" onClick={() => setView('reset')}>
             {t.auth.recoverPassword}
           </Button>
         </div>

@@ -1,3 +1,4 @@
+import { Check, Pencil, Sparkles, Trash2, Upload } from 'lucide-react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { ActionBar } from '@/components/molecules/action-bar/action-bar';
 import { Modes } from '@/components/story-kit';
@@ -10,14 +11,14 @@ const meta = {
     label: 'Acciones de la propuesta',
     moreLabel: 'Más acciones',
     actions: [
-      { id: 'approve', label: 'Aprobar', icon: 'check' },
-      { id: 'agent', label: 'Enviar al agente', icon: 'sparkle' },
-      { id: 'edit', label: 'Editar', icon: 'pencil-simple' },
-      { id: 'export', label: 'Exportar', icon: 'export' },
+      { id: 'approve', label: 'Aprobar', icon: Check },
+      { id: 'agent', label: 'Enviar al agente', icon: Sparkles },
+      { id: 'edit', label: 'Editar', icon: Pencil },
+      { id: 'export', label: 'Exportar', icon: Upload },
       {
         id: 'delete',
         label: 'Eliminar',
-        icon: 'trash',
+        icon: Trash2,
         tone: 'danger',
         disabled: true,
         disabledReason: 'Ya fue enviada',

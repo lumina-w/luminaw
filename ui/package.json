@@ -58,6 +58,7 @@
   ],
   "scripts": {
     "build": "node scripts/generate-tokens.mjs && node scripts/generate-icons.mjs && vite build && node scripts/client-directives.mjs && tsc -p tsconfig.build.json && tsc-alias -p tsconfig.build.json && node scripts/copy-styles.mjs",
+    "new:component": "node scripts/new-component.ts",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "lint": "eslint . --max-warnings=0",
     "format": "prettier --write .",
@@ -110,6 +111,7 @@
     "react-dom": "19.3.1",
     "sharp": "0.35.6",
     "storybook": "10.6.10",
+    "storybook-addon-pseudo-states": "10.6.10",
     "tailwindcss": "4.3.5",
     "tsc-alias": "1.9.12",
     "typescript": "6.0.3",
@@ -124,6 +126,8 @@
   "dependencies": {
     "@radix-ui/react-select": "2.4.4",
     "@radix-ui/react-slot": "1.5.3",
-    "@radix-ui/react-tooltip": "1.4.4"
+    "@radix-ui/react-tooltip": "1.4.4",
+    "lucide-react": "1.95.0",
+    "tailwind-merge": "3.7.3"
   }
 }

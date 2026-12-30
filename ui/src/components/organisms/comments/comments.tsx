@@ -2,7 +2,7 @@
 
 import { useState, type ReactNode } from 'react';
 import { Avatar } from '@/components/atoms/avatar/avatar';
-import { Button } from '@/components/atoms/button/button';
+import { Button } from '@/components/atoms/button';
 import { Heading, Text } from '@/components/atoms/text/text';
 import { TextLink } from '@/components/atoms/text-link/text-link';
 import { Composer } from '@/components/molecules/composer/composer';
@@ -103,7 +103,7 @@ export function Comments({
               <div className="w-comment__actions">
                 {onReply != null ? (
                   <Button
-                    variant="tertiary"
+                    variant="ghost"
                     size="sm"
                     aria-expanded={replyingTo === item.id}
                     onClick={() => setReplyingTo(replyingTo === item.id ? null : item.id)}

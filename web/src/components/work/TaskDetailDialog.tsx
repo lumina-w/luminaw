@@ -1,3 +1,5 @@
+import { ArrowRight, Check, Clock, CornerDownRight, Send, X } from 'lucide-react';
+import { brandIcons } from '@luminaw/ui';
 import { useEffect, useState, type FormEvent } from 'react';
 import {
   Badge,
@@ -24,10 +26,10 @@ import { LoadingPage } from '@/components/layout/LoadingPage';
 type Move = 'start' | 'block' | 'cancel' | 'retry';
 
 const MOVE_ICONS = {
-  start: 'arrow-right',
-  block: 'clock',
-  retry: 'arrow-bend-down-right',
-  cancel: 'x',
+  start: ArrowRight,
+  block: Clock,
+  retry: CornerDownRight,
+  cancel: X,
 } as const;
 
 /** One task: details, evidence, dependencies, runs and history, with the moves the caller may make. */
@@ -252,7 +254,7 @@ export function TaskDetailDialog({
                     <Button
                       type="button"
                       size="sm"
-                      icon="logo-github"
+                      icon={brandIcons.github}
                       disabled={busy}
                       disabledReason={w.saving}
                       onClick={() => void send('publish-issue')}
@@ -375,12 +377,12 @@ export function TaskDetailDialog({
                 <Button
                   type="button"
                   variant="secondary"
-                  icon="x"
+                  icon={X}
                   onClick={() => setCompleting(false)}
                 >
                   {t.common.cancel}
                 </Button>
-                <Button type="submit" icon="check" loading={busy} loadingLabel={w.saving}>
+                <Button type="submit" icon={Check} loading={busy} loadingReason={w.saving}>
                   {w.complete}
                 </Button>
               </div>
@@ -411,7 +413,7 @@ export function TaskDetailDialog({
                     type="button"
                     variant="secondary"
                     size="sm"
-                    icon="paper-plane-tilt"
+                    icon={Send}
                     disabled={busy}
                     disabledReason={w.saving}
                     onClick={() => void send('dispatch')}
@@ -424,7 +426,7 @@ export function TaskDetailDialog({
                   type="button"
                   variant="primary"
                   size="sm"
-                  icon="check"
+                  icon={Check}
                   disabled={busy}
                   disabledReason={w.saving}
                   onClick={() => {

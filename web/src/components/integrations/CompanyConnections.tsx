@@ -1,3 +1,4 @@
+import { Check, Clock, Link, Play } from 'lucide-react';
 import { useEffect, useState, type FormEvent } from 'react';
 import {
   Button,
@@ -79,7 +80,7 @@ export function CompanyConnections() {
         <Notice tone="danger">
           {copy.errors.load_failed}{' '}
           <Button
-            variant="tertiary"
+            variant="ghost"
             onClick={() => {
               setError('');
               setRetry((previous) => previous + 1);
@@ -223,7 +224,7 @@ function ConnectionCard({
             <Button
               type="submit"
               variant="primary"
-              icon="check"
+              icon={Check}
               disabled={busy}
               disabledReason={copy.working}
             >
@@ -234,7 +235,7 @@ function ConnectionCard({
             <Button
               type="button"
               variant="primary"
-              icon="link"
+              icon={Link}
               disabled={busy || hasUnsavedConfiguration}
               disabledReason={hasUnsavedConfiguration ? copy.saveFirst : copy.working}
               onClick={() => void submit('authorize')}
@@ -248,7 +249,7 @@ function ConnectionCard({
               variant="secondary"
               disabled={busy}
               disabledReason={copy.working}
-              icon={item.paused ? 'play' : 'clock'}
+              icon={item.paused ? Play : Clock}
               onClick={() => void submit('pause')}
             >
               {item.paused ? copy.resume : copy.pause}
@@ -257,11 +258,9 @@ function ConnectionCard({
           {item?.authorized && (
             <Button
               type="button"
-              variant="secondary"
+              variant="dangerGhost"
               disabled={busy}
               disabledReason={copy.working}
-              tone="danger"
-              icon="trash"
               onClick={() => setConfirmDisconnect(true)}
             >
               {copy.revoke}
@@ -275,7 +274,7 @@ function ConnectionCard({
         title={copy.disconnectTitle}
         tone="danger"
         loading={busy}
-        loadingLabel={copy.working}
+        loadingReason={copy.working}
         confirmLabel={copy.revoke}
         cancelLabel={t.common.cancel}
         onClose={() => setConfirmDisconnect(false)}

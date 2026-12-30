@@ -1,3 +1,4 @@
+import { Check, EyeOff, FileText, Send } from 'lucide-react';
 import { ClientSourcesButton } from '@/components/clients/ClientSourcesButton';
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
@@ -331,9 +332,8 @@ function Backlog({ project }: { project: ClientProject }) {
           <Button
             type="button"
             variant="ghost"
-            icon="cpu"
             loading={busy}
-            loadingLabel={p.writing}
+            loadingReason={p.writing}
             onClick={() => void askAgent()}
           >
             {p.askAgent}
@@ -478,9 +478,9 @@ function ReportPanel({ sprint, onChanged }: { sprint: Sprint; onChanged: () => v
               type="button"
               size="sm"
               variant="secondary"
-              icon="file-text"
+              icon={FileText}
               loading={busy}
-              loadingLabel={p.writing}
+              loadingReason={p.writing}
               onClick={() => void call(`/api/v1/project-sprints/${sprint.id}/report/`)}
             >
               {report ? p.rewriteReport : p.writeReport}
@@ -490,9 +490,9 @@ function ReportPanel({ sprint, onChanged }: { sprint: Sprint; onChanged: () => v
             <Button
               type="button"
               size="sm"
-              icon="check"
+              icon={Check}
               loading={busy}
-              loadingLabel={t.work.saving}
+              loadingReason={t.work.saving}
               onClick={() => void call(`/api/v1/sprint-reports/${report.id}/approve/`)}
             >
               {p.approveReport}
@@ -502,9 +502,9 @@ function ReportPanel({ sprint, onChanged }: { sprint: Sprint; onChanged: () => v
             <Button
               type="button"
               size="sm"
-              icon="paper-plane-tilt"
+              icon={Send}
               loading={busy}
-              loadingLabel={t.work.saving}
+              loadingReason={t.work.saving}
               onClick={() => void call(`/api/v1/sprint-reports/${report.id}/mark-sent/`)}
             >
               {p.markReportSent}
@@ -601,7 +601,7 @@ function Sprints({ project }: { project: ClientProject }) {
               )}
               <div className="flex flex-wrap gap-(--w-space-2)">
                 {sprint.status === 'planned' && (
-                  <Button type="button" size="sm" icon="check" onClick={() => void start(sprint)}>
+                  <Button type="button" size="sm" icon={Check} onClick={() => void start(sprint)}>
                     {p.startSprint}
                   </Button>
                 )}
@@ -610,7 +610,7 @@ function Sprints({ project }: { project: ClientProject }) {
                     type="button"
                     size="sm"
                     variant="secondary"
-                    icon="eye-slash"
+                    icon={EyeOff}
                     onClick={() => setForm({ kind: 'review', sprint })}
                   >
                     {p.reviewSprint}
@@ -621,7 +621,7 @@ function Sprints({ project }: { project: ClientProject }) {
                     type="button"
                     size="sm"
                     variant="secondary"
-                    icon="check"
+                    icon={Check}
                     onClick={() => setForm({ kind: 'close', sprint })}
                   >
                     {p.closeSprint}
@@ -631,7 +631,6 @@ function Sprints({ project }: { project: ClientProject }) {
                   type="button"
                   size="sm"
                   variant="ghost"
-                  icon="squares-four"
                   onClick={() => setShown(shown === sprint.id ? null : sprint.id)}
                 >
                   {shown === sprint.id ? p.hideBoard : p.showBoard}

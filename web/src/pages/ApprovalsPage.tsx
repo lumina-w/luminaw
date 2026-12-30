@@ -1,3 +1,4 @@
+import { Check, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import {
   Badge,
@@ -141,14 +142,14 @@ export function ApprovalsPage({ view }: { view: ApprovalsView }) {
               </Field>
             </div>
             <div className="flex flex-nowrap justify-center gap-(--w-space-3)">
-              <Button type="button" variant="secondary" icon="x" onClick={() => setDecision(null)}>
+              <Button type="button" variant="secondary" icon={X} onClick={() => setDecision(null)}>
                 {t.common.cancel}
               </Button>
               <Button
                 type="button"
-                icon="check"
+                icon={Check}
                 loading={deciding}
-                loadingLabel={a.deciding}
+                loadingReason={a.deciding}
                 onClick={() => void decide()}
               >
                 {decision.verdict === 'approve' ? a.approve : a.reject}
@@ -219,13 +220,13 @@ export function ApprovalsPage({ view }: { view: ApprovalsView }) {
                 role="group"
                 aria-label={t.common.actions}
               >
-                <Button type="button" icon="check" onClick={() => open(approval, 'approve')}>
+                <Button type="button" icon={Check} onClick={() => open(approval, 'approve')}>
                   {a.approve}
                 </Button>
                 <Button
                   type="button"
                   variant="secondary"
-                  icon="x"
+                  icon={X}
                   onClick={() => open(approval, 'reject')}
                 >
                   {a.reject}

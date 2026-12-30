@@ -1,3 +1,4 @@
+import { Check, CornerDownRight, Search, Send } from 'lucide-react';
 import { useEffect, useState, type FormEvent } from 'react';
 import {
   Badge,
@@ -85,9 +86,9 @@ export function ObjectivePlanPanel({
           <Button
             type="button"
             variant="secondary"
-            icon="paper-plane-tilt"
+            icon={Send}
             loading={busy}
-            loadingLabel={o.planning}
+            loadingReason={o.planning}
             onClick={() => void propose()}
           >
             {o.proposePlan}
@@ -127,9 +128,9 @@ export function ObjectivePlanPanel({
               <div>
                 <Button
                   type="button"
-                  icon="check"
+                  icon={Check}
                   loading={busy}
-                  loadingLabel={o.approving}
+                  loadingReason={o.approving}
                   onClick={() => void approve()}
                 >
                   {o.approvePlan}
@@ -201,9 +202,9 @@ export function BriefingPanel() {
               type="button"
               size="sm"
               variant="secondary"
-              icon="arrow-bend-down-right"
+              icon={CornerDownRight}
               loading={busy}
-              loadingLabel={t.work.saving}
+              loadingReason={t.work.saving}
               onClick={() => void write()}
             >
               {o.writeBriefing}
@@ -286,16 +287,11 @@ export function KnowledgePage() {
             />
           )}
         </Field>
-        <Button type="submit" variant="secondary" icon="magnifying-glass">
+        <Button type="submit" variant="secondary" icon={Search}>
           {o.search}
         </Button>
         {auth.user?.role === 'owner' && (
-          <Button
-            type="button"
-            variant="ghost"
-            icon="arrow-bend-down-right"
-            onClick={() => void refresh()}
-          >
+          <Button type="button" variant="ghost" onClick={() => void refresh()}>
             {o.refreshIndex}
           </Button>
         )}

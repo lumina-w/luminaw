@@ -1,3 +1,4 @@
+import { LogOut } from 'lucide-react';
 import { Button, Text } from '@luminaw/ui';
 import { AuthLayout } from '@/components/layout/AuthLayout';
 import { useAuth } from '@/contexts/AuthContext';
@@ -11,7 +12,7 @@ export function AccountStatusPage({ status }: { status: 'pending' | 'rejected' |
   return (
     <AuthLayout title={copy.title} description={copy.description}>
       <Text tone="secondary">{t.account.contact}</Text>
-      <Button type="button" variant="secondary" icon="sign-out" onClick={() => void logout()}>
+      <Button type="button" variant="secondary" icon={LogOut} onClick={() => void logout()}>
         {t.account.signOut}
       </Button>
     </AuthLayout>

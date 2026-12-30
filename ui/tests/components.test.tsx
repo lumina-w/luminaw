@@ -1,3 +1,4 @@
+import { Mail, Trash2 } from 'lucide-react';
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { renderToStaticMarkup } from 'react-dom/server';
@@ -40,7 +41,6 @@ import {
   Spinner,
   brandFiles,
   brands,
-  buttonClassName,
   iconNames,
   ConfirmDialog,
   Card,
@@ -48,117 +48,6 @@ import {
   PasswordInput,
   Field,
 } from '@/.';
-
-describe('Button', () => {
-  it('renders a primary large button with its icon by default', () => {
-    const { container } = render(<Button icon="arrow-right">Default</Button>);
-    const button = screen.getByRole('button', { name: 'Default' });
-    expect(button).toHaveClass('w-button', 'w-button--primary', 'w-button--lg');
-    expect(button).toHaveAttribute('type', 'button');
-    expect(container.querySelector('.w-button__icon')).toBe(button.firstElementChild);
-  });
-
-  it('renders ghost compact buttons with the icon first', () => {
-    render(
-      <Button icon="pencil-simple" size="sm" variant="ghost">
-        Edit
-      </Button>,
-    );
-    const button = screen.getByRole('button', { name: 'Edit' });
-    expect(button).toHaveClass('w-button--ghost', 'w-button--sm');
-    expect(button.firstElementChild).toHaveClass('w-button__icon');
-  });
-
-  it('marks destructive buttons with the danger tone', () => {
-    render(
-      <>
-        <Button icon="trash" tone="danger">
-          Delete
-        </Button>
-        <Button icon="trash" tone="danger" variant="ghost">
-          Remove
-        </Button>
-        <Button icon="arrow-right">Continue</Button>
-      </>,
-    );
-    expect(screen.getByRole('button', { name: 'Delete' })).toHaveClass(
-      'w-button--primary',
-      'w-button--danger',
-    );
-    expect(screen.getByRole('button', { name: 'Remove' })).toHaveClass(
-      'w-button--ghost',
-      'w-button--danger',
-    );
-    expect(screen.getByRole('button', { name: 'Continue' })).not.toHaveClass('w-button--danger');
-  });
-
-  it('renders tertiary as text only', () => {
-    const { container } = render(<Button variant="tertiary">View all</Button>);
-    expect(container.querySelector('svg')).toBeNull();
-  });
-
-  it('shows the state label and blocks clicks while loading', async () => {
-    const onClick = vi.fn();
-    render(
-      <Button
-        icon="paper-plane-tilt"
-        loading
-        loadingLabel="Sending"
-        onClick={onClick}
-        variant="secondary"
-      >
-        Send
-      </Button>,
-    );
-    const button = screen.getByRole('button', { name: 'Sending' });
-    expect(button).toHaveAttribute('aria-disabled', 'true');
-    expect(button).toHaveAttribute('aria-busy', 'true');
-    expect(button.querySelector('.w-spinner')).not.toBeNull();
-    await userEvent.click(button);
-    expect(onClick).not.toHaveBeenCalled();
-  });
-
-  it('keeps its label while loading without a state label', () => {
-    render(
-      <Button loading variant="tertiary">
-        Load more
-      </Button>,
-    );
-    const button = screen.getByRole('button', { name: 'Load more' });
-    expect(button).toHaveAttribute('aria-busy', 'true');
-    expect(button.querySelector('svg, .w-spinner')).toBeNull();
-  });
-
-  it('renders a link with a safe rel for external targets', () => {
-    render(
-      <Button href="https://example.com" icon="arrow-square-out" rel="author" target="_blank">
-        Site
-      </Button>,
-    );
-    const link = screen.getByRole('link', { name: 'Site' });
-    expect(link).toHaveAttribute('href', 'https://example.com');
-    expect(link).toHaveAttribute('rel', 'author noopener noreferrer');
-  });
-
-  it('drops the href of a disabled link', () => {
-    render(
-      <Button disabled disabledReason="Nothing to open" href="/x" variant="tertiary">
-        Off
-      </Button>,
-    );
-    const link = screen.getByText('Off').closest('a');
-    expect(link).not.toHaveAttribute('href');
-    expect(link).toHaveAttribute('aria-disabled', 'true');
-    expect(link).not.toHaveAttribute('rel');
-  });
-
-  it('exposes its class builder', () => {
-    expect(buttonClassName({ variant: 'tertiary', size: 'md', className: 'x' })).toBe(
-      'w-button w-button--tertiary w-button--md x',
-    );
-    expect(buttonClassName()).toBe('w-button w-button--primary w-button--lg');
-  });
-});
 
 describe('IconButton', () => {
   it('uses the label as accessible name', () => {
@@ -766,12 +655,12 @@ describe('SSR', () => {
   it('renders every atom without browser globals', () => {
     const markup = renderToStaticMarkup(
       <>
-        <Button icon="mailbox">Send</Button>
+        <Button icon={Mail}>Send</Button>
         <IconButton icon="moon" label="Theme" />
         <Spinner label="Loading" />
       </>,
     );
-    expect(markup).toContain('w-button');
+    expect(markup).toContain('data-button');
     expect(markup).toContain('w-icon-button');
   });
 });
@@ -890,11 +779,11 @@ describe('ConfirmDialog', () => {
       </ConfirmDialog>,
     );
     const confirm = screen.getByRole('button', { name: 'Delete', hidden: true });
-    expect(confirm).toHaveClass('w-button--primary', 'w-button--danger');
+    expect(confirm).toHaveAttribute('data-button', 'danger');
     expect(confirm.querySelector('svg')?.innerHTML).toBe(
       document
         .createRange()
-        .createContextualFragment(renderToStaticMarkup(<Icon name="trash" />))
+        .createContextualFragment(renderToStaticMarkup(<Icon icon={Trash2} />))
         .querySelector('svg')?.innerHTML,
     );
     fireEvent.click(confirm);
@@ -907,14 +796,15 @@ describe('ConfirmDialog', () => {
         confirmLabel="Delete"
         cancelLabel="Cancel"
         loading
-        loadingLabel="Deleting"
+        loadingReason="Deleting"
         onClose={() => undefined}
         onConfirm={onConfirm}
       >
         This cannot be undone.
       </ConfirmDialog>,
     );
-    const busy = screen.getByRole('button', { name: 'Deleting', hidden: true });
+    const busy = screen.getByRole('button', { name: 'Delete', hidden: true });
+    expect(busy).toHaveAccessibleDescription('Deleting');
     expect(busy).toHaveAttribute('aria-busy', 'true');
     fireEvent.click(busy);
     expect(onConfirm).toHaveBeenCalledOnce();
@@ -933,8 +823,9 @@ describe('ConfirmDialog', () => {
         It becomes public.
       </ConfirmDialog>,
     );
-    expect(screen.getByRole('button', { name: 'Publish', hidden: true })).not.toHaveClass(
-      'w-button--danger',
+    expect(screen.getByRole('button', { name: 'Publish', hidden: true })).toHaveAttribute(
+      'data-button',
+      'primary',
     );
   });
 });

@@ -1,5 +1,6 @@
+import { Plus } from 'lucide-react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Button } from '@/components/atoms/button/button';
+import { Button } from '@/components/atoms/button';
 import { TextLink } from '@/components/atoms/text-link/text-link';
 import { EmptyState } from '@/components/molecules/empty-state/empty-state';
 import { Notice } from '@/components/molecules/notice/notice';
@@ -29,7 +30,7 @@ export const Default: Story = {
             eyebrow="Comercial"
             title="CRM"
             description="De prospecto a creador."
-            actions={<Button icon="plus">Crear oportunidad</Button>}
+            actions={<Button icon={Plus}>Crear oportunidad</Button>}
           />
         }
         notices={<Notice tone="warning">Dos seguimientos vencieron ayer.</Notice>}

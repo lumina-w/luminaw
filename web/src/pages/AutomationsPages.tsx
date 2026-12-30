@@ -1,3 +1,4 @@
+import { ArrowRight, Check, Clock, ExternalLink, Plus, Send, X } from 'lucide-react';
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
 import {
   Badge,
@@ -152,16 +153,16 @@ function TemplateDialog({
           />
         </div>
         <div className="flex flex-nowrap justify-center gap-(--w-space-3)">
-          <Button type="button" variant="secondary" icon="x" onClick={onClose}>
+          <Button type="button" variant="secondary" icon={X} onClick={onClose}>
             {t.common.cancel}
           </Button>
           <Button
             type="submit"
-            icon="check"
+            icon={Check}
             disabled={!complete}
             disabledReason={t.common.completeFields}
             loading={saving}
-            loadingLabel={t.work.saving}
+            loadingReason={t.work.saving}
           >
             {t.common.create}
           </Button>
@@ -229,7 +230,7 @@ export function SchedulesPage() {
         <Button
           type="button"
           variant="secondary"
-          icon="plus"
+          icon={Plus}
           onClick={() => {
             setName('');
             setCron('');
@@ -319,7 +320,7 @@ export function SchedulesPage() {
                   type="button"
                   size="sm"
                   variant="secondary"
-                  icon={schedule.enabled ? 'clock' : 'arrow-right'}
+                  icon={schedule.enabled ? Clock : ArrowRight}
                   onClick={() => void act(schedule, schedule.enabled ? 'pause' : 'resume')}
                 >
                   {schedule.enabled ? w.pause : w.resume}
@@ -328,7 +329,7 @@ export function SchedulesPage() {
                   type="button"
                   size="sm"
                   variant="secondary"
-                  icon="paper-plane-tilt"
+                  icon={Send}
                   onClick={() => void act(schedule, 'run')}
                   aria-label={`${w.runNow} ${schedule.name}`}
                 >
@@ -399,7 +400,7 @@ export function TriggersPage() {
         <Button
           type="button"
           variant="secondary"
-          icon="plus"
+          icon={Plus}
           onClick={() => {
             setName('');
             setEventName('');
@@ -600,7 +601,7 @@ export function RunsPage({ scope = 'queue' }: { scope?: 'queue' | 'agents' | 'al
                   type="button"
                   size="sm"
                   variant="secondary"
-                  icon="arrow-square-out"
+                  icon={ExternalLink}
                   onClick={() => setOpenRun(run.id)}
                   aria-label={`${w.seeTask} ${run.task_title}`}
                 >
@@ -611,7 +612,6 @@ export function RunsPage({ scope = 'queue' }: { scope?: 'queue' | 'agents' | 'al
                     type="button"
                     size="sm"
                     variant="ghost"
-                    icon="check"
                     onClick={() => setOpenTask(run.task)}
                   >
                     {w.tasksOf}

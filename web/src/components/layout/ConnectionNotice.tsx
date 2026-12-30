@@ -41,7 +41,7 @@ export function ConnectionNotice() {
           <span>{copy.updateBody}</span>
           <Button
             type="button"
-            variant="tertiary"
+            variant="ghost"
             size="sm"
             onClick={() => void updateServiceWorker(true)}
           >

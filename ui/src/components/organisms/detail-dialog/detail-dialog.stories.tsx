@@ -1,7 +1,8 @@
+import { Check, Eye, Lock, X } from 'lucide-react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 import { Badge } from '@/components/atoms/badge/badge';
-import { Button } from '@/components/atoms/button/button';
+import { Button } from '@/components/atoms/button';
 import { ActionBar } from '@/components/molecules/action-bar/action-bar';
 import { DetailDialog } from '@/components/organisms/detail-dialog/detail-dialog';
 
@@ -18,7 +19,7 @@ function Example() {
   const [open, setOpen] = useState(true);
   return (
     <>
-      <Button icon="eye" onClick={() => setOpen(true)}>
+      <Button icon={Eye} onClick={() => setOpen(true)}>
         Ver tarea
       </Button>
       <DetailDialog
@@ -36,9 +37,9 @@ function Example() {
             label="Acciones de la tarea"
             moreLabel="Más acciones"
             actions={[
-              { id: 'done', label: 'Completar', icon: 'check' },
-              { id: 'block', label: 'Bloquear', icon: 'lock' },
-              { id: 'cancel', label: 'Cancelar', icon: 'x', tone: 'danger' },
+              { id: 'done', label: 'Completar', icon: Check },
+              { id: 'block', label: 'Bloquear', icon: Lock },
+              { id: 'cancel', label: 'Cancelar', icon: X, tone: 'danger' },
             ]}
           />
         }

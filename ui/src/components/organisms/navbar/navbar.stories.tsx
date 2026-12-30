@@ -1,7 +1,8 @@
+import { Mail } from 'lucide-react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 import luminaWIcon from '@/brands/lumina-w/generated/icon-192.png';
-import { IconButton } from '@/components/atoms/button/button';
+import { IconButton } from '@/components/atoms/icon-button';
 import { Tooltip } from '@/components/atoms/tooltip/tooltip';
 import { Logo } from '@/components/molecules/logo/logo';
 import { Navbar, type NavbarProps } from '@/components/organisms/navbar/navbar';
@@ -26,7 +27,7 @@ const example: NavbarProps = {
   label: 'Main navigation',
   openLabel: 'Open menu',
   closeLabel: 'Close menu',
-  cta: { href: '#contact', label: 'Contact', icon: 'envelope' },
+  cta: { href: '#contact', label: 'Contact', icon: Mail },
   language: { code: 'EN', language: 'English', lang: 'en', href: '#english' },
   theme: { value: 'light', label: 'Toggle color theme', onChange: () => {} },
   links: [

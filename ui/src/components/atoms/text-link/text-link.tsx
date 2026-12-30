@@ -5,7 +5,7 @@ import { Icon } from '@/components/atoms/icon/icon';
 
 /**
  * Plain links. `inline` sits in prose; `list` is for footer and navigation lists and turns
- * blue on the current page. The uppercase action link is `Button` with `variant="tertiary"`.
+ * blue on the current page. The uppercase action link is `Button` with `variant="ghost"`.
  */
 export type TextLinkVariant = 'inline' | 'list';
 

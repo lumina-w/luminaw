@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Button } from '@/components/atoms/button/button';
+import { Button } from '@/components/atoms/button';
 import { Code } from '@/components/atoms/code/code';
 import { Text } from '@/components/atoms/text/text';
 import {
@@ -62,13 +62,7 @@ export function TwoFactorSetup({ labels, qrCode, secret, onSubmit, pending }: Tw
         <div className="w-auth-secret">
           <Text tone="secondary">{labels.manualEntry}</Text>
           <Code className="w-auth-secret__key">{secret}</Code>
-          <Button
-            type="button"
-            variant="ghost"
-            size="sm"
-            icon={copied ? 'check' : 'copy'}
-            onClick={() => void copy()}
-          >
+          <Button type="button" variant="ghost" size="sm" onClick={() => void copy()}>
             {copied ? labels.copied : labels.copySecret}
           </Button>
         </div>

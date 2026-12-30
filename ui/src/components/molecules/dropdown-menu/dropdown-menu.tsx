@@ -1,18 +1,20 @@
 'use client';
 
+import { ChevronDown, type LucideIcon } from 'lucide-react';
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react';
 import type { IconName } from '@/icons/icon-data';
 import { cn } from '@/lib/cn';
 import type { DisabledState } from '@/lib/disabled';
 import { Avatar } from '@/components/atoms/avatar/avatar';
-import { Button, IconButton, type ButtonSize } from '@/components/atoms/button/button';
+import { Button, type ButtonSize } from '@/components/atoms/button';
+import { IconButton } from '@/components/atoms/icon-button';
 import { Icon } from '@/components/atoms/icon/icon';
 import { Tooltip } from '@/components/atoms/tooltip/tooltip';
 
 /** A disabled item explains its reason in a tooltip. */
 export type DropdownMenuItem = DisabledState & {
   label: string;
-  icon?: IconName;
+  icon?: IconName | LucideIcon;
   /** Renders a link item. */
   href?: string;
   onSelect?: () => void;
@@ -32,11 +34,12 @@ export interface DropdownMenuIdentity {
 export interface DropdownMenuProps {
   /** Trigger text. */
   label: string;
-  /** Trigger icon; omit for text-only navigation menus. */
+  /** Glyph of an icon-only trigger. */
   icon?: IconName;
   /** Icon-only trigger (account menu in a navbar): `label` becomes its accessible name. */
   iconOnly?: boolean;
   items: DropdownMenuItem[];
+  /** Look of a text trigger: `ghost` is text alone, `secondary` leads with a chevron. */
   variant?: 'secondary' | 'ghost';
   size?: ButtonSize;
   /** Opens to the right edge of the trigger instead of the left. */
@@ -175,7 +178,7 @@ export function DropdownMenu({
           aria-expanded={open}
           aria-haspopup="menu"
           className={cn('w-menu__trigger', triggerClassName)}
-          {...(icon ? { icon, variant } : { variant: 'tertiary' as const })}
+          {...(variant === 'secondary' ? { variant, icon: ChevronDown } : { variant })}
           id={`${id}-trigger`}
           onClick={() => (open ? close(false) : openMenu(enabled[0]))}
           onKeyDown={onTriggerKeyDown}
@@ -206,7 +209,12 @@ export function DropdownMenu({
           } as const;
           const content = (
             <>
-              {item.icon && <Icon name={item.icon} size="sm" />}
+              {item.icon &&
+                (typeof item.icon === 'string' ? (
+                  <Icon name={item.icon} size="sm" />
+                ) : (
+                  <Icon icon={item.icon} size="sm" />
+                ))}
               {item.label}
             </>
           );

@@ -1,3 +1,4 @@
+import { Check, List } from 'lucide-react';
 import { useEffect, useState, type FormEvent } from 'react';
 import {
   Badge,
@@ -58,7 +59,7 @@ export function CommercialInboxButton({
   const [open, setOpen] = useState(false);
   return (
     <>
-      <Button variant="secondary" type="button" icon="list-bullets" onClick={() => setOpen(true)}>
+      <Button variant="secondary" type="button" icon={List} onClick={() => setOpen(true)}>
         {t.commercialInbox.title}
       </Button>
       {open && (
@@ -128,7 +129,7 @@ function Inbox({
           {copy.errors.generic}{' '}
           <Button
             type="button"
-            variant="tertiary"
+            variant="ghost"
             onClick={() => {
               setFailed(false);
               setReload((value) => value + 1);
@@ -185,7 +186,6 @@ function Inbox({
                   <Button
                     type="button"
                     variant="ghost"
-                    icon="chat-circle"
                     onClick={() => setConversation(conversation?.id === row.id ? null : row)}
                   >
                     {copy.openConversation}
@@ -196,7 +196,6 @@ function Inbox({
                   <Button
                     type="button"
                     variant="ghost"
-                    icon="link"
                     onClick={() =>
                       setEditor(
                         editor?.id === row.id && editor.channel === row.channel ? null : row,
@@ -380,7 +379,7 @@ function ReviewForm({
       {gmail && known.length > 1 && <Text tone="secondary">{copy.ambiguous}</Text>}
       <Button
         type="submit"
-        icon="check"
+        icon={Check}
         disabled={busy || !choice}
         disabledReason={t.common.completeFields}
       >

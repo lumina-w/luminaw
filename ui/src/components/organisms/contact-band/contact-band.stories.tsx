@@ -1,5 +1,7 @@
+import { ArrowRight, Calendar } from 'lucide-react';
+import { brandIcons } from '@/icons/brand-icons';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Button } from '@/components/atoms/button/button';
+import { Button } from '@/components/atoms/button';
 import { Text } from '@/components/atoms/text/text';
 import { Modes } from '@/components/story-kit';
 import { ContactBand } from '@/components/organisms/contact-band/contact-band';
@@ -22,11 +24,11 @@ export const Default: Story = {
         description="Respondemos en un día hábil."
         actions={
           <>
-            <Button variant="secondary" icon="logo-whatsapp" href="#wa">
-              Escribir por WhatsApp
+            <Button asChild variant="secondary" icon={brandIcons.whatsapp}>
+              <a href="#wa">Escribir por WhatsApp</a>
             </Button>
-            <Button icon="calendar-blank" href="#agenda">
-              Agendar una llamada
+            <Button asChild icon={Calendar}>
+              <a href="#agenda">Agendar una llamada</a>
             </Button>
           </>
         }
@@ -36,8 +38,8 @@ export const Default: Story = {
         tone="inverse"
         title="Empieza hoy"
         actions={
-          <Button icon="arrow-right" href="#start">
-            Crear cuenta
+          <Button asChild icon={ArrowRight}>
+            <a href="#start">Crear cuenta</a>
           </Button>
         }
       />

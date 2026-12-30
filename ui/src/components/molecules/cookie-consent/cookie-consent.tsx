@@ -1,6 +1,7 @@
+import { Check, X } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { cn } from '@/lib/cn';
-import { Button } from '@/components/atoms/button/button';
+import { Button } from '@/components/atoms/button';
 
 interface CookieConsentBaseProps {
   label: string;
@@ -38,10 +39,10 @@ export function CookieConsent({
         )}
       </div>
       <div className="w-cookie-consent__actions">
-        <Button icon="x" variant="secondary" size="md" onClick={onReject}>
+        <Button icon={X} variant="secondary" size="md" onClick={onReject}>
           {rejectLabel}
         </Button>
-        <Button icon="check" size="md" onClick={onAccept}>
+        <Button icon={Check} size="md" onClick={onAccept}>
           {acceptLabel}
         </Button>
       </div>
@@ -57,7 +58,7 @@ export interface CookiePreferencesProps {
 /** Reopens the product's consent settings from a footer or account page. */
 export function CookiePreferences({ label, onOpen }: CookiePreferencesProps) {
   return (
-    <Button variant="tertiary" onClick={onOpen}>
+    <Button variant="ghost" onClick={onOpen}>
       {label}
     </Button>
   );

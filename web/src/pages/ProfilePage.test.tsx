@@ -235,7 +235,7 @@ describe('ProfilePage', () => {
     });
   });
 
-  it('lists active sessions and ends another one with a tertiary button', async () => {
+  it('lists active sessions and ends another one with a ghost button', async () => {
     sessions = [
       {
         id: 1,
@@ -257,7 +257,7 @@ describe('ProfilePage', () => {
     expect(await screen.findByText('Phone')).toBeInTheDocument();
     expect(screen.getByText('This session')).toBeInTheDocument();
     const end = screen.getByRole('button', { name: 'End on that device' });
-    expect(end).toHaveClass('w-button--tertiary');
+    expect(end).toHaveAttribute('data-button', 'ghost');
     await userEvent.click(end);
     await waitFor(() =>
       expect(calls).toContainEqual(
@@ -362,7 +362,10 @@ describe('ProfilePage', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Change app' }));
     expect(await screen.findByText('ABCDEF')).toBeInTheDocument();
     expect(screen.queryByRole('tab', { name: 'Security' })).not.toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Cancel' })).toHaveClass('w-button--secondary');
+    expect(screen.getByRole('button', { name: 'Cancel' })).toHaveAttribute(
+      'data-button',
+      'secondary',
+    );
     await userEvent.type(
       screen.getByRole('textbox', { name: /code from your current app/i }),
       '111111',

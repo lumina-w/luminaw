@@ -1,7 +1,8 @@
+import { Plus, UserPlus } from 'lucide-react';
 import { Badge } from '@/components/atoms/badge/badge';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Avatar } from '@/components/atoms/avatar/avatar';
-import { Button } from '@/components/atoms/button/button';
+import { Button } from '@/components/atoms/button';
 import { Text } from '@/components/atoms/text/text';
 import { Modes } from '@/components/story-kit';
 import { PageHeader } from '@/components/organisms/page-header/page-header';
@@ -24,7 +25,7 @@ export const Default: Story = {
         eyebrow="Comercial"
         title="Clientes"
         description="Empresas con las que trabajas y su estado."
-        actions={<Button icon="plus">Crear cliente</Button>}
+        actions={<Button icon={Plus}>Crear cliente</Button>}
       />
       <PageHeader title="Solo el título" level={2} />
     </Modes>
@@ -49,7 +50,7 @@ export const Hero: Story = {
           </>
         }
         actions={
-          <Button variant="secondary" icon="user-plus">
+          <Button variant="secondary" icon={UserPlus}>
             Seguir
           </Button>
         }

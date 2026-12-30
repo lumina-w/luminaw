@@ -1,7 +1,8 @@
 'use client';
 
+import { RefreshCw, ShieldCheck } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
-import { Button } from '@/components/atoms/button/button';
+import { Button } from '@/components/atoms/button';
 import { Input } from '@/components/atoms/form/form';
 import { Field } from '@/components/molecules/field/field';
 import { clock, codeDigits, isCode } from '@/lib/auth';
@@ -40,7 +41,7 @@ export interface CodeVerificationProps {
 /**
  * One six-digit code: the second step of a sign-in, an email confirmation or the last step of
  * linking an authenticator app. The input and its submit button share a row (stacked below the
- * small breakpoint); resend (secondary) and the alternative (tertiary) follow at full width.
+ * small breakpoint); resend (secondary) and the alternative (ghost) follow at full width.
  * Pasted spaces and dashes are dropped as the person types.
  */
 export function CodeVerification({
@@ -86,9 +87,9 @@ export function CodeVerification({
         </Field>
         <Button
           type="submit"
-          icon="shield-check"
+          icon={ShieldCheck}
           loading={pending}
-          loadingLabel={labels.pending}
+          loadingReason={labels.pending}
           disabled={!filled}
           disabledReason={labels.fillRequired}
         >
@@ -98,7 +99,7 @@ export function CodeVerification({
       {(resend || alternative) && (
         <div className="w-auth-actions">
           {alternative && (
-            <Button type="button" variant="tertiary" onClick={onAlternative}>
+            <Button type="button" variant="ghost" onClick={onAlternative}>
               {labels.alternative}
             </Button>
           )}
@@ -106,9 +107,9 @@ export function CodeVerification({
             <Button
               type="button"
               variant="secondary"
-              icon="arrows-clockwise"
+              icon={RefreshCw}
               loading={resending}
-              loadingLabel={labels.resending}
+              loadingReason={labels.resending ?? resendLabel}
               disabled={resendLocked}
               disabledReason={resendLabel}
               onClick={onResend}

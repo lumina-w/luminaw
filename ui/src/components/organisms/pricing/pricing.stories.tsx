@@ -1,6 +1,7 @@
+import { ArrowRight, Calendar } from 'lucide-react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
-import { Button } from '@/components/atoms/button/button';
+import { Button } from '@/components/atoms/button';
 import { Text } from '@/components/atoms/text/text';
 import { Modes } from '@/components/story-kit';
 import { Price } from '@/components/atoms/price/price';
@@ -48,8 +49,8 @@ function PricingDemo() {
           ),
           features: ['3 usuarios', 'Soporte por correo'],
           action: (
-            <Button variant="secondary" icon="arrow-right" href="#start">
-              Empezar
+            <Button asChild variant="secondary" icon={ArrowRight}>
+              <a href="#start">Empezar</a>
             </Button>
           ),
         },
@@ -69,8 +70,8 @@ function PricingDemo() {
           priceNote: yearly ? 'Dos meses gratis' : undefined,
           features: ['10 usuarios', 'Automatizaciones', 'Soporte prioritario'],
           action: (
-            <Button icon="arrow-right" href="#team">
-              Elegir Equipo
+            <Button asChild icon={ArrowRight}>
+              <a href="#team">Elegir Equipo</a>
             </Button>
           ),
         },
@@ -81,8 +82,8 @@ function PricingDemo() {
           price: <Text variant="heading-sm">A medida</Text>,
           features: ['Usuarios ilimitados', 'Acuerdo de nivel de servicio'],
           action: (
-            <Button variant="secondary" icon="calendar-blank" href="#sales">
-              Hablar con ventas
+            <Button asChild variant="secondary" icon={Calendar}>
+              <a href="#sales">Hablar con ventas</a>
             </Button>
           ),
         },

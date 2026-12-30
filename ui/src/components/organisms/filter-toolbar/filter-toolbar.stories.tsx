@@ -1,6 +1,7 @@
+import { Plus } from 'lucide-react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
-import { Button } from '@/components/atoms/button/button';
+import { Button } from '@/components/atoms/button';
 import { Select } from '@/components/atoms/select/select';
 import { SearchField } from '@/components/molecules/search-field/search-field';
 import { SegmentedFilter } from '@/components/molecules/segmented-filter/segmented-filter';
@@ -46,7 +47,7 @@ function Example() {
           ]}
         />
       }
-      actions={<Button icon="plus">Crear prospecto</Button>}
+      actions={<Button icon={Plus}>Crear prospecto</Button>}
       summary="38 prospectos"
       onClear={() => setStage(undefined)}
       clearLabel="Quitar filtros"

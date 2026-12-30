@@ -81,7 +81,7 @@ describe('Password recovery from the sign-in page', () => {
     stubApi({});
     renderLogin();
     expect(screen.getByText('Forgot your password?')).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Reset' })).toHaveClass('w-button--tertiary');
+    expect(screen.getByRole('button', { name: 'Reset' })).toHaveAttribute('data-button', 'ghost');
   });
 
   it('keeps the sign-in email and password in one column', () => {
@@ -154,15 +154,21 @@ describe('Password recovery from the sign-in page', () => {
     await choose(form, /verification/i, 'Code by email');
     expect(form.queryByRole('textbox', { name: /code from the email/i })).not.toBeInTheDocument();
     expect(form.queryByRole('button', { name: 'Verify' })).not.toBeInTheDocument();
-    expect(form.getByRole('button', { name: 'Send code' })).toHaveClass('w-button--secondary');
+    expect(form.getByRole('button', { name: 'Send code' })).toHaveAttribute(
+      'data-button',
+      'secondary',
+    );
     await userEvent.click(form.getByRole('button', { name: 'Send code' }));
     expect(await toast(/a code is on its way/i)).toBeInTheDocument();
     expect(form.getByRole('button', { name: 'Send code' })).toHaveAttribute(
       'aria-disabled',
       'true',
     );
-    expect(form.getByRole('button', { name: 'Verify' })).toHaveClass('w-button--primary');
-    expect(form.getByRole('button', { name: 'Resend code' })).toHaveClass('w-button--tertiary');
+    expect(form.getByRole('button', { name: 'Verify' })).toHaveAttribute('data-button', 'primary');
+    expect(form.getByRole('button', { name: 'Resend code' })).toHaveAttribute(
+      'data-button',
+      'ghost',
+    );
     await userEvent.type(form.getByRole('textbox', { name: /code from the email/i }), '654321');
     await userEvent.click(form.getByRole('button', { name: 'Verify' }));
     expect(await toast('Verified. Choose your new password.')).toBeInTheDocument();

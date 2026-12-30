@@ -1,5 +1,10 @@
 # Icons
 
+Components move to [Lucide](https://lucide.dev) one by one: a migrated component takes the icon
+as a component (`icon={Save}`), drawn by the `Icon` atom, and new code uses only Lucide. The
+brand marks Lucide does not carry are in `src/icons/brand-icons.tsx`. The set below stays until
+the last component migrates.
+
 124 icons in `src/assets/icons/`, all from [Phosphor](https://phosphoricons.com) (MIT, the set
 wavival.dev already used) except the `logo-platzi` mark. Standalone icons use the primary brand
 blue in every theme; icons inside buttons inherit the button's color.

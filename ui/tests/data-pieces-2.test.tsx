@@ -1,3 +1,4 @@
+import { Check, Trash2 } from 'lucide-react';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import {
@@ -90,8 +91,8 @@ describe('RecordList and ActionBar', () => {
         moreLabel="Más"
         visible={1}
         actions={[
-          { id: 'a', label: 'Aprobar', icon: 'check', onSelect },
-          { id: 'b', label: 'Borrar', icon: 'trash', tone: 'danger' },
+          { id: 'a', label: 'Aprobar', icon: Check, onSelect },
+          { id: 'b', label: 'Borrar', icon: Trash2, tone: 'danger' },
         ]}
       />,
     );

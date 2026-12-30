@@ -1,5 +1,6 @@
+import { Plus, RefreshCw } from 'lucide-react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Button } from '@/components/atoms/button/button';
+import { Button } from '@/components/atoms/button';
 import { Skeleton } from '@/components/atoms/skeleton/skeleton';
 import { DataState } from '@/components/molecules/data-state/data-state';
 import { Row } from '@/components/molecules/row/row';
@@ -11,7 +12,7 @@ const messages = {
     title: 'No se pudieron cargar los prospectos',
     description: 'Revisa la conexión e inténtalo de nuevo.',
     action: (
-      <Button variant="secondary" size="sm" icon="arrows-clockwise">
+      <Button variant="secondary" size="sm" icon={RefreshCw}>
         Reintentar
       </Button>
     ),
@@ -19,7 +20,7 @@ const messages = {
   empty: {
     title: 'Aún no hay prospectos',
     description: 'Crea el primero o impórtalos.',
-    action: <Button icon="plus">Crear prospecto</Button>,
+    action: <Button icon={Plus}>Crear prospecto</Button>,
   },
 };
 

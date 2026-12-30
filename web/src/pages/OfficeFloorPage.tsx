@@ -1,3 +1,4 @@
+import { Send } from 'lucide-react';
 import { lazy, Suspense, useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
 import {
   Avatar,
@@ -336,9 +337,9 @@ function AgentChat({
             </Field>
             <Button
               type="submit"
-              icon="paper-plane-tilt"
+              icon={Send}
               loading={sending}
-              loadingLabel={f.sending}
+              loadingReason={f.sending}
               disabled={!text.trim() || (needsRepository && !repository)}
               disabledReason={t.common.completeFields}
             >

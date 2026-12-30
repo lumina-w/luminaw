@@ -1,3 +1,4 @@
+import { ArrowRight } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Button, Field, Input, Notice } from '@luminaw/ui';
@@ -74,11 +75,11 @@ export function MfaVerifyPage() {
               />
               <Button
                 type="submit"
-                icon="arrow-right"
+                icon={ArrowRight}
                 loading={submitting}
                 disabled={!validCode}
                 disabledReason={t.common.completeCode}
-                loadingLabel={t.auth.verifying}
+                loadingReason={t.auth.verifying}
               >
                 {t.auth.verify}
               </Button>
@@ -89,10 +90,10 @@ export function MfaVerifyPage() {
       {signOutFailed && <Notice tone="danger">{t.profile.signOutError}</Notice>}
       <Button
         type="button"
-        variant="tertiary"
+        variant="ghost"
         className="justify-self-start"
         loading={signingOut}
-        loadingLabel={t.profile.signingOut}
+        loadingReason={t.profile.signingOut}
         onClick={handleSignOut}
       >
         {t.nav.signOut}

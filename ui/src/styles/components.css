@@ -12,7 +12,6 @@
     color: var(--w-color-action-primary);
     fill: currentColor;
   }
-  .w-button .w-icon,
   .w-icon-button .w-icon,
   .w-floating-button .w-icon {
     color: inherit;
@@ -70,159 +69,10 @@
       transform: rotate(360deg);
     }
   }
-
-  .w-button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: var(--w-gap-sm);
-    border-radius: var(--w-radius-control);
-    font-family: var(--w-font-button-family);
-    font-weight: var(--w-font-button-weight);
-    font-size: var(--w-font-button-size);
-    line-height: var(--w-font-button-line-height);
-    letter-spacing: var(--w-font-button-letter-spacing);
-    text-transform: uppercase;
-    text-decoration: none;
-    white-space: nowrap;
-    cursor: pointer;
-    transition-property: background-color, border-color, color;
-    transition-duration: var(--w-duration-base);
-    transition-timing-function: var(--w-easing-standard);
-  }
-  .w-button__icon {
-    width: var(--w-size-icon-md);
-    height: var(--w-size-icon-md);
-  }
-  .w-button--lg {
-    min-height: var(--w-size-control-lg);
-    padding-inline: var(--w-inset-button-lg);
-  }
-  .w-button--md {
-    min-height: var(--w-size-control-md);
-    padding-inline: var(--w-inset-xl);
-    font-size: var(--w-font-button-sm-size);
-  }
-  .w-button--sm {
-    height: var(--w-size-control-md);
-    padding-inline: var(--w-inset-button-sm);
-    font-size: var(--w-font-button-sm-size);
-    letter-spacing: var(--w-font-button-sm-letter-spacing);
-  }
-  .w-button--sm .w-button__icon {
-    width: var(--w-size-icon-compact);
-    height: var(--w-size-icon-compact);
-  }
-  .w-button--primary {
-    border: 0;
-    background-color: var(--w-color-action-primary);
-    color: var(--w-color-text-on-action);
-  }
-  .w-button--primary:hover:not(:disabled, [aria-disabled='true']) {
-    background-color: var(--w-color-action-primary-hover);
-  }
-  .w-button--secondary {
-    border: var(--w-border-width-thin) solid var(--w-color-border-strong);
-    background-color: transparent;
-    color: var(--w-color-text-primary);
-  }
-  .w-button--secondary:hover:not(:disabled, [aria-disabled='true']) {
-    border-color: var(--w-color-text-link);
-    color: var(--w-color-text-link);
-  }
-  .w-button--ghost {
-    border: var(--w-border-width-thin) solid transparent;
-    background-color: transparent;
-    color: var(--w-color-text-primary);
-  }
-  .w-button--ghost.w-button--lg,
-  .w-button--ghost.w-button--md {
-    padding-inline: var(--w-inset-lg);
-  }
-  .w-button--ghost:hover:not(:disabled, [aria-disabled='true']) {
-    background-color: var(--w-color-bg-subtle);
-    color: var(--w-color-text-link);
-  }
-  /* Destructive tone: primary fills with action-danger (fixed red, white text keeps contrast in
-     both themes); secondary and ghost use the theme-aware status-danger for text and border. */
-  .w-button--primary.w-button--danger {
-    background-color: var(--w-color-action-danger);
-  }
-  .w-button--primary.w-button--danger:hover:not(:disabled, [aria-disabled='true']) {
-    background-color: var(--w-color-action-danger-hover);
-  }
-  .w-button--secondary.w-button--danger {
-    border-color: var(--w-color-status-danger);
-    color: var(--w-color-status-danger);
-  }
-  .w-button--ghost.w-button--danger {
-    color: var(--w-color-status-danger);
-  }
-  .w-button--secondary.w-button--danger:hover:not(:disabled, [aria-disabled='true']),
-  .w-button--ghost.w-button--danger:hover:not(:disabled, [aria-disabled='true']) {
-    border-color: var(--w-color-status-danger);
-    background-color: var(--w-color-status-danger-subtle);
-    color: var(--w-color-status-danger);
-  }
-  .w-button--tertiary,
-  .w-button--tertiary.w-button--lg,
-  .w-button--tertiary.w-button--md,
-  .w-button--tertiary.w-button--sm {
-    height: auto;
-    min-height: var(--w-size-touch-target);
-    padding-inline: 0;
-    border: 0;
-    background: none;
-    color: var(--w-color-text-link);
-    font-size: var(--w-font-button-sm-size);
-    letter-spacing: var(--w-font-button-sm-letter-spacing);
-    text-decoration: underline;
-    text-underline-offset: 6px;
-  }
-  .w-button--tertiary:hover:not(:disabled, [aria-disabled='true']) {
-    color: var(--w-color-text-link-hover);
-  }
-  .w-button--tertiary[aria-busy='true'] {
-    text-decoration: none;
-  }
-  .w-button--tertiary[aria-busy='true'] .w-button__label {
-    position: relative;
-  }
-  .w-button--tertiary[aria-busy='true'] .w-button__label::after {
-    position: absolute;
-    right: 0;
-    bottom: -6px;
-    left: 0;
-    height: var(--w-border-width-thin);
-    background: currentColor;
-    content: '';
-    transform-origin: left center;
-    animation: w-tertiary-loading var(--w-duration-pulse) var(--w-easing-standard) infinite;
-  }
-  @keyframes w-tertiary-loading {
-    from {
-      transform: scaleX(0);
-    }
-    to {
-      transform: scaleX(1);
-    }
-  }
   @media (prefers-reduced-motion: reduce) {
     .w-spinner {
       animation: none;
     }
-    .w-button--tertiary[aria-busy='true'] .w-button__label::after {
-      animation: none;
-      transform: scaleX(1);
-    }
-  }
-  .w-button:disabled,
-  .w-button[aria-disabled='true'] {
-    opacity: var(--w-opacity-disabled);
-    cursor: not-allowed;
-  }
-  .w-button[aria-busy='true'] {
-    cursor: progress;
   }
 
   .w-icon-button {
@@ -2150,7 +2000,7 @@
   .w-article-card .w-figure__frame {
     border: 0;
   }
-  .w-project-card .w-button {
+  .w-project-card [data-button] {
     align-self: flex-start;
     margin-top: auto;
   }
@@ -2210,7 +2060,7 @@
     max-width: 54ch;
     margin: 0;
   }
-  .w-article-featured .w-button {
+  .w-article-featured [data-button] {
     align-self: flex-start;
   }
   .w-article-featured__footer {
@@ -2376,26 +2226,22 @@
     background: var(--w-color-bg-surface);
     color: var(--w-color-text-primary);
   }
-  /* A long label wraps instead of pushing the dialog sideways. */
-  .w-dialog .w-button {
+  /*
+   * A long label wraps instead of pushing the dialog sideways. Important, because the button
+   * sets its own height and wrapping as utilities, which win over this layer.
+   */
+  .w-dialog [data-button] {
     max-width: 100%;
-    white-space: normal;
+    height: auto !important;
+    min-height: var(--w-size-touch-target);
+    padding-block: var(--w-inset-xs);
+    white-space: normal !important;
   }
   /* At least the narrow panel wide, wider when its content needs it. */
   .w-dialog--sm {
     width: fit-content;
     min-width: min(var(--w-layout-panel-narrow), calc(100vw - 2rem));
     padding: var(--w-inset-3xl);
-  }
-  .w-dialog-trigger {
-    min-width: min(12rem, 100%);
-    max-width: 100%;
-    padding-block: var(--w-inset-xs);
-    white-space: normal;
-    overflow-wrap: anywhere;
-  }
-  .w-dialog-trigger .w-button__icon {
-    flex-shrink: 0;
   }
   .w-dialog::backdrop {
     background: var(--w-color-scrim);
@@ -3178,23 +3024,6 @@
   }
   .w-navbar__mobile-actions {
     display: none;
-  }
-  .w-navbar .w-navbar__dropdown-trigger.w-button {
-    min-height: var(--w-size-touch-target);
-    padding: 0;
-    border: 0;
-    background: transparent;
-    color: var(--w-color-text-secondary);
-    font-family: var(--w-font-nav-family);
-    font-size: var(--w-font-nav-size);
-    font-weight: var(--w-font-nav-weight);
-    line-height: var(--w-font-nav-line-height);
-    letter-spacing: var(--w-font-nav-letter-spacing);
-    text-decoration: none;
-    text-transform: uppercase;
-  }
-  .w-navbar .w-navbar__dropdown-trigger.w-button:hover {
-    color: var(--w-color-text-link);
   }
   .w-navbar .w-theme-toggle,
   .w-navbar .w-theme-toggle:hover,
@@ -4167,7 +3996,7 @@
   }
   /*
    * Like every form, the buttons sit on the right by variant, right to left: primary, secondary,
-   * ghost, tertiary (the source lists them in the reverse order). When they wrap, the primary
+   * ghost (the source lists them in the reverse order). When they wrap, the primary
    * keeps the top line. A button that completes a field sits beside it (.w-auth-inline).
    */
   .w-auth-actions {
@@ -4177,20 +4006,17 @@
     justify-content: flex-end;
     gap: var(--w-gap-md);
   }
-  .w-auth-inline .w-button {
+  .w-auth-inline [data-button] {
     width: 100%;
   }
   /* A long label wraps instead of widening the card on a phone. */
-  .w-auth-actions .w-button {
+  .w-auth-actions [data-button] {
     max-width: 100%;
-    height: auto;
+    height: auto !important;
     min-height: var(--w-size-touch-target);
     padding-block: var(--w-inset-xs);
-    white-space: normal;
+    white-space: normal !important;
     text-align: center;
-  }
-  .w-auth-actions .w-button__icon {
-    flex-shrink: 0;
   }
   .w-auth-code {
     font-variant-numeric: tabular-nums;
@@ -4207,14 +4033,9 @@
     grid-auto-flow: column;
     gap: var(--w-gap-md);
   }
-  .w-auth-social__provider {
-    width: 100%;
-    min-width: 0;
-    padding-inline: var(--w-inset-xs);
-  }
   /* Phones: the logo alone, so three providers keep one row; the name stays for screen readers. */
   @media (max-width: 639.98px) {
-    .w-auth-social__provider .w-button__label {
+    .w-auth-social__name {
       position: absolute;
       width: 1px;
       height: 1px;
@@ -5636,7 +5457,7 @@
     align-items: start;
     min-width: 0;
   }
-  .w-newsletter__form > .w-button {
+  .w-newsletter__form > [data-button] {
     justify-self: start;
   }
   /* Field and button side by side; the button lines up with the input (subgrid rows). */
@@ -5650,7 +5471,7 @@
       grid-row: span 3;
       grid-template-rows: subgrid;
     }
-    .w-newsletter__form > .w-button {
+    .w-newsletter__form > [data-button] {
       grid-column: 2;
       grid-row: 2;
     }
@@ -5927,7 +5748,7 @@
     display: grid;
     gap: var(--w-gap-3xs);
   }
-  .w-pricing__action > .w-button {
+  .w-pricing__action > [data-button] {
     width: 100%;
   }
   @media (min-width: 768px) {
@@ -6383,7 +6204,6 @@
     }
 
     /* Shapes drawn only by a fill. */
-    .w-button--primary,
     .w-badge--solid,
     .w-badge--subtle,
     .w-tooltip__bubble,

@@ -1,3 +1,4 @@
+import { X } from 'lucide-react';
 import { useState } from 'react';
 import {
   Badge,
@@ -360,7 +361,7 @@ export function DeploysPage() {
                         key: 'reject',
                         label: o.reject,
                         url: `/api/v1/platform/deploys/${item.id}/reject/`,
-                        icon: 'x',
+                        icon: X,
                       },
                     ]}
                   />

@@ -1,6 +1,6 @@
 import type { IconName } from '@/icons/icon-data';
 import { cn } from '@/lib/cn';
-import { IconButton, type IconButtonSize } from '@/components/atoms/button/button';
+import { IconButton, type IconButtonSize } from '@/components/atoms/icon-button';
 import { Tooltip } from '@/components/atoms/tooltip/tooltip';
 
 export interface SocialLink {

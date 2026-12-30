@@ -1,3 +1,4 @@
+import { Check, CornerDownRight, ExternalLink, Plus, X } from 'lucide-react';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import {
   Badge,
@@ -154,7 +155,7 @@ export function HubIntegrationsPage() {
         <Button
           type="button"
           variant="secondary"
-          icon="arrow-bend-down-right"
+          icon={CornerDownRight}
           onClick={() => void refresh()}
         >
           {h.refresh}
@@ -162,7 +163,7 @@ export function HubIntegrationsPage() {
         <Button
           type="button"
           variant="secondary"
-          icon="plus"
+          icon={Plus}
           onClick={() => {
             setName('');
             setKind('github');
@@ -262,16 +263,16 @@ export function HubIntegrationsPage() {
             </Field>
           </div>
           <div className="flex flex-nowrap justify-center gap-(--w-space-3)">
-            <Button type="button" variant="secondary" icon="x" onClick={() => setOpen(false)}>
+            <Button type="button" variant="secondary" icon={X} onClick={() => setOpen(false)}>
               {t.common.cancel}
             </Button>
             <Button
               type="submit"
-              icon="check"
+              icon={Check}
               disabled={!name.trim()}
               disabledReason={t.common.completeFields}
               loading={saving}
-              loadingLabel={t.work.saving}
+              loadingReason={t.work.saving}
             >
               {t.common.create}
             </Button>
@@ -546,7 +547,7 @@ export function RepositoriesPage({ productId }: { productId?: number }) {
                   type="button"
                   size="sm"
                   variant="secondary"
-                  icon="arrow-square-out"
+                  icon={ExternalLink}
                   onClick={() => setOpenId(repo.id)}
                   aria-label={`${t.work.seeTask} ${repo.full_name}`}
                 >

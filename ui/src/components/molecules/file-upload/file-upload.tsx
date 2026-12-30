@@ -2,7 +2,7 @@
 
 import { useId, useRef, type ChangeEvent } from 'react';
 import { cn } from '@/lib/cn';
-import { Button } from '@/components/atoms/button/button';
+import { Button } from '@/components/atoms/button';
 import { Text } from '@/components/atoms/text/text';
 
 export interface FileUploadProps {
@@ -33,7 +33,7 @@ export function FileUpload({
   return (
     <div className={cn('w-file-upload', className)}>
       <Button
-        variant="tertiary"
+        variant="ghost"
         onClick={() => input.current?.click()}
         aria-describedby={hint ? hintId : undefined}
       >

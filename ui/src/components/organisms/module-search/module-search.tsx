@@ -11,7 +11,7 @@ import {
 } from 'react';
 import { cn } from '@/lib/cn';
 import type { IconName } from '@/icons/icon-data';
-import { IconButton } from '@/components/atoms/button/button';
+import { IconButton } from '@/components/atoms/icon-button';
 import { Badge } from '@/components/atoms/badge/badge';
 import { Icon } from '@/components/atoms/icon/icon';
 import { SearchField } from '@/components/molecules/search-field/search-field';

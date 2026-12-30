@@ -173,5 +173,5 @@ The Lúmina W and wavival brand assets (names, logos and icons in `brands/`) are
 license: all rights reserved. Using the library does not let a product carry those marks. See
 [NOTICE](https://github.com/lumina-w/w-ui/blob/main/NOTICE).
 
-Raleway and Poppins are under the SIL Open Font License 1.1. Icons come from Phosphor (MIT,
+Raleway and Poppins are under the SIL Open Font License 1.1. Icons come from Lucide (ISC) and, until every component migrates, from Phosphor (MIT,
 Copyright (c) 2023 Phosphor Icons).

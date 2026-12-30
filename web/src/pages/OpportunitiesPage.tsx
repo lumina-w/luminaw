@@ -1,3 +1,4 @@
+import { Check, Plus, X } from 'lucide-react';
 import { localizeSeededText } from '@/i18n/translations';
 import { LoadingPage } from '@/components/layout/LoadingPage';
 import { useEffect, useState, type FormEvent } from 'react';
@@ -238,7 +239,7 @@ export function OpportunitiesPage() {
           <Button
             type="button"
             variant="secondary"
-            icon="plus"
+            icon={Plus}
             disabled={pending === 'create'}
             disabledReason={t.sales.saving}
             aria-expanded={showCreate}
@@ -384,18 +385,18 @@ export function OpportunitiesPage() {
               <Button
                 type="button"
                 variant="secondary"
-                icon="x"
+                icon={X}
                 onClick={() => setShowCreate(false)}
               >
                 {t.common.cancel}
               </Button>
               <Button
                 type="submit"
-                icon="check"
+                icon={Check}
                 disabled={!canSubmitCreate}
                 disabledReason={t.common.completeFields}
                 loading={pending === 'create'}
-                loadingLabel={t.sales.saving}
+                loadingReason={t.sales.saving}
               >
                 {t.common.save}
               </Button>
@@ -454,7 +455,7 @@ export function OpportunitiesPage() {
               <div className="flex flex-nowrap justify-center gap-(--w-space-3)">
                 <Button
                   type="button"
-                  icon="x"
+                  icon={X}
                   variant="secondary"
                   onClick={closeWin}
                   disabled={pending === 'win'}
@@ -464,11 +465,11 @@ export function OpportunitiesPage() {
                 </Button>
                 <Button
                   type="submit"
-                  icon="check"
+                  icon={Check}
                   disabled={!contactName.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())}
                   disabledReason={t.common.completeFields}
                   loading={pending === 'win'}
-                  loadingLabel={t.sales.saving}
+                  loadingReason={t.sales.saving}
                 >
                   {t.sales.markWon}
                 </Button>
@@ -504,7 +505,7 @@ export function OpportunitiesPage() {
                             type="button"
                             size="sm"
                             variant="secondary"
-                            icon="check"
+                            icon={Check}
                             disabled={pending !== null}
                             disabledReason={t.sales.saving}
                             onClick={() => openWin(opportunity)}
@@ -522,7 +523,6 @@ export function OpportunitiesPage() {
                               type="button"
                               variant="ghost"
                               size="sm"
-                              icon="pencil-simple"
                               aria-label={`${t.common.edit} ${opportunity.party_name}`}
                               onClick={() => openForm(opportunity)}
                             >
@@ -531,10 +531,8 @@ export function OpportunitiesPage() {
                           )}
                           <Button
                             type="button"
-                            variant="ghost"
+                            variant="dangerGhost"
                             size="sm"
-                            icon="trash"
-                            tone="danger"
                             aria-label={`${t.common.delete} ${opportunity.party_name}`}
                             onClick={() => setDeleting(opportunity)}
                           >

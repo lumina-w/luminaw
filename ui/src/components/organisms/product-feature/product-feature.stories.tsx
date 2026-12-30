@@ -1,5 +1,6 @@
+import { ArrowRight } from 'lucide-react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Button } from '@/components/atoms/button/button';
+import { Button } from '@/components/atoms/button';
 import { Figure } from '@/components/molecules/figure/figure';
 import { Modes } from '@/components/story-kit';
 import logo from '@/brands/wavival/source/mark.webp';
@@ -24,8 +25,8 @@ export const Default: Story = {
         description="La agenda te muestra a quién escribir hoy y qué quedó pendiente."
         points={['Recordatorios por etapa', 'Historial por contacto', 'Plantillas de mensajes']}
         actions={
-          <Button variant="secondary" icon="arrow-right" href="#crm">
-            Ver el CRM
+          <Button asChild variant="secondary" icon={ArrowRight}>
+            <a href="#crm">Ver el CRM</a>
           </Button>
         }
         media={<Figure src={logo} alt="Agenda de seguimientos" ratio="4/3" />}

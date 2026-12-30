@@ -1,3 +1,4 @@
+import { Check, Plus, X } from 'lucide-react';
 import { localizeSeededText } from '@/i18n/translations';
 import { LoadingPage } from '@/components/layout/LoadingPage';
 import { useEffect, useState, type FormEvent } from 'react';
@@ -104,7 +105,7 @@ export function ProductsPage() {
           <Button
             type="button"
             variant="secondary"
-            icon="plus"
+            icon={Plus}
             disabled={submitting}
             disabledReason={t.products.saving}
             aria-expanded={showForm}
@@ -161,16 +162,16 @@ export function ProductsPage() {
               </Checkbox>
             </div>
             <div className="flex flex-nowrap justify-center gap-(--w-space-3)">
-              <Button type="button" variant="secondary" icon="x" onClick={() => setShowForm(false)}>
+              <Button type="button" variant="secondary" icon={X} onClick={() => setShowForm(false)}>
                 {t.common.cancel}
               </Button>
               <Button
                 type="submit"
-                icon="check"
+                icon={Check}
                 disabled={!canSubmitCreate}
                 disabledReason={t.common.completeFields}
                 loading={submitting}
-                loadingLabel={t.products.saving}
+                loadingReason={t.products.saving}
               >
                 {t.common.save}
               </Button>
@@ -222,7 +223,6 @@ export function ProductsPage() {
                     type="button"
                     variant="ghost"
                     size="sm"
-                    icon="pencil-simple"
                     aria-label={`${t.common.edit} ${product.name}`}
                     onClick={() => openForm(product)}
                   >
@@ -230,10 +230,8 @@ export function ProductsPage() {
                   </Button>
                   <Button
                     type="button"
-                    variant="ghost"
+                    variant="dangerGhost"
                     size="sm"
-                    icon="trash"
-                    tone="danger"
                     aria-label={`${t.common.delete} ${product.name}`}
                     onClick={() => setDeleting(product)}
                   >

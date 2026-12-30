@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Badge } from '@/components/atoms/badge/badge';
-import { Button } from '@/components/atoms/button/button';
+import { Button } from '@/components/atoms/button';
 import { Row } from '@/components/molecules/row/row';
 import { SectionCard } from '@/components/molecules/section-card/section-card';
 import { Modes } from '@/components/story-kit';
@@ -22,7 +22,7 @@ export const Default: Story = {
         badge={<Badge>3</Badge>}
         description="Los que vencen esta semana."
         actions={
-          <Button variant="ghost" size="sm" icon="plus">
+          <Button variant="ghost" size="sm">
             Agregar
           </Button>
         }

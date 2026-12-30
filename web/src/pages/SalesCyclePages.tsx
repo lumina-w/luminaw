@@ -1,3 +1,4 @@
+import { Check, CornerDownRight, Send, X } from 'lucide-react';
 import { useState } from 'react';
 import {
   Badge,
@@ -98,9 +99,9 @@ function ActionButtons({
             type="button"
             size="sm"
             variant={item.primary ? 'primary' : 'secondary'}
-            icon={item.primary ? 'check' : 'arrow-bend-down-right'}
+            icon={item.primary ? Check : CornerDownRight}
             loading={busy === item.key}
-            loadingLabel={t.work.saving}
+            loadingReason={t.work.saving}
             onClick={() => void run(item.key, item.url, item.body)}
           >
             {item.label}
@@ -297,16 +298,16 @@ function AgentDraftDialog({
           )}
         </Field>
         <div className="flex justify-center gap-(--w-space-3)">
-          <Button type="button" variant="secondary" icon="x" onClick={onClose}>
+          <Button type="button" variant="secondary" icon={X} onClick={onClose}>
             {t.common.cancel}
           </Button>
           <Button
             type="button"
-            icon="paper-plane-tilt"
+            icon={Send}
             disabled={!opportunity}
             disabledReason={t.common.completeFields}
             loading={busy}
-            loadingLabel={c.drafting}
+            loadingReason={c.drafting}
             onClick={() => void ask()}
           >
             {c.askAgent}
@@ -412,7 +413,7 @@ export function ProposalsPage() {
         emptyText={c.proposalsEmpty}
         toolbar={
           canWrite ? (
-            <Button type="button" variant="ghost" icon="cpu" onClick={() => setAgentOpen(true)}>
+            <Button type="button" variant="ghost" onClick={() => setAgentOpen(true)}>
               {c.askAgent}
             </Button>
           ) : undefined
@@ -463,7 +464,6 @@ export function ProposalsPage() {
                     type="button"
                     size="sm"
                     variant="ghost"
-                    icon="pencil-simple"
                     onClick={() => setRevising(proposal)}
                   >
                     {c.revise}
@@ -692,7 +692,7 @@ export function ContractsPage() {
                     type="button"
                     size="sm"
                     variant="secondary"
-                    icon="arrow-bend-down-right"
+                    icon={CornerDownRight}
                     onClick={() => void renew(contract)}
                   >
                     {c.startRenewal}
@@ -770,7 +770,7 @@ export function DemosPage() {
                     type="button"
                     size="sm"
                     variant="secondary"
-                    icon="check"
+                    icon={Check}
                     onClick={() => void setOutcome(demo, outcome, reload)}
                   >
                     {c.demoOutcome[outcome]}

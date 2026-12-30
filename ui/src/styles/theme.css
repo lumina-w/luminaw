@@ -25,12 +25,15 @@
   --color-accent-subtle: var(--w-color-accent-subtle);
   --color-action: var(--w-color-action-primary);
   --color-action-hover: var(--w-color-action-primary-hover);
+  --color-action-danger: var(--w-color-action-danger);
+  --color-action-danger-hover: var(--w-color-action-danger-hover);
   --color-on-action: var(--w-color-text-on-action);
   --color-focus: var(--w-color-focus-ring);
   --color-success: var(--w-color-status-success);
   --color-warning: var(--w-color-status-warning);
   --color-danger: var(--w-color-status-danger);
   --color-info: var(--w-color-status-info);
+  --color-danger-subtle: var(--w-color-status-danger-subtle);
   --color-scrim: var(--w-color-scrim);
 
   --font-display: var(--w-font-family-display);
@@ -163,6 +166,9 @@
   --spacing-section-compact: var(--w-layout-section-compact);
   --spacing-header: var(--w-layout-header-height);
   --spacing-touch: var(--w-size-touch-target);
+  --spacing-control-sm: var(--w-size-control-sm);
+  --spacing-control-md: var(--w-size-control-md);
+  --spacing-control-lg: var(--w-size-control-lg);
 
   --radius-xs: var(--w-radius-xs);
   --radius-sm: var(--w-radius-sm);

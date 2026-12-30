@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
-import { buttonClassName } from '@/components/atoms/button/button';
+import { ArrowRight } from 'lucide-react';
+import { Button } from '@/components/atoms/button';
 import { Eyebrow } from '@/components/atoms/eyebrow/eyebrow';
-import { Icon } from '@/components/atoms/icon/icon';
 import { Heading, Text } from '@/components/atoms/text/text';
 import { Byline, type BylineProps } from '@/components/molecules/byline/byline';
 import { Figure } from '@/components/molecules/figure/figure';
@@ -59,10 +59,9 @@ export function FeaturedPost({
         ) : undefined}
         {author != null ? <Byline {...author} /> : undefined}
         {meta != null && meta.length > 0 ? <Meta items={meta} /> : undefined}
-        <span className={buttonClassName({ variant: 'secondary', size: 'md' })} aria-hidden="true">
-          <Icon className="w-button__icon" name="arrow-right" />
-          {readLabel}
-        </span>
+        <Button asChild variant="secondary" icon={ArrowRight}>
+          <span aria-hidden="true">{readLabel}</span>
+        </Button>
       </div>
     </article>
   );

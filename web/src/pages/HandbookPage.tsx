@@ -1,3 +1,4 @@
+import { Check, Plus, X } from 'lucide-react';
 import { useEffect, useState, type FormEvent, type MouseEvent } from 'react';
 import {
   Button,
@@ -222,12 +223,12 @@ export function HandbookPage() {
 
   const ownerActions = isOwner && (
     <div className="flex flex-wrap justify-end gap-(--w-space-3)">
-      <Button type="button" variant="secondary" icon="plus" onClick={() => openSection(null)}>
+      <Button type="button" variant="secondary" icon={Plus} onClick={() => openSection(null)}>
         {h.addSection}
       </Button>
       <Button
         type="button"
-        icon="plus"
+        icon={Plus}
         disabled={sections.length === 0}
         disabledReason={h.emptyOwner}
         onClick={() => openArticle(null)}
@@ -261,7 +262,6 @@ export function HandbookPage() {
                         type="button"
                         variant="ghost"
                         size="sm"
-                        icon="pencil-simple"
                         aria-label={`${h.editSection} ${pick(section)}`}
                         onClick={() => openSection(section)}
                       >
@@ -269,10 +269,8 @@ export function HandbookPage() {
                       </Button>
                       <Button
                         type="button"
-                        variant="ghost"
+                        variant="dangerGhost"
                         size="sm"
-                        icon="trash"
-                        tone="danger"
                         aria-label={`${t.common.delete} ${pick(section)}`}
                         onClick={() =>
                           setDeleting({
@@ -345,7 +343,6 @@ export function HandbookPage() {
                       type="button"
                       variant="ghost"
                       size="sm"
-                      icon="pencil-simple"
                       aria-label={`${h.editArticle} ${pick(article)}`}
                       onClick={() => openArticle(article)}
                     >
@@ -353,10 +350,8 @@ export function HandbookPage() {
                     </Button>
                     <Button
                       type="button"
-                      variant="ghost"
+                      variant="dangerGhost"
                       size="sm"
-                      icon="trash"
-                      tone="danger"
                       aria-label={`${t.common.delete} ${pick(article)}`}
                       onClick={() =>
                         setDeleting({
@@ -607,16 +602,16 @@ function FormButtons({
   const { t } = useLanguage();
   return (
     <div className="flex flex-nowrap justify-center gap-(--w-space-3)">
-      <Button type="button" variant="secondary" icon="x" onClick={onCancel}>
+      <Button type="button" variant="secondary" icon={X} onClick={onCancel}>
         {t.common.cancel}
       </Button>
       <Button
         type="submit"
-        icon="check"
+        icon={Check}
         disabled={!ready}
         disabledReason={t.common.completeFields}
         loading={submitting}
-        loadingLabel={t.handbook.saving}
+        loadingReason={t.handbook.saving}
       >
         {t.common.save}
       </Button>

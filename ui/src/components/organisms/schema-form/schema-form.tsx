@@ -54,7 +54,7 @@ export interface SchemaFormProps {
   optionalText?: string;
   title?: string;
   description?: ReactNode;
-  /** A tertiary cancel button. */
+  /** A ghost cancel button. */
   cancel?: ReactNode;
   /** Two columns from 640px; a field with `wide` spans both. */
   columns?: 1 | 2;

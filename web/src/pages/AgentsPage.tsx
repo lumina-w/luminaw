@@ -1,3 +1,4 @@
+import { ArrowRight, Check, Clock, Copy, Pencil, Plus, X } from 'lucide-react';
 import { useEffect, useState, type FormEvent } from 'react';
 import {
   Badge,
@@ -197,12 +198,12 @@ export function AgentsPage() {
           <Button
             type="button"
             variant="secondary"
-            icon={allPaused ? 'arrow-right' : 'clock'}
+            icon={allPaused ? ArrowRight : Clock}
             onClick={() => void post('/api/v1/agents/control/', { paused: !allPaused })}
           >
             {allPaused ? g.resumeAll : g.pauseAll}
           </Button>
-          <Button type="button" variant="secondary" icon="plus" onClick={openForm}>
+          <Button type="button" variant="secondary" icon={Plus} onClick={openForm}>
             {g.add}
           </Button>
         </div>
@@ -226,16 +227,16 @@ export function AgentsPage() {
             <AgentSpecFields value={editSpec} onChange={setEditSpec} catalog={catalog} />
           </div>
           <div className="flex flex-nowrap justify-center gap-(--w-space-3)">
-            <Button type="button" variant="secondary" icon="x" onClick={() => setEditing(null)}>
+            <Button type="button" variant="secondary" icon={X} onClick={() => setEditing(null)}>
               {t.common.cancel}
             </Button>
             <Button
               type="submit"
-              icon="check"
+              icon={Check}
               disabled={githubIncomplete(editSpec)}
               disabledReason={t.common.completeFields}
               loading={saving}
-              loadingLabel={g.saving}
+              loadingReason={g.saving}
             >
               {t.common.save}
             </Button>
@@ -281,16 +282,16 @@ export function AgentsPage() {
             <AgentSpecFields value={spec} onChange={setSpec} catalog={catalog} />
           </div>
           <div className="flex flex-nowrap justify-center gap-(--w-space-3)">
-            <Button type="button" variant="secondary" icon="x" onClick={() => setShowForm(false)}>
+            <Button type="button" variant="secondary" icon={X} onClick={() => setShowForm(false)}>
               {t.common.cancel}
             </Button>
             <Button
               type="submit"
-              icon="check"
+              icon={Check}
               disabled={!name.trim() || grants.sections.length === 0 || githubIncomplete(spec)}
               disabledReason={t.common.completeFields}
               loading={saving}
-              loadingLabel={g.saving}
+              loadingReason={g.saving}
             >
               {t.common.create}
             </Button>
@@ -323,16 +324,16 @@ export function AgentsPage() {
             </Field>
           </div>
           <div className="flex flex-nowrap justify-center gap-(--w-space-3)">
-            <Button type="button" variant="secondary" icon="x" onClick={() => setTokenFor(null)}>
+            <Button type="button" variant="secondary" icon={X} onClick={() => setTokenFor(null)}>
               {t.common.cancel}
             </Button>
             <Button
               type="submit"
-              icon="check"
+              icon={Check}
               disabled={!label.trim()}
               disabledReason={t.common.completeFields}
               loading={saving}
-              loadingLabel={g.saving}
+              loadingReason={g.saving}
             >
               {g.issue}
             </Button>
@@ -358,7 +359,7 @@ export function AgentsPage() {
             </Text>
             <Button
               type="button"
-              icon="copy"
+              icon={Copy}
               onClick={() => void navigator.clipboard?.writeText(issued.token)}
             >
               {g.copyToken}
@@ -442,7 +443,6 @@ export function AgentsPage() {
                               type="button"
                               size="sm"
                               variant="ghost"
-                              icon="x"
                               aria-label={`${g.revoke} ${token.label}`}
                               onClick={() => void revoke(agent, token.id)}
                             >
@@ -469,7 +469,7 @@ export function AgentsPage() {
                   type="button"
                   size="sm"
                   variant="secondary"
-                  icon="pencil-simple"
+                  icon={Pencil}
                   onClick={() => {
                     setEditSpec(specOf(agent));
                     setEditError(null);
@@ -483,7 +483,7 @@ export function AgentsPage() {
                   type="button"
                   size="sm"
                   variant="secondary"
-                  icon={agent.paused ? 'arrow-right' : 'clock'}
+                  icon={agent.paused ? ArrowRight : Clock}
                   onClick={() =>
                     void post(`/api/v1/agents/${agent.id}/${agent.paused ? 'resume' : 'pause'}/`)
                   }
@@ -495,7 +495,7 @@ export function AgentsPage() {
                   type="button"
                   size="sm"
                   variant="secondary"
-                  icon="plus"
+                  icon={Plus}
                   onClick={() => {
                     setLabel('');
                     setTokenFor(agent);

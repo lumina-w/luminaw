@@ -1,3 +1,4 @@
+import { Check, Clock, Plus, ShieldCheck, Users, X } from 'lucide-react';
 import { useEffect, useState, type FormEvent } from 'react';
 import {
   Badge,
@@ -159,7 +160,7 @@ export function SecurityOverviewPage() {
               ))}
               {owner && (
                 <div className="flex items-end">
-                  <Button type="submit" icon="check" loading={saving} loadingLabel={t.work.saving}>
+                  <Button type="submit" icon={Check} loading={saving} loadingReason={t.work.saving}>
                     {t.common.save}
                   </Button>
                 </div>
@@ -267,14 +268,14 @@ export function VulnerabilitiesPage() {
                     label: s.acceptRisk,
                     url: `/api/v1/security/vulnerabilities/${item.id}/accept-risk/`,
                     fields: resolution,
-                    icon: 'shield-check',
+                    icon: ShieldCheck,
                   },
                   {
                     key: 'false',
                     label: s.falsePositive,
                     url: `/api/v1/security/vulnerabilities/${item.id}/false-positive/`,
                     fields: resolution,
-                    icon: 'x',
+                    icon: X,
                   },
                 ]}
               />
@@ -376,7 +377,7 @@ export function AuditsPage() {
                     key: 'cancel',
                     label: s.cancelAudit,
                     url: `/api/v1/security/audits/${audit.id}/cancel/`,
-                    icon: 'x',
+                    icon: X,
                   },
                 ]}
               />
@@ -501,9 +502,9 @@ export function AccessReviewsPage() {
         <div>
           <Button
             type="button"
-            icon="users"
+            icon={Users}
             loading={busy}
-            loadingLabel={t.work.saving}
+            loadingReason={t.work.saving}
             onClick={() => void call('/api/v1/security/access-reviews/', 'POST')}
           >
             {s.startReview}
@@ -560,11 +561,11 @@ export function AccessReviewsPage() {
               <div>
                 <Button
                   type="button"
-                  icon="check"
+                  icon={Check}
                   disabled={open.pending > 0}
                   disabledReason={s.decideAll}
                   loading={busy}
-                  loadingLabel={t.work.saving}
+                  loadingReason={t.work.saving}
                   onClick={() =>
                     void call(`/api/v1/security/access-reviews/${open.id}/complete/`, 'POST')
                   }
@@ -855,7 +856,7 @@ export function IncidentTimeline({
           type="button"
           size="sm"
           variant="secondary"
-          icon="clock"
+          icon={Clock}
           onClick={() => setOpen(true)}
         >
           {s.timeline}
@@ -932,11 +933,11 @@ export function IncidentTimeline({
                 <Button
                   type="submit"
                   size="sm"
-                  icon="plus"
+                  icon={Plus}
                   disabled={!note.trim()}
                   disabledReason={t.common.completeFields}
                   loading={busy}
-                  loadingLabel={t.work.saving}
+                  loadingReason={t.work.saving}
                 >
                   {s.addEntry}
                 </Button>
@@ -991,9 +992,9 @@ export function IncidentTimeline({
                 <Button
                   type="submit"
                   size="sm"
-                  icon="check"
+                  icon={Check}
                   loading={busy}
-                  loadingLabel={t.work.saving}
+                  loadingReason={t.work.saving}
                 >
                   {t.common.save}
                 </Button>

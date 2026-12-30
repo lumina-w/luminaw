@@ -1,3 +1,4 @@
+import { Check, Send } from 'lucide-react';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
@@ -22,12 +23,7 @@ describe('disabled controls with a reason', () => {
   it('keeps a disabled button focusable, blocks its click and describes why', async () => {
     const onClick = vi.fn();
     render(
-      <Button
-        disabled
-        disabledReason="Complete the form first"
-        icon="paper-plane-tilt"
-        onClick={onClick}
-      >
+      <Button disabled disabledReason="Complete the form first" icon={Send} onClick={onClick}>
         Send
       </Button>,
     );
@@ -63,7 +59,7 @@ describe('disabled controls with a reason', () => {
 
   it('renders no tooltip while enabled', () => {
     const { container } = render(
-      <Button disabledReason="Not used" icon="check">
+      <Button disabledReason="Not used" icon={Check}>
         Save
       </Button>,
     );

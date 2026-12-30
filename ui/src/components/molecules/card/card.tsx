@@ -1,3 +1,4 @@
+import { ArrowRight } from 'lucide-react';
 import { Slot } from '@radix-ui/react-slot';
 import {
   cloneElement,
@@ -9,7 +10,8 @@ import {
 } from 'react';
 import { cn } from '@/lib/cn';
 import { Badge, StatusBadge } from '@/components/atoms/badge/badge';
-import { Button, IconButton } from '@/components/atoms/button/button';
+import { Button } from '@/components/atoms/button';
+import { IconButton } from '@/components/atoms/icon-button';
 import { Index } from '@/components/atoms/index-number/index-number';
 import { List } from '@/components/atoms/marker/marker';
 import { StatusDot } from '@/components/atoms/status-dot/status-dot';
@@ -93,12 +95,8 @@ export function ProductCard({
       </List>
       {chips && chips.length > 0 && <ChipList items={chips} />}
       <div className="w-product-card__actions">
-        <Button
-          href={action.href}
-          icon="arrow-right"
-          variant={status === 'live' ? 'primary' : 'secondary'}
-        >
-          {action.label}
+        <Button asChild icon={ArrowRight} variant={status === 'live' ? 'primary' : 'secondary'}>
+          <a href={action.href}>{action.label}</a>
         </Button>
       </div>
       <Text asChild variant="caption" tone="secondary" className="w-product-card__note">
@@ -172,8 +170,8 @@ export function ArticleCard({
           <Byline {...author} size="md" />
           <div className="w-article-featured__actions">
             {readLabel && (
-              <Button href={href} variant="tertiary">
-                {readLabel}
+              <Button asChild variant="ghost">
+                <a href={href}>{readLabel}</a>
               </Button>
             )}
             <IconButton
@@ -271,8 +269,8 @@ export function ProjectCard({
       <Text variant="caption" tone="secondary" className="w-project-card__stack">
         {stack}
       </Text>
-      <Button href={href} variant="tertiary">
-        {linkLabel}
+      <Button asChild variant="ghost">
+        <a href={href}>{linkLabel}</a>
       </Button>
     </Card>
   );

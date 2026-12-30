@@ -1,3 +1,4 @@
+import { Check, Plus, X } from 'lucide-react';
 import { LoadingPage } from '@/components/layout/LoadingPage';
 import { useEffect, useState, type FormEvent } from 'react';
 import {
@@ -127,7 +128,7 @@ export function ToolsPage() {
           <Button
             type="button"
             variant="secondary"
-            icon="plus"
+            icon={Plus}
             disabled={submitting}
             disabledReason={t.tools.saving}
             aria-expanded={showForm}
@@ -201,16 +202,16 @@ export function ToolsPage() {
               </div>
             </div>
             <div className="flex flex-nowrap justify-center gap-(--w-space-3)">
-              <Button type="button" variant="secondary" icon="x" onClick={() => setShowForm(false)}>
+              <Button type="button" variant="secondary" icon={X} onClick={() => setShowForm(false)}>
                 {t.common.cancel}
               </Button>
               <Button
                 type="submit"
-                icon="check"
+                icon={Check}
                 disabled={!canSubmitCreate}
                 disabledReason={t.common.completeFields}
                 loading={submitting}
-                loadingLabel={t.tools.saving}
+                loadingReason={t.tools.saving}
               >
                 {t.common.save}
               </Button>
@@ -261,7 +262,6 @@ export function ToolsPage() {
                       type="button"
                       variant="ghost"
                       size="sm"
-                      icon="pencil-simple"
                       aria-label={`${t.common.edit} ${tool.name}`}
                       onClick={() => openForm(tool)}
                     >
@@ -269,10 +269,8 @@ export function ToolsPage() {
                     </Button>
                     <Button
                       type="button"
-                      variant="ghost"
+                      variant="dangerGhost"
                       size="sm"
-                      icon="trash"
-                      tone="danger"
                       aria-label={`${t.common.delete} ${tool.name}`}
                       onClick={() => setDeleting(tool)}
                     >

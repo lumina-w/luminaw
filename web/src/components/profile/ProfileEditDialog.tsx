@@ -1,3 +1,4 @@
+import { Check, ShieldCheck, X } from 'lucide-react';
 import { useEffect, useMemo, useState, type FormEvent, type ReactNode } from 'react';
 import {
   AvatarUpload,
@@ -186,9 +187,9 @@ function PhotoSection({ user, jobTitle }: { user: UserSummary; jobTitle: string 
       {user.photo_url && (
         <Button
           type="button"
-          variant="tertiary"
+          variant="ghost"
           loading={busy === 'remove'}
-          loadingLabel={p.removingPhoto}
+          loadingReason={p.removingPhoto}
           onClick={remove}
         >
           {p.removePhoto}
@@ -478,7 +479,7 @@ function AuthenticatorSummary({
         {p.status}: {enrolled ? p.twoFactorOn : '-'}
       </Text>
       <Actions>
-        <Button type="button" variant="secondary" icon="shield-check" onClick={onChangeApp}>
+        <Button type="button" variant="secondary" icon={ShieldCheck} onClick={onChangeApp}>
           {p.replaceAuthenticator}
         </Button>
       </Actions>
@@ -553,14 +554,14 @@ function AuthenticatorForm({ onBack, onReplaced }: { onBack: () => void; onRepla
         <CodeField value={newCode} onChange={setNewCode} name="new_token" label={p.newAppCode} />
       </div>
       <Actions>
-        <Button type="button" variant="secondary" icon="x" onClick={onBack}>
+        <Button type="button" variant="secondary" icon={X} onClick={onBack}>
           {t.common.cancel}
         </Button>
         <Button
           type="submit"
-          icon="check"
+          icon={Check}
           loading={saving}
-          loadingLabel={p.saving}
+          loadingReason={p.saving}
           disabled={!setup || !CODE_PATTERN.test(code) || !CODE_PATTERN.test(newCode)}
           disabledReason={t.common.completeFields}
         >
@@ -623,9 +624,9 @@ function SessionsTab() {
             ) : (
               <Button
                 type="button"
-                variant="tertiary"
+                variant="ghost"
                 loading={ending === session.id}
-                loadingLabel={p.endingSession}
+                loadingReason={p.endingSession}
                 onClick={() => void end(session)}
               >
                 {p.endOnDevice}
@@ -834,9 +835,9 @@ export function ProfileEditDialog({ open, details, onClose }: ProfileEditDialogP
             <Actions>
               <Button
                 type="submit"
-                icon="check"
+                icon={Check}
                 loading={saving}
-                loadingLabel={p.saving}
+                loadingReason={p.saving}
                 disabled={!changed}
                 disabledReason={p.noChanges}
               >

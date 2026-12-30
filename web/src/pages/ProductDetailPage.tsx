@@ -422,7 +422,6 @@ export function ProductDetailPage() {
                               type="button"
                               variant="ghost"
                               size="sm"
-                              icon="pencil-simple"
                               aria-label={`${t.common.edit} ${localizeSeededText(link.name, locale)}`}
                               onClick={() => setEditingLink(link)}
                             >
@@ -430,10 +429,8 @@ export function ProductDetailPage() {
                             </Button>
                             <Button
                               type="button"
-                              variant="ghost"
+                              variant="dangerGhost"
                               size="sm"
-                              icon="trash"
-                              tone="danger"
                               aria-label={`${t.common.delete} ${localizeSeededText(link.name, locale)}`}
                               onClick={() => setDeletingLink(link)}
                             >

@@ -1,3 +1,4 @@
+import { ArrowRight } from 'lucide-react';
 import { LoadingPage } from '@/components/layout/LoadingPage';
 import { useEffect, useState, type FormEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
@@ -90,11 +91,11 @@ export function MfaSetupPage() {
                   />
                   <Button
                     type="submit"
-                    icon="arrow-right"
+                    icon={ArrowRight}
                     loading={submitting}
                     disabled={!validCode}
                     disabledReason={t.common.completeCode}
-                    loadingLabel={t.auth.verifying}
+                    loadingReason={t.auth.verifying}
                   >
                     {t.auth.verify}
                   </Button>

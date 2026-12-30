@@ -1,3 +1,4 @@
+import { LogOut } from 'lucide-react';
 import { useState, type ReactNode } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import {
@@ -156,7 +157,7 @@ export function ProfilePage() {
           {info?.job_title && <Text variant="body-sm">{info.job_title}</Text>}
           <Badge>{role}</Badge>
         </div>
-        <Button type="button" variant="tertiary" onClick={() => setEditing(true)}>
+        <Button type="button" variant="ghost" onClick={() => setEditing(true)}>
           {p.editProfile}
         </Button>
       </div>
@@ -315,11 +316,11 @@ export function ProfilePage() {
       <Button
         type="button"
         variant="secondary"
-        icon="sign-out"
+        icon={LogOut}
         className="justify-self-end"
         onClick={handleSignOut}
         loading={signingOut}
-        loadingLabel={p.signingOut}
+        loadingReason={p.signingOut}
       >
         {t.nav.signOut}
       </Button>

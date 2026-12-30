@@ -1,6 +1,7 @@
+import { ArrowLeft } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { Heading, Text } from '@/components/atoms/text/text';
-import { Button } from '@/components/atoms/button/button';
+import { Button } from '@/components/atoms/button';
 import { cn } from '@/lib/cn';
 
 export interface NotFoundProps {
@@ -34,8 +35,8 @@ export function NotFound({
       <Text asChild variant="body-lg">
         <p>{description}</p>
       </Text>
-      <Button href={homeHref} variant="primary" icon="arrow-left">
-        {homeLabel}
+      <Button asChild variant="primary" icon={ArrowLeft}>
+        <a href={homeHref}>{homeLabel}</a>
       </Button>
     </main>
   );

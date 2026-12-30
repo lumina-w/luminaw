@@ -27,17 +27,11 @@ test('code block wraps long content within the viewport', async ({ page }) => {
 });
 
 for (const story of ['dialog', 'confirmdialog']) {
-  test(`${story} has a responsive panel and a wrapping trigger`, async ({ page }) => {
+  test(`${story} has a responsive panel`, async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 700 });
     await page.goto(`/iframe.html?id=molecules-${story}--default&viewMode=story`);
-    const trigger = page.locator('.w-dialog-trigger').first();
+    const trigger = page.locator('[data-button]').first();
     await expect(trigger).toBeVisible();
-    await trigger.locator('.w-button__label').evaluate((node) => {
-      node.textContent = 'A long label for opening a dialog with additional details';
-    });
-    const triggerBox = await trigger.boundingBox();
-    expect(triggerBox?.width).toBeGreaterThanOrEqual(192);
-    expect(await trigger.evaluate((node) => node.scrollWidth <= node.clientWidth)).toBe(true);
     await trigger.click();
     const dialog = page.getByRole('dialog');
     await expect(dialog).toBeVisible();

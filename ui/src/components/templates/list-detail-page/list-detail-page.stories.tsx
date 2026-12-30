@@ -1,5 +1,6 @@
+import { Plus } from 'lucide-react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Button } from '@/components/atoms/button/button';
+import { Button } from '@/components/atoms/button';
 import { Row } from '@/components/molecules/row/row';
 import { SearchField } from '@/components/molecules/search-field/search-field';
 import { SectionCard } from '@/components/molecules/section-card/section-card';
@@ -31,7 +32,7 @@ export const Default: Story = {
     <Modes stacked>
       <ListDetailPage
         header={
-          <PageHeader title="Prospectos" actions={<Button icon="plus">Crear prospecto</Button>} />
+          <PageHeader title="Prospectos" actions={<Button icon={Plus}>Crear prospecto</Button>} />
         }
         toolbar={<SearchField aria-label="Buscar prospectos" placeholder="Nombre o nicho" />}
         detail={

@@ -1,34 +1,12 @@
 import { expect, test } from '@playwright/test';
 
-for (const id of [
-  'atoms-button--default',
-  'atoms-button--secondary',
-  'atoms-button--ghost',
-  'atoms-button--tertiary',
-  'atoms-floatingbutton--default',
-  'atoms-floatingbutton--secondary',
-]) {
+for (const id of ['atoms-floatingbutton--default', 'atoms-floatingbutton--secondary']) {
   test(`${id} shows both surfaces`, async ({ page }) => {
     await page.goto(`/iframe.html?id=${id}&viewMode=story`);
     await expect(page.getByRole('region', { name: 'light surface' })).toBeVisible();
     await expect(page.getByRole('region', { name: 'dark surface' })).toBeVisible();
   });
 }
-
-test('tertiary loading uses its underline and no icon', async ({ page }) => {
-  await page.goto('/iframe.html?id=atoms-button--tertiary&viewMode=story');
-  const loading = page.getByRole('button', { name: 'Loading' }).first();
-  await expect(loading).toHaveAttribute('aria-busy', 'true');
-  await expect(loading.locator('svg, .w-spinner')).toHaveCount(0);
-  const line = loading.locator('.w-button__label');
-  await expect
-    .poll(() => line.evaluate((node) => getComputedStyle(node, '::after').animationName))
-    .toBe('w-tertiary-loading');
-  await page.emulateMedia({ reducedMotion: 'reduce' });
-  await expect
-    .poll(() => line.evaluate((node) => getComputedStyle(node, '::after').animationName))
-    .toBe('none');
-});
 
 test('spinner respects reduced motion', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
