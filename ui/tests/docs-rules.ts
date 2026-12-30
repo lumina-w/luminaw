@@ -205,7 +205,6 @@ export const standardSections = [
  * both surfaces. The list only shrinks; every other folder follows standardPageProblems.
  */
 export const legacyPages: ReadonlySet<string> = new Set([
-  'atoms/code',
   'atoms/divider',
   'atoms/eyebrow',
   'atoms/floating-button',

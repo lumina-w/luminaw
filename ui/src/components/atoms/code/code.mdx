@@ -1,0 +1,243 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Code } from '@/components/atoms/code';
+import * as CodeStories from './code.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
+import { ComponentTokens, PracticeExample, PropsTable, ThemePreview } from '@/foundations/blocks';
+
+<Meta of={CodeStories} />
+
+# Code
+
+## Overview
+
+**Status:** `beta`
+
+Code shows a command, a file name, a key or a value inside a sentence, exactly as it is typed.
+
+Code renders no other component.
+
+## When to use
+
+- **Something typed or copied as it is:** a command, a path, a slug, a token.
+- **Several lines, or code to copy:** Use [CodeBlock](?path=/docs/molecules-codeblock--docs) instead.
+- **A key to press:** Use [Kbd](?path=/docs/atoms-kbd--docs) instead.
+
+## Anatomy
+
+1. **Fragment:** a native `code` with a tint, a 1 px border and the `compact` radius.
+2. **Text:** the `children`, in the monospaced family.
+
+<ThemePreview of={CodeStories.Playground} layout="light" />
+
+## Variants
+
+Code has one variant.
+
+### Default
+
+A fragment inside a text.
+
+**When to use:** commands, file names and values.
+
+**When not to use:** emphasis; use [Text](?path=/docs/atoms-text--docs) with a weight.
+
+<ThemePreview of={CodeStories.InText} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Fill', token: '--w-color-bg-subtle', utility: 'bg-subtle' },
+    { part: 'Border', token: '--w-color-border-default', utility: 'border-border' },
+    { part: 'Text', token: '--w-color-text-primary', utility: 'text-fg' },
+  ]}
+/>
+
+## Sizes
+
+### Default
+
+The size follows the text around it: 0.875 of its font size, so it lines up with body text and headings.
+
+**When to use:** every fragment.
+
+**When not to use:** a fixed size; change the text around it.
+
+<ThemePreview of={CodeStories.InText} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Text size', utility: 'text-[length:0.875em]', value: '0.875 em' },
+    { part: 'Side padding', utility: 'px-[0.4em]', value: '0.4 em' },
+    { part: 'Top and bottom padding', utility: 'py-[0.1em]', value: '0.1 em' },
+  ]}
+/>
+
+## States
+
+Code is static: it has no hover, focus or pressed state.
+
+### Default
+
+The only state.
+
+**When to use:** always.
+
+**When not to use:** an action; use a control.
+
+<ThemePreview of={CodeStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Cursor', utility: 'cursor-auto', value: 'the one of the text' }]}
+/>
+
+## Responsive
+
+### Phone
+
+A value longer than the line breaks at any character, so the page never scrolls sideways.
+
+**Applies:** container below 768 px.
+
+**Behaviour:** `stacks`.
+
+<ThemePreview of={CodeStories.Long} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Line break', utility: 'wrap-anywhere', value: 'any character' },
+    { part: 'Box of each line', utility: '[box-decoration-break:clone]', value: 'closed' },
+  ]}
+/>
+
+### Tablet
+
+Nothing changes.
+
+**Applies:** container from 768 to 1023 px.
+
+**Behaviour:** `fixed`.
+
+<ThemePreview of={CodeStories.InText} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Text wrap', utility: 'wrap-anywhere', value: 'only when it does not fit' }]}
+/>
+
+### Desktop
+
+Nothing changes.
+
+**Applies:** container from 1024 px.
+
+**Behaviour:** `fixed`.
+
+<ThemePreview of={CodeStories.InText} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Text wrap', utility: 'wrap-anywhere', value: 'only when it does not fit' }]}
+/>
+
+## Shared tokens
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Corners', token: '--w-radius-compact', utility: 'rounded-(--w-radius-compact)' },
+    { part: 'Border width', token: '--w-border-width-thin', utility: 'border' },
+    { part: 'Family', token: '--w-typeface-code', utility: 'font-mono' },
+  ]}
+/>
+
+## Props
+
+<PropsTable of={CodeStories} />
+
+Every attribute of the native `code` passes through. `className` places the fragment; it never changes its colour.
+
+## Accessibility
+
+- [1.3.1 Info and Relationships](https://www.w3.org/TR/WCAG22/#info-and-relationships). Structure shown visually is also in the markup. It is a native `code`.
+- [1.4.3 Contrast (Minimum)](https://www.w3.org/TR/WCAG22/#contrast-minimum). Text has a contrast ratio of at least 4.5:1. The text has it on its tint, in both themes.
+- [1.4.10 Reflow](https://www.w3.org/TR/WCAG22/#reflow). Content fits 320 CSS pixels with no horizontal scroll. A long value breaks instead of widening the page.
+
+Code has no keyboard interaction.
+
+## Content
+
+- **Text:** exactly what is typed, with its case and signs (`pnpm build`), and no quotes around it.
+- **Language:** a command is not translated.
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Write what is typed.
+        <PracticeExample>
+          <Code>pnpm build</Code>
+        </PracticeExample>
+      </td>
+      <td>
+        Add quotes or a prompt.
+        <PracticeExample>
+          <Code>$ "pnpm build"</Code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Keep the words of the sentence out.
+        <PracticeExample>
+          <span>
+            Run <Code>pnpm test</Code>
+          </span>
+        </PracticeExample>
+      </td>
+      <td>
+        Put the whole sentence in it.
+        <PracticeExample>
+          <Code>Run pnpm test</Code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Use CodeBlock for several lines.
+        <PracticeExample>
+          <code>{'<CodeBlock label="bash">…</CodeBlock>'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Chain commands in one fragment.
+        <PracticeExample>
+          <Code>pnpm lint; pnpm test; pnpm build</Code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Use it for a value to type.
+        <PracticeExample>
+          <Code>/api/v1/health/</Code>
+        </PracticeExample>
+      </td>
+      <td>
+        Use it to emphasise a word.
+        <PracticeExample>
+          <Code>important</Code>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>

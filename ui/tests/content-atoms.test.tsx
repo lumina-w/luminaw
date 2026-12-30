@@ -2,7 +2,6 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import {
-  Code,
   CodeBlock,
   Figure,
   LanguageToggle,
@@ -163,29 +162,14 @@ describe('Meta', () => {
   });
 });
 
-describe('Code', () => {
-  it('preserves native code semantics and forwards contextual attributes', () => {
-    render(
-      <Code lang="en" aria-describedby="code-description">
-        npm install
-      </Code>,
-    );
-    const code = screen.getByText('npm install');
-    expect(code.tagName).toBe('CODE');
-    expect(code).toHaveAttribute('lang', 'en');
-    expect(code).toHaveAttribute('aria-describedby', 'code-description');
-    expect(code).not.toHaveAttribute('role');
-  });
-
-  it('renders inline code and captioned code blocks', () => {
+describe('CodeBlock', () => {
+  it('renders captioned code blocks', () => {
     render(
       <>
-        <Code>pnpm build</Code>
         <CodeBlock label="bash">pnpm test</CodeBlock>
         <CodeBlock>ls</CodeBlock>
       </>,
     );
-    expect(screen.getByText('pnpm build')).toHaveClass('w-code');
     expect(screen.getByText('bash').closest('figure')).toHaveTextContent('pnpm test');
     expect(screen.getByText('ls').closest('pre')).toBeInTheDocument();
   });

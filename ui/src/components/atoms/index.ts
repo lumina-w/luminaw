@@ -82,8 +82,8 @@ export { VisuallyHidden } from '@/components/atoms/visually-hidden';
 export type { VisuallyHiddenProps } from '@/components/atoms/visually-hidden';
 export { ChoiceChip } from '@/components/atoms/choice-chip';
 export type { ChoiceChipProps } from '@/components/atoms/choice-chip';
-export { Code } from '@/components/atoms/code/code';
-export type { CodeProps } from '@/components/atoms/code/code';
+export { Code } from '@/components/atoms/code';
+export type { CodeProps } from '@/components/atoms/code';
 export { List, Marker } from '@/components/atoms/marker/marker';
 export type {
   ListMarker,

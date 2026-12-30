@@ -964,15 +964,6 @@
     gap: var(--w-gap-2xs);
   }
 
-  .w-code {
-    padding: 0.1em 0.4em;
-    border: var(--w-border-width-thin) solid var(--w-color-border-default);
-    border-radius: var(--w-radius-compact);
-    background-color: var(--w-color-bg-subtle);
-    color: var(--w-color-text-primary);
-    font-family: var(--w-typeface-code);
-    font-size: 0.875em;
-  }
   .w-code-block {
     box-sizing: border-box;
     width: min(100%, 48rem);
