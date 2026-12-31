@@ -1,0 +1,314 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import * as SchemaFormStories from './schema-form.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
+import { ComponentTokens, PracticeExample, PropsTable, ThemePreview } from '@/foundations/blocks';
+
+<Meta of={SchemaFormStories} />
+
+# SchemaForm
+
+## Overview
+
+**Status:** `beta`
+
+A schema form builds a whole form from a list of field descriptions, with the [Label](?path=/docs/atoms-label--docs), the [HelperText](?path=/docs/atoms-helpertext--docs) and the [ErrorText](?path=/docs/atoms-errortext--docs) of each one already tied to its control. It is a [Form](?path=/docs/organisms-form--docs) of [Field](?path=/docs/molecules-field--docs)s. Each kind has its control: [Input](?path=/docs/atoms-input--docs), [Textarea](?path=/docs/atoms-textarea--docs), [Checkbox](?path=/docs/atoms-checkbox--docs), [Radio](?path=/docs/atoms-radio--docs), [Select](?path=/docs/atoms-select--docs), [DateInput](?path=/docs/molecules-dateinput--docs), [TimeInput](?path=/docs/molecules-timeinput--docs), [MoneyInput](?path=/docs/molecules-money--docs) and [TagInput](?path=/docs/molecules-taginput--docs).
+
+## When to use
+
+- **Creating or editing a record:** a prospect, a meeting, a proposal.
+- **The fields come from data:** the same screen edits several kinds of record.
+- **A form with its own layout:** compose [Form](?path=/docs/organisms-form--docs) and [Field](?path=/docs/molecules-field--docs) by hand instead.
+- **Signing in:** Use [SignInForm](?path=/docs/organisms-signinform--docs) instead.
+
+## Anatomy
+
+1. **Title and description (optional):** what the form does.
+2. **Fields:** in the order of the list, each with its label, control, helper text and error.
+3. **Actions:** the cancel button and the submit button, at the end.
+
+<ThemePreview of={SchemaFormStories.Playground} layout="light" />
+
+## Variants
+
+The variants are the kinds of field and the number of columns.
+
+### One column
+
+`columns={1}`, the default, with the text, email, select, date, money, tags, long text and checkbox kinds.
+
+**When to use:** most forms: one column is faster to fill in.
+
+**When not to use:** a long record edited on a wide screen.
+
+<ThemePreview of={SchemaFormStories.Playground} layout="rows" />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Fields', component: 'Molecules/Field', value: 'kind' },
+    { part: 'Gap', token: '--w-gap-xl' },
+  ]}
+/>
+
+### Two columns
+
+`columns={2}`: two columns from 640 px; a field with `wide` takes both.
+
+**When to use:** a long record with short fields.
+
+**When not to use:** fewer than five fields.
+
+<ThemePreview of={SchemaFormStories.TwoColumns} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap', token: '--w-gap-xl' }]} />
+
+### Radio
+
+`kind: 'radio'` with `options`: every option in view, one below the other.
+
+**When to use:** two to five options, when seeing them all helps to choose.
+
+**When not to use:** six options or more; use `select`.
+
+<ThemePreview of={SchemaFormStories.Radio} layout="rows" />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Options', component: 'Atoms/Radio', value: 'options' },
+    { part: 'Target', token: '--w-size-form-target' },
+  ]}
+/>
+
+### Radio inline
+
+`inline`: the options share one row, which wraps.
+
+**When to use:** two or three short options.
+
+**When not to use:** long options; they are hard to compare in a row.
+
+<ThemePreview of={SchemaFormStories.RadioInline} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap between options', token: '--w-gap-lg' }]} />
+
+### Date and time
+
+`kind: 'datetime'`: a day and a time in one value, `YYYY-MM-DDTHH:MM`.
+
+**When to use:** a meeting, a call, the moment of a message.
+
+**When not to use:** the hour does not matter; use `date`.
+
+<ThemePreview of={SchemaFormStories.DateAndTime} layout="rows" />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Control', component: 'Molecules/DateInput', value: 'time' }]}
+/>
+
+### Time
+
+`kind: 'time'`: a time of day, `HH:MM`.
+
+**When to use:** something that happens every day.
+
+**When not to use:** a length of time; use `number`.
+
+<ThemePreview of={SchemaFormStories.Time} layout="rows" />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Control', component: 'Molecules/TimeInput', value: 'HH:MM' }]}
+/>
+
+## Sizes
+
+SchemaForm has one size.
+
+### Default
+
+It takes the width of its container, and its controls have the height of an input.
+
+**When to use:** every form.
+
+**When not to use:** a filter bar; use FilterToolbar.
+
+<ThemePreview of={SchemaFormStories.Playground} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Control height', token: '--w-size-input' }]} />
+
+## States
+
+The states of each control are those of its component.
+
+### Errors
+
+`errors` by field name: each message shows under its control, which is marked invalid.
+
+**When to use:** the values were sent and some are wrong.
+
+**When not to use:** while the person is still typing.
+
+<ThemePreview of={SchemaFormStories.Errors} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Error', token: '--w-color-status-danger' }]} />
+
+### Pending
+
+`pending` with `pendingLabel`: the submit button spins and does nothing.
+
+**When to use:** the values are being saved.
+
+**When not to use:** the form is loading its values; use a Skeleton.
+
+<ThemePreview of={SchemaFormStories.Pending} layout="rows" />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Submit button', component: 'Atoms/Button', value: 'loading' }]}
+/>
+
+## Responsive
+
+The form takes the width of its container.
+
+### Phone
+
+One column at any `columns`; inline options and date with time wrap.
+
+**Applies:** container below 768 px.
+
+**Behaviour:** `stack`.
+
+<ThemePreview of={SchemaFormStories.Phone} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Columns at phone', value: 'columns' }]} />
+
+### Tablet
+
+Two columns with `columns={2}`.
+
+**Applies:** container from 768 to 1023 px.
+
+**Behaviour:** `reflow`.
+
+<ThemePreview of={SchemaFormStories.TwoColumns} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Columns at tablet', value: 'columns' }]} />
+
+### Desktop
+
+Two columns with `columns={2}`; keep one column narrow, so the lines stay short.
+
+**Applies:** container from 1024 px.
+
+**Behaviour:** `reflow`.
+
+<ThemePreview of={SchemaFormStories.TwoColumns} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Columns at desktop', value: 'columns' }]} />
+
+## Shared tokens
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Label', component: 'Atoms/Label', value: 'label' },
+    { part: 'Helper text', component: 'Atoms/HelperText', value: 'helper' },
+    { part: 'Error text', component: 'Atoms/ErrorText', value: 'errors' },
+    { part: 'Gap in a field', token: '--w-gap-xs' },
+  ]}
+/>
+
+## Props
+
+<PropsTable of={SchemaFormStories} />
+
+The values are controlled: the product keeps them, validates them in `onSubmit` and passes `errors` back. `helper` is required in `datetime` and `time`, because the value has no time zone and the form has to say which one it is.
+
+## Accessibility
+
+- [1.3.1 Info and Relationships](https://www.w3.org/TR/WCAG22/#info-and-relationships). What belongs together is grouped in code too. The options of a radio field are one `radiogroup` named by its label.
+- [2.1.1 Keyboard](https://www.w3.org/TR/WCAG22/#keyboard). Everything works with a keyboard, the calendar and the lists included.
+- [3.3.1 Error Identification](https://www.w3.org/TR/WCAG22/#error-identification). An error is described in text. Each message is tied to its control or its group, which is marked invalid.
+- [3.3.2 Labels or Instructions](https://www.w3.org/TR/WCAG22/#labels-or-instructions). A field says what it expects. Every control has its label, and the helper text is read with it.
+- [4.1.2 Name, Role, Value](https://www.w3.org/TR/WCAG22/#name-role-value). A control has a name, a role and a value. Radios, dates and times take theirs from the label of the field.
+
+Tab moves through the fields in order. In a radio field Tab enters the chosen option and the arrows change it. Enter in a text field sends the form.
+
+## Content
+
+- **Labels:** one to three words, with no colon.
+- **Helper text:** what the label cannot say, such as the time zone (Colombia time).
+- **Options:** parallel and short (I wrote, They wrote).
+- **Errors:** what to do (Choose a date), never a code.
+- **Submit button:** a verb and what it acts on (Log touch).
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Show two options as radios.
+        <PracticeExample>
+          <span>( ) I wrote ( ) They wrote</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Hide two options in a list.
+        <PracticeExample>
+          <span>Direction: Choose one</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Say the time zone.
+        <PracticeExample>
+          <span>When: Dec 15, 2:30 PM. Colombia time</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Leave the zone to be guessed.
+        <PracticeExample>
+          <span>When: Dec 15, 2:30 PM</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Say how to fix the error.
+        <PracticeExample>
+          <span className="text-danger">Choose who wrote.</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Report a code.
+        <PracticeExample>
+          <span className="text-danger">Error 422</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Mark the optional fields.
+        <PracticeExample>
+          <span>Notes (Optional)</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Explain an asterisk in a note.
+        <PracticeExample>
+          <span>* Required fields</span>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>
