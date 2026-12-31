@@ -1,83 +1,58 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import luminaWIcon from '@/brands/lumina-w/generated/icon-192.png';
-import { Logo } from '@/components/molecules/logo/logo';
 import { authCopy } from '@/components/auth-example';
-import { CenteredModes } from '@/components/story-kit';
-import { AuthPanel } from '@/components/templates/auth-panel/auth-panel';
-import { PasswordRecovery } from '@/components/organisms/password-recovery/password-recovery';
+import { fireEvent } from 'storybook/test';
+import { PasswordRecovery } from '@/components/organisms/password-recovery';
 
-type Language = 'en' | 'es';
-interface Args {
-  language: Language;
-}
+const copy = authCopy.en;
 
+// Only Docs and Playground are listed; the other stories are tested and shown by the Docs page.
 const meta = {
   title: 'Organisms/PasswordRecovery',
-  tags: ['experimental'],
-  args: { language: 'es' },
-  argTypes: { language: { control: 'inline-radio', options: ['en', 'es'] } },
-  parameters: { layout: 'fullscreen' },
-} satisfies Meta<Args>;
+  component: PasswordRecovery,
+  tags: ['beta'],
+  args: {
+    labels: copy.recovery,
+    step: 'verify',
+    onSendCode: () => undefined,
+    onVerify: () => undefined,
+    onReset: () => undefined,
+  },
+  decorators: [
+    (Story) => (
+      <div className="w-full max-w-2xl">
+        <Story />
+      </div>
+    ),
+  ],
+} satisfies Meta<typeof PasswordRecovery>;
+
 export default meta;
-type Story = StoryObj<Args>;
+type Story = StoryObj<typeof meta>;
 
-const noop = () => undefined;
+export const Playground: Story = {};
 
-/** Step one of the recovery, before a method is chosen. */
-export const Verify: Story = {
-  name: 'Password recovery: verify',
-  render: ({ language }) => {
-    const copy = authCopy[language];
-    return (
-      <CenteredModes>
-        {() => (
-          <AuthPanel
-            header={<Logo brand="lumina-w" src={luminaWIcon} />}
-            width="compact"
-            title={copy.titles.recovery}
-            description={copy.descriptions.recovery}
-          >
-            <PasswordRecovery
-              labels={copy.recovery}
-              step="verify"
-              onSendCode={noop}
-              onVerify={noop}
-              onReset={noop}
-              onCancel={noop}
-              onLostAccess={noop}
-            />
-          </AuthPanel>
-        )}
-      </CenteredModes>
-    );
+export const OneMethod: Story = { tags: ['!dev'], args: { methods: ['authenticator'] } };
+export const WithWaysOut: Story = {
+  tags: ['!dev'],
+  args: { onCancel: () => undefined, onLostAccess: () => undefined },
+};
+export const CodeSent: Story = {
+  tags: ['!dev'],
+  args: {
+    methods: ['email'],
+    codeSentAt: Date.now() + 86_400_000,
+    labels: { ...copy.recovery, resendIn: () => 'Resend in 0:42' },
   },
 };
-
-/** Step two, once the code was verified. */
-export const Reset: Story = {
-  name: 'Password recovery: new password',
-  render: ({ language }) => {
-    const copy = authCopy[language];
-    return (
-      <CenteredModes>
-        {() => (
-          <AuthPanel
-            header={<Logo brand="lumina-w" src={luminaWIcon} />}
-            width="compact"
-            title={copy.titles.recovery}
-            description={copy.descriptions.recovery}
-          >
-            <PasswordRecovery
-              labels={copy.recovery}
-              step="reset"
-              onSendCode={noop}
-              onVerify={noop}
-              onReset={noop}
-              onCancel={noop}
-            />
-          </AuthPanel>
-        )}
-      </CenteredModes>
-    );
+export const NewPassword: Story = { tags: ['!dev'], args: { step: 'reset' } };
+export const Invalid: Story = {
+  tags: ['!dev'],
+  parameters: { docs: { story: { autoplay: true } } },
+  args: { step: 'reset' },
+  play: ({ canvas }) => {
+    fireEvent.change(canvas.getByLabelText(/^New password/), { target: { value: 'short' } });
+    fireEvent.change(canvas.getByLabelText(/^Repeat/), { target: { value: 'other' } });
+    fireEvent.click(canvas.getByRole('button', { name: 'Save password' }));
   },
 };
+export const Saving: Story = { tags: ['!dev'], args: { step: 'reset', saving: true } };

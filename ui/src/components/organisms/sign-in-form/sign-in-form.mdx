@@ -1,0 +1,284 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import * as SignInFormStories from './sign-in-form.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
+import { ComponentTokens, PracticeExample, PropsTable, ThemePreview } from '@/foundations/blocks';
+
+<Meta of={SignInFormStories} />
+
+# SignInForm
+
+## Overview
+
+**Status:** `beta`
+
+A sign-in form asks for an email and a password. Each one is a [Field](?path=/docs/molecules-field--docs) with an [Input](?path=/docs/atoms-input--docs), and each way on is a [Button](?path=/docs/atoms-button--docs); [SocialSignIn](?path=/docs/organisms-socialsignin--docs) goes first when people can enter with another account.
+
+## When to use
+
+- **The door of an app:** the person already has an account.
+- **A new account:** Use [SignUpForm](?path=/docs/organisms-signupform--docs) instead.
+- **The second step:** Use [CodeVerification](?path=/docs/organisms-codeverification--docs) after this one.
+- **A lost password:** Use [PasswordRecovery](?path=/docs/organisms-passwordrecovery--docs) instead.
+
+## Anatomy
+
+1. **Providers (optional):** other accounts to enter with.
+2. **Email:** the device can fill it in.
+3. **Password:** with a button to show it.
+4. **Forgot (optional):** goes to the recovery.
+5. **Create (optional):** goes to the new account.
+6. **Submit:** the last one, disabled until both fields are filled.
+
+<ThemePreview of={SignInFormStories.Playground} layout="light" />
+
+## Variants
+
+### Email and password
+
+The usual one.
+
+**When to use:** people have a password.
+
+**When not to use:** there are other ways in; offer them.
+
+<ThemePreview of={SignInFormStories.Playground} layout="rows" />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Gap between fields', token: '--w-gap-lg' },
+    { part: 'Gap between blocks', token: '--w-gap-2xl' },
+  ]}
+/>
+
+### With other ways
+
+`onForgotPassword` and `onCreateAccount`.
+
+**When to use:** anyone can create an account.
+
+**When not to use:** people only enter by invitation.
+
+<ThemePreview of={SignInFormStories.WithMore} layout="rows" />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Forgot', component: 'Atoms/Button', value: 'ghost' },
+    { part: 'Create', component: 'Atoms/Button', value: 'secondary' },
+    { part: 'Gap between buttons', token: '--w-gap-md' },
+  ]}
+/>
+
+### With providers
+
+`providers`, `socialLabels` and `onProvider`.
+
+**When to use:** people have an account in one of them.
+
+**When not to use:** the company does not use it.
+
+<ThemePreview of={SignInFormStories.WithProviders} layout="rows" />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Providers', component: 'Organisms/SocialSignIn' }]}
+/>
+
+## Sizes
+
+### Default
+
+It takes the width of its container.
+
+**When to use:** always.
+
+**When not to use:** wider than a card; a field gets hard to read.
+
+<ThemePreview of={SignInFormStories.Playground} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Field', component: 'Molecules/Field' }]} />
+
+## States
+
+The submit button says what is missing while it waits.
+
+### Not valid
+
+The email says what is wrong after sending.
+
+**When to use:** the email has no domain.
+
+**When not to use:** the password is wrong; the product says so outside the form.
+
+<ThemePreview of={SignInFormStories.Invalid} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Message', component: 'Molecules/Field' }]} />
+
+### Pending
+
+`pending`: the button spins.
+
+**When to use:** the answer is on its way.
+
+**When not to use:** the page is loading.
+
+<ThemePreview of={SignInFormStories.Pending} layout="rows" />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Button', component: 'Atoms/Button', value: 'loading' }]}
+/>
+
+## Responsive
+
+The buttons wrap by themselves.
+
+### Phone
+
+The main button goes first when they do not fit in a line.
+
+**Applies:** window below 640 px.
+
+**Behaviour:** `wrap`.
+
+<ThemePreview of={SignInFormStories.WithMore} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap', token: '--w-gap-md' }]} />
+
+### Tablet
+
+One line, with the main button last.
+
+**Applies:** window from 640 px.
+
+**Behaviour:** `row`.
+
+<ThemePreview of={SignInFormStories.WithMore} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap', token: '--w-gap-md' }]} />
+
+### Desktop
+
+The same.
+
+**Applies:** window from 1024 px.
+
+**Behaviour:** `row`.
+
+<ThemePreview of={SignInFormStories.WithMore} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap', token: '--w-gap-md' }]} />
+
+## Shared tokens
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap between blocks', token: '--w-gap-2xl' }]} />
+
+## Props
+
+<PropsTable of={SignInFormStories} />
+
+The product checks the password and says the outcome outside the form, with a Toast.
+
+## Accessibility
+
+- [1.3.5 Identify Input Purpose](https://www.w3.org/TR/WCAG22/#identify-input-purpose). The purpose of a field about the person can be read by software. The email and the password say what they hold, so the device fills them in.
+- [3.3.1 Error Identification](https://www.w3.org/TR/WCAG22/#error-identification). An error is described in text. The message says what is wrong under its field.
+- [3.3.2 Labels or Instructions](https://www.w3.org/TR/WCAG22/#labels-or-instructions). A field has a label or instructions. The disabled button says what is missing.
+- [3.3.8 Accessible Authentication (Minimum)](https://www.w3.org/TR/WCAG22/#accessible-authentication-minimum). Signing in needs no memory test. People can paste the password or let the device write it.
+
+<table>
+  <thead>
+    <tr>
+      <th>Key</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <kbd>Tab</kbd>
+      </td>
+      <td>Moves the focus to the next field or button.</td>
+    </tr>
+    <tr>
+      <td>
+        <kbd>Enter</kbd>
+      </td>
+      <td>Sends the form from any field.</td>
+    </tr>
+  </tbody>
+</table>
+
+## Content
+
+- **Submit:** what happens: Sign in.
+- **Error:** what to do: Write a valid email.
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Say what to do.
+        <PracticeExample>
+          <span>Write a valid email.</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Blame the person.
+        <PracticeExample>
+          <span>Wrong email</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Give one message for a failed sign-in.
+        <PracticeExample>
+          <span>The email or the password is not right.</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Say which one failed.
+        <PracticeExample>
+          <span>That email has no account</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Let people see what they type.
+        <PracticeExample>
+          <span>Show password</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Ask for it twice.
+        <PracticeExample>
+          <span>Repeat the password</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Say what is missing.
+        <PracticeExample>
+          <span>Fill in every required field first.</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Disable with no reason.
+        <PracticeExample>
+          <span>A grey button</span>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>

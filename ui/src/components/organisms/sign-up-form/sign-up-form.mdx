@@ -1,0 +1,300 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import * as SignUpFormStories from './sign-up-form.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
+import { ComponentTokens, PracticeExample, PropsTable, ThemePreview } from '@/foundations/blocks';
+
+<Meta of={SignUpFormStories} />
+
+# SignUpForm
+
+## Overview
+
+**Status:** `beta`
+
+A sign-up form creates an account with a name, an email and a password. Each one is a [Field](?path=/docs/molecules-field--docs) with an [Input](?path=/docs/atoms-input--docs); a [Checkbox](?path=/docs/atoms-checkbox--docs) takes the consent, a [Button](?path=/docs/atoms-button--docs) sends it and [SocialSignIn](?path=/docs/organisms-socialsignin--docs) goes first when there are other accounts to use.
+
+## When to use
+
+- **A new account:** people create it by themselves.
+- **An invitation:** put this form inside [Invitation](?path=/docs/organisms-invitation--docs).
+- **An account that exists:** Use [SignInForm](?path=/docs/organisms-signinform--docs) instead.
+
+## Anatomy
+
+1. **Providers (optional):** other accounts to enter with.
+2. **Name and email:** who the person is.
+3. **Password:** with its rule under it.
+4. **The password again:** it finds a typing mistake.
+5. **Terms (optional):** the consent, with its links.
+6. **I have an account (optional):** goes back to the sign-in.
+7. **Submit:** disabled until everything is filled.
+
+<ThemePreview of={SignUpFormStories.Playground} layout="light" />
+
+## Variants
+
+### With terms
+
+`terms`.
+
+**When to use:** the law or the product asks for a consent.
+
+**When not to use:** there is nothing to accept.
+
+<ThemePreview of={SignUpFormStories.Playground} layout="rows" />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Consent', component: 'Atoms/Checkbox' },
+    { part: 'Gap between fields', token: '--w-gap-lg' },
+  ]}
+/>
+
+### With no terms
+
+Without `terms`.
+
+**When to use:** the person accepted them before.
+
+**When not to use:** they never did.
+
+<ThemePreview of={SignUpFormStories.NoTerms} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap between fields', token: '--w-gap-lg' }]} />
+
+### With a way back
+
+`onSignIn`.
+
+**When to use:** the page is public.
+
+**When not to use:** it comes from an invitation.
+
+<ThemePreview of={SignUpFormStories.WithSignIn} layout="rows" />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Back', component: 'Atoms/Button', value: 'ghost' },
+    { part: 'Gap between buttons', token: '--w-gap-md' },
+  ]}
+/>
+
+### With providers
+
+`providers`, `socialLabels` and `onProvider`.
+
+**When to use:** people have an account in one of them.
+
+**When not to use:** you need a password.
+
+<ThemePreview of={SignUpFormStories.WithProviders} layout="rows" />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Providers', component: 'Organisms/SocialSignIn' }]}
+/>
+
+## Sizes
+
+### Default
+
+It takes the width of its container.
+
+**When to use:** always.
+
+**When not to use:** a narrow side panel.
+
+<ThemePreview of={SignUpFormStories.Playground} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Field', component: 'Molecules/Field' }]} />
+
+## States
+
+The submit button says what is missing while it waits.
+
+### Not valid
+
+Each field says what is wrong after sending.
+
+**When to use:** an email, a length or a match fails.
+
+**When not to use:** the email is taken; the product says so outside the form.
+
+<ThemePreview of={SignUpFormStories.Invalid} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Message', component: 'Molecules/Field' }]} />
+
+### Pending
+
+`pending`: the button spins.
+
+**When to use:** the account is being created.
+
+**When not to use:** the page is loading.
+
+<ThemePreview of={SignUpFormStories.Pending} layout="rows" />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Button', component: 'Atoms/Button', value: 'loading' }]}
+/>
+
+## Responsive
+
+The columns follow the width of the form.
+
+### Phone
+
+One column.
+
+**Applies:** form below 448 px.
+
+**Behaviour:** `stack`.
+
+<ThemePreview of={SignUpFormStories.Playground} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap', token: '--w-gap-lg' }]} />
+
+### Tablet
+
+Two columns.
+
+**Applies:** form from 448 px.
+
+**Behaviour:** `grid`.
+
+<ThemePreview of={SignUpFormStories.Playground} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap', token: '--w-gap-lg' }]} />
+
+### Desktop
+
+The same.
+
+**Applies:** container from 1024 px.
+
+**Behaviour:** `grid`.
+
+<ThemePreview of={SignUpFormStories.Playground} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap', token: '--w-gap-lg' }]} />
+
+## Shared tokens
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap between blocks', token: '--w-gap-2xl' }]} />
+
+## Props
+
+<PropsTable of={SignUpFormStories} />
+
+`minPasswordLength` is 12; keep it equal to the rule of the server.
+
+## Accessibility
+
+- [1.3.5 Identify Input Purpose](https://www.w3.org/TR/WCAG22/#identify-input-purpose). The purpose of a field about the person can be read by software. Each field says what it holds, so the device fills it in.
+- [3.3.1 Error Identification](https://www.w3.org/TR/WCAG22/#error-identification). An error is described in text. Each message says what is wrong under its field.
+- [3.3.2 Labels or Instructions](https://www.w3.org/TR/WCAG22/#labels-or-instructions). A field has a label or instructions. The rule of the password shows before typing, and the disabled button says what is missing.
+
+<table>
+  <thead>
+    <tr>
+      <th>Key</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <kbd>Tab</kbd>
+      </td>
+      <td>Moves the focus to the next field or button.</td>
+    </tr>
+    <tr>
+      <td>
+        <kbd>Space</kbd>
+      </td>
+      <td>Ticks the consent.</td>
+    </tr>
+    <tr>
+      <td>
+        <kbd>Enter</kbd>
+      </td>
+      <td>Sends the form from any field.</td>
+    </tr>
+  </tbody>
+</table>
+
+## Content
+
+- **Rule:** what the password needs: At least 12 characters.
+- **Consent:** what the person accepts, in the first person.
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Show the rule before.
+        <PracticeExample>
+          <span>At least 12 characters.</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Show it after a mistake.
+        <PracticeExample>
+          <span>An error with no warning</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Ask only what you need.
+        <PracticeExample>
+          <span>Name, email, password</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Ask for everything.
+        <PracticeExample>
+          <span>Phone, birthday, address</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Leave the consent empty.
+        <PracticeExample>
+          <span>☐ I accept the terms</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Tick it for them.
+        <PracticeExample>
+          <span>☑ I accept the terms</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Accept long passwords.
+        <PracticeExample>
+          <span>A phrase of five words</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Ask for symbols.
+        <PracticeExample>
+          <span>One capital, one number, one symbol</span>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>

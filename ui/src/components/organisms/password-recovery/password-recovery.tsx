@@ -1,13 +1,24 @@
 'use client';
 
 import { Check, Send, ShieldCheck, User } from 'lucide-react';
-import { useState, type FormEvent } from 'react';
+import { type ComponentProps, type FormEvent, useState } from 'react';
 import { Button } from '@/components/atoms/button';
 import { Input } from '@/components/atoms/input';
 import { Select } from '@/components/atoms/select';
 import { Field } from '@/components/molecules/field/field';
 import { Stepper } from '@/components/molecules/stepper/stepper';
 import { clock, codeDigits, isCode, isEmail } from '@/lib/auth';
+import {
+  authAction,
+  authActions,
+  authCode,
+  authFields,
+  authForm,
+  authGrid,
+  authInlineContained,
+  authInlineContainedField,
+} from '@/lib/auth-layout';
+import { cn } from '@/lib/cn';
 import { Reveal } from '@/lib/reveal';
 import { useSecondsUntil } from '@/lib/use-seconds-until';
 
@@ -62,7 +73,11 @@ export interface RecoveryVerification {
   code: string;
 }
 
-export interface PasswordRecoveryProps {
+export interface PasswordRecoveryProps extends Omit<
+  ComponentProps<'form'>,
+  'children' | 'onReset' | 'onSubmit'
+> {
+  /** Every text, in the language of the product. */
   labels: PasswordRecoveryLabels;
   /** `verify` proves it is the person; once the product checked the code, `reset` sets the password. */
   step: 'verify' | 'reset';
@@ -72,15 +87,23 @@ export interface PasswordRecoveryProps {
   codeSentAt?: number | null;
   /** Seconds before another email code can be asked for. */
   resendSeconds?: number;
+  /** Shortest password accepted; keep it equal to the rule of the server. */
   minPasswordLength?: number;
+  /** A code is being sent. */
   sending?: boolean;
+  /** The code is being checked. */
   verifying?: boolean;
+  /** The password is being saved. */
   saving?: boolean;
   /** The product reports every outcome in a toast, outside the form. */
   onSendCode: (email: string) => void;
+  /** Called with the email, the method and the code. */
   onVerify: (verification: RecoveryVerification) => void;
+  /** Called with the new password. */
   onReset: (password: string) => void;
+  /** Goes to the way out for who lost everything; shown with `labels.lostAccess`. */
   onLostAccess?: () => void;
+  /** Goes back to the sign-in; shown with `labels.cancel`. */
   onCancel?: () => void;
 }
 
@@ -105,6 +128,8 @@ export function PasswordRecovery({
   onReset,
   onLostAccess,
   onCancel,
+  className,
+  ...props
 }: PasswordRecoveryProps) {
   const [email, setEmail] = useState('');
   const [chosen, setChosen] = useState<RecoveryMethod | ''>(
@@ -166,18 +191,18 @@ export function PasswordRecovery({
   const cancel = onCancel && labels.cancel;
 
   return (
-    <form className="w-auth-form" noValidate onSubmit={submit}>
+    <form {...props} className={cn(authForm, '@container', className)} noValidate onSubmit={submit}>
       <Stepper
         current={current}
         steps={[{ label: labels.stepVerify }, { label: labels.stepPassword }]}
         progressLabel={labels.progress(current, 2)}
       />
 
-      <Reveal open={step === 'verify'}>
-        <div className="w-auth-form__fields">
-          <div className="w-auth-grid">
+      <Reveal closedClassName="-mt-(--w-gap-2xl)" open={step === 'verify'}>
+        <div className={authFields}>
+          <div className={authGrid}>
             <Field
-              className={methods.length > 1 ? undefined : 'w-auth-grid__wide'}
+              className={methods.length > 1 ? undefined : '@md:col-span-full'}
               label={labels.email}
               placeholder={labels.emailPlaceholder}
               error={emailError}
@@ -218,9 +243,10 @@ export function PasswordRecovery({
               </Field>
             )}
           </div>
-          <Reveal open={chosen === 'email' && !codeSent}>
-            <div className="w-auth-actions">
+          <Reveal closedClassName="-mt-(--w-gap-lg)" open={chosen === 'email' && !codeSent}>
+            <div className={authActions}>
               <Button
+                className={authAction}
                 type="button"
                 icon={Send}
                 loading={sending}
@@ -233,10 +259,11 @@ export function PasswordRecovery({
               </Button>
             </div>
           </Reveal>
-          <Reveal open={showCode}>
-            <div className="w-auth-form__fields">
-              <div className="w-auth-inline">
+          <Reveal closedClassName="-mt-(--w-gap-lg)" open={showCode}>
+            <div className={authFields}>
+              <div className={authInlineContained}>
                 <Field
+                  className={authInlineContainedField}
                   label={chosen === 'authenticator' ? labels.appCode : labels.emailCode}
                   placeholder={labels.codePlaceholder}
                   required
@@ -247,13 +274,14 @@ export function PasswordRecovery({
                       name="code"
                       inputMode="numeric"
                       autoComplete="one-time-code"
-                      className="w-auth-code"
+                      className={authCode}
                       value={code}
                       onChange={(event) => setCode(codeDigits(event.target.value))}
                     />
                   )}
                 </Field>
                 <Button
+                  className="w-full"
                   type="submit"
                   icon={ShieldCheck}
                   loading={verifying}
@@ -265,8 +293,9 @@ export function PasswordRecovery({
                 </Button>
               </div>
               {codeSent && (
-                <div className="w-auth-actions">
+                <div className={authActions}>
                   <Button
+                    className={authAction}
                     type="button"
                     variant="ghost"
                     loading={sending}
@@ -284,9 +313,9 @@ export function PasswordRecovery({
         </div>
       </Reveal>
 
-      <Reveal open={step === 'reset'}>
-        <div className="w-auth-form__fields">
-          <div className="w-auth-grid">
+      <Reveal closedClassName="-mt-(--w-gap-2xl)" open={step === 'reset'}>
+        <div className={authFields}>
+          <div className={authGrid}>
             <Field
               label={labels.newPassword}
               placeholder={labels.newPasswordPlaceholder}
@@ -325,8 +354,9 @@ export function PasswordRecovery({
               )}
             </Field>
           </div>
-          <div className="w-auth-actions">
+          <div className={authActions}>
             <Button
+              className={authAction}
               type="submit"
               icon={Check}
               loading={saving}
@@ -341,14 +371,20 @@ export function PasswordRecovery({
       </Reveal>
 
       {(lostAccess || cancel) && (
-        <div className="w-auth-actions">
+        <div className={authActions}>
           {cancel && (
-            <Button type="button" variant="ghost" onClick={onCancel}>
+            <Button className={authAction} type="button" variant="ghost" onClick={onCancel}>
               {labels.cancel}
             </Button>
           )}
           {lostAccess && (
-            <Button type="button" variant="secondary" icon={User} onClick={onLostAccess}>
+            <Button
+              className={authAction}
+              type="button"
+              variant="secondary"
+              icon={User}
+              onClick={onLostAccess}
+            >
               {labels.lostAccess}
             </Button>
           )}

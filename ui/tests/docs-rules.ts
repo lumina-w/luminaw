@@ -206,17 +206,10 @@ export const standardSections = [
  */
 export const legacyPages: ReadonlySet<string> = new Set([
   'organisms/footer',
-  'organisms/form',
-  'organisms/invitation',
   'organisms/markdown-editor',
   'organisms/module-search',
   'organisms/navbar',
   'organisms/not-found',
-  'organisms/password-recovery',
-  'organisms/sign-in-form',
-  'organisms/sign-up-form',
-  'organisms/social-sign-in',
-  'organisms/two-factor-setup',
   'templates/app-shell',
   'templates/article-page',
   'templates/auth-panel',

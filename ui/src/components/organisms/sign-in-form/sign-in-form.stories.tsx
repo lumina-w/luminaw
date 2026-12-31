@@ -1,79 +1,52 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import luminaWIcon from '@/brands/lumina-w/generated/icon-192.png';
-import { Logo } from '@/components/molecules/logo/logo';
 import { authCopy } from '@/components/auth-example';
-import { CenteredModes } from '@/components/story-kit';
-import { AuthPanel } from '@/components/templates/auth-panel/auth-panel';
-import { SignInForm } from '@/components/organisms/sign-in-form/sign-in-form';
+import { fireEvent } from 'storybook/test';
+import { SignInForm } from '@/components/organisms/sign-in-form';
 
-type Language = 'en' | 'es';
-interface Args {
-  language: Language;
-}
+const copy = authCopy.en;
 
+// Only Docs and Playground are listed; the other stories are tested and shown by the Docs page.
 const meta = {
   title: 'Organisms/SignInForm',
-  tags: ['experimental'],
-  args: { language: 'es' },
-  argTypes: { language: { control: 'inline-radio', options: ['en', 'es'] } },
-  parameters: { layout: 'fullscreen' },
-} satisfies Meta<Args>;
+  component: SignInForm,
+  tags: ['beta'],
+  args: { labels: copy.signIn, onSubmit: () => undefined },
+  decorators: [
+    (Story) => (
+      <div className="w-full max-w-lg">
+        <Story />
+      </div>
+    ),
+  ],
+} satisfies Meta<typeof SignInForm>;
+
 export default meta;
-type Story = StoryObj<Args>;
+type Story = StoryObj<typeof meta>;
 
-const noop = () => undefined;
-const allProviders = ['google', 'github', 'linkedin'] as const;
+export const Playground: Story = {};
 
-/** Email and password, with the ways to recover the password and to create an account. */
-export const Default: Story = {
-  render: ({ language }) => {
-    const copy = authCopy[language];
-    return (
-      <CenteredModes>
-        {() => (
-          <AuthPanel
-            header={<Logo brand="lumina-w" src={luminaWIcon} />}
-            title={copy.titles.signIn}
-            description={copy.descriptions.signIn}
-          >
-            <SignInForm
-              labels={copy.signIn}
-              onSubmit={noop}
-              onForgotPassword={noop}
-              onCreateAccount={noop}
-            />
-          </AuthPanel>
-        )}
-      </CenteredModes>
-    );
+export const WithMore: Story = {
+  tags: ['!dev'],
+  args: { onCreateAccount: () => undefined, onForgotPassword: () => undefined },
+};
+export const WithProviders: Story = {
+  tags: ['!dev'],
+  args: {
+    providers: ['google', 'github', 'linkedin'],
+    socialLabels: copy.social,
+    onProvider: () => undefined,
   },
 };
-
-/** Sign in with the optional identity providers: one, two or all three, in equal columns. */
-export const WithProviders: Story = {
-  name: 'Sign in with providers',
-  render: ({ language }) => {
-    const copy = authCopy[language];
-    return (
-      <CenteredModes>
-        {() => (
-          <AuthPanel
-            header={<Logo brand="lumina-w" src={luminaWIcon} />}
-            title={copy.titles.signIn}
-            description={copy.descriptions.signIn}
-          >
-            <SignInForm
-              labels={copy.signIn}
-              providers={allProviders}
-              socialLabels={copy.social}
-              onProvider={noop}
-              onSubmit={noop}
-              onForgotPassword={noop}
-              onCreateAccount={noop}
-            />
-          </AuthPanel>
-        )}
-      </CenteredModes>
-    );
+export const Invalid: Story = {
+  tags: ['!dev'],
+  parameters: { docs: { story: { autoplay: true } } },
+  play: ({ canvas }) => {
+    fireEvent.change(canvas.getByLabelText(/^Email/), { target: { value: 'ana' } });
+    fireEvent.change(canvas.getByLabelText(/^Password/), { target: { value: 'secret' } });
+    fireEvent.click(canvas.getByRole('button', { name: 'Sign in' }));
   },
+};
+export const Pending: Story = {
+  tags: ['!dev'],
+  args: { pending: true, defaultEmail: 'ana@example.com' },
 };

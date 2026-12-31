@@ -15,48 +15,48 @@ export type {
   SidebarItem,
   SidebarProps,
 } from '@/components/organisms/sidebar/sidebar';
-export { Form } from '@/components/organisms/form/form';
-export type { FormProps } from '@/components/organisms/form/form';
+export { Form } from '@/components/organisms/form';
+export type { FormProps } from '@/components/organisms/form';
 export { ModuleSearch } from '@/components/organisms/module-search/module-search';
 export type {
   ModuleSearchItem,
   ModuleSearchProps,
 } from '@/components/organisms/module-search/module-search';
-export { SignInForm } from '@/components/organisms/sign-in-form/sign-in-form';
+export { SignInForm } from '@/components/organisms/sign-in-form';
 export type {
   SignInFormLabels,
   SignInFormProps,
   SignInValues,
-} from '@/components/organisms/sign-in-form/sign-in-form';
-export { SignUpForm } from '@/components/organisms/sign-up-form/sign-up-form';
+} from '@/components/organisms/sign-in-form';
+export { SignUpForm } from '@/components/organisms/sign-up-form';
 export type {
   SignUpFormLabels,
   SignUpFormProps,
   SignUpValues,
-} from '@/components/organisms/sign-up-form/sign-up-form';
+} from '@/components/organisms/sign-up-form';
 export { CodeVerification } from '@/components/organisms/code-verification/code-verification';
 export type {
   CodeVerificationLabels,
   CodeVerificationProps,
 } from '@/components/organisms/code-verification/code-verification';
-export { TwoFactorSetup } from '@/components/organisms/two-factor-setup/two-factor-setup';
+export { TwoFactorSetup } from '@/components/organisms/two-factor-setup';
 export type {
   TwoFactorSetupLabels,
   TwoFactorSetupProps,
-} from '@/components/organisms/two-factor-setup/two-factor-setup';
-export { PasswordRecovery } from '@/components/organisms/password-recovery/password-recovery';
+} from '@/components/organisms/two-factor-setup';
+export { PasswordRecovery } from '@/components/organisms/password-recovery';
 export type {
   PasswordRecoveryLabels,
   PasswordRecoveryProps,
   RecoveryMethod,
   RecoveryVerification,
-} from '@/components/organisms/password-recovery/password-recovery';
-export { SocialSignIn } from '@/components/organisms/social-sign-in/social-sign-in';
+} from '@/components/organisms/password-recovery';
+export { SocialSignIn } from '@/components/organisms/social-sign-in';
 export type {
   SocialProvider,
   SocialSignInLabels,
   SocialSignInProps,
-} from '@/components/organisms/social-sign-in/social-sign-in';
+} from '@/components/organisms/social-sign-in';
 export { PageHeader } from '@/components/organisms/page-header';
 export type { PageHeaderProps, PageHeaderSize } from '@/components/organisms/page-header';
 export { StatGrid } from '@/components/organisms/stat-grid';
@@ -150,12 +150,12 @@ export type {
 } from '@/components/organisms/newsletter';
 export { ContactBand } from '@/components/organisms/contact-band';
 export type { ContactBandProps, ContactBandTone } from '@/components/organisms/contact-band';
-export { Invitation } from '@/components/organisms/invitation/invitation';
+export { Invitation } from '@/components/organisms/invitation';
 export type {
   InvitationFact,
   InvitationProps,
   InvitationStatus,
-} from '@/components/organisms/invitation/invitation';
+} from '@/components/organisms/invitation';
 export { Hero } from '@/components/organisms/hero';
 export type { HeroAlign, HeroProps } from '@/components/organisms/hero';
 export { FeatureGrid } from '@/components/organisms/feature-grid';

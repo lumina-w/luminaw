@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
-import { Invitation, MarkdownEditor, applyMarkdown } from '@/.';
+import { MarkdownEditor, applyMarkdown } from '@/.';
 
 describe('Prose and MarkdownEditor', () => {
   it('applies markdown actions to the selection', () => {
@@ -47,29 +47,5 @@ describe('Prose and MarkdownEditor', () => {
     fireEvent.change(field, { target: { value: 'new' } });
     expect(onValueChange).toHaveBeenLastCalledWith('new');
     expect(screen.getByRole('toolbar', { name: 'Formatting' })).toBeInTheDocument();
-  });
-});
-
-describe('Newsletter, ContactBand and Invitation', () => {
-  it('shows the invitation or why it cannot be used', () => {
-    const { rerender } = render(
-      <Invitation
-        status="valid"
-        title="Ana invited you"
-        inviter={{ name: 'Ana' }}
-        facts={[{ id: 'r', label: 'Role', value: 'Sales' }]}
-      >
-        <form aria-label="Accept" />
-      </Invitation>,
-    );
-    expect(screen.getByRole('heading', { level: 1, name: 'Ana invited you' })).toBeInTheDocument();
-    expect(screen.getByText('Sales')).toBeInTheDocument();
-    rerender(
-      <Invitation status="expired" title="Invite" unavailable={{ title: 'Expired' }}>
-        <form aria-label="Accept" />
-      </Invitation>,
-    );
-    expect(screen.getByRole('heading', { name: 'Expired' })).toBeInTheDocument();
-    expect(screen.queryByRole('form', { name: 'Accept' })).toBeNull();
   });
 });

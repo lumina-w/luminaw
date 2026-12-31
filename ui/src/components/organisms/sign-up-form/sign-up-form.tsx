@@ -1,12 +1,14 @@
 'use client';
 
 import { UserPlus } from 'lucide-react';
-import { useState, type FormEvent, type ReactNode } from 'react';
+import { type ComponentProps, type FormEvent, type ReactNode, useState } from 'react';
 import { Button } from '@/components/atoms/button';
 import { Checkbox } from '@/components/atoms/checkbox';
 import { Input } from '@/components/atoms/input';
 import { Field } from '@/components/molecules/field/field';
 import { isEmail } from '@/lib/auth';
+import { authAction, authActions, authForm, authGrid } from '@/lib/auth-layout';
+import { cn } from '@/lib/cn';
 import {
   SocialSignIn,
   type SocialProvider,
@@ -42,12 +44,14 @@ export interface SignUpValues {
   password: string;
 }
 
-export interface SignUpFormProps {
+export interface SignUpFormProps extends Omit<ComponentProps<'form'>, 'children' | 'onSubmit'> {
+  /** Every text, in the language of the product. */
   labels: SignUpFormLabels;
   /** Optional identity providers above the form, icon buttons in equal columns. */
   providers?: readonly SocialProvider[];
   /** Accessible names and divider text of the providers; required with `providers`. */
   socialLabels?: SocialSignInLabels;
+  /** Called with the provider the person chose. */
   onProvider?: (provider: SocialProvider) => void;
   /** The product reports the outcome in a toast, outside the form. */
   onSubmit: (values: SignUpValues) => void;
@@ -55,7 +59,9 @@ export interface SignUpFormProps {
   minPasswordLength?: number;
   /** Text of a required consent checkbox, with its links ("I accept the terms"). */
   terms?: ReactNode;
+  /** The answer is on its way: the main button spins and does nothing. */
   pending?: boolean;
+  /** Goes back to the sign-in; shown with `labels.signIn`. */
   onSignIn?: () => void;
 }
 
@@ -73,6 +79,8 @@ export function SignUpForm({
   providers = [],
   socialLabels,
   onProvider,
+  className,
+  ...props
 }: SignUpFormProps) {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -101,7 +109,7 @@ export function SignUpForm({
   }
 
   return (
-    <form className="w-auth-form" noValidate onSubmit={submit}>
+    <form {...props} className={cn(authForm, '@container', className)} noValidate onSubmit={submit}>
       {onProvider && socialLabels && (
         <SocialSignIn
           providers={providers}
@@ -110,7 +118,7 @@ export function SignUpForm({
           busy={pending ? labels.pending : undefined}
         />
       )}
-      <div className="w-auth-grid">
+      <div className={authGrid}>
         <Field label={labels.name} placeholder={labels.namePlaceholder} required>
           {(control) => (
             <Input
@@ -179,7 +187,7 @@ export function SignUpForm({
           )}
         </Field>
         {terms && (
-          <div className="w-auth-grid__wide">
+          <div className="@md:col-span-full">
             <Checkbox
               name="terms"
               checked={accepted}
@@ -190,13 +198,14 @@ export function SignUpForm({
           </div>
         )}
       </div>
-      <div className="w-auth-actions">
+      <div className={authActions}>
         {onSignIn && labels.signIn && (
-          <Button type="button" variant="ghost" onClick={onSignIn}>
+          <Button className={authAction} type="button" variant="ghost" onClick={onSignIn}>
             {labels.signIn}
           </Button>
         )}
         <Button
+          className={authAction}
           type="submit"
           icon={UserPlus}
           loading={pending}

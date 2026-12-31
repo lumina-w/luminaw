@@ -1,0 +1,274 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import * as FormStories from './form.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
+import { ComponentTokens, PracticeExample, PropsTable, ThemePreview } from '@/foundations/blocks';
+
+<Meta of={FormStories} />
+
+# Form
+
+## Overview
+
+**Status:** `beta`
+
+A form gathers fields under one title and sends them together. It has a [Heading](?path=/docs/atoms-heading--docs), a description in [Text](?path=/docs/atoms-text--docs), your fields and a [Button](?path=/docs/atoms-button--docs) at the end.
+
+## When to use
+
+- **Creating or changing something:** with two fields or more.
+- **The filters of a list:** Use [FilterToolbar](?path=/docs/organisms-filtertoolbar--docs) instead.
+- **A new account:** Use [SignUpForm](?path=/docs/organisms-signupform--docs) instead.
+
+## Anatomy
+
+1. **Title (optional):** what is created or changed.
+2. **Description (optional):** what people need to know before.
+3. **Fields:** in the order people think of them.
+4. **Way out (optional):** before the main button.
+5. **Submit:** the last one.
+
+<ThemePreview of={FormStories.Playground} layout="light" />
+
+## Variants
+
+### With a title
+
+`title` and `description`.
+
+**When to use:** the form is a section of the page.
+
+**When not to use:** the page already has that title.
+
+<ThemePreview of={FormStories.Playground} layout="rows" />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Title', component: 'Atoms/Heading', value: 'heading-md' },
+    { part: 'Gap between fields', token: '--w-gap-md' },
+  ]}
+/>
+
+### Fields alone
+
+Only the fields and the button.
+
+**When to use:** the form is inside a dialog or a card with a title.
+
+**When not to use:** nothing says what it is for.
+
+<ThemePreview of={FormStories.OnlyFields} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap between fields', token: '--w-gap-md' }]} />
+
+### With a way out
+
+`cancel`.
+
+**When to use:** leaving loses what was written.
+
+**When not to use:** the page has another way back.
+
+<ThemePreview of={FormStories.WithCancel} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap between buttons', token: '--w-gap-md' }]} />
+
+## Sizes
+
+### Default
+
+It takes the width of its container.
+
+**When to use:** always.
+
+**When not to use:** the whole width of a desktop.
+
+<ThemePreview of={FormStories.Playground} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap between blocks', token: '--w-gap-2xl' }]} />
+
+## States
+
+### Default
+
+Ready to write.
+
+**When to use:** always.
+
+**When not to use:** the values are loading; show a Skeleton.
+
+<ThemePreview of={FormStories.Playground} layout="rows" />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Description', token: '--w-color-text-secondary', utility: 'text-fg-muted' }]}
+/>
+
+### Pending
+
+`pending` with `pendingLabel`.
+
+**When to use:** the answer is on its way.
+
+**When not to use:** a field is missing; say it in the field.
+
+<ThemePreview of={FormStories.Pending} layout="rows" />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Button', component: 'Atoms/Button', value: 'loading' }]}
+/>
+
+## Responsive
+
+The buttons wrap by themselves.
+
+### Phone
+
+The main button goes first when they do not fit in a line.
+
+**Applies:** container below 768 px.
+
+**Behaviour:** `wrap`.
+
+<ThemePreview of={FormStories.WithCancel} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap', token: '--w-gap-md' }]} />
+
+### Tablet
+
+One line at the end.
+
+**Applies:** container from 768 to 1023 px.
+
+**Behaviour:** `row`.
+
+<ThemePreview of={FormStories.WithCancel} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap', token: '--w-gap-md' }]} />
+
+### Desktop
+
+The same.
+
+**Applies:** container from 1024 px.
+
+**Behaviour:** `row`.
+
+<ThemePreview of={FormStories.WithCancel} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap', token: '--w-gap-md' }]} />
+
+## Shared tokens
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Gap between the title and the description', token: '--w-gap-md' }]}
+/>
+
+## Props
+
+<PropsTable of={FormStories} />
+
+The browser does not check the fields: the product does and gives each error to its Field.
+
+## Accessibility
+
+- [1.3.1 Info and Relationships](https://www.w3.org/TR/WCAG22/#info-and-relationships). Structure shown visually is also in the markup. The title is a level 2 heading before the fields.
+- [4.1.2 Name, Role, Value](https://www.w3.org/TR/WCAG22/#name-role-value). Controls expose their name, role and state. While it sends, the button keeps its name and says that it waits.
+
+<table>
+  <thead>
+    <tr>
+      <th>Key</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <kbd>Tab</kbd>
+      </td>
+      <td>Moves the focus to the next field or button.</td>
+    </tr>
+    <tr>
+      <td>
+        <kbd>Enter</kbd>
+      </td>
+      <td>Sends the form from a field.</td>
+    </tr>
+  </tbody>
+</table>
+
+## Content
+
+- **Title:** what is created: New client.
+- **Submit:** a verb and its object: Save the client.
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Say what the button does.
+        <PracticeExample>
+          <span>Save the client</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Say only Send.
+        <PracticeExample>
+          <span>Send</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Ask only what you need now.
+        <PracticeExample>
+          <span>Name and city</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Ask for everything.
+        <PracticeExample>
+          <span>Twenty fields</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Mark what is required.
+        <PracticeExample>
+          <span>Name *</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Tell it at the end.
+        <PracticeExample>
+          <span>Some fields were missing</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Put the way out first.
+        <PracticeExample>
+          <span>Cancel, then Save</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Put it last.
+        <PracticeExample>
+          <span>Save, then Cancel</span>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>

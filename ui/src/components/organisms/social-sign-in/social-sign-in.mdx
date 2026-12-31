@@ -1,0 +1,301 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import * as SocialSignInStories from './social-sign-in.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
+import { ComponentTokens, PracticeExample, PropsTable, ThemePreview } from '@/foundations/blocks';
+
+<Meta of={SocialSignInStories} />
+
+# SocialSignIn
+
+## Overview
+
+**Status:** `beta`
+
+Social sign-in lets people enter with an account they already have. Each provider is a [Button](?path=/docs/atoms-button--docs) with its logo, and a [Divider](?path=/docs/atoms-divider--docs) separates them from the form.
+
+## When to use
+
+- **Over a sign-in or a sign-up:** [SignInForm](?path=/docs/organisms-signinform--docs) and [SignUpForm](?path=/docs/organisms-signupform--docs) already place it.
+- **Links to your networks:** Use [SocialLinks](?path=/docs/molecules-sociallinks--docs) instead.
+
+## Anatomy
+
+1. **Providers:** one to three, in equal columns.
+2. **Logo and name:** the name hides on a phone.
+3. **Divider:** says that there is another way below.
+
+<ThemePreview of={SocialSignInStories.Playground} layout="light" />
+
+## Variants
+
+### One
+
+It takes the whole width.
+
+**When to use:** most people have that account.
+
+**When not to use:** you offer it only because others do.
+
+<ThemePreview of={SocialSignInStories.One} layout="rows" />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Button', component: 'Atoms/Button', value: 'secondary' }]}
+/>
+
+### Two
+
+Two equal columns.
+
+**When to use:** there are two common ones.
+
+**When not to use:** nobody uses the second.
+
+<ThemePreview of={SocialSignInStories.Two} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap between buttons', token: '--w-gap-md' }]} />
+
+### Three
+
+Three equal columns.
+
+**When to use:** your public has all of them.
+
+**When not to use:** there are more; choose three.
+
+<ThemePreview of={SocialSignInStories.Playground} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap between buttons', token: '--w-gap-md' }]} />
+
+## Sizes
+
+### Default
+
+The height of a button.
+
+**When to use:** always.
+
+**When not to use:** an icon alone; use IconButton.
+
+<ThemePreview of={SocialSignInStories.Playground} layout="rows" />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Button', component: 'Atoms/Button', value: 'medium' },
+    { part: 'Gap to the divider', token: '--w-gap-lg' },
+  ]}
+/>
+
+## States
+
+### Default
+
+At rest.
+
+**When to use:** always.
+
+**When not to use:** the form is sending; use `busy`.
+
+<ThemePreview of={SocialSignInStories.Playground} layout="rows" />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Divider text', token: '--w-color-text-secondary', utility: 'text-fg-muted' }]}
+/>
+
+### Hover
+
+The one of the button.
+
+**When to use:** the pointer is on it.
+
+**When not to use:** the page is on a phone.
+
+<ThemePreview of={SocialSignInStories.Hover} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Button', component: 'Atoms/Button' }]} />
+
+### Focus
+
+The outline of the button.
+
+**When to use:** it has the keyboard focus.
+
+**When not to use:** the pointer is on it.
+
+<ThemePreview of={SocialSignInStories.Focus} layout="rows" />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Outline', token: '--w-focus-ring-width' },
+    { part: 'Outline colour', token: '--w-color-focus-ring', utility: 'outline-focus' },
+  ]}
+/>
+
+### Busy
+
+`busy` disables them and says why.
+
+**When to use:** the form is sending.
+
+**When not to use:** the provider is not ready; leave it out.
+
+<ThemePreview of={SocialSignInStories.Busy} layout="rows" />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Button', component: 'Atoms/Button', value: 'disabled' }]}
+/>
+
+## Responsive
+
+The names follow the width of the window.
+
+### Phone
+
+Only the logos, so three fit in a line.
+
+**Applies:** window below 640 px.
+
+**Behaviour:** `icons`.
+
+<ThemePreview of={SocialSignInStories.Playground} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap', token: '--w-gap-md' }]} />
+
+### Tablet
+
+The logo and the name.
+
+**Applies:** window from 640 px.
+
+**Behaviour:** `row`.
+
+<ThemePreview of={SocialSignInStories.Playground} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap', token: '--w-gap-md' }]} />
+
+### Desktop
+
+The same.
+
+**Applies:** window from 1024 px.
+
+**Behaviour:** `row`.
+
+<ThemePreview of={SocialSignInStories.Playground} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap', token: '--w-gap-md' }]} />
+
+## Shared tokens
+
+<ComponentTokens componentColumn rows={[{ part: 'Divider text', value: 'label-sm' }]} />
+
+## Props
+
+<PropsTable of={SocialSignInStories} />
+
+With no providers it shows nothing, and the divider goes too.
+
+## Accessibility
+
+- [2.5.3 Label in Name](https://www.w3.org/TR/WCAG22/#label-in-name). The accessible name contains the visible text. The name of each button holds the text it shows.
+- [4.1.2 Name, Role, Value](https://www.w3.org/TR/WCAG22/#name-role-value). Controls expose their name, role and state. Each button has a full name even when it only shows the logo, and says why it waits.
+
+<table>
+  <thead>
+    <tr>
+      <th>Key</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <kbd>Tab</kbd>
+      </td>
+      <td>Moves the focus to the next provider.</td>
+    </tr>
+    <tr>
+      <td>
+        <kbd>Enter or Space</kbd>
+      </td>
+      <td>Chooses the one in focus.</td>
+    </tr>
+  </tbody>
+</table>
+
+## Content
+
+- **Name:** what it does: Continue with Google.
+- **Divider:** the other way: or with your email.
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Use the name of the brand.
+        <PracticeExample>
+          <span>Google</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Translate it.
+        <PracticeExample>
+          <span>Gugel</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Keep up to three.
+        <PracticeExample>
+          <span>Google, GitHub, LinkedIn</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Show them all.
+        <PracticeExample>
+          <span>Seven logos</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Put the most used first.
+        <PracticeExample>
+          <span>Google, then GitHub</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Order by the alphabet.
+        <PracticeExample>
+          <span>GitHub, then Google</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Say that there is another way.
+        <PracticeExample>
+          <span>or with your email</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Leave a line alone.
+        <PracticeExample>
+          <span>A line with no text</span>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>

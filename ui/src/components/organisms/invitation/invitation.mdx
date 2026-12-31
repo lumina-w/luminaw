@@ -1,0 +1,262 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import * as InvitationStories from './invitation.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
+import { ComponentTokens, PracticeExample, PropsTable, ThemePreview } from '@/foundations/blocks';
+
+<Meta of={InvitationStories} />
+
+# Invitation
+
+## Overview
+
+**Status:** `beta`
+
+An invitation is where the link of an email leads. It says who invites with an [Avatar](?path=/docs/atoms-avatar--docs), a [Heading](?path=/docs/atoms-heading--docs) and [Text](?path=/docs/atoms-text--docs), the facts in [Row](?path=/docs/molecules-row--docs), and what happened with an [EmptyState](?path=/docs/molecules-emptystate--docs) when it cannot be used.
+
+## When to use
+
+- **The link of an invitation:** with the form that accepts it inside.
+- **An account anyone creates:** Use [SignUpForm](?path=/docs/organisms-signupform--docs) alone.
+
+## Anatomy
+
+1. **Photo (optional):** of who invites.
+2. **Title:** who and to what.
+3. **Description (optional):** what comes next.
+4. **Facts (optional):** the role, the products and the last day.
+5. **Form:** accepts it.
+
+<ThemePreview of={InvitationStories.Playground} layout="light" />
+
+## Variants
+
+### With who and what
+
+The usual one.
+
+**When to use:** a person sent it.
+
+**When not to use:** the system did; leave the photo out.
+
+<ThemePreview of={InvitationStories.Playground} layout="rows" />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Photo', component: 'Atoms/Avatar', value: 'lg' },
+    { part: 'Title', component: 'Atoms/Heading', value: 'heading-lg' },
+    { part: 'Lines', token: '--w-color-border-default', utility: 'border-border' },
+  ]}
+/>
+
+### With the form
+
+The form as `children`.
+
+**When to use:** the person needs an account.
+
+**When not to use:** they are already in; one button is enough.
+
+<ThemePreview of={InvitationStories.WithForm} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap over the form', token: '--w-gap-2xl' }]} />
+
+### The title alone
+
+Only `title`.
+
+**When to use:** there is nothing else to say.
+
+**When not to use:** the role changes what they can do.
+
+<ThemePreview of={InvitationStories.OnlyTitle} layout="rows" />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Title', component: 'Atoms/Heading', value: 'heading-lg' }]}
+/>
+
+## Sizes
+
+### Default
+
+It takes the width of its container.
+
+**When to use:** always.
+
+**When not to use:** a dialog.
+
+<ThemePreview of={InvitationStories.Playground} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap between blocks', token: '--w-gap-2xl' }]} />
+
+## States
+
+### Valid
+
+`status="valid"`.
+
+**When to use:** it can be accepted.
+
+**When not to use:** its last day has passed.
+
+<ThemePreview of={InvitationStories.Playground} layout="rows" />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Description', token: '--w-color-text-secondary', utility: 'text-fg-muted' }]}
+/>
+
+### Expired
+
+`status="expired"` or `invalid`, with `unavailable`.
+
+**When to use:** the last day has passed or the link is wrong.
+
+**When not to use:** it was used; say so.
+
+<ThemePreview of={InvitationStories.Expired} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Message', component: 'Molecules/EmptyState' }]} />
+
+### Used
+
+`status="used"`, with a way to sign in.
+
+**When to use:** somebody accepted it.
+
+**When not to use:** it expired.
+
+<ThemePreview of={InvitationStories.Used} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Message', component: 'Molecules/EmptyState' }]} />
+
+## Responsive
+
+The text stays in the centre.
+
+### Phone
+
+Long names wrap.
+
+**Applies:** container below 768 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={InvitationStories.Playground} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap', token: '--w-gap-md' }]} />
+
+### Tablet
+
+The same.
+
+**Applies:** container from 768 to 1023 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={InvitationStories.Playground} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap', token: '--w-gap-md' }]} />
+
+### Desktop
+
+The same.
+
+**Applies:** container from 1024 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={InvitationStories.Playground} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap', token: '--w-gap-md' }]} />
+
+## Shared tokens
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap between blocks', token: '--w-gap-2xl' }]} />
+
+## Props
+
+<PropsTable of={InvitationStories} />
+
+Give `unavailable` always that `status` can be other than `valid`; without it the invitation shows as if it could be used.
+
+## Accessibility
+
+- [1.3.1 Info and Relationships](https://www.w3.org/TR/WCAG22/#info-and-relationships). Structure shown visually is also in the markup. The title is the level 1 heading of the page, also when it cannot be used.
+- [2.4.6 Headings and Labels](https://www.w3.org/TR/WCAG22/#headings-and-labels). Headings and labels describe their topic. The title says who invites and to what.
+
+Invitation has no keyboard interaction.
+
+## Content
+
+- **Title:** who, and to what: Ana Torres invited you to the team.
+- **Expired:** what happened and who can help.
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Say who invites.
+        <PracticeExample>
+          <span>Ana Torres invited you to the team</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Hide it.
+        <PracticeExample>
+          <span>You have an invitation</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Say what they will do.
+        <PracticeExample>
+          <span>Role: Sales</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Leave it for later.
+        <PracticeExample>
+          <span>A role nobody knows</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Give a way on.
+        <PracticeExample>
+          <span>Ask Ana for a new one.</span>
+        </PracticeExample>
+      </td>
+      <td>
+        End there.
+        <PracticeExample>
+          <span>Error 410</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Say the last day.
+        <PracticeExample>
+          <span>Valid until 12 December</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Say the hours.
+        <PracticeExample>
+          <span>Valid for 168 hours</span>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>

@@ -6,6 +6,14 @@ import { Button } from '@/components/atoms/button';
 import { Input } from '@/components/atoms/input';
 import { Field } from '@/components/molecules/field/field';
 import { clock, CODE_LENGTH, codeDigits, isCode } from '@/lib/auth';
+import {
+  authAction,
+  authActions,
+  authCode,
+  authForm,
+  authInline,
+  authInlineField,
+} from '@/lib/auth-layout';
 import { cn } from '@/lib/cn';
 import { useSecondsUntil } from '@/lib/use-seconds-until';
 
@@ -54,10 +62,6 @@ export interface CodeVerificationProps extends Omit<
   ref?: Ref<HTMLFormElement>;
 }
 
-/** A long label wraps instead of widening the card on a phone. */
-const actionClasses =
-  'h-auto min-h-touch max-w-full py-(--w-inset-xs) text-center whitespace-normal';
-
 /**
  * One verification code, six digits unless `length` and `alphanumeric` say otherwise: the second
  * step of a sign-in, an email confirmation, a recovery code or the last step of linking an
@@ -96,16 +100,10 @@ export function CodeVerification({
   const alternative = onAlternative && labels.alternative;
 
   return (
-    <form
-      {...props}
-      className={cn('flex flex-col gap-(--w-gap-2xl)', className)}
-      noValidate
-      onSubmit={submit}
-    >
-      {/* The label, control and message rows are shared, so the button stays level with the input. */}
-      <div className="grid gap-(--w-gap-lg) sm:grid-cols-2 sm:grid-rows-[auto_auto_auto] sm:gap-y-(--w-gap-xs) sm:[&>:last-child]:col-start-2 sm:[&>:last-child]:row-start-2">
+    <form {...props} className={cn(authForm, className)} noValidate onSubmit={submit}>
+      <div className={authInline}>
         <Field
-          className="sm:row-span-3 sm:grid-rows-subgrid"
+          className={authInlineField}
           label={labels.code}
           placeholder={labels.codePlaceholder}
           required
@@ -119,7 +117,7 @@ export function CodeVerification({
               autoComplete={alphanumeric ? 'off' : 'one-time-code'}
               autoCapitalize="none"
               spellCheck={false}
-              className="min-w-0 tracking-(--w-font-code-entry-letter-spacing) tabular-nums"
+              className={authCode}
               value={code}
               onChange={(event) => setCode(codeDigits(event.target.value, format))}
             />
@@ -138,16 +136,16 @@ export function CodeVerification({
         </Button>
       </div>
       {(resend || alternative) && (
-        <div className="flex flex-wrap-reverse items-center justify-end gap-(--w-gap-md)">
+        <div className={authActions}>
           {alternative && (
-            <Button type="button" className={actionClasses} variant="ghost" onClick={onAlternative}>
+            <Button type="button" className={authAction} variant="ghost" onClick={onAlternative}>
               {labels.alternative}
             </Button>
           )}
           {resend && (
             <Button
               type="button"
-              className={actionClasses}
+              className={authAction}
               variant="secondary"
               icon={RefreshCw}
               loading={resending}

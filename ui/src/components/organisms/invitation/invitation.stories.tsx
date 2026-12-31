@@ -1,60 +1,62 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Modes } from '@/components/story-kit';
-import { Invitation } from '@/components/organisms/invitation/invitation';
-import { SignUpForm } from '@/components/organisms/sign-up-form/sign-up-form';
+import { ArrowRight } from 'lucide-react';
+import { Button } from '@/components/atoms/button';
+import { authCopy } from '@/components/auth-example';
+import { SignUpForm } from '@/components/organisms/sign-up-form';
+import { Invitation } from '@/components/organisms/invitation';
 
+// Only Docs and Playground are listed; the other stories are tested and shown by the Docs page.
 const meta = {
   title: 'Organisms/Invitation',
-  tags: ['experimental'],
   component: Invitation,
+  tags: ['beta'],
+  args: {
+    status: 'valid',
+    inviter: { name: 'Ana Torres' },
+    title: 'Ana Torres invited you to the team',
+    description: 'Create your account to accept.',
+    facts: [
+      { id: 'role', label: 'Role', value: 'Sales' },
+      { id: 'until', label: 'Valid until', value: '12 December' },
+    ],
+  },
+  decorators: [
+    (Story) => (
+      <div className="w-full max-w-2xl">
+        <Story />
+      </div>
+    ),
+  ],
 } satisfies Meta<typeof Invitation>;
-export default meta;
-type Story = StoryObj;
 
-/** The landing of an invitation link, valid and expired. */
-export const Default: Story = {
-  render: () => (
-    <Modes stacked>
-      <Invitation
-        status="valid"
-        inviter={{ name: 'Ana Restrepo' }}
-        title="Ana Restrepo te invitó a Lúmina W OS"
-        description="Crea tu cuenta para aceptar la invitación."
-        facts={[
-          { id: 'role', label: 'Rol', value: 'Comercial' },
-          { id: 'expires', label: 'Vence', value: '12 dic 2026' },
-        ]}
-      >
-        <SignUpForm
-          onSubmit={() => undefined}
-          labels={{
-            name: 'Nombre',
-            namePlaceholder: 'Tu nombre',
-            email: 'Correo',
-            emailPlaceholder: 'tu@luminaw.co',
-            password: 'Contraseña',
-            passwordPlaceholder: 'Mínimo 12 caracteres',
-            passwordHelper: (min) => `Al menos ${min} caracteres.`,
-            confirmPassword: 'Confirmar contraseña',
-            confirmPasswordPlaceholder: 'Repite la contraseña',
-            revealPassword: 'Mostrar contraseña',
-            submit: 'Aceptar invitación',
-            pending: 'Creando cuenta',
-            fillRequired: 'Completa los campos obligatorios.',
-            invalidEmail: 'Escribe un correo válido.',
-            passwordTooShort: (min) => `Usa al menos ${min} caracteres.`,
-            passwordMismatch: 'Las contraseñas no coinciden.',
-          }}
-        />
-      </Invitation>
-      <Invitation
-        status="expired"
-        title="Invitación"
-        unavailable={{
-          title: 'Esta invitación venció',
-          description: 'Pide a quien te invitó que te envíe una nueva.',
-        }}
-      />
-    </Modes>
-  ),
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Playground: Story = {};
+
+export const OnlyTitle: Story = {
+  tags: ['!dev'],
+  args: { inviter: undefined, facts: undefined, description: undefined },
+};
+export const WithForm: Story = {
+  tags: ['!dev'],
+  args: { children: <SignUpForm labels={authCopy.en.signUp} onSubmit={() => undefined} /> },
+};
+export const Expired: Story = {
+  tags: ['!dev'],
+  args: {
+    status: 'expired',
+    unavailable: { title: 'This invitation expired', description: 'Ask Ana for a new one.' },
+  },
+};
+export const Used: Story = {
+  tags: ['!dev'],
+  args: {
+    status: 'used',
+    unavailable: {
+      title: 'You already accepted this invitation',
+      description: 'Sign in with your account.',
+      action: <Button icon={ArrowRight}>Sign in</Button>,
+    },
+  },
 };

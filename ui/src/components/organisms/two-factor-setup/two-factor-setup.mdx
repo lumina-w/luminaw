@@ -1,0 +1,280 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import * as TwoFactorSetupStories from './two-factor-setup.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
+import { ComponentTokens, PracticeExample, PropsTable, ThemePreview } from '@/foundations/blocks';
+
+<Meta of={TwoFactorSetupStories} />
+
+# TwoFactorSetup
+
+## Overview
+
+**Status:** `beta`
+
+Two-factor setup links an authenticator app to an account. It shows a code to scan, its key in [Code](?path=/docs/atoms-code--docs) with [Text](?path=/docs/atoms-text--docs) around and a [Button](?path=/docs/atoms-button--docs) to copy it, and then asks for the first code with [CodeVerification](?path=/docs/organisms-codeverification--docs).
+
+## When to use
+
+- **The first time:** the person turns on the second step.
+- **A new phone:** the person changes the app.
+- **Every sign-in after that:** Use [CodeVerification](?path=/docs/organisms-codeverification--docs) alone.
+
+## Anatomy
+
+1. **Instruction:** which apps work and what to do.
+2. **Code to scan:** on a light surface, so any phone reads it.
+3. **Key:** the same, to type or to copy.
+4. **First code:** proves that the app is linked.
+
+<ThemePreview of={TwoFactorSetupStories.Playground} layout="light" />
+
+## Variants
+
+### Scan or type
+
+The only one: both ways are always there.
+
+**When to use:** always.
+
+**When not to use:** people have no app; explain how to get one first.
+
+<ThemePreview of={TwoFactorSetupStories.Playground} layout="rows" />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Behind the code', token: '--w-color-bg-surface', utility: 'bg-surface' },
+    { part: 'Corner', token: '--w-radius-surface' },
+  ]}
+/>
+
+## Sizes
+
+### Default
+
+The code is 192 px on each side.
+
+**When to use:** always.
+
+**When not to use:** smaller; old phones do not read it.
+
+<ThemePreview of={TwoFactorSetupStories.Playground} layout="rows" />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Side of the code', token: '--w-size-qr' },
+    { part: 'Space around it', token: '--w-inset-xs' },
+  ]}
+/>
+
+## States
+
+### Default
+
+The code, the key and an empty field.
+
+**When to use:** always.
+
+**When not to use:** the key is on its way; show a Skeleton.
+
+<ThemePreview of={TwoFactorSetupStories.Playground} layout="rows" />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'First code', component: 'Organisms/CodeVerification' }]}
+/>
+
+### Focus
+
+The outline goes around the button that copies.
+
+**When to use:** it has the keyboard focus.
+
+**When not to use:** the pointer is on it.
+
+<ThemePreview of={TwoFactorSetupStories.Focus} layout="rows" />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Outline', token: '--w-focus-ring-width' },
+    { part: 'Outline colour', token: '--w-color-focus-ring', utility: 'outline-focus' },
+  ]}
+/>
+
+### Copied
+
+The text of the button changes.
+
+**When to use:** the key is in the clipboard.
+
+**When not to use:** the device does not allow it; the text stays the same.
+
+<ThemePreview of={TwoFactorSetupStories.Copied} layout="rows" />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Button', component: 'Atoms/Button', value: 'ghost' }]}
+/>
+
+### Pending
+
+`pending`: the button of the code spins.
+
+**When to use:** the code is being checked.
+
+**When not to use:** the page is loading.
+
+<ThemePreview of={TwoFactorSetupStories.Pending} layout="rows" />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Button', component: 'Atoms/Button', value: 'loading' }]}
+/>
+
+## Responsive
+
+Everything stays in the centre.
+
+### Phone
+
+A long key breaks into lines.
+
+**Applies:** window below 640 px.
+
+**Behaviour:** `stack`.
+
+<ThemePreview of={TwoFactorSetupStories.LongKey} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap', token: '--w-gap-lg' }]} />
+
+### Tablet
+
+The first code and its button share a line.
+
+**Applies:** window from 640 px.
+
+**Behaviour:** `row`.
+
+<ThemePreview of={TwoFactorSetupStories.Playground} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap', token: '--w-gap-lg' }]} />
+
+### Desktop
+
+The same.
+
+**Applies:** window from 1024 px.
+
+**Behaviour:** `row`.
+
+<ThemePreview of={TwoFactorSetupStories.Playground} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap', token: '--w-gap-lg' }]} />
+
+## Shared tokens
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap between blocks', token: '--w-gap-2xl' }]} />
+
+## Props
+
+<PropsTable of={TwoFactorSetupStories} />
+
+`qrCode` and `secret` hold the same key. Never store or log them in the browser.
+
+## Accessibility
+
+- [1.1.1 Non-text Content](https://www.w3.org/TR/WCAG22/#non-text-content). Non-text content has a text alternative. The code to scan has a text that says what it is, and its key is always there in words.
+- [2.1.1 Keyboard](https://www.w3.org/TR/WCAG22/#keyboard). Every function works from a keyboard. The keyboard copies the key and sends the code.
+- [3.3.8 Accessible Authentication (Minimum)](https://www.w3.org/TR/WCAG22/#accessible-authentication-minimum). Signing in needs no memory test. The key can be copied, so nobody has to write it from memory.
+
+<table>
+  <thead>
+    <tr>
+      <th>Key</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <kbd>Tab</kbd>
+      </td>
+      <td>Moves the focus from the key to the first code.</td>
+    </tr>
+  </tbody>
+</table>
+
+## Content
+
+- **Instruction:** name two or three apps.
+- **Key:** Or type this key.
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Name the apps.
+        <PracticeExample>
+          <span>Google Authenticator, 1Password or Authy</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Say only that one is needed.
+        <PracticeExample>
+          <span>Use an app</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Show the key too.
+        <PracticeExample>
+          <span>JBSW Y3DP EHPK 3PXP</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Show only the code.
+        <PracticeExample>
+          <span>A code nobody can type</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Ask for the first code.
+        <PracticeExample>
+          <span>First code the app shows</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Trust that it worked.
+        <PracticeExample>
+          <span>Done, I scanned it</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Keep the code on white.
+        <PracticeExample>
+          <span>A dark code on white</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Turn it around in the dark theme.
+        <PracticeExample>
+          <span>A white code on black</span>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>

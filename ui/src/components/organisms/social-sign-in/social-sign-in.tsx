@@ -1,9 +1,11 @@
 'use client';
 
 import type { LucideIcon } from 'lucide-react';
+import type { ComponentProps } from 'react';
 import { Button } from '@/components/atoms/button';
 import { Divider } from '@/components/atoms/divider/divider';
 import { brandIcons } from '@/icons/brand-icons';
+import { cn } from '@/lib/cn';
 
 export type SocialProvider = 'google' | 'github' | 'linkedin';
 
@@ -14,10 +16,12 @@ export interface SocialSignInLabels {
   divider: string;
 }
 
-export interface SocialSignInProps {
+export interface SocialSignInProps extends Omit<ComponentProps<'div'>, 'children'> {
   /** Providers in the order shown, one equal column each. */
   providers: readonly SocialProvider[];
+  /** Every text, in the language of the product. */
   labels: SocialSignInLabels;
+  /** Called with the provider the person chose. */
   onProvider: (provider: SocialProvider) => void;
   /** While set, the buttons are disabled and this says why ("Signing in"). */
   busy?: string;
@@ -41,11 +45,18 @@ const providerName: Record<SocialProvider, string> = {
  * brand logo and name; below the `sm` breakpoint only the logo, so three still fit in one row.
  * The accessible name is always the full label ("Continue with Google").
  */
-export function SocialSignIn({ providers, labels, onProvider, busy }: SocialSignInProps) {
+export function SocialSignIn({
+  providers,
+  labels,
+  onProvider,
+  busy,
+  className,
+  ...props
+}: SocialSignInProps) {
   if (providers.length === 0) return null;
   return (
-    <div className="w-auth-social">
-      <div className="w-auth-social__providers">
+    <div {...props} className={cn('grid gap-(--w-gap-lg)', className)}>
+      <div className="grid auto-cols-fr grid-flow-col gap-(--w-gap-md)">
         {providers.map((provider) => (
           <Button
             key={provider}
@@ -58,11 +69,11 @@ export function SocialSignIn({ providers, labels, onProvider, busy }: SocialSign
             disabledReason={busy ?? ''}
             onClick={() => onProvider(provider)}
           >
-            <span className="w-auth-social__name">{providerName[provider]}</span>
+            <span className="sr-only sm:not-sr-only">{providerName[provider]}</span>
           </Button>
         ))}
       </div>
-      <div className="flex items-center gap-3 font-display text-label-sm text-fg-muted uppercase">
+      <div className="flex items-center gap-(--w-gap-md) font-display text-label-sm text-fg-muted uppercase">
         <Divider className="w-auto flex-1" />
         {labels.divider}
         <Divider className="w-auto flex-1" />

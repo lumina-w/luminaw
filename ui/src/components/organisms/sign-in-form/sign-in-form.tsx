@@ -1,11 +1,13 @@
 'use client';
 
 import { ArrowRight, UserPlus } from 'lucide-react';
-import { useState, type FormEvent } from 'react';
+import { type ComponentProps, type FormEvent, useState } from 'react';
 import { Button } from '@/components/atoms/button';
 import { Input } from '@/components/atoms/input';
 import { Field } from '@/components/molecules/field/field';
 import { isEmail } from '@/lib/auth';
+import { authAction, authActions, authFields, authForm } from '@/lib/auth-layout';
+import { cn } from '@/lib/cn';
 import {
   SocialSignIn,
   type SocialProvider,
@@ -36,18 +38,24 @@ export interface SignInValues {
   password: string;
 }
 
-export interface SignInFormProps {
+export interface SignInFormProps extends Omit<ComponentProps<'form'>, 'children' | 'onSubmit'> {
+  /** Every text, in the language of the product. */
   labels: SignInFormLabels;
   /** Optional identity providers above the form, icon buttons in equal columns. */
   providers?: readonly SocialProvider[];
   /** Accessible names and divider text of the providers; required with `providers`. */
   socialLabels?: SocialSignInLabels;
+  /** Called with the provider the person chose. */
   onProvider?: (provider: SocialProvider) => void;
   /** The product reports the outcome in a toast, outside the form. */
   onSubmit: (values: SignInValues) => void;
+  /** The answer is on its way: the main button spins and does nothing. */
   pending?: boolean;
+  /** The email already written, when the product knows it. */
   defaultEmail?: string;
+  /** Goes to the form that creates an account; shown with `labels.createAccount`. */
   onCreateAccount?: () => void;
+  /** Goes to the recovery of the password; shown with `labels.forgotPassword`. */
   onForgotPassword?: () => void;
 }
 
@@ -65,6 +73,8 @@ export function SignInForm({
   defaultEmail = '',
   onCreateAccount,
   onForgotPassword,
+  className,
+  ...props
 }: SignInFormProps) {
   const [email, setEmail] = useState(defaultEmail);
   const [password, setPassword] = useState('');
@@ -82,7 +92,7 @@ export function SignInForm({
   }
 
   return (
-    <form className="w-auth-form" noValidate onSubmit={submit}>
+    <form {...props} className={cn(authForm, className)} noValidate onSubmit={submit}>
       {onProvider && socialLabels && (
         <SocialSignIn
           providers={providers}
@@ -91,7 +101,7 @@ export function SignInForm({
           busy={pending ? labels.pending : undefined}
         />
       )}
-      <div className="w-auth-form__fields">
+      <div className={authFields}>
         <Field
           label={labels.email}
           placeholder={labels.emailPlaceholder}
@@ -124,18 +134,25 @@ export function SignInForm({
           )}
         </Field>
       </div>
-      <div className="w-auth-actions">
+      <div className={authActions}>
         {onForgotPassword && labels.forgotPassword && (
-          <Button type="button" variant="ghost" onClick={onForgotPassword}>
+          <Button className={authAction} type="button" variant="ghost" onClick={onForgotPassword}>
             {labels.forgotPassword}
           </Button>
         )}
         {onCreateAccount && labels.createAccount && (
-          <Button type="button" variant="secondary" icon={UserPlus} onClick={onCreateAccount}>
+          <Button
+            className={authAction}
+            type="button"
+            variant="secondary"
+            icon={UserPlus}
+            onClick={onCreateAccount}
+          >
             {labels.createAccount}
           </Button>
         )}
         <Button
+          className={authAction}
           type="submit"
           icon={ArrowRight}
           loading={pending}
