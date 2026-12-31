@@ -105,7 +105,7 @@ All notable changes to `@lumina-w/w-ui` are documented here, in
   `w-newsletter`, `w-not-found`, `w-notification-list`, `w-page-header`, `w-pricing`,
   `w-process-steps`, `w-product-feature`, `w-project-grid`, `w-prose`, `w-reading-progress`,
   `w-record-list`, `w-related-posts`, `w-reveal`, `w-sparkline`, `w-stage-board`, `w-stat-grid`,
-  `w-statement`, `w-text`, `w-timeline` and `w-toc`.
+  `w-statement`, `w-timeline` and `w-toc`.
 - **Breaking.** The `w-icon-button` classes and the `IconButtonSize` type.
 - **Breaking.** The `w-figure`, `w-card`, `w-product-card`, `w-article-card`, `w-project-card`, `w-action-bar`,
   `w-avatar-upload`, `w-file-upload`, `w-composer`, `w-cookie-consent`, `w-data-state`, `w-page-loader`,
