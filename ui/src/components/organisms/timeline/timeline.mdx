@@ -1,0 +1,275 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Timeline } from '@/components/organisms/timeline';
+import * as TimelineStories from './timeline.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
+import {
+  ComponentTokens,
+  DesktopPreview,
+  PracticeExample,
+  PropsTable,
+  ThemePreview,
+} from '@/foundations/blocks';
+
+<Meta of={TimelineStories} />
+
+# Timeline
+
+## Overview
+
+**Status:** `beta`
+
+A timeline tells what happened, one event under another, joined by a line. Each event has an [Icon](?path=/docs/atoms-icon--docs) marker, a title and a time in [Text](?path=/docs/atoms-text--docs).
+
+## When to use
+
+- **What already happened:** an incident, the activity of a client, an audit.
+- **Steps still to do:** Use [ProcessGuide](?path=/docs/organisms-processguide--docs) instead.
+- **What is coming, by day:** Use [Agenda](?path=/docs/organisms-agenda--docs) instead.
+
+## Anatomy
+
+1. **Marker:** a circle with an optional icon, in the colour of its tone.
+2. **Line:** joins each event with the next.
+3. **Title:** what happened, in a few words.
+4. **Time:** when, at the end of the same line.
+5. **Person (optional):** who did it.
+6. **Description (optional):** the detail, in a sentence.
+
+<ThemePreview of={TimelineStories.Playground} layout="light" />
+
+## Variants
+
+`tone` and `icon` say what kind of event it is; `actor` says who.
+
+### With tones
+
+`tone` with an `icon`.
+
+**When to use:** the events differ in weight, as in an incident.
+
+**When not to use:** every event is the same; leave it neutral.
+
+<ThemePreview of={TimelineStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Danger', token: '--w-color-status-danger' },
+    { part: 'Information', token: '--w-color-status-info' },
+    { part: 'Success', token: '--w-color-status-success' },
+    { part: 'Warning', token: '--w-color-status-warning' },
+  ]}
+/>
+
+### Neutral
+
+No `tone` and no `icon`.
+
+**When to use:** a plain activity log.
+
+**When not to use:** one event needs attention.
+
+<ThemePreview of={TimelineStories.Plain} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Marker', token: '--w-color-text-secondary', utility: 'text-fg-muted' }]}
+/>
+
+### With people
+
+`actor`, with a Byline or a name.
+
+**When to use:** several people act.
+
+**When not to use:** one person did it all.
+
+<ThemePreview of={TimelineStories.WithPeople} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Person', component: 'Molecules/Byline' }]} />
+
+## Sizes
+
+### Default
+
+One size.
+
+**When to use:** always.
+
+**When not to use:** a table cell; write only the last event.
+
+<ThemePreview of={TimelineStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Marker', token: '--w-size-icon-lg' },
+    { part: 'Space under an event', token: '--w-inset-xl' },
+  ]}
+/>
+
+## States
+
+Timeline is static: it has no hover, focus or pressed state.
+
+### Default
+
+The only state.
+
+**When to use:** there is at least one event.
+
+**When not to use:** there are none; show an EmptyState.
+
+<ThemePreview of={TimelineStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Line', token: '--w-color-border-default', utility: 'border-border' }]}
+/>
+
+## Responsive
+
+The text wraps in the width of the container.
+
+### Phone
+
+A long title sends its time to the next line.
+
+**Applies:** container below 768 px.
+
+**Behaviour:** `wrap`.
+
+<ThemePreview of={TimelineStories.LongText} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Width at phone', value: 'container' }]} />
+
+### Tablet
+
+The time stays at the end of the line.
+
+**Applies:** container from 768 to 1023 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={TimelineStories.Playground} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Width at tablet', value: 'container' }]} />
+
+### Desktop
+
+The same; keep it in a column of the page.
+
+**Applies:** container from 1024 px.
+
+**Behaviour:** `fluid`.
+
+<DesktopPreview of={TimelineStories.Desktop} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Width at desktop', value: 'container' }]} />
+
+## Shared tokens
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Title', component: 'Atoms/Text', value: 'label-md' },
+    { part: 'Time', component: 'Atoms/Text', value: 'caption' },
+    { part: 'Description', component: 'Atoms/Text', value: 'body-sm' },
+    { part: 'Marker border', token: '--w-border-width-thick' },
+  ]}
+/>
+
+## Props
+
+<PropsTable of={TimelineStories} />
+
+Keep one order in every timeline of the product: the newest event first in an activity log, the oldest first in an incident that is over.
+
+## Accessibility
+
+- [1.3.1 Info and Relationships](https://www.w3.org/TR/WCAG22/#info-and-relationships). Structure shown visually is also in the markup. It is an ordered list with a name, and each time is a `time` element.
+- [1.4.1 Use of Color](https://www.w3.org/TR/WCAG22/#use-of-color). Colour is never the only way to say something. The marker is hidden from screen readers; the title says what its colour says.
+
+Timeline has no keyboard interaction.
+
+## Content
+
+- **Title:** what happened, in the past: Alert opened.
+- **Time:** as people say it: Today, 10:00.
+- **Description:** only what the title cannot say.
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Say what happened in the title.
+        <PracticeExample>
+          <Timeline
+            className="w-full"
+            label="History"
+            items={[{ id: '1', title: 'Service restored', time: '10:40', tone: 'success' }]}
+          />
+        </PracticeExample>
+      </td>
+      <td>
+        Leave it to the colour.
+        <PracticeExample>
+          <Timeline
+            className="w-full"
+            label="History"
+            items={[{ id: '1', title: 'Status', time: '10:40', tone: 'success' }]}
+          />
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Use one tone per meaning.
+        <PracticeExample>
+          <span>Red only for a failure</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Colour events for decoration.
+        <PracticeExample>
+          <span>A colour for each person</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Keep the title short.
+        <PracticeExample>
+          <span>Proposal sent</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Write the whole story in it.
+        <PracticeExample>
+          <span>Ana sent the second version of the proposal by email</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Write the time people read.
+        <PracticeExample>
+          <span>Today, 10:00</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Show the time of the machine.
+        <PracticeExample>
+          <span>2026-12-14T10:00:00Z</span>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>

@@ -1,37 +1,38 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Modes } from '@/components/story-kit';
-import { StatGrid } from '@/components/organisms/stat-grid/stat-grid';
 
-const items = [
-  {
-    value: '$12,4 M',
-    label: 'Ingresos del mes',
-    trend: { direction: 'up' as const, children: '8% más que noviembre' },
-  },
-  { value: '38', label: 'Prospectos activos' },
-  { value: '6', label: 'Lanzamientos en curso' },
-  {
-    value: '92%',
-    label: 'Respuestas a tiempo',
-    trend: { direction: 'down' as const, children: '3% menos' },
-  },
-];
+import { deviceFrame } from '@/foundations/desktop-frame';
+import { StatGrid } from '@/components/organisms/stat-grid';
 
+// Only Docs and Playground are listed; the other stories are tested and shown by the Docs page.
 const meta = {
   title: 'Organisms/StatGrid',
-  tags: ['experimental'],
   component: StatGrid,
-  args: { items },
+  tags: ['beta'],
+  args: {
+    label: 'This month',
+    items: [
+      {
+        value: '$12.4M',
+        label: 'Income',
+        trend: { direction: 'up', children: '8% more than November' },
+      },
+      { value: '38', label: 'Active prospects' },
+      { value: '6', label: 'Launches in progress' },
+      { value: '92%', label: 'Answers on time', trend: { direction: 'down', children: '3% less' } },
+    ],
+  },
+  decorators: [deviceFrame('w-full max-w-sm', { className: 'p-8', height: 'auto' })],
 } satisfies Meta<typeof StatGrid>;
+
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/** Any number of figures: one column on phones, two from small, up to four on wide screens. */
-export const Default: Story = {
-  render: (args) => (
-    <Modes stacked>
-      <StatGrid {...args} label="Este mes" />
-      <StatGrid items={items.slice(0, 2)} framed={false} />
-    </Modes>
-  ),
+export const Playground: Story = {};
+
+export const Plain: Story = { tags: ['!dev'], args: { framed: false } };
+export const Desktop: Story = { tags: ['!dev'], parameters: { desktop: true } };
+export const DesktopPlain: Story = {
+  tags: ['!dev'],
+  parameters: { desktop: true },
+  args: { framed: false },
 };

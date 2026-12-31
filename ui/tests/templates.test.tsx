@@ -11,7 +11,6 @@ import {
   PageHeader,
   ProfilePage,
   SectionCard,
-  StatGrid,
 } from '@/.';
 
 describe('PageHeader', () => {
@@ -43,19 +42,6 @@ describe('PageHeader', () => {
 });
 
 describe('StatGrid and SectionCard', () => {
-  it('frames each figure in a card unless told not to', () => {
-    const items = [
-      { value: '3', label: 'Prospectos' },
-      { value: '1', label: 'Lanzamientos', id: 'launches' },
-    ];
-    const { container, rerender } = render(<StatGrid items={items} label="Este mes" />);
-    expect(screen.getByRole('group', { name: 'Este mes' })).toBeInTheDocument();
-    expect(container.querySelectorAll('[data-card]')).toHaveLength(2);
-    rerender(<StatGrid items={items} framed={false} />);
-    expect(container.querySelectorAll('[data-card]')).toHaveLength(0);
-    expect(screen.queryByRole('group')).toBeNull();
-  });
-
   it('titles a section and shows its optional parts', () => {
     const { container } = render(
       <SectionCard

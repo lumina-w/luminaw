@@ -1,0 +1,243 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Card } from '@/components/molecules/card';
+import { StatGrid } from '@/components/organisms/stat-grid';
+import * as StatGridStories from './stat-grid.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
+import {
+  ComponentTokens,
+  DesktopPreview,
+  PracticeExample,
+  PropsTable,
+  ThemePreview,
+} from '@/foundations/blocks';
+
+<Meta of={StatGridStories} />
+
+# StatGrid
+
+## Overview
+
+**Status:** `beta`
+
+A stat grid puts the figures of a page in a row of equal columns that wraps by itself. Each figure is a [Stat](?path=/docs/molecules-stat--docs), in a [Card](?path=/docs/molecules-card--docs) when it is framed.
+
+## When to use
+
+- **The figures of a dashboard:** two to eight, all for the same period.
+- **One figure:** Use [Stat](?path=/docs/molecules-stat--docs) instead.
+- **Figures over time:** Use [LineChart](?path=/docs/organisms-linechart--docs) instead.
+
+## Anatomy
+
+1. **Grid:** equal columns; the figures fill the row.
+2. **Card (optional):** the surface of each figure.
+3. **Figure:** the value, its label and its change.
+
+<ThemePreview of={StatGridStories.Playground} layout="light" />
+
+## Variants
+
+`framed` puts each figure on its own surface.
+
+### Framed
+
+`framed`, the default.
+
+**When to use:** a dashboard.
+
+**When not to use:** inside another card; the borders pile up.
+
+<ThemePreview of={StatGridStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Surface', component: 'Molecules/Card' },
+    { part: 'Figure', component: 'Molecules/Stat' },
+  ]}
+/>
+
+### Plain
+
+`framed={false}`.
+
+**When to use:** inside a page header or a card.
+
+**When not to use:** the figures need to stand apart from the text around them.
+
+<ThemePreview of={StatGridStories.Plain} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Figure', component: 'Molecules/Stat' }]} />
+
+## Sizes
+
+### Default
+
+Each column is at least 12 rem wide and they share the rest.
+
+**When to use:** always.
+
+**When not to use:** a figure that needs more room; give it its own row.
+
+<DesktopPreview of={StatGridStories.Desktop} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Column', value: 'min 12 rem' },
+    { part: 'Gap', token: '--w-gap-lg' },
+  ]}
+/>
+
+## States
+
+StatGrid is static; the figures load and fail with their page.
+
+### Default
+
+The only state.
+
+**When to use:** the figures are ready.
+
+**When not to use:** they are loading; show a Skeleton for each one.
+
+<ThemePreview of={StatGridStories.Playground} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap', token: '--w-gap-lg' }]} />
+
+## Responsive
+
+The columns wrap by the width of the container, with no breakpoint.
+
+### Phone
+
+One figure under another.
+
+**Applies:** container below 408 px.
+
+**Behaviour:** `stack`.
+
+<ThemePreview of={StatGridStories.Playground} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Columns at phone', value: '1' }]} />
+
+### Tablet
+
+Two to four in a row.
+
+**Applies:** container from 768 to 1023 px.
+
+**Behaviour:** `fluid`.
+
+<DesktopPreview of={StatGridStories.DesktopPlain} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Columns at tablet', value: 'up to 4' }]} />
+
+### Desktop
+
+As many as fit in a row.
+
+**Applies:** container from 1024 px.
+
+**Behaviour:** `fluid`.
+
+<DesktopPreview of={StatGridStories.Desktop} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Columns at desktop', value: 'up to 6' }]} />
+
+## Shared tokens
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap', token: '--w-gap-lg' }]} />
+
+## Props
+
+<PropsTable of={StatGridStories} />
+
+Each item takes the props of Stat, plus an `id` for the key when the list changes.
+
+## Accessibility
+
+- [1.3.1 Info and Relationships](https://www.w3.org/TR/WCAG22/#info-and-relationships). Structure shown visually is also in the markup. With a `label` the figures are a group with that name.
+- [1.3.2 Meaningful Sequence](https://www.w3.org/TR/WCAG22/#meaningful-sequence). The reading order keeps the meaning. The figures are read in the order of `items`, the same as they are seen.
+
+StatGrid has no keyboard interaction.
+
+## Content
+
+- **Label:** the period or the topic they share: This month.
+- **Order:** the figure the person came for goes first.
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Show figures of one period.
+        <PracticeExample>
+          <span>This month: income, prospects, launches</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Mix periods in a row.
+        <PracticeExample>
+          <span>Income this month, prospects this year</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Keep it to eight.
+        <PracticeExample>
+          <StatGrid
+            items={[
+              { value: '38', label: 'Prospects' },
+              { value: '6', label: 'Launches' },
+            ]}
+          />
+        </PracticeExample>
+      </td>
+      <td>
+        Fill the page with figures.
+        <PracticeExample>
+          <span>Twenty cards of the same size</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Turn the frame off inside a card.
+        <PracticeExample>
+          <StatGrid framed={false} items={[{ value: '38', label: 'Prospects' }]} />
+        </PracticeExample>
+      </td>
+      <td>
+        Put a card inside a card.
+        <PracticeExample>
+          <Card>
+            <StatGrid items={[{ value: '38', label: 'Prospects' }]} />
+          </Card>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Say each change in words.
+        <PracticeExample>
+          <span>8% more than November</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Leave only an arrow.
+        <PracticeExample>
+          <span>+8%</span>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>

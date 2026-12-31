@@ -1,0 +1,322 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { LineChart } from '@/components/organisms/line-chart';
+import * as LineChartStories from './line-chart.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
+import {
+  ComponentTokens,
+  DesktopPreview,
+  PracticeExample,
+  PropsTable,
+  ThemePreview,
+} from '@/foundations/blocks';
+
+<Meta of={LineChartStories} />
+
+# LineChart
+
+## Overview
+
+**Status:** `beta`
+
+A line chart shows how a value changes over time: income by month, tasks closed by week. The drawing is for the eye; a data table with every value is there for screen readers. Its title and description are [Text](?path=/docs/atoms-text--docs).
+
+## When to use
+
+- **A value over many dates:** the trend matters more than each figure.
+- **Comparing categories:** Use [BarChart](?path=/docs/organisms-barchart--docs) instead.
+- **A trend beside one figure:** Use [Sparkline](?path=/docs/organisms-sparkline--docs) instead.
+
+## Anatomy
+
+1. **Title and description:** what the chart shows and its period.
+2. **Legend:** the name of each series, only with two or more.
+3. **Scale:** the highest, the middle and the lowest value.
+4. **Line:** one per series, through every value.
+5. **Dates:** under the plot.
+6. **Data table:** every value, for screen readers only.
+
+<ThemePreview of={LineChartStories.Playground} layout="light" />
+
+## Variants
+
+The variants are the number of series and what is drawn under the line.
+
+### Line
+
+One series, with no fill.
+
+**When to use:** most trends.
+
+**When not to use:** two dates; use a BarChart.
+
+<ThemePreview of={LineChartStories.Playground} layout="rows" />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Line, first series', token: '--w-color-chart-1' },
+    { part: 'Grid line', token: '--w-color-border-default' },
+  ]}
+/>
+
+### Area
+
+`area` fills the space under a single series.
+
+**When to use:** an amount that adds up, such as income.
+
+**When not to use:** two or more series; the fill is left out.
+
+<ThemePreview of={LineChartStories.Area} layout="rows" />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Area', token: '--w-color-chart-1', value: 'opacity 12%' }]}
+/>
+
+### Two or more series
+
+Each series takes the next chart colour, or the one of its `tone`, and a legend names them.
+
+**When to use:** comparing two or three values with the same unit.
+
+**When not to use:** more than three lines; they cross and stop being readable.
+
+<ThemePreview of={LineChartStories.TwoSeries} layout="rows" />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Line, tone 5', token: '--w-color-chart-5' },
+    { part: 'Swatch', token: '--w-size-chart-swatch' },
+  ]}
+/>
+
+### Negative values
+
+A stronger line marks zero and the scale goes under it.
+
+**When to use:** a balance that can go below zero.
+
+**When not to use:** the values are never negative.
+
+<ThemePreview of={LineChartStories.Negative} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Zero line', token: '--w-color-border-strong' }]} />
+
+## Sizes
+
+`size` sets the height of the plot.
+
+### Small
+
+`size="sm"`.
+
+**When to use:** a card in a dashboard.
+
+**When not to use:** the only chart of the page.
+
+<ThemePreview of={LineChartStories.Small} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Plot', token: '--w-size-chart-plot' }]} />
+
+### Medium
+
+`size="md"`, the default: one and a half times the small one.
+
+**When to use:** most charts.
+
+**When not to use:** a narrow card; use `sm`.
+
+<ThemePreview of={LineChartStories.Playground} layout="rows" />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Plot', token: '--w-size-chart-plot', value: 'x 1.5' }]}
+/>
+
+### Large
+
+`size="lg"`: twice the small one.
+
+**When to use:** the main chart of a page.
+
+**When not to use:** a chart next to others.
+
+<ThemePreview of={LineChartStories.Large} layout="rows" />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Plot', token: '--w-size-chart-plot', value: 'x 2' }]}
+/>
+
+## States
+
+LineChart has no interactive state.
+
+### Default
+
+The line at rest. While the values load, show a Skeleton in its place.
+
+**When to use:** every chart.
+
+**When not to use:** there are no values; show an EmptyState.
+
+<ThemePreview of={LineChartStories.Playground} layout="rows" />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Text', token: '--w-color-text-secondary', utility: 'text-fg-muted' }]}
+/>
+
+## Responsive
+
+The chart takes the width of its container and keeps the size of its text and the width of its line.
+
+### Phone
+
+The line gets steeper; long dates are cut with an ellipsis.
+
+**Applies:** container below 768 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={LineChartStories.Playground} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Width at phone', value: 'container' }]} />
+
+### Tablet
+
+The line takes the room it has.
+
+**Applies:** container from 768 to 1023 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={LineChartStories.Playground} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Width at tablet', value: 'container' }]} />
+
+### Desktop
+
+The line takes the room it has.
+
+**Applies:** container from 1024 px.
+
+**Behaviour:** `fluid`.
+
+<DesktopPreview of={LineChartStories.Desktop} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Width at desktop', value: 'container' }]} />
+
+## Shared tokens
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Title', component: 'Atoms/Text', value: 'heading-xs' },
+    { part: 'Description', component: 'Atoms/Text', value: 'body-sm' },
+    { part: 'Gap', token: '--w-gap-md' },
+  ]}
+/>
+
+## Props
+
+<PropsTable of={LineChartStories} />
+
+`formatValue` writes the scale and the data table, so keep it short ($4.2M). `tone` in a series fixes its colour when the same series appears in several charts.
+
+## Accessibility
+
+- [1.1.1 Non-text Content](https://www.w3.org/TR/WCAG22/#non-text-content). Non-text content has a text alternative. The drawing is hidden from screen readers and a data table named by the title carries every value.
+- [1.3.1 Info and Relationships](https://www.w3.org/TR/WCAG22/#info-and-relationships). Structure shown visually is also in the markup. The table has a header for each series and each date.
+
+LineChart has no keyboard interaction.
+
+## Content
+
+- **Title:** what changes (Income), not the kind of chart.
+- **Dates:** short and all in the same form: Jul, Aug, Sep.
+- **Values:** rounded and with their unit.
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Show enough dates to see a trend.
+        <PracticeExample>
+          <LineChart
+            className="w-full"
+            size="sm"
+            categoryLabel="Month"
+            label="Income"
+            categories={['Jul', 'Aug', 'Sep', 'Oct']}
+            series={[{ id: 'a', label: 'Income', values: [2, 3, 3, 4] }]}
+          />
+        </PracticeExample>
+      </td>
+      <td>
+        Draw a line between two dates.
+        <PracticeExample>
+          <LineChart
+            className="w-full"
+            size="sm"
+            categoryLabel="Month"
+            label="Income"
+            categories={['Jul', 'Aug']}
+            series={[{ id: 'a', label: 'Income', values: [2, 3] }]}
+          />
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Use a line for time.
+        <PracticeExample>
+          <span>Income by month</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Use a line for categories.
+        <PracticeExample>
+          <span>Income by product</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Compare values with the same unit.
+        <PracticeExample>
+          <span>Income and expenses, both in pesos</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Mix units in one scale.
+        <PracticeExample>
+          <span>Income in pesos and clients</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Write short dates.
+        <PracticeExample>
+          <span>Jul, Aug, Sep</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Write the full date.
+        <PracticeExample>
+          <span>July 1 to July 31, 2026</span>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>

@@ -1,57 +1,77 @@
-import type { ReactNode } from 'react';
-import type { IconName } from '@/icons/icon-data';
+import type { LucideIcon } from 'lucide-react';
+import type { ComponentProps, ReactNode } from 'react';
 import { Icon } from '@/components/atoms/icon/icon';
-import { Text } from '@/components/atoms/text';
+import { Text } from '@/components/atoms/text/text';
 import { cn } from '@/lib/cn';
 
 export type TimelineTone = 'neutral' | 'info' | 'success' | 'warning' | 'danger';
 
 export interface TimelineItem {
-  id: string;
-  title: ReactNode;
-  /** Shown time ("Today, 10:00"). */
-  time: ReactNode;
-  /** Machine-readable time for `<time datetime>`. */
-  dateTime?: string;
-  description?: ReactNode;
   /** Who acted: an Avatar or a name. */
   actor?: ReactNode;
-  icon?: IconName;
+  /** The time for machines, in `<time datetime>`. */
+  dateTime?: string;
+  /** What happened, in a sentence. */
+  description?: ReactNode;
+  /** A Lucide icon in the marker. */
+  icon?: LucideIcon;
+  /** A stable key. */
+  id: string;
+  /** The time as it is read ("Today, 10:00"). */
+  time: ReactNode;
+  /** What happened, in a few words. */
+  title: ReactNode;
+  /** The colour of the marker; the title says the same in words. */
   tone?: TimelineTone;
 }
 
-export interface TimelineProps {
+export interface TimelineProps extends Omit<ComponentProps<'ol'>, 'children'> {
+  /** The events, in the order they are read. */
+  items: readonly TimelineItem[];
   /** Names the list ("Incident history"). */
   label: string;
-  items: readonly TimelineItem[];
-  className?: string;
 }
 
-/** Events in order: incidents, audit, activity, follow-ups. Each marker takes its tone. */
-export function Timeline({ label, items, className }: TimelineProps) {
+const markerClasses: Record<TimelineTone, string> = {
+  neutral: 'text-fg-muted',
+  info: 'text-(--w-color-status-info)',
+  success: 'text-(--w-color-status-success)',
+  warning: 'text-(--w-color-status-warning)',
+  danger: 'text-(--w-color-status-danger)',
+};
+
+/** Events in order: incidents, activity, follow-ups. Each marker takes its tone. */
+export function Timeline({ className, items, label, ...props }: TimelineProps) {
   return (
-    <ol aria-label={label} className={cn('w-timeline', className)}>
+    <ol aria-label={label} className={cn('m-0 grid w-full list-none p-0', className)} {...props}>
       {items.map((item) => (
         <li
           key={item.id}
-          className={cn('w-timeline__item', `w-timeline__item--${item.tone ?? 'neutral'}`)}
+          data-tone={item.tone ?? 'neutral'}
+          className="relative grid grid-cols-[var(--w-size-icon-lg)_minmax(0,1fr)] gap-(--w-gap-md) pb-(--w-inset-xl) not-last:before:absolute not-last:before:inset-y-0 not-last:before:start-[calc(var(--w-size-icon-lg)/2)] not-last:before:mt-(--w-size-icon-lg) not-last:before:border-s not-last:before:border-border not-last:before:content-['']"
         >
-          <span className="w-timeline__marker" aria-hidden="true">
-            {item.icon && <Icon name={item.icon} size="sm" />}
+          <span
+            aria-hidden="true"
+            className={cn(
+              'grid size-(--w-size-icon-lg) place-items-center rounded-(--w-radius-round) border-(length:--w-border-width-thick) border-current bg-surface',
+              markerClasses[item.tone ?? 'neutral'],
+            )}
+          >
+            {item.icon && <Icon icon={item.icon} className="size-3" />}
           </span>
-          <div className="w-timeline__body">
-            <div className="w-timeline__head">
+          <div className="grid min-w-0 content-start gap-(--w-gap-3xs)">
+            <div className="flex flex-wrap items-baseline justify-between gap-x-(--w-gap-md) gap-y-(--w-gap-3xs)">
               <Text asChild variant="label-md">
                 <span>{item.title}</span>
               </Text>
-              <time className="w-text--caption w-tone--secondary" dateTime={item.dateTime}>
-                {item.time}
-              </time>
+              <Text asChild variant="caption" tone="secondary">
+                <time dateTime={item.dateTime}>{item.time}</time>
+              </Text>
             </div>
-            {item.actor && <div className="w-timeline__actor">{item.actor}</div>}
+            {item.actor && <div className="text-body-sm">{item.actor}</div>}
             {item.description && (
-              <Text variant="body-sm" tone="secondary">
-                {item.description}
+              <Text asChild variant="body-sm" tone="secondary">
+                <div>{item.description}</div>
               </Text>
             )}
           </div>

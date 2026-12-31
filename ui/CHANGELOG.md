@@ -56,6 +56,8 @@ All notable changes to `@lumina-w/w-ui` are documented here, in
 - **Breaking.** `PageLoader` needs `label` and loses `tone`; `Toast` and `ToastRegion` need `closeLabel`, and `ToastRegion` needs `label`.
 - `Dialog` takes `actions`, `description`, `closeLabel` and `inline`; `ArticleCard`, `ProductCard` and `ProjectCard` take `headingLevel`.
 - `Money` follows one rule for decimals, also in `MoneyInput`: none in CLP, COP and JPY.
+- **Breaking.** `Timeline` takes a Lucide component in `icon`.
+- `LineChart` takes `size`, as `BarChart` does.
 - **Breaking.** `SocialLinks` has no `size`.
 - **Breaking.** `Spinner` draws the Lucide loader through `Icon` and its sizes are `sm` and `md`;
   `lg` is gone, so the spinner of `DataState` is now 20 px.

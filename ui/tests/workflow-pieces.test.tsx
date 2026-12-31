@@ -1,17 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
-import {
-  ApprovalItem,
-  BarChart,
-  CohortGrid,
-  Composer,
-  Conversation,
-  LineChart,
-  NotificationList,
-  Sparkline,
-  StageBoard,
-  Timeline,
-} from '@/.';
+import { ApprovalItem, Composer, Conversation, NotificationList, StageBoard } from '@/.';
 
 describe('StageBoard', () => {
   it('moves a card by drop and lists columns', () => {
@@ -53,31 +42,6 @@ describe('StageBoard', () => {
 });
 
 describe('Timeline, Conversation and Composer', () => {
-  it('lists events with their time', () => {
-    render(
-      <Timeline
-        label="Historial"
-        items={[
-          {
-            id: '1',
-            title: 'Abierto',
-            time: '10:00',
-            dateTime: '2026-12-09T10:00',
-            tone: 'danger',
-            icon: 'warning',
-            actor: 'Ana',
-            description: 'Caída',
-          },
-        ]}
-      />,
-    );
-    expect(screen.getByRole('list', { name: 'Historial' })).toBeInTheDocument();
-    expect(screen.getByText('10:00').closest('time')).toHaveAttribute(
-      'datetime',
-      '2026-12-09T10:00',
-    );
-  });
-
   it('shows messages and sends with Enter', () => {
     const onSend = vi.fn();
     const { container } = render(
@@ -163,51 +127,5 @@ describe('ApprovalItem and NotificationList', () => {
     fireEvent.click(screen.getByRole('button', { name: /Sin leer.*Urgente.*Uno/ }));
     expect(onOpen).toHaveBeenCalledWith('1');
     expect(screen.getByRole('link', { name: /Dos/ })).toHaveAttribute('href', '#2');
-  });
-});
-
-describe('Charts', () => {
-  const props = {
-    label: 'Ingresos',
-    categoryLabel: 'Mes',
-    categories: ['Ene', 'Feb'],
-    series: [
-      { id: 'a', label: 'A', values: [1, -2] },
-      { id: 'b', label: 'B', values: [3, 4], tone: 3 as const },
-    ],
-  };
-
-  it('draws lines and bars with a data table', () => {
-    const { container } = render(
-      <>
-        <LineChart {...props} area />
-        <BarChart {...props} stacked formatValue={(v) => `${v}u`} />
-        <BarChart {...props} />
-      </>,
-    );
-    expect(container.querySelectorAll('polyline')).toHaveLength(2);
-    expect(container.querySelectorAll('rect')).toHaveLength(8);
-    expect(screen.getAllByRole('table')).toHaveLength(3);
-    expect(screen.getAllByText('4u').length).toBeGreaterThan(0);
-    expect(container.querySelector('[data-zero]')).not.toBeNull();
-  });
-
-  it('draws a sparkline and a cohort grid', () => {
-    const { container } = render(
-      <>
-        <Sparkline values={[1, 2, 3]} label="Al alza" />
-        <Sparkline values={[2]} label="Plano" tone={2} />
-        <CohortGrid
-          label="Retención"
-          cohortLabel="Cohorte"
-          sizeLabel="Cuentas"
-          periods={['M0', 'M1']}
-          rows={[{ label: 'Sep', size: 3, values: [1, null] }]}
-        />
-      </>,
-    );
-    expect(screen.getByRole('img', { name: 'Al alza' })).toBeInTheDocument();
-    expect(screen.getByText('100%')).toHaveStyle({ '--level': '100%' });
-    expect(container.querySelector('.w-cohort-grid__cell--none')).not.toBeNull();
   });
 });

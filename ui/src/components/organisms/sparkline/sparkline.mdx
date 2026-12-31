@@ -1,0 +1,246 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Stat } from '@/components/molecules/stat';
+import { Sparkline } from '@/components/organisms/sparkline';
+import * as SparklineStories from './sparkline.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
+import { ComponentTokens, PracticeExample, PropsTable, ThemePreview } from '@/foundations/blocks';
+
+<Meta of={SparklineStories} />
+
+# Sparkline
+
+## Overview
+
+**Status:** `beta`
+
+A sparkline is a line with no axes or figures, as small as a word. It says at a glance where a value is going.
+
+## When to use
+
+- **Beside a figure:** in a [Stat](?path=/docs/molecules-stat--docs) or a cell of a table.
+- **The values matter:** Use [LineChart](?path=/docs/organisms-linechart--docs) instead.
+- **Comparing categories:** Use [BarChart](?path=/docs/organisms-barchart--docs) instead.
+
+## Anatomy
+
+1. **Line:** from the oldest value to the newest; the lowest touches the bottom and the highest the top.
+
+<ThemePreview of={SparklineStories.Playground} layout="light" />
+
+## Variants
+
+`tone` picks one of the five chart colours.
+
+### First colour
+
+`tone={1}`, the default.
+
+**When to use:** one trend.
+
+**When not to use:** the value already has another colour in the page.
+
+<ThemePreview of={SparklineStories.Playground} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Line', token: '--w-color-chart-1' }]} />
+
+### Another colour
+
+`tone={2}` to `tone={5}`.
+
+**When to use:** the same value has that colour in a chart nearby.
+
+**When not to use:** saying good or bad; the words say it.
+
+<ThemePreview of={SparklineStories.Falling} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Line, tone 2', token: '--w-color-chart-2' }]} />
+
+## Sizes
+
+### Default
+
+One size, for a line of text.
+
+**When to use:** always.
+
+**When not to use:** a chart that stands alone; use a LineChart.
+
+<ThemePreview of={SparklineStories.BesideStat} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Width', token: '--w-size-sparkline-width' },
+    { part: 'Height', token: '--w-size-sparkline-height' },
+  ]}
+/>
+
+## States
+
+Sparkline is static: it has no hover, focus or pressed state.
+
+### Default
+
+The only state.
+
+**When to use:** there are two values or more.
+
+**When not to use:** there is one value; show only the figure.
+
+<ThemePreview of={SparklineStories.Playground} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Line width', value: '2 px' }]} />
+
+### No change
+
+Equal values draw a flat line at the bottom.
+
+**When to use:** the value did not move.
+
+**When not to use:** there are no values; leave the sparkline out.
+
+<ThemePreview of={SparklineStories.Flat} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Line', token: '--w-color-chart-1' }]} />
+
+## Responsive
+
+### Phone
+
+It keeps its size.
+
+**Applies:** container below 768 px.
+
+**Behaviour:** `fixed`.
+
+<ThemePreview of={SparklineStories.BesideStat} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Width at phone', token: '--w-size-sparkline-width' }]}
+/>
+
+### Tablet
+
+Nothing changes.
+
+**Applies:** container from 768 to 1023 px.
+
+**Behaviour:** `fixed`.
+
+<ThemePreview of={SparklineStories.BesideStat} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Width at tablet', token: '--w-size-sparkline-width' }]}
+/>
+
+### Desktop
+
+Nothing changes.
+
+**Applies:** container from 1024 px.
+
+**Behaviour:** `fixed`.
+
+<ThemePreview of={SparklineStories.BesideStat} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Width at desktop', token: '--w-size-sparkline-width' }]}
+/>
+
+## Shared tokens
+
+<ComponentTokens componentColumn rows={[{ part: 'Colours', token: '--w-color-chart-1' }]} />
+
+## Props
+
+<PropsTable of={SparklineStories} />
+
+`values` go from the oldest to the newest. The scale starts at the lowest value, not at zero, so a small change looks large: keep the figure next to it.
+
+## Accessibility
+
+- [1.1.1 Non-text Content](https://www.w3.org/TR/WCAG22/#non-text-content). Non-text content has a text alternative. The line is an image named by `label`.
+
+Sparkline has no keyboard interaction.
+
+## Content
+
+- **Label:** what, how long and where it is going: Income, six months, rising.
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Say the trend in the label.
+        <PracticeExample>
+          <span>Income, six months, rising</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Name the drawing.
+        <PracticeExample>
+          <span>Line chart</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Put it next to its figure.
+        <PracticeExample>
+          <Stat
+            value="$4.2M"
+            label="Income"
+            note={<Sparkline label="Rising" values={[2, 3, 4]} />}
+          />
+        </PracticeExample>
+      </td>
+      <td>
+        Leave it alone.
+        <PracticeExample>
+          <Sparkline label="Rising" values={[2, 3, 4]} />
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Show at least four values.
+        <PracticeExample>
+          <Sparkline label="Rising" values={[2, 3, 3, 4]} />
+        </PracticeExample>
+      </td>
+      <td>
+        Draw two values.
+        <PracticeExample>
+          <Sparkline label="Rising" values={[2, 4]} />
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Use one line.
+        <PracticeExample>
+          <Sparkline label="Rising" values={[2, 3, 3, 4]} />
+        </PracticeExample>
+      </td>
+      <td>
+        Stack several to compare.
+        <PracticeExample>
+          <>
+            <Sparkline label="Rising" values={[2, 3, 4]} />
+            <Sparkline label="Falling" tone={2} values={[4, 3, 2]} />
+          </>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>

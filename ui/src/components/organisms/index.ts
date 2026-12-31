@@ -59,8 +59,8 @@ export type {
 } from '@/components/organisms/social-sign-in/social-sign-in';
 export { PageHeader } from '@/components/organisms/page-header/page-header';
 export type { PageHeaderProps } from '@/components/organisms/page-header/page-header';
-export { StatGrid } from '@/components/organisms/stat-grid/stat-grid';
-export type { StatGridItem, StatGridProps } from '@/components/organisms/stat-grid/stat-grid';
+export { StatGrid } from '@/components/organisms/stat-grid';
+export type { StatGridItem, StatGridProps } from '@/components/organisms/stat-grid';
 export { FilterToolbar } from '@/components/organisms/filter-toolbar/filter-toolbar';
 export type { FilterToolbarProps } from '@/components/organisms/filter-toolbar/filter-toolbar';
 export { DataTable } from '@/components/organisms/data-table/data-table';
@@ -94,12 +94,8 @@ export type {
   StageBoardColumn,
   StageBoardProps,
 } from '@/components/organisms/stage-board/stage-board';
-export { Timeline } from '@/components/organisms/timeline/timeline';
-export type {
-  TimelineItem,
-  TimelineProps,
-  TimelineTone,
-} from '@/components/organisms/timeline/timeline';
+export { Timeline } from '@/components/organisms/timeline';
+export type { TimelineItem, TimelineProps, TimelineTone } from '@/components/organisms/timeline';
 export { Conversation } from '@/components/organisms/conversation/conversation';
 export type {
   ConversationMessage,
@@ -110,17 +106,17 @@ export type {
   NotificationItem,
   NotificationListProps,
 } from '@/components/organisms/notification-list/notification-list';
-export { LineChart } from '@/components/organisms/line-chart/line-chart';
-export type { LineChartProps } from '@/components/organisms/line-chart/line-chart';
+export { LineChart } from '@/components/organisms/line-chart';
+export type { LineChartProps } from '@/components/organisms/line-chart';
 export { BarChart } from '@/components/organisms/bar-chart/bar-chart';
 export type {
   BarChartOrientation,
   BarChartProps,
 } from '@/components/organisms/bar-chart/bar-chart';
-export { Sparkline } from '@/components/organisms/sparkline/sparkline';
-export type { SparklineProps } from '@/components/organisms/sparkline/sparkline';
-export { CohortGrid } from '@/components/organisms/cohort-grid/cohort-grid';
-export type { CohortGridProps, CohortRow } from '@/components/organisms/cohort-grid/cohort-grid';
+export { Sparkline } from '@/components/organisms/sparkline';
+export type { SparklineProps } from '@/components/organisms/sparkline';
+export { CohortGrid } from '@/components/organisms/cohort-grid';
+export type { CohortGridProps, CohortRow } from '@/components/organisms/cohort-grid';
 export type { ChartSeries, ChartTone } from '@/lib/chart';
 export { ArticleHeader } from '@/components/organisms/article-header/article-header';
 export type { ArticleHeaderProps } from '@/components/organisms/article-header/article-header';

@@ -1,25 +1,26 @@
-import { cn } from '@/lib/cn';
-import { HEIGHT } from '@/lib/chart';
+import type { ComponentProps } from 'react';
+import { HEIGHT, toneClasses } from '@/lib/chart';
 import type { ChartTone } from '@/lib/chart';
+import { cn } from '@/lib/cn';
 
-export interface SparklineProps {
-  values: readonly number[];
-  /** Accessible summary ("Revenue, last 6 months, rising"). */
+export interface SparklineProps extends Omit<ComponentProps<'svg'>, 'children' | 'values'> {
+  /** The trend in words, for screen readers ("Income, last 6 months, rising"). */
   label: string;
+  /** The colour of the line, one of the five of the charts. */
   tone?: ChartTone;
-  className?: string;
+  /** The values, oldest first. */
+  values: readonly number[];
 }
 
 /** A small trend line beside a figure. */
-export function Sparkline({ values, label, tone: slot = 1, className }: SparklineProps) {
+export function Sparkline({ className, label, tone = 1, values, ...props }: SparklineProps) {
   const low = Math.min(...values);
-  const top = Math.max(...values);
-  const range = top === low ? 1 : top - low;
+  const range = Math.max(...values) - low || 1;
   const points = values
-    .map(
-      (value, i) =>
-        `${values.length === 1 ? 50 : (i / (values.length - 1)) * 100},${HEIGHT - ((value - low) / range) * HEIGHT}`,
-    )
+    .map((value, i) => {
+      const left = values.length === 1 ? 50 : (i / (values.length - 1)) * 100;
+      return `${left},${HEIGHT - ((value - low) / range) * HEIGHT}`;
+    })
     .join(' ');
   return (
     <svg
@@ -27,9 +28,18 @@ export function Sparkline({ values, label, tone: slot = 1, className }: Sparklin
       aria-label={label}
       viewBox={`0 0 100 ${HEIGHT}`}
       preserveAspectRatio="none"
-      className={cn('w-sparkline', `w-chart--tone-${slot}`, className)}
+      className={cn(
+        'inline-block h-(--w-size-sparkline-height) w-(--w-size-sparkline-width) shrink-0 overflow-visible align-middle',
+        toneClasses[tone],
+        className,
+      )}
+      {...props}
     >
-      <polyline className="w-chart__line" points={points} vectorEffect="non-scaling-stroke" />
+      <polyline
+        className="fill-none stroke-current stroke-2 [stroke-linecap:round] [stroke-linejoin:round]"
+        points={points}
+        vectorEffect="non-scaling-stroke"
+      />
     </svg>
   );
 }

@@ -1,32 +1,33 @@
+import type { ComponentProps } from 'react';
 import { Card } from '@/components/molecules/card/card';
 import { Stat, type StatProps } from '@/components/molecules/stat/stat';
 import { cn } from '@/lib/cn';
 
 export interface StatGridItem extends StatProps {
-  /** Stable key; defaults to the position. */
+  /** A stable key; its position by default. */
   id?: string;
 }
 
-export interface StatGridProps {
+export interface StatGridProps extends Omit<ComponentProps<'div'>, 'children'> {
+  /** Puts each figure in a card; turn it off inside a header or another card. */
+  framed?: boolean;
   /** The figures, in the order shown. */
   items: readonly StatGridItem[];
-  /** Puts each figure in a bordered card (dashboards); off for figures inside a header. */
-  framed?: boolean;
   /** Names the group for screen readers ("This month"). */
   label?: string;
-  className?: string;
 }
 
-/**
- * Figures in equal columns that wrap: one on phones, two from the small breakpoint and up to
- * four on wide screens, so a dashboard shows any number of KPIs without its own grid.
- */
-export function StatGrid({ items, framed = true, label, className }: StatGridProps) {
+/** Figures in equal columns, as many as fit with 12 rem each, so any number of KPIs fills the row. */
+export function StatGrid({ className, framed = true, items, label, ...props }: StatGridProps) {
   return (
     <div
-      className={cn('w-stat-grid', framed && 'w-stat-grid--framed', className)}
       role={label ? 'group' : undefined}
       aria-label={label}
+      className={cn(
+        'grid w-full grid-cols-[repeat(auto-fit,minmax(min(100%,12rem),1fr))] gap-(--w-gap-lg)',
+        className,
+      )}
+      {...props}
     >
       {items.map(({ id, ...stat }, index) =>
         framed ? (

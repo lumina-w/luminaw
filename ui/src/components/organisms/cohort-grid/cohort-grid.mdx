@@ -1,0 +1,323 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { CohortGrid } from '@/components/organisms/cohort-grid';
+import * as CohortGridStories from './cohort-grid.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
+import {
+  ComponentTokens,
+  DesktopPreview,
+  PracticeExample,
+  PropsTable,
+  ThemePreview,
+} from '@/foundations/blocks';
+
+<Meta of={CohortGridStories} />
+
+# CohortGrid
+
+## Overview
+
+**Status:** `beta`
+
+A cohort grid shows how many of the accounts that arrived together are still there, period by period. The more remain, the stronger the tint of the cell. Its title is [Text](?path=/docs/atoms-text--docs).
+
+## When to use
+
+- **Retention:** how many accounts of each month are still active.
+- **One value over time:** Use [LineChart](?path=/docs/organisms-linechart--docs) instead.
+- **Rows of records:** Use [DataTable](?path=/docs/organisms-datatable--docs) instead.
+
+## Anatomy
+
+1. **Title:** what is measured.
+2. **Header:** the periods since each cohort arrived.
+3. **Cohort:** the group, such as its month.
+4. **Size (optional):** how many were in it at the start.
+5. **Cell:** the share that remains, tinted by its value; empty when the period has not happened.
+
+<ThemePreview of={CohortGridStories.Playground} layout="light" />
+
+## Variants
+
+### Shares only
+
+The cohorts and their shares.
+
+**When to use:** the cohorts are of a similar size.
+
+**When not to use:** a cohort is so small that its share says little; show the size.
+
+<ThemePreview of={CohortGridStories.Playground} layout="rows" />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Cell', token: '--w-color-chart-1', value: 'up to 50%' },
+    { part: 'Cell, base', token: '--w-color-bg-surface' },
+  ]}
+/>
+
+### With sizes
+
+`sizeLabel` adds a column with the `size` of each cohort.
+
+**When to use:** the sizes differ.
+
+**When not to use:** the sizes are private.
+
+<ThemePreview of={CohortGridStories.WithSize} layout="rows" />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Header', token: '--w-color-text-secondary', utility: 'text-fg-muted' }]}
+/>
+
+### Other format
+
+`formatValue` writes each share.
+
+**When to use:** a report that needs decimals.
+
+**When not to use:** a whole percentage is enough, as it almost always is.
+
+<ThemePreview of={CohortGridStories.Decimals} layout="rows" />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Figure', token: '--w-color-text-primary', utility: 'text-fg' }]}
+/>
+
+## Sizes
+
+### Default
+
+One size: the columns share the width.
+
+**When to use:** always.
+
+**When not to use:** more than twelve periods; group them.
+
+<ThemePreview of={CohortGridStories.Playground} layout="rows" />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Cell padding', token: '--w-inset-xs' },
+    { part: 'Gap', token: '--w-gap-4xs' },
+  ]}
+/>
+
+## States
+
+The cells are static. The grid takes focus so that the arrow keys can scroll it.
+
+### Default
+
+At rest.
+
+**When to use:** always.
+
+**When not to use:** there are no cohorts; show an EmptyState.
+
+<ThemePreview of={CohortGridStories.Playground} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Corner', token: '--w-radius-mark' }]} />
+
+### Focus
+
+The outline goes around the whole grid.
+
+**When to use:** it has the keyboard focus.
+
+**When not to use:** the pointer is on it; nothing changes.
+
+<ThemePreview of={CohortGridStories.Focus} layout="rows" />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Outline', token: '--w-focus-ring-width' },
+    { part: 'Outline colour', token: '--w-color-focus-ring', utility: 'outline-focus' },
+  ]}
+/>
+
+## Responsive
+
+The columns share the width and never wrap; when they do not fit, the grid scrolls inside its own box.
+
+### Phone
+
+It scrolls sideways, with the page still.
+
+**Applies:** container below 768 px.
+
+**Behaviour:** `scroll`.
+
+<ThemePreview of={CohortGridStories.WithSize} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Width at phone', value: 'container' }]} />
+
+### Tablet
+
+Every column fits up to about eight periods.
+
+**Applies:** container from 768 to 1023 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={CohortGridStories.WithSize} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Width at tablet', value: 'container' }]} />
+
+### Desktop
+
+The columns get wider.
+
+**Applies:** container from 1024 px.
+
+**Behaviour:** `fluid`.
+
+<DesktopPreview of={CohortGridStories.Desktop} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Width at desktop', value: 'container' }]} />
+
+## Shared tokens
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Title', component: 'Atoms/Text', value: 'heading-xs' },
+    { part: 'Text size', token: '--w-font-body-sm-size', utility: 'text-body-sm' },
+  ]}
+/>
+
+## Props
+
+<PropsTable of={CohortGridStories} />
+
+Each row gives one value per period, in the same order; `null` leaves the cell empty. Values outside 0 and 1 keep their text and take the nearest tint.
+
+## Accessibility
+
+- [1.3.1 Info and Relationships](https://www.w3.org/TR/WCAG22/#info-and-relationships). Structure shown visually is also in the markup. It is a table with a title, a header for each period and one for each cohort.
+- [1.4.1 Use of Color](https://www.w3.org/TR/WCAG22/#use-of-color). Colour is never the only way to say something. Every tinted cell also has its figure.
+- [2.1.1 Keyboard](https://www.w3.org/TR/WCAG22/#keyboard). Every function works from a keyboard. The grid takes focus, so the arrow keys scroll it.
+
+<table>
+  <thead>
+    <tr>
+      <th>Key</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <kbd>Tab</kbd>
+      </td>
+      <td>Moves the focus to the grid.</td>
+    </tr>
+    <tr>
+      <td>
+        <kbd>Arrow keys</kbd>
+      </td>
+      <td>Scroll the grid when it is wider than its box.</td>
+    </tr>
+  </tbody>
+</table>
+
+## Content
+
+- **Title:** what remains: Retention by cohort.
+- **Periods:** short and counted from zero: Month 0, Month 1.
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Start at the first period.
+        <PracticeExample>
+          <CohortGrid
+            className="w-full"
+            label="Retention"
+            cohortLabel="Cohort"
+            periods={['M0', 'M1']}
+            rows={[{ label: 'Sep', values: [1, 0.8] }]}
+          />
+        </PracticeExample>
+      </td>
+      <td>
+        Leave out the start.
+        <PracticeExample>
+          <CohortGrid
+            className="w-full"
+            label="Retention"
+            cohortLabel="Cohort"
+            periods={['M1', 'M2']}
+            rows={[{ label: 'Sep', values: [0.8, 0.7] }]}
+          />
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Leave the future empty.
+        <PracticeExample>
+          <CohortGrid
+            className="w-full"
+            label="Retention"
+            cohortLabel="Cohort"
+            periods={['M0', 'M1']}
+            rows={[{ label: 'Nov', values: [1, null] }]}
+          />
+        </PracticeExample>
+      </td>
+      <td>
+        Write zero for the future.
+        <PracticeExample>
+          <CohortGrid
+            className="w-full"
+            label="Retention"
+            cohortLabel="Cohort"
+            periods={['M0', 'M1']}
+            rows={[{ label: 'Nov', values: [1, 0] }]}
+          />
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Round the shares.
+        <PracticeExample>
+          <span>83%</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Write decimals nobody uses.
+        <PracticeExample>
+          <span>83.333%</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Order cohorts by date.
+        <PracticeExample>
+          <span>Sep, Oct, Nov</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Order them by result.
+        <PracticeExample>
+          <span>Nov, Sep, Oct</span>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>
