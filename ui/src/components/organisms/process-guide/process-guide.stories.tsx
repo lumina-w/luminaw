@@ -1,61 +1,110 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
+import { Button } from '@/components/atoms/button';
 import { Text } from '@/components/atoms/text';
-import { Modes } from '@/components/story-kit';
-import {
-  ProcessGuide,
-  type ProcessGuideStep,
-} from '@/components/organisms/process-guide/process-guide';
+import { ProcessGuide, type ProcessGuideProps } from '@/components/organisms/process-guide';
 
-const meta = {
-  title: 'Organisms/ProcessGuide',
-  tags: ['experimental'],
-  component: ProcessGuide,
-} satisfies Meta<typeof ProcessGuide>;
-export default meta;
-type Story = StoryObj;
-
-function GuideDemo() {
-  const [steps, setSteps] = useState<ProcessGuideStep[]>([
-    {
-      id: '1',
-      name: 'Enviar la propuesta',
-      title: 'Enviar la propuesta',
-      done: true,
-      meta: 'Comercial',
-    },
-    {
-      id: '2',
-      name: 'Firmar el contrato',
-      title: 'Firmar el contrato',
-      meta: '1 día',
-      content: <Text>Usa la plantilla de contrato y envíala por correo.</Text>,
-    },
-    {
-      id: '3',
-      name: 'Crear el proyecto',
-      title: 'Crear el proyecto',
-      content: <Text>Abre el proyecto en el OS con su backlog inicial.</Text>,
-    },
-  ]);
+/** Keeps the steps of the example, as the product would. */
+function Example({ steps: initial, onToggle, onStatusChange, ...props }: ProcessGuideProps) {
+  const [steps, setSteps] = useState(initial);
+  const change = (id: string, next: object) =>
+    setSteps((list) => list.map((step) => (step.id === id ? { ...step, ...next } : step)));
   return (
     <ProcessGuide
-      title="Incorporar un cliente"
-      description="Desde la propuesta aceptada hasta el primer sprint."
+      {...props}
       steps={steps}
-      progressLabel={(done, total) => `${done} de ${total} hechos`}
-      onToggle={(id, done) =>
-        setSteps((list) => list.map((step) => (step.id === id ? { ...step, done } : step)))
-      }
+      onToggle={onToggle && ((id, done) => change(id, { done }))}
+      onStatusChange={onStatusChange && ((id, status) => change(id, { status }))}
     />
   );
 }
 
-/** A process as a checklist with instructions per step and the progress on top. */
-export const Default: Story = {
-  render: () => (
-    <Modes stacked>
-      <GuideDemo />
-    </Modes>
+// Only Docs and Playground are listed; the other stories are tested and shown by the Docs page.
+const meta = {
+  title: 'Organisms/ProcessGuide',
+  component: ProcessGuide,
+  tags: ['beta'],
+  args: {
+    title: 'Onboard a client',
+    description: 'From the accepted proposal to the first sprint.',
+    progressLabel: (done, total) => `${done} of ${total} done`,
+    onToggle: () => {},
+    steps: [
+      { id: '1', name: 'Send the proposal', title: 'Send the proposal', done: true, meta: 'Sales' },
+      {
+        id: '2',
+        name: 'Sign the contract',
+        title: 'Sign the contract',
+        meta: '1 day',
+        content: <Text>Use the contract template and send it by email.</Text>,
+      },
+      { id: '3', name: 'Create the project', title: 'Create the project' },
+    ],
+  },
+  render: (args) => (
+    <div className="w-full max-w-3xl">
+      <Example {...args} />
+    </div>
+  ),
+} satisfies Meta<typeof ProcessGuide>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Playground: Story = {};
+
+const course = {
+  title: 'Module 1: the offer',
+  description: 'What the machine sells and to whom.',
+  onToggle: undefined,
+  onStatusChange: () => {},
+  statusLabels: {
+    pending: 'Pending',
+    in_progress: 'In progress',
+    done: 'Done',
+    skipped: 'Skipped',
+  },
+  steps: [
+    {
+      id: '1',
+      name: 'Choose the niche',
+      title: 'Choose the niche',
+      status: 'done',
+      meta: '12 Dec',
+      link: { href: '#niche', label: 'Niche research' },
+    },
+    {
+      id: '2',
+      name: 'Write the promise',
+      title: 'Write the promise',
+      status: 'in_progress',
+      content: <Text>One sentence: who it is for, what changes and in how long.</Text>,
+      actions: (
+        <Button size="sm" variant="ghost">
+          Add link
+        </Button>
+      ),
+    },
+    { id: '3', name: 'Set the price', title: 'Set the price', status: 'pending' },
+    { id: '4', name: 'Record a teaser', title: 'Record a teaser', status: 'skipped' },
+  ],
+} satisfies Partial<ProcessGuideProps>;
+
+export const Statuses: Story = { tags: ['!dev'], args: course };
+export const StatusesReadOnly: Story = {
+  tags: ['!dev'],
+  args: { ...course, onStatusChange: undefined },
+};
+export const ReadOnly: Story = {
+  tags: ['!dev'],
+  args: { onToggle: undefined, readOnlyReason: 'Only the owner marks the steps' },
+};
+export const Phone: Story = {
+  tags: ['!dev'],
+  args: course,
+  render: (args) => (
+    <div className="w-72">
+      <Example {...args} />
+    </div>
   ),
 };
