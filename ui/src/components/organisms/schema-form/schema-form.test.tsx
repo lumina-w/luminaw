@@ -132,7 +132,7 @@ describe('SchemaForm', () => {
     const ref = createRef<HTMLFormElement>();
     render(<SchemaForm {...props} className="mt-2" data-testid="form" ref={ref} />);
     expect(screen.getByTestId('form')).toBe(ref.current);
-    expect(ref.current).toHaveClass('w-schema-form', 'mt-2');
+    expect(ref.current).toHaveClass('mt-2');
     expect(renderToStaticMarkup(<SchemaForm {...props} />)).toContain('role="radiogroup"');
   });
 });

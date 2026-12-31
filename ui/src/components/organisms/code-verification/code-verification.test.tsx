@@ -65,7 +65,7 @@ describe('CodeVerification', () => {
     const ref = createRef<HTMLFormElement>();
     render(<CodeVerification {...props} className="mt-2" data-testid="code" ref={ref} />);
     expect(screen.getByTestId('code')).toBe(ref.current);
-    expect(ref.current).toHaveClass('w-auth-form', 'mt-2');
+    expect(ref.current).toHaveClass('flex', 'mt-2');
     expect(renderToStaticMarkup(<CodeVerification {...props} />)).toContain('one-time-code');
   });
 });

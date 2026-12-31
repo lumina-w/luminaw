@@ -1,6 +1,6 @@
 import { cn } from '@/lib/cn';
-import { tone, bounds, ChartFrame, HEIGHT, y, Grid } from '@/lib/chart';
-import type { ChartBaseProps, ChartRootProps } from '@/lib/chart';
+import { tone, toneClasses, bounds, ChartFrame, HEIGHT, y, Grid } from '@/lib/chart';
+import type { ChartBaseProps, ChartRootProps, ChartTone } from '@/lib/chart';
 
 export type BarChartOrientation = 'vertical' | 'horizontal';
 
@@ -50,7 +50,11 @@ export function BarChart({
   const width = stacked ? inner : inner / Math.max(series.length, 1);
   return (
     <ChartFrame {...frame}>
-      <svg viewBox={`0 0 100 ${HEIGHT}`} preserveAspectRatio="none" className="w-chart__svg">
+      <svg
+        viewBox={`0 0 100 ${HEIGHT}`}
+        preserveAspectRatio="none"
+        className="block size-full overflow-visible"
+      >
         <Grid min={min} max={max} />
         {categories.map((category, i) => {
           let base = 0;
@@ -67,7 +71,7 @@ export function BarChart({
                 return (
                   <rect
                     key={s.id}
-                    className={cn('w-chart__bar', `w-chart--tone-${tone(s, index)}`)}
+                    className={cn('fill-current', toneClasses[tone(s, index)])}
                     x={left}
                     y={top}
                     width={width}
@@ -90,7 +94,11 @@ const thickness = {
 };
 
 /** One bar, or one stack of segments, and its value. */
-type Bar = { id: string; value: number; segments: { id: string; value: number; tone: number }[] };
+type Bar = {
+  id: string;
+  value: number;
+  segments: { id: string; value: number; tone: ChartTone }[];
+};
 
 /** Drawn in HTML, not SVG, so the names wrap and the values keep their size at any width. */
 function HorizontalBars({
@@ -146,7 +154,7 @@ function HorizontalBars({
                         key={segment.id}
                         className={cn(
                           'absolute inset-y-0 bg-current forced-colors:bg-[Highlight]',
-                          `w-chart--tone-${segment.tone}`,
+                          toneClasses[segment.tone],
                         )}
                         data-bar=""
                         style={{

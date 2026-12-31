@@ -41,7 +41,7 @@ describe('Stat', () => {
     const ref = createRef<HTMLDivElement>();
     render(<Stat className="mt-2" data-testid="stat" label="A" ref={ref} value="1" />);
     expect(screen.getByTestId('stat')).toBe(ref.current);
-    expect(ref.current).toHaveClass('w-stat', 'mt-2');
-    expect(renderToStaticMarkup(<Stat label="A" size="lg" value="1" />)).toContain('w-stat--lg');
+    expect(ref.current).toHaveClass('grid', 'mt-2');
+    expect(renderToStaticMarkup(<Stat label="A" size="lg" value="1" />)).toContain('stat-lg');
   });
 });

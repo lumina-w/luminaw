@@ -82,7 +82,7 @@ describe('BarChart', () => {
     const ref = createRef<HTMLElement>();
     render(<BarChart {...props} className="mt-2" data-testid="chart" ref={ref} />);
     expect(screen.getByTestId('chart')).toBe(ref.current);
-    expect(ref.current).toHaveClass('w-chart', 'mt-2');
+    expect(ref.current).toHaveClass('grid', 'mt-2');
     expect(renderToStaticMarkup(<BarChart {...props} orientation="horizontal" />)).toContain(
       '<figure',
     );

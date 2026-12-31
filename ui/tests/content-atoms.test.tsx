@@ -99,7 +99,7 @@ describe('Stat', () => {
         <Stat label="Plain" value="1" />
       </>,
     );
-    const trends = container.querySelectorAll('.w-stat__trend');
+    const trends = container.querySelectorAll('.inline-flex');
     expect(trends[0]).toHaveClass('w-tone--success');
     expect(trends[1]).toHaveClass('w-tone--success');
     expect(trends[2]).toHaveClass('w-tone--danger');

@@ -61,7 +61,7 @@ describe('Sidebar', () => {
     const ref = createRef<HTMLElement>();
     render(<Sidebar {...props} className="mt-2" data-testid="sidebar" ref={ref} />);
     expect(screen.getByTestId('sidebar')).toBe(ref.current);
-    expect(ref.current).toHaveClass('w-sidebar', 'mt-2');
+    expect(ref.current).toHaveClass('w-64', 'mt-2');
     expect(renderToStaticMarkup(<Sidebar {...props} />)).toContain('text-danger');
   });
 });

@@ -32,7 +32,6 @@ export interface StatProps extends Omit<HTMLAttributes<HTMLDivElement>, 'childre
   tone?: StatTone;
   /** Extra classes for layout, such as a width; never a colour or a size. */
   className?: string;
-  /** The root element. */
   /** The root `div`. */
   ref?: Ref<HTMLDivElement>;
 }
@@ -50,12 +49,12 @@ export function Stat({
 }: StatProps) {
   const positive = trend ? (trend.positive ?? trend.direction === 'up') : false;
   return (
-    <div {...props} className={cn('w-stat', `w-stat--${size}`, className)}>
+    <div {...props} className={cn('grid content-start gap-(--w-gap-xs)', className)}>
       <Text
         asChild
         variant={`stat-${size}`}
         tone={tone ?? (trend ? (positive ? 'success' : 'danger') : 'accent')}
-        className="w-stat__value"
+        className="tabular-nums"
       >
         <span>{value}</span>
       </Text>
@@ -67,7 +66,7 @@ export function Stat({
           asChild
           variant="meta"
           tone={positive ? 'success' : 'danger'}
-          className="w-stat__trend"
+          className="inline-flex items-center gap-(--w-gap-3xs) leading-(--w-font-meta-line-height)"
         >
           <span>
             <Icon name={trend.direction === 'up' ? 'arrow-up' : 'arrow-down'} size="sm" />

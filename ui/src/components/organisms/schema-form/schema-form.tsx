@@ -263,54 +263,61 @@ export function SchemaForm({
       pendingLabel={pendingLabel}
       cancel={cancel}
       onSubmit={submit}
-      className={cn('w-schema-form', `w-schema-form--${columns}`, className)}
+      className={className}
     >
-      {fields.map((field) => {
-        const wide = cn(field.wide && 'w-schema-form__wide');
-        if (field.kind === 'checkbox') {
+      <div
+        className={cn(
+          'grid grid-cols-[minmax(0,1fr)] gap-(--w-gap-md)',
+          columns === 2 && 'sm:grid-cols-2',
+        )}
+      >
+        {fields.map((field) => {
+          const wide = cn(field.wide && 'sm:col-span-full');
+          if (field.kind === 'checkbox') {
+            return (
+              <div key={field.name} className={cn('grid gap-(--w-gap-xs)', wide)}>
+                <Checkbox
+                  name={field.name}
+                  checked={values[field.name] === true}
+                  required={field.required}
+                  invalid={errors[field.name] ? true : undefined}
+                  onChange={(event) => set(field.name, event.target.checked)}
+                >
+                  {field.text}
+                </Checkbox>
+              </div>
+            );
+          }
+          if (field.kind === 'radio') {
+            return (
+              <RadioGroup
+                key={field.name}
+                className={wide || undefined}
+                error={errors[field.name]}
+                field={field}
+                onValueChange={(next) => set(field.name, next)}
+                optionalText={optionalText}
+                value={values[field.name]}
+              />
+            );
+          }
+          const render = control(field)!;
           return (
-            <div key={field.name} className={cn('w-field', wide)}>
-              <Checkbox
-                name={field.name}
-                checked={values[field.name] === true}
-                required={field.required}
-                invalid={errors[field.name] ? true : undefined}
-                onChange={(event) => set(field.name, event.target.checked)}
-              >
-                {field.text}
-              </Checkbox>
-            </div>
-          );
-        }
-        if (field.kind === 'radio') {
-          return (
-            <RadioGroup
+            <Field
               key={field.name}
-              className={wide || undefined}
+              label={field.label}
+              helper={field.helper}
               error={errors[field.name]}
-              field={field}
-              onValueChange={(next) => set(field.name, next)}
-              optionalText={optionalText}
-              value={values[field.name]}
-            />
+              required={field.required}
+              placeholder={field.placeholder}
+              optionalText={field.required ? undefined : optionalText}
+              className={wide || undefined}
+            >
+              {render}
+            </Field>
           );
-        }
-        const render = control(field)!;
-        return (
-          <Field
-            key={field.name}
-            label={field.label}
-            helper={field.helper}
-            error={errors[field.name]}
-            required={field.required}
-            placeholder={field.placeholder}
-            optionalText={field.required ? undefined : optionalText}
-            className={wide || undefined}
-          >
-            {render}
-          </Field>
-        );
-      })}
+        })}
+      </div>
     </Form>
   );
 }
@@ -341,7 +348,7 @@ function RadioGroup({
       aria-invalid={error ? true : undefined}
       aria-labelledby={`${id}-label`}
       aria-required={field.required || undefined}
-      className={cn('w-field', className)}
+      className={cn('grid gap-(--w-gap-xs)', className)}
       role="radiogroup"
     >
       <Label

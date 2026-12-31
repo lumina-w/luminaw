@@ -123,7 +123,7 @@ describe('ProcessGuide', () => {
     const ref = createRef<HTMLElement>();
     render(<ProcessGuide {...props} className="mt-2" data-testid="guide" ref={ref} steps={[]} />);
     expect(screen.getByTestId('guide')).toBe(ref.current);
-    expect(ref.current).toHaveClass('w-process-guide', 'mt-2');
+    expect(ref.current).toHaveClass('@container', 'mt-2');
     expect(renderToStaticMarkup(<ProcessGuide {...props} statusLabels={statusLabels} />)).toContain(
       'data-status="skipped"',
     );

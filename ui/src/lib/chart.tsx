@@ -38,6 +38,21 @@ export type ChartRootProps = Omit<HTMLAttributes<HTMLElement>, 'children'> & {
   ref?: Ref<HTMLElement>;
 };
 
+/** The colour of a series, for its marks and its swatch in the legend. */
+export const toneClasses: Record<ChartTone, string> = {
+  1: 'text-(--w-color-chart-1)',
+  2: 'text-(--w-color-chart-2)',
+  3: 'text-(--w-color-chart-3)',
+  4: 'text-(--w-color-chart-4)',
+  5: 'text-(--w-color-chart-5)',
+};
+
+const plotClasses = {
+  sm: 'h-(--w-size-chart-plot)',
+  md: 'h-[calc(var(--w-size-chart-plot)*1.5)]',
+  lg: 'h-[calc(var(--w-size-chart-plot)*2)]',
+};
+
 export const tone = (series: ChartSeries, index: number): ChartTone =>
   series.tone ?? (((index % 5) + 1) as ChartTone);
 
@@ -77,8 +92,8 @@ export function ChartFrame({
 }) {
   const ticks = [max, (max + min) / 2, min];
   return (
-    <figure {...rootProps} className={cn('w-chart', `w-chart--${size}`, className)}>
-      <figcaption className="w-chart__caption">
+    <figure {...rootProps} className={cn('m-0 grid min-w-0 gap-(--w-gap-md)', className)}>
+      <figcaption className="grid gap-(--w-gap-3xs)">
         <Text asChild variant="heading-xs">
           <span>{label}</span>
         </Text>
@@ -89,29 +104,42 @@ export function ChartFrame({
         )}
       </figcaption>
       {series.length > 1 && (
-        <ul className="w-chart__legend" aria-hidden="true">
+        <ul
+          className="m-0 flex list-none flex-wrap gap-x-(--w-gap-lg) gap-y-(--w-gap-xs) p-0 text-caption text-fg-muted"
+          aria-hidden="true"
+        >
           {series.map((s, index) => (
-            <li key={s.id} className="w-chart__legend-item">
-              <span className={cn('w-chart__swatch', `w-chart--tone-${tone(s, index)}`)} />
+            <li key={s.id} className="inline-flex items-center gap-(--w-gap-2xs)">
+              <span
+                className={cn(
+                  'size-(--w-size-chart-swatch) rounded-(--w-radius-mark) bg-current',
+                  toneClasses[tone(s, index)],
+                )}
+              />
               {s.label}
             </li>
           ))}
         </ul>
       )}
       {body ?? (
-        <div className="w-chart__body" aria-hidden="true">
-          <div className="w-chart__ticks">
+        <div
+          className="grid grid-cols-[auto_minmax(0,1fr)] grid-rows-[auto_auto] gap-x-(--w-gap-xs) gap-y-(--w-gap-3xs)"
+          aria-hidden="true"
+        >
+          <div className="flex flex-col justify-between text-end text-caption text-fg-muted tabular-nums">
             {ticks.map((tick, index) => (
               <span key={index}>{formatValue(tick)}</span>
             ))}
           </div>
-          <div className="w-chart__plot">{children}</div>
+          <div className={plotClasses[size]}>{children}</div>
           <div
-            className="w-chart__categories"
+            className="col-start-2 grid text-center text-caption text-fg-muted"
             style={{ gridTemplateColumns: `repeat(${categories.length}, minmax(0, 1fr))` }}
           >
             {categories.map((category) => (
-              <span key={category}>{category}</span>
+              <span key={category} className="truncate">
+                {category}
+              </span>
             ))}
           </div>
         </div>
@@ -154,7 +182,7 @@ export const y = (value: number, min: number, max: number) =>
 
 export function Grid({ min, max }: { min: number; max: number }) {
   return (
-    <g className="w-chart__grid">
+    <g className="stroke-border stroke-1">
       {[0, 0.5, 1].map((step) => (
         <line
           key={step}
@@ -167,7 +195,8 @@ export function Grid({ min, max }: { min: number; max: number }) {
       ))}
       {min < 0 && (
         <line
-          className="w-chart__zero"
+          className="stroke-border-strong"
+          data-zero=""
           x1={0}
           x2={100}
           y1={y(0, min, max)}

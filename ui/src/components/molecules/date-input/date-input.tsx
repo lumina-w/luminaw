@@ -11,6 +11,7 @@ import {
   type Ref,
 } from 'react';
 import { cn } from '@/lib/cn';
+import { fieldClasses } from '@/lib/control-classes';
 import { mergeRefs } from '@/lib/merge-refs';
 import type { DisabledState } from '@/lib/disabled';
 import { Icon } from '@/components/atoms/icon/icon';
@@ -260,7 +261,10 @@ export function DateInput({
     <DisabledReason block persistent id={hint.hint} reason={disabledReason}>
       <div
         {...(time ? undefined : props)}
-        className={cn('w-date-input', time ? 'min-w-0 flex-1 basis-48' : className)}
+        className={cn(
+          'relative w-full max-w-full min-w-(--w-size-input-min-width)',
+          time ? 'min-w-0 flex-1 basis-48' : className,
+        )}
         // eslint-disable-next-line react-hooks/refs -- the callback only sets the refs on commit
         ref={time ? root : mergeRefs(root, ref)}
       >
@@ -270,7 +274,12 @@ export function DateInput({
           aria-haspopup="dialog"
           aria-invalid={invalid || undefined}
           aria-required={required || undefined}
-          className={cn('w-date-input__button', !selected && 'w-date-input__button--placeholder')}
+          className={cn(
+            fieldClasses,
+            'flex cursor-pointer items-center gap-(--w-gap-xs) px-(--w-inset-field) text-left whitespace-nowrap focus:border-link disabled:cursor-not-allowed disabled:opacity-(--w-opacity-disabled) aria-expanded:border-link',
+            invalid && !open && 'border-danger focus:border-danger',
+            !selected && 'text-fg-muted',
+          )}
           disabled={disabled}
           id={controlId}
           onClick={() => (open ? setOpen(false) : openCalendar())}
@@ -290,33 +299,33 @@ export function DateInput({
           aria-labelledby={ariaLabelledBy}
           aria-describedby={hint.describedBy}
         >
-          <span className="w-date-input__value">
+          <span className="flex-1 truncate">
             {selected ? formats.value.format(utc(selected)) : placeholder}
           </span>
-          <Icon
-            className="w-date-input__icon"
-            name="calendar-blank"
-            size="sm"
-            label={labels.open}
-          />
+          <Icon className="text-action" name="calendar-blank" size="sm" label={labels.open} />
         </button>
         <div
           aria-labelledby={titleId}
           aria-modal="false"
-          // Out of the layout while closed, so the calendar never makes the page scroll sideways.
-          className="w-date-input__panel not-data-open:hidden starting:opacity-0"
+          // Out of the layout once closed, so the calendar never makes the page scroll sideways; the
+          // discrete transition keeps it there while it fades.
+          className="absolute top-full left-0 z-(--w-z-index-overlay) mt-(--w-gap-2xs) box-border w-max max-w-[calc(100vw-2rem)] rounded-control border border-border-strong bg-surface p-(--w-inset-md) font-body text-body-md text-fg shadow-overlay transition-[opacity,translate,display] transition-discrete duration-(--w-duration-base) ease-enter not-data-open:hidden not-data-open:-translate-y-(--w-offset-2xs) not-data-open:opacity-0 not-data-open:ease-exit max-sm:right-0 max-sm:w-auto max-sm:max-w-none starting:data-open:-translate-y-(--w-offset-2xs) starting:data-open:opacity-0"
           data-open={open || undefined}
           id={panelId}
           role="dialog"
         >
-          <div className="w-date-input__header">
+          <div className="mb-(--w-gap-xs) flex items-center justify-between gap-(--w-gap-xs)">
             <IconButton
               icon="caret-left"
               aria-label={labels.previousMonth}
               variant="secondary"
               onClick={() => setFocus(shiftMonth(focus, -1))}
             />
-            <span aria-live="polite" className="w-date-input__title" id={titleId}>
+            <span
+              aria-live="polite"
+              className="font-(weight:--w-weight-emphasis) capitalize"
+              id={titleId}
+            >
               {formats.month.format(utc(first))}
             </span>
             <IconButton
@@ -326,11 +335,20 @@ export function DateInput({
               onClick={() => setFocus(shiftMonth(focus, 1))}
             />
           </div>
-          <table aria-labelledby={titleId} className="w-date-input__grid" ref={grid}>
+          <table
+            aria-labelledby={titleId}
+            className="border-collapse max-sm:w-full max-sm:table-fixed"
+            ref={grid}
+          >
             <thead>
               <tr>
                 {weeks[0]!.map((day) => (
-                  <th abbr={formats.weekdayLong.format(utc(day))} key={toIso(day)} scope="col">
+                  <th
+                    abbr={formats.weekdayLong.format(utc(day))}
+                    className="p-(--w-inset-3xs) text-caption-sm font-(weight:--w-weight-emphasis) text-fg-muted capitalize max-sm:px-0"
+                    key={toIso(day)}
+                    scope="col"
+                  >
                     {formats.weekday.format(utc(day))}
                   </th>
                 ))}
@@ -345,15 +363,22 @@ export function DateInput({
                     const isSelected = selected !== null && iso === toIso(selected);
                     const unavailable = outside(day);
                     return (
-                      <td key={iso}>
+                      <td className="p-(--w-inset-4xs) text-center max-sm:px-0" key={iso}>
                         <button
                           aria-current={iso === todayIso ? 'date' : undefined}
                           aria-disabled={unavailable || undefined}
                           aria-label={formats.full.format(utc(day))}
                           aria-pressed={isSelected}
                           className={cn(
-                            'w-date-input__day',
-                            day.month !== focus.month && 'w-date-input__day--other',
+                            'inline-grid size-(--w-size-form-target) place-items-center rounded-control border border-transparent p-0 font-body text-body-md transition-[background-color,color] duration-(--w-duration-fast) ease-standard aria-[current=date]:border-action max-sm:aspect-square max-sm:h-auto max-sm:w-full max-sm:max-w-(--w-size-form-target)',
+                            isSelected
+                              ? 'bg-action font-(weight:--w-weight-selected) text-on-action forced-colors:bg-[Highlight] forced-colors:text-[HighlightText] forced-colors:forced-color-adjust-none'
+                              : 'bg-transparent hover:bg-subtle data-focus:bg-subtle',
+                            !isSelected && !unavailable && 'hover:text-link data-focus:text-link',
+                            !isSelected && day.month !== focus.month && 'text-fg-muted',
+                            unavailable
+                              ? 'cursor-not-allowed text-fg-muted opacity-(--w-opacity-disabled)'
+                              : 'cursor-pointer',
                           )}
                           data-focus={isFocus || undefined}
                           onClick={() => choose(day)}

@@ -82,6 +82,8 @@ const marks = {
 const statusOf = (step: ProcessGuideStep): ProcessGuideStatus =>
   step.status ?? (step.done === true ? 'done' : 'pending');
 
+const titleClasses = 'font-display text-heading-sm tracking-normal';
+
 /** A process as a checklist of steps, each with its instructions and the progress on top. */
 export function ProcessGuide({
   title,
@@ -105,8 +107,8 @@ export function ProcessGuide({
   };
 
   return (
-    <section {...props} className={cn('w-process-guide @container', className)}>
-      <header className="w-process-guide__header">
+    <section {...props} className={cn('@container grid min-w-0 gap-(--w-gap-xl)', className)}>
+      <header className="grid gap-(--w-gap-md) *:m-0">
         <Heading level={2} variant="heading-md">
           {title}
         </Heading>
@@ -115,14 +117,14 @@ export function ProcessGuide({
             <div>{description}</div>
           </Text>
         ) : undefined}
-        <div className="w-process-guide__progress">
+        <div className="grid gap-(--w-gap-xs)">
           <Text asChild variant="caption" tone="secondary">
             <span>{label}</span>
           </Text>
           <ProgressBar value={steps.length === 0 ? 0 : (done / steps.length) * 100} label={label} />
         </div>
       </header>
-      <ol className="w-process-guide__list">
+      <ol className="m-0 grid list-none p-0">
         {steps.map((step, position) => {
           const status = statusOf(step);
           return (
@@ -130,8 +132,7 @@ export function ProcessGuide({
               key={step.id}
               aria-current={status === 'in_progress' ? 'step' : undefined}
               className={cn(
-                'w-process-guide__step',
-                status === 'done' && 'w-process-guide__step--done',
+                'grid grid-cols-[auto_minmax(0,1fr)] items-start gap-(--w-gap-md) border-b border-border first:border-t',
                 labels && '@lg:grid-cols-[auto_minmax(0,1fr)_auto]',
               )}
               data-status={status}
@@ -142,7 +143,7 @@ export function ProcessGuide({
                 </span>
               ) : (
                 <Checkbox
-                  className="w-process-guide__check"
+                  className="h-[calc(var(--w-inset-lg)*2+var(--w-font-heading-sm-size)*var(--w-font-heading-sm-line-height))] min-h-touch"
                   checked={status === 'done'}
                   disabled={onToggle == null && onStatusChange == null}
                   disabledReason={readOnlyReason ?? ''}
@@ -151,12 +152,18 @@ export function ProcessGuide({
                   <VisuallyHidden>{step.name}</VisuallyHidden>
                 </Checkbox>
               )}
-              <div className="w-process-guide__body">
+              <div className="min-w-0">
                 {step.content != null ? (
                   <Disclosure
+                    className="border-y-0"
                     summary={
-                      <span className="w-process-guide__title">
-                        <span className="w-process-guide__number">{position + 1}.</span>{' '}
+                      <span
+                        className={cn(
+                          titleClasses,
+                          status === 'done' ? 'text-fg-muted line-through' : 'text-fg',
+                        )}
+                      >
+                        <span className="text-fg-muted tabular-nums">{position + 1}.</span>{' '}
                         {step.title}
                       </span>
                     }
@@ -165,9 +172,15 @@ export function ProcessGuide({
                     {step.content}
                   </Disclosure>
                 ) : (
-                  <div className="w-process-guide__plain">
-                    <span className="w-process-guide__title">
-                      <span className="w-process-guide__number">{position + 1}.</span> {step.title}
+                  <div className="flex min-h-touch flex-wrap items-center justify-between gap-x-(--w-gap-md) gap-y-(--w-gap-3xs) py-(--w-inset-lg)">
+                    <span
+                      className={cn(
+                        titleClasses,
+                        status === 'done' ? 'text-fg-muted line-through' : 'text-fg',
+                      )}
+                    >
+                      <span className="text-fg-muted tabular-nums">{position + 1}.</span>{' '}
+                      {step.title}
                     </span>
                     {step.meta != null ? (
                       <Text asChild variant="caption" tone="secondary">

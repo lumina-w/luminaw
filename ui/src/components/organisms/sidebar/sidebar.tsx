@@ -50,6 +50,8 @@ export interface SidebarProps extends Omit<HTMLAttributes<HTMLElement>, 'childre
   ref?: Ref<HTMLElement>;
 }
 
+const listClasses = 'm-0 grid list-none gap-(--w-gap-3xs) p-0';
+
 function badgeOf({ badge, badgeTone }: SidebarItem) {
   if (!badge) return undefined;
   return badgeTone ? (
@@ -80,12 +82,14 @@ export function Sidebar({
   const visible = groups.filter((group) => group.items.length > 0);
   const [openGroup, setOpenGroup] = useState<string | null>(visible[0]?.label ?? null);
 
+  const inline = collapsed ? 'px-(--w-inset-xs)' : 'px-(--w-inset-lg)';
+
   // Expanded, each group folds in place and only one stays open; the rail shows every icon.
   function wrap(group: SidebarGroup, list: ReactNode) {
     if (collapsed) return list;
     return (
       <Disclosure
-        className="w-sidebar__disclosure"
+        className="border-0 [&_[role=region]>*>*]:pb-(--w-inset-xs) [&_h2>button]:min-h-touch [&_h2>button]:py-(--w-inset-3xs) [&_h2>button]:font-display [&_h2>button]:text-label-sm [&_h2>button]:text-fg-muted [&_h2>button]:uppercase"
         headingLevel={2}
         summary={group.label}
         open={openGroup === group.label}
@@ -98,7 +102,7 @@ export function Sidebar({
 
   function item(entry: SidebarItem) {
     return (
-      <li key={entry.href}>
+      <li className="flex w-full" key={entry.href}>
         {collapsed ? (
           <Tooltip
             content={entry.disabled ? `${entry.label}: ${entry.disabledReason}` : entry.label}
@@ -112,6 +116,7 @@ export function Sidebar({
               {...(entry.disabled ? { disabled: true, disabledReason: '' } : { disabled: false })}
               href={entry.href}
               variant="pill"
+              className="mx-auto w-full justify-center px-0 **:data-nav-label:inline-flex **:data-nav-label:size-(--w-size-icon-md) **:data-nav-label:items-center **:data-nav-label:justify-center **:data-nav-label:leading-none"
               current={entry.current}
               aria-label={entry.badge ? `${entry.label}, ${entry.badge}` : entry.label}
             >
@@ -123,6 +128,8 @@ export function Sidebar({
             {...state(entry)}
             href={entry.href}
             variant="pill"
+            // Icon and text share one line box, so the icon sits on the text's vertical center.
+            className="w-full **:data-nav-label:inline-flex **:data-nav-label:min-w-0 **:data-nav-label:items-center **:data-nav-label:gap-(--w-gap-sm)"
             current={entry.current}
             badge={badgeOf(entry)}
           >
@@ -135,32 +142,45 @@ export function Sidebar({
   }
 
   return (
-    <aside {...props} className={cn('w-sidebar', collapsed && 'w-sidebar--collapsed', className)}>
-      <div className="w-sidebar__top">
-        <nav aria-label={label}>
-          <div className={cn('w-sidebar__brand', collapsed && 'w-sidebar__brand--collapsed')}>
-            <span className="w-sidebar__brand-content">{brand}</span>
-            <IconButton
-              className="w-sidebar__collapse"
-              icon={collapsed ? 'arrow-right' : 'arrow-left'}
-              aria-label={collapsed ? expandLabel : collapseLabel}
-              variant="secondary"
-              onClick={() => setCollapsed(!collapsed)}
-            />
-          </div>
-          {home && (
-            <section className="w-sidebar__group w-sidebar__home">
-              <ul>{item(home)}</ul>
-            </section>
-          )}
-          {visible.map((group) => (
-            <section className="w-sidebar__group" key={group.label}>
-              {wrap(group, <ul>{group.items.map(item)}</ul>)}
-            </section>
-          ))}
-        </nav>
-      </div>
-      {footer && <div className="w-sidebar__footer">{footer}</div>}
+    <aside
+      {...props}
+      className={cn(
+        'flex min-h-dvh max-w-full min-w-0 flex-col justify-between overflow-hidden bg-surface text-fg transition-[width] duration-(--w-duration-moderate) ease-standard motion-reduce:transition-none',
+        collapsed ? 'w-18' : 'w-64',
+        className,
+      )}
+    >
+      <nav aria-label={label}>
+        <div className={cn('relative box-border flex h-18 w-full items-center', inline)}>
+          <span className={cn(collapsed && 'invisible')}>{brand}</span>
+          <IconButton
+            className={cn(
+              'absolute top-1/2 -translate-y-1/2',
+              collapsed ? 'left-1/2 -translate-x-1/2' : 'right-(--w-offset-lg)',
+            )}
+            icon={collapsed ? 'arrow-right' : 'arrow-left'}
+            aria-label={collapsed ? expandLabel : collapseLabel}
+            variant="secondary"
+            onClick={() => setCollapsed(!collapsed)}
+          />
+        </div>
+        {home && (
+          <section className={cn(inline, collapsed && 'py-(--w-inset-lg)')}>
+            <ul className={cn(listClasses, 'mt-(--w-gap-xs)')}>{item(home)}</ul>
+          </section>
+        )}
+        {visible.map((group) => (
+          <section className={cn(inline, collapsed && 'py-(--w-inset-lg)')} key={group.label}>
+            {wrap(
+              group,
+              <ul className={cn(listClasses, collapsed && 'mt-(--w-gap-xs)')}>
+                {group.items.map(item)}
+              </ul>,
+            )}
+          </section>
+        ))}
+      </nav>
+      {footer && <div className={cn('mt-auto py-(--w-inset-lg)', inline)}>{footer}</div>}
     </aside>
   );
 }
