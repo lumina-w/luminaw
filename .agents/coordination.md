@@ -5,7 +5,7 @@ after every `git pull` and before every push; each session edits only its own se
 
 ## Session: pieces for Wavival OS
 
-Updated: 2026-12-30 20:04 COT. Runs in a cloud container, so it sees only what is pushed.
+Updated: 2026-12-30 20:06 COT. Runs in a cloud container, so it sees only what is pushed.
 
 Commits go straight to `feature/app-improvements`, one per piece, with no issues and no PRs of
 their own (owner decision of 2026-12-30). Source: `docs/ui-inventory.md` of `wavival-os`.
@@ -24,16 +24,15 @@ their own (owner decision of 2026-12-30). Source: `docs/ui-inventory.md` of `wav
 **Also adds** four icons to the catalogue of `ui/src/foundations/blocks.tsx` and one line to
 `ui/src/foundations/iconography.mdx`.
 
-**Does not touch:** `ui/src/styles/components.css`, `ui/.storybook` and every other component folder.
+**Does not touch:** `ui/.storybook` and every other component folder.
 
-**State: done and pushed.** The folders above are free again. The owner approved on 2026-12-30 how the
-eight shared files were merged: the paths and the code of the migration, with these pieces on top.
+**State: the pieces are pushed; finishing the rest of the library work (owner request).** Takes again, until
+marked done:
 
-**Left for the migration:**
-
-- `DateInput`, `Stat`, `SchemaForm`, `ProcessGuide`, `BarChart`, `Sidebar` and `CodeVerification` left
-  `legacyPages`, but keep their `w-*` classes in `components.css`.
-- The `test:visual` baselines of the new and renamed stories are not generated.
-- `e2e/docs-overflow.spec.ts` fails in `atoms-icon` at 800 px: a table cell spills. Not touched here.
+- `molecules/date-input`, `molecules/stat`, `organisms/schema-form`, `organisms/process-guide`,
+  `organisms/bar-chart`, `organisms/sidebar`, `organisms/code-verification`: their `w-*` classes move to
+  utilities, and their blocks leave `ui/src/styles/components.css`. No other block of that file changes.
+- `atoms/icon/icon.mdx`: the table cell that spills at 800 px.
+- `ui/visual/baselines`: regenerated for every story.
 
 If the other session has uncommitted changes in one of these files, write it below and the owner decides.
