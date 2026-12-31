@@ -1,3 +1,14 @@
+export {
+  Accordion,
+  type AccordionItem,
+  type AccordionProps,
+} from '@/components/molecules/accordion';
+export {
+  Disclosure,
+  type DisclosureHeadingLevel,
+  type DisclosureIndicator,
+  type DisclosureProps,
+} from '@/components/molecules/disclosure';
 export { CodeBlock } from '@/components/molecules/code-block';
 export type { CodeBlockProps } from '@/components/molecules/code-block';
 export { Figure } from '@/components/molecules/figure/figure';
@@ -16,8 +27,8 @@ export { Stepper } from '@/components/molecules/stepper';
 export type { StepperProps, StepperStep } from '@/components/molecules/stepper';
 export { Breadcrumbs } from '@/components/molecules/breadcrumbs';
 export type { BreadcrumbItem, BreadcrumbsProps } from '@/components/molecules/breadcrumbs';
-export { Tabs } from '@/components/molecules/tabs/tabs';
-export type { TabItem, TabsProps } from '@/components/molecules/tabs/tabs';
+export { Tabs } from '@/components/molecules/tabs';
+export type { TabItem, TabsProps } from '@/components/molecules/tabs';
 export { PageLoader } from '@/components/molecules/page-loader/page-loader';
 export type {
   PageLoaderProps,
@@ -25,19 +36,16 @@ export type {
 } from '@/components/molecules/page-loader/page-loader';
 export { DateInput } from '@/components/molecules/date-input/date-input';
 export type { DateInputLabels, DateInputProps } from '@/components/molecules/date-input/date-input';
-export { DropdownMenu } from '@/components/molecules/dropdown-menu/dropdown-menu';
+export { DropdownMenu } from '@/components/molecules/dropdown-menu';
 export type {
   DropdownMenuIdentity,
   DropdownMenuItem,
   DropdownMenuProps,
-} from '@/components/molecules/dropdown-menu/dropdown-menu';
-export { Field } from '@/components/molecules/field/field';
-export type { FieldControlProps, FieldProps } from '@/components/molecules/field/field';
-export { SegmentedFilter } from '@/components/molecules/segmented-filter/segmented-filter';
-export type {
-  SegmentOption,
-  SegmentedFilterProps,
-} from '@/components/molecules/segmented-filter/segmented-filter';
+} from '@/components/molecules/dropdown-menu';
+export { Field } from '@/components/molecules/field';
+export type { FieldControlProps, FieldProps } from '@/components/molecules/field';
+export { SegmentedFilter } from '@/components/molecules/segmented-filter';
+export type { SegmentOption, SegmentedFilterProps } from '@/components/molecules/segmented-filter';
 export { Toast, ToastRegion, useToasts } from '@/components/molecules/toast/toast';
 export type {
   ToastData,
@@ -46,16 +54,8 @@ export type {
   ToastRegionProps,
   ToastTone,
 } from '@/components/molecules/toast/toast';
-export { SearchField } from '@/components/molecules/search-field/search-field';
-export type { SearchFieldProps } from '@/components/molecules/search-field/search-field';
-export { Accordion, Disclosure } from '@/components/molecules/disclosure/disclosure';
-export type {
-  AccordionItem,
-  AccordionProps,
-  DisclosureHeadingLevel,
-  DisclosureIndicator,
-  DisclosureProps,
-} from '@/components/molecules/disclosure/disclosure';
+export { SearchField } from '@/components/molecules/search-field';
+export type { SearchFieldProps } from '@/components/molecules/search-field';
 export { PageIntro } from '@/components/molecules/page-intro';
 export type { PageIntroProps } from '@/components/molecules/page-intro';
 export { SectionHeader } from '@/components/molecules/section-header';
@@ -79,8 +79,8 @@ export { Byline } from '@/components/molecules/byline';
 export type { BylineProps } from '@/components/molecules/byline';
 export { EmptyState } from '@/components/molecules/empty-state';
 export type { EmptyStateProps } from '@/components/molecules/empty-state';
-export { Pagination } from '@/components/molecules/pagination/pagination';
-export type { PaginationProps } from '@/components/molecules/pagination/pagination';
+export { Pagination } from '@/components/molecules/pagination';
+export type { PaginationProps } from '@/components/molecules/pagination';
 export { ConfirmDialog, Dialog } from '@/components/molecules/dialog/dialog';
 export type { ConfirmDialogProps, DialogProps } from '@/components/molecules/dialog/dialog';
 export { ProjectBrief } from '@/components/molecules/project-brief';
@@ -105,8 +105,8 @@ export { AvatarUpload, matchesAccept } from '@/components/molecules/avatar-uploa
 export type { AvatarUploadProps } from '@/components/molecules/avatar-upload/avatar-upload';
 export { SectionCard } from '@/components/molecules/section-card';
 export type { SectionCardProps } from '@/components/molecules/section-card';
-export { ResponsiveTabs } from '@/components/molecules/responsive-tabs/responsive-tabs';
-export type { ResponsiveTabsProps } from '@/components/molecules/responsive-tabs/responsive-tabs';
+export { ResponsiveTabs } from '@/components/molecules/responsive-tabs';
+export type { ResponsiveTabsProps } from '@/components/molecules/responsive-tabs';
 export { DataState } from '@/components/molecules/data-state/data-state';
 export type {
   DataStateMessage,

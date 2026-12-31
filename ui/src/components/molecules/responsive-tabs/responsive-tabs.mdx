@@ -1,0 +1,275 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import * as ResponsiveTabsStories from './responsive-tabs.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
+import { ComponentTokens, PracticeExample, PropsTable, ThemePreview } from '@/foundations/blocks';
+
+<Meta of={ResponsiveTabsStories} />
+
+# ResponsiveTabs
+
+## Overview
+
+**Status:** `beta`
+
+Responsive tabs become a select where they do not fit, so many of them never slide on a phone.
+
+They join a [Select](?path=/docs/atoms-select--docs) and [Tabs](?path=/docs/molecules-tabs--docs).
+
+## When to use
+
+- **Four or more tabs that a phone also shows:** the sections of a product.
+- **Two or three short tabs:** Use [Tabs](?path=/docs/molecules-tabs--docs) instead.
+
+## Anatomy
+
+1. **Select:** in a narrow container.
+2. **Tabs:** in a wide one.
+3. **Panel:** the same for both.
+
+<ThemePreview of={ResponsiveTabsStories.Playground} layout="light" />
+
+## Variants
+
+The width of the container picks one.
+
+### Tabs
+
+From 768 px.
+
+**When to use:** the container is wide.
+
+**When not to use:** a phone.
+
+<ThemePreview of={ResponsiveTabsStories.Wide} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Tabs', component: 'Molecules/Tabs' }]} />
+
+### Select
+
+Under 768 px.
+
+**When to use:** the container is narrow.
+
+**When not to use:** a wide page.
+
+<ThemePreview of={ResponsiveTabsStories.Narrow} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Select', component: 'Atoms/Select' },
+    { part: 'Gap to the panel', token: '--w-space-4', utility: 'mb-4' },
+  ]}
+/>
+
+## Sizes
+
+### Default
+
+One size.
+
+**When to use:** a page or a panel.
+
+**When not to use:** a dialog; use Tabs.
+
+<ThemePreview of={ResponsiveTabsStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Tab', component: 'Molecules/Tabs', token: '--w-size-touch-target' }]}
+/>
+
+## States
+
+It has the states of the control it shows.
+
+### Focus
+
+The control has keyboard focus.
+
+**When to use:** shown by the browser.
+
+**When not to use:** never removed or restyled.
+
+<ThemePreview of={ResponsiveTabsStories.Focus} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Focus outline width', token: '--w-focus-ring-width' },
+    { part: 'Focus outline offset', token: '--w-focus-ring-offset' },
+    { part: 'Focus outline colour', token: '--w-color-focus-ring', utility: 'outline-focus' },
+  ]}
+/>
+
+### Disabled
+
+A part that cannot be opened says why in both.
+
+**When to use:** a part the person may get.
+
+**When not to use:** a part that never applies.
+
+<ThemePreview of={ResponsiveTabsStories.Disabled} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Opacity', component: 'Molecules/Tabs', token: '--w-opacity-disabled' }]}
+/>
+
+## Responsive
+
+### Phone
+
+The select takes the width of the container.
+
+**Applies:** container below 768 px.
+
+**Behaviour:** `change`.
+
+<ThemePreview of={ResponsiveTabsStories.Narrow} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Tabs', utility: '@max-3xl:hidden', value: 'hidden' }]}
+/>
+
+### Tablet
+
+The tabs show.
+
+**Applies:** container from 768 to 1023 px.
+
+**Behaviour:** `change`.
+
+<ThemePreview of={ResponsiveTabsStories.Wide} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Select', utility: '@3xl:hidden', value: 'hidden' }]}
+/>
+
+### Desktop
+
+Nothing changes.
+
+**Applies:** container from 1024 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={ResponsiveTabsStories.Wide} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Select', utility: '@3xl:hidden', value: 'hidden' }]}
+/>
+
+## Shared tokens
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap', token: '--w-space-4', utility: 'mb-4' }]} />
+
+## Props
+
+<PropsTable of={ResponsiveTabsStories} />
+
+It takes every prop of Tabs. Every attribute of the native `div` passes through.
+
+## Accessibility
+
+- [1.4.10 Reflow](https://www.w3.org/TR/WCAG22/#reflow). Content fits 320 CSS pixels with no horizontal scroll. In a narrow container the tabs become a select, so nothing slides sideways.
+
+<table>
+  <thead>
+    <tr>
+      <th>Key</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <kbd>Tab</kbd>
+      </td>
+      <td>Moves to the control that shows, then to the panel.</td>
+    </tr>
+    <tr>
+      <td>
+        <kbd>Arrow keys</kbd>
+      </td>
+      <td>Select another part.</td>
+    </tr>
+  </tbody>
+</table>
+
+## Content
+
+- **Select:** what it changes: Section.
+- **Tabs:** one or two words.
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Name both controls.
+        <PracticeExample>
+          <code>{'label="Account settings" pickerLabel="Section"'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Repeat one name.
+        <PracticeExample>
+          <code>{'label="Tabs" pickerLabel="Tabs"'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Use it for many tabs.
+        <PracticeExample>
+          <code>{'items={[…6]}'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Use it for two.
+        <PracticeExample>
+          <code>{'items={[…2]}'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Render the panels once.
+        <PracticeExample>
+          <code>{'<ResponsiveTabs items={items} />'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Render two copies.
+        <PracticeExample>
+          <code>{'<Tabs /><Select />'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Keep the same words in both.
+        <PracticeExample>
+          <code>{`label: 'Security'`}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Shorten them on a phone.
+        <PracticeExample>
+          <code>{`label: 'Sec.'`}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>

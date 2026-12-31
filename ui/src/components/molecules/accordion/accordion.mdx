@@ -1,0 +1,314 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import * as AccordionStories from './accordion.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
+import { ComponentTokens, PracticeExample, PropsTable, ThemePreview } from '@/foundations/blocks';
+
+<Meta of={AccordionStories} />
+
+# Accordion
+
+## Overview
+
+**Status:** `beta`
+
+An accordion is a list of parts that open and close, one at a time by default.
+
+Each item is a [Disclosure](?path=/docs/molecules-disclosure--docs).
+
+## When to use
+
+- **Questions and answers:** the people read one or two.
+- **A single part:** Use [Disclosure](?path=/docs/molecules-disclosure--docs) instead.
+- **Parts people compare:** Use [Tabs](?path=/docs/molecules-tabs--docs) instead, or show them all.
+
+## Anatomy
+
+1. **Item:** a button and its content.
+2. **Lines:** one between items, one at each end.
+
+<ThemePreview of={AccordionStories.Playground} layout="light" />
+
+## Variants
+
+The icon and how many stay open change.
+
+### Parts of a page
+
+A chevron in each item; one opens at a time.
+
+**When to use:** details of an app.
+
+**When not to use:** questions.
+
+<ThemePreview of={AccordionStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Lines', component: 'Molecules/Disclosure', token: '--w-color-border-default' }]}
+/>
+
+### Questions
+
+With `indicator="plus"` and a heading level.
+
+**When to use:** the questions of a landing page.
+
+**When not to use:** parts of an app.
+
+<ThemePreview of={AccordionStories.Questions} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Icon', component: 'Molecules/Disclosure', token: '--w-size-icon-sm', value: 'plus' },
+  ]}
+/>
+
+### Several open
+
+With `multiple`.
+
+**When to use:** parts people read together.
+
+**When not to use:** long contents.
+
+<ThemePreview of={AccordionStories.Multiple} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Content', component: 'Molecules/Disclosure', token: '--w-color-text-secondary' }]}
+/>
+
+## Sizes
+
+### Default
+
+One size; it is as wide as its container.
+
+**When to use:** a page or a panel.
+
+**When not to use:** a menu.
+
+<ThemePreview of={AccordionStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Item', component: 'Molecules/Disclosure', token: '--w-size-touch-target' }]}
+/>
+
+## States
+
+Each item has the states of Disclosure.
+
+### One open
+
+The others are closed.
+
+**When to use:** the person opened it.
+
+**When not to use:** every item from the start.
+
+<ThemePreview of={AccordionStories.OneOpen} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Content', component: 'Molecules/Disclosure', token: '--w-color-text-secondary' }]}
+/>
+
+### Focus
+
+A button has keyboard focus.
+
+**When to use:** shown by the browser.
+
+**When not to use:** never removed or restyled.
+
+<ThemePreview of={AccordionStories.Focus} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Focus outline width', token: '--w-focus-ring-width' },
+    { part: 'Focus outline offset', token: '--w-focus-ring-offset' },
+    { part: 'Focus outline colour', token: '--w-color-focus-ring', utility: 'outline-focus' },
+  ]}
+/>
+
+### Disabled
+
+An item cannot be opened and says why.
+
+**When to use:** an answer that comes later.
+
+**When not to use:** an item that never applies.
+
+<ThemePreview of={AccordionStories.Disabled} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Opacity', component: 'Molecules/Disclosure', token: '--w-opacity-disabled' }]}
+/>
+
+## Responsive
+
+### Phone
+
+It takes the width of its container and its texts wrap.
+
+**Applies:** container below 768 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={AccordionStories.LongText} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Texts', value: 'wrap' }]} />
+
+### Tablet
+
+Nothing changes.
+
+**Applies:** container from 768 to 1023 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={AccordionStories.LongText} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Texts', value: 'wrap' }]} />
+
+### Desktop
+
+Nothing changes.
+
+**Applies:** container from 1024 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={AccordionStories.LongText} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Texts', value: 'wrap' }]} />
+
+## Shared tokens
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Line', token: '--w-border-width-thin', utility: 'border-t-0' }]}
+/>
+
+## Props
+
+<PropsTable of={AccordionStories} />
+
+Every attribute of the native `div` passes through. Each item takes `id`, `summary`, `content`, `meta`, and `disabled` with `disabledReason`.
+
+## Accessibility
+
+- [2.1.1 Keyboard](https://www.w3.org/TR/WCAG22/#keyboard). Every function works from a keyboard. The arrow keys, Home and End move between the buttons.
+- [4.1.2 Name, Role, Value](https://www.w3.org/TR/WCAG22/#name-role-value). Controls expose their name, role and state. Each button says whether its item is open.
+
+<table>
+  <thead>
+    <tr>
+      <th>Key</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <kbd>Tab</kbd>
+      </td>
+      <td>Moves to the next button or into the open content.</td>
+    </tr>
+    <tr>
+      <td>
+        <kbd>Up and Down arrows</kbd>
+      </td>
+      <td>Move between the buttons.</td>
+    </tr>
+    <tr>
+      <td>
+        <kbd>Home and End</kbd>
+      </td>
+      <td>Move to the first or the last button.</td>
+    </tr>
+    <tr>
+      <td>
+        <kbd>Enter or Space</kbd>
+      </td>
+      <td>Opens or closes the item.</td>
+    </tr>
+  </tbody>
+</table>
+
+## Content
+
+- **Items:** a question, or what the part holds.
+- **Answers:** the answer first, in one or two sentences.
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Write the question of the person.
+        <PracticeExample>
+          <code>{'summary="How much does it cost?"'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Write a topic.
+        <PracticeExample>
+          <code>{'summary="Pricing information"'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Answer first.
+        <PracticeExample>
+          <code>{'content="Two weeks."'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Send them elsewhere.
+        <PracticeExample>
+          <code>{'content="Contact us."'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Keep up to ten.
+        <PracticeExample>
+          <code>{'items={[…6]}'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Hide a manual in it.
+        <PracticeExample>
+          <code>{'items={[…40]}'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Follow the outline.
+        <PracticeExample>
+          <code>{'headingLevel={3}'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Skip levels.
+        <PracticeExample>
+          <code>{'headingLevel={6}'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>

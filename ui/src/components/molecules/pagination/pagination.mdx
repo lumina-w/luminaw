@@ -1,0 +1,312 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import * as PaginationStories from './pagination.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
+import { ComponentTokens, PracticeExample, PropsTable, ThemePreview } from '@/foundations/blocks';
+
+<Meta of={PaginationStories} />
+
+# Pagination
+
+## Overview
+
+**Status:** `beta`
+
+Pagination moves through the pages of a list that shows one at a time.
+
+Its ends are an [IconButton](?path=/docs/atoms-iconbutton--docs), and where the numbers do not fit it says the position in a [Text](?path=/docs/atoms-text--docs).
+
+## When to use
+
+- **A long list people search by place:** clients, invoices.
+- **A list people read in order:** Use [Button](?path=/docs/atoms-button--docs) instead, to load more.
+
+## Anatomy
+
+1. **Previous:** a chevron; on the first page it says why it stops.
+2. **Numbers:** at most seven places, with the ends and the neighbours.
+3. **Next:** a chevron; on the last page it says why it stops.
+
+<ThemePreview of={PaginationStories.Playground} layout="light" />
+
+## Variants
+
+The number of pages changes the row.
+
+### Few pages
+
+Up to seven, every number shows.
+
+**When to use:** most lists.
+
+**When not to use:** one page; it does not show.
+
+<ThemePreview of={PaginationStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Current', token: '--w-color-action-primary', utility: 'bg-action' },
+    { part: 'Text of the current', token: '--w-color-text-on-action', utility: 'text-on-action' },
+    { part: 'Border of the others', token: '--w-color-border-default', utility: 'border-border' },
+  ]}
+/>
+
+### Many pages
+
+An ellipsis stands for those in between.
+
+**When to use:** more than seven pages.
+
+**When not to use:** telling how many are hidden.
+
+<ThemePreview of={PaginationStories.ManyPages} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Ellipsis', token: '--w-color-text-secondary', utility: 'text-fg-muted' }]}
+/>
+
+## Sizes
+
+### Default
+
+One size, 44 px.
+
+**When to use:** under a table or a list.
+
+**When not to use:** a smaller target.
+
+<ThemePreview of={PaginationStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Number', token: '--w-size-touch-target', utility: 'min-h-touch' },
+    { part: 'Ends', component: 'Atoms/IconButton', token: '--w-size-touch-target' },
+  ]}
+/>
+
+## States
+
+The product owns the page.
+
+### Last page
+
+Next is disabled and says why.
+
+**When to use:** there are no more pages.
+
+**When not to use:** while a page loads.
+
+<ThemePreview of={PaginationStories.LastPage} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Opacity', component: 'Atoms/IconButton', token: '--w-opacity-disabled' }]}
+/>
+
+### Hover
+
+A pointer is over a number.
+
+**When to use:** shown by the browser.
+
+**When not to use:** telling the current one.
+
+<ThemePreview of={PaginationStories.Hover} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Surface', token: '--w-color-bg-subtle', utility: 'bg-subtle' },
+    { part: 'Text', token: '--w-color-text-link', utility: 'text-link' },
+  ]}
+/>
+
+### Focus
+
+A button has keyboard focus.
+
+**When to use:** shown by the browser.
+
+**When not to use:** never removed or restyled.
+
+<ThemePreview of={PaginationStories.Focus} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Focus outline width', token: '--w-focus-ring-width' },
+    { part: 'Focus outline offset', token: '--w-focus-ring-offset' },
+    { part: 'Focus outline colour', token: '--w-color-focus-ring', utility: 'outline-focus' },
+  ]}
+/>
+
+## Responsive
+
+### Phone
+
+The numbers give way to the status, such as Page 2 of 5.
+
+**Applies:** container below 512 px.
+
+**Behaviour:** `change`.
+
+<ThemePreview of={PaginationStories.Narrow} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Numbers', utility: 'hidden', value: 'hidden' },
+    { part: 'Status', component: 'Atoms/Text', token: '--w-color-text-secondary' },
+  ]}
+/>
+
+### Tablet
+
+The numbers show.
+
+**Applies:** container from 512 to 1023 px.
+
+**Behaviour:** `change`.
+
+<ThemePreview of={PaginationStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Numbers', utility: '@lg:flex', value: 'shown' }]}
+/>
+
+### Desktop
+
+Nothing changes.
+
+**Applies:** container from 1024 px.
+
+**Behaviour:** `fixed`.
+
+<ThemePreview of={PaginationStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Numbers', utility: '@lg:flex', value: 'shown' }]}
+/>
+
+## Shared tokens
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Gap', token: '--w-space-2', utility: 'gap-2' },
+    { part: 'Radius', token: '--w-radius-control', utility: 'rounded-control' },
+  ]}
+/>
+
+## Props
+
+<PropsTable of={PaginationStories} />
+
+Every attribute of the native `nav` passes through.
+
+## Accessibility
+
+- [1.3.1 Info and Relationships](https://www.w3.org/TR/WCAG22/#info-and-relationships). Structure shown visually is also in the markup. It is a landmark with an ordered list.
+- [2.4.8 Location](https://www.w3.org/TR/WCAG22/#location). The person can tell where they are in a set of pages. The current page has `aria-current`.
+- [4.1.2 Name, Role, Value](https://www.w3.org/TR/WCAG22/#name-role-value). Controls expose their name, role and state. An end stays reachable and says why it stops.
+- [4.1.3 Status Messages](https://www.w3.org/TR/WCAG22/#status-messages). A status message is announced without moving focus. The position is announced when the page changes.
+
+<table>
+  <thead>
+    <tr>
+      <th>Key</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <kbd>Tab</kbd>
+      </td>
+      <td>Moves between the buttons.</td>
+    </tr>
+    <tr>
+      <td>
+        <kbd>Enter or Space</kbd>
+      </td>
+      <td>Shows the page.</td>
+    </tr>
+  </tbody>
+</table>
+
+## Content
+
+- **Name:** what the pages belong to: Pages of clients.
+- **Status:** the page and the total: Page 2 of 5.
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Name the list.
+        <PracticeExample>
+          <code>{'label="Pages of clients"'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Name the control.
+        <PracticeExample>
+          <code>{'label="Pagination"'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Say the total.
+        <PracticeExample>
+          <code>{'status="Page 2 of 5"'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Say only the page.
+        <PracticeExample>
+          <code>{'status="2"'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Say why it stops.
+        <PracticeExample>
+          <code>{'lastPageReason="This is the last page"'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Leave it in silence.
+        <PracticeExample>
+          <code>{'lastPageReason=""'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Return to page 1 on a new filter.
+        <PracticeExample>
+          <code>{'setFilter(next); setPage(1);'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Keep a page that is gone.
+        <PracticeExample>
+          <code>{'page={9} pageCount={2}'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>

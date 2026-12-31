@@ -84,14 +84,15 @@ function Example() {
       footer={
         <Pagination
           page={page}
-          pages={4}
+          pageCount={4}
           onPageChange={setPage}
           label="Páginas"
           previousLabel="Anterior"
           nextLabel="Siguiente"
-          previousDisabledReason="Ya estás en la primera página"
-          nextDisabledReason="Ya estás en la última página"
+          firstPageReason="Ya estás en la primera página"
+          lastPageReason="Ya estás en la última página"
           pageLabel={(number) => `Página ${number}`}
+          status={`Página ${page} de 4`}
         />
       }
     />

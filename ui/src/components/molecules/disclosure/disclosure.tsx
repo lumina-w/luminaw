@@ -1,213 +1,122 @@
 'use client';
 
-import { useId, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
-import { cn } from '@/lib/cn';
+import { ChevronDown, Plus } from 'lucide-react';
+import { type ComponentProps, type KeyboardEvent, type ReactNode, useId, useState } from 'react';
 import { Icon } from '@/components/atoms/icon/icon';
+import { cn } from '@/lib/cn';
+import type { DisabledState } from '@/lib/disabled';
+import { InactiveTooltip, useInactive } from '@/lib/inactive';
 
 export type DisclosureIndicator = 'caret' | 'plus';
-export type DisclosureHeadingLevel = 2 | 3 | 4;
+export type DisclosureHeadingLevel = 2 | 3 | 4 | 5 | 6;
 
-export interface DisclosureProps {
-  /** Button label that toggles the panel. */
-  summary: ReactNode;
-  children: ReactNode;
-  open?: boolean;
-  defaultOpen?: boolean;
-  onOpenChange?: (open: boolean) => void;
-  /** Optional trailing metadata next to the summary (count, status, duration). */
-  meta?: ReactNode;
-  /** Caret rotates 180deg; plus rotates 45deg (commonly used in FAQs). */
-  indicator?: DisclosureIndicator;
-  /** Wraps the trigger button in a heading element for section/FAQ outlines. */
-  headingLevel?: DisclosureHeadingLevel;
-  disabled?: boolean;
-  id?: string;
-  className?: string;
-  onTriggerKeyDown?: (event: KeyboardEvent<HTMLButtonElement>) => void;
-}
-
-function HeadingWrapper({
-  level,
-  children,
-}: {
-  level?: DisclosureHeadingLevel;
-  children: ReactNode;
-}) {
-  if (level === 2) return <h2 className="w-disclosure__heading">{children}</h2>;
-  if (level === 3) return <h3 className="w-disclosure__heading">{children}</h3>;
-  if (level === 4) return <h4 className="w-disclosure__heading">{children}</h4>;
-  return <>{children}</>;
-}
+export type DisclosureProps = Omit<ComponentProps<'div'>, 'children' | 'id'> &
+  DisabledState & {
+    /** What the button shows and hides. */
+    children: ReactNode;
+    /** Shows the content from the start when the component keeps its own state. */
+    defaultOpen?: boolean;
+    /** Wraps the button in a heading of this level, so it shows in the outline of the page. */
+    headingLevel?: DisclosureHeadingLevel;
+    /** The start of the ids of the button and the content; generated when left out. */
+    id?: string;
+    /** The icon at the end: a chevron that turns, or a plus for questions. */
+    indicator?: DisclosureIndicator;
+    /** A short fact after the text, such as "3 files". */
+    meta?: ReactNode;
+    /** Called with the new state when the person opens or closes it. */
+    onOpenChange?: (open: boolean) => void;
+    /** Called when a key is pressed on the button. */
+    onTriggerKeyDown?: (event: KeyboardEvent<HTMLButtonElement>) => void;
+    /** Whether the content shows, when the product owns the state. */
+    open?: boolean;
+    /** The visible text of the button. */
+    summary: ReactNode;
+  };
 
 /**
- * Single collapsible section with an accessible trigger button and smooth height transition.
+ * A button that shows and hides one part of the page. The hidden content stays mounted, so what it
+ * holds keeps its state.
  */
 export function Disclosure({
-  summary,
   children,
-  open,
-  defaultOpen = false,
-  onOpenChange,
-  meta,
-  indicator = 'caret',
-  headingLevel,
-  disabled = false,
-  id,
   className,
+  defaultOpen = false,
+  disabled = false,
+  disabledReason,
+  headingLevel,
+  id,
+  indicator = 'caret',
+  meta,
+  onOpenChange,
   onTriggerKeyDown,
+  open,
+  summary,
+  ...props
 }: DisclosureProps) {
-  const autoId = useId();
-  const baseId = id ?? autoId;
-  const triggerId = `${baseId}-trigger`;
-  const panelId = `${baseId}-panel`;
-  const [internal, setInternal] = useState(defaultOpen);
-  const isOpen = open !== undefined ? open : internal;
-
-  const toggle = () => {
-    if (disabled) return;
-    const next = !isOpen;
-    if (open === undefined) setInternal(next);
-    onOpenChange?.(next);
-  };
-
-  return (
-    <div
-      className={cn('w-disclosure', className)}
-      data-indicator={indicator}
-      data-open={isOpen ? 'true' : undefined}
+  const generatedId = useId();
+  const buttonId = `${id ?? generatedId}-trigger`;
+  const panelId = `${id ?? generatedId}-panel`;
+  const [own, setOwn] = useState(defaultOpen);
+  const expanded = open ?? own;
+  const state = useInactive(disabled && disabledReason);
+  const button = (
+    <InactiveTooltip
+      className="w-full"
+      id={state.id}
+      keep={Boolean(disabledReason)}
+      reason={state.reason}
     >
-      <HeadingWrapper level={headingLevel}>
-        <button
-          aria-controls={panelId}
-          aria-expanded={isOpen}
-          className="w-disclosure__trigger"
-          disabled={disabled}
-          id={triggerId}
-          onClick={toggle}
-          onKeyDown={onTriggerKeyDown}
-          type="button"
-        >
-          <span className="w-disclosure__summary">{summary}</span>
-          {meta && <span className="w-disclosure__meta">{meta}</span>}
-          <Icon
-            className="w-disclosure__icon"
-            name={indicator === 'plus' ? 'plus' : 'caret-down'}
-            size="sm"
-          />
-        </button>
-      </HeadingWrapper>
-      <div
-        aria-labelledby={triggerId}
-        className="w-disclosure__panel"
-        data-open={isOpen ? 'true' : undefined}
-        id={panelId}
-        inert={!isOpen}
-        role="region"
+      <button
+        type="button"
+        id={buttonId}
+        aria-controls={panelId}
+        aria-describedby={state.describedBy}
+        aria-disabled={disabled || undefined}
+        aria-expanded={expanded}
+        data-disclosure-trigger=""
+        className="group/disclosure flex min-h-touch w-full cursor-pointer items-center gap-3 border-0 bg-transparent px-0 py-4 text-start font-display text-heading-sm text-fg transition-colors duration-(--w-duration-base) ease-standard not-aria-disabled:hover:text-link aria-disabled:cursor-not-allowed aria-disabled:opacity-(--w-opacity-disabled)"
+        onClick={() => {
+          if (disabled) return;
+          setOwn(!expanded);
+          onOpenChange?.(!expanded);
+        }}
+        onKeyDown={onTriggerKeyDown}
       >
-        <div className="w-disclosure__inner">
-          <div className="w-disclosure__body">{children}</div>
+        <span className="min-w-0 flex-1">{summary}</span>
+        {meta && <span className="flex-none font-body text-caption text-fg-muted">{meta}</span>}
+        <Icon
+          icon={indicator === 'plus' ? Plus : ChevronDown}
+          size="sm"
+          tone="link"
+          className={cn(
+            'flex-none transition-[rotate] duration-(--w-duration-base) ease-standard',
+            indicator === 'plus'
+              ? 'group-aria-expanded/disclosure:rotate-45'
+              : 'group-aria-expanded/disclosure:rotate-180',
+          )}
+        />
+      </button>
+    </InactiveTooltip>
+  );
+  const Heading = headingLevel ? (`h${headingLevel}` as const) : undefined;
+  return (
+    <div data-disclosure="" className={cn('w-full border-y border-border', className)} {...props}>
+      {Heading ? <Heading className="m-0 [font:inherit]">{button}</Heading> : button}
+      <div
+        id={panelId}
+        role="region"
+        aria-labelledby={buttonId}
+        inert={!expanded}
+        data-open={expanded || undefined}
+        className="invisible grid grid-rows-[0fr] opacity-0 transition-[grid-template-rows,opacity,visibility] duration-(--w-duration-moderate) ease-standard data-open:visible data-open:grid-rows-[1fr] data-open:opacity-100"
+      >
+        <div className="min-h-0 overflow-hidden">
+          <div data-disclosure-body="" className="pb-4 font-body text-body-md text-fg-muted">
+            {children}
+          </div>
         </div>
       </div>
-    </div>
-  );
-}
-
-export interface AccordionItem {
-  id: string;
-  summary: ReactNode;
-  content: ReactNode;
-  meta?: ReactNode;
-  disabled?: boolean;
-}
-
-export interface AccordionProps {
-  items: AccordionItem[];
-  /** Allows more than one item to stay open at once (default: false). */
-  multiple?: boolean;
-  value?: string | string[];
-  defaultValue?: string | string[];
-  onValueChange?: (openIds: string[]) => void;
-  indicator?: DisclosureIndicator;
-  headingLevel?: DisclosureHeadingLevel;
-  className?: string;
-}
-
-function toList(value: string | string[] | undefined): string[] {
-  if (value === undefined) return [];
-  return Array.isArray(value) ? value : [value];
-}
-
-/**
- * Stacked list of disclosures with hairline dividers and arrow-key navigation between triggers.
- */
-export function Accordion({
-  items,
-  multiple = false,
-  value,
-  defaultValue,
-  onValueChange,
-  indicator = 'caret',
-  headingLevel,
-  className,
-}: AccordionProps) {
-  const rootRef = useRef<HTMLDivElement>(null);
-  const [internal, setInternal] = useState<string[]>(() => toList(defaultValue));
-  const isControlled = value !== undefined;
-  const openIds = isControlled ? toList(value) : internal;
-
-  const setOpen = (itemId: string, nextOpen: boolean) => {
-    let next: string[];
-    if (multiple) {
-      next = nextOpen
-        ? [...openIds.filter((x) => x !== itemId), itemId]
-        : openIds.filter((x) => x !== itemId);
-    } else {
-      next = nextOpen ? [itemId] : [];
-    }
-    if (!isControlled) setInternal(next);
-    onValueChange?.(next);
-  };
-
-  const onKeyDown = (event: KeyboardEvent<HTMLButtonElement>) => {
-    const target = event.currentTarget;
-    const triggers = Array.from(
-      rootRef.current?.querySelectorAll<HTMLButtonElement>(
-        '.w-disclosure__trigger:not(:disabled)',
-      ) ?? [],
-    );
-    const index = triggers.indexOf(target);
-    if (index === -1 || triggers.length === 0) return;
-
-    let nextIndex: number | undefined;
-    if (event.key === 'ArrowDown') nextIndex = (index + 1) % triggers.length;
-    else if (event.key === 'ArrowUp') nextIndex = (index - 1 + triggers.length) % triggers.length;
-    else if (event.key === 'Home') nextIndex = 0;
-    else if (event.key === 'End') nextIndex = triggers.length - 1;
-
-    if (nextIndex !== undefined) {
-      event.preventDefault();
-      triggers[nextIndex]?.focus();
-    }
-  };
-
-  return (
-    <div className={cn('w-accordion', className)} ref={rootRef}>
-      {items.map((item) => (
-        <Disclosure
-          disabled={item.disabled}
-          headingLevel={headingLevel}
-          id={item.id}
-          indicator={indicator}
-          key={item.id}
-          meta={item.meta}
-          onOpenChange={(next) => setOpen(item.id, next)}
-          onTriggerKeyDown={onKeyDown}
-          open={openIds.includes(item.id)}
-          summary={item.summary}
-        >
-          {item.content}
-        </Disclosure>
-      ))}
     </div>
   );
 }

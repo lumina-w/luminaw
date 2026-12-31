@@ -16,7 +16,6 @@ import {
   FloatingActions,
   Footer,
   Marquee,
-  Pagination,
   ProjectBrief,
   Row,
   Sidebar,
@@ -338,50 +337,6 @@ describe('section pieces', () => {
 });
 
 describe('interactive molecules', () => {
-  it('keeps navigation visible and blocks out of range actions', async () => {
-    const change = vi.fn();
-    const { rerender } = render(
-      <Pagination
-        label="Pages"
-        page={1}
-        pages={10}
-        onPageChange={change}
-        previousLabel="Previous"
-        nextLabel="Next"
-        previousDisabledReason="First page"
-        nextDisabledReason="Last page"
-        pageLabel={(n) => `Page ${n}`}
-      />,
-    );
-    expect(screen.getByRole('button', { name: 'Previous' })).toHaveAttribute(
-      'aria-disabled',
-      'true',
-    );
-    expect(screen.getByRole('button', { name: 'Previous' })).toHaveAccessibleDescription(
-      'First page',
-    );
-    await userEvent.click(screen.getByRole('button', { name: 'Previous' }));
-    expect(change).not.toHaveBeenCalled();
-    expect(screen.getByRole('button', { name: 'Page 1' })).toHaveAttribute('aria-current', 'page');
-    await userEvent.click(screen.getByRole('button', { name: 'Next' }));
-    expect(change).toHaveBeenCalledWith(2);
-    rerender(
-      <Pagination
-        label="Pages"
-        page={10}
-        pages={10}
-        onPageChange={change}
-        previousLabel="Previous"
-        nextLabel="Next"
-        previousDisabledReason="First page"
-        nextDisabledReason="Last page"
-        pageLabel={(n) => `Page ${n}`}
-      />,
-    );
-    expect(screen.getByRole('button', { name: 'Next' })).toHaveAccessibleDescription('Last page');
-    await userEvent.click(screen.getByRole('button', { name: 'Next' }));
-    expect(change).toHaveBeenCalledTimes(1);
-  });
   it('passes selected files to the caller', async () => {
     const onFiles = vi.fn();
     const file = new File(['image'], 'photo.png', { type: 'image/png' });

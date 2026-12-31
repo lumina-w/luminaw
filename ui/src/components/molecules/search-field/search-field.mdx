@@ -1,0 +1,368 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import * as SearchFieldStories from './search-field.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
+import { ComponentTokens, PracticeExample, PropsTable, ThemePreview } from '@/foundations/blocks';
+
+<Meta of={SearchFieldStories} />
+
+# SearchField
+
+## Overview
+
+**Status:** `beta`
+
+A search field is a text field that searches a list.
+
+It is an [Input](?path=/docs/atoms-input--docs) with an [Icon](?path=/docs/atoms-icon--docs), a [Kbd](?path=/docs/atoms-kbd--docs) while it is empty and an [IconButton](?path=/docs/atoms-iconbutton--docs) that empties it.
+
+## When to use
+
+- **A list the person filters by typing:** clients, articles.
+- **A value of a form:** Use [Input](?path=/docs/atoms-input--docs) instead.
+- **A few fixed options:** Use [SegmentedFilter](?path=/docs/molecules-segmentedfilter--docs) instead.
+
+## Anatomy
+
+1. **Icon:** a magnifying glass, hidden from assistive technology.
+2. **Text:** what the person looks for.
+3. **Shortcut (optional):** the key that moves the focus here, while empty.
+4. **Clear:** empties the field, once there is text.
+
+<ThemePreview of={SearchFieldStories.Playground} layout="light" />
+
+## Variants
+
+It stands alone or inside a field.
+
+### Default
+
+Named by `aria-label`.
+
+**When to use:** a toolbar with no room for a label.
+
+**When not to use:** a form.
+
+<ThemePreview of={SearchFieldStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Icon', component: 'Atoms/Icon', token: '--w-size-icon-md', value: 'magnifying glass' },
+    { part: 'Border', component: 'Atoms/Input', token: '--w-color-border-strong' },
+  ]}
+/>
+
+### With a shortcut
+
+`shortcut` shows the key while empty.
+
+**When to use:** a search the whole app opens.
+
+**When not to use:** a key that does nothing.
+
+<ThemePreview of={SearchFieldStories.WithShortcut} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Key', component: 'Atoms/Kbd' }]} />
+
+### With text
+
+The button that empties it takes the end.
+
+**When to use:** the person has typed.
+
+**When not to use:** an empty field.
+
+<ThemePreview of={SearchFieldStories.Filled} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Button', component: 'Atoms/IconButton', value: 'field' }]}
+/>
+
+### In a field
+
+With a visible label and a helper.
+
+**When to use:** a form or a wide screen.
+
+**When not to use:** a toolbar.
+
+<ThemePreview of={SearchFieldStories.InField} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Label', component: 'Molecules/Field', token: '--w-font-label-md-size' }]}
+/>
+
+## Sizes
+
+### Default
+
+One size, the height of every field.
+
+**When to use:** every search.
+
+**When not to use:** a smaller field.
+
+<ThemePreview of={SearchFieldStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Height', component: 'Atoms/Input', token: '--w-size-input' }]}
+/>
+
+## States
+
+It has the states of Input.
+
+### Hover
+
+A pointer is over it.
+
+**When to use:** shown by the browser.
+
+**When not to use:** telling fields apart.
+
+<ThemePreview of={SearchFieldStories.Hover} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Border', component: 'Atoms/Input', token: '--w-color-text-secondary' }]}
+/>
+
+### Focus
+
+It has keyboard focus.
+
+**When to use:** shown by the browser.
+
+**When not to use:** never removed or restyled.
+
+<ThemePreview of={SearchFieldStories.Focus} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Focus outline width', token: '--w-focus-ring-width' },
+    { part: 'Focus outline offset', token: '--w-focus-ring-offset' },
+    { part: 'Focus outline colour', token: '--w-color-focus-ring', utility: 'outline-focus' },
+  ]}
+/>
+
+### Invalid
+
+With `invalid`, the border is red.
+
+**When to use:** a text that is too short.
+
+**When not to use:** a search with no results.
+
+<ThemePreview of={SearchFieldStories.Invalid} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Border', component: 'Atoms/Input', token: '--w-color-status-danger' }]}
+/>
+
+### Read only
+
+With `readOnly`, it cannot be emptied.
+
+**When to use:** a search set by a link.
+
+**When not to use:** a search the person can change.
+
+<ThemePreview of={SearchFieldStories.ReadOnly} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Surface', component: 'Atoms/Input', token: '--w-color-bg-subtle' }]}
+/>
+
+### Disabled
+
+It keeps the focus and says why.
+
+**When to use:** there is nothing to search.
+
+**When not to use:** while results load.
+
+<ThemePreview of={SearchFieldStories.Disabled} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Opacity', component: 'Atoms/Input', token: '--w-opacity-disabled' }]}
+/>
+
+## Responsive
+
+### Phone
+
+It takes the width of its container.
+
+**Applies:** container below 768 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={SearchFieldStories.Narrow} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Width', utility: 'w-full', value: 'the container' }]}
+/>
+
+### Tablet
+
+Nothing changes.
+
+**Applies:** container from 768 to 1023 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={SearchFieldStories.Narrow} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Width', utility: 'w-full', value: 'the container' }]}
+/>
+
+### Desktop
+
+Nothing changes.
+
+**Applies:** container from 1024 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={SearchFieldStories.Narrow} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Width', utility: 'w-full', value: 'the container' }]}
+/>
+
+## Shared tokens
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Inset of the icon', token: '--w-space-3-5', utility: 'start-3.5' }]}
+/>
+
+## Props
+
+<PropsTable
+  of={SearchFieldStories}
+  requiredWhen={{
+    disabledReason: 'When disabled is true',
+  }}
+/>
+
+Every attribute of the native `input` passes through, except `type`; `className` goes to the box.
+
+## Accessibility
+
+- [2.1.1 Keyboard](https://www.w3.org/TR/WCAG22/#keyboard). Every function works from a keyboard. Enter searches and Escape empties the field.
+- [3.3.2 Labels or Instructions](https://www.w3.org/TR/WCAG22/#labels-or-instructions). A field that needs input has a label or instructions. It is named by a label or by `aria-label`, never by its placeholder.
+- [4.1.2 Name, Role, Value](https://www.w3.org/TR/WCAG22/#name-role-value). Controls expose their name, role and state. A disabled field stays reachable and says why.
+
+<table>
+  <thead>
+    <tr>
+      <th>Key</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <kbd>Tab</kbd>
+      </td>
+      <td>Moves to the field, then to the clear button.</td>
+    </tr>
+    <tr>
+      <td>
+        <kbd>Enter</kbd>
+      </td>
+      <td>Searches.</td>
+    </tr>
+    <tr>
+      <td>
+        <kbd>Escape</kbd>
+      </td>
+      <td>Empties the field.</td>
+    </tr>
+  </tbody>
+</table>
+
+## Content
+
+- **Name:** what it searches: Search clients.
+- **Placeholder:** what the person can type: Name or city.
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Name what it searches.
+        <PracticeExample>
+          <code>{'aria-label="Search clients"'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Leave it unnamed.
+        <PracticeExample>
+          <code>{'<SearchField placeholder="Search" />'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Wait before asking the server.
+        <PracticeExample>
+          <code>{'useDebounce(value, 300)'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Ask on every key.
+        <PracticeExample>
+          <code>{'onValueChange={fetchClients}'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Say what can be typed.
+        <PracticeExample>
+          <code>{'placeholder="Name or city"'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Repeat the name.
+        <PracticeExample>
+          <code>{'placeholder="Search clients"'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Show a key that works.
+        <PracticeExample>
+          <code>{'shortcut="/"'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Show it as decoration.
+        <PracticeExample>
+          <code>{'shortcut="Ctrl+Alt+F9"'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>

@@ -1,0 +1,299 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import * as FieldStories from './field.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
+import { ComponentTokens, PracticeExample, PropsTable, ThemePreview } from '@/foundations/blocks';
+
+<Meta of={FieldStories} />
+
+# Field
+
+## Overview
+
+**Status:** `beta`
+
+A field is a label, its control and one message under it, linked for assistive technology.
+
+It joins a [Label](?path=/docs/atoms-label--docs), a [HelperText](?path=/docs/atoms-helpertext--docs) and an [ErrorText](?path=/docs/atoms-errortext--docs) around the control you draw.
+
+## When to use
+
+- **One control of a form:** an input, a text area, a select.
+- **A checkbox or a switch:** Use [Checkbox](?path=/docs/atoms-checkbox--docs) instead; it has its own label.
+
+## Anatomy
+
+1. **Label:** the visible name, with an asterisk or the word for optional.
+2. **Control:** the one you draw.
+3. **Message (optional):** the helper, or the error in its place.
+
+<ThemePreview of={FieldStories.Playground} layout="light" />
+
+## Variants
+
+Any control can go inside.
+
+### With a helper
+
+A sentence under the control.
+
+**When to use:** the label is not enough.
+
+**When not to use:** repeating the label.
+
+<ThemePreview of={FieldStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Label', component: 'Atoms/Label', token: '--w-font-label-md-size' },
+    { part: 'Helper', component: 'Atoms/HelperText', token: '--w-color-text-secondary' },
+  ]}
+/>
+
+### Required
+
+An asterisk after the label.
+
+**When to use:** a value the form needs.
+
+**When not to use:** every field is required; say it once.
+
+<ThemePreview of={FieldStories.Required} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Asterisk', component: 'Atoms/Label', token: '--w-color-status-danger' }]}
+/>
+
+### Optional
+
+A word after the label.
+
+**When to use:** one or two fields may be skipped.
+
+**When not to use:** most fields may be skipped.
+
+<ThemePreview of={FieldStories.Optional} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Text', component: 'Atoms/Label', token: '--w-color-text-secondary' }]}
+/>
+
+### No helper
+
+Only the label and the control.
+
+**When to use:** the label says it all.
+
+**When not to use:** a value with a format.
+
+<ThemePreview of={FieldStories.NoHelper} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap', token: '--w-space-2', utility: 'gap-2' }]} />
+
+### Another control
+
+Here, a text area.
+
+**When to use:** long text.
+
+**When not to use:** one line.
+
+<ThemePreview of={FieldStories.WithTextarea} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap', token: '--w-space-2', utility: 'gap-2' }]} />
+
+## Sizes
+
+### Default
+
+One size; it is as wide as its container.
+
+**When to use:** a form of one or two columns.
+
+**When not to use:** a row of a table.
+
+<ThemePreview of={FieldStories.Playground} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap', token: '--w-space-2', utility: 'gap-2' }]} />
+
+## States
+
+The states are those of the control.
+
+### Invalid
+
+With `error`, the message is the error and the control has a red border.
+
+**When to use:** after checking the value.
+
+**When not to use:** while the person types the first time.
+
+<ThemePreview of={FieldStories.Invalid} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Error', component: 'Atoms/ErrorText', token: '--w-color-status-danger' }]}
+/>
+
+### Disabled
+
+Set it on the control, with its reason.
+
+**When to use:** a value someone else sets.
+
+**When not to use:** a value the person can fix.
+
+<ThemePreview of={FieldStories.Disabled} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Opacity', token: '--w-opacity-disabled' }]} />
+
+### Focus
+
+The control has keyboard focus.
+
+**When to use:** shown by the browser.
+
+**When not to use:** never removed or restyled.
+
+<ThemePreview of={FieldStories.Focus} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Focus outline width', token: '--w-focus-ring-width' },
+    { part: 'Focus outline offset', token: '--w-focus-ring-offset' },
+    { part: 'Focus outline colour', token: '--w-color-focus-ring', utility: 'outline-focus' },
+  ]}
+/>
+
+## Responsive
+
+### Phone
+
+It takes the width of its container and its texts wrap.
+
+**Applies:** container below 768 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={FieldStories.LongText} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Texts', value: 'wrap' }]} />
+
+### Tablet
+
+Nothing changes.
+
+**Applies:** container from 768 to 1023 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={FieldStories.LongText} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Texts', value: 'wrap' }]} />
+
+### Desktop
+
+Nothing changes.
+
+**Applies:** container from 1024 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={FieldStories.LongText} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Texts', value: 'wrap' }]} />
+
+## Shared tokens
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap', token: '--w-space-2', utility: 'gap-2' }]} />
+
+## Props
+
+<PropsTable of={FieldStories} />
+
+Every attribute of the native `div` passes through, except `id`, which goes to the control. `children` is a function that takes `id`, `aria-describedby`, `invalid`, `required` and `placeholder`.
+
+## Accessibility
+
+- [1.3.1 Info and Relationships](https://www.w3.org/TR/WCAG22/#info-and-relationships). Structure shown visually is also in the markup. The label and the message are linked to the control.
+- [3.3.1 Error Identification](https://www.w3.org/TR/WCAG22/#error-identification). An error is identified and described in text. The error is text, linked to the control, never only a red border.
+- [3.3.2 Labels or Instructions](https://www.w3.org/TR/WCAG22/#labels-or-instructions). A field that needs input has a label or instructions. The label is always visible.
+
+Field adds no keyboard interaction; the control has its own.
+
+## Content
+
+- **Label:** a noun: Email, Company.
+- **Helper:** one sentence about what to write.
+- **Error:** what to do: Write an address with an @.
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Say how to fix it.
+        <PracticeExample>
+          <code>{'error="Write an address with an @."'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Say only that it is wrong.
+        <PracticeExample>
+          <code>{'error="Invalid"'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Keep the label.
+        <PracticeExample>
+          <code>{'label="Email"'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Use the placeholder as a label.
+        <PracticeExample>
+          <code>{'placeholder="Email"'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Pass the props to the control.
+        <PracticeExample>
+          <code>{'{(control) => <Input {...control} />}'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Drop them.
+        <PracticeExample>
+          <code>{'{() => <Input />}'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Mark the few that differ.
+        <PracticeExample>
+          <code>{'optionalText="Optional"'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Mark all of them.
+        <PracticeExample>
+          <code>{'<Field required /> × 9'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>

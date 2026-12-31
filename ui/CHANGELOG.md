@@ -41,6 +41,11 @@ All notable changes to `@lumina-w/w-ui` are documented here, in
 - **Breaking.** `CheckProps` is now `CheckboxProps`. A disabled `Input`, `Textarea`, `Checkbox`, `Radio`, `Switch`, `Slider` or `Select` sets `aria-disabled` and keeps its focus, so a form still sends its value (`Select` does not).
 - `Textarea` takes `readOnlyReason`.
 - `Text` and `Heading` live in one folder each; their props are the ones of the native element.
+- **Breaking.** `Pagination` takes `pageCount`, `firstPageReason` and `lastPageReason` in place of `pages`,
+  `previousDisabledReason` and `nextDisabledReason`, and needs `status`; it shows nothing for a single page.
+- **Breaking.** `Disclosure` and the items of `Accordion` need a `disabledReason` when `disabled`.
+- `Field` shows its error in the place of the helper, not under it.
+- `ResponsiveTabs` follows the width of its container, not of the window.
 - **Breaking.** `SocialLinks` has no `size`.
 - **Breaking.** `Spinner` draws the Lucide loader through `Icon` and its sizes are `sm` and `md`;
   `lg` is gone, so the spinner of `DataState` is now 20 px.
@@ -63,6 +68,8 @@ All notable changes to `@lumina-w/w-ui` are documented here, in
 ### Removed
 
 - **Breaking.** The `w-icon-button` classes and the `IconButtonSize` type.
+- **Breaking.** The `w-search`, `w-tabs`, `w-responsive-tabs`, `w-segmented`, `w-menu`, `w-disclosure`,
+  `w-accordion` and `w-pagination` classes.
 - **Breaking.** The `w-notice`, `w-empty-state`, `w-section-card`, `w-approval-item`, `w-share-actions`,
   `w-code-block` and `w-stepper` classes.
 - **Breaking.** The `w-breadcrumbs`, `w-section-header`, `w-page-intro`, `w-social-links` and

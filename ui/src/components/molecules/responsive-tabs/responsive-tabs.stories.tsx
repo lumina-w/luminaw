@@ -1,51 +1,102 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Text } from '@/components/atoms/text';
-import { ResponsiveTabs } from '@/components/molecules/responsive-tabs/responsive-tabs';
-import { Modes } from '@/components/story-kit';
+import { CreditCard, ShieldCheck, User } from 'lucide-react';
+import { ResponsiveTabs } from '@/components/molecules/responsive-tabs';
 
-const items = [
-  {
-    value: 'summary',
-    label: 'Resumen',
-    icon: 'squares-four' as const,
-    content: <Text>Resumen del mes.</Text>,
-  },
-  {
-    value: 'prospects',
-    label: 'Prospectos',
-    icon: 'users' as const,
-    content: <Text>38 prospectos.</Text>,
-  },
-  {
-    value: 'money',
-    label: 'Dinero',
-    icon: 'coin' as const,
-    content: <Text>Ingresos y gastos.</Text>,
-  },
-  {
-    value: 'reports',
-    label: 'Reportes',
-    icon: 'chart-bar' as const,
-    content: null,
-    disabled: true,
-    disabledReason: 'Disponible cuando cierre el mes',
-  },
-];
-
+// Only Docs and Playground are listed; the other stories are tested and shown by the Docs page.
 const meta = {
   title: 'Molecules/ResponsiveTabs',
-  tags: ['experimental'],
   component: ResponsiveTabs,
-  args: { items, label: 'Secciones', pickerLabel: 'Sección' },
+  tags: ['beta'],
+  args: {
+    label: 'Account settings',
+    pickerLabel: 'Section',
+    items: [
+      { value: 'profile', label: 'Profile', icon: User, content: 'Your name and your photo.' },
+      {
+        value: 'security',
+        label: 'Security',
+        icon: ShieldCheck,
+        content: 'Your password and your sessions.',
+      },
+      {
+        value: 'billing',
+        label: 'Billing',
+        icon: CreditCard,
+        content: 'Your plan and your invoices.',
+      },
+    ],
+  },
+  decorators: [
+    (Story) => (
+      <div className="w-full">
+        <Story />
+      </div>
+    ),
+  ],
 } satisfies Meta<typeof ResponsiveTabs>;
+
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/** Tabs from 768px; a select below. Resize the viewport to see the switch. */
-export const Default: Story = {
-  render: (args) => (
-    <Modes>
-      <ResponsiveTabs {...args} />
-    </Modes>
-  ),
+export const Playground: Story = {};
+
+export const Narrow: Story = {
+  tags: ['!dev'],
+  decorators: [
+    (Story) => (
+      <div className="w-80 max-w-full">
+        <Story />
+      </div>
+    ),
+  ],
+};
+export const Wide: Story = {
+  tags: ['!dev'],
+  decorators: [
+    (Story) => (
+      <div className="w-200">
+        <Story />
+      </div>
+    ),
+  ],
+};
+export const Focus: Story = {
+  tags: ['!dev'],
+  parameters: { pseudo: { focusVisible: ['[role=combobox]'] } },
+  decorators: [
+    (Story) => (
+      <div className="w-80 max-w-full">
+        <Story />
+      </div>
+    ),
+  ],
+};
+export const Disabled: Story = {
+  tags: ['!dev'],
+  args: {
+    items: [
+      { value: 'profile', label: 'Profile', icon: User, content: 'Your name and your photo.' },
+      {
+        value: 'security',
+        label: 'Security',
+        icon: ShieldCheck,
+        content: 'Your password and your sessions.',
+      },
+      {
+        value: 'billing',
+        label: 'Billing',
+        icon: CreditCard,
+        content: '',
+        disabled: true,
+        disabledReason: 'Only the owner sees it',
+      },
+    ],
+  },
+  decorators: [
+    (Story) => (
+      <div className="w-200">
+        <Story />
+      </div>
+    ),
+  ],
 };

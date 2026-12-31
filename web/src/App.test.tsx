@@ -270,12 +270,13 @@ describe('Lúmina W OS frontend', () => {
 
     await screen.findByRole('heading', { name: 'Home' });
     const [account] = screen.getAllByRole('button', { name: 'Valentina Ramirez Owner' });
-    expect(account).toHaveClass('w-menu__identity');
+    expect(account).toHaveAttribute('data-menu-identity');
     expect(account.querySelector('img')).toHaveAttribute('src', '/api/v1/users/1/photo/?v=1');
     await user.click(account);
     const [menu] = screen.getAllByRole('menu', { name: 'Valentina Ramirez Owner' });
-    expect(within(menu).getByRole('menuitem', { name: 'Sign out' })).toHaveClass(
-      'w-menu__item--danger',
+    expect(within(menu).getByRole('menuitem', { name: 'Sign out' })).toHaveAttribute(
+      'data-menu-item',
+      'danger',
     );
     await user.click(within(menu).getByRole('menuitem', { name: 'Profile' }));
     expect(await screen.findByRole('heading', { level: 1, name: 'Profile' })).toBeInTheDocument();

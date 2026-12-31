@@ -54,16 +54,13 @@ const stories = [
   'molecules-notice--playground',
   'molecules-stat--default',
   'molecules-breadcrumbs--playground',
-  'molecules-tabs--default',
+  'molecules-tabs--playground',
   'molecules-pageloader--default',
-  'molecules-field--default',
-  'molecules-dropdownmenu--default',
-  'molecules-segmentedfilter--default',
+  'molecules-field--playground',
+  'molecules-dropdownmenu--playground',
+  'molecules-segmentedfilter--playground',
   'molecules-toast--default',
-  'molecules-field--search',
-  'molecules-field--dropdown',
-  'molecules-field--textarea',
-  'molecules-disclosure--default',
+  'molecules-disclosure--playground',
 ];
 
 for (const theme of ['light', 'dark']) {

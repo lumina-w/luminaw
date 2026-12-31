@@ -19,7 +19,8 @@ import { Text } from '@/components/atoms/text';
 import { Button } from '@/components/atoms/button';
 import { DropdownMenu } from '@/components/molecules/dropdown-menu/dropdown-menu';
 import { SegmentedFilter } from '@/components/molecules/segmented-filter/segmented-filter';
-import { Accordion, Disclosure } from '@/components/molecules/disclosure/disclosure';
+import { Accordion } from '@/components/molecules/accordion/accordion';
+import { Disclosure } from '@/components/molecules/disclosure/disclosure';
 
 /*
  * Molecules combine atoms into one small unit with a single job (a mark with its wordmark, a

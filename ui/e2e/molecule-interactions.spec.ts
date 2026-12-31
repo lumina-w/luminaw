@@ -1,8 +1,8 @@
 import { expect, test } from '@playwright/test';
 
 test('sign out and its icon share the danger color', async ({ page }) => {
-  await page.goto('/iframe.html?id=molecules-dropdownmenu--default&viewMode=story');
-  await page.getByRole('button', { name: 'Account' }).first().click();
+  await page.goto('/iframe.html?id=molecules-dropdownmenu--identity&viewMode=story');
+  await page.getByRole('button', { name: 'Ana Torres Owner' }).click();
   const item = page.getByRole('menuitem', { name: 'Sign out' }).first();
   await expect(item).toBeVisible();
   const colors = await item.evaluate((node) => ({
@@ -10,7 +10,7 @@ test('sign out and its icon share the danger color', async ({ page }) => {
     icon: getComputedStyle(node.querySelector('svg')!).color,
   }));
   expect(colors.icon).toBe(colors.text);
-  await expect(item).toHaveClass(/w-menu__item--danger/);
+  await expect(item).toHaveAttribute('data-menu-item', 'danger');
 });
 
 test('code block wraps long content within the viewport', async ({ page }) => {
@@ -58,18 +58,17 @@ test('confirmation dialog traps focus and restores it when cancelled', async ({ 
 });
 
 test('pagination changes its current page', async ({ page }) => {
-  await page.goto('/iframe.html?id=molecules-pagination--default&viewMode=story');
-  const surface = page.getByRole('region', { name: 'light surface' });
-  await surface.getByRole('button', { name: 'Next' }).click();
-  await expect(surface.getByRole('button', { name: 'Page 2' })).toHaveAttribute(
+  await page.goto('/iframe.html?id=molecules-pagination--playground&viewMode=story');
+  await page.getByRole('button', { name: 'Next page' }).click();
+  await expect(page.getByRole('button', { name: 'Page 2' })).toHaveAttribute(
     'aria-current',
     'page',
   );
 });
 
 test('tab list never scrolls vertically', async ({ page }) => {
-  await page.goto('/iframe.html?id=molecules-tabs--default&viewMode=story');
-  const list = page.locator('.w-tabs__list').first();
+  await page.goto('/iframe.html?id=molecules-tabs--playground&viewMode=story');
+  const list = page.locator('[data-tabs-list]').first();
   await expect(list).toBeVisible();
   expect(await list.evaluate((node) => node.scrollHeight <= node.clientHeight)).toBe(true);
   expect(await list.evaluate((node) => getComputedStyle(node).overflowY)).toBe('hidden');

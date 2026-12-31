@@ -99,9 +99,10 @@ Pending, in order:
     molecules: `Byline`, `Meta`, `Quote`, `Bento`, `Row`, `FloatingActions`, `ProjectBrief`,
     `Logo`, `Breadcrumbs`, `SectionHeader`, `PageIntro`, `SocialLinks`, `ChipList`, `FilterBar`,
     `Marquee`, `Notice`, `EmptyState`, `SectionCard`, `ApprovalItem`, `ShareActions`, `CodeBlock`,
-    `Stepper`.
+    `Stepper`, `Field`, `SearchField`, `SegmentedFilter`, `Tabs`, `ResponsiveTabs`, `Disclosure`,
+    `Accordion`, `DropdownMenu`, `Pagination`.
   - Next: the molecules, the organisms and the templates. The folders left are the `legacyPages` list of `tests/docs-rules.ts`:
-    23 molecules, 50 organisms and 9 templates; a folder leaves the list when it migrates.
+    15 molecules, 50 organisms and 9 templates; a folder leaves the list when it migrates.
   - Folders that hold several components are split first: `card`, `chip-list`, `cookie-consent`,
     `dialog`, `disclosure`, `money`, `section-header` and `toast` in molecules.
   - The `test:visual` baselines are not updated for these changes.

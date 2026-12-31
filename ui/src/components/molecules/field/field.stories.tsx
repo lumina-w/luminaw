@@ -1,151 +1,85 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Input } from '@/components/atoms/input';
-import { Textarea as TextareaControl } from '@/components/atoms/textarea';
-import { Select } from '@/components/atoms/select';
-import { Field } from '@/components/molecules/field/field';
-import { SearchField } from '@/components/molecules/search-field/search-field';
-import { Modes } from '@/components/story-kit';
+import { Textarea } from '@/components/atoms/textarea';
+import { Field } from '@/components/molecules/field';
 
-const meta = { title: 'Molecules/Field', tags: ['experimental'], component: Field } satisfies Meta;
+// Only Docs and Playground are listed; the other stories are tested and shown by the Docs page.
+const meta = {
+  title: 'Molecules/Field',
+  component: Field,
+  tags: ['beta'],
+  args: {
+    label: 'Email',
+    helper: 'We reply in one working day.',
+    placeholder: 'ana@example.com',
+    children: (control) => <Input {...control} type="email" />,
+  },
+  decorators: [
+    (Story) => (
+      <div className="w-80 max-w-full">
+        <Story />
+      </div>
+    ),
+  ],
+} satisfies Meta<typeof Field>;
+
 export default meta;
-type Story = StoryObj;
+type Story = StoryObj<typeof meta>;
 
-const options = [
-  { value: 'web', label: 'Website' },
-  { value: 'saas', label: 'SaaS' },
-];
+export const Playground: Story = {};
 
-export const Default: Story = {
-  render: () => (
-    <Modes>
-      <div className="grid w-full gap-5">
-        <Field label="Email" helper="We reply within one business day." required>
-          {(control) => <Input {...control} type="email" placeholder="you@company.com" />}
-        </Field>
-        <Field label="Email, filled">
-          {(control) => <Input {...control} type="email" defaultValue="ana@example.com" />}
-        </Field>
-        <Field label="Email, error" error="Enter a valid email address.">
-          {(control) => <Input {...control} type="email" defaultValue="ana@" />}
-        </Field>
-        <Field label="Email, disabled">
-          {(control) => (
-            <Input
-              {...control}
-              disabled
-              disabledReason="Set by your account"
-              defaultValue="ana@example.com"
-            />
-          )}
-        </Field>
-      </div>
-    </Modes>
-  ),
+export const Required: Story = {
+  tags: ['!dev'],
+  args: { required: true },
 };
-
-export const Search: Story = {
-  render: () => (
-    <Modes>
-      <div className="grid w-full gap-5">
-        <Field label="Search">
-          {(control) => <SearchField {...control} placeholder="Search posts" shortcut="/" />}
-        </Field>
-        <Field label="Search, filled">
-          {(control) => <SearchField {...control} defaultValue="design system" />}
-        </Field>
-        <Field label="Search, error" error="Enter at least two characters.">
-          {(control) => <SearchField {...control} defaultValue="a" />}
-        </Field>
-        <Field label="Search, disabled">
-          {(control) => (
-            <SearchField
-              {...control}
-              disabled
-              disabledReason="Indexing in progress"
-              placeholder="Search posts"
-            />
-          )}
-        </Field>
-      </div>
-    </Modes>
-  ),
+export const Optional: Story = {
+  tags: ['!dev'],
+  args: { optionalText: 'Optional' },
 };
-
-export const Dropdown: Story = {
-  render: () => (
-    <Modes>
-      <div className="grid w-full gap-5">
-        <Field label="Service" optionalText="Optional">
-          {(control) => (
-            <Select
-              {...control}
-              options={options}
-              emptyText="No services available"
-              placeholder="Choose a service"
-            />
-          )}
-        </Field>
-        <Field label="Service, selected">
-          {(control) => (
-            <Select
-              {...control}
-              options={options}
-              emptyText="No services available"
-              defaultValue="web"
-            />
-          )}
-        </Field>
-        <Field label="Service, error" error="Choose a service.">
-          {(control) => (
-            <Select
-              {...control}
-              options={options}
-              emptyText="No services available"
-              placeholder="Choose a service"
-            />
-          )}
-        </Field>
-        <Field label="Service, disabled">
-          {(control) => (
-            <Select
-              {...control}
-              options={options}
-              emptyText="No services available"
-              placeholder="Choose a service"
-              disabled
-              disabledReason="Service is locked"
-            />
-          )}
-        </Field>
-      </div>
-    </Modes>
-  ),
+export const NoHelper: Story = {
+  tags: ['!dev'],
+  args: { helper: undefined },
 };
-
-export const Textarea: Story = {
-  render: () => (
-    <Modes>
-      <div className="grid w-full gap-5">
-        <Field label="Project details">
-          {(control) => <TextareaControl {...control} placeholder="Describe your project" />}
-        </Field>
-        <Field label="Project details, filled">
-          {(control) => <TextareaControl {...control} defaultValue="A new website" />}
-        </Field>
-        <Field label="Project details, error" error="Add more details.">
-          {(control) => <TextareaControl {...control} defaultValue="Website" />}
-        </Field>
-        <Field label="Project details, disabled">
-          {(control) => (
-            <TextareaControl
-              {...control}
-              disabled
-              disabledReason="Project is closed"
-              defaultValue="A new website"
-            />
-          )}
-        </Field>
+export const WithTextarea: Story = {
+  tags: ['!dev'],
+  args: {
+    label: 'Message',
+    placeholder: 'What do you need?',
+    children: (control) => <Textarea {...control} />,
+  },
+};
+export const Invalid: Story = {
+  tags: ['!dev'],
+  args: {
+    error: 'Write an address with an @.',
+    children: (control) => <Input {...control} defaultValue="ana" type="email" />,
+  },
+};
+export const Disabled: Story = {
+  tags: ['!dev'],
+  args: {
+    children: (control) => (
+      <Input
+        {...control}
+        defaultValue="ana@example.com"
+        disabled
+        disabledReason="Your company sets it"
+      />
+    ),
+  },
+};
+export const Focus: Story = {
+  tags: ['!dev'],
+  parameters: { pseudo: { focusVisible: ['input'] } },
+};
+export const LongText: Story = {
+  tags: ['!dev'],
+  args: { helper: 'We only use it to answer you, and we reply in one working day.' },
+  decorators: [
+    (Story) => (
+      <div className="w-60">
+        <Story />
       </div>
-    </Modes>
-  ),
+    ),
+  ],
 };

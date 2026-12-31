@@ -1,7 +1,15 @@
 'use client';
 
 import * as RadixTooltip from '@radix-ui/react-tooltip';
-import { cloneElement, type ReactElement, useId, useLayoutEffect, useRef, useState } from 'react';
+import {
+  cloneElement,
+  type ComponentProps,
+  type ReactElement,
+  useId,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from 'react';
 import { VisuallyHidden } from '@/components/atoms/visually-hidden/visually-hidden';
 import { cn } from '@/lib/cn';
 import { createFloatingLayer } from '@/lib/floating-layer';
@@ -22,6 +30,15 @@ function tooltipLayer(trigger: Element): HTMLElement {
   const layer = createFloatingLayer(host, 'var(--w-z-index-overlay)');
   layer.setAttribute('data-tooltip-layer', '');
   return layer;
+}
+
+/**
+ * The box around the trigger, without the description Radix gives it: that one points to the bubble,
+ * which is hidden from assistive technology. The control inside carries the real one, and a list of
+ * tabs allows no described element between itself and its tabs.
+ */
+function TriggerBox(props: ComponentProps<'span'>) {
+  return <span {...props} aria-describedby={undefined} />;
 }
 
 export type TooltipSide = 'top' | 'right' | 'bottom' | 'left';
@@ -114,14 +131,14 @@ export function Tooltip({
     <RadixTooltip.Provider delayDuration={timing.tooltipDelay}>
       <RadixTooltip.Root defaultOpen={defaultOpen} open={open} onOpenChange={changeOpen}>
         <RadixTooltip.Trigger asChild>
-          <span
+          <TriggerBox
             ref={trigger}
             data-tooltip-trigger=""
             className={cn('relative inline-flex', className)}
           >
             {describeChild ? cloneElement(children, { 'aria-describedby': describedBy }) : children}
             <VisuallyHidden id={descriptionId}>{content}</VisuallyHidden>
-          </span>
+          </TriggerBox>
         </RadixTooltip.Trigger>
         <RadixTooltip.Portal container={layer}>
           <RadixTooltip.Content

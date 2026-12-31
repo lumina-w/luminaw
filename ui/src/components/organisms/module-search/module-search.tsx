@@ -174,6 +174,7 @@ export function ModuleSearch({
             aria-controls={listId}
             aria-expanded={results.length > 0}
             aria-label={placeholder}
+            className="min-w-0"
             clearLabel={clearLabel}
             onKeyDown={onKeyDown}
             onValueChange={(value) => {

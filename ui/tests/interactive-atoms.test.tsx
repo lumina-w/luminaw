@@ -1,11 +1,10 @@
-import { act, fireEvent, render, screen } from '@testing-library/react';
+import { act, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import {
   Breadcrumbs,
   IconButton,
   PageLoader,
-  Tabs,
   Tooltip,
   internalNavigation,
   pageLoaderTiming,
@@ -74,107 +73,6 @@ describe('Breadcrumbs', () => {
     expect(screen.queryByRole('link', { name: 'Post' })).toBeNull();
     expect(screen.getByText('Post')).toHaveAttribute('aria-current', 'page');
     expect(screen.getByText('Section')).not.toHaveAttribute('aria-current');
-  });
-});
-
-describe('Tabs', () => {
-  const items = [
-    {
-      value: 'off',
-      label: 'Off',
-      icon: 'user' as const,
-      content: 'Nothing',
-      disabled: true,
-      disabledReason: 'Owners only',
-    },
-    { value: 'a', label: 'Profile', icon: 'user' as const, content: 'Profile panel' },
-    { value: 'b', label: 'Security', icon: 'shield-check' as const, content: 'Security panel' },
-    { value: 'c', label: 'Billing', icon: 'user' as const, content: 'Billing panel' },
-  ];
-
-  it('selects the first enabled tab and moves with the keyboard', async () => {
-    const onValueChange = vi.fn();
-    render(<Tabs items={items} label="Account" onValueChange={onValueChange} />);
-    expect(screen.getByRole('tablist', { name: 'Account' })).toBeInTheDocument();
-    const profile = screen.getByRole('tab', { name: 'Profile' });
-    expect(profile).toHaveAttribute('aria-selected', 'true');
-    expect(screen.getByRole('tabpanel', { name: 'Profile' })).toHaveTextContent('Profile panel');
-
-    profile.focus();
-    await userEvent.keyboard('{ArrowRight}');
-    expect(screen.getByRole('tab', { name: 'Security' })).toHaveFocus();
-    expect(onValueChange).toHaveBeenLastCalledWith('b');
-    await userEvent.keyboard('{End}');
-    expect(screen.getByRole('tab', { name: 'Billing' })).toHaveAttribute('aria-selected', 'true');
-    await userEvent.keyboard('{ArrowRight}');
-    expect(profile).toHaveFocus();
-    await userEvent.keyboard('{ArrowLeft}');
-    expect(screen.getByRole('tab', { name: 'Billing' })).toHaveFocus();
-    await userEvent.keyboard('{Home}');
-    expect(profile).toHaveFocus();
-    await userEvent.keyboard('x');
-    expect(profile).toHaveFocus();
-    await userEvent.click(screen.getByRole('tab', { name: 'Security' }));
-    expect(screen.getByRole('tabpanel', { name: 'Security' })).toBeVisible();
-  });
-
-  it('follows a controlled value', () => {
-    render(<Tabs items={items} label="Account" value="c" />);
-    expect(screen.getByRole('tab', { name: 'Billing' })).toHaveAttribute('tabindex', '0');
-  });
-
-  it('starts on a default value', () => {
-    render(<Tabs defaultValue="b" items={items} label="Account" />);
-    expect(screen.getByRole('tab', { name: 'Security' })).toHaveAttribute('aria-selected', 'true');
-  });
-
-  it('keeps an enabled tab reachable when the requested value is disabled', () => {
-    render(<Tabs defaultValue="off" items={items} label="Account" />);
-    expect(screen.getByRole('tab', { name: 'Profile' })).toHaveAttribute('tabindex', '0');
-    expect(screen.getByRole('tabpanel', { name: 'Profile' })).toBeVisible();
-  });
-});
-
-describe('Tabs height', () => {
-  it('eases the panel area to the height of the selected panel', () => {
-    const observers: (() => void)[] = [];
-    vi.stubGlobal(
-      'ResizeObserver',
-      class {
-        constructor(callback: () => void) {
-          observers.push(callback);
-        }
-        observe() {}
-        disconnect() {}
-      },
-    );
-    const heights: Record<string, number> = { Short: 40, Tall: 300 };
-    vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockImplementation(function (
-      this: HTMLElement,
-    ) {
-      return heights[this.textContent ?? ''] ?? 0;
-    });
-    render(
-      <Tabs
-        label="Sizes"
-        items={[
-          { value: 'short', label: 'One', icon: 'user', content: 'Short' },
-          { value: 'tall', label: 'Two', icon: 'user', content: 'Tall' },
-        ]}
-      />,
-    );
-    const area = document.querySelector('.w-tabs__panels') as HTMLElement;
-    act(() => observers.at(-1)!());
-    expect(area.style.height).toBe('40px');
-    expect(area).not.toHaveAttribute('data-resizing');
-    fireEvent.click(screen.getByRole('tab', { name: 'Two' }));
-    act(() => observers.at(-1)!());
-    expect(area.style.height).toBe('300px');
-    expect(area).toHaveAttribute('data-resizing');
-    fireEvent.transitionEnd(area);
-    expect(area).not.toHaveAttribute('data-resizing');
-    vi.unstubAllGlobals();
-    vi.restoreAllMocks();
   });
 });
 

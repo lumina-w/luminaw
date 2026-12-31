@@ -1,0 +1,401 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import * as DropdownMenuStories from './dropdown-menu.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
+import { ComponentTokens, PracticeExample, PropsTable, ThemePreview } from '@/foundations/blocks';
+
+<Meta of={DropdownMenuStories} />
+
+# DropdownMenu
+
+## Overview
+
+**Status:** `beta`
+
+A dropdown menu is a button that opens a list of actions.
+
+Its button is a [Button](?path=/docs/atoms-button--docs), an [IconButton](?path=/docs/atoms-iconbutton--docs) or the person with their [Avatar](?path=/docs/atoms-avatar--docs); its actions lead with an [Icon](?path=/docs/atoms-icon--docs), and a disabled one says why in a [Tooltip](?path=/docs/atoms-tooltip--docs).
+
+## When to use
+
+- **Several actions on one thing:** a post, a row, an account.
+- **A value of a form:** Use [Select](?path=/docs/atoms-select--docs) instead.
+- **One or two actions:** Use [Button](?path=/docs/atoms-button--docs) instead; they are seen at once.
+
+## Anatomy
+
+1. **Button:** text, an icon or the person.
+2. **List:** over the page, lined up with one edge of the button.
+3. **Action:** an icon and its text; those that delete go last, in red.
+
+<ThemePreview of={DropdownMenuStories.Playground} layout="light" />
+
+## Variants
+
+The button changes; the list does not.
+
+### Text
+
+The button is text alone.
+
+**When to use:** a card or a toolbar.
+
+**When not to use:** the main action.
+
+<ThemePreview of={DropdownMenuStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Button', component: 'Atoms/Button', value: 'ghost' }]}
+/>
+
+### Secondary
+
+With a border and a chevron.
+
+**When to use:** the button stands alone.
+
+**When not to use:** a row of a table.
+
+<ThemePreview of={DropdownMenuStories.Secondary} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Button', component: 'Atoms/Button', value: 'secondary' }]}
+/>
+
+### Icon only
+
+With `icon` and `iconOnly`.
+
+**When to use:** a row of a table.
+
+**When not to use:** actions people must find.
+
+<ThemePreview of={DropdownMenuStories.IconOnly} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Button', component: 'Atoms/IconButton', value: 'secondary' }]}
+/>
+
+### Person
+
+With `identity`.
+
+**When to use:** the account of the person who signed in.
+
+**When not to use:** another person.
+
+<ThemePreview of={DropdownMenuStories.Identity} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Photo', component: 'Atoms/Avatar', token: '--w-size-avatar-sm', value: 'sm' },
+    { part: 'Detail', token: '--w-color-text-secondary', utility: 'text-fg-muted' },
+  ]}
+/>
+
+### At the end
+
+With `align="end"`, the list grows to the start.
+
+**When to use:** a button at the end of its row.
+
+**When not to use:** a button at the start.
+
+<ThemePreview of={DropdownMenuStories.AlignEnd} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Position', utility: 'end-0', value: 'the end' }]}
+/>
+
+## Sizes
+
+`size` changes the button with text.
+
+### Medium
+
+The default.
+
+**When to use:** most places.
+
+**When not to use:** a dense row.
+
+<ThemePreview of={DropdownMenuStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Button', component: 'Atoms/Button', token: '--w-size-control-md', value: 'md' },
+    { part: 'Action', token: '--w-size-touch-target', utility: 'min-h-touch' },
+  ]}
+/>
+
+### Small
+
+With `size="sm"`.
+
+**When to use:** a dense toolbar.
+
+**When not to use:** a phone.
+
+<ThemePreview of={DropdownMenuStories.Small} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Button', component: 'Atoms/Button', token: '--w-size-control-sm', value: 'sm' }]}
+/>
+
+## States
+
+The list is open or closed.
+
+### Open
+
+The list shows and its first action has the focus.
+
+**When to use:** the person pressed the button.
+
+**When not to use:** when the page loads.
+
+<ThemePreview of={DropdownMenuStories.Open} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Surface', token: '--w-color-bg-surface', utility: 'bg-surface' },
+    { part: 'Border', token: '--w-color-border-strong', utility: 'border-border-strong' },
+    { part: 'Shadow', token: '--w-shadow-overlay' },
+    { part: 'Danger', token: '--w-color-status-danger', utility: 'text-danger' },
+  ]}
+/>
+
+### Hover
+
+A pointer is over the button.
+
+**When to use:** shown by the browser.
+
+**When not to use:** opening the list.
+
+<ThemePreview of={DropdownMenuStories.Hover} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Button', component: 'Atoms/Button' }]} />
+
+### Focus
+
+The button has keyboard focus.
+
+**When to use:** shown by the browser.
+
+**When not to use:** never removed or restyled.
+
+<ThemePreview of={DropdownMenuStories.Focus} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Focus outline width', token: '--w-focus-ring-width' },
+    { part: 'Focus outline offset', token: '--w-focus-ring-offset' },
+    { part: 'Focus outline colour', token: '--w-color-focus-ring', utility: 'outline-focus' },
+  ]}
+/>
+
+### Disabled action
+
+It keeps the focus and says why.
+
+**When to use:** an action that needs a step first.
+
+**When not to use:** an action the person never has.
+
+<ThemePreview of={DropdownMenuStories.DisabledItem} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    {
+      part: 'Opacity',
+      token: '--w-opacity-disabled',
+      utility: 'aria-disabled:opacity-(--w-opacity-disabled)',
+    },
+    { part: 'Reason', component: 'Atoms/Tooltip' },
+  ]}
+/>
+
+## Responsive
+
+### Phone
+
+The list keeps its size; line it up with the edge that has room.
+
+**Applies:** container below 768 px.
+
+**Behaviour:** `fixed`.
+
+<ThemePreview of={DropdownMenuStories.Open} />
+
+<ComponentTokens componentColumn rows={[{ part: 'List', utility: 'w-max', value: 'its texts' }]} />
+
+### Tablet
+
+Nothing changes.
+
+**Applies:** container from 768 to 1023 px.
+
+**Behaviour:** `fixed`.
+
+<ThemePreview of={DropdownMenuStories.Open} />
+
+<ComponentTokens componentColumn rows={[{ part: 'List', utility: 'w-max', value: 'its texts' }]} />
+
+### Desktop
+
+Nothing changes.
+
+**Applies:** container from 1024 px.
+
+**Behaviour:** `fixed`.
+
+<ThemePreview of={DropdownMenuStories.Open} />
+
+<ComponentTokens componentColumn rows={[{ part: 'List', utility: 'w-max', value: 'its texts' }]} />
+
+## Shared tokens
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Layer', token: '--w-z-index-overlay', utility: 'z-(--w-z-index-overlay)' },
+    { part: 'Space to the button', token: '--w-space-1-5', utility: 'mt-1.5' },
+    { part: 'Movement', token: '--w-duration-base' },
+  ]}
+/>
+
+## Props
+
+<PropsTable of={DropdownMenuStories} />
+
+Every attribute of the native `div` passes through. Each item takes `label`, `icon`, `href`, `onSelect`, `danger`, and `disabled` with `disabledReason`.
+
+## Accessibility
+
+- [2.1.1 Keyboard](https://www.w3.org/TR/WCAG22/#keyboard). Every function works from a keyboard. The arrow keys, Home and End move; Enter runs the action.
+- [2.4.3 Focus Order](https://www.w3.org/TR/WCAG22/#focus-order). Focus moves in an order that keeps the meaning. The focus enters the list when it opens and returns to the button when it closes.
+- [4.1.2 Name, Role, Value](https://www.w3.org/TR/WCAG22/#name-role-value). Controls expose their name, role and state. The button says whether the list is open; a disabled action says why.
+
+<table>
+  <thead>
+    <tr>
+      <th>Key</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <kbd>Enter, Space or Down arrow</kbd>
+      </td>
+      <td>Opens the list on its first action.</td>
+    </tr>
+    <tr>
+      <td>
+        <kbd>Up arrow</kbd>
+      </td>
+      <td>Opens it on the last one, or moves up.</td>
+    </tr>
+    <tr>
+      <td>
+        <kbd>Home and End</kbd>
+      </td>
+      <td>Move to the first or the last action.</td>
+    </tr>
+    <tr>
+      <td>
+        <kbd>Escape</kbd>
+      </td>
+      <td>Closes the list and returns to the button.</td>
+    </tr>
+    <tr>
+      <td>
+        <kbd>Tab</kbd>
+      </td>
+      <td>Closes the list and moves on.</td>
+    </tr>
+  </tbody>
+</table>
+
+## Content
+
+- **Button:** what the actions are about: Post actions.
+- **Actions:** a verb, with its object if needed: Edit, Delete.
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Put the action that deletes last.
+        <PracticeExample>
+          <code>{'[edit, share, remove]'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Mix it with the others.
+        <PracticeExample>
+          <code>{'[remove, edit, share]'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Start with a verb.
+        <PracticeExample>
+          <code>{'label="Edit"'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Write a noun.
+        <PracticeExample>
+          <code>{'label="Edition"'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Keep up to seven.
+        <PracticeExample>
+          <code>{'items={[…5]}'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Hide the whole app in it.
+        <PracticeExample>
+          <code>{'items={[…20]}'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Show the main action outside.
+        <PracticeExample>
+          <code>{'<Button>Publish</Button>'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Hide it in the menu.
+        <PracticeExample>
+          <code>{`items={[{ label: 'Publish' }]}`}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>

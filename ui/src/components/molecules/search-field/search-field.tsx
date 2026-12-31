@@ -1,146 +1,125 @@
 'use client';
 
-import {
-  useRef,
-  useState,
-  type ChangeEvent,
-  type InputHTMLAttributes,
-  type KeyboardEvent,
-  type Ref,
-} from 'react';
+import { Search, X } from 'lucide-react';
+import { type ChangeEvent, type ComponentProps, type KeyboardEvent, useRef, useState } from 'react';
+import { Icon } from '@/components/atoms/icon/icon';
+import { IconButton } from '@/components/atoms/icon-button/icon-button';
+import { Input } from '@/components/atoms/input/input';
+import { Kbd } from '@/components/atoms/kbd/kbd';
 import { cn } from '@/lib/cn';
 import type { DisabledState } from '@/lib/disabled';
-import { Icon } from '@/components/atoms/icon/icon';
-import { IconButton } from '@/components/atoms/icon-button';
-import { Kbd } from '@/components/atoms/kbd/kbd';
-import { DisabledReason, useDisabledHint } from '@/lib/disabled-reason';
 
 export type SearchFieldProps = Omit<
-  InputHTMLAttributes<HTMLInputElement>,
-  'type' | 'disabled' | 'value' | 'defaultValue'
+  ComponentProps<'input'>,
+  'defaultValue' | 'disabled' | 'type' | 'value'
 > &
   DisabledState & {
-    value?: string;
-    defaultValue?: string;
-    onValueChange?: (value: string) => void;
-    /** Runs when the user presses Enter in the field (outside IME composition). */
-    onSearch?: (value: string) => void;
-    /** Runs when the clear button or Escape empties the field. */
-    onClear?: () => void;
-    /** Accessible name for the clear button (default: "Clear search"). */
+    /** Classes for the box around the native input. */
+    className?: string;
+    /** The name of the button that empties the field. */
     clearLabel?: string;
-    /** Optional keyboard shortcut hint shown while the field is empty (e.g. "/" or "⌘K"). */
-    shortcut?: string;
-    /** Error state; also set `aria-describedby` to the ErrorText id. */
+    /** The first text when the field keeps its own. */
+    defaultValue?: string;
+    /** Shows the danger border and sets `aria-invalid`. Pair it with an ErrorText. */
     invalid?: boolean;
-    ref?: Ref<HTMLInputElement>;
+    /** Called when the button or Escape empties the field. */
+    onClear?: () => void;
+    /** Called when the person presses Enter, outside the composition of a character. */
+    onSearch?: (value: string) => void;
+    /** Called with the text on every change; wait before asking the server. */
+    onValueChange?: (value: string) => void;
+    /** The key that moves the focus here, such as "/", shown while the field is empty. */
+    shortcut?: string;
+    /** The text when the product owns it; pair it with `onValueChange`. */
+    value?: string;
   };
 
 /**
- * Search input with a leading magnifying glass, optional shortcut hint while empty, and a clear
- * button that empties the field and returns focus. Works standalone or inside `Field`.
+ * A text field that searches a list: a search icon, the key that opens it while it is empty, and a
+ * button that empties it once there is text.
  */
 export function SearchField({
-  value,
-  defaultValue,
+  className,
+  clearLabel = 'Clear search',
+  defaultValue = '',
   onChange,
-  onValueChange,
-  onSearch,
   onClear,
   onKeyDown,
-  clearLabel = 'Clear search',
-  shortcut,
-  invalid,
-  disabled,
-  disabledReason,
-  readOnly,
-  className,
+  onSearch,
+  onValueChange,
   ref,
+  shortcut,
+  value,
   ...props
 }: SearchFieldProps) {
-  const internalRef = useRef<HTMLInputElement>(null);
-  const [internal, setInternal] = useState(defaultValue ?? '');
-  const isControlled = value !== undefined;
-  const current = isControlled ? value : internal;
-  const hint = useDisabledHint(disabled, disabledReason, props['aria-describedby']);
-  const canClear = current.length > 0 && !disabled && !readOnly;
-
-  const setInputRef = (node: HTMLInputElement | null) => {
-    internalRef.current = node;
-    if (typeof ref === 'function') {
-      ref(node);
-    } else if (ref) {
-      ref.current = node;
-    }
-  };
+  const inputRef = useRef<HTMLInputElement>(null);
+  const [own, setOwn] = useState(defaultValue);
+  const text = value ?? own;
+  const canClear = text !== '' && !props.disabled && !props.readOnly;
 
   const clear = () => {
-    if (!isControlled) {
-      setInternal('');
-    }
+    setOwn('');
     onValueChange?.('');
     onClear?.();
-    internalRef.current?.focus();
-  };
-
-  const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
-    const next = event.target.value;
-    if (!isControlled) {
-      setInternal(next);
-    }
-    onChange?.(event);
-    onValueChange?.(next);
-  };
-
-  const handleKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
-    onKeyDown?.(event);
-    if (event.defaultPrevented) return;
-    if (event.key === 'Escape' && canClear) {
-      event.preventDefault();
-      clear();
-    } else if (event.key === 'Enter' && !event.nativeEvent.isComposing && onSearch) {
-      onSearch(current);
-    }
+    inputRef.current?.focus();
   };
 
   return (
-    <DisabledReason block id={hint.hint} reason={disabledReason}>
-      <div
-        className={cn('w-search', className)}
-        data-disabled={disabled ? 'true' : undefined}
-        data-invalid={invalid ? 'true' : undefined}
-        data-readonly={readOnly ? 'true' : undefined}
-      >
-        <Icon className="w-search__icon" name="magnifying-glass" size="md" />
-        <input
-          {...props}
-          aria-describedby={hint.describedBy}
-          aria-invalid={invalid || undefined}
-          className="w-search__input"
-          disabled={disabled}
-          onChange={handleChange}
-          onKeyDown={handleKeyDown}
-          readOnly={readOnly}
-          ref={setInputRef}
-          type="search"
-          value={current}
-        />
-        {canClear ? (
-          <IconButton
-            aria-label={clearLabel}
-            icon="x"
-            variant="field"
-            className="w-search__clear"
-            onClick={clear}
-          />
-        ) : (
-          shortcut && (
-            <span aria-hidden="true" className="w-search__shortcut">
-              <Kbd>{shortcut}</Kbd>
-            </span>
+    <div className={cn('relative flex w-full', className)}>
+      <Input
+        enterKeyHint="search"
+        {...props}
+        ref={(node) => {
+          inputRef.current = node;
+          if (typeof ref === 'function') ref(node);
+          else if (ref) ref.current = node;
+        }}
+        type="search"
+        value={text}
+        // The text starts after the icon, and the button of the browser gives way to this one.
+        className="[&_input]:ps-10.5 [&_input::-webkit-search-cancel-button]:appearance-none [&_input::-webkit-search-decoration]:appearance-none"
+        onChange={(event: ChangeEvent<HTMLInputElement>) => {
+          setOwn(event.target.value);
+          onChange?.(event);
+          onValueChange?.(event.target.value);
+        }}
+        onKeyDown={(event: KeyboardEvent<HTMLInputElement>) => {
+          onKeyDown?.(event);
+          if (event.defaultPrevented) return;
+          if (event.key === 'Escape' && canClear) {
+            event.preventDefault();
+            clear();
+          } else if (event.key === 'Enter' && !event.nativeEvent.isComposing) {
+            onSearch?.(text);
+          }
+        }}
+        trailing={
+          canClear ? (
+            <IconButton
+              aria-label={clearLabel}
+              className="-me-1.5"
+              icon={X}
+              onClick={clear}
+              variant="field"
+            />
+          ) : (
+            shortcut &&
+            text === '' && (
+              <span aria-hidden="true" className="pointer-events-none inline-flex">
+                <Kbd>{shortcut}</Kbd>
+              </span>
+            )
           )
+        }
+      />
+      <span
+        className={cn(
+          'pointer-events-none absolute inset-y-0 start-3.5 flex items-center text-fg',
+          props.disabled && 'opacity-(--w-opacity-disabled)',
         )}
-      </div>
-    </DisabledReason>
+      >
+        <Icon icon={Search} />
+      </span>
+    </div>
   );
 }

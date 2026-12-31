@@ -281,14 +281,17 @@ export function ProfilePage() {
         <Pagination
           className="justify-self-center"
           page={activityPage}
-          pages={activityPages}
+          pageCount={activityPages}
           onPageChange={setActivityPage}
           label={p.activityPages}
           previousLabel={p.previousPage}
           nextLabel={p.nextPage}
-          previousDisabledReason={p.firstPageReason}
-          nextDisabledReason={p.lastPageReason}
+          firstPageReason={p.firstPageReason}
+          lastPageReason={p.lastPageReason}
           pageLabel={(page) => p.pageNumber.replace('{page}', String(page))}
+          status={p.pageStatus
+            .replace('{page}', String(activityPage))
+            .replace('{total}', String(activityPages))}
         />
       )}
     </Card>

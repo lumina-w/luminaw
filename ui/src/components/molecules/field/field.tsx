@@ -1,72 +1,72 @@
 'use client';
 
-import { useId, type ReactNode } from 'react';
+import { type ComponentProps, type ReactNode, useId } from 'react';
+import { ErrorText } from '@/components/atoms/error-text/error-text';
+import { HelperText } from '@/components/atoms/helper-text/helper-text';
+import { Label } from '@/components/atoms/label/label';
 import { cn } from '@/lib/cn';
-import { ErrorText } from '@/components/atoms/error-text';
-import { HelperText } from '@/components/atoms/helper-text';
-import { Label } from '@/components/atoms/label';
 
+/** What the control takes so it is named and described by its field. */
 export interface FieldControlProps {
-  id: string;
   'aria-describedby'?: string;
+  id: string;
   invalid?: boolean;
-  required?: boolean;
   placeholder?: string;
+  required?: boolean;
 }
 
-export interface FieldProps {
-  label: ReactNode;
-  /** Guidance under the control ("We reply within one day"). */
-  helper?: ReactNode;
-  /** Error under the control; also marks it invalid. */
-  error?: ReactNode;
-  required?: boolean;
-  /** Example of what to type ("name@luminaw.co"), handed to the control; never a second label. */
-  placeholder?: string;
-  /** Marks an optional field ("Optional"). */
-  optionalText?: string;
-  /** Control id; generated when omitted. */
-  id?: string;
-  /** Receives the props that wire the control to its label, helper and error. */
+export interface FieldProps extends Omit<ComponentProps<'div'>, 'children' | 'id'> {
+  /** Draws the control with the props that link it to its label and its message. */
   children: (control: FieldControlProps) => ReactNode;
-  className?: string;
+  /** What is wrong and how to fix it; it takes the place of the helper and marks the control. */
+  error?: ReactNode;
+  /** What the person needs before typing, in one sentence. */
+  helper?: ReactNode;
+  /** The id of the control; generated when left out. */
+  id?: string;
+  /** The visible name of the control. */
+  label: ReactNode;
+  /** The text that marks a field the person may skip, such as "Optional". */
+  optionalText?: string;
+  /** An example of the value, handed to the control; never a second label. */
+  placeholder?: string;
+  /** Marks the field with an asterisk and makes the control required. */
+  required?: boolean;
 }
 
-/**
- * Label, control, helper and error wired together: ids, `aria-describedby`, invalid and
- * required state. Works with Input, Textarea, Select, Slider and SearchField.
- */
+/** A label, its control and one message under it, linked for assistive technology. */
 export function Field({
-  label,
-  helper,
-  error,
-  required,
-  placeholder,
-  optionalText,
-  id,
   children,
   className,
+  error,
+  helper,
+  id,
+  label,
+  optionalText,
+  placeholder,
+  required,
+  ...props
 }: FieldProps) {
-  const autoId = useId();
-  const controlId = id ?? autoId;
-  const helperId = `${controlId}-helper`;
-  const errorId = `${controlId}-error`;
-  const describedBy = [helper && helperId, error && errorId].filter(Boolean).join(' ');
-
+  const generatedId = useId();
+  const controlId = id ?? generatedId;
+  const messageId = `${controlId}-${error ? 'error' : 'helper'}`;
   return (
-    <div className={cn('w-field', className)}>
+    <div data-form-field="" className={cn('grid gap-2', className)} {...props}>
       <Label htmlFor={controlId} optionalText={optionalText} required={required}>
         {label}
       </Label>
       {children({
         id: controlId,
-        'aria-describedby': describedBy || undefined,
+        'aria-describedby': error || helper ? messageId : undefined,
         invalid: error ? true : undefined,
         required,
         placeholder,
       })}
-      {helper && <HelperText id={helperId}>{helper}</HelperText>}
-      {error && <ErrorText id={errorId}>{error}</ErrorText>}
+      {error ? (
+        <ErrorText id={messageId}>{error}</ErrorText>
+      ) : (
+        helper && <HelperText id={messageId}>{helper}</HelperText>
+      )}
     </div>
   );
 }

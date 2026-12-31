@@ -138,7 +138,13 @@ export function Navbar({
     <header className={cn('w-navbar', `w-navbar--${variant}`, className)}>
       <div className="w-navbar__inner">
         {brand}
-        <nav aria-label={label} className="w-navbar__nav" id={menuId} data-open={open}>
+        <nav
+          aria-label={label}
+          // Under 900 px the menus of the bar open in place, as part of the panel.
+          className="w-navbar__nav @max-[900px]:[&_[data-menu-list]]:static @max-[900px]:[&_[data-menu-list]]:w-full @max-[900px]:[&_[data-menu-list]]:min-w-0 @max-[900px]:[&_[data-menu-list]:not([data-open])]:hidden @max-[900px]:[&_[data-menu]]:flex @max-[900px]:[&_[data-menu]]:w-full @max-[900px]:[&_[data-menu]]:flex-col"
+          id={menuId}
+          data-open={open}
+        >
           <ul className="w-navbar__links">
             {links.map((link) => (
               <li key={'href' in link ? link.href : link.label}>

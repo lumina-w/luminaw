@@ -1,0 +1,354 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import * as DisclosureStories from './disclosure.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
+import { ComponentTokens, PracticeExample, PropsTable, ThemePreview } from '@/foundations/blocks';
+
+<Meta of={DisclosureStories} />
+
+# Disclosure
+
+## Overview
+
+**Status:** `beta`
+
+A disclosure is a button that shows and hides one part of the page.
+
+Its icon is an [Icon](?path=/docs/atoms-icon--docs), and a disabled one says why in a [Tooltip](?path=/docs/atoms-tooltip--docs).
+
+## When to use
+
+- **A detail few people need:** the log of a build.
+- **Several of them in a row:** Use [Accordion](?path=/docs/molecules-accordion--docs) instead.
+- **A list of actions:** Use [DropdownMenu](?path=/docs/molecules-dropdownmenu--docs) instead.
+
+## Anatomy
+
+1. **Button:** the whole row: its text, a fact and the icon.
+2. **Fact (optional):** how many, how long.
+3. **Content:** hidden until the person opens it; it stays mounted.
+
+<ThemePreview of={DisclosureStories.Playground} layout="light" />
+
+## Variants
+
+The icon and the fact change; the behaviour does not.
+
+### Chevron
+
+It turns when open.
+
+**When to use:** a part of a page.
+
+**When not to use:** questions.
+
+<ThemePreview of={DisclosureStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Text', token: '--w-font-heading-sm-size', utility: 'text-heading-sm' },
+    { part: 'Icon', component: 'Atoms/Icon', token: '--w-color-text-link' },
+    { part: 'Lines', token: '--w-color-border-default', utility: 'border-border' },
+  ]}
+/>
+
+### With a fact
+
+`meta` after the text.
+
+**When to use:** how many things it holds.
+
+**When not to use:** a second title.
+
+<ThemePreview of={DisclosureStories.WithMeta} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Fact', token: '--w-color-text-secondary', utility: 'text-fg-muted' }]}
+/>
+
+### Plus
+
+With `indicator="plus"`.
+
+**When to use:** questions and answers.
+
+**When not to use:** a part of an app.
+
+<ThemePreview of={DisclosureStories.PlusIndicator} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Icon', component: 'Atoms/Icon', token: '--w-size-icon-sm', value: 'plus' }]}
+/>
+
+## Sizes
+
+The level changes, not the size.
+
+### No heading
+
+The button stands alone.
+
+**When to use:** a detail inside a section.
+
+**When not to use:** a part people look for.
+
+<ThemePreview of={DisclosureStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Height', token: '--w-size-touch-target', utility: 'min-h-touch' }]}
+/>
+
+### In a heading
+
+With `headingLevel`.
+
+**When to use:** a part of the outline of the page.
+
+**When not to use:** a bigger text.
+
+<ThemePreview of={DisclosureStories.InHeading} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Text', token: '--w-font-heading-sm-size', utility: 'text-heading-sm' }]}
+/>
+
+## States
+
+It is open or closed.
+
+### Open
+
+The content shows and the icon turns.
+
+**When to use:** the person opened it.
+
+**When not to use:** every one from the start.
+
+<ThemePreview of={DisclosureStories.Open} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Content', token: '--w-color-text-secondary', utility: 'text-fg-muted' }]}
+/>
+
+### Hover
+
+A pointer is over the button.
+
+**When to use:** shown by the browser.
+
+**When not to use:** telling the open one.
+
+<ThemePreview of={DisclosureStories.Hover} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Text', token: '--w-color-text-link', utility: 'text-link' }]}
+/>
+
+### Focus
+
+The button has keyboard focus.
+
+**When to use:** shown by the browser.
+
+**When not to use:** never removed or restyled.
+
+<ThemePreview of={DisclosureStories.Focus} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Focus outline width', token: '--w-focus-ring-width' },
+    { part: 'Focus outline offset', token: '--w-focus-ring-offset' },
+    { part: 'Focus outline colour', token: '--w-color-focus-ring', utility: 'outline-focus' },
+  ]}
+/>
+
+### Disabled
+
+It cannot be opened and says why.
+
+**When to use:** a detail that needs a step first.
+
+**When not to use:** a detail that never applies.
+
+<ThemePreview of={DisclosureStories.Disabled} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    {
+      part: 'Opacity',
+      token: '--w-opacity-disabled',
+      utility: 'aria-disabled:opacity-(--w-opacity-disabled)',
+    },
+    { part: 'Reason', component: 'Atoms/Tooltip' },
+  ]}
+/>
+
+## Responsive
+
+### Phone
+
+It takes the width of its container and its texts wrap.
+
+**Applies:** container below 768 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={DisclosureStories.LongText} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Text', utility: 'min-w-0', value: 'wraps' }]} />
+
+### Tablet
+
+Nothing changes.
+
+**Applies:** container from 768 to 1023 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={DisclosureStories.LongText} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Text', utility: 'min-w-0', value: 'wraps' }]} />
+
+### Desktop
+
+Nothing changes.
+
+**Applies:** container from 1024 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={DisclosureStories.LongText} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Text', utility: 'min-w-0', value: 'wraps' }]} />
+
+## Shared tokens
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Gap', token: '--w-space-3', utility: 'gap-3' },
+    { part: 'Padding', token: '--w-space-4', utility: 'py-4' },
+    { part: 'Movement', token: '--w-duration-moderate' },
+  ]}
+/>
+
+## Props
+
+<PropsTable
+  of={DisclosureStories}
+  requiredWhen={{
+    disabledReason: 'When disabled is true',
+  }}
+/>
+
+Every attribute of the native `div` passes through, except `id`, which starts the ids of the button and the content.
+
+## Accessibility
+
+- [1.3.1 Info and Relationships](https://www.w3.org/TR/WCAG22/#info-and-relationships). Structure shown visually is also in the markup. The button can be inside a heading; the content is a region named by it.
+- [2.1.1 Keyboard](https://www.w3.org/TR/WCAG22/#keyboard). Every function works from a keyboard. Enter and Space open and close it.
+- [4.1.2 Name, Role, Value](https://www.w3.org/TR/WCAG22/#name-role-value). Controls expose their name, role and state. The button has `aria-expanded` and controls the content.
+
+<table>
+  <thead>
+    <tr>
+      <th>Key</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <kbd>Tab</kbd>
+      </td>
+      <td>Moves to the button, then to the content if it is open.</td>
+    </tr>
+    <tr>
+      <td>
+        <kbd>Enter or Space</kbd>
+      </td>
+      <td>Opens or closes it.</td>
+    </tr>
+  </tbody>
+</table>
+
+## Content
+
+- **Text:** what it holds: What the plan includes.
+- **Fact:** a number and its noun: 3 items.
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Name what it holds.
+        <PracticeExample>
+          <code>{'summary="What the plan includes"'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Name the action.
+        <PracticeExample>
+          <code>{'summary="Click to see more"'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Hide what few people need.
+        <PracticeExample>
+          <code>{'<Disclosure summary="Build log" />'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Hide what everyone needs.
+        <PracticeExample>
+          <code>{'<Disclosure summary="Price" />'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Say how much is inside.
+        <PracticeExample>
+          <code>{'meta="3 files"'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Leave a surprise.
+        <PracticeExample>
+          <code>{'children={<table>…900 rows</table>}'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Follow the outline.
+        <PracticeExample>
+          <code>{'headingLevel={3}'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Put a heading inside the text.
+        <PracticeExample>
+          <code>{'summary={<h3>Plan</h3>}'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>

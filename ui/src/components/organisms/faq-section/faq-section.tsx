@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { Accordion } from '@/components/molecules/disclosure/disclosure';
+import { Accordion } from '@/components/molecules/accordion/accordion';
 import { SectionHeader } from '@/components/molecules/section-header/section-header';
 import { cn } from '@/lib/cn';
 

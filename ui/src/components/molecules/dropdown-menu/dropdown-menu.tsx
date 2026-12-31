@@ -1,119 +1,191 @@
 'use client';
 
-import { ChevronDown, type LucideIcon } from 'lucide-react';
-import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react';
-import type { IconName } from '@/icons/icon-data';
+import { ChevronDown } from 'lucide-react';
+import {
+  type ComponentProps,
+  type KeyboardEvent,
+  type Ref,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+} from 'react';
+import { Avatar } from '@/components/atoms/avatar/avatar';
+import { Button, type ButtonSize } from '@/components/atoms/button/button';
+import { Icon } from '@/components/atoms/icon/icon';
+import { IconButton } from '@/components/atoms/icon-button/icon-button';
 import { cn } from '@/lib/cn';
 import type { DisabledState } from '@/lib/disabled';
-import { Avatar } from '@/components/atoms/avatar/avatar';
-import { Button, type ButtonSize } from '@/components/atoms/button';
-import { IconButton } from '@/components/atoms/icon-button';
-import { Icon } from '@/components/atoms/icon/icon';
-import { Tooltip } from '@/components/atoms/tooltip/tooltip';
+import { type Glyph, glyphProps } from '@/lib/glyph';
+import { InactiveTooltip, useInactive } from '@/lib/inactive';
 
-/** A disabled item explains its reason in a tooltip. */
 export type DropdownMenuItem = DisabledState & {
-  label: string;
-  icon?: IconName | LucideIcon;
-  /** Renders a link item. */
-  href?: string;
-  onSelect?: () => void;
-  /** Destructive or exit action (delete, sign out). */
+  /** Shows the item in red: it deletes something or signs out. */
   danger?: boolean;
+  /** Makes the item a link to this address. */
+  href?: string;
+  /** The icon before the text. */
+  icon?: Glyph;
+  /** What the item does, a verb and its object. */
+  label: string;
+  /** Called when the person chooses the item. */
+  onSelect?: () => void;
 };
 
-/** A signed-in person shown on the trigger: avatar, name and a detail such as the role. */
+/** The signed-in person on the button of the menu. */
 export interface DropdownMenuIdentity {
-  name: string;
-  /** Second line under the name, for example the role. */
+  /** A second line under the name, such as the role. */
   detail?: string;
-  /** Photo URL; without it the avatar shows the initials. */
+  /** The full name. */
+  name: string;
+  /** The address of the photo; without it the avatar shows the initials. */
   src?: string;
 }
 
-export interface DropdownMenuProps {
-  /** Trigger text. */
-  label: string;
-  /** Glyph of an icon-only trigger. */
-  icon?: IconName;
-  /** Icon-only trigger (account menu in a navbar): `label` becomes its accessible name. */
+export interface DropdownMenuProps extends Omit<ComponentProps<'div'>, 'children'> {
+  /** The edge of the button the menu lines up with. */
+  align?: 'end' | 'start';
+  /** Shows the list open on the first render, as in a documentation example. */
+  defaultOpen?: boolean;
+  /** The icon of a button with no text; pair it with `iconOnly`. */
+  icon?: Glyph;
+  /** Shows only the icon; `label` still names the button. */
   iconOnly?: boolean;
-  items: DropdownMenuItem[];
-  /** Look of a text trigger: `ghost` is text alone, `secondary` leads with a chevron. */
-  variant?: 'secondary' | 'ghost';
-  size?: ButtonSize;
-  /** Opens to the right edge of the trigger instead of the left. */
-  align?: 'start' | 'end';
-  /** Shows the person instead of a button: avatar, name and detail. `label` is then unused. */
+  /** Shows the person as the button: photo, name and detail. */
   identity?: DropdownMenuIdentity;
-  className?: string;
+  /** The actions, in order; those in red go last. */
+  items: DropdownMenuItem[];
+  /** The text of the button, or its name when it shows only an icon. */
+  label: string;
+  /** The size of the button with text. */
+  size?: ButtonSize;
+  /** Classes for the button, such as its width. */
   triggerClassName?: string;
+  /** The look of the button with text: text alone, or a border and a chevron. */
+  variant?: 'ghost' | 'secondary';
+}
+
+interface ItemProps {
+  item: DropdownMenuItem;
+  onKeyDown: (event: KeyboardEvent) => void;
+  onRun: () => void;
+  ref: Ref<HTMLElement>;
+}
+
+function Item({ item, onKeyDown, onRun, ref }: ItemProps) {
+  const disabled = item.disabled === true;
+  const state = useInactive(disabled && item.disabledReason);
+  const shared = {
+    role: 'menuitem',
+    tabIndex: -1,
+    'aria-describedby': state.describedBy,
+    'data-menu-item': item.danger ? 'danger' : '',
+    className: cn(
+      'box-border flex min-h-touch w-full cursor-pointer items-center gap-2.5 border-0 bg-transparent px-3.5 py-0 text-start font-body text-body-sm whitespace-nowrap no-underline transition-colors duration-(--w-duration-fast) ease-standard hover:not-aria-disabled:bg-accent-subtle focus-visible:-outline-offset-2 focus-visible:bg-accent-subtle aria-disabled:cursor-not-allowed aria-disabled:opacity-(--w-opacity-disabled)',
+      item.danger
+        ? 'text-danger'
+        : 'text-fg hover:not-aria-disabled:text-link focus-visible:text-link',
+    ),
+    onClick: onRun,
+    onKeyDown,
+  } as const;
+  const content = (
+    <>
+      {item.icon && <Icon {...glyphProps(item.icon)} size="sm" />}
+      {item.label}
+    </>
+  );
+  return (
+    <InactiveTooltip
+      className="w-full"
+      id={state.id}
+      keep={Boolean(item.disabledReason)}
+      reason={state.reason}
+    >
+      {item.href && !disabled ? (
+        <a {...shared} href={item.href} ref={ref as Ref<HTMLAnchorElement>}>
+          {content}
+        </a>
+      ) : (
+        <button
+          {...shared}
+          type="button"
+          aria-disabled={disabled || undefined}
+          ref={ref as Ref<HTMLButtonElement>}
+        >
+          {content}
+        </button>
+      )}
+    </InactiveTooltip>
+  );
 }
 
 /**
- * Button that opens a list of actions (ARIA menu button): post actions, account menu, row
- * actions in the OS. With `identity` the trigger shows the signed-in person instead. The list fades and slides in and out; arrows, Home and End move, Enter
- * runs an item, Escape closes and returns to the button.
+ * A button that opens a list of actions: those of a post, of a row or of an account. The arrows
+ * move through the list, Enter runs an action and Escape closes it and returns to the button.
  */
 export function DropdownMenu({
-  label,
+  align = 'start',
+  className,
+  defaultOpen = false,
   icon,
   iconOnly = false,
-  items,
-  variant = 'ghost',
-  size = 'md',
-  align = 'start',
   identity,
-  className,
+  items,
+  label,
+  size = 'md',
   triggerClassName,
+  variant = 'ghost',
+  ...props
 }: DropdownMenuProps) {
   const id = useId();
-  const [open, setOpen] = useState(false);
-  const root = useRef<HTMLDivElement>(null);
+  const [open, setOpen] = useState(defaultOpen);
+  const rootRef = useRef<HTMLDivElement>(null);
   const entries = useRef<(HTMLElement | null)[]>([]);
-  const enabled = items.map((_, index) => index);
+  const last = items.length - 1;
 
-  const focusItem = (index: number | undefined) => {
-    if (index !== undefined) entries.current[index]?.focus();
-  };
-
-  const openMenu = (index: number | undefined) => {
+  const openAt = (index: number) => {
     setOpen(true);
-    requestAnimationFrame(() => focusItem(index));
+    requestAnimationFrame(() => entries.current[index]?.focus());
   };
-
   const close = (returnFocus: boolean) => {
     setOpen(false);
-    if (returnFocus) root.current?.querySelector<HTMLElement>('.w-menu__trigger')?.focus();
+    if (returnFocus) document.getElementById(`${id}-trigger`)?.focus();
   };
 
   useEffect(() => {
     if (!open) return;
     const onPointer = (event: MouseEvent) => {
-      if (!root.current?.contains(event.target as Node)) setOpen(false);
+      if (!rootRef.current?.contains(event.target as Node)) setOpen(false);
     };
     document.addEventListener('mousedown', onPointer);
     return () => document.removeEventListener('mousedown', onPointer);
   }, [open]);
 
-  const onTriggerKeyDown = (event: KeyboardEvent) => {
-    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+  const trigger = {
+    id: `${id}-trigger`,
+    'aria-controls': `${id}-menu`,
+    'aria-expanded': open,
+    'aria-haspopup': 'menu',
+    onClick: () => (open ? close(false) : openAt(0)),
+    onKeyDown: (event: KeyboardEvent) => {
+      if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
       event.preventDefault();
-      openMenu(event.key === 'ArrowDown' ? enabled[0] : enabled[enabled.length - 1]);
-    }
-  };
+      openAt(event.key === 'ArrowDown' ? 0 : last);
+    },
+  } as const;
 
   const onItemKeyDown = (event: KeyboardEvent, index: number) => {
-    const position = enabled.indexOf(index);
     const moves: Record<string, number | undefined> = {
-      ArrowDown: enabled[(position + 1) % enabled.length],
-      ArrowUp: enabled[(position - 1 + enabled.length) % enabled.length],
-      Home: enabled[0],
-      End: enabled[enabled.length - 1],
+      ArrowDown: index === last ? 0 : index + 1,
+      ArrowUp: index === 0 ? last : index - 1,
+      Home: 0,
+      End: last,
     };
-    if (event.key in moves) {
+    const next = moves[event.key];
+    if (next !== undefined) {
       event.preventDefault();
-      focusItem(moves[event.key]);
+      entries.current[next]?.focus();
     } else if (event.key === 'Escape') {
       event.preventDefault();
       close(true);
@@ -122,131 +194,85 @@ export function DropdownMenu({
     }
   };
 
-  const run = (item: DropdownMenuItem) => {
-    if (item.disabled) return;
-    item.onSelect?.();
-    close(!item.href);
-  };
-
   return (
-    <div className={cn('w-menu', className)} ref={root}>
+    <div data-menu="" className={cn('relative inline-flex', className)} ref={rootRef} {...props}>
       {identity ? (
         <button
-          aria-controls={`${id}-menu`}
-          aria-expanded={open}
-          aria-haspopup="menu"
-          className={cn('w-menu__trigger', 'w-menu__identity', triggerClassName)}
-          id={`${id}-trigger`}
-          onClick={() => (open ? close(false) : openMenu(enabled[0]))}
-          onKeyDown={onTriggerKeyDown}
+          {...trigger}
           type="button"
+          data-menu-identity=""
+          className={cn(
+            'group/identity inline-flex min-h-touch cursor-pointer items-center gap-2.5 rounded-control border border-transparent bg-transparent px-2 py-1 text-start text-fg transition-colors duration-(--w-duration-fast) ease-standard hover:bg-subtle aria-expanded:bg-subtle',
+            triggerClassName,
+          )}
         >
-          <span aria-hidden="true" className="w-menu__identity-avatar">
-            <Avatar name={identity.name} loading="eager" size="sm" src={identity.src} />
+          <span aria-hidden="true" className="inline-flex">
+            <Avatar loading="eager" name={identity.name} size="sm" src={identity.src} />
           </span>
-          <span className="w-menu__identity-text">
-            <span className="w-menu__identity-name">{identity.name}</span>
-            {/* The space keeps name and detail apart in the accessible name. */}
+          <span className="grid min-w-0">
+            <span className="truncate font-body text-body-sm font-(weight:--w-weight-emphasis)">
+              {identity.name}
+            </span>
             {identity.detail && (
               <>
-                {' '}
-                <span className="w-menu__identity-detail">{identity.detail}</span>
+                {/* The space keeps the name and the detail apart in the name of the button. */}{' '}
+                <span className="truncate font-body text-caption text-fg-muted">
+                  {identity.detail}
+                </span>
               </>
             )}
           </span>
-          <Icon className="w-menu__identity-caret" name="caret-down" size="sm" />
+          <Icon
+            icon={ChevronDown}
+            size="sm"
+            tone="secondary"
+            className="transition-[rotate] duration-(--w-duration-base) ease-standard group-aria-expanded/identity:rotate-180"
+          />
         </button>
       ) : iconOnly && icon ? (
         <IconButton
-          aria-controls={`${id}-menu`}
-          aria-expanded={open}
-          aria-haspopup="menu"
-          className={cn('w-menu__trigger', triggerClassName)}
-          icon={icon}
-          id={`${id}-trigger`}
+          {...trigger}
           aria-label={label}
-          onClick={() => (open ? close(false) : openMenu(enabled[0]))}
-          onKeyDown={onTriggerKeyDown}
+          className={triggerClassName}
+          icon={icon}
           variant="secondary"
         />
       ) : (
         <Button
-          aria-controls={`${id}-menu`}
-          aria-expanded={open}
-          aria-haspopup="menu"
-          className={cn('w-menu__trigger', triggerClassName)}
+          {...trigger}
           {...(variant === 'secondary' ? { variant, icon: ChevronDown } : { variant })}
-          id={`${id}-trigger`}
-          onClick={() => (open ? close(false) : openMenu(enabled[0]))}
-          onKeyDown={onTriggerKeyDown}
+          className={triggerClassName}
           size={size}
         >
           {label}
         </Button>
       )}
       <div
-        aria-labelledby={`${id}-trigger`}
-        className={cn('w-menu__list', `w-menu__list--${align}`)}
-        data-open={open || undefined}
         id={`${id}-menu`}
         role="menu"
+        aria-labelledby={`${id}-trigger`}
+        data-menu-list={align}
+        data-open={open || undefined}
+        className={cn(
+          'invisible absolute top-full z-(--w-z-index-overlay) mt-1.5 grid w-max min-w-[max(100%,12rem)] -translate-y-1.5 rounded-control border border-border-strong bg-surface px-0 py-1.5 opacity-0 shadow-(--w-shadow-overlay) transition-[opacity,translate,visibility] duration-(--w-duration-base) ease-exit data-open:visible data-open:translate-y-0 data-open:opacity-100 data-open:ease-enter',
+          align === 'end' ? 'end-0' : 'start-0',
+        )}
       >
-        {items.map((item, index) => {
-          const reasonId =
-            item.disabled && item.disabledReason ? `${id}-reason-${index}` : undefined;
-          const common = {
-            'aria-describedby': reasonId,
-            className: cn('w-menu__item', item.danger && 'w-menu__item--danger'),
-            onKeyDown: (event: KeyboardEvent) => onItemKeyDown(event, index),
-            ref: (node: HTMLElement | null) => {
+        {items.map((item, index) => (
+          <Item
+            key={`${index}-${item.label}`}
+            item={item}
+            ref={(node) => {
               entries.current[index] = node;
-            },
-            role: 'menuitem',
-            tabIndex: -1,
-          } as const;
-          const content = (
-            <>
-              {item.icon &&
-                (typeof item.icon === 'string' ? (
-                  <Icon name={item.icon} size="sm" />
-                ) : (
-                  <Icon icon={item.icon} size="sm" />
-                ))}
-              {item.label}
-            </>
-          );
-          const element =
-            item.href && !item.disabled ? (
-              <a {...common} href={item.href} onClick={() => run(item)}>
-                {content}
-              </a>
-            ) : (
-              <button
-                {...common}
-                aria-disabled={item.disabled || undefined}
-                onClick={() => run(item)}
-                type="button"
-              >
-                {content}
-              </button>
-            );
-          return reasonId ? (
-            <span className="w-option-tooltip" key={item.label}>
-              <Tooltip
-                className="w-full"
-                content={item.disabledReason ?? ''}
-                describeChild={false}
-                id={reasonId}
-              >
-                {element}
-              </Tooltip>
-            </span>
-          ) : (
-            <span className="w-option-tooltip" key={item.label}>
-              {element}
-            </span>
-          );
-        })}
+            }}
+            onKeyDown={(event) => onItemKeyDown(event, index)}
+            onRun={() => {
+              if (item.disabled) return;
+              item.onSelect?.();
+              close(!item.href);
+            }}
+          />
+        ))}
       </div>
     </div>
   );

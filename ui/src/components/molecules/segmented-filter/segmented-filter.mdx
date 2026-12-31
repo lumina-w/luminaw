@@ -1,0 +1,306 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import * as SegmentedFilterStories from './segmented-filter.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
+import { ComponentTokens, PracticeExample, PropsTable, ThemePreview } from '@/foundations/blocks';
+
+<Meta of={SegmentedFilterStories} />
+
+# SegmentedFilter
+
+## Overview
+
+**Status:** `beta`
+
+A segmented filter is two to five joined options where exactly one is chosen.
+
+An option may lead with an [Icon](?path=/docs/atoms-icon--docs), and one with only an icon keeps its text in a [VisuallyHidden](?path=/docs/atoms-visuallyhidden--docs).
+
+## When to use
+
+- **A view or a state of one list:** list or grid; all, open or closed.
+- **Several choices at once:** Use [FilterBar](?path=/docs/molecules-filterbar--docs) instead.
+- **Panels with their own content:** Use [Tabs](?path=/docs/molecules-tabs--docs) instead.
+- **More than five options:** Use [Select](?path=/docs/atoms-select--docs) instead.
+
+## Anatomy
+
+1. **Group:** named by `label`.
+2. **Option:** its text, its icon or both.
+
+<ThemePreview of={SegmentedFilterStories.Playground} layout="light" />
+
+## Variants
+
+Every option of a group looks the same.
+
+### Text
+
+Only the texts.
+
+**When to use:** states of a list.
+
+**When not to use:** more than two words.
+
+<ThemePreview of={SegmentedFilterStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Chosen', token: '--w-color-action-primary', utility: 'bg-action' },
+    { part: 'Text of the chosen', token: '--w-color-text-on-action', utility: 'text-on-action' },
+    { part: 'Text of the others', token: '--w-color-text-secondary', utility: 'text-fg-muted' },
+  ]}
+/>
+
+### With icons
+
+An icon before each text.
+
+**When to use:** the ways to see a list.
+
+**When not to use:** one option alone.
+
+<ThemePreview of={SegmentedFilterStories.WithIcons} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Icon', component: 'Atoms/Icon', token: '--w-size-icon-md' }]}
+/>
+
+### Icon only
+
+`iconOnly` hides the text and keeps the name.
+
+**When to use:** well-known icons in a narrow bar.
+
+**When not to use:** icons people must learn.
+
+<ThemePreview of={SegmentedFilterStories.IconOnly} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Icon', component: 'Atoms/Icon', token: '--w-size-icon-md' }]}
+/>
+
+## Sizes
+
+### Default
+
+One size, the height of a medium button.
+
+**When to use:** a toolbar.
+
+**When not to use:** a form; use a radio.
+
+<ThemePreview of={SegmentedFilterStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Height', token: '--w-size-control-md', utility: 'min-h-(--w-size-control-md)' },
+    { part: 'Inline padding', token: '--w-space-4', utility: 'px-4' },
+  ]}
+/>
+
+## States
+
+One option is always chosen.
+
+### Hover
+
+A pointer is over an option.
+
+**When to use:** shown by the browser.
+
+**When not to use:** telling the chosen one.
+
+<ThemePreview of={SegmentedFilterStories.Hover} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Text', token: '--w-color-text-primary', utility: 'text-fg' }]}
+/>
+
+### Focus
+
+The group has keyboard focus, drawn on the chosen option.
+
+**When to use:** shown by the browser.
+
+**When not to use:** never removed or restyled.
+
+<ThemePreview of={SegmentedFilterStories.Focus} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Focus outline width', token: '--w-focus-ring-width' },
+    { part: 'Focus outline offset', token: '--w-focus-ring-offset' },
+    { part: 'Focus outline colour', token: '--w-color-focus-ring', utility: 'outline-focus' },
+  ]}
+/>
+
+## Responsive
+
+### Phone
+
+It keeps its size; use two or three short options.
+
+**Applies:** container below 768 px.
+
+**Behaviour:** `fixed`.
+
+<ThemePreview of={SegmentedFilterStories.Narrow} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Width', utility: 'inline-flex', value: 'its options' }]}
+/>
+
+### Tablet
+
+Nothing changes.
+
+**Applies:** container from 768 to 1023 px.
+
+**Behaviour:** `fixed`.
+
+<ThemePreview of={SegmentedFilterStories.Narrow} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Width', utility: 'inline-flex', value: 'its options' }]}
+/>
+
+### Desktop
+
+Nothing changes.
+
+**Applies:** container from 1024 px.
+
+**Behaviour:** `fixed`.
+
+<ThemePreview of={SegmentedFilterStories.Narrow} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Width', utility: 'inline-flex', value: 'its options' }]}
+/>
+
+## Shared tokens
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Border', token: '--w-color-border-strong', utility: 'border-border-strong' },
+    { part: 'Radius', token: '--w-radius-control', utility: 'rounded-control' },
+    { part: 'Type', token: '--w-font-nav-size', utility: 'text-nav' },
+  ]}
+/>
+
+## Props
+
+<PropsTable of={SegmentedFilterStories} />
+
+Every attribute of the native `div` passes through. Each option takes `value`, `label`, `icon` and `iconOnly`.
+
+## Accessibility
+
+- [1.3.1 Info and Relationships](https://www.w3.org/TR/WCAG22/#info-and-relationships). Structure shown visually is also in the markup. It is a named group of radios.
+- [2.1.1 Keyboard](https://www.w3.org/TR/WCAG22/#keyboard). Every function works from a keyboard. The arrow keys move the choice.
+
+<table>
+  <thead>
+    <tr>
+      <th>Key</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <kbd>Tab</kbd>
+      </td>
+      <td>Moves to the chosen option.</td>
+    </tr>
+    <tr>
+      <td>
+        <kbd>Arrow keys</kbd>
+      </td>
+      <td>Choose the next or the previous option.</td>
+    </tr>
+  </tbody>
+</table>
+
+## Content
+
+- **Group:** what it changes: View, Status.
+- **Options:** one word each: All, Open, Closed.
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Start with the usual option.
+        <PracticeExample>
+          <code>{'defaultValue="all"'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Start with none.
+        <PracticeExample>
+          <code>{'value=""'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Keep the options short.
+        <PracticeExample>
+          <code>{'label="Open"'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Write sentences.
+        <PracticeExample>
+          <code>{'label="Only those still open"'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Use up to five.
+        <PracticeExample>
+          <code>{'options={[…3]}'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Use it as a menu.
+        <PracticeExample>
+          <code>{'options={[…9]}'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Name the group.
+        <PracticeExample>
+          <code>{'label="Status"'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Name the control.
+        <PracticeExample>
+          <code>{'label="Filter"'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>

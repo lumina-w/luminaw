@@ -1,0 +1,318 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import * as TabsStories from './tabs.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
+import { ComponentTokens, PracticeExample, PropsTable, ThemePreview } from '@/foundations/blocks';
+
+<Meta of={TabsStories} />
+
+# Tabs
+
+## Overview
+
+**Status:** `beta`
+
+Tabs show the panels of one view, one at a time.
+
+Each tab leads with an [Icon](?path=/docs/atoms-icon--docs), and one that is disabled says why in a [Tooltip](?path=/docs/atoms-tooltip--docs).
+
+## When to use
+
+- **Parts of one view:** the settings of an account.
+- **Many tabs on a phone:** Use [ResponsiveTabs](?path=/docs/molecules-responsivetabs--docs) instead.
+- **Pages with their own address:** Use [NavLink](?path=/docs/atoms-navlink--docs) instead.
+- **Steps in order:** Use [Stepper](?path=/docs/molecules-stepper--docs) instead.
+
+## Anatomy
+
+1. **List:** named by `label`, over a line.
+2. **Tab:** its icon and its text; a bar marks the selected one.
+3. **Panel:** what the selected tab shows.
+
+<ThemePreview of={TabsStories.Playground} layout="light" />
+
+## Variants
+
+It has as many tabs as parts.
+
+### Two tabs
+
+The least it takes.
+
+**When to use:** a view with two parts.
+
+**When not to use:** one part.
+
+<ThemePreview of={TabsStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Bar', token: '--w-color-accent', utility: 'bg-accent' },
+    { part: 'Text', token: '--w-color-text-link', utility: 'text-link' },
+    { part: 'Line', token: '--w-color-border-default' },
+  ]}
+/>
+
+### Several tabs
+
+Up to five in a wide view.
+
+**When to use:** parts that people compare by name.
+
+**When not to use:** parts nobody looks for.
+
+<ThemePreview of={TabsStories.Several} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap', token: '--w-space-4', utility: 'gap-4' }]} />
+
+## Sizes
+
+### Default
+
+One size.
+
+**When to use:** a page, a card or a dialog.
+
+**When not to use:** a row of a table.
+
+<ThemePreview of={TabsStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Height', token: '--w-size-touch-target', utility: 'min-h-touch' },
+    { part: 'Type', token: '--w-font-nav-size', utility: 'text-nav' },
+    { part: 'Padding of the panel', token: '--w-space-5', utility: 'py-5' },
+  ]}
+/>
+
+## States
+
+One tab is always selected.
+
+### Hover
+
+A pointer is over a tab.
+
+**When to use:** shown by the browser.
+
+**When not to use:** telling the selected one.
+
+<ThemePreview of={TabsStories.Hover} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Text', token: '--w-color-text-link-hover', utility: 'text-link-hover' }]}
+/>
+
+### Focus
+
+A tab has keyboard focus; the outline is drawn inside, so the list never cuts it.
+
+**When to use:** shown by the browser.
+
+**When not to use:** never removed or restyled.
+
+<ThemePreview of={TabsStories.Focus} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Focus outline width', token: '--w-focus-ring-width' },
+    { part: 'Focus outline offset', token: '--w-focus-ring-offset' },
+    { part: 'Focus outline colour', token: '--w-color-focus-ring', utility: 'outline-focus' },
+  ]}
+/>
+
+### Disabled
+
+It cannot be selected and says why.
+
+**When to use:** a part the person may get.
+
+**When not to use:** a part that never applies; leave it out.
+
+<ThemePreview of={TabsStories.Disabled} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    {
+      part: 'Opacity',
+      token: '--w-opacity-disabled',
+      utility: 'aria-disabled:opacity-(--w-opacity-disabled)',
+    },
+    { part: 'Reason', component: 'Atoms/Tooltip' },
+  ]}
+/>
+
+## Responsive
+
+### Phone
+
+The tabs that do not fit slide sideways.
+
+**Applies:** container below 768 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={TabsStories.Narrow} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'List', utility: 'overflow-x-auto', value: 'slides sideways' }]}
+/>
+
+### Tablet
+
+Nothing changes.
+
+**Applies:** container from 768 to 1023 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={TabsStories.Narrow} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'List', utility: 'overflow-x-auto', value: 'slides sideways' }]}
+/>
+
+### Desktop
+
+Nothing changes.
+
+**Applies:** container from 1024 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={TabsStories.Narrow} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'List', utility: 'overflow-x-auto', value: 'slides sideways' }]}
+/>
+
+## Shared tokens
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Height change', token: '--w-duration-moderate' },
+    { part: 'Bar', token: '--w-border-width-thick' },
+  ]}
+/>
+
+## Props
+
+<PropsTable of={TabsStories} />
+
+Every attribute of the native `div` passes through. Each item takes `value`, `label`, `icon`, `content`, and `disabled` with `disabledReason`.
+
+## Accessibility
+
+- [1.3.1 Info and Relationships](https://www.w3.org/TR/WCAG22/#info-and-relationships). Structure shown visually is also in the markup. Each tab controls its panel and each panel is named by its tab.
+- [2.1.1 Keyboard](https://www.w3.org/TR/WCAG22/#keyboard). Every function works from a keyboard. The arrow keys, Home and End move and select.
+- [4.1.2 Name, Role, Value](https://www.w3.org/TR/WCAG22/#name-role-value). Controls expose their name, role and state. The selected tab has `aria-selected`; a disabled one says why.
+
+<table>
+  <thead>
+    <tr>
+      <th>Key</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <kbd>Tab</kbd>
+      </td>
+      <td>Moves to the selected tab, then to its panel.</td>
+    </tr>
+    <tr>
+      <td>
+        <kbd>Left and Right arrows</kbd>
+      </td>
+      <td>Select the previous or the next tab.</td>
+    </tr>
+    <tr>
+      <td>
+        <kbd>Home and End</kbd>
+      </td>
+      <td>Select the first or the last tab.</td>
+    </tr>
+  </tbody>
+</table>
+
+## Content
+
+- **List:** what the tabs are parts of: Account settings.
+- **Tabs:** one or two words: Profile, Security.
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Name each part.
+        <PracticeExample>
+          <code>{'label="Security"'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Number them.
+        <PracticeExample>
+          <code>{'label="Part 2"'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Keep up to five.
+        <PracticeExample>
+          <code>{'items={[…4]}'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Fill two lines.
+        <PracticeExample>
+          <code>{'items={[…12]}'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Split parts of one view.
+        <PracticeExample>
+          <code>{'Profile, Security'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Split steps in order.
+        <PracticeExample>
+          <code>{'Step 1, Step 2'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Say why one is disabled.
+        <PracticeExample>
+          <code>{'disabledReason="Only the owner sees it"'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Leave it in silence.
+        <PracticeExample>
+          <code>{'disabledReason=""'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>

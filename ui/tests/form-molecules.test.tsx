@@ -2,198 +2,9 @@ import { Mail } from 'lucide-react';
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import {
-  Accordion,
-  DateInput,
-  Disclosure,
-  DropdownMenu,
-  Field,
-  IconButton,
-  Navbar,
-  Input,
-  SearchField,
-  SegmentedFilter,
-  Toast,
-  ToastRegion,
-  useToasts,
-} from '@/.';
+import { DateInput, IconButton, Navbar, Toast, ToastRegion, useToasts } from '@/.';
 
 afterEach(() => vi.useRealTimers());
-
-describe('Field', () => {
-  it('wires the label, helper and error to the control', () => {
-    render(
-      <Field error="Required" helper="We reply soon" label="Email" required>
-        {(control) => <Input {...control} />}
-      </Field>,
-    );
-    const input = screen.getByRole('textbox', { name: /Email/ });
-    expect(input).toBeRequired();
-    expect(input).toHaveAttribute('aria-invalid', 'true');
-    expect(input).toHaveAccessibleDescription('We reply soon Required');
-  });
-
-  it('keeps a given id and leaves a bare control undescribed', () => {
-    render(
-      <Field id="name" label="Name" optionalText="Optional">
-        {(control) => <Input {...control} />}
-      </Field>,
-    );
-    const input = screen.getByRole('textbox', { name: 'Name (Optional)' });
-    expect(input).toHaveAttribute('id', 'name');
-    expect(input).not.toHaveAttribute('aria-describedby');
-    expect(input).not.toHaveAttribute('aria-invalid');
-  });
-});
-
-describe('DropdownMenu', () => {
-  const setup = () => {
-    const edit = vi.fn();
-    const remove = vi.fn();
-    render(
-      <DropdownMenu
-        align="end"
-        icon="pencil-simple"
-        items={[
-          { label: 'Edit', icon: 'pencil-simple', onSelect: edit },
-          { label: 'Share', disabled: true, disabledReason: 'Publish first' },
-          { label: 'Profile', href: '#profile' },
-          { label: 'Hidden link', href: '#off', disabled: true, disabledReason: 'Publish first' },
-          { label: 'Delete', danger: true, onSelect: remove },
-        ]}
-        label="Post"
-        variant="secondary"
-      />,
-    );
-    return { edit, remove, trigger: screen.getByRole('button', { name: 'Post' }) };
-  };
-
-  it('opens on click, focuses the first item and runs it', async () => {
-    const { edit, trigger } = setup();
-    expect(trigger).toHaveAttribute('aria-expanded', 'false');
-    await userEvent.click(trigger);
-    expect(trigger).toHaveAttribute('aria-expanded', 'true');
-    expect(screen.getByRole('menu', { name: 'Post' })).toHaveClass('w-menu__list--end');
-    await vi.waitFor(() => expect(screen.getByRole('menuitem', { name: 'Edit' })).toHaveFocus());
-    await userEvent.keyboard('{Enter}');
-    expect(edit).toHaveBeenCalledOnce();
-    expect(trigger).toHaveAttribute('aria-expanded', 'false');
-    expect(trigger).toHaveFocus();
-  });
-
-  it('moves with arrows, Home and End, including disabled items', async () => {
-    const { remove, trigger } = setup();
-    trigger.focus();
-    await userEvent.keyboard('{ArrowUp}');
-    const del = screen.getByRole('menuitem', { name: 'Delete' });
-    await vi.waitFor(() => expect(del).toHaveFocus());
-    expect(del).toHaveClass('w-menu__item--danger');
-    await userEvent.keyboard('{ArrowDown}');
-    expect(screen.getByRole('menuitem', { name: 'Edit' })).toHaveFocus();
-    await userEvent.keyboard('{ArrowDown}');
-    expect(screen.getByRole('menuitem', { name: 'Share' })).toHaveFocus();
-    await userEvent.keyboard('{ArrowDown}');
-    expect(screen.getByRole('menuitem', { name: 'Profile' })).toHaveAttribute('href', '#profile');
-    expect(screen.getByRole('menuitem', { name: 'Profile' })).toHaveFocus();
-    await userEvent.keyboard('{ArrowUp}{End}');
-    expect(del).toHaveFocus();
-    await userEvent.keyboard('{Home}');
-    expect(screen.getByRole('menuitem', { name: 'Edit' })).toHaveFocus();
-    await userEvent.keyboard('a');
-    expect(screen.getByRole('menuitem', { name: 'Edit' })).toHaveFocus();
-    await userEvent.keyboard('{End}{Enter}');
-    expect(remove).toHaveBeenCalledOnce();
-    expect(screen.getByRole('menuitem', { name: 'Hidden link' })).not.toHaveAttribute('href');
-  });
-
-  it('closes with Escape, Tab, outside clicks, link items and a second click', async () => {
-    const { trigger } = setup();
-    trigger.focus();
-    await userEvent.keyboard('{ArrowDown}');
-    await vi.waitFor(() => expect(screen.getByRole('menuitem', { name: 'Edit' })).toHaveFocus());
-    await userEvent.keyboard('{Escape}');
-    expect(trigger).toHaveAttribute('aria-expanded', 'false');
-    expect(trigger).toHaveFocus();
-
-    await userEvent.keyboard('x');
-    expect(trigger).toHaveAttribute('aria-expanded', 'false');
-
-    await userEvent.click(trigger);
-    await vi.waitFor(() => expect(screen.getByRole('menuitem', { name: 'Edit' })).toHaveFocus());
-    await userEvent.keyboard('{Tab}');
-    expect(trigger).toHaveAttribute('aria-expanded', 'false');
-
-    await userEvent.click(trigger);
-    fireEvent.mouseDown(screen.getByRole('menu'));
-    expect(trigger).toHaveAttribute('aria-expanded', 'true');
-    fireEvent.mouseDown(document.body);
-    expect(trigger).toHaveAttribute('aria-expanded', 'false');
-
-    await userEvent.click(trigger);
-    await userEvent.click(screen.getByRole('menuitem', { name: 'Profile' }));
-    expect(trigger).toHaveAttribute('aria-expanded', 'false');
-
-    await userEvent.click(trigger);
-    await userEvent.click(trigger);
-    expect(trigger).toHaveAttribute('aria-expanded', 'false');
-  });
-
-  it('focuses disabled items so their reason is available', async () => {
-    render(
-      <DropdownMenu
-        icon="user"
-        items={[{ label: 'Soon', disabled: true, disabledReason: 'Coming soon' }]}
-        label="Account"
-      />,
-    );
-    const trigger = screen.getByRole('button', { name: 'Account' });
-    expect(trigger).toHaveAttribute('data-button', 'ghost');
-    await userEvent.click(trigger);
-    await new Promise(requestAnimationFrame);
-    expect(screen.getByRole('menuitem', { name: 'Soon' })).toHaveFocus();
-  });
-});
-
-describe('SegmentedFilter', () => {
-  it('selects one option at a time and reports it', async () => {
-    const onValueChange = vi.fn();
-    render(
-      <SegmentedFilter
-        label="View"
-        name="view"
-        onValueChange={onValueChange}
-        options={[
-          { value: 'list', label: 'List', icon: 'list-bullets', iconOnly: true },
-          { value: 'grid', label: 'Grid' },
-        ]}
-      />,
-    );
-    expect(screen.getByRole('radiogroup', { name: 'View' })).toBeInTheDocument();
-    expect(screen.getByRole('radio', { name: 'List' })).toBeChecked();
-    await userEvent.click(screen.getByRole('radio', { name: 'Grid' }));
-    expect(screen.getByRole('radio', { name: 'Grid' })).toBeChecked();
-    expect(onValueChange).toHaveBeenCalledWith('grid');
-    expect(screen.getByRole('radio', { name: 'Grid' })).toHaveAttribute('name', 'view');
-  });
-
-  it('follows a controlled value and starts empty without options', () => {
-    const { container } = render(
-      <>
-        <SegmentedFilter
-          label="A"
-          options={[
-            { value: 'x', label: 'X' },
-            { value: 'y', label: 'Y' },
-          ]}
-          value="y"
-        />
-        <SegmentedFilter label="B" options={[]} />
-      </>,
-    );
-    expect(screen.getByRole('radio', { name: 'Y' })).toBeChecked();
-    expect(container.querySelectorAll('.w-segmented')).toHaveLength(2);
-  });
-});
 
 describe('Toast', () => {
   it('leaves on its own after its duration and pauses while hovered or focused', () => {
@@ -297,138 +108,6 @@ describe('ToastRegion placement', () => {
   });
 });
 
-describe('SearchField', () => {
-  it('renders a searchbox with shortcut hint while empty and clears on click', async () => {
-    const onValueChange = vi.fn();
-    const onClear = vi.fn();
-    render(
-      <SearchField
-        aria-label="Search posts"
-        onClear={onClear}
-        onValueChange={onValueChange}
-        placeholder="Search posts"
-        shortcut="/"
-      />,
-    );
-    const input = screen.getByRole('searchbox', { name: 'Search posts' });
-    expect(screen.getByText('/')).toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: 'Clear search' })).not.toBeInTheDocument();
-
-    await userEvent.type(input, 'tokens');
-    expect(input).toHaveValue('tokens');
-    expect(onValueChange).toHaveBeenLastCalledWith('tokens');
-    expect(screen.queryByText('/')).not.toBeInTheDocument();
-
-    const clearBtn = screen.getByRole('button', { name: 'Clear search' });
-    await userEvent.click(clearBtn);
-    expect(input).toHaveValue('');
-    expect(input).toHaveFocus();
-    expect(onClear).toHaveBeenCalledOnce();
-    expect(onValueChange).toHaveBeenLastCalledWith('');
-    expect(screen.getByText('/')).toBeInTheDocument();
-  });
-
-  it('clears on Escape and triggers onSearch on Enter', async () => {
-    const onSearch = vi.fn();
-    const onClear = vi.fn();
-    render(
-      <SearchField aria-label="Search" defaultValue="w-ui" onClear={onClear} onSearch={onSearch} />,
-    );
-    const input = screen.getByRole('searchbox', { name: 'Search' });
-    input.focus();
-    await userEvent.keyboard('{Enter}');
-    expect(onSearch).toHaveBeenCalledWith('w-ui');
-
-    await userEvent.keyboard('{Escape}');
-    expect(input).toHaveValue('');
-    expect(onClear).toHaveBeenCalledOnce();
-  });
-
-  it('respects controlled value and integrates with Field', async () => {
-    const onChange = vi.fn();
-    const { rerender } = render(
-      <Field error="Too short" label="Filter">
-        {(control) => <SearchField {...control} onChange={onChange} value="a" />}
-      </Field>,
-    );
-    const input = screen.getByRole('searchbox', { name: 'Filter' });
-    expect(input).toHaveAttribute('aria-invalid', 'true');
-    expect(input).toHaveAccessibleDescription('Too short');
-
-    rerender(
-      <Field label="Filter">
-        {(control) => <SearchField {...control} onChange={onChange} readOnly value="locked" />}
-      </Field>,
-    );
-    expect(screen.queryByRole('button', { name: 'Clear search' })).not.toBeInTheDocument();
-  });
-});
-
-describe('Disclosure and Accordion', () => {
-  it('toggles a disclosure panel and wires headingLevel and meta', async () => {
-    const onOpenChange = vi.fn();
-    render(
-      <Disclosure headingLevel={3} meta="2 items" onOpenChange={onOpenChange} summary="Details">
-        Panel body
-      </Disclosure>,
-    );
-    const heading = screen.getByRole('heading', { level: 3, name: /Details/ });
-    const trigger = screen.getByRole('button', { name: /Details/ });
-    expect(heading).toContainElement(trigger);
-    expect(trigger).toHaveAttribute('aria-expanded', 'false');
-    expect(screen.getByText('Panel body').closest('[role="region"]')).toHaveAttribute('inert');
-    expect(screen.getByText('2 items')).toBeInTheDocument();
-
-    await userEvent.click(trigger);
-    expect(trigger).toHaveAttribute('aria-expanded', 'true');
-    expect(onOpenChange).toHaveBeenCalledWith(true);
-    expect(screen.getByText('Panel body').closest('[role="region"]')).not.toHaveAttribute('inert');
-    expect(screen.getByRole('region', { name: /Details/ })).toHaveAttribute('data-open', 'true');
-  });
-
-  it('closes siblings in single Accordion mode and supports multiple mode', async () => {
-    const items = [
-      { id: 'one', summary: 'First', content: 'Body one' },
-      { id: 'two', summary: 'Second', content: 'Body two' },
-    ];
-    const { rerender } = render(<Accordion defaultValue="one" items={items} />);
-    const first = screen.getByRole('button', { name: 'First' });
-    const second = screen.getByRole('button', { name: 'Second' });
-    expect(first).toHaveAttribute('aria-expanded', 'true');
-    expect(second).toHaveAttribute('aria-expanded', 'false');
-
-    await userEvent.click(second);
-    expect(first).toHaveAttribute('aria-expanded', 'false');
-    expect(second).toHaveAttribute('aria-expanded', 'true');
-
-    rerender(<Accordion defaultValue={['one']} items={items} multiple />);
-    expect(second).toHaveAttribute('aria-expanded', 'true');
-  });
-
-  it('moves focus across accordion triggers with Arrow, Home and End keys', async () => {
-    render(
-      <Accordion
-        items={[
-          { id: 'a', summary: 'Alpha', content: 'A' },
-          { id: 'b', summary: 'Beta', content: 'B', disabled: true },
-          { id: 'c', summary: 'Gamma', content: 'C' },
-        ]}
-      />,
-    );
-    const alpha = screen.getByRole('button', { name: 'Alpha' });
-    const gamma = screen.getByRole('button', { name: 'Gamma' });
-    alpha.focus();
-    await userEvent.keyboard('{ArrowDown}');
-    expect(gamma).toHaveFocus();
-    await userEvent.keyboard('{ArrowUp}');
-    expect(alpha).toHaveFocus();
-    await userEvent.keyboard('{End}');
-    expect(gamma).toHaveFocus();
-    await userEvent.keyboard('{Home}');
-    expect(alpha).toHaveFocus();
-  });
-});
-
 describe('Navbar account menu', () => {
   const props = {
     brand: <span>Brand</span>,
@@ -459,13 +138,13 @@ describe('Navbar account menu', () => {
     const trigger = screen.getAllByRole('button', { name: 'Alex Rivera' })[0] as HTMLElement;
     await userEvent.click(trigger);
     const menu = screen.getAllByRole('menu', { name: 'Alex Rivera' })[0];
-    expect(menu).toHaveClass('w-menu__list--end');
+    expect(menu).toHaveAttribute('data-menu-list', 'end');
     expect(screen.getAllByRole('menuitem', { name: 'Profile' })[0]).toHaveAttribute(
       'href',
       '/profile',
     );
     const exit = screen.getAllByRole('menuitem', { name: 'Sign out' })[0] as HTMLElement;
-    expect(exit).toHaveClass('w-menu__item--danger');
+    expect(exit).toHaveAttribute('data-menu-item', 'danger');
     await userEvent.click(exit);
     expect(signOut).toHaveBeenCalledOnce();
   });
@@ -531,9 +210,12 @@ describe('Navbar account menu', () => {
       />,
     );
     const trigger = screen.getAllByRole('button', { name: 'Alex Rivera Owner' })[0] as HTMLElement;
-    expect(trigger).toHaveClass('w-menu__identity');
+    expect(trigger).toHaveAttribute('data-menu-identity');
     expect(trigger).toHaveAttribute('aria-haspopup', 'menu');
-    expect(container.querySelector('.w-menu__identity img')).toHaveAttribute('src', '/alex.webp');
+    expect(container.querySelector('[data-menu-identity] img')).toHaveAttribute(
+      'src',
+      '/alex.webp',
+    );
     await userEvent.click(trigger);
     expect(trigger).toHaveAttribute('aria-expanded', 'true');
     expect(screen.getAllByRole('menuitem', { name: 'Profile' })[0]).toHaveAttribute(
@@ -549,7 +231,7 @@ describe('Navbar account menu', () => {
         account={{ label: 'Account', identity: { name: 'Alex Rivera' }, items: [] }}
       />,
     );
-    expect(container.querySelector('.w-menu__identity-avatar')).toHaveTextContent('AR');
+    expect(container.querySelector('[data-menu-identity] > span')).toHaveTextContent('AR');
     expect(screen.getAllByRole('button', { name: 'Alex Rivera' }).length).toBeGreaterThan(0);
   });
 

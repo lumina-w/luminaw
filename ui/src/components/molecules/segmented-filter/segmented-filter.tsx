@@ -1,65 +1,89 @@
 'use client';
 
-import { useId, useState } from 'react';
-import type { IconName } from '@/icons/icon-data';
-import { cn } from '@/lib/cn';
+import { type ComponentProps, useId, useState } from 'react';
 import { Icon } from '@/components/atoms/icon/icon';
+import { VisuallyHidden } from '@/components/atoms/visually-hidden/visually-hidden';
+import { cn } from '@/lib/cn';
+import { checkFocusClasses, checkInputClasses } from '@/lib/control-classes';
+import { type Glyph, glyphProps } from '@/lib/glyph';
 
 export interface SegmentOption {
-  value: string;
-  label: string;
-  icon?: IconName;
-  /** Shows only the icon; the label stays for screen readers. */
+  /** The icon before the text. */
+  icon?: Glyph;
+  /** Shows only the icon; the label still names the option. */
   iconOnly?: boolean;
-}
-
-export interface SegmentedFilterProps {
-  options: SegmentOption[];
-  value?: string;
-  defaultValue?: string;
-  onValueChange?: (value: string) => void;
-  /** Names the group ("View", "Status"). */
+  /** The text of the option, one or two words. */
   label: string;
-  /** Submits the choice with a form. */
-  name?: string;
-  className?: string;
+  /** The value sent when the option is chosen, unique among them. */
+  value: string;
 }
 
-/**
- * Two to five joined options where exactly one is on: list or grid view, all, open or closed.
- * The chosen segment fills brand blue. Built on native radios, so arrows move the choice.
- */
+export interface SegmentedFilterProps extends Omit<
+  ComponentProps<'div'>,
+  'children' | 'defaultValue' | 'onChange' | 'role'
+> {
+  /** The option chosen first when the filter keeps its own; the first one by default. */
+  defaultValue?: string;
+  /** The name of the group, such as "View". */
+  label: string;
+  /** The name of the choice in the data of a form. */
+  name?: string;
+  /** Called with the value the person chooses. */
+  onValueChange?: (value: string) => void;
+  /** Two to five options. */
+  options: SegmentOption[];
+  /** The chosen option when the product owns it; pair it with `onValueChange`. */
+  value?: string;
+}
+
+/** Two to five joined options where exactly one is chosen, built on native radios. */
 export function SegmentedFilter({
-  options,
-  value,
+  className,
   defaultValue,
-  onValueChange,
   label,
   name,
-  className,
+  onValueChange,
+  options,
+  value,
+  ...props
 }: SegmentedFilterProps) {
   const group = useId();
-  const [internal, setInternal] = useState(defaultValue ?? options[0]?.value);
-  const current = value ?? internal;
-
+  const [own, setOwn] = useState(defaultValue ?? options[0]?.value);
+  const chosen = value ?? own;
   return (
-    <div aria-label={label} className={cn('w-segmented', className)} role="radiogroup">
+    <div
+      aria-label={label}
+      role="radiogroup"
+      className={cn(
+        'inline-flex max-w-full rounded-control border border-border-strong',
+        className,
+      )}
+      {...props}
+    >
       {options.map((option) => (
-        <label className="w-segmented__option" key={option.value}>
+        <label
+          key={option.value}
+          className="group relative inline-flex min-w-0 cursor-pointer not-first:border-s not-first:border-border-strong"
+        >
           <input
-            checked={option.value === current}
-            className="w-segmented__input"
+            type="radio"
+            checked={option.value === chosen}
+            className={checkInputClasses}
             name={name ?? group}
+            value={option.value}
             onChange={() => {
-              setInternal(option.value);
+              setOwn(option.value);
               onValueChange?.(option.value);
             }}
-            type="radio"
-            value={option.value}
           />
-          <span className="w-segmented__face">
-            {option.icon && <Icon name={option.icon} />}
-            <span className={cn(option.iconOnly && 'w-sr-only')}>{option.label}</span>
+          <span
+            className={cn(
+              'inline-flex min-h-(--w-size-control-md) items-center gap-2 px-4 font-display text-nav text-fg-muted uppercase transition-[background-color,color] duration-(--w-duration-base) ease-standard group-hover:text-fg peer-checked:bg-action peer-checked:text-on-action',
+              checkFocusClasses,
+            )}
+          >
+            {option.icon && <Icon {...glyphProps(option.icon)} />}
+            {option.iconOnly ? <VisuallyHidden>{option.label}</VisuallyHidden> : option.label}
           </span>
         </label>
       ))}

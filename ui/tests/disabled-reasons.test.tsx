@@ -6,7 +6,6 @@ import {
   Button,
   Checkbox,
   ChoiceChip,
-  DropdownMenu,
   FilterChip,
   IconButton,
   Input,
@@ -14,7 +13,6 @@ import {
   Select,
   Slider,
   Switch,
-  Tabs,
   Textarea,
   Tooltip,
 } from '@/.';
@@ -164,41 +162,6 @@ describe('disabled controls with a reason', () => {
       'Locked after checkout',
     );
     expect(document.querySelector('input[name="plan"]')).toBeDisabled();
-  });
-
-  it('describes disabled tabs and menu items', async () => {
-    render(
-      <>
-        <Tabs
-          items={[
-            { value: 'a', label: 'Profile', icon: 'user', content: 'P' },
-            {
-              value: 'b',
-              label: 'Billing',
-              icon: 'user',
-              content: 'B',
-              disabled: true,
-              disabledReason: 'Owners only',
-            },
-          ]}
-          label="Settings"
-        />
-        <DropdownMenu
-          icon="check"
-          items={[
-            { label: 'Edit' },
-            { label: 'Share', disabled: true, disabledReason: 'Publish first' },
-          ]}
-          label="Actions"
-        />
-      </>,
-    );
-    const billing = screen.getByRole('tab', { name: 'Billing' });
-    expect(billing).toHaveAccessibleDescription('Owners only');
-    await userEvent.click(screen.getByRole('button', { name: 'Actions' }));
-    expect(screen.getByRole('menuitem', { name: 'Share' })).toHaveAccessibleDescription(
-      'Publish first',
-    );
   });
 });
 

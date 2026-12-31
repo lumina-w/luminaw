@@ -56,6 +56,11 @@ import {
   CircleCheck,
   Share2,
   TriangleAlert,
+  ChevronLeft,
+  Ellipsis,
+  LayoutGrid,
+  CreditCard,
+  Settings,
   X,
 } from 'lucide-react';
 import { brandFiles, brands, type BrandFile, type BrandName } from '@/brands';
@@ -1027,6 +1032,11 @@ export function IconCatalog() {
     CircleCheck,
     Share2,
     TriangleAlert,
+    ChevronLeft,
+    Ellipsis,
+    LayoutGrid,
+    CreditCard,
+    Settings,
     X,
   };
   return (
