@@ -5,7 +5,7 @@ after every `git pull` and before every push; each session edits only its own se
 
 ## Session: pieces for Wavival OS
 
-Updated: 2026-12-30 20:20 COT. Runs in a cloud container, so it sees only what is pushed.
+Updated: 2026-12-30 20:44 COT. Runs in a cloud container, so it sees only what is pushed.
 
 Commits go straight to `feature/app-improvements`, one per piece, with no issues and no PRs of
 their own (owner decision of 2026-12-30). Source: `docs/ui-inventory.md` of `wavival-os`.
@@ -26,12 +26,15 @@ their own (owner decision of 2026-12-30). Source: `docs/ui-inventory.md` of `wav
 
 **Does not touch:** `ui/.storybook` and every other component folder.
 
-**State: the pieces and their styles are pushed.** The component folders are free again.
+**State: done and pushed.** Every folder is free again.
 
 - The seven components use utilities, and their blocks are out of `components.css`. The rules
   `w-chart__svg`, `w-chart__line`, `w-chart__area` and `w-chart--tone-*` stay for `LineChart` and
   `Sparkline`; `w-auth-*` stays for the other sign-in forms.
 - The Icon page fits 800 px.
-- **Still taken:** `ui/visual/baselines`, to be regenerated for every story in the `dev` image.
+- `ui/visual/baselines` match every story, made in the `dev` image: a change that moves a pixel now
+  updates its own baselines with `pnpm run test:visual:update`. The suite fixes the date.
+- `Newsletter`: its button sat above the field, because a Button with `loadingReason` has a tooltip
+  box around it. A rule `> [data-button]` in `components.css` misses such a button.
 
 If the other session has uncommitted changes in one of these files, write it below and the owner decides.
