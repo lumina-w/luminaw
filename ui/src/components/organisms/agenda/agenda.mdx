@@ -1,0 +1,280 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Badge } from '@/components/atoms/badge';
+import * as AgendaStories from './agenda.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
+import {
+  ComponentTokens,
+  DesktopPreview,
+  PracticeExample,
+  PropsTable,
+  ThemePreview,
+} from '@/foundations/blocks';
+
+<Meta of={AgendaStories} />
+
+# Agenda
+
+## Overview
+
+**Status:** `beta`
+
+An agenda shows what there is to do, day by day. Each day has a [Heading](?path=/docs/atoms-heading--docs) and a list; each item has a time, a title and its facts in [Text](?path=/docs/atoms-text--docs).
+
+## When to use
+
+- **Calls, meetings and deliveries:** what comes next, by day.
+- **What already happened:** Use [Timeline](?path=/docs/organisms-timeline--docs) instead.
+- **Work with no date:** Use [RecordList](?path=/docs/organisms-recordlist--docs) instead.
+
+## Anatomy
+
+1. **Day:** a title over its items.
+2. **Time (optional):** an hour, or All day.
+3. **Title:** what there is to do.
+4. **State (optional):** in words, beside the title.
+5. **Facts (optional):** who, where or what to remember.
+6. **Actions (optional):** mark as done or change the date.
+7. **Bar:** the colour of the state.
+
+<ThemePreview of={AgendaStories.Playground} layout="light" />
+
+## Variants
+
+### Plain
+
+With no `tone`.
+
+**When to use:** the item has no state.
+
+**When not to use:** it is late or done.
+
+<ThemePreview of={AgendaStories.AllDay} layout="rows" />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Time', component: 'Atoms/Text', value: 'meta' },
+    { part: 'Surface', token: '--w-color-bg-surface', utility: 'bg-surface' },
+  ]}
+/>
+
+### With a state
+
+`tone` for the bar and `status` for the words.
+
+**When to use:** the person needs to see what is late.
+
+**When not to use:** every item has the same one.
+
+<ThemePreview of={AgendaStories.Tones} layout="rows" />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Late', token: '--w-color-status-danger', utility: 'border-danger' },
+    { part: 'Ends soon', token: '--w-color-status-warning', utility: 'border-warning' },
+    { part: 'New', token: '--w-color-status-info', utility: 'border-info' },
+    { part: 'Done', token: '--w-color-status-success', utility: 'border-success' },
+  ]}
+/>
+
+### With actions
+
+`actions`.
+
+**When to use:** the person can close it from here.
+
+**When not to use:** more than two; use a menu.
+
+<ThemePreview of={AgendaStories.WithActions} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Button', component: 'Atoms/IconButton' }]} />
+
+## Sizes
+
+### Default
+
+One size.
+
+**When to use:** always.
+
+**When not to use:** a month; use a calendar.
+
+<ThemePreview of={AgendaStories.Playground} layout="rows" />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Space inside', token: '--w-inset-lg' },
+    { part: 'Bar width', token: '--w-border-width-bar' },
+  ]}
+/>
+
+## States
+
+### Default
+
+With items.
+
+**When to use:** always.
+
+**When not to use:** they are loading; show a Skeleton.
+
+<ThemePreview of={AgendaStories.Playground} layout="rows" />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Border', token: '--w-color-border-default', utility: 'border-border' }]}
+/>
+
+### A free day
+
+`empty` of the day.
+
+**When to use:** the day matters even with nothing.
+
+**When not to use:** the day adds nothing; leave it out.
+
+<ThemePreview of={AgendaStories.Empty} layout="rows" />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Text', token: '--w-color-text-secondary', utility: 'text-fg-muted' }]}
+/>
+
+## Responsive
+
+The time follows the width of the agenda.
+
+### Phone
+
+It goes over the title.
+
+**Applies:** agenda below 512 px.
+
+**Behaviour:** `stack`.
+
+<ThemePreview of={AgendaStories.Playground} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap', token: '--w-gap-md' }]} />
+
+### Tablet
+
+It goes in its own column.
+
+**Applies:** agenda from 512 px.
+
+**Behaviour:** `row`.
+
+<ThemePreview of={AgendaStories.Playground} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap', token: '--w-gap-md' }]} />
+
+### Desktop
+
+The same.
+
+**Applies:** container from 1024 px.
+
+**Behaviour:** `row`.
+
+<DesktopPreview of={AgendaStories.Desktop} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap', token: '--w-gap-md' }]} />
+
+## Shared tokens
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Day', component: 'Atoms/Heading', value: 'label-md' },
+    { part: 'Title', component: 'Atoms/Text', value: 'label-md' },
+    { part: 'Gap between days', token: '--w-gap-2xl' },
+  ]}
+/>
+
+## Props
+
+<PropsTable of={AgendaStories} />
+
+`headingLevel` changes the level of the days and not their size.
+
+## Accessibility
+
+- [1.3.1 Info and Relationships](https://www.w3.org/TR/WCAG22/#info-and-relationships). Structure shown visually is also in the markup. Each day has a heading and a list, and the times are times for machines.
+- [1.4.1 Use of Color](https://www.w3.org/TR/WCAG22/#use-of-color). Colour is never the only way to say something. The state is also in words, and not only in the bar.
+
+Agenda has no keyboard interaction.
+
+## Content
+
+- **Day:** Today and Tomorrow, then the day and its number.
+- **Title:** a verb and its object: Call La Espiga.
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Say the state in words.
+        <PracticeExample>
+          <Badge variant="subtle">Late</Badge>
+        </PracticeExample>
+      </td>
+      <td>
+        Use the bar alone.
+        <PracticeExample>
+          <span>A red line</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Start with a verb.
+        <PracticeExample>
+          <span>Call La Espiga</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Write a noun.
+        <PracticeExample>
+          <span>Call</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Use the name of near days.
+        <PracticeExample>
+          <span>Tomorrow</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Use the date.
+        <PracticeExample>
+          <span>10/12/2026</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Say that a day is free.
+        <PracticeExample>
+          <span>Nothing to do.</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Show an empty box.
+        <PracticeExample>
+          <span>A day with nothing</span>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>

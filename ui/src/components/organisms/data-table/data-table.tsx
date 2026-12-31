@@ -1,150 +1,182 @@
 'use client';
 
-import type { ReactNode } from 'react';
-import { Checkbox } from '@/components/atoms/checkbox';
+// Each part of the table says its role, because its display changes with the width.
+/* eslint-disable jsx-a11y/no-interactive-element-to-noninteractive-role */
+
+import { ChevronDown, ChevronsUpDown, ChevronUp } from 'lucide-react';
+import type { ComponentProps, ReactNode } from 'react';
+import { Checkbox } from '@/components/atoms/checkbox/checkbox';
 import { Icon } from '@/components/atoms/icon/icon';
+import { Text } from '@/components/atoms/text/text';
 import { VisuallyHidden } from '@/components/atoms/visually-hidden/visually-hidden';
 import { cn } from '@/lib/cn';
 
 export type SortDirection = 'ascending' | 'descending';
 
 export interface DataTableSort {
+  /** The id of the column. */
   column: string;
+  /** From low to high, or the other way round. */
   direction: SortDirection;
 }
 
 export interface DataTableColumn<Row> {
-  id: string;
-  /** Column title; also labels the value when rows stack below 640px. */
-  header: string;
-  cell: (row: Row) => ReactNode;
-  /** Makes the header a button that asks for this column's order. */
-  sortable?: boolean;
   /** `end` for figures and money. */
-  align?: 'start' | 'end';
-  /** The title of a stacked row on phones; shown first and without its label. */
+  align?: 'end' | 'start';
+  /** What the cell shows. */
+  cell: (row: Row) => ReactNode;
+  /** The title of the column; in a narrow table it goes over each value. */
+  header: string;
+  /** A stable key, given back when people sort. */
+  id: string;
+  /** The name of the record: in a narrow table it is the title of the card. */
   primary?: boolean;
+  /** Makes the title a button that sorts. */
+  sortable?: boolean;
 }
 
 export interface DataTableSelection {
-  selected: readonly string[];
-  onChange: (selected: string[]) => void;
-  /** Name of the header checkbox ("Select all prospects"). */
+  /** Names the box that selects every row. */
   allLabel: string;
-  /** Name of a row checkbox ("Select Creator A"). */
+  /** Called with the keys that stay selected. */
+  onChange: (selected: string[]) => void;
+  /** Names the box of a row. */
   rowLabel: (key: string) => string;
+  /** The keys of the rows selected. */
+  selected: readonly string[];
 }
 
-export interface DataTableProps<Row> {
-  /** Caption; hidden visually unless `captioned`. */
-  label: string;
-  captioned?: boolean;
-  columns: DataTableColumn<Row>[];
-  rows: readonly Row[];
-  rowKey: (row: Row) => string;
-  sort?: DataTableSort;
-  onSortChange?: (sort: DataTableSort) => void;
-  selection?: DataTableSelection;
-  /** A DropdownMenu or buttons at the end of each row. */
-  rowActions?: (row: Row) => ReactNode;
-  /** Header of the actions column, read by screen readers ("Actions"). */
+export interface DataTableProps<Row> extends Omit<ComponentProps<'div'>, 'children'> {
+  /** Names the column of the actions for screen readers. */
   actionsLabel?: string;
-  /** Shown in place of the body when there are no rows: an EmptyState. */
+  /** Shows the title over the table; without it only screen readers have it. */
+  captioned?: boolean;
+  /** The columns, in order. */
+  columns: readonly DataTableColumn<Row>[];
+  /** What shows with no rows, usually an EmptyState. */
   empty?: ReactNode;
-  /** Below the table: Pagination, totals. */
+  /** What goes under the table, usually a Pagination. */
   footer?: ReactNode;
-  className?: string;
+  /** The title of the table. */
+  label: string;
+  /** Called with the new order; the product sorts the rows. */
+  onSortChange?: (sort: DataTableSort) => void;
+  /** The buttons or the menu of each row. */
+  rowActions?: (row: Row) => ReactNode;
+  /** A stable key for each row. */
+  rowKey: (row: Row) => string;
+  /** The rows, already in order. */
+  rows: readonly Row[];
+  /** Adds a box to select each row. */
+  selection?: DataTableSelection;
+  /** The order the rows have now. */
+  sort?: DataTableSort;
 }
+
+const sortIcons = { ascending: ChevronUp, descending: ChevronDown, none: ChevronsUpDown };
+
+const headClasses =
+  'px-(--w-inset-lg) py-(--w-inset-md) text-start align-middle text-label-sm whitespace-nowrap text-fg-muted uppercase';
+
+// Narrow, a row is a card of three columns: the box, the name and the menu, with the rest below.
+const cellClasses =
+  'col-span-full grid min-w-0 justify-items-start gap-(--w-gap-3xs) @2xl:table-cell @2xl:px-(--w-inset-lg) @2xl:py-(--w-inset-md) @2xl:align-middle';
 
 /**
- * Records in rows and columns: sortable headers, row selection, row actions and a footer for
- * pagination. Below 640px every row becomes a stacked card with each value under its label, so
- * nothing scrolls sideways.
+ * Records in rows and columns, to compare and to act on. In a narrow container each row becomes a
+ * card, so nothing scrolls sideways.
  */
 export function DataTable<Row>({
-  label,
-  captioned = false,
-  columns,
-  rows,
-  rowKey,
-  sort,
-  onSortChange,
-  selection,
-  rowActions,
   actionsLabel,
+  captioned = false,
+  className,
+  columns,
   empty,
   footer,
-  className,
+  label,
+  onSortChange,
+  rowActions,
+  rowKey,
+  rows,
+  selection,
+  sort,
+  ...props
 }: DataTableProps<Row>) {
   const keys = rows.map(rowKey);
   const chosen = new Set(selection?.selected);
   const allChosen = keys.length > 0 && keys.every((key) => chosen.has(key));
 
-  function toggle(key: string) {
-    if (!selection) return;
+  const toggle = (key: string) => {
     const next = new Set(chosen);
-    if (next.has(key)) next.delete(key);
-    else next.add(key);
-    selection.onChange([...next]);
-  }
+    if (!next.delete(key)) next.add(key);
+    selection?.onChange([...next]);
+  };
 
-  function toggleAll() {
-    if (!selection) return;
-    selection.onChange(allChosen ? [] : keys);
-  }
-
-  function order(column: string) {
-    if (!onSortChange) return;
-    const direction: SortDirection =
-      sort?.column === column && sort.direction === 'ascending' ? 'descending' : 'ascending';
-    onSortChange({ column, direction });
-  }
-
+  // A display other than the one of a table drops its roles in some browsers, so each has its own.
   return (
-    <div className={cn('w-data-table', className)}>
-      <div className="w-data-table__scroll">
-        <table className="w-data-table__table">
-          <caption className={captioned ? 'w-data-table__caption w-text--heading-xs' : undefined}>
+    <div
+      className={cn('@container grid min-w-0 grid-cols-1 gap-(--w-gap-lg)', className)}
+      {...props}
+    >
+      <div
+        role="region"
+        aria-label={label}
+        // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex
+        tabIndex={0}
+        className="@2xl:overflow-x-auto @2xl:rounded-(--w-radius-surface) @2xl:border @2xl:border-border @2xl:bg-surface"
+      >
+        <table
+          role="table"
+          className="grid w-full border-collapse gap-(--w-gap-md) font-body text-body-md text-fg @2xl:table"
+        >
+          <caption
+            className={
+              captioned
+                ? 'text-start font-display text-heading-xs @2xl:p-(--w-inset-lg)'
+                : undefined
+            }
+          >
             {captioned ? label : <VisuallyHidden>{label}</VisuallyHidden>}
           </caption>
-          <thead>
-            <tr>
+          <thead className="hidden @2xl:table-header-group">
+            <tr role="row" className="border-b border-border">
               {selection && (
-                <th scope="col" className="w-data-table__check">
-                  <Checkbox checked={allChosen} onChange={toggleAll}>
+                <th role="columnheader" scope="col" className="w-px py-0 ps-(--w-inset-lg) pe-0">
+                  <Checkbox
+                    checked={allChosen}
+                    onChange={() => selection.onChange(allChosen ? [] : keys)}
+                  >
                     <VisuallyHidden>{selection.allLabel}</VisuallyHidden>
                   </Checkbox>
                 </th>
               )}
               {columns.map((column) => {
-                const sorted = sort?.column === column.id ? sort.direction : undefined;
+                const sorted = sort?.column === column.id ? sort.direction : 'none';
+                const sortable = column.sortable && onSortChange;
                 return (
                   <th
                     key={column.id}
+                    role="columnheader"
                     scope="col"
-                    aria-sort={column.sortable ? (sorted ?? 'none') : undefined}
-                    className={cn(
-                      'w-data-table__head w-text--label-sm',
-                      column.align === 'end' && 'w-data-table__cell--end',
-                    )}
+                    aria-sort={sortable ? sorted : undefined}
+                    className={cn(headClasses, column.align === 'end' && 'text-end')}
                   >
-                    {column.sortable && onSortChange ? (
+                    {sortable ? (
                       <button
                         type="button"
-                        className="w-data-table__sort"
-                        onClick={() => order(column.id)}
+                        className={cn(
+                          'inline-flex min-h-6 cursor-pointer items-center gap-(--w-gap-3xs) border-0 bg-transparent p-0 text-inherit uppercase [font:inherit] [letter-spacing:inherit] hover:text-link-hover',
+                          sorted !== 'none' && 'text-link',
+                        )}
+                        onClick={() =>
+                          onSortChange({
+                            column: column.id,
+                            direction: sorted === 'ascending' ? 'descending' : 'ascending',
+                          })
+                        }
                       >
                         {column.header}
-                        <Icon
-                          size="sm"
-                          name={
-                            sorted === 'ascending'
-                              ? 'caret-up'
-                              : sorted === 'descending'
-                                ? 'caret-down'
-                                : 'caret-up-down'
-                          }
-                        />
+                        <Icon icon={sortIcons[sorted]} size="sm" />
                       </button>
                     ) : (
                       column.header
@@ -153,20 +185,28 @@ export function DataTable<Row>({
                 );
               })}
               {rowActions && (
-                <th scope="col" className="w-data-table__actions">
-                  {actionsLabel && <VisuallyHidden>{actionsLabel}</VisuallyHidden>}
+                <th role="columnheader" scope="col" className="w-px">
+                  <VisuallyHidden>{actionsLabel}</VisuallyHidden>
                 </th>
               )}
             </tr>
           </thead>
           {rows.length > 0 && (
-            <tbody>
+            <tbody className="grid grid-cols-1 gap-(--w-gap-md) @2xl:table-row-group">
               {rows.map((row) => {
                 const key = rowKey(row);
                 return (
-                  <tr key={key} aria-selected={selection ? chosen.has(key) : undefined}>
+                  <tr
+                    key={key}
+                    role="row"
+                    data-selected={chosen.has(key) || undefined}
+                    className="grid grid-cols-[auto_minmax(0,1fr)_auto] gap-y-(--w-gap-xs) rounded-(--w-radius-surface) border border-border bg-surface p-(--w-inset-lg) transition-colors duration-(--w-duration-fast) ease-standard hover:bg-canvas data-selected:bg-canvas @2xl:table-row @2xl:border-0 @2xl:not-last:border-b"
+                  >
                     {selection && (
-                      <td className="w-data-table__check">
+                      <td
+                        role="cell"
+                        className="col-start-1 row-start-1 self-center pe-(--w-inset-md) @2xl:w-px @2xl:py-0 @2xl:ps-(--w-inset-lg) @2xl:pe-0 @2xl:align-middle"
+                      >
                         <Checkbox checked={chosen.has(key)} onChange={() => toggle(key)}>
                           <VisuallyHidden>{selection.rowLabel(key)}</VisuallyHidden>
                         </Checkbox>
@@ -175,17 +215,31 @@ export function DataTable<Row>({
                     {columns.map((column) => (
                       <td
                         key={column.id}
-                        data-label={column.header}
+                        role="cell"
                         className={cn(
-                          'w-data-table__cell',
-                          column.align === 'end' && 'w-data-table__cell--end',
-                          column.primary && 'w-data-table__cell--primary',
+                          cellClasses,
+                          column.align === 'end' &&
+                            'tabular-nums @2xl:text-end @2xl:whitespace-nowrap',
+                          column.primary &&
+                            'col-start-2 col-end-3 row-start-1 self-center [font-weight:var(--w-font-label-md-weight)]',
                         )}
                       >
+                        {!column.primary && (
+                          <Text asChild variant="caption" tone="secondary" className="@2xl:hidden">
+                            <span data-cell-label="">{column.header}</span>
+                          </Text>
+                        )}
                         {column.cell(row)}
                       </td>
                     ))}
-                    {rowActions && <td className="w-data-table__actions">{rowActions(row)}</td>}
+                    {rowActions && (
+                      <td
+                        role="cell"
+                        className="col-start-3 row-start-1 self-start ps-(--w-inset-md) @2xl:w-px @2xl:px-(--w-inset-lg) @2xl:py-0 @2xl:text-end @2xl:align-middle @2xl:whitespace-nowrap"
+                      >
+                        {rowActions(row)}
+                      </td>
+                    )}
                   </tr>
                 );
               })}
@@ -193,8 +247,10 @@ export function DataTable<Row>({
           )}
         </table>
       </div>
-      {rows.length === 0 && empty && <div className="w-data-table__empty">{empty}</div>}
-      {footer && <div className="w-data-table__footer">{footer}</div>}
+      {rows.length === 0 && empty}
+      {footer && (
+        <div className="flex flex-wrap items-center justify-center gap-(--w-gap-md)">{footer}</div>
+      )}
     </div>
   );
 }

@@ -1,74 +1,76 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { useState } from 'react';
-import { Composer } from '@/components/molecules/composer/composer';
-import {
-  Conversation,
-  type ConversationMessage,
-} from '@/components/organisms/conversation/conversation';
-import { Modes } from '@/components/story-kit';
+import { Composer } from '@/components/molecules/composer';
+import { EmptyState } from '@/components/molecules/empty-state';
+import { deviceFrame } from '@/foundations/desktop-frame';
+import { Conversation } from '@/components/organisms/conversation';
 
-const initial: ConversationMessage[] = [
-  {
-    id: '1',
-    author: 'Agente de ventas',
-    time: '10:00',
-    body: 'Encontré tres prospectos nuevos en finanzas.',
-  },
-  {
-    id: '2',
-    author: 'Ana',
-    own: true,
-    time: '10:02',
-    body: 'Prepárales el primer correo.',
-    status: 'Enviado',
-  },
-];
-
-function Example() {
-  const [messages, setMessages] = useState(initial);
-  return (
-    <Conversation
-      label="Conversación con el agente de ventas"
-      messages={messages}
-      typing="El agente está escribiendo"
-      composer={
-        <Composer
-          label="Mensaje"
-          sendLabel="Enviar mensaje"
-          emptyReason="Escribe un mensaje primero"
-          placeholder="Escribe al agente"
-          onSend={(text) =>
-            setMessages([
-              ...messages,
-              {
-                id: String(messages.length + 1),
-                author: 'Ana',
-                own: true,
-                time: 'Ahora',
-                body: text,
-              },
-            ])
-          }
-        />
-      }
-    />
-  );
-}
-
+// Only Docs and Playground are listed; the other stories are tested and shown by the Docs page.
 const meta = {
   title: 'Organisms/Conversation',
-  tags: ['experimental'],
   component: Conversation,
-  args: { label: 'Conversación', messages: initial },
+  tags: ['beta'],
+  args: {
+    label: 'Conversation with La Espiga',
+    messages: [
+      { id: '1', author: 'Luis Mesa', time: '10:02', body: 'Can the menu change every day?' },
+      {
+        id: '2',
+        author: 'Ana Torres',
+        own: true,
+        time: '10:05',
+        body: 'Yes, from your phone.',
+        status: 'Sent',
+      },
+    ],
+    composer: (
+      <Composer
+        label="Your message"
+        sendLabel="Send"
+        emptyReason="Write something first"
+        onSend={() => undefined}
+      />
+    ),
+  },
+  decorators: [deviceFrame('w-full max-w-md', { className: 'p-8', height: 'auto' })],
 } satisfies Meta<typeof Conversation>;
+
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/** Enter sends; Shift+Enter starts a new line. */
-export const Default: Story = {
-  render: () => (
-    <Modes>
-      <Example />
-    </Modes>
-  ),
+export const Playground: Story = {};
+
+export const ReadOnly: Story = { tags: ['!dev'], args: { composer: undefined } };
+export const Typing: Story = { tags: ['!dev'], args: { typing: 'Luis is writing' } };
+export const Failed: Story = {
+  tags: ['!dev'],
+  args: {
+    messages: [
+      {
+        id: '1',
+        author: 'Ana Torres',
+        own: true,
+        time: '10:05',
+        body: 'Yes, from your phone.',
+        status: 'Not sent. Try again.',
+      },
+    ],
+  },
 };
+export const Empty: Story = {
+  tags: ['!dev'],
+  args: { messages: [], empty: <EmptyState title="No messages yet" description="Say hello." /> },
+};
+export const LongText: Story = {
+  tags: ['!dev'],
+  args: {
+    messages: [
+      {
+        id: '1',
+        author: 'Luis Mesa',
+        time: '10:02',
+        body: 'We have three places, and each one has its own menu.\nCan every place change its own, or does one person change them all?',
+      },
+    ],
+  },
+};
+export const Desktop: Story = { tags: ['!dev'], parameters: { desktop: true } };

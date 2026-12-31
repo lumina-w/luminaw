@@ -1,0 +1,378 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import * as DataTableStories from './data-table.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
+import {
+  ComponentTokens,
+  DesktopPreview,
+  PracticeExample,
+  PropsTable,
+  ThemePreview,
+} from '@/foundations/blocks';
+
+<Meta of={DataTableStories} />
+
+# DataTable
+
+## Overview
+
+**Status:** `beta`
+
+A data table shows records with the same facts, so people compare them and act on them. Its titles sort with an [Icon](?path=/docs/atoms-icon--docs), a [Checkbox](?path=/docs/atoms-checkbox--docs) selects each row, and [Text](?path=/docs/atoms-text--docs) and [VisuallyHidden](?path=/docs/atoms-visuallyhidden--docs) name what a narrow table hides.
+
+## When to use
+
+- **Records with three facts or more:** people compare, sort or select them.
+- **Records people read one by one:** Use [RecordList](?path=/docs/organisms-recordlist--docs) instead.
+- **Records that move by stages:** Use [StageBoard](?path=/docs/organisms-stageboard--docs) instead.
+
+## Anatomy
+
+1. **Title:** over the table, or only for screen readers.
+2. **Column titles:** a button when they sort.
+3. **Box (optional):** selects the row.
+4. **Cells:** one fact each; figures at the end.
+5. **Actions (optional):** a menu for the row.
+6. **Foot (optional):** the pages or a total.
+
+<ThemePreview of={DataTableStories.Playground} layout="light" />
+
+## Variants
+
+### Plain
+
+Only columns and rows.
+
+**When to use:** people read and compare.
+
+**When not to use:** they act on many rows.
+
+<ThemePreview of={DataTableStories.Playground} layout="rows" />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Border', token: '--w-color-border-default', utility: 'border-border' },
+    { part: 'Surface', token: '--w-color-bg-surface', utility: 'bg-surface' },
+  ]}
+/>
+
+### That sorts
+
+`sortable` in the column, with `sort` and `onSortChange`.
+
+**When to use:** people look for the largest or the latest.
+
+**When not to use:** the order has a meaning of its own.
+
+<ThemePreview of={DataTableStories.Sorted} layout="rows" />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Title that sorts', token: '--w-color-text-link', utility: 'text-link' }]}
+/>
+
+### That selects
+
+`selection`.
+
+**When to use:** an action works on many rows.
+
+**When not to use:** there is nothing to do with them.
+
+<ThemePreview of={DataTableStories.Selectable} layout="rows" />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Row selected', token: '--w-color-bg-canvas', utility: 'bg-canvas' },
+    { part: 'Box', component: 'Atoms/Checkbox' },
+  ]}
+/>
+
+### With actions
+
+`rowActions`, a menu or a button.
+
+**When to use:** each row has its own actions.
+
+**When not to use:** the only action is to open it; make the name a link.
+
+<ThemePreview of={DataTableStories.WithActions} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Menu', component: 'Molecules/DropdownMenu' }]} />
+
+### With a title
+
+`captioned`.
+
+**When to use:** there are two tables in the page.
+
+**When not to use:** the header of the page already says it.
+
+<ThemePreview of={DataTableStories.Captioned} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Title', value: 'heading-xs' }]} />
+
+### With a foot
+
+`footer`.
+
+**When to use:** there are more pages, or a total.
+
+**When not to use:** all the rows fit.
+
+<ThemePreview of={DataTableStories.WithFooter} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap', token: '--w-gap-md' }]} />
+
+## Sizes
+
+### Default
+
+One size.
+
+**When to use:** always.
+
+**When not to use:** two columns; use Rows.
+
+<ThemePreview of={DataTableStories.Playground} layout="rows" />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Space at the sides', token: '--w-inset-lg' },
+    { part: 'Space over and under', token: '--w-inset-md' },
+  ]}
+/>
+
+## States
+
+### Default
+
+At rest.
+
+**When to use:** always.
+
+**When not to use:** the rows are loading; show a Skeleton.
+
+<ThemePreview of={DataTableStories.Playground} layout="rows" />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Text', token: '--w-color-text-primary', utility: 'text-fg' }]}
+/>
+
+### Hover
+
+The row takes a soft colour.
+
+**When to use:** the pointer is on it.
+
+**When not to use:** the page is on a phone.
+
+<ThemePreview of={DataTableStories.Hover} layout="rows" />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Row', token: '--w-color-bg-canvas', utility: 'bg-canvas' }]}
+/>
+
+### Focus
+
+The outline goes around the title that sorts.
+
+**When to use:** it has the keyboard focus.
+
+**When not to use:** the pointer is on it.
+
+<ThemePreview of={DataTableStories.Focus} layout="rows" />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Outline', token: '--w-focus-ring-width' },
+    { part: 'Outline colour', token: '--w-color-focus-ring', utility: 'outline-focus' },
+  ]}
+/>
+
+### Empty
+
+`empty` goes under the titles.
+
+**When to use:** there are no rows.
+
+**When not to use:** the filters hide them; say so.
+
+<ThemePreview of={DataTableStories.Empty} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Message', component: 'Molecules/EmptyState' }]} />
+
+## Responsive
+
+The table follows its own width.
+
+### Phone
+
+Each row is a card, with the title of the column over each value. Sorting and selecting every row wait for a wider table.
+
+**Applies:** table below 672 px.
+
+**Behaviour:** `cards`.
+
+<ThemePreview of={DataTableStories.Narrow} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Gap between cards', token: '--w-gap-md' },
+    { part: 'Title over the value', component: 'Atoms/Text', value: 'caption' },
+  ]}
+/>
+
+### Tablet
+
+A table.
+
+**Applies:** table from 672 px.
+
+**Behaviour:** `table`.
+
+<ThemePreview of={DataTableStories.Playground} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Space at the sides', token: '--w-inset-lg' }]} />
+
+### Desktop
+
+The same.
+
+**Applies:** container from 1024 px.
+
+**Behaviour:** `table`.
+
+<DesktopPreview of={DataTableStories.Desktop} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Space at the sides', token: '--w-inset-lg' }]} />
+
+## Shared tokens
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Column title', value: 'label-sm' },
+    { part: 'Corner', token: '--w-radius-surface' },
+  ]}
+/>
+
+## Props
+
+<PropsTable of={DataTableStories} />
+
+The table keeps no state: the product sorts, selects and gives the rows back. Mark one column as `primary`, so a narrow table has a title in each card.
+
+## Accessibility
+
+- [1.3.1 Info and Relationships](https://www.w3.org/TR/WCAG22/#info-and-relationships). Structure shown visually is also in the markup. It stays a table for screen readers in any width, with its name, titles and cells.
+- [2.1.1 Keyboard](https://www.w3.org/TR/WCAG22/#keyboard). Every function works from a keyboard. A table wider than its box takes the focus, so the arrow keys scroll it.
+- [4.1.2 Name, Role, Value](https://www.w3.org/TR/WCAG22/#name-role-value). Controls expose their name, role and state. Each title that sorts says its order, and each box says which row it selects.
+
+<table>
+  <thead>
+    <tr>
+      <th>Key</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <kbd>Tab</kbd>
+      </td>
+      <td>Moves the focus through the table, its titles, boxes and actions.</td>
+    </tr>
+    <tr>
+      <td>
+        <kbd>Enter or Space</kbd>
+      </td>
+      <td>Sorts by the title in focus.</td>
+    </tr>
+    <tr>
+      <td>
+        <kbd>Space</kbd>
+      </td>
+      <td>Selects the row in focus.</td>
+    </tr>
+  </tbody>
+</table>
+
+## Content
+
+- **Column title:** one or two words, with no abbreviation.
+- **Name of a box:** a verb and the row: Select Bakery.
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Put figures at the end.
+        <PracticeExample>
+          <span>$ 800.000</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Put them at the start.
+        <PracticeExample>
+          <span>Figures that do not line up</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Name each column.
+        <PracticeExample>
+          <span>Value</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Shorten it.
+        <PracticeExample>
+          <span>Val.</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Show what people compare.
+        <PracticeExample>
+          <span>Name, stage, value</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Show the whole record.
+        <PracticeExample>
+          <span>Fourteen columns</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Say why it is empty.
+        <PracticeExample>
+          <span>No clients yet</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Show the titles alone.
+        <PracticeExample>
+          <span>A table with no rows</span>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>

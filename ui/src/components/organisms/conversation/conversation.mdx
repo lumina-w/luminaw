@@ -1,0 +1,312 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import * as ConversationStories from './conversation.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
+import {
+  ComponentTokens,
+  DesktopPreview,
+  PracticeExample,
+  PropsTable,
+  ThemePreview,
+} from '@/foundations/blocks';
+
+<Meta of={ConversationStories} />
+
+# Conversation
+
+## Overview
+
+**Status:** `beta`
+
+A conversation shows the messages between two sides. Each one has the [Avatar](?path=/docs/atoms-avatar--docs) of the other person, a name, a time and its [Text](?path=/docs/atoms-text--docs); your field to answer goes under them.
+
+## When to use
+
+- **Messages with a client or an agent:** one after another, in order.
+- **Comments that anyone answers:** Use [Comments](?path=/docs/organisms-comments--docs) instead.
+- **What happened in a record:** Use [Timeline](?path=/docs/organisms-timeline--docs) instead.
+
+## Anatomy
+
+1. **Photo:** only the one of the other side.
+2. **Name and time:** over each message.
+3. **Message:** keeps its line breaks.
+4. **State (optional):** whether it arrived.
+5. **Writing (optional):** after the last message.
+6. **Field (optional):** to answer.
+
+<ThemePreview of={ConversationStories.Playground} layout="light" />
+
+## Variants
+
+### With a field
+
+`composer`.
+
+**When to use:** the person can answer.
+
+**When not to use:** the conversation is closed.
+
+<ThemePreview of={ConversationStories.Playground} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Field', component: 'Molecules/Composer' }]} />
+
+### Only to read
+
+With no `composer`.
+
+**When to use:** it is a record of what was said.
+
+**When not to use:** people try to answer; say why they cannot.
+
+<ThemePreview of={ConversationStories.ReadOnly} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Message of the other side', token: '--w-color-bg-surface', utility: 'bg-surface' },
+    { part: 'Own message', token: '--w-color-accent-subtle', utility: 'bg-accent-subtle' },
+  ]}
+/>
+
+## Sizes
+
+### Default
+
+A message takes up to 90 % of the width and never more than the reading width.
+
+**When to use:** always.
+
+**When not to use:** a comment in a table.
+
+<ThemePreview of={ConversationStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Largest message', token: '--w-layout-reading' },
+    { part: 'Space inside', token: '--w-inset-md' },
+  ]}
+/>
+
+## States
+
+### Default
+
+With messages.
+
+**When to use:** always.
+
+**When not to use:** they are loading; show a Skeleton.
+
+<ThemePreview of={ConversationStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Border', token: '--w-color-border-default', utility: 'border-border' }]}
+/>
+
+### Writing
+
+`typing` after the last message.
+
+**When to use:** the other side is writing.
+
+**When not to use:** you do not know; do not invent it.
+
+<ThemePreview of={ConversationStories.Typing} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Text', token: '--w-color-text-secondary', utility: 'text-fg-muted' }]}
+/>
+
+### Not sent
+
+`status` says it and what to do.
+
+**When to use:** the message did not arrive.
+
+**When not to use:** it is on its way.
+
+<ThemePreview of={ConversationStories.Failed} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'State', component: 'Atoms/Text', value: 'caption' }]}
+/>
+
+### Empty
+
+`empty` in place of the messages.
+
+**When to use:** nobody has written.
+
+**When not to use:** they are loading.
+
+<ThemePreview of={ConversationStories.Empty} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Message', component: 'Molecules/EmptyState' }]} />
+
+## Responsive
+
+The messages follow the width of the conversation.
+
+### Phone
+
+Almost the whole width.
+
+**Applies:** container below 768 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={ConversationStories.LongText} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap', token: '--w-gap-md' }]} />
+
+### Tablet
+
+The same, up to the reading width.
+
+**Applies:** container from 768 to 1023 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={ConversationStories.Playground} layout="rows" />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Largest message', token: '--w-layout-reading' }]}
+/>
+
+### Desktop
+
+The same.
+
+**Applies:** container from 1024 px.
+
+**Behaviour:** `fluid`.
+
+<DesktopPreview of={ConversationStories.Desktop} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Largest message', token: '--w-layout-reading' }]}
+/>
+
+## Shared tokens
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Name', component: 'Atoms/Text', value: 'label-sm' },
+    { part: 'Time', component: 'Atoms/Text', value: 'caption' },
+    { part: 'Corner', token: '--w-radius-surface' },
+  ]}
+/>
+
+## Props
+
+<PropsTable of={ConversationStories} />
+
+Give it a height with `className`, and the messages scroll inside while the field stays in view.
+
+## Accessibility
+
+- [1.3.1 Info and Relationships](https://www.w3.org/TR/WCAG22/#info-and-relationships). Structure shown visually is also in the markup. Each message is an article with the name of who wrote it.
+- [2.1.1 Keyboard](https://www.w3.org/TR/WCAG22/#keyboard). Every function works from a keyboard. The messages take the focus, so the arrow keys scroll them.
+- [4.1.3 Status Messages](https://www.w3.org/TR/WCAG22/#status-messages). A message is announced without moving focus. A new message is announced with no change of focus.
+
+<table>
+  <thead>
+    <tr>
+      <th>Key</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <kbd>Tab</kbd>
+      </td>
+      <td>Moves the focus from the messages to the field.</td>
+    </tr>
+    <tr>
+      <td>
+        <kbd>Arrow keys</kbd>
+      </td>
+      <td>Scroll the messages.</td>
+    </tr>
+  </tbody>
+</table>
+
+## Content
+
+- **State:** what happened and what to do: Not sent. Try again.
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Say what happened.
+        <PracticeExample>
+          <span>Not sent. Try again.</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Use a colour alone.
+        <PracticeExample>
+          <span>A red message</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Put the newest at the end.
+        <PracticeExample>
+          <span>10:02, then 10:05</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Put it first.
+        <PracticeExample>
+          <span>10:05, then 10:02</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Say who is writing.
+        <PracticeExample>
+          <span>Luis is writing</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Show three dots.
+        <PracticeExample>
+          <span>...</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Keep the line breaks.
+        <PracticeExample>
+          <span>Two lines as written</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Join them.
+        <PracticeExample>
+          <span>One long line</span>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>

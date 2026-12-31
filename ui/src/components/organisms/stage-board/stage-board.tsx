@@ -1,131 +1,156 @@
 'use client';
 
-import { useState, type DragEvent, type ReactNode } from 'react';
+import { ArrowRight, EllipsisVertical } from 'lucide-react';
+import { type ComponentProps, type DragEvent, type ReactNode, useState } from 'react';
 import { Badge } from '@/components/atoms/badge/badge';
-import { Heading } from '@/components/atoms/heading';
-import { Text } from '@/components/atoms/text';
+import { Heading } from '@/components/atoms/heading/heading';
+import { Text } from '@/components/atoms/text/text';
 import { DropdownMenu } from '@/components/molecules/dropdown-menu/dropdown-menu';
 import { cn } from '@/lib/cn';
 
 export interface StageBoardCard {
-  id: string;
-  /** Name used by the move menu ("Move Creator A"). */
-  name: string;
+  /** What the card shows. */
   content: ReactNode;
+  /** A stable key, given back when the card moves. */
+  id: string;
+  /** The name of the card, for its menu. */
+  name: string;
 }
 
 export interface StageBoardColumn {
-  id: string;
-  title: string;
-  /** A total under the title ("$4.2M"). */
-  summary?: ReactNode;
+  /** The cards, in order. */
   cards: readonly StageBoardCard[];
-  /** Shown in an empty column ("Nothing here"). */
+  /** What shows with no cards. */
   empty?: ReactNode;
+  /** A stable key, given back when a card moves here. */
+  id: string;
+  /** A total under the title. */
+  summary?: ReactNode;
+  /** The name of the stage. */
+  title: string;
 }
 
-export interface StageBoardProps {
-  /** Names the board ("Sales pipeline"). */
-  label: string;
+export interface StageBoardProps extends Omit<ComponentProps<'div'>, 'children'> {
+  /** The stages, in order. */
   columns: readonly StageBoardColumn[];
-  /** Moves a card; without it the board is read-only. */
-  onMove?: (cardId: string, toColumn: string) => void;
-  /** Accessible name of a card's move menu ("Move Creator A"). */
+  /** Names the board for screen readers. */
+  label: string;
+  /** Names the menu that moves a card; it goes with `onMove`. */
   moveLabel?: (card: StageBoardCard) => string;
-  /** Item text of the move menu ("Move to Won"). */
+  /** The text of each choice of the menu; it goes with `onMove`. */
   moveToLabel?: (column: StageBoardColumn) => string;
-  className?: string;
+  /** Called when a card changes stage; without it the board is only to look. */
+  onMove?: (cardId: string, toColumn: string) => void;
 }
 
 /**
- * Cards in stage columns (a kanban): pipeline, sprint board, launches. Cards move by drag and
- * drop or, from the keyboard, with each card's move menu. Columns scroll sideways on small
- * screens with snap points.
+ * Cards in columns, one per stage. A card moves by dragging it or with its menu, which is the way
+ * for the keyboard. In a narrow container the columns scroll sideways.
  */
 export function StageBoard({
-  label,
+  className,
   columns,
-  onMove,
+  label,
   moveLabel,
   moveToLabel,
-  className,
+  onMove,
+  ...props
 }: StageBoardProps) {
   const [over, setOver] = useState<string>();
-  const movable = Boolean(onMove);
+  const movable = onMove !== undefined;
 
-  function drop(event: DragEvent, column: string) {
+  const drop = (event: DragEvent, column: string) => {
     event.preventDefault();
     setOver(undefined);
     const card = event.dataTransfer.getData('text/plain');
     if (card) onMove?.(card, column);
-  }
+  };
 
   return (
-    <div role="region" aria-label={label} className={cn('w-stage-board', className)}>
+    // A named region that takes focus, so the arrow keys scroll it when it is wider than its box.
+    <div
+      role="region"
+      aria-label={label}
+      // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex
+      tabIndex={0}
+      className={cn(
+        'grid min-w-0 snap-x auto-cols-[minmax(16rem,1fr)] grid-flow-col gap-(--w-gap-lg) overflow-x-auto pb-(--w-inset-xs)',
+        className,
+      )}
+      {...props}
+    >
       {columns.map((column) => (
-        // Drag and drop is an enhancement; the move menu on each card is the keyboard path.
+        // Dragging is a shortcut for the pointer; the menu of each card does the same.
         // eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions
         <section
           key={column.id}
           aria-label={column.title}
-          className={cn(
-            'w-stage-board__column',
-            over === column.id && 'w-stage-board__column--over',
-          )}
+          data-over={over === column.id || undefined}
+          className="grid min-w-0 snap-start grid-rows-[auto_1fr] gap-(--w-gap-md) rounded-(--w-radius-surface) border border-border bg-subtle p-(--w-inset-md) transition-colors duration-(--w-duration-fast) ease-standard data-over:border-link"
+          onDragLeave={(event) => {
+            if (!event.currentTarget.contains(event.relatedTarget as Node | null))
+              setOver(undefined);
+          }}
           onDragOver={(event) => {
             if (!movable) return;
             event.preventDefault();
             setOver(column.id);
           }}
-          onDragLeave={() => setOver(undefined)}
           onDrop={(event) => drop(event, column.id)}
         >
-          <header className="w-stage-board__head">
-            <Heading level={3} variant="heading-xs">
-              {column.title}
-            </Heading>
-            <Badge variant="subtle">{column.cards.length}</Badge>
+          <div className="grid gap-(--w-gap-3xs)">
+            <div className="flex flex-wrap items-center gap-(--w-gap-xs)">
+              <Heading level={3} variant="heading-xs">
+                {column.title}
+              </Heading>
+              <Badge variant="subtle">{column.cards.length}</Badge>
+            </div>
             {column.summary && (
-              <Text variant="caption" tone="secondary" className="w-stage-board__summary">
-                {column.summary}
+              <Text asChild variant="caption" tone="secondary">
+                <div>{column.summary}</div>
               </Text>
             )}
-          </header>
-          <ul className="w-stage-board__cards">
-            {column.cards.length === 0 && column.empty && (
-              <li className="w-stage-board__empty">{column.empty}</li>
-            )}
-            {column.cards.map((card) => (
-              // eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions
-              <li
-                key={card.id}
-                className="w-stage-board__card"
-                draggable={movable}
-                onDragStart={(event) => {
-                  event.dataTransfer.setData('text/plain', card.id);
-                  event.dataTransfer.effectAllowed = 'move';
-                }}
-              >
-                <div className="w-stage-board__content">{card.content}</div>
-                {movable && moveLabel && moveToLabel && (
-                  <DropdownMenu
-                    label={moveLabel(card)}
-                    icon="dots-three-vertical"
-                    iconOnly
-                    align="end"
-                    className="w-stage-board__move"
-                    items={columns
-                      .filter((target) => target.id !== column.id)
-                      .map((target) => ({
-                        label: moveToLabel(target),
-                        icon: 'arrow-right' as const,
-                        onSelect: () => onMove?.(card.id, target.id),
-                      }))}
-                  />
-                )}
-              </li>
-            ))}
-          </ul>
+          </div>
+          {column.cards.length === 0 ? (
+            column.empty && (
+              <Text asChild variant="body-sm" tone="secondary">
+                <div className="p-(--w-inset-md)">{column.empty}</div>
+              </Text>
+            )
+          ) : (
+            <ul className="m-0 grid list-none content-start gap-(--w-gap-xs) p-0">
+              {column.cards.map((card) => (
+                // eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions
+                <li
+                  key={card.id}
+                  className="flex min-w-0 items-start gap-(--w-gap-xs) rounded-(--w-radius-control) border border-border bg-surface p-(--w-inset-md) text-fg [&[draggable=true]]:cursor-grab"
+                  draggable={movable}
+                  onDragStart={(event) => {
+                    event.dataTransfer.setData('text/plain', card.id);
+                    event.dataTransfer.effectAllowed = 'move';
+                  }}
+                >
+                  <div className="min-w-0 flex-1 wrap-anywhere">{card.content}</div>
+                  {movable && moveLabel && moveToLabel && (
+                    <DropdownMenu
+                      align="end"
+                      className="-me-2 -mt-2 flex-none"
+                      icon={EllipsisVertical}
+                      iconOnly
+                      items={columns
+                        .filter((target) => target.id !== column.id)
+                        .map((target) => ({
+                          icon: ArrowRight,
+                          label: moveToLabel(target),
+                          onSelect: () => onMove(card.id, target.id),
+                        }))}
+                      label={moveLabel(card)}
+                    />
+                  )}
+                </li>
+              ))}
+            </ul>
+          )}
         </section>
       ))}
     </div>

@@ -8,38 +8,9 @@ import {
   ListDetailPage,
   ListingPage,
   ModulePage,
-  PageHeader,
   ProfilePage,
   SectionCard,
 } from '@/.';
-
-describe('PageHeader', () => {
-  it('renders only the parts it is given', () => {
-    const { container } = render(<PageHeader title="Clientes" />);
-    expect(screen.getByRole('heading', { level: 1, name: 'Clientes' })).toBeInTheDocument();
-    expect(container.querySelector('.w-page-header__actions')).toBeNull();
-    expect(container.querySelector('.w-page-header__stats')).toBeNull();
-  });
-
-  it('places media, meta, actions and stats', () => {
-    const { container } = render(
-      <PageHeader
-        size="lg"
-        title="Ana"
-        eyebrow="Autora"
-        description="Backend"
-        media={<span>avatar</span>}
-        meta={<span>meta</span>}
-        actions={<button type="button">Seguir</button>}
-        stats={<span>stats</span>}
-      />,
-    );
-    expect(container.querySelector('.w-page-header--lg')).not.toBeNull();
-    for (const part of ['media', 'meta', 'actions', 'stats']) {
-      expect(container.querySelector(`.w-page-header__${part}`)).not.toBeNull();
-    }
-  });
-});
 
 describe('StatGrid and SectionCard', () => {
   it('titles a section and shows its optional parts', () => {

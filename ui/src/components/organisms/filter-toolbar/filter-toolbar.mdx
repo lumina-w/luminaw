@@ -1,0 +1,281 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import * as FilterToolbarStories from './filter-toolbar.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
+import {
+  ComponentTokens,
+  DesktopPreview,
+  PracticeExample,
+  PropsTable,
+  ThemePreview,
+} from '@/foundations/blocks';
+
+<Meta of={FilterToolbarStories} />
+
+# FilterToolbar
+
+## Overview
+
+**Status:** `beta`
+
+A filter bar goes over a list, a table or a board and lets people find what they look for. You put the controls; it orders them, says how many results there are in [Text](?path=/docs/atoms-text--docs) and removes the filters with a [Button](?path=/docs/atoms-button--docs).
+
+## When to use
+
+- **Over a list with many records:** people search and filter.
+- **One choice between a few:** Use [SegmentedFilter](?path=/docs/molecules-segmentedfilter--docs) alone.
+- **Actions on what is selected:** Use [ActionBar](?path=/docs/molecules-actionbar--docs) instead.
+
+## Anatomy
+
+1. **Search (optional):** the first control.
+2. **Filters (optional):** in the order people think of them.
+3. **View (optional):** list or board.
+4. **Buttons (optional):** what creates or exports.
+5. **Results (optional):** how many there are.
+6. **Remove the filters (optional):** while there is one.
+
+<ThemePreview of={FilterToolbarStories.Playground} layout="light" />
+
+## Variants
+
+### Search and filters
+
+The usual one.
+
+**When to use:** a list with stages, dates or people.
+
+**When not to use:** the list has ten rows.
+
+<ThemePreview of={FilterToolbarStories.Playground} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap', token: '--w-gap-md' }]} />
+
+### Search only
+
+With no `filters`.
+
+**When to use:** the name is enough.
+
+**When not to use:** people do not know the name.
+
+<ThemePreview of={FilterToolbarStories.SearchOnly} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Search', component: 'Molecules/SearchField' }]} />
+
+### With a view
+
+`view`.
+
+**When to use:** the same records make sense in two ways.
+
+**When not to use:** one of the two is hardly used.
+
+<ThemePreview of={FilterToolbarStories.WithView} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap at the end', token: '--w-gap-xs' }]} />
+
+### With a button
+
+`actions`.
+
+**When to use:** the screen has no header with it.
+
+**When not to use:** the header already has it.
+
+<ThemePreview of={FilterToolbarStories.WithActions} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap at the end', token: '--w-gap-xs' }]} />
+
+## Sizes
+
+### Default
+
+One size, the one of its controls.
+
+**When to use:** always.
+
+**When not to use:** inside a dialog.
+
+<ThemePreview of={FilterToolbarStories.Playground} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Height', value: '44px' }]} />
+
+## States
+
+### With no filters
+
+Only the results.
+
+**When to use:** nothing is filtered.
+
+**When not to use:** there is a filter on.
+
+<ThemePreview of={FilterToolbarStories.Playground} layout="rows" />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Results', token: '--w-color-text-secondary', utility: 'text-fg-muted' }]}
+/>
+
+### Filtered
+
+`onClear` and `clearLabel` show the button.
+
+**When to use:** there is a filter on.
+
+**When not to use:** there is none; do not pass `onClear`.
+
+<ThemePreview of={FilterToolbarStories.Filtered} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Button', component: 'Atoms/Button' }]} />
+
+## Responsive
+
+The search follows the width of the bar.
+
+### Phone
+
+The search takes the first line and the rest wraps.
+
+**Applies:** bar below 896 px.
+
+**Behaviour:** `wrap`.
+
+<ThemePreview of={FilterToolbarStories.Playground} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap', token: '--w-gap-md' }]} />
+
+### Tablet
+
+The same, with more controls in a line.
+
+**Applies:** bar below 896 px.
+
+**Behaviour:** `wrap`.
+
+<ThemePreview of={FilterToolbarStories.WithActions} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap', token: '--w-gap-md' }]} />
+
+### Desktop
+
+One line.
+
+**Applies:** bar from 896 px.
+
+**Behaviour:** `row`.
+
+<DesktopPreview of={FilterToolbarStories.Desktop} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Width of the search', token: '--w-layout-rail' }]}
+/>
+
+## Shared tokens
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Results', component: 'Atoms/Text', value: 'body-sm' }]}
+/>
+
+## Props
+
+<PropsTable of={FilterToolbarStories} />
+
+The component keeps no state: the product filters and gives the number back in `summary`.
+
+## Accessibility
+
+- [1.3.1 Info and Relationships](https://www.w3.org/TR/WCAG22/#info-and-relationships). Structure shown visually is also in the markup. The controls are a group with a name.
+- [4.1.3 Status Messages](https://www.w3.org/TR/WCAG22/#status-messages). A message is announced without moving focus. The number of results is announced when it changes, with no change of focus.
+
+<table>
+  <thead>
+    <tr>
+      <th>Key</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <kbd>Tab</kbd>
+      </td>
+      <td>Moves the focus to the next control.</td>
+    </tr>
+  </tbody>
+</table>
+
+## Content
+
+- **Results:** a number and what it counts: 38 clients.
+- **Clear:** Remove the filters, and not Clear or Reset.
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Say how many there are.
+        <PracticeExample>
+          <span>38 clients</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Leave the list alone.
+        <PracticeExample>
+          <span>A list with no count</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Offer a way back.
+        <PracticeExample>
+          <span>Remove the filters</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Make people undo each one.
+        <PracticeExample>
+          <span>Three selects to set again</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Put the most used first.
+        <PracticeExample>
+          <span>Search, stage, date</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Order by the alphabet.
+        <PracticeExample>
+          <span>Date, search, stage</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Show up to three filters.
+        <PracticeExample>
+          <span>Stage, city, person</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Show every column.
+        <PracticeExample>
+          <span>Nine selects in two lines</span>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>

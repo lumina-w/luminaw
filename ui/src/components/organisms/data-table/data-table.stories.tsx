@@ -1,134 +1,130 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { useState } from 'react';
-import { Badge } from '@/components/atoms/badge/badge';
-import { DropdownMenu } from '@/components/molecules/dropdown-menu/dropdown-menu';
-import { EmptyState } from '@/components/molecules/empty-state/empty-state';
-import { Money } from '@/components/molecules/money/money';
-import { Pagination } from '@/components/molecules/pagination/pagination';
-import {
-  DataTable,
-  type DataTableColumn,
-  type DataTableSort,
-} from '@/components/organisms/data-table/data-table';
-import { Modes } from '@/components/story-kit';
+import { Ellipsis } from 'lucide-react';
+import { Badge } from '@/components/atoms/badge';
+import { Text } from '@/components/atoms/text';
+import { DropdownMenu } from '@/components/molecules/dropdown-menu';
+import { EmptyState } from '@/components/molecules/empty-state';
+import { Money } from '@/components/molecules/money';
+import type { DataTableColumn } from '@/components/organisms/data-table';
+import { deviceFrame } from '@/foundations/desktop-frame';
+import { DataTable } from '@/components/organisms/data-table';
 
-interface Prospect {
+interface Client {
   id: string;
   name: string;
-  niche: string;
   stage: string;
   value: number;
 }
 
-const rows: Prospect[] = [
-  {
-    id: 'a',
-    name: 'Creador A',
-    niche: 'Finanzas personales',
-    stage: 'En conversación',
-    value: 1200000,
-  },
-  { id: 'b', name: 'Creador B', niche: 'Fitness', stage: 'Nuevo', value: 800000 },
-  { id: 'c', name: 'Creador C', niche: 'Cocina', stage: 'Cerrado', value: 2500000 },
+const rows: Client[] = [
+  { id: 'a', name: 'Bakery', stage: 'New', value: 800000 },
+  { id: 'b', name: 'Florist', stage: 'Talking', value: 1200000 },
+  { id: 'c', name: 'Gym', stage: 'Won', value: 2500000 },
 ];
 
-const columns: DataTableColumn<Prospect>[] = [
-  { id: 'name', header: 'Nombre', cell: (row) => row.name, sortable: true, primary: true },
-  { id: 'niche', header: 'Nicho', cell: (row) => row.niche },
-  { id: 'stage', header: 'Etapa', cell: (row) => <Badge variant="subtle">{row.stage}</Badge> },
+const columns: DataTableColumn<Client>[] = [
+  { id: 'name', header: 'Name', cell: (row) => row.name, sortable: true, primary: true },
+  { id: 'stage', header: 'Stage', cell: (row) => <Badge variant="subtle">{row.stage}</Badge> },
   {
     id: 'value',
-    header: 'Valor',
+    header: 'Value',
     align: 'end',
     sortable: true,
     cell: (row) => <Money amount={row.value} currency="COP" locale="es-CO" />,
   },
 ];
 
-function Example() {
-  const [sort, setSort] = useState<DataTableSort>({ column: 'name', direction: 'ascending' });
-  const [selected, setSelected] = useState<string[]>([]);
-  const [page, setPage] = useState(1);
-  const sorted = [...rows].sort((a, b) => {
-    const key = sort.column as keyof Prospect;
-    const order = a[key] < b[key] ? -1 : a[key] > b[key] ? 1 : 0;
-    return sort.direction === 'ascending' ? order : -order;
-  });
-  return (
-    <DataTable
-      label="Prospectos"
-      columns={columns}
-      rows={sorted}
-      rowKey={(row) => row.id}
-      sort={sort}
-      onSortChange={setSort}
-      selection={{
-        selected,
-        onChange: setSelected,
-        allLabel: 'Seleccionar todos',
-        rowLabel: (key) => `Seleccionar ${rows.find((row) => row.id === key)?.name ?? key}`,
-      }}
-      actionsLabel="Acciones"
-      rowActions={(row) => (
-        <DropdownMenu
-          label={`Acciones de ${row.name}`}
-          icon="dots-three"
-          iconOnly
-          align="end"
-          items={[
-            { label: 'Editar', icon: 'pencil-simple' },
-            { label: 'Eliminar', icon: 'trash', danger: true },
-          ]}
-        />
-      )}
-      footer={
-        <Pagination
-          page={page}
-          pageCount={4}
-          onPageChange={setPage}
-          label="Páginas"
-          previousLabel="Anterior"
-          nextLabel="Siguiente"
-          firstPageReason="Ya estás en la primera página"
-          lastPageReason="Ya estás en la última página"
-          pageLabel={(number) => `Página ${number}`}
-          status={`Página ${page} de 4`}
-        />
-      }
-    />
-  );
-}
-
+// Only Docs and Playground are listed; the other stories are tested and shown by the Docs page.
 const meta = {
   title: 'Organisms/DataTable',
-  tags: ['experimental'],
-  component: DataTable,
-  args: { label: 'Prospectos', columns: [], rows: [], rowKey: () => '' },
-} satisfies Meta<typeof DataTable>;
+  component: DataTable<Client>,
+  tags: ['beta'],
+  args: { label: 'Clients', columns, rows, rowKey: (row) => row.id },
+  decorators: [deviceFrame('w-full max-w-3xl', { className: 'p-4', height: 'auto' })],
+} satisfies Meta<typeof DataTable<Client>>;
+
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/** Sort, selection, row menu and pagination; rows stack below 640px. */
-export const Default: Story = {
-  render: () => (
-    <Modes>
-      <Example />
-    </Modes>
-  ),
-};
+export const Playground: Story = {};
 
-/** No rows: the empty state takes the place of the body. */
-export const Empty: Story = {
-  render: () => (
-    <Modes>
-      <DataTable
-        label="Prospectos"
-        captioned
-        columns={columns}
-        rows={[]}
-        rowKey={(row) => row.id}
-        empty={<EmptyState title="Aún no hay prospectos" description="Crea el primero." />}
+export const Sorted: Story = {
+  tags: ['!dev'],
+  args: { sort: { column: 'name', direction: 'ascending' }, onSortChange: () => undefined },
+};
+export const Selectable: Story = {
+  tags: ['!dev'],
+  args: {
+    selection: {
+      selected: ['b'],
+      onChange: () => undefined,
+      allLabel: 'Select every client',
+      rowLabel: (key) => `Select ${rows.find((row) => row.id === key)!.name}`,
+    },
+  },
+};
+export const WithActions: Story = {
+  tags: ['!dev'],
+  args: {
+    actionsLabel: 'Actions',
+    rowActions: (row) => (
+      <DropdownMenu
+        label={`Actions for ${row.name}`}
+        icon={Ellipsis}
+        iconOnly
+        align="end"
+        items={[{ label: 'Edit' }, { label: 'Delete', danger: true }]}
       />
-    </Modes>
-  ),
+    ),
+  },
+};
+export const Captioned: Story = { tags: ['!dev'], args: { captioned: true } };
+export const WithFooter: Story = {
+  tags: ['!dev'],
+  args: { footer: <Text variant="body-sm">3 clients</Text> },
+};
+export const Hover: Story = {
+  tags: ['!dev'],
+  parameters: { pseudo: { hover: ['tbody tr:first-child'] } },
+};
+export const Focus: Story = {
+  tags: ['!dev'],
+  args: { sort: { column: 'name', direction: 'ascending' }, onSortChange: () => undefined },
+  parameters: { pseudo: { focusVisible: ['th:first-child button'] } },
+};
+export const Empty: Story = {
+  tags: ['!dev'],
+  args: { rows: [], empty: <EmptyState title="No clients yet" description="Add the first one." /> },
+};
+export const Narrow: Story = {
+  tags: ['!dev'],
+  args: {
+    selection: {
+      selected: ['b'],
+      onChange: () => undefined,
+      allLabel: 'Select every client',
+      rowLabel: (key) => `Select ${rows.find((row) => row.id === key)!.name}`,
+    },
+  },
+  decorators: [
+    (Story) => (
+      <div className="w-72">
+        <Story />
+      </div>
+    ),
+  ],
+};
+export const Desktop: Story = {
+  tags: ['!dev'],
+  parameters: { desktop: true },
+  args: {
+    sort: { column: 'name', direction: 'ascending' },
+    onSortChange: () => undefined,
+    selection: {
+      selected: ['b'],
+      onChange: () => undefined,
+      allLabel: 'Select every client',
+      rowLabel: (key) => `Select ${rows.find((row) => row.id === key)!.name}`,
+    },
+  },
 };

@@ -1,102 +1,126 @@
-import type { ReactNode } from 'react';
-import { Heading } from '@/components/atoms/heading';
-import { Text } from '@/components/atoms/text';
+import type { ComponentProps, ReactNode } from 'react';
+import { Heading } from '@/components/atoms/heading/heading';
+import { Text } from '@/components/atoms/text/text';
 import { cn } from '@/lib/cn';
 
-export type AgendaTone = 'neutral' | 'info' | 'success' | 'warning' | 'danger';
+export type AgendaTone = 'danger' | 'info' | 'neutral' | 'success' | 'warning';
 
 export interface AgendaItem {
-  id: string;
-  title: ReactNode;
-  /** Shown time ("10:30"), or "All day". */
-  time?: ReactNode;
-  dateTime?: string;
-  description?: ReactNode;
-  /** Contact, channel or stage. */
-  meta?: ReactNode;
-  /** Overdue follow-ups take `danger`, done ones `success`. */
-  tone?: AgendaTone;
-  /** Badge with the state ("Overdue"). */
-  status?: ReactNode;
+  /** The buttons of the item. */
   actions?: ReactNode;
+  /** The time for machines. */
+  dateTime?: string;
+  /** What to do or to remember. */
+  description?: ReactNode;
+  /** A stable key. */
+  id: string;
+  /** The person, the channel or the stage. */
+  meta?: ReactNode;
+  /** The state in words, usually a badge. */
+  status?: ReactNode;
+  /** The time as it is read, or "All day". */
+  time?: ReactNode;
+  /** What it is. */
+  title: ReactNode;
+  /** The colour of the bar; say the same in `status`. */
+  tone?: AgendaTone;
 }
 
 export interface AgendaDay {
-  id: string;
-  /** "Today", "Thursday 12". */
-  label: ReactNode;
+  /** The date for machines. */
   dateTime?: string;
-  items: readonly AgendaItem[];
-  /** Shown when the day has nothing ("No follow-ups"). */
+  /** What shows in a day with nothing. */
   empty?: ReactNode;
+  /** A stable key. */
+  id: string;
+  /** What there is that day, in order. */
+  items: readonly AgendaItem[];
+  /** The day as it is read: "Today" or "Thursday 12". */
+  label: ReactNode;
 }
 
-export interface AgendaProps {
-  /** Names the agenda ("Follow-ups this week"). */
-  label: string;
+export interface AgendaProps extends Omit<ComponentProps<'section'>, 'children'> {
+  /** The days, in order. */
   days: readonly AgendaDay[];
-  /** Level of the day headings (default 3). */
+  /** The level of the title of each day. */
   headingLevel?: 2 | 3 | 4;
-  className?: string;
+  /** Names the agenda for screen readers. */
+  label: string;
 }
 
-/** What is due, grouped by day: follow-ups, calls, deliveries. */
-export function Agenda({ label, days, headingLevel = 3, className }: AgendaProps) {
+const toneClasses: Record<AgendaTone, string> = {
+  danger: 'border-s-danger',
+  info: 'border-s-info',
+  neutral: 'border-s-transparent',
+  success: 'border-s-success',
+  warning: 'border-s-warning',
+};
+
+/** What there is to do, grouped by day: calls, meetings and deliveries. */
+export function Agenda({ className, days, headingLevel = 3, label, ...props }: AgendaProps) {
   return (
-    <section aria-label={label} className={cn('w-agenda', className)}>
+    <section
+      aria-label={label}
+      className={cn('@container grid min-w-0 gap-(--w-gap-2xl)', className)}
+      {...props}
+    >
       {days.map((day) => (
-        <section key={day.id} className="w-agenda__day">
-          <Heading
-            level={headingLevel}
-            variant="label-md"
-            tone="secondary"
-            className="w-agenda__label"
-          >
-            {day.dateTime != null ? <time dateTime={day.dateTime}>{day.label}</time> : day.label}
+        <div key={day.id} className="grid min-w-0 gap-(--w-gap-md)">
+          <Heading level={headingLevel} variant="label-md" tone="secondary" className="uppercase">
+            {day.dateTime ? <time dateTime={day.dateTime}>{day.label}</time> : day.label}
           </Heading>
           {day.items.length === 0 ? (
-            <Text variant="body-sm" tone="secondary">
-              {day.empty}
-            </Text>
+            day.empty && (
+              <Text asChild variant="body-sm" tone="secondary">
+                <div>{day.empty}</div>
+              </Text>
+            )
           ) : (
-            <ul className="w-agenda__list">
+            <ul className="m-0 grid list-none rounded-(--w-radius-surface) border border-border bg-surface p-0">
               {day.items.map((item) => (
                 <li
                   key={item.id}
-                  className={cn('w-agenda__item', `w-agenda__item--${item.tone ?? 'neutral'}`)}
+                  data-tone={item.tone ?? 'neutral'}
+                  className={cn(
+                    'grid grid-cols-[minmax(0,1fr)_auto] items-start gap-(--w-gap-md) border-s-(length:--w-border-width-bar) border-t-border p-(--w-inset-lg) not-first:border-t first:rounded-ss-(--w-radius-surface) last:rounded-es-(--w-radius-surface) @lg:grid-cols-[4.5rem_minmax(0,1fr)_auto]',
+                    toneClasses[item.tone ?? 'neutral'],
+                  )}
                 >
-                  <time
-                    className="w-agenda__time w-text--meta w-tone--secondary"
-                    dateTime={item.dateTime}
+                  <Text
+                    asChild
+                    variant="meta"
+                    tone="secondary"
+                    className={cn(
+                      'col-span-full pt-(--w-inset-4xs) @lg:col-span-1',
+                      !item.time && 'hidden @lg:block',
+                    )}
                   >
-                    {item.time}
-                  </time>
-                  <div className="w-agenda__body">
-                    <div className="w-agenda__head">
+                    <div>{item.time && <time dateTime={item.dateTime}>{item.time}</time>}</div>
+                  </Text>
+                  <div className="grid min-w-0 gap-(--w-gap-3xs)">
+                    <div className="flex flex-wrap items-center gap-x-(--w-gap-xs) gap-y-(--w-gap-3xs)">
                       <Text asChild variant="label-md">
                         <span>{item.title}</span>
                       </Text>
                       {item.status}
                     </div>
-                    {item.meta != null ? (
+                    {item.meta && (
                       <Text asChild variant="caption" tone="secondary">
                         <div>{item.meta}</div>
                       </Text>
-                    ) : undefined}
-                    {item.description != null ? (
+                    )}
+                    {item.description && (
                       <Text asChild variant="body-sm">
                         <div>{item.description}</div>
                       </Text>
-                    ) : undefined}
+                    )}
                   </div>
-                  {item.actions != null ? (
-                    <div className="w-agenda__actions">{item.actions}</div>
-                  ) : undefined}
+                  {item.actions && <div className="flex gap-(--w-gap-xs)">{item.actions}</div>}
                 </li>
               ))}
             </ul>
           )}
-        </section>
+        </div>
       ))}
     </section>
   );

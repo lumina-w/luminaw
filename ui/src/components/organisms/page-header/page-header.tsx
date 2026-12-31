@@ -1,65 +1,80 @@
-import type { ReactNode } from 'react';
+import type { ComponentProps, ReactNode } from 'react';
 import { Eyebrow } from '@/components/atoms/eyebrow/eyebrow';
-import { Heading, type HeadingLevel } from '@/components/atoms/heading';
-import { Text } from '@/components/atoms/text';
+import { Heading, type HeadingLevel } from '@/components/atoms/heading/heading';
+import { Text } from '@/components/atoms/text/text';
 import { cn } from '@/lib/cn';
 
-export interface PageHeaderProps {
-  title: ReactNode;
-  /** Small label above the title (a module group, a category). */
-  eyebrow?: ReactNode;
-  /** One or two sentences under the title. */
-  description?: ReactNode;
-  /** A row under the description: dates, counts, tags, a byline. */
-  meta?: ReactNode;
-  /** Buttons for the page, on the right from the small breakpoint, under the text below it. */
+export type PageHeaderSize = 'lg' | 'md';
+
+export interface PageHeaderProps extends Omit<ComponentProps<'header'>, 'title' | 'children'> {
+  /** The buttons of the page, with the main one last. */
   actions?: ReactNode;
-  /** An avatar, logo or image before the text (author and profile pages). */
-  media?: ReactNode;
-  /** Figures under the header, usually a `StatGrid`. */
-  stats?: ReactNode;
-  /** `md` for app screens, `lg` for the large public headers. */
-  size?: 'md' | 'lg';
-  /** Level of the title; keep 1 unless the page already has its heading. */
+  /** What the page is for, in one or two sentences. */
+  description?: ReactNode;
+  /** A short label over the title, such as the name of the module. */
+  eyebrow?: ReactNode;
+  /** The level of the title: 1, unless the page already has one. */
   level?: HeadingLevel;
-  className?: string;
+  /** A photo or a logo before the text. */
+  media?: ReactNode;
+  /** A line of facts under the description. */
+  meta?: ReactNode;
+  /** `md` for the screens of an app and `lg` for public pages. */
+  size?: PageHeaderSize;
+  /** Figures under the header, usually a StatGrid. */
+  stats?: ReactNode;
+  /** The title of the page. */
+  title: ReactNode;
 }
 
-/**
- * The heading of a page: title with optional eyebrow, description, meta row, actions, media and
- * stats. Every part but the title is optional and appears only when it is passed.
- */
+/** The title of a screen with what goes around it: description, facts, buttons and figures. */
 export function PageHeader({
-  title,
-  eyebrow,
-  description,
-  meta,
   actions,
-  media,
-  stats,
-  size = 'md',
-  level = 1,
   className,
+  description,
+  eyebrow,
+  level = 1,
+  media,
+  meta,
+  size = 'md',
+  stats,
+  title,
+  ...props
 }: PageHeaderProps) {
+  const large = size === 'lg';
   return (
-    <header className={cn('w-page-header', `w-page-header--${size}`, className)}>
-      <div className="w-page-header__main">
-        {media && <div className="w-page-header__media">{media}</div>}
-        <div className="w-page-header__text">
-          {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
-          <Heading level={level} variant={size === 'lg' ? 'display-sm' : 'heading-lg'}>
-            {title}
-          </Heading>
-          {description && (
-            <Text variant={size === 'lg' ? 'lead' : 'body-md'} tone="secondary">
-              {description}
-            </Text>
+    <header
+      data-page-header={size}
+      className={cn(
+        '@container min-w-0',
+        large && 'pt-(--w-layout-section-compact) pb-(--w-inset-2xl)',
+        className,
+      )}
+      {...props}
+    >
+      <div className="grid gap-(--w-gap-2xl)">
+        <div className="flex flex-wrap items-start gap-(--w-gap-lg)">
+          {media && <div className="flex-none">{media}</div>}
+          <div className="grid min-w-0 flex-1 gap-(--w-gap-xs)">
+            {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
+            <Heading level={level} variant={large ? 'display-sm' : 'heading-lg'}>
+              {title}
+            </Heading>
+            {description && (
+              <Text asChild variant={large ? 'lead' : 'body-md'} tone="secondary">
+                <div>{description}</div>
+              </Text>
+            )}
+            {meta && <div className="flex flex-wrap items-center gap-(--w-gap-md)">{meta}</div>}
+          </div>
+          {actions && (
+            <div className="flex basis-full flex-wrap items-center gap-(--w-gap-md) @xl:basis-auto">
+              {actions}
+            </div>
           )}
-          {meta && <div className="w-page-header__meta">{meta}</div>}
         </div>
-        {actions && <div className="w-page-header__actions">{actions}</div>}
+        {stats && <div className="min-w-0">{stats}</div>}
       </div>
-      {stats && <div className="w-page-header__stats">{stats}</div>}
     </header>
   );
 }

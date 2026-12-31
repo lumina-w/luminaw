@@ -1,71 +1,64 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { useState } from 'react';
 import { Text } from '@/components/atoms/text';
-import { Money } from '@/components/molecules/money/money';
-import { StageBoard, type StageBoardColumn } from '@/components/organisms/stage-board/stage-board';
-import { Modes } from '@/components/story-kit';
+import type { StageBoardColumn } from '@/components/organisms/stage-board';
+import { deviceFrame } from '@/foundations/desktop-frame';
+import { StageBoard } from '@/components/organisms/stage-board';
 
-const card = (id: string, name: string, value: number) => ({
-  id,
-  name,
-  content: (
-    <>
-      <Text variant="label-md">{name}</Text>
-      <Money amount={value} currency="COP" locale="es-CO" />
-    </>
-  ),
-});
-
-const initial: StageBoardColumn[] = [
+const columns: StageBoardColumn[] = [
   {
     id: 'new',
-    title: 'Nuevo',
-    cards: [card('a', 'Creador A', 800000), card('b', 'Creador B', 1200000)],
+    title: 'New',
+    empty: 'Nobody new.',
+    cards: [
+      { id: 'a', name: 'Bakery', content: <Text variant="body-sm">Website for a bakery</Text> },
+      { id: 'b', name: 'Florist', content: <Text variant="body-sm">Shop for a florist</Text> },
+    ],
   },
-  { id: 'talking', title: 'En conversación', cards: [card('c', 'Creador C', 2500000)] },
-  { id: 'won', title: 'Cerrado', cards: [], empty: 'Nada por ahora' },
+  {
+    id: 'talking',
+    title: 'Talking',
+    empty: 'Nobody talking.',
+    cards: [{ id: 'c', name: 'Gym', content: <Text variant="body-sm">Bookings for a gym</Text> }],
+  },
+  { id: 'won', title: 'Won', empty: 'Nobody yet.', cards: [] },
 ];
 
-function Example() {
-  const [columns, setColumns] = useState(initial);
-  function move(cardId: string, to: string) {
-    const moving = columns.flatMap((column) => column.cards).find((c) => c.id === cardId);
-    if (!moving) return;
-    setColumns(
-      columns.map((column) => ({
-        ...column,
-        cards:
-          column.id === to
-            ? [...column.cards.filter((c) => c.id !== cardId), moving]
-            : column.cards.filter((c) => c.id !== cardId),
-      })),
-    );
-  }
-  return (
-    <StageBoard
-      label="Embudo de ventas"
-      columns={columns}
-      onMove={move}
-      moveLabel={(c) => `Mover ${c.name}`}
-      moveToLabel={(column) => `Mover a ${column.title}`}
-    />
-  );
-}
-
+// Only Docs and Playground are listed; the other stories are tested and shown by the Docs page.
 const meta = {
   title: 'Organisms/StageBoard',
-  tags: ['experimental'],
   component: StageBoard,
-  args: { label: 'Embudo', columns: initial },
+  tags: ['beta'],
+  args: {
+    label: 'Sales',
+    columns,
+    onMove: () => undefined,
+    moveLabel: (card) => `Move ${card.name}`,
+    moveToLabel: (column) => `Move to ${column.title}`,
+  },
+  decorators: [deviceFrame('w-full max-w-3xl', { className: 'p-4', height: 'auto' })],
 } satisfies Meta<typeof StageBoard>;
+
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/** Drag a card, or use its menu to move it from the keyboard. */
-export const Default: Story = {
-  render: () => (
-    <Modes stacked>
-      <Example />
-    </Modes>
-  ),
+export const Playground: Story = {};
+
+export const ReadOnly: Story = { tags: ['!dev'], args: { onMove: undefined } };
+export const WithTotals: Story = {
+  tags: ['!dev'],
+  args: {
+    columns: columns.map((column) => ({
+      ...column,
+      summary: column.cards.length > 0 ? '$ 1.200.000' : '$ 0',
+    })),
+  },
 };
+export const Empty: Story = {
+  tags: ['!dev'],
+  args: { columns: columns.map((column) => ({ ...column, cards: [] })) },
+};
+export const Focus: Story = {
+  tags: ['!dev'],
+  parameters: { pseudo: { focusVisible: ['li:first-child button'] } },
+};
+export const Desktop: Story = { tags: ['!dev'], parameters: { desktop: true } };

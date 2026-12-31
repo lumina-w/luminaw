@@ -57,30 +57,28 @@ export type {
   SocialSignInLabels,
   SocialSignInProps,
 } from '@/components/organisms/social-sign-in/social-sign-in';
-export { PageHeader } from '@/components/organisms/page-header/page-header';
-export type { PageHeaderProps } from '@/components/organisms/page-header/page-header';
+export { PageHeader } from '@/components/organisms/page-header';
+export type { PageHeaderProps, PageHeaderSize } from '@/components/organisms/page-header';
 export { StatGrid } from '@/components/organisms/stat-grid';
 export type { StatGridItem, StatGridProps } from '@/components/organisms/stat-grid';
-export { FilterToolbar } from '@/components/organisms/filter-toolbar/filter-toolbar';
-export type { FilterToolbarProps } from '@/components/organisms/filter-toolbar/filter-toolbar';
-export { DataTable } from '@/components/organisms/data-table/data-table';
+export { FilterToolbar } from '@/components/organisms/filter-toolbar';
+export type { FilterToolbarProps } from '@/components/organisms/filter-toolbar';
+export { DataTable } from '@/components/organisms/data-table';
 export type {
   DataTableColumn,
   DataTableProps,
   DataTableSelection,
   DataTableSort,
   SortDirection,
-} from '@/components/organisms/data-table/data-table';
-export { RecordList } from '@/components/organisms/record-list/record-list';
+} from '@/components/organisms/data-table';
+export { RecordList } from '@/components/organisms/record-list';
 export type {
   RecordListItem,
   RecordListProps,
-} from '@/components/organisms/record-list/record-list';
-export { DetailDialog } from '@/components/organisms/detail-dialog/detail-dialog';
-export type {
-  DetailDialogProps,
-  DetailField,
-} from '@/components/organisms/detail-dialog/detail-dialog';
+  RecordListVariant,
+} from '@/components/organisms/record-list';
+export { DetailDialog } from '@/components/organisms/detail-dialog';
+export type { DetailDialogProps, DetailField } from '@/components/organisms/detail-dialog';
 export { SchemaForm } from '@/components/organisms/schema-form/schema-form';
 export type {
   SchemaField,
@@ -88,24 +86,21 @@ export type {
   SchemaValue,
   SchemaValues,
 } from '@/components/organisms/schema-form/schema-form';
-export { StageBoard } from '@/components/organisms/stage-board/stage-board';
+export { StageBoard } from '@/components/organisms/stage-board';
 export type {
   StageBoardCard,
   StageBoardColumn,
   StageBoardProps,
-} from '@/components/organisms/stage-board/stage-board';
+} from '@/components/organisms/stage-board';
 export { Timeline } from '@/components/organisms/timeline';
 export type { TimelineItem, TimelineProps, TimelineTone } from '@/components/organisms/timeline';
-export { Conversation } from '@/components/organisms/conversation/conversation';
-export type {
-  ConversationMessage,
-  ConversationProps,
-} from '@/components/organisms/conversation/conversation';
-export { NotificationList } from '@/components/organisms/notification-list/notification-list';
+export { Conversation } from '@/components/organisms/conversation';
+export type { ConversationMessage, ConversationProps } from '@/components/organisms/conversation';
+export { NotificationList } from '@/components/organisms/notification-list';
 export type {
   NotificationItem,
   NotificationListProps,
-} from '@/components/organisms/notification-list/notification-list';
+} from '@/components/organisms/notification-list';
 export { LineChart } from '@/components/organisms/line-chart';
 export type { LineChartProps } from '@/components/organisms/line-chart';
 export { BarChart } from '@/components/organisms/bar-chart/bar-chart';
@@ -189,13 +184,8 @@ export type {
 } from '@/components/organisms/statement';
 export { ProcessSteps } from '@/components/organisms/process-steps';
 export type { ProcessStep, ProcessStepsProps } from '@/components/organisms/process-steps';
-export { Agenda } from '@/components/organisms/agenda/agenda';
-export type {
-  AgendaDay,
-  AgendaItem,
-  AgendaProps,
-  AgendaTone,
-} from '@/components/organisms/agenda/agenda';
+export { Agenda } from '@/components/organisms/agenda';
+export type { AgendaDay, AgendaItem, AgendaProps, AgendaTone } from '@/components/organisms/agenda';
 export { ProcessGuide } from '@/components/organisms/process-guide/process-guide';
 export type {
   ProcessGuideProps,

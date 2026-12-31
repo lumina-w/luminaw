@@ -205,11 +205,6 @@ export const standardSections = [
  * both surfaces. The list only shrinks; every other folder follows standardPageProblems.
  */
 export const legacyPages: ReadonlySet<string> = new Set([
-  'organisms/agenda',
-  'organisms/conversation',
-  'organisms/data-table',
-  'organisms/detail-dialog',
-  'organisms/filter-toolbar',
   'organisms/footer',
   'organisms/form',
   'organisms/invitation',
@@ -217,14 +212,10 @@ export const legacyPages: ReadonlySet<string> = new Set([
   'organisms/module-search',
   'organisms/navbar',
   'organisms/not-found',
-  'organisms/notification-list',
-  'organisms/page-header',
   'organisms/password-recovery',
-  'organisms/record-list',
   'organisms/sign-in-form',
   'organisms/sign-up-form',
   'organisms/social-sign-in',
-  'organisms/stage-board',
   'organisms/two-factor-setup',
   'templates/app-shell',
   'templates/article-page',

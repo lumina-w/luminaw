@@ -32,9 +32,9 @@ export const Playground: Story = {};
 export const WithNote: Story = { tags: ['!dev'], args: { note: 'We only use it for the letter.' } };
 export const Invalid: Story = {
   tags: ['!dev'],
-  play: async ({ canvas, userEvent }) => {
-    await userEvent.click(canvas.getByRole('button', { name: 'Subscribe' }));
-  },
+  parameters: { docs: { story: { autoplay: true } } },
+  // A click with no focus, so the page does not jump to it.
+  play: ({ canvas }) => canvas.getByRole('button', { name: 'Subscribe' }).click(),
 };
 export const Pending: Story = { tags: ['!dev'], args: { status: 'pending' } };
 export const Success: Story = { tags: ['!dev'], args: { status: 'success' } };

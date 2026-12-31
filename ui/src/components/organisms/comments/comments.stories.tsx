@@ -70,9 +70,9 @@ export const Empty: Story = {
 export const Pending: Story = { tags: ['!dev'], args: { pending: true } };
 export const Answering: Story = {
   tags: ['!dev'],
-  play: async ({ canvas, userEvent }) => {
-    await userEvent.click(canvas.getAllByRole('button', { name: 'Reply' })[0]!);
-  },
+  parameters: { docs: { story: { autoplay: true } } },
+  // A click with no focus, so the page does not jump to it.
+  play: ({ canvas }) => canvas.getAllByRole('button', { name: 'Reply' })[0]!.click(),
 };
 export const Deep: Story = {
   tags: ['!dev'],

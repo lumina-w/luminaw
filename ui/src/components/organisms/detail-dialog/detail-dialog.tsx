@@ -1,49 +1,28 @@
 import type { ReactNode } from 'react';
-import { Dialog } from '@/components/molecules/dialog/dialog';
+import { Dialog, type DialogProps } from '@/components/molecules/dialog/dialog';
 import { Row } from '@/components/molecules/row/row';
-import { cn } from '@/lib/cn';
 
 export interface DetailField {
+  /** The name of the fact. */
   label: ReactNode;
+  /** The fact. */
   value: ReactNode;
 }
 
-export interface DetailDialogProps {
-  open: boolean;
-  onClose: () => void;
-  title: ReactNode;
-  /** A status badge or short line under the title. */
-  status?: ReactNode;
-  /** Label and value pairs, in the order given. */
+export interface DetailDialogProps extends Omit<DialogProps, 'description' | 'size'> {
+  /** The facts of the record, in order. */
   fields?: readonly DetailField[];
-  /** Anything else: a Timeline, a RecordList, notes. */
-  children?: ReactNode;
-  /** An ActionBar or buttons at the bottom. */
-  actions?: ReactNode;
-  className?: string;
+  /** The state of the record, under the title. */
+  status?: ReactNode;
 }
 
-/** One record in a dialog: status, its fields, related content and the moves it allows. */
-export function DetailDialog({
-  open,
-  onClose,
-  title,
-  status,
-  fields,
-  children,
-  actions,
-  className,
-}: DetailDialogProps) {
+/** One record over the page: its state, its facts, what goes with it and what you can do. */
+export function DetailDialog({ children, fields, status, ...props }: DetailDialogProps) {
   return (
-    <Dialog
-      open={open}
-      onClose={onClose}
-      title={title}
-      className={cn('w-detail-dialog', className)}
-    >
-      {status && <div className="w-detail-dialog__status">{status}</div>}
+    <Dialog {...props}>
+      {status && <div className="mt-(--w-gap-md)">{status}</div>}
       {fields && fields.length > 0 && (
-        <div className="w-detail-dialog__fields">
+        <div className="mt-(--w-gap-xs)">
           {fields.map((field, index) => (
             <Row key={index} label={field.label}>
               {field.value}
@@ -51,8 +30,7 @@ export function DetailDialog({
           ))}
         </div>
       )}
-      {children}
-      {actions && <div className="w-detail-dialog__actions">{actions}</div>}
+      {children && <div className="mt-(--w-gap-2xl)">{children}</div>}
     </Dialog>
   );
 }

@@ -1,70 +1,73 @@
-import { Plus, UserPlus } from 'lucide-react';
-import { Badge } from '@/components/atoms/badge/badge';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Avatar } from '@/components/atoms/avatar/avatar';
+import { Plus } from 'lucide-react';
+import { Avatar } from '@/components/atoms/avatar';
+import { Badge } from '@/components/atoms/badge';
 import { Button } from '@/components/atoms/button';
-import { Text } from '@/components/atoms/text';
-import { Modes } from '@/components/story-kit';
-import { PageHeader } from '@/components/organisms/page-header/page-header';
-import { StatGrid } from '@/components/organisms/stat-grid/stat-grid';
+import { StatGrid } from '@/components/organisms/stat-grid';
+import { deviceFrame } from '@/foundations/desktop-frame';
+import { PageHeader } from '@/components/organisms/page-header';
 
+// Only Docs and Playground are listed; the other stories are tested and shown by the Docs page.
 const meta = {
   title: 'Organisms/PageHeader',
-  tags: ['experimental'],
   component: PageHeader,
-  args: { title: 'Clientes' },
+  tags: ['beta'],
+  args: {
+    title: 'Clients',
+    description: 'The companies you work with.',
+    actions: <Button icon={Plus}>Add a client</Button>,
+  },
+  decorators: [deviceFrame('w-full max-w-2xl', { className: 'p-8', height: 'auto' })],
 } satisfies Meta<typeof PageHeader>;
+
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/** Only the title is required; every other part appears when passed. */
-export const Default: Story = {
-  render: () => (
-    <Modes stacked>
-      <PageHeader
-        eyebrow="Comercial"
-        title="Clientes"
-        description="Empresas con las que trabajas y su estado."
-        actions={<Button icon={Plus}>Crear cliente</Button>}
-      />
-      <PageHeader title="Solo el título" level={2} />
-    </Modes>
-  ),
-};
+export const Playground: Story = {};
 
-/** Public header with media, meta and stats (author and profile pages). */
-export const Hero: Story = {
-  render: () => (
-    <Modes stacked>
-      <PageHeader
-        size="lg"
-        media={<Avatar name="Ana Restrepo" size="xl" />}
-        title="Ana Restrepo"
-        description="Backend y AppSec. Escribe sobre seguridad en APIs."
-        meta={
-          <>
-            <Badge variant="subtle">Seguridad</Badge>
-            <Text variant="caption" tone="secondary">
-              Medellín
-            </Text>
-          </>
-        }
-        actions={
-          <Button variant="secondary" icon={UserPlus}>
-            Seguir
-          </Button>
-        }
-        stats={
-          <StatGrid
-            framed={false}
-            items={[
-              { value: '24', label: 'Artículos' },
-              { value: '1,2k', label: 'Lectores' },
-              { value: '3', label: 'Series' },
-            ]}
-          />
-        }
+export const Full: Story = {
+  tags: ['!dev'],
+  args: { eyebrow: 'Sales', meta: <Badge variant="subtle">24 active</Badge> },
+};
+export const OnlyTitle: Story = {
+  tags: ['!dev'],
+  args: { description: undefined, actions: undefined },
+};
+export const WithMedia: Story = {
+  tags: ['!dev'],
+  args: {
+    media: <Avatar name="Ana Torres" size="xl" />,
+    title: 'Ana Torres',
+    description: 'Backend developer',
+    actions: undefined,
+  },
+};
+export const WithStats: Story = {
+  tags: ['!dev'],
+  args: {
+    actions: undefined,
+    stats: (
+      <StatGrid
+        framed={false}
+        items={[
+          { value: '24', label: 'Active' },
+          { value: '3', label: 'New this month' },
+        ]}
       />
-    </Modes>
-  ),
+    ),
+  },
+};
+export const Large: Story = {
+  tags: ['!dev'],
+  args: {
+    size: 'lg',
+    title: 'The blog',
+    description: 'What we learn while we build.',
+    actions: undefined,
+  },
+};
+export const Desktop: Story = {
+  tags: ['!dev'],
+  parameters: { desktop: true },
+  args: { eyebrow: 'Sales' },
 };

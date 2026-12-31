@@ -1,0 +1,279 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import * as DetailDialogStories from './detail-dialog.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
+import { ComponentTokens, PracticeExample, PropsTable, ThemePreview } from '@/foundations/blocks';
+
+<Meta of={DetailDialogStories} />
+
+# DetailDialog
+
+## Overview
+
+**Status:** `beta`
+
+A detail dialog shows one record without leaving the list. It is a [Dialog](?path=/docs/molecules-dialog--docs) with the state of the record and its facts in [Row](?path=/docs/molecules-row--docs).
+
+## When to use
+
+- **A look at one record:** people come back to the list right after.
+- **A record people work on:** give it its own page.
+- **A question before an action:** Use [ConfirmDialog](?path=/docs/molecules-confirmdialog--docs) instead.
+
+## Anatomy
+
+1. **Title:** the name of the record.
+2. **State (optional):** a badge under the title.
+3. **Facts (optional):** a name and a value in each line.
+4. **Content (optional):** a timeline, a list or a note.
+5. **Actions (optional):** what the record allows now.
+6. **Close:** the X, Escape or a click outside.
+
+<ThemePreview of={DetailDialogStories.Playground} layout="light" />
+
+## Variants
+
+### With a state and an action
+
+The usual one.
+
+**When to use:** the record moves by stages.
+
+**When not to use:** there is nothing to do with it.
+
+<ThemePreview of={DetailDialogStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'State', component: 'Atoms/Badge' },
+    { part: 'Action', component: 'Atoms/Button' },
+  ]}
+/>
+
+### Facts alone
+
+Only `fields`.
+
+**When to use:** people only look.
+
+**When not to use:** there are two facts; show them in the list.
+
+<ThemePreview of={DetailDialogStories.OnlyFields} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Fact', component: 'Molecules/Row' }]} />
+
+### With content
+
+Anything as `children`.
+
+**When to use:** the record has a history or a note.
+
+**When not to use:** it needs to scroll a lot; use a page.
+
+<ThemePreview of={DetailDialogStories.WithContent} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Space over', token: '--w-gap-2xl' }]} />
+
+## Sizes
+
+### Default
+
+One width, 576 px.
+
+**When to use:** always.
+
+**When not to use:** a form with two columns.
+
+<ThemePreview of={DetailDialogStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Width', component: 'Molecules/Dialog', value: '576px' }]}
+/>
+
+## States
+
+### Open
+
+Over the page, which waits behind.
+
+**When to use:** the person opens a record.
+
+**When not to use:** the page needs to be read at the same time.
+
+<ThemePreview of={DetailDialogStories.OverThePage} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Dialog', component: 'Molecules/Dialog' }]} />
+
+### Focus
+
+The focus stays inside and comes back on closing.
+
+**When to use:** people use the keyboard.
+
+**When not to use:** the pointer is on it.
+
+<ThemePreview of={DetailDialogStories.Focus} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Outline', token: '--w-focus-ring-width' },
+    { part: 'Outline colour', token: '--w-color-focus-ring', utility: 'outline-focus' },
+  ]}
+/>
+
+## Responsive
+
+### Phone
+
+The dialog leaves 16 px at each side and long values wrap.
+
+**Applies:** window below 608 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={DetailDialogStories.LongText} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Dialog', component: 'Molecules/Dialog' }]} />
+
+### Tablet
+
+576 px wide.
+
+**Applies:** window from 608 px.
+
+**Behaviour:** `fixed`.
+
+<ThemePreview of={DetailDialogStories.Playground} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Dialog', component: 'Molecules/Dialog' }]} />
+
+### Desktop
+
+The same.
+
+**Applies:** window from 1024 px.
+
+**Behaviour:** `fixed`.
+
+<ThemePreview of={DetailDialogStories.Playground} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Dialog', component: 'Molecules/Dialog' }]} />
+
+## Shared tokens
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Space over the state', token: '--w-gap-md' },
+    { part: 'Space over the facts', token: '--w-gap-xs' },
+  ]}
+/>
+
+## Props
+
+<PropsTable of={DetailDialogStories} />
+
+It takes the props of Dialog except `description` and `size`. `inline` is only for the documentation.
+
+## Accessibility
+
+- [2.1.1 Keyboard](https://www.w3.org/TR/WCAG22/#keyboard). Every function works from a keyboard. The keyboard opens, reads and closes it.
+- [4.1.2 Name, Role, Value](https://www.w3.org/TR/WCAG22/#name-role-value). Controls expose their name, role and state. It is a dialog with the name of the record.
+
+<table>
+  <thead>
+    <tr>
+      <th>Key</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <kbd>Tab</kbd>
+      </td>
+      <td>Moves the focus inside the dialog.</td>
+    </tr>
+    <tr>
+      <td>
+        <kbd>Escape</kbd>
+      </td>
+      <td>Closes it.</td>
+    </tr>
+  </tbody>
+</table>
+
+## Content
+
+- **Title:** the name of the record and not its type.
+- **Facts:** the ones people look for, up to eight.
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Use the name of the record.
+        <PracticeExample>
+          <span>Website for a bakery</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Use its type.
+        <PracticeExample>
+          <span>Proposal detail</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Show the facts people look for.
+        <PracticeExample>
+          <span>Client, value, date</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Show the whole database.
+        <PracticeExample>
+          <span>Internal id, hash, version</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Give a way out.
+        <PracticeExample>
+          <span>An X with its name</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Hide it.
+        <PracticeExample>
+          <span>Only Escape</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Keep it to look.
+        <PracticeExample>
+          <span>A state and one action</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Build a form in it.
+        <PracticeExample>
+          <span>Twelve fields to edit</span>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>

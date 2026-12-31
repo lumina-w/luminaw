@@ -1,0 +1,337 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import * as StageBoardStories from './stage-board.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
+import {
+  ComponentTokens,
+  DesktopPreview,
+  PracticeExample,
+  PropsTable,
+  ThemePreview,
+} from '@/foundations/blocks';
+
+<Meta of={StageBoardStories} />
+
+# StageBoard
+
+## Overview
+
+**Status:** `beta`
+
+A stage board shows where each thing is and lets people move it. Each column has a [Heading](?path=/docs/atoms-heading--docs) and a [Badge](?path=/docs/atoms-badge--docs) with its count; [Text](?path=/docs/atoms-text--docs) shows the total, and a [DropdownMenu](?path=/docs/molecules-dropdownmenu--docs) moves each card with the keyboard.
+
+## When to use
+
+- **Work that moves by stages:** sales, tasks or orders, with three to six stages.
+- **Records people compare:** Use [DataTable](?path=/docs/organisms-datatable--docs) instead.
+- **The steps of one thing:** Use [Stepper](?path=/docs/molecules-stepper--docs) instead.
+
+## Anatomy
+
+1. **Column:** a stage, with its title and its count.
+2. **Total (optional):** under the title.
+3. **Card:** what you want to show of each thing.
+4. **Menu:** moves the card to another stage.
+5. **Empty column (optional):** a short text.
+
+<ThemePreview of={StageBoardStories.Playground} layout="light" />
+
+## Variants
+
+### That moves
+
+`onMove`, `moveLabel` and `moveToLabel`.
+
+**When to use:** people change the stage here.
+
+**When not to use:** the stage changes by itself.
+
+<ThemePreview of={StageBoardStories.Playground} layout="rows" />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Column', token: '--w-color-bg-subtle', utility: 'bg-subtle' },
+    { part: 'Card', token: '--w-color-bg-surface', utility: 'bg-surface' },
+    { part: 'Menu', component: 'Molecules/DropdownMenu' },
+  ]}
+/>
+
+### Only to look
+
+With no `onMove`.
+
+**When to use:** the person has no permission to move.
+
+**When not to use:** people try to drag; say why they cannot.
+
+<ThemePreview of={StageBoardStories.ReadOnly} layout="rows" />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Border', token: '--w-color-border-default', utility: 'border-border' }]}
+/>
+
+### With totals
+
+`summary` in each column.
+
+**When to use:** the money or the hours of a stage matter.
+
+**When not to use:** the count is enough.
+
+<ThemePreview of={StageBoardStories.WithTotals} layout="rows" />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Total', component: 'Atoms/Text', value: 'caption' }]}
+/>
+
+## Sizes
+
+### Default
+
+Each column is at least 256 px wide and they share the rest.
+
+**When to use:** always.
+
+**When not to use:** more than six stages.
+
+<ThemePreview of={StageBoardStories.Playground} layout="rows" />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Gap between columns', token: '--w-gap-lg' },
+    { part: 'Gap between cards', token: '--w-gap-xs' },
+  ]}
+/>
+
+## States
+
+### Default
+
+At rest.
+
+**When to use:** always.
+
+**When not to use:** the cards are loading; show a Skeleton.
+
+<ThemePreview of={StageBoardStories.Playground} layout="rows" />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Card', token: '--w-color-bg-surface', utility: 'bg-surface' }]}
+/>
+
+### Dragging over
+
+The border of the column takes the colour of the links.
+
+**When to use:** a card is over the column.
+
+**When not to use:** the column cannot take it.
+
+<ThemePreview of={StageBoardStories.Playground} layout="rows" />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Border', token: '--w-color-text-link', utility: 'border-link' }]}
+/>
+
+### Focus
+
+The outline goes around the menu of the card.
+
+**When to use:** it has the keyboard focus.
+
+**When not to use:** the pointer is on it.
+
+<ThemePreview of={StageBoardStories.Focus} layout="rows" />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Outline', token: '--w-focus-ring-width' },
+    { part: 'Outline colour', token: '--w-color-focus-ring', utility: 'outline-focus' },
+  ]}
+/>
+
+### Empty
+
+Each column shows its `empty`.
+
+**When to use:** a stage has no cards.
+
+**When not to use:** the whole board has none; show an EmptyState.
+
+<ThemePreview of={StageBoardStories.Empty} layout="rows" />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Text', token: '--w-color-text-secondary', utility: 'text-fg-muted' }]}
+/>
+
+## Responsive
+
+The columns never get narrower than 256 px.
+
+### Phone
+
+One column and a part of the next, which scroll sideways and stop at each one.
+
+**Applies:** board below 800 px.
+
+**Behaviour:** `scroll`.
+
+<ThemePreview of={StageBoardStories.Playground} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap between columns', token: '--w-gap-lg' }]} />
+
+### Tablet
+
+Two or three columns.
+
+**Applies:** board below 800 px.
+
+**Behaviour:** `scroll`.
+
+<ThemePreview of={StageBoardStories.Playground} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap between columns', token: '--w-gap-lg' }]} />
+
+### Desktop
+
+All of them.
+
+**Applies:** board from 800 px, with three stages.
+
+**Behaviour:** `grid`.
+
+<DesktopPreview of={StageBoardStories.Desktop} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap between columns', token: '--w-gap-lg' }]} />
+
+## Shared tokens
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Title', component: 'Atoms/Heading', value: 'heading-xs' },
+    { part: 'Corner of a column', token: '--w-radius-surface' },
+    { part: 'Corner of a card', token: '--w-radius-control' },
+  ]}
+/>
+
+## Props
+
+<PropsTable of={StageBoardStories} />
+
+The board keeps no cards: move the card in your data when `onMove` runs. Give `moveLabel` and `moveToLabel` always that you give `onMove`; without them only the pointer can move a card.
+
+## Accessibility
+
+- [1.3.1 Info and Relationships](https://www.w3.org/TR/WCAG22/#info-and-relationships). Structure shown visually is also in the markup. Each column is a region with its name, its title and a list.
+- [2.1.1 Keyboard](https://www.w3.org/TR/WCAG22/#keyboard). Every function works from a keyboard. The board takes the focus, so the arrow keys scroll it, and the menu moves a card.
+- [2.5.7 Dragging Movements](https://www.w3.org/TR/WCAG22/#dragging-movements). What dragging does can be done without dragging. Everything that people drag can also be done with the menu.
+
+<table>
+  <thead>
+    <tr>
+      <th>Key</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <kbd>Tab</kbd>
+      </td>
+      <td>Moves the focus to the board and through the menus.</td>
+    </tr>
+    <tr>
+      <td>
+        <kbd>Enter or Space</kbd>
+      </td>
+      <td>Opens the menu in focus.</td>
+    </tr>
+    <tr>
+      <td>
+        <kbd>Arrow keys</kbd>
+      </td>
+      <td>Scroll the board, or move through an open menu.</td>
+    </tr>
+  </tbody>
+</table>
+
+## Content
+
+- **Stage:** one or two words, a state and not a verb: Won.
+- **Choice of the menu:** where the card goes: Move to Won.
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Name the state.
+        <PracticeExample>
+          <span>Won</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Name the action.
+        <PracticeExample>
+          <span>Win</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Always give the menu.
+        <PracticeExample>
+          <span>Move to Won</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Leave only the dragging.
+        <PracticeExample>
+          <span>A card with no menu</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Show little in a card.
+        <PracticeExample>
+          <span>Website for a bakery</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Show the record.
+        <PracticeExample>
+          <span>Twelve facts in each card</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Say that a stage is empty.
+        <PracticeExample>
+          <span>Nobody yet.</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Leave a hole.
+        <PracticeExample>
+          <span>A column with nothing</span>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>
