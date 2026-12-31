@@ -1,0 +1,280 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import * as NotFoundStories from './not-found.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
+import {
+  ComponentTokens,
+  DesktopPreview,
+  PracticeExample,
+  PropsTable,
+  ThemePreview,
+} from '@/foundations/blocks';
+
+<Meta of={NotFoundStories} />
+
+# NotFound
+
+## Overview
+
+**Status:** `beta`
+
+A not-found page says that an address does not exist and gives a way back. It has the logo, a [Heading](?path=/docs/atoms-heading--docs), a sentence in [Text](?path=/docs/atoms-text--docs) and one [Button](?path=/docs/atoms-button--docs).
+
+## When to use
+
+- **An address that does not exist:** the whole page.
+- **A list with nothing:** Use [EmptyState](?path=/docs/molecules-emptystate--docs) instead.
+- **An error while loading:** Use [DataState](?path=/docs/molecules-datastate--docs) instead.
+
+## Anatomy
+
+1. **Logo:** whose site it is.
+2. **404:** for who knows what it means.
+3. **Title:** what happened.
+4. **Sentence:** what the person can do.
+5. **Button:** goes to the start.
+
+<ThemePreview of={NotFoundStories.Playground} layout="light" />
+
+## Variants
+
+### Default
+
+The only one.
+
+**When to use:** the address is wrong or the page is gone.
+
+**When not to use:** the page moved; send people to the new one.
+
+<ThemePreview of={NotFoundStories.Playground} layout="rows" />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Background', token: '--w-color-bg-canvas', utility: 'bg-canvas' },
+    { part: 'Button', component: 'Atoms/Button', value: 'primary' },
+  ]}
+/>
+
+## Sizes
+
+### Default
+
+At least 512 px high, and the text up to 672 px wide.
+
+**When to use:** always.
+
+**When not to use:** a part of a page.
+
+<ThemePreview of={NotFoundStories.Playground} layout="rows" />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Space around', token: '--w-inset-3xl' },
+    { part: 'Gap', token: '--w-gap-lg' },
+  ]}
+/>
+
+## States
+
+### Default
+
+At rest.
+
+**When to use:** always.
+
+**When not to use:** the page is loading.
+
+<ThemePreview of={NotFoundStories.Playground} layout="rows" />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: '404', token: '--w-color-text-secondary', utility: 'text-fg-muted' }]}
+/>
+
+### Hover
+
+The one of the button.
+
+**When to use:** the pointer is on it.
+
+**When not to use:** the page is on a phone.
+
+<ThemePreview of={NotFoundStories.Hover} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Button', component: 'Atoms/Button' }]} />
+
+### Focus
+
+The outline goes around the button.
+
+**When to use:** it has the keyboard focus.
+
+**When not to use:** the pointer is on it.
+
+<ThemePreview of={NotFoundStories.Focus} layout="rows" />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Outline', token: '--w-focus-ring-width' },
+    { part: 'Outline colour', token: '--w-color-focus-ring', utility: 'outline-focus' },
+  ]}
+/>
+
+## Responsive
+
+Everything stays in the centre.
+
+### Phone
+
+The title gets smaller and wraps.
+
+**Applies:** window below 768 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={NotFoundStories.Playground} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap', token: '--w-gap-lg' }]} />
+
+### Tablet
+
+The same.
+
+**Applies:** window from 768 to 1023 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={NotFoundStories.Playground} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap', token: '--w-gap-lg' }]} />
+
+### Desktop
+
+The title gets larger.
+
+**Applies:** window from 1024 px.
+
+**Behaviour:** `fluid`.
+
+<DesktopPreview of={NotFoundStories.Desktop} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap', token: '--w-gap-lg' }]} />
+
+## Shared tokens
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Title', component: 'Atoms/Heading', value: 'display-md' },
+    { part: 'Sentence', component: 'Atoms/Text', value: 'body-lg' },
+  ]}
+/>
+
+## Props
+
+<PropsTable of={NotFoundStories} />
+
+The server must also answer 404, so search engines do not keep the address.
+
+## Accessibility
+
+- [1.3.1 Info and Relationships](https://www.w3.org/TR/WCAG22/#info-and-relationships). Structure shown visually is also in the markup. It is the main part of the page, with a level 1 heading.
+- [2.4.4 Link Purpose (In Context)](https://www.w3.org/TR/WCAG22/#link-purpose-in-context). The purpose of a link is clear from its text or context. The button says where it goes.
+
+<table>
+  <thead>
+    <tr>
+      <th>Key</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <kbd>Tab</kbd>
+      </td>
+      <td>Moves the focus to the button.</td>
+    </tr>
+    <tr>
+      <td>
+        <kbd>Enter</kbd>
+      </td>
+      <td>Goes to the start.</td>
+    </tr>
+  </tbody>
+</table>
+
+## Content
+
+- **Title:** what happened, with no blame.
+- **Button:** where it goes: Go to the start.
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Say what happened.
+        <PracticeExample>
+          <span>We could not find this page</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Say the code alone.
+        <PracticeExample>
+          <span>Error 404</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Give a way on.
+        <PracticeExample>
+          <span>Go to the start</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Leave people there.
+        <PracticeExample>
+          <span>A page with no links</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Speak plainly.
+        <PracticeExample>
+          <span>Check the address.</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Use the words of the server.
+        <PracticeExample>
+          <span>Resource not found on host</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Keep it short.
+        <PracticeExample>
+          <span>One sentence and a button</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Fill the page.
+        <PracticeExample>
+          <span>Twenty links to choose from</span>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>

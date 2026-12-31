@@ -1,110 +1,113 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import wavivalLogo from '@/brands/wavival/generated/logo-256.webp';
-import { Text } from '@/components/atoms/text';
+import luminaWIcon from '@/brands/lumina-w/generated/icon-192.png';
 import { Link } from '@/components/atoms/link';
-import { SocialLinks } from '@/components/molecules/social-links/social-links';
-import { Footer, type FooterProps } from '@/components/organisms/footer/footer';
-import { Newsletter } from '@/components/organisms/newsletter/newsletter';
+import { Text } from '@/components/atoms/text';
+import { Logo } from '@/components/molecules/logo';
+import { SocialLinks } from '@/components/molecules/social-links';
+import { Newsletter } from '@/components/organisms/newsletter';
+import { brandIcons } from '@/icons/brand-icons';
+import { deviceFrame } from '@/foundations/desktop-frame';
+import { Footer } from '@/components/organisms/footer';
 
+const social = (
+  <SocialLinks
+    label="Networks"
+    links={[
+      { href: '#github', label: 'GitHub', icon: brandIcons.github },
+      { href: '#linkedin', label: 'LinkedIn', icon: brandIcons.linkedin },
+    ]}
+  />
+);
+
+// Only Docs and Playground are listed; the other stories are tested and shown by the Docs page.
 const meta = {
   title: 'Organisms/Footer',
-  tags: ['experimental'],
   component: Footer,
+  tags: ['beta'],
+  args: {
+    brand: <Logo brand="lumina-w" src={luminaWIcon} href="#home" />,
+    description: 'Software for small companies.',
+    groups: [
+      {
+        title: 'Company',
+        links: [
+          { href: '#about', label: 'About', current: true },
+          { href: '#services', label: 'Services' },
+          { href: '#contact', label: 'Contact' },
+        ],
+      },
+      {
+        title: 'Resources',
+        links: [
+          { href: '#blog', label: 'Blog', externalLabel: '(opens in a new tab)' },
+          { href: '#help', label: 'Help' },
+        ],
+      },
+    ],
+    bottom: (
+      <>
+        <span>© 2026 Lúmina W</span>
+        <Link href="#privacy" tone="muted">
+          Privacy
+        </Link>
+      </>
+    ),
+  },
+  decorators: [deviceFrame('w-full', { height: 'auto' })],
 } satisfies Meta<typeof Footer>;
+
 export default meta;
-type Story = StoryObj<typeof Footer>;
+type Story = StoryObj<typeof meta>;
 
-const example: FooterProps = {
-  variant: 'wavival',
-  brand: (
-    <a href="/" aria-label="Home">
-      <img src={wavivalLogo} alt="" width="64" height="48" style={{ objectFit: 'contain' }} />
-    </a>
-  ),
-  description: 'Acme builds example products. This is placeholder copy for the footer description.',
-  social: (
-    <SocialLinks
-      label="Social profiles"
-      links={[
-        {
-          href: 'https://example.com/instagram',
-          label: 'Acme on Instagram',
-          icon: 'logo-instagram',
-        },
-        { href: 'https://example.com/tiktok', label: 'Acme on TikTok', icon: 'logo-tiktok' },
-        { href: 'https://example.com/linkedin', label: 'Acme on LinkedIn', icon: 'logo-linkedin' },
-        { href: 'https://example.com/github', label: 'Acme on GitHub', icon: 'logo-github' },
-      ]}
-    />
-  ),
-  groups: [
-    {
-      title: 'Navigation',
-      links: [
-        { href: '/projects', label: 'Projects' },
-        { href: '/services', label: 'Services' },
-        { href: '/stack', label: 'Stack' },
-        { href: '/about', label: 'About' },
-        { href: '/contact', label: 'Contact' },
-      ],
-    },
-    {
-      title: 'Resources',
-      links: [
-        {
-          href: 'https://example.com/repositories',
-          label: 'Repositories',
-          externalLabel: '(opens in a new tab)',
-        },
-        { href: '/uses', label: 'Tools' },
-        { href: 'https://example.com/blog', label: 'Blog', externalLabel: '(opens in a new tab)' },
-        { href: '/privacy', label: 'Privacy' },
-      ],
-    },
-  ],
-  feature: (
-    <>
-      <Text variant="body-sm">A short feature blurb with a link to a related example site.</Text>
-      <Link href="https://example.com" externalLabel="(opens in a new tab)">
-        Visit example.com
-      </Link>
-    </>
-  ),
-  newsletter: (
-    <Newsletter
-      labels={{
-        title: 'Get updates by email',
-        email: 'Email',
-        placeholder: 'you@example.com',
-        submit: 'Subscribe',
-        pending: 'Subscribing',
-        success: 'Check your inbox to confirm.',
-        invalidEmail: 'Enter a valid email.',
-      }}
-      onSubmit={() => undefined}
-    />
-  ),
-  wordmark: 'acme',
-  bottom: (
-    <>
-      <Text asChild variant="caption-sm" tone="secondary">
-        <span>© {new Date().getFullYear()} Acme</span>
-      </Text>
-      <Text asChild variant="caption-sm" tone="secondary">
-        <span>Made with care</span>
-      </Text>
-    </>
-  ),
+export const Playground: Story = {};
+
+export const Short: Story = { tags: ['!dev'], args: { groups: undefined, description: undefined } };
+export const WithSocial: Story = { tags: ['!dev'], args: { social } };
+export const WithFeature: Story = {
+  tags: ['!dev'],
+  args: {
+    feature: (
+      <>
+        <Text variant="body-sm">We share what we learn while we build.</Text>
+        <Link href="#blog">Read the blog</Link>
+      </>
+    ),
+  },
 };
-
-export const Default: Story = {
-  render: () => (
-    <div className="grid gap-4">
-      {(['light', 'dark'] as const).map((surface) => (
-        <section key={surface} aria-label={`Footer ${surface}`} data-surface={surface}>
-          <Footer {...example} />
-        </section>
-      ))}
-    </div>
-  ),
+export const WithNewsletter: Story = {
+  tags: ['!dev'],
+  args: {
+    newsletter: (
+      <Newsletter
+        labels={{
+          title: 'News by email',
+          email: 'Email',
+          placeholder: 'name@example.com',
+          submit: 'Subscribe',
+          pending: 'Subscribing',
+          success: 'Check your inbox.',
+          invalidEmail: 'Write a valid email.',
+        }}
+        onSubmit={() => undefined}
+      />
+    ),
+  },
+};
+export const Wavival: Story = {
+  tags: ['!dev'],
+  args: { variant: 'wavival', social, wordmark: 'wavival' },
+};
+export const Hover: Story = {
+  tags: ['!dev'],
+  parameters: { pseudo: { hover: ['nav:first-of-type li:last-child a'] } },
+};
+export const Focus: Story = {
+  tags: ['!dev'],
+  parameters: { pseudo: { focusVisible: ['nav:first-of-type li:last-child a'] } },
+};
+export const Desktop: Story = { tags: ['!dev'], parameters: { desktop: true }, args: { social } };
+export const DesktopWavival: Story = {
+  tags: ['!dev'],
+  parameters: { desktop: true },
+  args: { variant: 'wavival', social, wordmark: 'wavival' },
 };

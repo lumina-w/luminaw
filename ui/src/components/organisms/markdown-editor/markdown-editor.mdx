@@ -1,0 +1,319 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import * as MarkdownEditorStories from './markdown-editor.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
+import {
+  ComponentTokens,
+  DesktopPreview,
+  PracticeExample,
+  PropsTable,
+  ThemePreview,
+} from '@/foundations/blocks';
+
+<Meta of={MarkdownEditorStories} />
+
+# MarkdownEditor
+
+## Overview
+
+**Status:** `beta`
+
+A Markdown editor writes long text with format. Its [IconButton](?path=/docs/atoms-iconbutton--docs) buttons put the marks for you in a [Textarea](?path=/docs/atoms-textarea--docs), and [Tabs](?path=/docs/molecules-tabs--docs) change between writing and the result.
+
+## When to use
+
+- **Articles and guides:** people format the text.
+- **A short note:** Use [Textarea](?path=/docs/atoms-textarea--docs) instead.
+- **A message:** Use [Composer](?path=/docs/molecules-composer--docs) instead.
+
+## Anatomy
+
+1. **Tabs:** write or see the result.
+2. **Format buttons:** put the marks around what is selected.
+3. **Field:** the text, in a letter of one width.
+4. **Result:** drawn by the product.
+
+<ThemePreview of={MarkdownEditorStories.Playground} layout="light" />
+
+## Variants
+
+### Write
+
+The first tab.
+
+**When to use:** people write.
+
+**When not to use:** they only read; show the text drawn.
+
+<ThemePreview of={MarkdownEditorStories.Playground} layout="rows" />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Background', token: '--w-color-bg-input', utility: 'bg-input' },
+    { part: 'Field', component: 'Atoms/Textarea' },
+  ]}
+/>
+
+### See the result
+
+The second tab, with `renderPreview`.
+
+**When to use:** people check it before publishing.
+
+**When not to use:** the page already shows it beside.
+
+<ThemePreview of={MarkdownEditorStories.Preview} layout="rows" />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Space inside', token: '--w-inset-xl' },
+    { part: 'Smallest height', token: '--w-size-editor-preview' },
+  ]}
+/>
+
+## Sizes
+
+### By lines
+
+`rows`: 12 by default.
+
+**When to use:** an article.
+
+**When not to use:** a comment.
+
+<ThemePreview of={MarkdownEditorStories.Tall} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Letter', token: '--w-font-code-size' }]} />
+
+### Low
+
+`rows={5}`.
+
+**When to use:** a description.
+
+**When not to use:** a whole article.
+
+<ThemePreview of={MarkdownEditorStories.Playground} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Letter', token: '--w-font-code-size' }]} />
+
+## States
+
+### Empty
+
+`placeholder` in the field.
+
+**When to use:** nothing is written.
+
+**When not to use:** the text is loading; show a Skeleton.
+
+<ThemePreview of={MarkdownEditorStories.Empty} layout="rows" />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Border', token: '--w-color-border-default', utility: 'border-border' }]}
+/>
+
+### Empty result
+
+`previewEmpty`.
+
+**When to use:** there is nothing to draw.
+
+**When not to use:** the person is writing.
+
+<ThemePreview of={MarkdownEditorStories.EmptyPreview} layout="rows" />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Text', component: 'Atoms/Text', value: 'body-md' }]}
+/>
+
+### Not valid
+
+`invalid`, with the message of a Field.
+
+**When to use:** the text is missing or too long.
+
+**When not to use:** it has a spelling mistake.
+
+<ThemePreview of={MarkdownEditorStories.Invalid} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Field', component: 'Atoms/Textarea' }]} />
+
+### Focus
+
+The outline goes around the button.
+
+**When to use:** it has the keyboard focus.
+
+**When not to use:** the pointer is on it.
+
+<ThemePreview of={MarkdownEditorStories.Focus} layout="rows" />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Outline', token: '--w-focus-ring-width' },
+    { part: 'Outline colour', token: '--w-color-focus-ring', utility: 'outline-focus' },
+  ]}
+/>
+
+## Responsive
+
+The buttons wrap by themselves.
+
+### Phone
+
+The buttons take two lines.
+
+**Applies:** container below 480 px.
+
+**Behaviour:** `wrap`.
+
+<ThemePreview of={MarkdownEditorStories.Playground} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap between buttons', token: '--w-gap-3xs' }]} />
+
+### Tablet
+
+One line.
+
+**Applies:** container from 480 px.
+
+**Behaviour:** `row`.
+
+<ThemePreview of={MarkdownEditorStories.Playground} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap between buttons', token: '--w-gap-3xs' }]} />
+
+### Desktop
+
+The same.
+
+**Applies:** container from 1024 px.
+
+**Behaviour:** `row`.
+
+<DesktopPreview of={MarkdownEditorStories.Desktop} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap between buttons', token: '--w-gap-3xs' }]} />
+
+## Shared tokens
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Corner', token: '--w-radius-control' },
+    { part: 'Space around the buttons', token: '--w-inset-2xs' },
+  ]}
+/>
+
+## Props
+
+<PropsTable of={MarkdownEditorStories} />
+
+The component does not draw Markdown: clean the text in `renderPreview` before you show it.
+
+## Accessibility
+
+- [1.3.1 Info and Relationships](https://www.w3.org/TR/WCAG22/#info-and-relationships). Structure shown visually is also in the markup. The buttons are a group with a name.
+- [2.1.1 Keyboard](https://www.w3.org/TR/WCAG22/#keyboard). Every function works from a keyboard. The keyboard uses each button, and the focus goes back to the text with the same words selected.
+- [4.1.2 Name, Role, Value](https://www.w3.org/TR/WCAG22/#name-role-value). Controls expose their name, role and state. Each button and the field have a name.
+
+<table>
+  <thead>
+    <tr>
+      <th>Key</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <kbd>Tab</kbd>
+      </td>
+      <td>Moves the focus through the tabs, the buttons and the field.</td>
+    </tr>
+    <tr>
+      <td>
+        <kbd>Arrow keys</kbd>
+      </td>
+      <td>Change the tab in focus.</td>
+    </tr>
+  </tbody>
+</table>
+
+## Content
+
+- **Buttons:** the name of the format: Bold.
+- **Tabs:** a verb and its result: Write and Preview.
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Draw it like the page.
+        <PracticeExample>
+          <span>The same letter and sizes</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Show it raw.
+        <PracticeExample>
+          <span>**own menu**</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Clean what you draw.
+        <PracticeExample>
+          <span>Only safe marks</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Trust what was written.
+        <PracticeExample>
+          <span>A script inside the text</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Name each button.
+        <PracticeExample>
+          <span>Bold</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Use the letter.
+        <PracticeExample>
+          <span>B</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Give room to write.
+        <PracticeExample>
+          <span>Twelve lines</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Hide the text.
+        <PracticeExample>
+          <span>Two lines for an article</span>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>

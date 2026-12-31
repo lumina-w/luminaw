@@ -1,60 +1,80 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 import { Text } from '@/components/atoms/text';
-import { Modes } from '@/components/story-kit';
-import { MarkdownEditor } from '@/components/organisms/markdown-editor/markdown-editor';
-import { Prose } from '@/components/organisms/prose/prose';
+import type { MarkdownEditorProps } from '@/components/organisms/markdown-editor';
+import { Prose } from '@/components/organisms/prose';
+import { deviceFrame } from '@/foundations/desktop-frame';
+import { MarkdownEditor } from '@/components/organisms/markdown-editor';
 
-const meta = {
-  title: 'Organisms/MarkdownEditor',
-  tags: ['experimental'],
-  component: MarkdownEditor,
-} satisfies Meta<typeof MarkdownEditor>;
-export default meta;
-type Story = StoryObj;
-
-function EditorDemo() {
-  const [value, setValue] = useState('## Ventana deslizante\n\nCada llave tiene una **cuota**.');
-  return (
-    <MarkdownEditor
-      value={value}
-      onValueChange={setValue}
-      placeholder="Escribe en markdown"
-      previewEmpty={<Text tone="secondary">Nada que mostrar todavía.</Text>}
-      renderPreview={(text) => (
-        <Prose size="sm">
-          {text.split('\n\n').map((block) => (
-            <p key={block}>{block}</p>
-          ))}
-        </Prose>
-      )}
-      labels={{
-        field: 'Cuerpo del artículo',
-        toolbar: 'Formato',
-        tabs: 'Editor',
-        write: 'Escribir',
-        preview: 'Vista previa',
-        actions: {
-          heading: 'Título',
-          subheading: 'Subtítulo',
-          bold: 'Negrita',
-          italic: 'Cursiva',
-          link: 'Enlace',
-          bullets: 'Lista',
-          numbers: 'Lista numerada',
-          quote: 'Cita',
-          code: 'Código',
-        },
-      }}
-    />
-  );
+function Demo(args: MarkdownEditorProps) {
+  const [value, setValue] = useState(args.value);
+  return <MarkdownEditor {...args} value={value} onValueChange={setValue} />;
 }
 
-/** A markdown field with a formatting toolbar and a preview tab. */
-export const Default: Story = {
-  render: () => (
-    <Modes stacked>
-      <EditorDemo />
-    </Modes>
-  ),
+// Only Docs and Playground are listed; the other stories are tested and shown by the Docs page.
+const meta = {
+  title: 'Organisms/MarkdownEditor',
+  component: MarkdownEditor,
+  tags: ['beta'],
+  args: {
+    labels: {
+      field: 'Text of the article',
+      toolbar: 'Format',
+      tabs: 'Editor',
+      write: 'Write',
+      preview: 'Preview',
+      actions: {
+        heading: 'Heading',
+        subheading: 'Subheading',
+        bold: 'Bold',
+        italic: 'Italic',
+        link: 'Link',
+        bullets: 'List',
+        numbers: 'Numbered list',
+        quote: 'Quote',
+        code: 'Code',
+      },
+    },
+    value: 'Each client has its **own menu**.',
+    onValueChange: () => undefined,
+    renderPreview: () => (
+      <Prose>
+        <p>
+          Each client has its <strong>own menu</strong>.
+        </p>
+      </Prose>
+    ),
+    previewEmpty: <Text tone="secondary">Nothing to show yet.</Text>,
+    rows: 5,
+  },
+  render: (args) => <Demo {...args} />,
+  decorators: [deviceFrame('w-full max-w-2xl', { className: 'max-w-2xl p-8', height: 'auto' })],
+} satisfies Meta<typeof MarkdownEditor>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Playground: Story = {};
+
+export const Preview: Story = {
+  tags: ['!dev'],
+  parameters: { docs: { story: { autoplay: true } } },
+  play: ({ canvas }) => canvas.getByRole('tab', { name: 'Preview' }).click(),
 };
+export const EmptyPreview: Story = {
+  tags: ['!dev'],
+  args: { value: '' },
+  parameters: { docs: { story: { autoplay: true } } },
+  play: ({ canvas }) => canvas.getByRole('tab', { name: 'Preview' }).click(),
+};
+export const Empty: Story = {
+  tags: ['!dev'],
+  args: { value: '', placeholder: 'Write the article' },
+};
+export const Invalid: Story = { tags: ['!dev'], args: { invalid: true, value: '' } };
+export const Tall: Story = { tags: ['!dev'], args: { rows: 12 } };
+export const Focus: Story = {
+  tags: ['!dev'],
+  parameters: { pseudo: { focusVisible: ['[role="group"] button:first-child'] } },
+};
+export const Desktop: Story = { tags: ['!dev'], parameters: { desktop: true } };

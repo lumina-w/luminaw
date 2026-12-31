@@ -10,7 +10,6 @@ import {
   EmptyState,
   FilterBar,
   FloatingActions,
-  Footer,
   Marquee,
   ProjectBrief,
   Row,
@@ -160,20 +159,6 @@ describe('section pieces', () => {
     expect(screen.queryByRole('button', { name: 'Home' })).toBeNull();
     await user.click(screen.getByRole('button', { name: 'Collapse sidebar' }));
     expect(screen.getByRole('link', { name: 'Home' })).toHaveAttribute('aria-current', 'page');
-  });
-
-  it('renders footer navigation with accessible links', () => {
-    render(
-      <Footer
-        brand={<a href="/">Acme</a>}
-        groups={[{ title: 'Company', links: [{ href: '/about', label: 'About', current: true }] }]}
-        bottom="Copyright"
-      />,
-    );
-    expect(screen.getByRole('contentinfo')).toBeInTheDocument();
-    expect(screen.getByRole('navigation', { name: 'Company' })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'About' })).toHaveAttribute('aria-current', 'page');
-    expect(screen.getByText('Copyright')).toBeInTheDocument();
   });
 
   it.each([false, true])('renders article metadata items and icons (featured: %s)', (featured) => {

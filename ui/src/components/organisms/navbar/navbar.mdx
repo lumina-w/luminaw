@@ -1,0 +1,327 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import * as NavbarStories from './navbar.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
+import {
+  ComponentTokens,
+  DesktopPreview,
+  PracticeExample,
+  PropsTable,
+  ThemePreview,
+} from '@/foundations/blocks';
+
+<Meta of={NavbarStories} />
+
+# Navbar
+
+## Overview
+
+**Status:** `beta`
+
+A navigation bar takes people through a site or an app. It has the logo, the pages as [NavLink](?path=/docs/atoms-navlink--docs) or in a [DropdownMenu](?path=/docs/molecules-dropdownmenu--docs), [LanguageToggle](?path=/docs/atoms-languagetoggle--docs), [ThemeToggle](?path=/docs/atoms-themetoggle--docs) and one [Button](?path=/docs/atoms-button--docs); an [IconButton](?path=/docs/atoms-iconbutton--docs) opens it when it is narrow.
+
+## When to use
+
+- **The top of every page:** the same one in all of them.
+- **An app with many modules:** Use [Sidebar](?path=/docs/organisms-sidebar--docs) with this bar over it.
+- **The parts of one page:** Use [Tabs](?path=/docs/molecules-tabs--docs) instead.
+
+## Anatomy
+
+1. **Logo:** goes to the home.
+2. **Pages:** links or groups, up to six.
+3. **Search (optional):** in view at every width.
+4. **State (optional):** such as the changes that wait to be sent.
+5. **Language and theme:** always there.
+6. **Main button or account:** one of the two.
+7. **Menu button:** only when the bar is narrow.
+
+<ThemePreview of={NavbarStories.Playground} layout="light" />
+
+## Variants
+
+### For visitors
+
+`cta`.
+
+**When to use:** the site is public.
+
+**When not to use:** the person is signed in; use `account`.
+
+<DesktopPreview of={NavbarStories.Desktop} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Background', token: '--w-color-bg-canvas', utility: 'bg-canvas' },
+    { part: 'Line', token: '--w-color-border-default', utility: 'border-border' },
+    { part: 'Main button', component: 'Atoms/Button' },
+  ]}
+/>
+
+### Signed in
+
+`account`, with `identity` for the photo, the name and the role.
+
+**When to use:** an app.
+
+**When not to use:** a public site.
+
+<DesktopPreview of={NavbarStories.DesktopSignedIn} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Account', component: 'Molecules/DropdownMenu' }]}
+/>
+
+### With search and state
+
+`search` and `status`.
+
+**When to use:** an app with many modules or that works with no network.
+
+**When not to use:** five pages; the links are enough.
+
+<DesktopPreview of={NavbarStories.DesktopTools} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Search', component: 'Organisms/ModuleSearch' },
+    { part: 'Gap', token: '--w-gap-xs' },
+  ]}
+/>
+
+## Sizes
+
+### Default
+
+72 px high; its content is up to 1280 px wide.
+
+**When to use:** always.
+
+**When not to use:** a second bar in the page.
+
+<ThemePreview of={NavbarStories.Playground} layout="rows" />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Space at the sides', token: '--w-inset-lg' },
+    { part: 'Gap', token: '--w-gap-lg' },
+  ]}
+/>
+
+## States
+
+### Closed
+
+Only the logo and the menu button, in a narrow bar.
+
+**When to use:** the bar is narrower than 900 px.
+
+**When not to use:** the pages fit.
+
+<ThemePreview of={NavbarStories.Playground} layout="rows" />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Menu button', component: 'Atoms/IconButton', value: 'secondary' }]}
+/>
+
+### Open
+
+The pages go under the bar, over the page.
+
+**When to use:** the person opens it.
+
+**When not to use:** the bar is wide.
+
+<ThemePreview of={NavbarStories.Open} layout="rows" />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Panel', token: '--w-color-bg-canvas', utility: 'bg-canvas' },
+    { part: 'Over the page', token: '--w-z-index-overlay' },
+    { part: 'Time', token: '--w-duration-base' },
+  ]}
+/>
+
+### Focus
+
+The outline goes around each control.
+
+**When to use:** it has the keyboard focus.
+
+**When not to use:** the pointer is on it.
+
+<ThemePreview of={NavbarStories.Focus} layout="rows" />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Outline', token: '--w-focus-ring-width' },
+    { part: 'Outline colour', token: '--w-color-focus-ring', utility: 'outline-focus' },
+  ]}
+/>
+
+## Responsive
+
+The bar follows its own width.
+
+### Phone
+
+The pages go in a menu.
+
+**Applies:** bar below 900 px.
+
+**Behaviour:** `menu`.
+
+<ThemePreview of={NavbarStories.Playground} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Space at the sides', token: '--w-inset-lg' }]} />
+
+### Tablet
+
+The same, with the account in the menu.
+
+**Applies:** bar below 900 px.
+
+**Behaviour:** `menu`.
+
+<ThemePreview of={NavbarStories.SignedIn} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Space at the sides', token: '--w-inset-lg' }]} />
+
+### Desktop
+
+Everything in one line.
+
+**Applies:** bar from 900 px.
+
+**Behaviour:** `row`.
+
+<DesktopPreview of={NavbarStories.Desktop} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap', token: '--w-gap-lg' }]} />
+
+## Shared tokens
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Text', token: '--w-color-text-primary', utility: 'text-fg' }]}
+/>
+
+## Props
+
+<PropsTable of={NavbarStories} />
+
+The product owns the pages and says which one is `current`. The menus show only text.
+
+## Accessibility
+
+- [1.3.1 Info and Relationships](https://www.w3.org/TR/WCAG22/#info-and-relationships). Structure shown visually is also in the markup. It is a banner with a navigation that has a name, and its pages are a list.
+- [2.1.1 Keyboard](https://www.w3.org/TR/WCAG22/#keyboard). Every function works from a keyboard. The keyboard opens the menu, and Escape closes it and gives the focus back.
+- [4.1.2 Name, Role, Value](https://www.w3.org/TR/WCAG22/#name-role-value). Controls expose their name, role and state. The menu button says whether it is open, and the page in view is marked as current.
+
+<table>
+  <thead>
+    <tr>
+      <th>Key</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <kbd>Tab</kbd>
+      </td>
+      <td>Moves the focus to the next control.</td>
+    </tr>
+    <tr>
+      <td>
+        <kbd>Enter or Space</kbd>
+      </td>
+      <td>Opens the menu or a group.</td>
+    </tr>
+    <tr>
+      <td>
+        <kbd>Escape</kbd>
+      </td>
+      <td>Closes the menu.</td>
+    </tr>
+  </tbody>
+</table>
+
+## Content
+
+- **Page:** one or two words, a noun: Services.
+- **Main button:** what happens: Contact.
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Show up to six pages.
+        <PracticeExample>
+          <span>Services, Products, About</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Show them all.
+        <PracticeExample>
+          <span>Eleven links in a line</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Mark the page in view.
+        <PracticeExample>
+          <span>Services, underlined</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Leave them equal.
+        <PracticeExample>
+          <span>Three grey links</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Keep one main button.
+        <PracticeExample>
+          <span>Contact</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Show two.
+        <PracticeExample>
+          <span>Contact and Sign up</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Name pages with a noun.
+        <PracticeExample>
+          <span>Services</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Use a phrase.
+        <PracticeExample>
+          <span>See everything we do</span>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>

@@ -112,9 +112,10 @@ Pending, in order:
     `TableOfContents`, `ReadingProgress`, `Prose`, `Newsletter`, `Comments`, `PageHeader`,
     `FilterToolbar`, `RecordList`, `DataTable`, `DetailDialog`, `StageBoard`, `Conversation`,
     `NotificationList`, `Agenda`, `SignInForm`, `SignUpForm`, `SocialSignIn`, `TwoFactorSetup`,
-    `PasswordRecovery`, `Invitation`, `Form`.
+    `PasswordRecovery`, `Invitation`, `Form`, `Navbar`, `Footer`, `NotFound`, `ModuleSearch`,
+    `MarkdownEditor`.
   - Next: the organisms and the templates. The folders left are the `legacyPages` list of `tests/docs-rules.ts`:
-    5 organisms and 9 templates; a folder leaves the list when it migrates.
+    0 organisms and 9 templates; a folder leaves the list when it migrates.
   - `Marquee` has no pause control (WCAG 2.2.2), and parts of the Lúmina W mark are under 3:1.
 - A Docs page (MDX) for each component (section 6), and each component moved to `beta` and
   then `stable` as it meets the criteria (section 7). The owner approved on 2026-12-14 that

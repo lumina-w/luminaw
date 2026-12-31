@@ -1,19 +1,34 @@
 'use client';
 
-import { useRef, useState, type ReactNode } from 'react';
+import {
+  Bold,
+  Code,
+  Eye,
+  Heading2,
+  Heading3,
+  Italic,
+  Link,
+  List,
+  ListOrdered,
+  type LucideIcon,
+  Pencil,
+  Quote,
+} from 'lucide-react';
+import { type ComponentProps, type ReactNode, useRef, useState } from 'react';
 import { IconButton } from '@/components/atoms/icon-button';
 import { Textarea } from '@/components/atoms/textarea';
 import { Tabs } from '@/components/molecules/tabs/tabs';
-import type { IconName } from '@/icons/icon-data';
 import { cn } from '@/lib/cn';
 
 export type MarkdownAction =
   'bold' | 'italic' | 'heading' | 'subheading' | 'link' | 'bullets' | 'numbers' | 'quote' | 'code';
 
 export interface MarkdownEdit {
+  /** The whole text after the edit. */
   text: string;
-  /** Selection after the edit. */
+  /** Where the selection starts. */
   start: number;
+  /** Where the selection ends. */
   end: number;
 }
 
@@ -69,45 +84,57 @@ export function applyMarkdown(
   };
 }
 
-const toolbar: { action: MarkdownAction; icon: IconName }[] = [
-  { action: 'heading', icon: 'text-h-two' },
-  { action: 'subheading', icon: 'text-h-three' },
-  { action: 'bold', icon: 'text-b' },
-  { action: 'italic', icon: 'text-italic' },
-  { action: 'link', icon: 'link' },
-  { action: 'bullets', icon: 'list-bullets' },
-  { action: 'numbers', icon: 'list-numbers' },
-  { action: 'quote', icon: 'quotes' },
-  { action: 'code', icon: 'code' },
+const toolbar: { action: MarkdownAction; icon: LucideIcon }[] = [
+  { action: 'heading', icon: Heading2 },
+  { action: 'subheading', icon: Heading3 },
+  { action: 'bold', icon: Bold },
+  { action: 'italic', icon: Italic },
+  { action: 'link', icon: Link },
+  { action: 'bullets', icon: List },
+  { action: 'numbers', icon: ListOrdered },
+  { action: 'quote', icon: Quote },
+  { action: 'code', icon: Code },
 ];
 
 export interface MarkdownEditorLabels {
   /** Names the field ("Article body"). */
   field: string;
-  /** Names the toolbar ("Formatting"). */
+  /** Names the group of buttons ("Formatting"). */
   toolbar: string;
   /** Names the tabs ("Editor"). */
   tabs: string;
+  /** The tab to write ("Write"). */
   write: string;
+  /** The tab to read ("Preview"). */
   preview: string;
   /** One name per toolbar action ("Bold"). */
   actions: Record<MarkdownAction, string>;
 }
 
-export interface MarkdownEditorProps {
-  value: string;
-  onValueChange: (value: string) => void;
-  labels: MarkdownEditorLabels;
-  /** Renders the markdown for the preview tab, with the product's markdown library. */
-  renderPreview: (value: string) => ReactNode;
-  /** Shown in the preview tab while the text is empty. */
-  previewEmpty?: ReactNode;
-  placeholder?: string;
-  id?: string;
-  invalid?: boolean;
+export interface MarkdownEditorProps extends Omit<
+  ComponentProps<'div'>,
+  'aria-describedby' | 'children' | 'id' | 'placeholder'
+> {
+  /** The help or the error of the field; Field gives it. */
   'aria-describedby'?: string;
+  /** The id of the field; Field gives it. */
+  id?: string;
+  /** Whether what was written is wrong. */
+  invalid?: boolean;
+  /** Every text of the editor, in the language of the product. */
+  labels: MarkdownEditorLabels;
+  /** Called with the whole text. */
+  onValueChange: (value: string) => void;
+  /** An example inside the empty field. */
+  placeholder?: string;
+  /** What shows in the preview with no text. */
+  previewEmpty?: ReactNode;
+  /** Draws the text, with the library of the product. */
+  renderPreview: (value: string) => ReactNode;
+  /** How many lines are in view. */
   rows?: number;
-  className?: string;
+  /** The text in Markdown. */
+  value: string;
 }
 
 /** A markdown field with a formatting toolbar and a preview tab. */
@@ -123,6 +150,7 @@ export function MarkdownEditor({
   'aria-describedby': describedBy,
   rows = 12,
   className,
+  ...props
 }: MarkdownEditorProps) {
   const [tab, setTab] = useState('write');
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -139,7 +167,7 @@ export function MarkdownEditor({
   }
 
   return (
-    <div className={cn('w-markdown-editor', className)}>
+    <div {...props} className={cn('min-w-0', className)}>
       <Tabs
         label={labels.tabs}
         value={tab}
@@ -148,13 +176,16 @@ export function MarkdownEditor({
           {
             value: 'write',
             label: labels.write,
-            icon: 'pencil-simple',
+            icon: Pencil,
             content: (
-              <div className="w-markdown-editor__write" ref={wrapRef}>
+              <div
+                className="grid min-w-0 rounded-(--w-radius-control) border border-border bg-input"
+                ref={wrapRef}
+              >
                 <div
-                  role="toolbar"
+                  role="group"
                   aria-label={labels.toolbar}
-                  className="w-markdown-editor__toolbar"
+                  className="flex flex-wrap gap-(--w-gap-3xs) border-b border-border p-(--w-inset-2xs)"
                 >
                   {toolbar.map((tool) => (
                     <IconButton
@@ -182,9 +213,9 @@ export function MarkdownEditor({
           {
             value: 'preview',
             label: labels.preview,
-            icon: 'eye',
+            icon: Eye,
             content: (
-              <div className="w-markdown-editor__preview">
+              <div className="min-h-(--w-size-editor-preview) overflow-x-auto rounded-(--w-radius-control) border border-border p-(--w-inset-xl)">
                 {value.trim() === '' ? previewEmpty : renderPreview(value)}
               </div>
             ),

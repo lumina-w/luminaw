@@ -1,14 +1,14 @@
-export { Navbar } from '@/components/organisms/navbar/navbar';
+export { Navbar } from '@/components/organisms/navbar';
 export type {
   NavbarAccount,
   NavbarGroup,
   NavbarLink,
   NavbarProps,
-} from '@/components/organisms/navbar/navbar';
-export { Footer } from '@/components/organisms/footer/footer';
-export type { FooterGroup, FooterLink, FooterProps } from '@/components/organisms/footer/footer';
-export { NotFound } from '@/components/organisms/not-found/not-found';
-export type { NotFoundProps } from '@/components/organisms/not-found/not-found';
+} from '@/components/organisms/navbar';
+export { Footer } from '@/components/organisms/footer';
+export type { FooterGroup, FooterLink, FooterProps } from '@/components/organisms/footer';
+export { NotFound } from '@/components/organisms/not-found';
+export type { NotFoundProps } from '@/components/organisms/not-found';
 export { Sidebar } from '@/components/organisms/sidebar/sidebar';
 export type {
   SidebarGroup,
@@ -17,11 +17,8 @@ export type {
 } from '@/components/organisms/sidebar/sidebar';
 export { Form } from '@/components/organisms/form';
 export type { FormProps } from '@/components/organisms/form';
-export { ModuleSearch } from '@/components/organisms/module-search/module-search';
-export type {
-  ModuleSearchItem,
-  ModuleSearchProps,
-} from '@/components/organisms/module-search/module-search';
+export { ModuleSearch } from '@/components/organisms/module-search';
+export type { ModuleSearchItem, ModuleSearchProps } from '@/components/organisms/module-search';
 export { SignInForm } from '@/components/organisms/sign-in-form';
 export type {
   SignInFormLabels,
@@ -132,16 +129,13 @@ export { Comments } from '@/components/organisms/comments';
 export type { CommentItem, CommentsLabels, CommentsProps } from '@/components/organisms/comments';
 export { Prose } from '@/components/organisms/prose';
 export type { ProseProps, ProseSize } from '@/components/organisms/prose';
-export {
-  MarkdownEditor,
-  applyMarkdown,
-} from '@/components/organisms/markdown-editor/markdown-editor';
+export { MarkdownEditor, applyMarkdown } from '@/components/organisms/markdown-editor';
 export type {
   MarkdownAction,
   MarkdownEdit,
   MarkdownEditorLabels,
   MarkdownEditorProps,
-} from '@/components/organisms/markdown-editor/markdown-editor';
+} from '@/components/organisms/markdown-editor';
 export { Newsletter } from '@/components/organisms/newsletter';
 export type {
   NewsletterLabels,

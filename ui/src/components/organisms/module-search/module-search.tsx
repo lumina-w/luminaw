@@ -1,6 +1,8 @@
 'use client';
 
+import { Search } from 'lucide-react';
 import {
+  type ComponentProps,
   useEffect,
   useId,
   useMemo,
@@ -10,7 +12,7 @@ import {
   type KeyboardEvent,
 } from 'react';
 import { cn } from '@/lib/cn';
-import type { IconName } from '@/icons/icon-data';
+import { type Glyph, glyphProps } from '@/lib/glyph';
 import { IconButton } from '@/components/atoms/icon-button';
 import { Badge } from '@/components/atoms/badge/badge';
 import { Icon } from '@/components/atoms/icon/icon';
@@ -18,7 +20,9 @@ import { SearchField } from '@/components/molecules/search-field/search-field';
 import { EmptyState } from '@/components/molecules/empty-state/empty-state';
 
 export interface ModuleSearchItem {
+  /** A stable key. */
   id: string;
+  /** What it is called. */
   label: string;
   /** Destination; rendered as a link so the product's router can intercept the click. */
   href?: string;
@@ -28,25 +32,31 @@ export interface ModuleSearchItem {
   category?: string;
   /** Extra words that also match: synonyms, old names, the other language. */
   keywords?: string;
-  icon?: IconName;
+  /** The icon before the name. */
+  icon?: Glyph;
   /** Listed while the query is empty. When no item is primary, every item is listed. */
   primary?: boolean;
 }
 
-export interface ModuleSearchProps {
+export interface ModuleSearchProps extends Omit<ComponentProps<'div'>, 'children'> {
+  /** Where people can go and what they can do. */
   items: ModuleSearchItem[];
   /** Name of the trigger and the dialog ("Search the app"). */
   label: string;
+  /** The example inside the field, which also names it. */
   placeholder: string;
   /** Name of the results list. */
   resultsLabel: string;
   /** Empty-result heading; receives the trimmed query. */
   emptyTitle: (query: string) => string;
+  /** What to try when nothing matches. */
   emptyDescription?: string;
+  /** Names the button that clears the field. */
   clearLabel?: string;
+  /** Shows the search open and in place, with no backdrop; only for the documentation. */
+  inline?: boolean;
   /** Ctrl+K (⌘K on Apple devices) opens and closes the search. Default true. */
   shortcut?: boolean;
-  className?: string;
 }
 
 const subscribeNever = () => () => {};
@@ -69,8 +79,10 @@ export function ModuleSearch({
   emptyTitle,
   emptyDescription,
   clearLabel,
+  inline = false,
   shortcut = true,
   className,
+  ...props
 }: ModuleSearchProps) {
   const id = useId();
   const dialog = useRef<HTMLDialogElement>(null);
@@ -114,13 +126,13 @@ export function ModuleSearch({
 
   useEffect(() => {
     const node = dialog.current;
-    if (!node) return;
+    if (!node || inline) return;
     if (open && !node.open) {
       node.showModal();
       input.current?.focus();
     }
     if (!open && node.open) node.close();
-  }, [open]);
+  }, [inline, open]);
 
   useEffect(() => {
     options.current[active]?.scrollIntoView?.({ block: 'nearest' });
@@ -149,29 +161,39 @@ export function ModuleSearch({
   const optionId = (index: number) => `${id}-option-${index}`;
 
   return (
-    <div className={cn('w-module-search', className)}>
+    <div {...props} className={cn('inline-flex', inline && 'w-full', className)}>
       <IconButton
         aria-haspopup="dialog"
-        className="w-module-search__trigger"
-        icon="magnifying-glass"
+        className={inline ? 'hidden' : undefined}
+        icon={Search}
         aria-label={label}
         onClick={show}
         variant="secondary"
       />
       <dialog
         aria-label={label}
-        className="w-module-search__dialog"
+        open={inline ? true : undefined}
+        className={cn(
+          'max-h-[min(80dvh,40rem)] w-[min(36rem,calc(100vw-2rem))] flex-col rounded-(--w-radius-surface) border border-border bg-surface p-0 text-fg open:flex',
+          inline
+            ? 'static m-0 w-full'
+            : [
+                'mx-auto mt-[12dvh] mb-auto -translate-y-(--w-offset-xs) opacity-0 transition-[opacity,translate,display,overlay] transition-discrete duration-(--w-duration-base) ease-(--w-easing-exit) motion-reduce:transition-none',
+                'open:translate-y-0 open:opacity-100 open:ease-(--w-easing-enter) starting:open:-translate-y-(--w-offset-xs) starting:open:opacity-0',
+                'backdrop:bg-scrim',
+              ].join(' '),
+        )}
         onCancel={(event) => {
           event.preventDefault();
           setOpen(false);
         }}
         ref={dialog}
       >
-        <div className="w-module-search__field">
+        <div className="border-b border-border p-(--w-inset-md)">
           <SearchField
             aria-activedescendant={results.length ? optionId(active) : undefined}
             aria-autocomplete="list"
-            aria-controls={listId}
+            aria-controls={results.length ? listId : undefined}
             aria-expanded={results.length > 0}
             aria-label={placeholder}
             className="min-w-0"
@@ -188,20 +210,27 @@ export function ModuleSearch({
             value={query}
           />
         </div>
-        <div className="w-module-search__body">
+        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-(--w-inset-xs)">
           {results.length === 0 ? (
-            <EmptyState title={emptyTitle(query.trim())} description={emptyDescription} level={3} />
+            <div role="status" className="p-(--w-inset-sm)">
+              <EmptyState
+                title={emptyTitle(query.trim())}
+                description={emptyDescription}
+                level={3}
+              />
+            </div>
           ) : (
             <div
               aria-label={resultsLabel}
-              className="w-module-search__list"
+              className="grid gap-(--w-gap-3xs)"
               id={listId}
               role="listbox"
             >
               {results.map((item, index) => {
                 const common = {
                   'aria-selected': index === active,
-                  className: 'w-module-search__option',
+                  className:
+                    'flex min-h-touch w-full cursor-pointer items-center justify-between gap-(--w-gap-md) border-0 bg-transparent px-(--w-inset-field) py-0 text-start font-body text-body-sm text-fg no-underline transition-colors duration-(--w-duration-base) ease-standard focus-visible:-outline-offset-2 aria-selected:bg-canvas aria-selected:text-link',
                   id: optionId(index),
                   onMouseEnter: () => setActive(index),
                   ref: (node: HTMLElement | null) => {
@@ -212,9 +241,9 @@ export function ModuleSearch({
                 } as const;
                 const content = (
                   <>
-                    <span className="w-module-search__label">
-                      {item.icon && <Icon name={item.icon} size="sm" />}
-                      <span>{item.label}</span>
+                    <span className="flex min-w-0 items-center gap-(--w-gap-sm)">
+                      {item.icon && <Icon {...glyphProps(item.icon)} size="sm" />}
+                      <span className="truncate">{item.label}</span>
                     </span>
                     {item.category && <Badge variant="subtle">{item.category}</Badge>}
                   </>

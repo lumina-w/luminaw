@@ -1,109 +1,118 @@
-import { Mail } from 'lucide-react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { useState } from 'react';
+import { CloudUpload, Mail } from 'lucide-react';
 import luminaWIcon from '@/brands/lumina-w/generated/icon-192.png';
 import { IconButton } from '@/components/atoms/icon-button';
-import { Tooltip } from '@/components/atoms/tooltip/tooltip';
-import { Logo } from '@/components/molecules/logo/logo';
-import { Navbar, type NavbarProps } from '@/components/organisms/navbar/navbar';
-import { ModuleSearch } from '@/components/organisms/module-search/module-search';
+import { Tooltip } from '@/components/atoms/tooltip';
+import { Logo } from '@/components/molecules/logo';
+import { ModuleSearch } from '@/components/organisms/module-search';
 import { moduleSearchExample } from '@/components/organisms/module-search/module-search-example';
+import { deviceFrame } from '@/foundations/desktop-frame';
+import { Navbar } from '@/components/organisms/navbar';
 
+// Only Docs and Playground are listed; the other stories are tested and shown by the Docs page.
 const meta = {
   title: 'Organisms/Navbar',
-  tags: ['experimental'],
   component: Navbar,
+  tags: ['beta'],
+  args: {
+    brand: <Logo brand="lumina-w" src={luminaWIcon} href="#home" />,
+    label: 'Main navigation',
+    openLabel: 'Open the menu',
+    closeLabel: 'Close the menu',
+    cta: { href: '#contact', label: 'Contact', icon: Mail },
+    language: { code: 'EN', language: 'English', lang: 'en', href: '#english' },
+    theme: { value: 'light', label: 'Change the theme', onChange: () => undefined },
+    links: [
+      { href: '#services', label: 'Services', current: true },
+      {
+        label: 'Products',
+        items: [
+          { href: '#alpha', label: 'Alpha' },
+          { href: '#beta', label: 'Beta' },
+        ],
+      },
+      { href: '#about', label: 'About' },
+    ],
+  },
+  decorators: [deviceFrame('w-full', { height: 'auto' })],
 } satisfies Meta<typeof Navbar>;
+
 export default meta;
-type Story = StoryObj<typeof Navbar>;
+type Story = StoryObj<typeof meta>;
 
-function SurfacePreview({ args, surface }: { args: NavbarProps; surface: 'light' | 'dark' }) {
-  const [theme, setTheme] = useState(surface);
-  return <Navbar {...args} theme={{ ...args.theme, value: theme, onChange: setTheme }} />;
-}
+export const Playground: Story = {};
 
-const example: NavbarProps = {
-  brand: <Logo brand="lumina-w" src={luminaWIcon} href="/" />,
-  label: 'Main navigation',
-  openLabel: 'Open menu',
-  closeLabel: 'Close menu',
-  cta: { href: '#contact', label: 'Contact', icon: Mail },
-  language: { code: 'EN', language: 'English', lang: 'en', href: '#english' },
-  theme: { value: 'light', label: 'Toggle color theme', onChange: () => {} },
-  links: [
-    { href: '#services', label: 'Services', current: true },
-    {
-      label: 'Products',
-      items: [
-        { href: '#project-alpha', label: 'Project Alpha' },
-        { href: '#project-beta', label: 'Project Beta' },
-      ],
-    },
-    { href: '#about', label: 'About' },
-  ],
-};
-
-function preview(args: NavbarProps): Story {
-  return {
-    render: () => (
-      <div className="grid gap-4">
-        {(['light', 'dark'] as const).map((surface) => (
-          <section key={surface} aria-label={`${surface} surface`} data-surface={surface}>
-            <SurfacePreview args={args} surface={surface} />
-          </section>
-        ))}
+export const Open: Story = {
+  tags: ['!dev'],
+  args: { defaultOpen: true },
+  decorators: [
+    (Story) => (
+      <div className="h-88 w-full">
+        <Story />
       </div>
     ),
-  };
-}
-
-export const Default = preview(example);
-
-/** Signed-in app: search and the account icon menu (Profile, Sign out) replace the CTA. */
-export const SignedIn = preview({
-  ...example,
-  cta: undefined,
-  links: [],
-  search: <ModuleSearch {...moduleSearchExample} shortcut={false} />,
-  account: {
-    label: 'Alex Rivera',
-    items: [
-      { label: 'Profile', href: '#profile' },
-      { label: 'Sign out', danger: true, onSelect: () => {} },
-    ],
+  ],
+};
+export const SignedIn: Story = {
+  tags: ['!dev'],
+  args: {
+    links: [],
+    cta: undefined,
+    account: {
+      label: 'Account',
+      identity: { name: 'Ana Torres', detail: 'Owner' },
+      items: [
+        { label: 'Profile', href: '#profile' },
+        { label: 'Sign out', danger: true, onSelect: () => undefined },
+      ],
+    },
   },
-});
-
-/** Signed-in app with an identity: the avatar, name and role open the account menu. */
-export const SignedInIdentity = preview({
-  ...example,
-  cta: undefined,
-  links: [],
-  account: {
-    label: 'Account',
-    identity: { name: 'Alex Rivera', detail: 'Owner' },
-    items: [
-      { label: 'Profile', href: '#profile' },
-      { label: 'Sign out', danger: true, onSelect: () => {} },
-    ],
+};
+export const Focus: Story = {
+  tags: ['!dev'],
+  parameters: { pseudo: { focusVisible: ['[aria-controls]'] } },
+};
+export const Desktop: Story = { tags: ['!dev'], parameters: { desktop: true } };
+export const DesktopSignedIn: Story = {
+  tags: ['!dev'],
+  parameters: { desktop: true },
+  args: {
+    links: [],
+    cta: undefined,
+    account: {
+      label: 'Account',
+      identity: { name: 'Ana Torres', detail: 'Owner' },
+      items: [
+        { label: 'Profile', href: '#profile' },
+        { label: 'Sign out', danger: true, onSelect: () => undefined },
+      ],
+    },
   },
-});
-
-/** Signed-in app with a sync indicator: changes waiting to upload, sent on click. */
-export const SignedInSyncStatus = preview({
-  ...example,
-  cta: undefined,
-  links: [],
-  status: (
-    <Tooltip content="3 changes waiting to sync" describeChild={false}>
-      <IconButton
-        icon="cloud-arrow-up"
-        aria-label="Changes waiting to sync"
-        count={3}
-        variant="secondary"
-      />
-    </Tooltip>
-  ),
-  search: <ModuleSearch {...moduleSearchExample} shortcut={false} />,
-  account: { label: 'Alex Rivera', items: [{ label: 'Profile', href: '#profile' }] },
-});
+};
+export const DesktopTools: Story = {
+  tags: ['!dev'],
+  parameters: { desktop: true },
+  args: {
+    links: [],
+    cta: undefined,
+    account: {
+      label: 'Account',
+      identity: { name: 'Ana Torres', detail: 'Owner' },
+      items: [
+        { label: 'Profile', href: '#profile' },
+        { label: 'Sign out', danger: true, onSelect: () => undefined },
+      ],
+    },
+    search: <ModuleSearch {...moduleSearchExample} shortcut={false} />,
+    status: (
+      <Tooltip content="3 changes wait to be sent" describeChild={false}>
+        <IconButton
+          aria-label="Changes wait to be sent"
+          count={3}
+          icon={CloudUpload}
+          variant="secondary"
+        />
+      </Tooltip>
+    ),
+  },
+};

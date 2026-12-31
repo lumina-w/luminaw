@@ -1,4 +1,5 @@
-import type { ModuleSearchProps } from '@/components/organisms/module-search/module-search';
+import { Briefcase, LayoutGrid, Package, ShieldCheck, User, Users } from 'lucide-react';
+import type { ModuleSearchProps } from '@/components/organisms/module-search';
 
 /** Story and test data for `ModuleSearch`. */
 export const moduleSearchExample: ModuleSearchProps = {
@@ -12,7 +13,7 @@ export const moduleSearchExample: ModuleSearchProps = {
       id: 'dashboard',
       label: 'Dashboard',
       category: 'Module',
-      icon: 'squares-four',
+      icon: LayoutGrid,
       href: '#dashboard',
       primary: true,
     },
@@ -20,7 +21,7 @@ export const moduleSearchExample: ModuleSearchProps = {
       id: 'products',
       label: 'Products',
       category: 'Module',
-      icon: 'stack',
+      icon: Package,
       href: '#products',
       primary: true,
       keywords: 'catalog portfolio',
@@ -29,7 +30,7 @@ export const moduleSearchExample: ModuleSearchProps = {
       id: 'clients',
       label: 'Clients',
       category: 'Module',
-      icon: 'users',
+      icon: Users,
       href: '#clients',
       primary: true,
       keywords: 'customers accounts',
@@ -38,7 +39,7 @@ export const moduleSearchExample: ModuleSearchProps = {
       id: 'pipeline',
       label: 'Sales > Pipeline',
       category: 'Section',
-      icon: 'briefcase',
+      icon: Briefcase,
       href: '#pipeline',
       keywords: 'opportunities deals',
     },
@@ -46,7 +47,7 @@ export const moduleSearchExample: ModuleSearchProps = {
       id: 'audit',
       label: 'Governance > Audit log',
       category: 'Section',
-      icon: 'shield-check',
+      icon: ShieldCheck,
       href: '#audit',
       keywords: 'changes history',
     },
@@ -54,7 +55,7 @@ export const moduleSearchExample: ModuleSearchProps = {
       id: 'profile',
       label: 'Profile',
       category: 'Account',
-      icon: 'user',
+      icon: User,
       primary: true,
       onSelect: () => {},
     },

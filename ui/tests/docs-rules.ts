@@ -205,11 +205,6 @@ export const standardSections = [
  * both surfaces. The list only shrinks; every other folder follows standardPageProblems.
  */
 export const legacyPages: ReadonlySet<string> = new Set([
-  'organisms/footer',
-  'organisms/markdown-editor',
-  'organisms/module-search',
-  'organisms/navbar',
-  'organisms/not-found',
   'templates/app-shell',
   'templates/article-page',
   'templates/auth-panel',
