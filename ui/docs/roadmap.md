@@ -102,7 +102,6 @@ Pending, in order:
     41 molecules, 45 organisms and 9 templates; a folder leaves the list when it migrates.
   - Folders that hold several components are split first: `card`, `chip-list`, `cookie-consent`,
     `dialog`, `disclosure`, `money`, `section-header` and `toast` in molecules.
-  - The `test:visual` baselines are not updated for these changes.
   - `Marquee` has no pause control (WCAG 2.2.2), and parts of the Lúmina W mark are under 3:1.
 - A Docs page (MDX) for each component (section 6), and each component moved to `beta` and
   then `stable` as it meets the criteria (section 7). The owner approved on 2026-12-14 that

@@ -14,6 +14,9 @@ const index = JSON.parse(
 
 const stories = Object.values(index.entries).filter((entry) => entry.type === 'story');
 
+// Calendars mark today and countdowns read the clock: a fixed date keeps their baselines valid.
+test.beforeEach(({ page }) => page.clock.setFixedTime(new Date('2026-12-15T15:00:00Z')));
+
 for (const theme of ['light', 'dark'] as const) {
   for (const { id } of stories) {
     test(`${id} in ${theme}`, async ({ page }) => {
