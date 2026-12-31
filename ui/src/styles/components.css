@@ -3773,7 +3773,8 @@
     align-items: start;
     min-width: 0;
   }
-  .w-newsletter__form > [data-button] {
+  /* The button, or the tooltip box around it while it can load. */
+  .w-newsletter__form > :not(.w-field, .w-notice) {
     justify-self: start;
   }
   /* Field and button side by side; the button lines up with the input (subgrid rows). */
@@ -3787,7 +3788,7 @@
       grid-row: span 3;
       grid-template-rows: subgrid;
     }
-    .w-newsletter__form > [data-button] {
+    .w-newsletter__form > :not(.w-field, .w-notice) {
       grid-column: 2;
       grid-row: 2;
     }

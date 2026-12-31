@@ -103,3 +103,7 @@ All notable changes to `@lumina-w/w-ui` are documented here, in
 - **Breaking.** The `w-tooltip__bubble` class and the `TooltipPlacement` type.
 - **Breaking.** `buttonClassName`, `ButtonTone` and the `w-button` and `w-dialog-trigger` classes.
 - **Breaking.** The `w-spinner` classes.
+
+### Fixed
+
+- The button of `Newsletter` lines up with its field again.
