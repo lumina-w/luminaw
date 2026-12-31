@@ -62,7 +62,9 @@ for (const { id } of components) {
 for (const { id } of components) {
   test(`${id} docs have no horizontal scroll`, async ({ page }) => {
     await page.goto(`/iframe.html?id=${id}--docs&viewMode=docs`);
-    await expect(page.locator('.sbdocs-content table').last()).toBeVisible();
+    await expect(
+      page.locator('.sbdocs-content table:has([data-practice-example])').first(),
+    ).toBeVisible();
     const scrolling = await page.evaluate(() => {
       const found: string[] = [];
       const scroller = document.scrollingElement;
@@ -83,7 +85,7 @@ for (const { id } of components) {
   test(`${id} has the page structure and passes axe`, async ({ page }) => {
     await page.goto(`/iframe.html?id=${id}--docs&viewMode=docs`);
     const content = page.locator('.sbdocs-content');
-    await expect(content.locator('table').last()).toBeVisible();
+    await expect(content.locator('table:has([data-practice-example])').first()).toBeVisible();
 
     expect(
       await content
@@ -135,9 +137,10 @@ for (const { id } of components) {
       await content.locator('[data-theme-preview="light"]:not([data-light-preview] *)').count(),
     ).toBe(await content.locator('[data-theme-preview="dark"]').count());
 
-    const practice = content.locator('table').last();
-    await expect(practice.locator('tbody tr')).toHaveCount(4);
-    for (const cell of await practice.locator('tbody td').all())
+    // By its examples: a chart or a calendar inside them brings a table of its own.
+    const practice = content.locator('table:has([data-practice-example])').first();
+    await expect(practice.locator('> tbody > tr')).toHaveCount(4);
+    for (const cell of await practice.locator('> tbody > tr > td').all())
       await expect(cell.locator('[data-practice-example]')).toHaveCount(1);
 
     await page.addStyleTag({ content: stillStyles });
