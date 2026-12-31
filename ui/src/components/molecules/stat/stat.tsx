@@ -1,9 +1,10 @@
-import type { ReactNode } from 'react';
+import type { HTMLAttributes, ReactNode, Ref } from 'react';
 import { cn } from '@/lib/cn';
 import { Icon } from '@/components/atoms/icon/icon';
 import { Text } from '@/components/atoms/text';
 
 export type StatSize = 'sm' | 'md' | 'lg';
+export type StatTone = 'success' | 'warning' | 'danger';
 
 export interface StatTrend {
   direction: 'up' | 'down';
@@ -13,26 +14,47 @@ export interface StatTrend {
   positive?: boolean;
 }
 
-export interface StatProps {
+export interface StatProps extends Omit<HTMLAttributes<HTMLDivElement>, 'children'> {
+  /** The figure, already formatted ("$8.2M"). */
   value: ReactNode;
+  /** What the figure counts, under it. */
   label: ReactNode;
   /** Muted source or period ("2025, survey"). */
   note?: ReactNode;
+  /** The change against another period, in words; colours the value too unless `tone` is set. */
   trend?: StatTrend;
+  /** The size of the value: `sm` in a dense strip, `md` in a dashboard, `lg` on a landing page. */
   size?: StatSize;
+  /**
+   * Colours the value by its own threshold, over the colour of `trend`. The label or the note says
+   * the state in words, so the colour is never the only cue.
+   */
+  tone?: StatTone;
+  /** Extra classes for layout, such as a width; never a colour or a size. */
   className?: string;
+  /** The root `div`. */
+  ref?: Ref<HTMLDivElement>;
 }
 
 /** A figure that matters: results on landing pages, KPIs in dashboards. */
-export function Stat({ value, label, note, trend, size = 'md', className }: StatProps) {
+export function Stat({
+  value,
+  label,
+  note,
+  trend,
+  size = 'md',
+  tone,
+  className,
+  ...props
+}: StatProps) {
   const positive = trend ? (trend.positive ?? trend.direction === 'up') : false;
   return (
-    <div className={cn('w-stat', `w-stat--${size}`, className)}>
+    <div {...props} className={cn('grid content-start gap-(--w-gap-xs)', className)}>
       <Text
         asChild
         variant={`stat-${size}`}
-        tone={trend ? (positive ? 'success' : 'danger') : 'accent'}
-        className="w-stat__value"
+        tone={tone ?? (trend ? (positive ? 'success' : 'danger') : 'accent')}
+        className="tabular-nums"
       >
         <span>{value}</span>
       </Text>
@@ -44,7 +66,7 @@ export function Stat({ value, label, note, trend, size = 'md', className }: Stat
           asChild
           variant="meta"
           tone={positive ? 'success' : 'danger'}
-          className="w-stat__trend"
+          className="inline-flex items-center gap-(--w-gap-3xs) leading-(--w-font-meta-line-height)"
         >
           <span>
             <Icon name={trend.direction === 'up' ? 'arrow-up' : 'arrow-down'} size="sm" />

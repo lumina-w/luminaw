@@ -1,0 +1,375 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { BarChart } from '@/components/organisms/bar-chart';
+import * as BarChartStories from './bar-chart.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
+import { ComponentTokens, PracticeExample, PropsTable, ThemePreview } from '@/foundations/blocks';
+
+<Meta of={BarChartStories} />
+
+# BarChart
+
+## Overview
+
+**Status:** `beta`
+
+A bar chart compares amounts between categories: income by month, people by stage. The drawing is for the eye; a data table with every value is there for screen readers. Its title and description are [Text](?path=/docs/atoms-text--docs).
+
+## When to use
+
+- **Comparing categories:** which month sold more, where a funnel loses people.
+- **A trend over many dates:** Use [LineChart](?path=/docs/organisms-linechart--docs) instead.
+- **One figure:** Use [Stat](?path=/docs/molecules-stat--docs) instead.
+- **One line inside a table row:** Use [Sparkline](?path=/docs/organisms-sparkline--docs) instead.
+
+## Anatomy
+
+1. **Title and description:** what the chart shows and its period.
+2. **Legend:** the name of each series, only with two or more.
+3. **Scale:** the highest, the middle and the lowest value; vertical bars only.
+4. **Bars:** one per value, from zero.
+5. **Categories:** under vertical bars, on the left of horizontal ones.
+6. **Values:** at the end of each horizontal bar.
+7. **Data table:** every value, for screen readers only.
+
+<ThemePreview of={BarChartStories.Playground} layout="light" />
+
+## Variants
+
+`orientation` sets the direction of the bars and `stacked` joins the series of a category.
+
+### Vertical
+
+`orientation="vertical"`, the default, with a scale on the left.
+
+**When to use:** short categories in time order, such as months.
+
+**When not to use:** long category names; they are cut under the bars.
+
+<ThemePreview of={BarChartStories.Playground} layout="rows" />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Bar, first series', token: '--w-color-chart-1' },
+    { part: 'Grid line', token: '--w-color-border-default' },
+  ]}
+/>
+
+### Horizontal
+
+`orientation="horizontal"`: the category on the left and the value at the end of its bar, with no scale.
+
+**When to use:** a funnel, a ranking or long category names.
+
+**When not to use:** months or weeks; time reads from left to right.
+
+<ThemePreview of={BarChartStories.Horizontal} layout="rows" />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Category', token: '--w-color-text-secondary', utility: 'text-fg-muted' },
+    { part: 'Value', token: '--w-color-text-primary', utility: 'text-fg' },
+    { part: 'Bar, second series', token: '--w-color-chart-2' },
+  ]}
+/>
+
+### Grouped, with negatives
+
+Two or more series: one bar each per category, and a negative value goes to the other side of zero.
+
+**When to use:** comparing two or three series.
+
+**When not to use:** more than three series; they stop being readable.
+
+<ThemePreview of={BarChartStories.Grouped} layout="rows" />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Zero line', token: '--w-color-border-strong' },
+    { part: 'Swatch', token: '--w-size-chart-swatch' },
+  ]}
+/>
+
+### Horizontal, with negatives
+
+The same, from left to right: a negative bar and its value go to the left of zero.
+
+**When to use:** comparing gains and losses by category.
+
+**When not to use:** every value is positive; the left side stays empty.
+
+<ThemePreview of={BarChartStories.HorizontalNegative} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Bar, tone 5', token: '--w-color-chart-5' }]} />
+
+### Stacked
+
+`stacked`: the series of a category add up in one bar.
+
+**When to use:** the total matters and so do its parts.
+
+**When not to use:** some values are negative.
+
+<ThemePreview of={BarChartStories.Stacked} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Segments', token: '--w-color-chart-2' }]} />
+
+### Horizontal stacked
+
+`stacked` with `orientation="horizontal"`: the value at the end is the total.
+
+**When to use:** parts of a total by category, with long names.
+
+**When not to use:** people need the exact value of each part.
+
+<ThemePreview of={BarChartStories.HorizontalStacked} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Segments', token: '--w-color-chart-2' }]} />
+
+## Sizes
+
+`size` sets the height of the plot, or the thickness of each horizontal bar.
+
+### Small
+
+`size="sm"`.
+
+**When to use:** a card in a dashboard.
+
+**When not to use:** the only chart of the page.
+
+<ThemePreview of={BarChartStories.Small} layout="rows" />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Plot, vertical', token: '--w-size-chart-plot' },
+    { part: 'Bar, horizontal', token: '--w-size-chart-bar' },
+  ]}
+/>
+
+### Medium
+
+`size="md"`, the default: one and a half times the small one.
+
+**When to use:** most charts.
+
+**When not to use:** a narrow card; use `sm`.
+
+<ThemePreview of={BarChartStories.Horizontal} layout="rows" />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Plot, vertical', token: '--w-size-chart-plot', value: 'x 1.5' },
+    { part: 'Bar, horizontal', token: '--w-size-chart-bar', value: 'x 1.5' },
+  ]}
+/>
+
+### Large
+
+`size="lg"`: twice the small one.
+
+**When to use:** the main chart of a page.
+
+**When not to use:** a chart next to others.
+
+<ThemePreview of={BarChartStories.Large} layout="rows" />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Plot, vertical', token: '--w-size-chart-plot', value: 'x 2' },
+    { part: 'Bar, horizontal', token: '--w-size-chart-bar', value: 'x 2' },
+  ]}
+/>
+
+## States
+
+BarChart has no interactive state.
+
+### Default
+
+The bars at rest. While the values load, show a Skeleton in its place.
+
+**When to use:** every chart.
+
+**When not to use:** there are no values; show an EmptyState.
+
+<ThemePreview of={BarChartStories.Playground} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Text', token: '--w-color-text-secondary' }]} />
+
+## Responsive
+
+The chart takes the width of its container and keeps the size of its text.
+
+### Phone
+
+Horizontal bars get shorter and their categories wrap in up to two fifths of the width. Prefer them to vertical ones here.
+
+**Applies:** container below 768 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={BarChartStories.Phone} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Width at phone', value: 'container' }]} />
+
+### Tablet
+
+The bars take the room they have.
+
+**Applies:** container from 768 to 1023 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={BarChartStories.Horizontal} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Width at tablet', value: 'container' }]} />
+
+### Desktop
+
+The bars take the room they have; keep a chart with few categories in a column.
+
+**Applies:** container from 1024 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={BarChartStories.Horizontal} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Width at desktop', value: 'container' }]} />
+
+## Shared tokens
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Title', component: 'Atoms/Text', value: 'heading-xs' },
+    { part: 'Description', component: 'Atoms/Text', value: 'body-sm' },
+    { part: 'Text size', token: '--w-font-caption-size' },
+    { part: 'Gap', token: '--w-gap-md' },
+  ]}
+/>
+
+## Props
+
+<PropsTable of={BarChartStories} />
+
+`formatValue` writes the scale, the values and the data table, so keep it short ($4.2M). `tone` in a series fixes its colour when the same series appears in several charts.
+
+## Accessibility
+
+- [1.1.1 Non-text Content](https://www.w3.org/TR/WCAG22/#non-text-content). A drawing has a text alternative. The bars are hidden from screen readers and a data table named by the title carries every value.
+- [1.3.1 Info and Relationships](https://www.w3.org/TR/WCAG22/#info-and-relationships). Structure is in code too. The table has a header for each series and each category.
+- [1.4.1 Use of Color](https://www.w3.org/TR/WCAG22/#use-of-color). Colour is not the only way to tell something. Series keep the same order in the legend and in every group, and horizontal bars print their values.
+
+BarChart has no keyboard interaction. Under forced colors horizontal bars take the system highlight colour, so only their order tells the series apart.
+
+## Content
+
+- **Title:** what is compared (Prospects by stage), not the kind of chart.
+- **Categories:** one to three words.
+- **Values:** rounded and with their unit; the exact amount belongs in a table.
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Use horizontal bars for a funnel.
+        <PracticeExample>
+          <BarChart
+            className="w-full"
+            size="sm"
+            categoryLabel="Stage"
+            orientation="horizontal"
+            label="Funnel"
+            categories={['Contacted', 'Demo']}
+            series={[{ id: 'a', label: 'People', values: [180, 18] }]}
+          />
+        </PracticeExample>
+      </td>
+      <td>
+        Cut long names under vertical bars.
+        <PracticeExample>
+          <BarChart
+            className="w-full"
+            size="sm"
+            categoryLabel="Stage"
+            label="Funnel"
+            categories={['Contacted by message', 'Demo sent by email', 'Waiting for an answer']}
+            series={[{ id: 'a', label: 'People', values: [180, 18, 9] }]}
+          />
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Round the values.
+        <PracticeExample>
+          <BarChart
+            className="w-full"
+            size="sm"
+            categoryLabel="Stage"
+            orientation="horizontal"
+            label="Income"
+            categories={['May', 'June']}
+            formatValue={(v) => `$${v}M`}
+            series={[{ id: 'a', label: 'Income', values: [3.6, 4.2] }]}
+          />
+        </PracticeExample>
+      </td>
+      <td>
+        Print every digit.
+        <PracticeExample>
+          <BarChart
+            className="w-full"
+            size="sm"
+            categoryLabel="Stage"
+            orientation="horizontal"
+            label="Income"
+            categories={['May', 'June']}
+            series={[{ id: 'a', label: 'Income', values: [3612345.5, 4218760.25] }]}
+          />
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Keep the order of a process.
+        <PracticeExample>
+          <span>Contacted, Talking, Demo, Partner</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Sort a process by size.
+        <PracticeExample>
+          <span>Contacted, Demo, Talking, Partner</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Compare up to three series.
+        <PracticeExample>
+          <span>Reached and current</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Compare every channel at once.
+        <PracticeExample>
+          <span>Seven series in one chart</span>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>

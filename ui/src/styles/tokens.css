@@ -347,6 +347,7 @@
   --w-size-avatar-lg: 56px;
   --w-size-avatar-xl: 104px;
   --w-size-progress: 2px;
+  --w-size-meter: 8px;
   --w-size-marker-sm: 5px;
   --w-size-marker-md: 8px;
   --w-size-switch-width: 40px;
@@ -364,6 +365,7 @@
   --w-size-loader-bar: var(--w-space-32);
   --w-size-tag-field: var(--w-space-24);
   --w-size-chart-swatch: var(--w-space-3);
+  --w-size-chart-bar: var(--w-space-3);
   --w-size-chart-plot: var(--w-space-32);
   --w-size-sparkline-width: var(--w-space-24);
   --w-size-sparkline-height: var(--w-space-6);

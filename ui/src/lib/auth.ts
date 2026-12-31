@@ -1,15 +1,26 @@
 /** Digits of a one-time code from an authenticator app or an email. */
 export const CODE_LENGTH = 6;
 
-const CODE_PATTERN = new RegExp(`^\\d{${CODE_LENGTH}}$`);
-
-/** Keeps only the digits a code can hold, so a pasted "123 456" becomes "123456". */
-export function codeDigits(value: string): string {
-  return value.replace(/\D/g, '').slice(0, CODE_LENGTH);
+export interface CodeFormat {
+  /** How many characters the code has. */
+  length?: number;
+  /** Letters as well as digits, as in a recovery code. */
+  alphanumeric?: boolean;
 }
 
-export function isCode(value: string): boolean {
-  return CODE_PATTERN.test(value);
+/**
+ * Keeps only the characters a code can hold, so a pasted "123 456" becomes "123456". Letters keep
+ * their case: some services compare it.
+ */
+export function codeDigits(
+  value: string,
+  { length = CODE_LENGTH, alphanumeric = false }: CodeFormat = {},
+): string {
+  return value.replace(alphanumeric ? /[^a-z\d]/gi : /\D/g, '').slice(0, length);
+}
+
+export function isCode(value: string, format: CodeFormat = {}): boolean {
+  return value.length === (format.length ?? CODE_LENGTH) && codeDigits(value, format) === value;
 }
 
 /**

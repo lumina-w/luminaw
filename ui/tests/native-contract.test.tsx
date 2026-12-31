@@ -36,6 +36,7 @@ import {
   IndexNumber,
   List,
   Marker,
+  Meter,
   Numeral,
   Price,
   ProgressBar,
@@ -173,6 +174,12 @@ const cases: Array<[string, (native: Native) => ReactElement]> = [
   ['ProgressBar', (native) => <ProgressBar label="Progress" value={40} {...native} />],
   ['Skeleton line', (native) => <Skeleton {...native} />],
   ['Skeleton block', (native) => <Skeleton shape="block" {...native} />],
+  [
+    'Meter',
+    (native) => (
+      <Meter high={8} label="Sent" low={4} max={10} value={5} valueText="5 sent" {...native} />
+    ),
+  ],
   ['Spinner', (native) => <Spinner {...native} />],
   ['Spinner with a label', (native) => <Spinner label="Loading" {...native} />],
   ['StatusDot', (native) => <StatusDot {...native}>Live</StatusDot>],

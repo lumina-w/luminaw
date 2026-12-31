@@ -1,0 +1,270 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import * as ProcessGuideStories from './process-guide.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
+import { ComponentTokens, PracticeExample, PropsTable, ThemePreview } from '@/foundations/blocks';
+
+<Meta of={ProcessGuideStories} />
+
+# ProcessGuide
+
+## Overview
+
+**Status:** `beta`
+
+A process guide is a checklist that explains itself: the steps of a process in order, how to do each one and how far it is. The title is [Heading](?path=/docs/atoms-heading--docs) and the rest is [Text](?path=/docs/atoms-text--docs), the progress a [ProgressBar](?path=/docs/atoms-progressbar--docs), and the instructions open in a [Disclosure](?path=/docs/molecules-disclosure--docs). A step is marked with a [Checkbox](?path=/docs/atoms-checkbox--docs) named by a [VisuallyHidden](?path=/docs/atoms-visuallyhidden--docs) text, or has four statuses: a mark drawn by [Icon](?path=/docs/atoms-icon--docs) and a [Select](?path=/docs/atoms-select--docs) to change it. Its link is a [Link](?path=/docs/atoms-link--docs).
+
+## When to use
+
+- **A process done many times:** onboarding a client, launching a course.
+- **Steps of a form:** Use [Stepper](?path=/docs/molecules-stepper--docs) instead.
+- **Explaining how you work on a landing page:** Use [ProcessSteps](?path=/docs/organisms-processsteps--docs) instead.
+- **What already happened:** Use [Timeline](?path=/docs/organisms-timeline--docs) instead.
+
+## Anatomy
+
+1. **Header:** the title, the description and the progress in words and as a bar.
+2. **Mark:** a checkbox, or the icon of the status.
+3. **Step:** its number and title; with `content` it opens the instructions.
+4. **Meta (optional):** who does it, how long it takes or when it was done.
+5. **Link and actions (optional):** under the title.
+6. **Status list:** at the end of the step, with four statuses.
+
+<ThemePreview of={ProcessGuideStories.Playground} layout="light" />
+
+## Variants
+
+A step is done or not, or it has one of four statuses.
+
+### Checkboxes
+
+`onToggle`: each step is done or pending.
+
+**When to use:** a short process one person follows.
+
+**When not to use:** steps that take days; use the four statuses.
+
+<ThemePreview of={ProcessGuideStories.Playground} layout="rows" />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Mark', component: 'Atoms/Checkbox', value: 'done' },
+    { part: 'Title of a done step', token: '--w-color-text-secondary' },
+  ]}
+/>
+
+### Four statuses
+
+`onStatusChange` with `statusLabels`: each step is pending, in progress, done or skipped, and shows its link and its actions.
+
+**When to use:** a long process with work in parallel, or with steps that may not apply.
+
+**When not to use:** a list where done or not done is enough.
+
+<ThemePreview of={ProcessGuideStories.Statuses} layout="rows" />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'In progress', token: '--w-color-status-info' },
+    { part: 'Done', token: '--w-color-status-success' },
+    { part: 'Pending and skipped', token: '--w-color-text-secondary' },
+    { part: 'Status list', component: 'Atoms/Select', value: 'statusLabels' },
+  ]}
+/>
+
+## Sizes
+
+ProcessGuide has one size.
+
+### Default
+
+It takes the width of its container; each step is at least as high as a touch target.
+
+**When to use:** every guide.
+
+**When not to use:** a side column narrower than 280 px.
+
+<ThemePreview of={ProcessGuideStories.Playground} layout="rows" />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Step height', token: '--w-size-touch-target' },
+    { part: 'Space in a step', token: '--w-inset-lg' },
+  ]}
+/>
+
+## States
+
+The step in progress is the current step (`aria-current`).
+
+### Read-only checkboxes
+
+No handler: the checkboxes are disabled and `readOnlyReason` says why.
+
+**When to use:** the person can follow the process but not mark it.
+
+**When not to use:** nobody will ever mark it; use ProcessSteps.
+
+<ThemePreview of={ProcessGuideStories.ReadOnly} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Opacity', token: '--w-opacity-disabled' }]} />
+
+### Read-only statuses
+
+`statusLabels` with no handler: the status is text instead of a list.
+
+**When to use:** showing the progress to someone else.
+
+**When not to use:** the person can change it somewhere else on the page; let them do it here.
+
+<ThemePreview of={ProcessGuideStories.StatusesReadOnly} layout="rows" />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Status', component: 'Atoms/Text', value: 'caption' }]}
+/>
+
+## Responsive
+
+The steps keep their order and their mark on the left.
+
+### Phone
+
+The status list goes under the title of its step.
+
+**Applies:** container below 768 px.
+
+**Behaviour:** `reflow`.
+
+<ThemePreview of={ProcessGuideStories.Phone} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Status list at phone', value: 'reflow' }]} />
+
+### Tablet
+
+The status list sits at the end of the row.
+
+**Applies:** container from 768 to 1023 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={ProcessGuideStories.Statuses} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Status list at tablet', value: 'reflow' }]} />
+
+### Desktop
+
+The status list sits at the end of the row.
+
+**Applies:** container from 1024 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={ProcessGuideStories.Statuses} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Status list at desktop', value: 'reflow' }]} />
+
+## Shared tokens
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Title', component: 'Atoms/Heading', value: 'heading-md' },
+    { part: 'Progress', component: 'Atoms/ProgressBar', value: 'value' },
+    { part: 'Line between steps', token: '--w-color-border-default' },
+    { part: 'Gap', token: '--w-gap-md' },
+  ]}
+/>
+
+## Props
+
+<PropsTable of={ProcessGuideStories} />
+
+`done: true` in a step is short for `status: 'done'`; `status` wins when both are set. Only done steps count in the progress, and a skipped step stays in the total. Without `statusLabels`, `onStatusChange` works with checkboxes and moves a step between `done` and `pending`.
+
+## Accessibility
+
+- [1.3.1 Info and Relationships](https://www.w3.org/TR/WCAG22/#info-and-relationships). Structure is in code too. The guide has a heading and its steps are an ordered list.
+- [1.4.1 Use of Color](https://www.w3.org/TR/WCAG22/#use-of-color). Colour is not the only way to tell something. Each status has its own mark and its name in words.
+- [2.1.1 Keyboard](https://www.w3.org/TR/WCAG22/#keyboard). Everything works with a keyboard: checkboxes, status lists and instructions.
+- [3.3.2 Labels or Instructions](https://www.w3.org/TR/WCAG22/#labels-or-instructions). A control says what it expects. A read-only checkbox says why it cannot change.
+- [4.1.2 Name, Role, Value](https://www.w3.org/TR/WCAG22/#name-role-value). A control has a name, a role and a value. Each checkbox and each status list is named by its step.
+
+Tab moves through each step: its checkbox, its instructions, its link and actions, and its status list. Space marks a checkbox; Enter opens the instructions or the list.
+
+## Content
+
+- **Step titles:** a verb and what it acts on (Send the proposal).
+- **Name:** the same as the title, as plain text.
+- **Progress:** the amount done and the total (3 of 7 done).
+- **Statuses:** one or two words each, the same across the product.
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Start a step with a verb.
+        <PracticeExample>
+          <span>1. Send the proposal</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Name the step with a noun.
+        <PracticeExample>
+          <span>1. Proposal</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Skip a step that does not apply.
+        <PracticeExample>
+          <span>4. Record a teaser: Skipped</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Mark as done what was not done.
+        <PracticeExample>
+          <span>4. Record a teaser: Done</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Keep the instructions inside the step.
+        <PracticeExample>
+          <span>2. Sign the contract, with the template inside</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Send people away for the instructions.
+        <PracticeExample>
+          <span>2. Sign the contract (see the wiki)</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Keep one or two steps in progress.
+        <PracticeExample>
+          <span>1 step in progress</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Start every step at once.
+        <PracticeExample>
+          <span>7 steps in progress</span>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>

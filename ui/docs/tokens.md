@@ -181,10 +181,10 @@ in the shared scale; they sit within 4px of `display-xl` or `heading-lg` and map
   `panel-narrow` 28rem (single-column panels such as sign-in and verification codes).
 - `size`: `touch-target` 44px, `control-sm` 40px (OS density), `control-md` 44px,
   `control-lg` 50px, `icon-sm/md/lg` 16/20/24px, `icon-compact` 18px (compact buttons), `fab` 56px, `status-dot` 7px, `status-dot-lg` 8px, `input` 48px, `input-min-width` 12rem, `form-target` 44px,
-  `checkbox` 18px, `avatar-sm/md/lg/xl` 28/40/56/104px, `progress` 2px, `marker-sm/md` 5/8px,
+  `checkbox` 18px, `avatar-sm/md/lg/xl` 28/40/56/104px, `progress` 2px, `meter` 8px, `marker-sm/md` 5/8px,
   `switch-width/height/thumb` 40/24/18px, `slider-track` 4px, `slider-thumb` 20px,
   `skeleton-line` 12px, and one per part that has its own measure (`rule`, `radio-dot`,
-  `adornment`, `loader-mark`, `loader-bar`, `tag-field`, `chart-swatch`, `chart-plot`,
+  `adornment`, `loader-mark`, `loader-bar`, `tag-field`, `chart-swatch`, `chart-bar`, `chart-plot`,
   `sparkline-width`, `sparkline-height`, `editor-preview`, `feature-icon`).
 
 ## Shape, depth, motion

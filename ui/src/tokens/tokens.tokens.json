@@ -2493,6 +2493,13 @@
       },
       "$description": "Thickness of the progress bar and reading progress."
     },
+    "meter": {
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      },
+      "$description": "Thickness of the meter track."
+    },
     "marker-sm": {
       "$value": {
         "value": 5,
@@ -2587,6 +2594,10 @@
     "chart-swatch": {
       "$value": "{space.3}",
       "$description": "Colour swatch of a chart legend."
+    },
+    "chart-bar": {
+      "$value": "{space.3}",
+      "$description": "Thickness of a small horizontal chart bar; the larger sizes multiply it."
     },
     "chart-plot": {
       "$value": "{space.32}",

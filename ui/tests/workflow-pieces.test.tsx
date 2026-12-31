@@ -189,7 +189,7 @@ describe('Charts', () => {
     expect(container.querySelectorAll('rect')).toHaveLength(8);
     expect(screen.getAllByRole('table')).toHaveLength(3);
     expect(screen.getAllByText('4u').length).toBeGreaterThan(0);
-    expect(container.querySelector('.w-chart__zero')).not.toBeNull();
+    expect(container.querySelector('[data-zero]')).not.toBeNull();
   });
 
   it('draws a sparkline and a cohort grid', () => {

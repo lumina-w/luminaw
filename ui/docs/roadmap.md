@@ -103,10 +103,11 @@ Pending, in order:
     `Accordion`, `DropdownMenu`, `Pagination`, `Figure`, `Card`, `ProductCard`, `ArticleCard`,
     `ProjectCard`, `ActionBar`, `AvatarUpload`, `FileUpload`, `Composer`, `CookieConsent`,
     `CookiePreferences`, `DataState`, `PageLoader`, `Dialog`, `ConfirmDialog`, `Money`,
-    `MoneyInput`, `TagInput`, `Toast`, `ToastRegion`.
+    `MoneyInput`, `TagInput`, `Toast`, `ToastRegion`,
+    `DateInput`, `TimeInput`, `Stat`. Organisms: `SchemaForm`, `ProcessGuide`, `BarChart`, `Sidebar`,
+    `CodeVerification`.
   - Next: the organisms and the templates. The folders left are the `legacyPages` list of `tests/docs-rules.ts`:
-    2 molecules, 50 organisms and 9 templates; a folder leaves the list when it migrates.
-  - The `test:visual` baselines are not updated for these changes.
+    45 organisms and 9 templates; a folder leaves the list when it migrates.
   - `Marquee` has no pause control (WCAG 2.2.2), and parts of the Lúmina W mark are under 3:1.
 - A Docs page (MDX) for each component (section 6), and each component moved to `beta` and
   then `stable` as it meets the criteria (section 7). The owner approved on 2026-12-14 that

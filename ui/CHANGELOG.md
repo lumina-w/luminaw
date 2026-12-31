@@ -40,6 +40,9 @@ All notable changes to `@lumina-w/w-ui` are documented here, in
 - **Breaking.** `PasswordInput` is now `Input` with `type="password"` and `revealLabel`; `Input` takes `trailing` and `readOnlyReason`.
 - **Breaking.** `CheckProps` is now `CheckboxProps`. A disabled `Input`, `Textarea`, `Checkbox`, `Radio`, `Switch`, `Slider` or `Select` sets `aria-disabled` and keeps its focus, so a form still sends its value (`Select` does not).
 - `Textarea` takes `readOnlyReason`.
+- `DateInput`, `Stat`, `SchemaForm`, `ProcessGuide`, `BarChart`, `Sidebar` and `CodeVerification` are
+  styled with Tailwind utilities. Their `w-*` classes are gone, so a selector on one of them stops
+  matching.
 - `Text` and `Heading` live in one folder each; their props are the ones of the native element.
 - **Breaking.** `Pagination` takes `pageCount`, `firstPageReason` and `lastPageReason` in place of `pages`,
   `previousDisabledReason` and `nextDisabledReason`, and needs `status`; it shows nothing for a single page.
@@ -68,6 +71,16 @@ All notable changes to `@lumina-w/w-ui` are documented here, in
 
 ### Added
 
+- `Meter`: an amount against a target window, under, inside or over it.
+- `TimeInput`: a time of day from an hour list and a minute list.
+- `DateInput` takes `time`, with `timeLabels`, `timeStep` and `defaultTime`, for a day and its hour.
+- `SchemaForm` takes the `radio`, `time` and `datetime` kinds.
+- `ProcessGuide` steps take `status` (`pending`, `in_progress`, `done`, `skipped`), `link` and `actions`,
+  changed with `onStatusChange` and named by `statusLabels`; `done` still works.
+- `BarChart` takes `orientation="horizontal"`.
+- `Stat` takes `tone`, and an item of `Sidebar` takes `badgeTone`.
+- `CodeVerification` takes `length` and `alphanumeric`, for recovery codes.
+- `brandIcons.youtube`, and the `size-meter` and `size-chart-bar` tokens.
 - `Icon` draws a Lucide icon passed in `icon`; `brandIcons` carries the brand marks.
 - `Composer` takes `pendingReason`, what is running while it sends.
 - `Icon` takes `tone`, a colour role shared with `Text`, and `weight="strong"` for a small check mark.
@@ -113,3 +126,7 @@ All notable changes to `@lumina-w/w-ui` are documented here, in
 - **Breaking.** The `w-tooltip__bubble` class and the `TooltipPlacement` type.
 - **Breaking.** `buttonClassName`, `ButtonTone` and the `w-button` and `w-dialog-trigger` classes.
 - **Breaking.** The `w-spinner` classes.
+
+### Fixed
+
+- The button of `Newsletter` lines up with its field again.

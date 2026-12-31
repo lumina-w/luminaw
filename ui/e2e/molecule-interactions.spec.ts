@@ -77,8 +77,8 @@ test('tab list never scrolls vertically', async ({ page }) => {
 test('sidebar icons sit on the text center and collapsed tooltips open to the right', async ({
   page,
 }) => {
-  await page.goto('/iframe.html?id=organisms-sidebar--default&viewMode=story');
-  const sidebar = page.locator('.w-sidebar').first();
+  await page.goto('/iframe.html?id=organisms-sidebar--playground&viewMode=story');
+  const sidebar = page.locator('aside').first();
   await sidebar.getByRole('button', { name: 'Team' }).click();
   const link = sidebar.getByRole('link', { name: 'Members' });
   await expect(link).toBeVisible();
@@ -119,8 +119,8 @@ test('sidebar icons sit on the text center and collapsed tooltips open to the ri
 });
 
 test('folded sidebar groups stack without extra space', async ({ page }) => {
-  await page.goto('/iframe.html?id=organisms-sidebar--default&viewMode=story');
-  const sidebar = page.locator('.w-sidebar').first();
+  await page.goto('/iframe.html?id=organisms-sidebar--playground&viewMode=story');
+  const sidebar = page.locator('aside').first();
   const business = await sidebar.getByRole('button', { name: 'Team' }).boundingBox();
   const operations = await sidebar.getByRole('button', { name: 'Reports' }).boundingBox();
   expect(operations!.y - (business!.y + business!.height)).toBeLessThanOrEqual(4);

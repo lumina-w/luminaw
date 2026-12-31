@@ -1,59 +1,91 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { BarChart } from '@/components/organisms/bar-chart/bar-chart';
-import { Modes } from '@/components/story-kit';
+import { BarChart } from '@/components/organisms/bar-chart';
 
-const months = ['Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
 const millions = (value: number) => `$${(value / 1_000_000).toFixed(1)}M`;
 
+// Only Docs and Playground are listed; the other stories are tested and shown by the Docs page.
 const meta = {
   title: 'Organisms/BarChart',
-  tags: ['experimental'],
   component: BarChart,
+  tags: ['beta'],
   args: {
-    label: 'Ingresos',
-    categoryLabel: 'Mes',
-    categories: months,
-    series: [
-      { id: 'income', label: 'Ingresos', values: [2.1e6, 2.4e6, 2.2e6, 3.1e6, 3.6e6, 4.2e6] },
-    ],
+    label: 'Income',
+    categoryLabel: 'Month',
+    categories: ['Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+    formatValue: millions,
+    series: [{ id: 'in', label: 'Income', values: [2.1e6, 2.4e6, 2.2e6, 3.1e6, 3.6e6, 4.2e6] }],
   },
+  decorators: [
+    (Story) => (
+      <div className="w-full max-w-2xl">
+        <Story />
+      </div>
+    ),
+  ],
 } satisfies Meta<typeof BarChart>;
+
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/** Positive and negative bars, and stacked series. */
-export const Default: Story = {
-  render: (args) => (
-    <Modes>
-      <BarChart
-        {...args}
-        label="Flujo de caja"
-        formatValue={millions}
-        series={[
-          {
-            id: 'in',
-            label: 'Entradas',
-            values: [2.1e6, 2.4e6, 2.2e6, 3.1e6, 3.6e6, 4.2e6],
-            tone: 2,
-          },
-          {
-            id: 'out',
-            label: 'Salidas',
-            values: [-1.2e6, -1.4e6, -1.9e6, -1.5e6, -1.7e6, -1.6e6],
-            tone: 5,
-          },
-        ]}
-      />
-      <BarChart
-        {...args}
-        label="Prospectos por etapa"
-        stacked
-        categories={['Nuevo', 'Conversación', 'Propuesta', 'Cerrado']}
-        series={[
-          { id: 'fin', label: 'Finanzas', values: [8, 5, 3, 2] },
-          { id: 'fit', label: 'Fitness', values: [6, 4, 2, 1] },
-        ]}
-      />
-    </Modes>
-  ),
+export const Playground: Story = {};
+
+const funnel = {
+  orientation: 'horizontal',
+  label: 'Funnel',
+  description: 'Creators per stage, now and ever',
+  categoryLabel: 'Stage',
+  categories: ['Ready to send', 'Contacted', 'In conversation', 'Demo sent', 'Partner'],
+  formatValue: String,
+  series: [
+    { id: 'reached', label: 'Reached', values: [240, 180, 42, 18, 5] },
+    { id: 'current', label: 'Current', values: [38, 96, 14, 7, 5] },
+  ],
+} as const;
+
+const cashFlow = [
+  { id: 'in', label: 'Income', values: [2.1e6, 2.4e6, 2.2e6, 3.1e6, 3.6e6, 4.2e6], tone: 2 },
+  {
+    id: 'out',
+    label: 'Expenses',
+    values: [-1.2e6, -1.4e6, -1.9e6, -1.5e6, -1.7e6, -1.6e6],
+    tone: 5,
+  },
+] as const;
+
+export const Horizontal: Story = { tags: ['!dev'], args: funnel };
+export const Grouped: Story = { tags: ['!dev'], args: { label: 'Cash flow', series: cashFlow } };
+export const Stacked: Story = {
+  tags: ['!dev'],
+  args: {
+    stacked: true,
+    label: 'Prospects by stage',
+    categoryLabel: 'Stage',
+    categories: ['New', 'Talking', 'Proposal', 'Closed'],
+    formatValue: String,
+    series: [
+      { id: 'finance', label: 'Finance', values: [8, 5, 3, 2] },
+      { id: 'fitness', label: 'Fitness', values: [6, 4, 2, 1] },
+    ],
+  },
+};
+export const HorizontalStacked: Story = {
+  tags: ['!dev'],
+  args: { ...Stacked.args, orientation: 'horizontal' },
+};
+export const HorizontalNegative: Story = {
+  tags: ['!dev'],
+  args: { orientation: 'horizontal', label: 'Cash flow', series: cashFlow },
+};
+export const Small: Story = { tags: ['!dev'], args: { ...funnel, size: 'sm' } };
+export const Large: Story = { tags: ['!dev'], args: { ...funnel, size: 'lg' } };
+export const Phone: Story = {
+  tags: ['!dev'],
+  args: funnel,
+  decorators: [
+    (Story) => (
+      <div className="w-72">
+        <Story />
+      </div>
+    ),
+  ],
 };

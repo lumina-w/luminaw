@@ -1,5 +1,5 @@
 import AxeBuilder from '@axe-core/playwright';
-import { readdirSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { expect, type Page, test } from '@playwright/test';
 import { legacyPages, standardSections } from '@tests/docs-rules';
@@ -22,10 +22,14 @@ const components = layers.flatMap((layer) =>
 
 type IndexEntry = { id: string; type: 'docs' | 'story'; tags: string[] };
 
-test('lists only Docs and Playground for every component', async ({ request }) => {
-  const index = (await (await request.get('/index.json')).json()) as {
-    entries: Record<string, IndexEntry>;
-  };
+// Read from the build, not over HTTP: only the browser resolves `*.localhost` in the dev image.
+const index = JSON.parse(
+  readFileSync(join(process.cwd(), 'storybook-static/index.json'), 'utf8'),
+) as {
+  entries: Record<string, IndexEntry>;
+};
+
+test('lists only Docs and Playground for every component', () => {
   for (const { id } of components) {
     const entries = Object.values(index.entries).filter((entry) => entry.id.startsWith(`${id}--`));
     const listed = entries.filter((entry) => entry.type === 'docs' || entry.tags.includes('dev'));
@@ -62,7 +66,9 @@ for (const { id } of components) {
 for (const { id } of components) {
   test(`${id} docs have no horizontal scroll`, async ({ page }) => {
     await page.goto(`/iframe.html?id=${id}--docs&viewMode=docs`);
-    await expect(page.locator('.sbdocs-content table').last()).toBeVisible();
+    await expect(
+      page.locator('.sbdocs-content table:has([data-practice-example])').first(),
+    ).toBeVisible();
     const scrolling = await page.evaluate(() => {
       const found: string[] = [];
       const scroller = document.scrollingElement;
@@ -83,7 +89,7 @@ for (const { id } of components) {
   test(`${id} has the page structure and passes axe`, async ({ page }) => {
     await page.goto(`/iframe.html?id=${id}--docs&viewMode=docs`);
     const content = page.locator('.sbdocs-content');
-    await expect(content.locator('table').last()).toBeVisible();
+    await expect(content.locator('table:has([data-practice-example])').first()).toBeVisible();
 
     expect(
       await content
@@ -135,9 +141,10 @@ for (const { id } of components) {
       await content.locator('[data-theme-preview="light"]:not([data-light-preview] *)').count(),
     ).toBe(await content.locator('[data-theme-preview="dark"]').count());
 
-    const practice = content.locator('table').last();
-    await expect(practice.locator('tbody tr')).toHaveCount(4);
-    for (const cell of await practice.locator('tbody td').all())
+    // By its examples: a chart or a calendar inside them brings a table of its own.
+    const practice = content.locator('table:has([data-practice-example])').first();
+    await expect(practice.locator('> tbody > tr')).toHaveCount(4);
+    for (const cell of await practice.locator('> tbody > tr > td').all())
       await expect(cell.locator('[data-practice-example]')).toHaveCount(1);
 
     await page.addStyleTag({ content: stillStyles });
@@ -163,11 +170,8 @@ async function analyzeStory(page: Page) {
 
 // One test per component, so the stories run in parallel and each has its own timeout.
 for (const { id } of components) {
-  test(`${id} stories pass axe in light and dark`, async ({ page, request }) => {
+  test(`${id} stories pass axe in light and dark`, async ({ page }) => {
     test.setTimeout(120_000);
-    const index = (await (await request.get('/index.json')).json()) as {
-      entries: Record<string, IndexEntry>;
-    };
     const stories = Object.values(index.entries).filter(
       (entry) => entry.type === 'story' && entry.id.startsWith(`${id}--`),
     );
