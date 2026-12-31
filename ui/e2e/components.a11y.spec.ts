@@ -1,5 +1,5 @@
 import AxeBuilder from '@axe-core/playwright';
-import { readdirSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { expect, type Page, test } from '@playwright/test';
 import { legacyPages, standardSections } from '@tests/docs-rules';
@@ -22,10 +22,14 @@ const components = layers.flatMap((layer) =>
 
 type IndexEntry = { id: string; type: 'docs' | 'story'; tags: string[] };
 
-test('lists only Docs and Playground for every component', async ({ request }) => {
-  const index = (await (await request.get('/index.json')).json()) as {
-    entries: Record<string, IndexEntry>;
-  };
+// Read from the build, not over HTTP: only the browser resolves `*.localhost` in the dev image.
+const index = JSON.parse(
+  readFileSync(join(process.cwd(), 'storybook-static/index.json'), 'utf8'),
+) as {
+  entries: Record<string, IndexEntry>;
+};
+
+test('lists only Docs and Playground for every component', () => {
   for (const { id } of components) {
     const entries = Object.values(index.entries).filter((entry) => entry.id.startsWith(`${id}--`));
     const listed = entries.filter((entry) => entry.type === 'docs' || entry.tags.includes('dev'));
@@ -166,11 +170,8 @@ async function analyzeStory(page: Page) {
 
 // One test per component, so the stories run in parallel and each has its own timeout.
 for (const { id } of components) {
-  test(`${id} stories pass axe in light and dark`, async ({ page, request }) => {
+  test(`${id} stories pass axe in light and dark`, async ({ page }) => {
     test.setTimeout(120_000);
-    const index = (await (await request.get('/index.json')).json()) as {
-      entries: Record<string, IndexEntry>;
-    };
     const stories = Object.values(index.entries).filter(
       (entry) => entry.type === 'story' && entry.id.startsWith(`${id}--`),
     );
