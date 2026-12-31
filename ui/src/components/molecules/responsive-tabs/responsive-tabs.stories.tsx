@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { CreditCard, ShieldCheck, User } from 'lucide-react';
 import { ResponsiveTabs } from '@/components/molecules/responsive-tabs';
+import { deviceFrame } from '@/foundations/desktop-frame';
 
 // Only Docs and Playground are listed; the other stories are tested and shown by the Docs page.
 const meta = {
@@ -26,13 +27,7 @@ const meta = {
       },
     ],
   },
-  decorators: [
-    (Story) => (
-      <div className="w-full">
-        <Story />
-      </div>
-    ),
-  ],
+  decorators: [deviceFrame('w-full', { className: 'p-8', height: 'auto' })],
 } satisfies Meta<typeof ResponsiveTabs>;
 
 export default meta;
@@ -52,13 +47,7 @@ export const Narrow: Story = {
 };
 export const Wide: Story = {
   tags: ['!dev'],
-  decorators: [
-    (Story) => (
-      <div className="w-200">
-        <Story />
-      </div>
-    ),
-  ],
+  parameters: { desktop: true },
 };
 export const Focus: Story = {
   tags: ['!dev'],
@@ -92,11 +81,5 @@ export const Disabled: Story = {
       },
     ],
   },
-  decorators: [
-    (Story) => (
-      <div className="w-200">
-        <Story />
-      </div>
-    ),
-  ],
+  parameters: { desktop: true },
 };

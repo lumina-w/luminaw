@@ -105,4 +105,4 @@ function Modal() {
   );
 }
 
-export const OverThePage: Story = { render: () => <Modal /> };
+export const OverThePage: Story = { tags: ['!dev'], render: () => <Modal /> };

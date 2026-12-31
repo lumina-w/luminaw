@@ -49,12 +49,12 @@ export const Disabled: Story = {
 export const LongText: Story = {
   tags: ['!dev'],
   args: {
-    label: 'Choose the signed contract',
+    label: 'Choose the contract',
     helper: 'PDF with the signature of both parties, up to 10 MB and fifty pages',
   },
   decorators: [
     (Story) => (
-      <div className="w-60">
+      <div className="w-72 max-w-full">
         <Story />
       </div>
     ),

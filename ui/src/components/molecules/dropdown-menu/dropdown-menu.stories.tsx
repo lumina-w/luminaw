@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Ellipsis, LogOut, Pencil, Settings, Trash2 } from 'lucide-react';
 import { DropdownMenu } from '@/components/molecules/dropdown-menu';
+import { cn } from '@/lib/cn';
 
 // Only Docs and Playground are listed; the other stories are tested and shown by the Docs page.
 const meta = {
@@ -15,8 +16,14 @@ const meta = {
     ],
   },
   decorators: [
-    (Story) => (
-      <div className="flex min-h-40 justify-center">
+    // As wide as the list, so an open one never leaves the preview.
+    (Story, { args }) => (
+      <div
+        className={cn(
+          'mx-auto flex min-h-48 w-48 items-start',
+          args.align === 'end' && 'justify-end',
+        )}
+      >
         <Story />
       </div>
     ),

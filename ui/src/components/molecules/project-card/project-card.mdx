@@ -1,6 +1,12 @@
 import { Meta } from '@storybook/addon-docs/blocks';
 import * as ProjectCardStories from './project-card.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
-import { ComponentTokens, PracticeExample, PropsTable, ThemePreview } from '@/foundations/blocks';
+import {
+  ComponentTokens,
+  DesktopPreview,
+  PracticeExample,
+  PropsTable,
+  ThemePreview,
+} from '@/foundations/blocks';
 
 <Meta of={ProjectCardStories} />
 
@@ -89,7 +95,7 @@ With `wide`, two columns of a grid.
 
 **When not to use:** a list in one column.
 
-<ThemePreview of={ProjectCardStories.Wide} />
+<DesktopPreview of={ProjectCardStories.Wide} />
 
 <ComponentTokens
   componentColumn
@@ -169,7 +175,7 @@ From 1280 px, the wide one puts its image beside the text.
 
 **Behaviour:** `change`.
 
-<ThemePreview of={ProjectCardStories.Wide} />
+<DesktopPreview of={ProjectCardStories.Wide} />
 
 <ComponentTokens
   componentColumn

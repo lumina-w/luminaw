@@ -71,4 +71,4 @@ function Demo() {
   );
 }
 
-export const Live: Story = { render: () => <Demo /> };
+export const Live: Story = { tags: ['!dev'], render: () => <Demo /> };

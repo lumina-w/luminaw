@@ -447,16 +447,16 @@ tabs; Tab goes into the panel. Name the set with `label`. For navigation between
 
 ## Page loader
 
-Full-screen cover on the first load and between pages. The mark breathes; on `brand` a blue bar
-fills under it. It shows at once and fades out when `active` turns false; a status message
+Full-screen cover on the first load and between pages. The mark breathes and a blue bar fills
+under it, unless `bar={false}`. It shows at once and fades out when `active` turns false; `label`
 ("Loading page") is announced while it is on.
 
-| Product       | Tone     | Replaces                                                             |
-| ------------- | -------- | -------------------------------------------------------------------- |
-| Lúmina W page | `brand`  | `Loader.astro` and `scripts/loader.ts` (first load)                  |
-| Blog W        | `brand`  | `.loader` in `NavigationTransitions.tsx` (between pages)             |
-| Lúmina W OS   | `brand`  | the centered "Loading" text while the session is checked (`App.tsx`) |
-| wavival.dev   | `canvas` | `#navigation-loader` in `Layout.astro` (between pages)               |
+| Product       | Bar | Replaces                                                             |
+| ------------- | --- | -------------------------------------------------------------------- |
+| Lúmina W page | Yes | `Loader.astro` and `scripts/loader.ts` (first load)                  |
+| Blog W        | Yes | `.loader` in `NavigationTransitions.tsx` (between pages)             |
+| Lúmina W OS   | Yes | the centered "Loading" text while the session is checked (`App.tsx`) |
+| wavival.dev   | No  | `#navigation-loader` in `Layout.astro` (between pages)               |
 
 Drive `active` the same way everywhere: `internalNavigation(event)` tells whether a click
 leaves for another page of the site (it skips modified clicks, new tabs, downloads, other
@@ -496,7 +496,8 @@ Short message about something that just happened: saved, copied, published, fail
 the state. Toasts slide in at the bottom right inside `ToastRegion` (render it once, polite
 announcements), pause while hovered or focused and leave after five seconds; `danger` toasts are
 announced at once and stay until closed. `useToasts()` keeps the list (`show`, `dismiss`).
-`placement="top-end"` moves the stack to the top right. While a modal `Dialog` is open, the region
+`placement="top-end"` moves the stack to the top right. `label` names the region and `closeLabel` its
+buttons. While a modal `Dialog` is open, the region
 renders inside it, so toasts stay above the backdrop and can be closed.
 
 For messages that belong to the page flow, use `Notice`.
@@ -588,7 +589,8 @@ can be featured or wide. Article cards also support the tall layout.
 `Dialog` uses a native modal dialog and leaves its open state to the caller. `size="sm"` makes it at least `--w-layout-panel-narrow` wide, wider when its content needs it, with `--w-space-8` padding, for single-column forms such as a sign-in, a code or a new password. A dialog never scrolls sideways: long words and button labels wrap, and anything wider is clipped. Escape and a click
 on the backdrop call `onClose` (a press that starts inside the dialog, such as a text selection,
 never closes it). Opening and closing fade, backdrop included, so closing one dialog while
-opening another in the same render cross-fades between them. `ConfirmDialog` adds confirmation
+opening another in the same render cross-fades between them. Its buttons go in `actions`, the line
+under the title in `description`, and `closeLabel` adds a close button. `ConfirmDialog` adds confirmation
 and cancellation actions and closes the same way.
 
 - `tone="danger"` is for destructive confirmations: the confirm button becomes a red primary
@@ -606,7 +608,7 @@ and cancellation actions and closes the same way.
 
 `FloatingActions` positions a group of shortcuts. The product supplies their behavior.
 `FileUpload` opens the file selector with a ghost button and passes selected files to the caller,
-which handles validation and upload.
+which handles validation and upload and passes back `error` or `loading`.
 
 ## Project brief and bento
 
@@ -651,7 +653,7 @@ Everything still pending is in [roadmap.md](/docs/roadmap.md).
 ## Composer and approval item
 
 - `Composer`: a message field with a send icon button. Enter sends, Shift+Enter starts a new
-  line; `emptyReason` explains why sending waits, `pending` blocks it.
+  line; `emptyReason` explains why sending waits, `loading` with `loadingReason` blocks it.
 - `ApprovalItem`: a pending request in a `Card` with approve (`check`) and reject (secondary
   danger `x`) buttons, `deciding` while the answer travels and the decided `status` afterwards.
 

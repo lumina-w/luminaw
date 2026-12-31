@@ -1,6 +1,12 @@
 import { Meta } from '@storybook/addon-docs/blocks';
 import * as ResponsiveTabsStories from './responsive-tabs.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
-import { ComponentTokens, PracticeExample, PropsTable, ThemePreview } from '@/foundations/blocks';
+import {
+  ComponentTokens,
+  DesktopPreview,
+  PracticeExample,
+  PropsTable,
+  ThemePreview,
+} from '@/foundations/blocks';
 
 <Meta of={ResponsiveTabsStories} />
 
@@ -39,7 +45,7 @@ From 768 px.
 
 **When not to use:** a phone.
 
-<ThemePreview of={ResponsiveTabsStories.Wide} />
+<DesktopPreview of={ResponsiveTabsStories.Wide} />
 
 <ComponentTokens componentColumn rows={[{ part: 'Tabs', component: 'Molecules/Tabs' }]} />
 
@@ -109,7 +115,7 @@ A part that cannot be opened says why in both.
 
 **When not to use:** a part that never applies.
 
-<ThemePreview of={ResponsiveTabsStories.Disabled} />
+<DesktopPreview of={ResponsiveTabsStories.Disabled} />
 
 <ComponentTokens
   componentColumn
@@ -141,7 +147,7 @@ The tabs show.
 
 **Behaviour:** `change`.
 
-<ThemePreview of={ResponsiveTabsStories.Wide} />
+<DesktopPreview of={ResponsiveTabsStories.Wide} />
 
 <ComponentTokens
   componentColumn
@@ -156,7 +162,7 @@ Nothing changes.
 
 **Behaviour:** `fluid`.
 
-<ThemePreview of={ResponsiveTabsStories.Wide} />
+<DesktopPreview of={ResponsiveTabsStories.Wide} />
 
 <ComponentTokens
   componentColumn

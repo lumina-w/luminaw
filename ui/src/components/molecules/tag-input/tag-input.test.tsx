@@ -23,7 +23,7 @@ function setup({ value = [], ...props }: Partial<TagInputProps> = {}) {
   }
   render(<Controlled />);
   return {
-    input: screen.getByRole<HTMLInputElement>('textbox', { name: 'Topics' }),
+    input: screen.getByLabelText<HTMLInputElement>('Topics'),
     onValueChange,
   };
 }

@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import cover from '@/brands/lumina-w/generated/og-image.png';
 import { ProjectCard } from '@/components/molecules/project-card';
+import { deviceFrame } from '@/foundations/desktop-frame';
 
 // Only Docs and Playground are listed; the other stories are tested and shown by the Docs page.
 const meta = {
@@ -19,13 +20,7 @@ const meta = {
     ],
     stack: 'React and TypeScript',
   },
-  decorators: [
-    (Story) => (
-      <div className="w-96 max-w-full">
-        <Story />
-      </div>
-    ),
-  ],
+  decorators: [deviceFrame('w-96 max-w-full', { className: 'p-8', height: 'auto' })],
 } satisfies Meta<typeof ProjectCard>;
 
 export default meta;
@@ -43,6 +38,7 @@ export const Featured: Story = {
 };
 export const Wide: Story = {
   tags: ['!dev'],
+  parameters: { desktop: true },
   args: { wide: true, image: { src: cover, alt: 'Lúmina W' } },
 };
 export const LongText: Story = {
