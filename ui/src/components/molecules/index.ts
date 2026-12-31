@@ -11,7 +11,7 @@ export type { NoticeProps, NoticeTone } from '@/components/molecules/notice/noti
 export { Quote } from '@/components/molecules/quote/quote';
 export type { QuoteProps, QuoteVariant } from '@/components/molecules/quote/quote';
 export { Stat } from '@/components/molecules/stat/stat';
-export type { StatProps, StatSize, StatTrend } from '@/components/molecules/stat/stat';
+export type { StatProps, StatSize, StatTone, StatTrend } from '@/components/molecules/stat/stat';
 export { Stepper } from '@/components/molecules/stepper/stepper';
 export type { StepperProps, StepperStep } from '@/components/molecules/stepper/stepper';
 export { Breadcrumbs } from '@/components/molecules/breadcrumbs/breadcrumbs';
@@ -28,6 +28,8 @@ export type {
 } from '@/components/molecules/page-loader/page-loader';
 export { DateInput } from '@/components/molecules/date-input/date-input';
 export type { DateInputLabels, DateInputProps } from '@/components/molecules/date-input/date-input';
+export { TimeInput } from '@/components/molecules/time-input';
+export type { TimeInputLabels, TimeInputProps } from '@/components/molecules/time-input';
 export { DropdownMenu } from '@/components/molecules/dropdown-menu/dropdown-menu';
 export type {
   DropdownMenuIdentity,
