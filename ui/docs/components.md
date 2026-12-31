@@ -316,6 +316,8 @@ with `size="xl"` in profile editors instead of a `FileUpload`.
 
 ## Utilities
 
+- `Meter`: an amount against a target window (`low`, `high`) on a scale (`min`, `max`); under, inside
+  or over it, always with `valueText` in words.
 - `ProgressBar`: reading progress and page loading, 2px brand-blue bar.
 - `Kbd`: keyboard shortcuts in hints and search.
 - `VisuallyHidden`: text for screen readers only.
@@ -327,7 +329,8 @@ with `size="xl"` in profile editors instead of a `FileUpload`.
   `external` opens a new tab with the icon first.
   `badge` shows a short state after the label ("Planned"). `disabled` with its
   `disabledReason` keeps the link focusable, drops the destination and explains why in a tooltip.
-  `Sidebar` items accept both, so an app can show sections that are not built yet.
+  `Sidebar` items accept both, so an app can show sections that are not built yet. `badgeTone` gives
+  the badge of an item the colours of a status.
 - `Sidebar`: an optional ungrouped `home` item sits above the groups. Expanded, each group
   folds in place and only one is open (the first by default); collapsed, the rail shows every
   icon with its name in a tooltip on the right.
@@ -423,7 +426,9 @@ Inline message in the page flow, with a 4px left bar and a tinted background: `i
 ## Stat
 
 Value, label, optional note and trend. Sizes `lg` (landing headline), `md` (result grids),
-`sm` (dashboard KPIs). The trend is green when it is good news, red otherwise.
+`sm` (dashboard KPIs). The trend is green when it is good news, red otherwise. `tone` (`success`,
+`warning`, `danger`) colours the value against a threshold and wins over the trend; say what it means
+in the note.
 
 ## Stepper
 
@@ -521,6 +526,10 @@ of the week, Enter or Space choose, Escape closes and returns focus to the trigg
 `YYYY-MM-DD` (`onValueChange`), `name` submits it through a hidden input, and it takes the `Field`
 control props like `Select`. Pass translated `labels` (`open`, `previousMonth`, `nextMonth`) and
 `weekStartsOn` (1, Monday, by default).
+
+With `time` and `timeLabels` it also takes the hour, through `TimeInput`, and the value is
+`YYYY-MM-DDTHH:MM`. A new day takes `defaultTime`. The value has no time zone: say which one it is in
+the helper text. `TimeInput` alone takes a time of day (`HH:MM`) from an hour and a minute list.
 
 ```tsx
 <Field label="Due date" placeholder="Choose a date">
@@ -747,14 +756,14 @@ product's brand; `width="compact"` is the standard width for
 forms with two columns and for the code screens (`CodeVerification`, `TwoFactorSetup`), so every
 screen of the flow but sign-in shares one width.
 
-| Organism           | Screen                                                        | Calls back with                        |
-| ------------------ | ------------------------------------------------------------- | -------------------------------------- |
-| `SignInForm`       | Email and password, one column                                | `{ email, password }`                  |
-| `SignUpForm`       | Name, email, password twice, consent                          | `{ name, email, password }`            |
-| `CodeVerification` | Six-digit code: authenticator or email                        | The code; `onResend` after a countdown |
-| `TwoFactorSetup`   | QR code, copyable key and the first code                      | The code                               |
-| `PasswordRecovery` | Two steps: verify, then a new password                        | `onSendCode`, `onVerify`, `onReset`    |
-| `SocialSignIn`     | Google, GitHub or LinkedIn logo and name, logo only on phones | `onProvider` with the provider         |
+| Organism           | Screen                                                                    | Calls back with                        |
+| ------------------ | ------------------------------------------------------------------------- | -------------------------------------- |
+| `SignInForm`       | Email and password, one column                                            | `{ email, password }`                  |
+| `SignUpForm`       | Name, email, password twice, consent                                      | `{ name, email, password }`            |
+| `CodeVerification` | Code: authenticator, email or, with `length` and `alphanumeric`, recovery | The code; `onResend` after a countdown |
+| `TwoFactorSetup`   | QR code, copyable key and the first code                                  | The code                               |
+| `PasswordRecovery` | Two steps: verify, then a new password                                    | `onSendCode`, `onVerify`, `onReset`    |
+| `SocialSignIn`     | Google, GitHub or LinkedIn logo and name, logo only on phones             | `onProvider` with the provider         |
 
 Layout:
 
@@ -802,18 +811,18 @@ Behaviour:
 
 ## Data and workflow
 
-| Organism           | What it shows                                                                                     | Below `sm` (640px)                           |
-| ------------------ | ------------------------------------------------------------------------------------------------- | -------------------------------------------- |
-| `FilterToolbar`    | `role="toolbar"` with `search`, `filters`, `view`, `actions`, `summary` and a clear button        | slots wrap                                   |
-| `DataTable`        | typed `columns`, sortable headers (`aria-sort`), selection, row actions, `empty`, `footer`        | rows stack; each cell keeps its label        |
-| `RecordList`       | records with title, link, description, media, badges, meta and actions; `rows` or `cards`         | one column                                   |
-| `DetailDialog`     | a `Dialog` with status, labelled fields, free content and actions                                 | full width                                   |
-| `SchemaForm`       | a `Form` built from field specs: text, email, number, select, checkbox, date, money, tags         | one column                                   |
-| `StageBoard`       | kanban columns with drag and drop and a move menu per card for keyboard and touch                 | columns scroll sideways with snap            |
-| `Timeline`         | events with time, actor, icon and a tone per marker                                               | unchanged                                    |
-| `Conversation`     | a `role="log"` of messages, own ones at the end, with typing state and a `Composer`               | unchanged                                    |
-| `NotificationList` | notifications with unread and urgent marks read to screen readers, opened through `onOpen`        | unchanged                                    |
-| Charts             | `LineChart`, `BarChart` (stacked, negatives), `Sparkline`, `CohortGrid`, colours `chart-1` to `5` | axes keep their labels; a data table is read |
+| Organism           | What it shows                                                                                                         | Below `sm` (640px)                           |
+| ------------------ | --------------------------------------------------------------------------------------------------------------------- | -------------------------------------------- |
+| `FilterToolbar`    | `role="toolbar"` with `search`, `filters`, `view`, `actions`, `summary` and a clear button                            | slots wrap                                   |
+| `DataTable`        | typed `columns`, sortable headers (`aria-sort`), selection, row actions, `empty`, `footer`                            | rows stack; each cell keeps its label        |
+| `RecordList`       | records with title, link, description, media, badges, meta and actions; `rows` or `cards`                             | one column                                   |
+| `DetailDialog`     | a `Dialog` with status, labelled fields, free content and actions                                                     | full width                                   |
+| `SchemaForm`       | a `Form` built from field specs: text, email, number, select, checkbox, radio, date, time, date and time, money, tags | one column                                   |
+| `StageBoard`       | kanban columns with drag and drop and a move menu per card for keyboard and touch                                     | columns scroll sideways with snap            |
+| `Timeline`         | events with time, actor, icon and a tone per marker                                                                   | unchanged                                    |
+| `Conversation`     | a `role="log"` of messages, own ones at the end, with typing state and a `Composer`                                   | unchanged                                    |
+| `NotificationList` | notifications with unread and urgent marks read to screen readers, opened through `onOpen`                            | unchanged                                    |
+| Charts             | `LineChart`, `BarChart` (stacked, negatives, horizontal), `Sparkline`, `CohortGrid`, colours `chart-1` to `5`         | axes keep their labels; a data table is read |
 
 Charts draw in SVG from the `--w-color-chart-*` tokens, which reach 3:1 against the surface in
 both themes, and always carry a hidden table with the same figures.
@@ -840,19 +849,19 @@ turning it into elements; w-ui never injects HTML strings.
 
 ## Marketing sites
 
-| Organism         | What it shows                                                                                                             |
-| ---------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| `Hero`           | the promise as `h1`, a lead, actions and proof; with `media` it splits in two columns from `lg`                           |
-| `FeatureGrid`    | items with icon, title, copy, points, meta and action, in 2, 3 or 4 columns; `cards` or `plain`; tones for pains or gains |
-| `Pricing`        | plans side by side with price, inclusions and action; the `highlighted` one carries a border and its badge                |
-| `ProductFeature` | one capability: copy and checked points beside a visual; `reverse` alternates                                             |
-| `CaseStudy`      | header, cover, `ProjectBrief`, results as `Stat`s and numbered sections with a sticky index from `lg`                     |
-| `ProjectGrid`    | projects as linked image cards with meta and tags; `featuredFirst` spans the first one                                    |
-| `FaqSection`     | an `Accordion` of questions with an optional aside; `faqJsonLd` returns the schema.org data                               |
-| `Statement`      | a large sentence with its development: manifesto, agitation; `inverse` and `center`                                       |
-| `ProcessSteps`   | numbered steps with duration and copy, in a row from `lg`                                                                 |
-| `Agenda`         | follow-ups grouped by day, each with time, tone, status badge, meta and actions                                           |
-| `ProcessGuide`   | a process as a checklist with the progress on top and instructions per step in a `Disclosure`                             |
+| Organism         | What it shows                                                                                                                                                                           |
+| ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Hero`           | the promise as `h1`, a lead, actions and proof; with `media` it splits in two columns from `lg`                                                                                         |
+| `FeatureGrid`    | items with icon, title, copy, points, meta and action, in 2, 3 or 4 columns; `cards` or `plain`; tones for pains or gains                                                               |
+| `Pricing`        | plans side by side with price, inclusions and action; the `highlighted` one carries a border and its badge                                                                              |
+| `ProductFeature` | one capability: copy and checked points beside a visual; `reverse` alternates                                                                                                           |
+| `CaseStudy`      | header, cover, `ProjectBrief`, results as `Stat`s and numbered sections with a sticky index from `lg`                                                                                   |
+| `ProjectGrid`    | projects as linked image cards with meta and tags; `featuredFirst` spans the first one                                                                                                  |
+| `FaqSection`     | an `Accordion` of questions with an optional aside; `faqJsonLd` returns the schema.org data                                                                                             |
+| `Statement`      | a large sentence with its development: manifesto, agitation; `inverse` and `center`                                                                                                     |
+| `ProcessSteps`   | numbered steps with duration and copy, in a row from `lg`                                                                                                                               |
+| `Agenda`         | follow-ups grouped by day, each with time, tone, status badge, meta and actions                                                                                                         |
+| `ProcessGuide`   | a process as a checklist with the progress on top and instructions per step in a `Disclosure`; done or not, or four statuses (`onStatusChange`, `statusLabels`) with a link and actions |
 
 Images in `Hero`, `ProductFeature`, `CaseStudy` and `ProjectGrid` show whole (`object-fit:
 contain`), never cropped, on the frame's subtle background.

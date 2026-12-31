@@ -96,9 +96,11 @@ Pending, in order:
 - The component docs standard, one component at a time: Tailwind utilities instead of `w-*` classes,
   Lucide icons, a Docs page, one story per state and its own test file.
   - Done: the Guides (Installation, Brand files), the eight Foundations pages, `Button`, `Icon`,
-    `Spinner`, `Tooltip`, `VisuallyHidden`, `Link`, `IconButton`, `Avatar`, `StatusBadge`, `Badge`, `StatusDot`, `FilterChip`, `Chip`, `ChoiceChip`, `Code`, `Kbd`, `Divider`, `Eyebrow`, `FloatingButton`, `Numeral`, `IndexNumber`, `Marker`, `List`, `Price`, `ProgressBar`, `Skeleton`, `Tag`, `NavLink`, `LanguageToggle`, `ThemeToggle`, `Label`, `HelperText`, `ErrorText`, `Input`, `Textarea`, `Checkbox`, `Radio`, `Switch`, `Slider`, `Select`, `Text` and `Heading`.
+    `Spinner`, `Tooltip`, `VisuallyHidden`, `Link`, `IconButton`, `Avatar`, `StatusBadge`, `Badge`, `StatusDot`, `FilterChip`, `Chip`, `ChoiceChip`, `Code`, `Kbd`, `Divider`, `Eyebrow`, `FloatingButton`, `Numeral`, `IndexNumber`, `Marker`, `List`, `Price`, `ProgressBar`, `Skeleton`, `Tag`, `NavLink`, `LanguageToggle`, `ThemeToggle`, `Label`, `HelperText`, `ErrorText`, `Input`, `Textarea`, `Checkbox`, `Radio`, `Switch`, `Slider`, `Select`, `Text` and `Heading`; `Meter` and `TimeInput`, built on it.
   - Next: the molecules, the organisms and the templates. The folders left are the `legacyPages` list of `tests/docs-rules.ts`:
-    43 molecules, 50 organisms and 9 templates; a folder leaves the list when it migrates.
+    41 molecules, 45 organisms and 9 templates; a folder leaves the list when it migrates.
+  - `DateInput`, `Stat`, `SchemaForm`, `ProcessGuide`, `BarChart`, `Sidebar` and `CodeVerification` have
+    their Docs page, stories and tests; their `w-*` classes are still to be moved to utilities.
   - Folders that hold several components are split first: `card`, `chip-list`, `cookie-consent`,
     `dialog`, `disclosure`, `money`, `section-header` and `toast` in molecules.
   - The `test:visual` baselines are not updated for these changes.

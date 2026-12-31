@@ -56,6 +56,16 @@ All notable changes to `@lumina-w/w-ui` are documented here, in
 
 ### Added
 
+- `Meter`: an amount against a target window, under, inside or over it.
+- `TimeInput`: a time of day from an hour list and a minute list.
+- `DateInput` takes `time`, with `timeLabels`, `timeStep` and `defaultTime`, for a day and its hour.
+- `SchemaForm` takes the `radio`, `time` and `datetime` kinds.
+- `ProcessGuide` steps take `status` (`pending`, `in_progress`, `done`, `skipped`), `link` and `actions`,
+  changed with `onStatusChange` and named by `statusLabels`; `done` still works.
+- `BarChart` takes `orientation="horizontal"`.
+- `Stat` takes `tone`, and an item of `Sidebar` takes `badgeTone`.
+- `CodeVerification` takes `length` and `alphanumeric`, for recovery codes.
+- `brandIcons.youtube`, and the `size-meter` and `size-chart-bar` tokens.
 - `Icon` draws a Lucide icon passed in `icon`; `brandIcons` carries the brand marks.
 - `Composer` takes `pendingReason`, what is running while it sends.
 - `Icon` takes `tone`, a colour role shared with `Text`, and `weight="strong"` for a small check mark.
