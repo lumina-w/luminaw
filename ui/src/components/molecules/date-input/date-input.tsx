@@ -1,11 +1,22 @@
 'use client';
 
-import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from 'react';
+import {
+  useEffect,
+  useId,
+  useMemo,
+  useRef,
+  useState,
+  type HTMLAttributes,
+  type KeyboardEvent,
+  type Ref,
+} from 'react';
 import { cn } from '@/lib/cn';
+import { mergeRefs } from '@/lib/merge-refs';
 import type { DisabledState } from '@/lib/disabled';
 import { Icon } from '@/components/atoms/icon/icon';
 import { IconButton } from '@/components/atoms/icon-button';
 import { DisabledReason, useDisabledHint } from '@/lib/disabled-reason';
+import { TimeInput, type TimeInputLabels } from '@/components/molecules/time-input';
 
 export type DateInputLabels = {
   /** Name of the button that opens the calendar ("Choose date"). */
@@ -14,31 +25,60 @@ export type DateInputLabels = {
   nextMonth: string;
 };
 
-export type DateInputProps = DisabledState & {
-  /** `YYYY-MM-DD`, or an empty string for no date. */
-  value?: string;
-  defaultValue?: string;
-  onValueChange?: (value: string) => void;
-  /** Earliest and latest days that can be chosen, `YYYY-MM-DD`. */
-  min?: string;
-  max?: string;
-  /** BCP 47 locale for the month, weekday and date text ("es-CO", "en-US"). */
-  locale: string;
-  /** 0 for Sunday, 1 for Monday. */
-  weekStartsOn?: 0 | 1;
-  labels: DateInputLabels;
-  /** Text shown until a date is chosen. */
-  placeholder?: string;
-  /** Submits the value with a form through a hidden input. */
-  name?: string;
-  id?: string;
-  required?: boolean;
-  invalid?: boolean;
-  'aria-label'?: string;
-  'aria-labelledby'?: string;
-  'aria-describedby'?: string;
-  className?: string;
-};
+type DateInputBaseProps = Omit<
+  HTMLAttributes<HTMLDivElement>,
+  'children' | 'defaultValue' | 'onChange'
+> &
+  DisabledState & {
+    /** Extra classes for layout, such as a width; never a colour or a size. */
+    className?: string;
+    /** The first value shown when the component keeps its own state. */
+    defaultValue?: string;
+    /** Error state; also set `aria-describedby` to the ErrorText id. */
+    invalid?: boolean;
+    /** The names of the calendar controls, in the language of the product. */
+    labels: DateInputLabels;
+    /** BCP 47 locale for the month, weekday, date and hour text ("es-CO", "en-US"). */
+    locale: string;
+    /** Latest day that can be chosen, `YYYY-MM-DD`. */
+    max?: string;
+    /** Earliest day that can be chosen, `YYYY-MM-DD`. */
+    min?: string;
+    /** Submits the value with a form through a hidden input. */
+    name?: string;
+    /** Called with the new value, in the format of `value`. */
+    onValueChange?: (value: string) => void;
+    /** Text shown until a date is chosen. */
+    placeholder?: string;
+    /** The root `div`. */
+    ref?: Ref<HTMLDivElement>;
+    /** Announces that a date is required; validate the value when the form is submitted. */
+    required?: boolean;
+    /** `YYYY-MM-DD`, or `YYYY-MM-DDTHH:MM` with `time`; an empty string for no date. */
+    value?: string;
+    /** First day of the week: 0 for Sunday, 1 for Monday. */
+    weekStartsOn?: 0 | 1;
+  };
+
+export type DateInputProps = DateInputBaseProps &
+  (
+    | {
+        /** Adds the hour and minute lists beside the date; the value becomes `YYYY-MM-DDTHH:MM`. */
+        time?: false;
+        /** The time a newly chosen day takes, `HH:MM`, shown before the day is chosen. */
+        defaultTime?: never;
+        /** The names of the hour and minute lists; required with `time`. */
+        timeLabels?: never;
+        /** Minutes between the options of the minute list. */
+        timeStep?: never;
+      }
+    | {
+        time: true;
+        defaultTime?: string;
+        timeLabels: TimeInputLabels;
+        timeStep?: 5 | 10 | 15 | 30;
+      }
+  );
 
 type Day = { year: number; month: number; day: number };
 
@@ -73,35 +113,48 @@ const utc = (day: Day) => new Date(Date.UTC(day.year, day.month, day.day));
 /**
  * Date field with a styled calendar that opens below it (never the browser's own picker). The
  * calendar fades and slides, and works with arrows (day and week), Page Up and Page Down
- * (month), Home and End (week), Enter, Space and Escape.
+ * (month), Home and End (week), Enter, Space and Escape. With `time`, two lists beside the date
+ * choose the hour and the minutes.
  */
 export function DateInput({
-  value,
+  'aria-describedby': ariaDescribedBy,
+  'aria-label': ariaLabel,
+  'aria-labelledby': ariaLabelledBy,
+  className,
+  defaultTime = '09:00',
   defaultValue,
-  onValueChange,
-  min,
-  max,
-  locale,
-  weekStartsOn = 1,
-  labels,
-  placeholder,
-  name,
-  id,
-  required,
-  invalid,
   disabled,
   disabledReason,
-  className,
-  ...aria
+  id,
+  invalid,
+  labels,
+  locale,
+  max,
+  min,
+  name,
+  onValueChange,
+  placeholder,
+  ref,
+  required,
+  time = false,
+  timeLabels,
+  timeStep,
+  value,
+  weekStartsOn = 1,
+  ...props
 }: DateInputProps) {
-  const hint = useDisabledHint(disabled, disabledReason, aria['aria-describedby']);
+  const hint = useDisabledHint(disabled, disabledReason, ariaDescribedBy);
   const autoId = useId();
   const controlId = id ?? `${autoId}-control`;
   const panelId = `${autoId}-calendar`;
   const titleId = `${autoId}-title`;
   const [internal, setInternal] = useState(defaultValue ?? '');
   const current = value !== undefined ? value : internal;
-  const selected = parse(current);
+  const [currentDate = '', currentTime] = current.split('T');
+  const selected = parse(currentDate);
+  // The time chosen before the day: it waits here, because the value needs both.
+  const [pendingTime, setPendingTime] = useState(defaultTime);
+  const timeValue = currentTime ?? pendingTime;
   const lower = parse(min);
   const upper = parse(max);
   const [open, setOpen] = useState(false);
@@ -135,11 +188,19 @@ export function DateInput({
     return day;
   }
 
-  const choose = (day: Day) => {
-    if (outside(day)) return;
-    const next = toIso(day);
+  const change = (next: string) => {
     if (value === undefined) setInternal(next);
     onValueChange?.(next);
+  };
+
+  const chooseTime = (next: string) => {
+    setPendingTime(next);
+    if (selected) change(`${currentDate}T${next}`);
+  };
+
+  const choose = (day: Day) => {
+    if (outside(day)) return;
+    change(time ? `${toIso(day)}T${timeValue}` : toIso(day));
     setOpen(false);
     trigger.current?.focus();
   };
@@ -195,9 +256,14 @@ export function DateInput({
   );
   const todayIso = toIso(today());
 
-  return (
+  const date = (
     <DisabledReason block persistent id={hint.hint} reason={disabledReason}>
-      <div className={cn('w-date-input', className)} ref={root}>
+      <div
+        {...(time ? undefined : props)}
+        className={cn('w-date-input', time ? 'min-w-0 flex-1 basis-48' : className)}
+        // eslint-disable-next-line react-hooks/refs -- the callback only sets the refs on commit
+        ref={time ? root : mergeRefs(root, ref)}
+      >
         <button
           aria-controls={panelId}
           aria-expanded={open}
@@ -220,7 +286,8 @@ export function DateInput({
           ref={trigger}
           role="combobox"
           type="button"
-          {...aria}
+          aria-label={ariaLabel}
+          aria-labelledby={ariaLabelledBy}
           aria-describedby={hint.describedBy}
         >
           <span className="w-date-input__value">
@@ -236,7 +303,8 @@ export function DateInput({
         <div
           aria-labelledby={titleId}
           aria-modal="false"
-          className="w-date-input__panel"
+          // Out of the layout while closed, so the calendar never makes the page scroll sideways.
+          className="w-date-input__panel not-data-open:hidden starting:opacity-0"
           data-open={open || undefined}
           id={panelId}
           role="dialog"
@@ -303,9 +371,36 @@ export function DateInput({
             </tbody>
           </table>
         </div>
-        {name && <input disabled={disabled} name={name} type="hidden" value={current} />}
+        {name && !time && <input disabled={disabled} name={name} type="hidden" value={current} />}
       </div>
     </DisabledReason>
+  );
+  if (!time) return date;
+
+  // Date and time wrap onto two lines when the field is narrow.
+  return (
+    <div
+      {...props}
+      className={cn('flex w-full min-w-0 flex-wrap items-start gap-(--w-gap-xs)', className)}
+      ref={ref}
+    >
+      {date}
+      <TimeInput
+        {...(disabled ? { disabled, disabledReason } : { disabled: false })}
+        aria-describedby={ariaDescribedBy}
+        aria-label={ariaLabel}
+        aria-labelledby={ariaLabelledBy}
+        className="w-auto flex-1 basis-48"
+        invalid={invalid}
+        labels={timeLabels ?? { hour: '', minute: '' }}
+        locale={locale}
+        onValueChange={chooseTime}
+        required={required}
+        step={timeStep}
+        value={timeValue}
+      />
+      {name && <input disabled={disabled} name={name} type="hidden" value={current} />}
+    </div>
   );
 }
 

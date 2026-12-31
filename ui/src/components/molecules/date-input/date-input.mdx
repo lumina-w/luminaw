@@ -1,0 +1,309 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { DateInput } from '@/components/molecules/date-input';
+import * as DateInputStories from './date-input.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
+import { ComponentTokens, PracticeExample, PropsTable, ThemePreview } from '@/foundations/blocks';
+
+<Meta of={DateInputStories} />
+
+# DateInput
+
+## Overview
+
+**Status:** `beta`
+
+A date input takes a day from a calendar, and with `time` the hour and the minutes too. It is never the browser's own date picker, which looks different in every browser. The field carries a calendar [Icon](?path=/docs/atoms-icon--docs), the months move with two [IconButton](?path=/docs/atoms-iconbutton--docs), the time is a [TimeInput](?path=/docs/molecules-timeinput--docs), and a [Tooltip](?path=/docs/atoms-tooltip--docs) says why a disabled field cannot change.
+
+## When to use
+
+- **A day near today:** a due date, the next contact.
+- **A moment:** a meeting or a call, with `time`.
+- **A time with no day:** Use [TimeInput](?path=/docs/molecules-timeinput--docs) instead.
+- **A day far away that people know by heart:** a birth date is faster to type; use three text fields.
+
+## Anatomy
+
+1. **Field:** shows the chosen day in the locale, or the placeholder, and opens the calendar.
+2. **Calendar icon:** at the end of the field.
+3. **Calendar:** a dialog under the field, with the month, its two buttons, the names of the days and six weeks.
+4. **Time (optional):** the hour and minute lists, beside the field.
+
+<ThemePreview of={DateInputStories.Playground} layout="light" />
+
+## Variants
+
+The variant is what the value holds.
+
+### Date
+
+The default: the value is `YYYY-MM-DD`.
+
+**When to use:** the hour does not matter.
+
+**When not to use:** a meeting; the hour does matter.
+
+<ThemePreview of={DateInputStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Field', token: '--w-color-bg-input' },
+    { part: 'Border', token: '--w-color-border-strong' },
+    { part: 'Icon', component: 'Atoms/Icon', value: 'sm' },
+  ]}
+/>
+
+### Date and time
+
+`time` with `timeLabels`: the value is `YYYY-MM-DDTHH:MM`, with no time zone in it. A new day takes `defaultTime`.
+
+**When to use:** a meeting, a call, the moment of a message.
+
+**When not to use:** people only know the day.
+
+<ThemePreview of={DateInputStories.WithTime} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Time', component: 'Molecules/TimeInput', value: 'HH:MM' },
+    { part: 'Gap', token: '--w-gap-xs' },
+  ]}
+/>
+
+## Sizes
+
+DateInput has one size.
+
+### Default
+
+The field has the height of an input and takes the width of its container.
+
+**When to use:** every form.
+
+**When not to use:** a dense table; show the date as text there.
+
+<ThemePreview of={DateInputStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Height', token: '--w-size-input' },
+    { part: 'Least width', token: '--w-size-input-min-width' },
+    { part: 'Day', token: '--w-size-form-target' },
+  ]}
+/>
+
+## States
+
+Open, the border takes the link colour and the calendar fades in under the field.
+
+### Selected
+
+A day is chosen: the field shows it in the locale and the calendar opens on its month.
+
+**When to use:** the record already has a date.
+
+**When not to use:** as a guess; leave the field empty when there is no date yet.
+
+<ThemePreview of={DateInputStories.Selected} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Text', token: '--w-color-text-primary' },
+    { part: 'Chosen day', token: '--w-color-action-primary' },
+  ]}
+/>
+
+### Invalid
+
+`invalid`: the field takes the danger border; the Field shows the error.
+
+**When to use:** the form was sent without a date, or with one that is not possible.
+
+**When not to use:** before the person has finished.
+
+<ThemePreview of={DateInputStories.Invalid} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Border', token: '--w-color-status-danger' }]} />
+
+### Disabled
+
+`disabled` with `disabledReason`: the field does not open, and a tooltip says why.
+
+**When to use:** someone else sets the date.
+
+**When not to use:** the date can never change; show it as text.
+
+<ThemePreview of={DateInputStories.Disabled} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Opacity', token: '--w-opacity-disabled' },
+    { part: 'Reason', component: 'Atoms/Tooltip', value: 'disabledReason' },
+  ]}
+/>
+
+## Responsive
+
+The field takes the width of its container.
+
+### Phone
+
+The time goes under the date when both do not fit, and the calendar takes the width of the field.
+
+**Applies:** container below 768 px.
+
+**Behaviour:** `wrap`.
+
+<ThemePreview of={DateInputStories.Phone} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Date and time at phone', value: 'flex-wrap' }]} />
+
+### Tablet
+
+The date and the time share one line.
+
+**Applies:** container from 768 to 1023 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={DateInputStories.WithTime} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Date and time at tablet', value: 'flex-wrap' }]} />
+
+### Desktop
+
+The date and the time share one line; keep the field narrow enough to read them together.
+
+**Applies:** container from 1024 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={DateInputStories.WithTime} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Date and time at desktop', value: 'flex-wrap' }]}
+/>
+
+## Shared tokens
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Placeholder', token: '--w-color-text-secondary' },
+    { part: 'Month buttons', component: 'Atoms/IconButton', value: 'md' },
+    { part: 'Hovered day', token: '--w-color-bg-subtle' },
+    { part: 'Focused day', token: '--w-color-focus-ring' },
+  ]}
+/>
+
+## Props
+
+<PropsTable of={DateInputStories} />
+
+`min` and `max` are days, also with `time`. The value carries no time zone: say which one it is in the helper text of the field. A time chosen before the day waits in the field, and `onValueChange` runs once there is a day.
+
+## Accessibility
+
+- [1.3.1 Info and Relationships](https://www.w3.org/TR/WCAG22/#info-and-relationships). Structure is in code too. The calendar is a table whose columns are named by the days of the week.
+- [2.1.1 Keyboard](https://www.w3.org/TR/WCAG22/#keyboard). Everything works with a keyboard, the calendar included.
+- [2.4.3 Focus Order](https://www.w3.org/TR/WCAG22/#focus-order). Focus moves in an order that makes sense. It enters the calendar on the chosen day and returns to the field when a day is chosen or Escape is pressed.
+- [3.3.2 Labels or Instructions](https://www.w3.org/TR/WCAG22/#labels-or-instructions). A field says what it expects. The label names it, and a disabled one says why.
+- [4.1.2 Name, Role, Value](https://www.w3.org/TR/WCAG22/#name-role-value). A control has a name, a role and a value. The field is a `combobox` that says whether its calendar is open; each day has its full date as its name.
+
+Enter, Space or Arrow down open the calendar. Arrows move a day or a week, Page Up and Page Down a month, Home and End to the ends of the week, Enter or Space choose, Escape closes.
+
+## Content
+
+- **Placeholder:** what to do (Choose a date), never a format.
+- **Labels:** the buttons of the calendar and the two time lists, in the language of the product.
+- **Helper text:** the time zone when there is a time (Colombia time).
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Show the date as people write it.
+        <PracticeExample>
+          <DateInput
+            className="w-64"
+            locale="en-US"
+            labels={{ open: 'Choose date', previousMonth: 'Previous', nextMonth: 'Next' }}
+            defaultValue="2026-12-15"
+          />
+        </PracticeExample>
+      </td>
+      <td>
+        Ask for a format.
+        <PracticeExample>
+          <DateInput
+            className="w-64"
+            locale="en-US"
+            labels={{ open: 'Choose date', previousMonth: 'Previous', nextMonth: 'Next' }}
+            placeholder="YYYY-MM-DD"
+          />
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Block the days that are not possible.
+        <PracticeExample>
+          <code>{'min="2026-12-10"'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Complain after the choice.
+        <PracticeExample>
+          <span>That day is in the past</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Say why the field is disabled.
+        <PracticeExample>
+          <DateInput
+            className="w-64"
+            locale="en-US"
+            labels={{ open: 'Choose date', previousMonth: 'Previous', nextMonth: 'Next' }}
+            defaultValue="2026-12-15"
+            disabled
+            disabledReason="Set by the owner"
+          />
+        </PracticeExample>
+      </td>
+      <td>
+        Disable it with no reason.
+        <PracticeExample>
+          <code>{'disabledReason=""'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Ask for the hour with the day.
+        <PracticeExample>
+          <code>{'<DateInput time />'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Ask for the hour in a text field.
+        <PracticeExample>
+          <span>Hour: 2:30 pm</span>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>

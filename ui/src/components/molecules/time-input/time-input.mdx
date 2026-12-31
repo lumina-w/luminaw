@@ -1,0 +1,304 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { TimeInput } from '@/components/molecules/time-input';
+import * as TimeInputStories from './time-input.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
+import { ComponentTokens, PracticeExample, PropsTable, ThemePreview } from '@/foundations/blocks';
+
+<Meta of={TimeInputStories} />
+
+# TimeInput
+
+## Overview
+
+**Status:** `beta`
+
+A time input takes a time of day from two lists, the hour and the minutes, each one a [Select](?path=/docs/atoms-select--docs). It is never the browser's own time picker, which looks different in every browser. The name of each list is a [VisuallyHidden](?path=/docs/atoms-visuallyhidden--docs) text when the field has a visible label.
+
+## When to use
+
+- **A time of day alone:** a daily call, opening hours, the hour of a reminder.
+- **A time on a given day:** Use [DateInput](?path=/docs/molecules-dateinput--docs) with `time` instead.
+- **A length of time:** use a number field; two hours is not a time of day.
+
+## Anatomy
+
+1. **Group:** holds both lists under the name of the field.
+2. **Hour list:** a [Select](?path=/docs/atoms-select--docs) with the 24 hours, written in the locale.
+3. **Separator:** a colon, hidden from assistive technology.
+4. **Minute list:** a [Select](?path=/docs/atoms-select--docs) with one option every `step` minutes.
+
+<ThemePreview of={TimeInputStories.Playground} layout="light" />
+
+## Variants
+
+The variant is how the locale writes the hour; the value is always `HH:MM` in 24 hours.
+
+### Twelve hours
+
+A locale that writes AM and PM, such as `en-US` or `es-CO`.
+
+**When to use:** the product speaks a locale with twelve hours.
+
+**When not to use:** the reader works with 24 hour schedules.
+
+<ThemePreview of={TimeInputStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Hour list', component: 'Atoms/Select', value: '12 h' }]}
+/>
+
+### Twenty-four hours
+
+A locale that counts to 23, such as `en-GB` or `es-ES`.
+
+**When to use:** the product speaks a locale with 24 hours.
+
+**When not to use:** to save space; follow the locale of the product.
+
+<ThemePreview of={TimeInputStories.TwentyFourHours} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Hour list', component: 'Atoms/Select', value: '24 h' }]}
+/>
+
+## Sizes
+
+TimeInput has one size.
+
+### Default
+
+Each list has the height of an input, and the two share the width of the field.
+
+**When to use:** every form.
+
+**When not to use:** a dense table; show the time as text there.
+
+<ThemePreview of={TimeInputStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Lists', component: 'Atoms/Select', value: 'size-input' },
+    { part: 'List height', token: '--w-size-input' },
+  ]}
+/>
+
+## States
+
+Hover, focus and the open list are those of Select.
+
+### Empty
+
+No time chosen: both lists show two dashes. Choosing one list sets the other to `00`.
+
+**When to use:** the time has no sensible default.
+
+**When not to use:** most people choose the same time; pass it in `defaultValue`.
+
+<ThemePreview of={TimeInputStories.Empty} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Placeholder', token: '--w-color-text-secondary' }]}
+/>
+
+### Invalid
+
+`invalid`: both lists take the danger border; the Field shows the error.
+
+**When to use:** the form was sent without a time.
+
+**When not to use:** before the person has finished.
+
+<ThemePreview of={TimeInputStories.Invalid} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Border', token: '--w-color-status-danger' }]} />
+
+### Disabled
+
+`disabled` with `disabledReason`: neither list opens, and a tooltip says why.
+
+**When to use:** the time is set somewhere else for now.
+
+**When not to use:** the time can never change; show it as text.
+
+<ThemePreview of={TimeInputStories.Disabled} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Opacity', token: '--w-opacity-disabled' }]} />
+
+## Responsive
+
+The two lists stay on one line and share the width of the field.
+
+### Phone
+
+Each list takes half of the field.
+
+**Applies:** container below 768 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={TimeInputStories.Playground} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Width at phone', value: 'container' }]} />
+
+### Tablet
+
+Each list takes half of the field.
+
+**Applies:** container from 768 to 1023 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={TimeInputStories.Playground} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Width at tablet', value: 'container' }]} />
+
+### Desktop
+
+Set a width on the field: two short lists do not need a wide column.
+
+**Applies:** container from 1024 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={TimeInputStories.Playground} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Width at desktop', value: 'container' }]} />
+
+## Shared tokens
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Gap', token: '--w-gap-xs' },
+    { part: 'Separator', token: '--w-color-text-secondary', utility: 'text-fg-muted' },
+    { part: 'Names', component: 'Atoms/VisuallyHidden', value: 'labels' },
+  ]}
+/>
+
+## Props
+
+<PropsTable of={TimeInputStories} />
+
+A stored minute that is off the `step` stays in the list, so opening a record never changes its time. The value carries no time zone: say which one it is in the helper text of the field.
+
+## Accessibility
+
+- [1.3.1 Info and Relationships](https://www.w3.org/TR/WCAG22/#info-and-relationships). What belongs together is grouped in code too. Both lists sit in a `group` with the name of the field.
+- [2.1.1 Keyboard](https://www.w3.org/TR/WCAG22/#keyboard). Everything works with a keyboard. Each list opens, moves and chooses with the keys of Select.
+- [3.3.2 Labels or Instructions](https://www.w3.org/TR/WCAG22/#labels-or-instructions). A field says what it expects. Each list has its own name, and a disabled one says why.
+- [4.1.2 Name, Role, Value](https://www.w3.org/TR/WCAG22/#name-role-value). A control has a name, a role and a value. Each list is a `combobox` named by the field and by its part (Meeting time, Hour).
+
+Tab moves from the hour to the minutes. Enter, Space or the arrows open a list; arrows, Home, End and typing move in it; Enter chooses; Escape closes it.
+
+## Content
+
+- **Labels:** one word for each list (Hour, Minutes), in the language of the product.
+- **Helper text:** the time zone, since the value does not carry one (Colombia time).
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Start from a likely time.
+        <PracticeExample>
+          <TimeInput
+            className="w-56"
+            locale="en-US"
+            labels={{ hour: 'Hour', minute: 'Minutes' }}
+            defaultValue="09:00"
+          />
+        </PracticeExample>
+      </td>
+      <td>
+        Start from midnight.
+        <PracticeExample>
+          <TimeInput
+            className="w-56"
+            locale="en-US"
+            labels={{ hour: 'Hour', minute: 'Minutes' }}
+            defaultValue="00:00"
+          />
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Say the time zone.
+        <PracticeExample>
+          <span className="grid gap-1">
+            <TimeInput
+              className="w-56"
+              locale="en-US"
+              labels={{ hour: 'Hour', minute: 'Minutes' }}
+              defaultValue="14:30"
+            />
+            <small>Colombia time</small>
+          </span>
+        </PracticeExample>
+      </td>
+      <td>
+        Leave the zone to be guessed.
+        <PracticeExample>
+          <TimeInput
+            className="w-56"
+            locale="en-US"
+            labels={{ hour: 'Hour', minute: 'Minutes' }}
+            defaultValue="14:30"
+          />
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Offer steps people use.
+        <PracticeExample>
+          <code>{'step={15}'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Offer every minute for a meeting.
+        <PracticeExample>
+          <code>{'step={1}'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Take a time of day.
+        <PracticeExample>
+          <TimeInput
+            className="w-56"
+            locale="en-US"
+            labels={{ hour: 'Hour', minute: 'Minutes' }}
+            defaultValue="10:00"
+          />
+        </PracticeExample>
+      </td>
+      <td>
+        Take a length of time.
+        <PracticeExample>
+          <span className="grid gap-1">
+            <small>Duration</small>
+            <TimeInput
+              className="w-56"
+              locale="en-US"
+              labels={{ hour: 'Hour', minute: 'Minutes' }}
+              defaultValue="02:00"
+            />
+          </span>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>
