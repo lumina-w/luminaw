@@ -1,31 +1,52 @@
-import type { Meta } from '@storybook/react-vite';
-import { Quote } from '@/components/molecules/quote/quote';
-import { Modes } from '@/components/story-kit';
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { Quote } from '@/components/molecules/quote';
 
-const meta = { title: 'Molecules/Quote', tags: ['experimental'], component: Quote } satisfies Meta;
+// Only Docs and Playground are listed; the other stories are tested and shown by the Docs page.
+const meta = {
+  title: 'Molecules/Quote',
+  component: Quote,
+  tags: ['beta'],
+  args: { attribution: 'Dieter Rams', children: 'Less, but better.' },
+} satisfies Meta<typeof Quote>;
+
 export default meta;
-export const Default = {
-  render: () => (
-    <Modes>
-      <Quote attribution="Dieter Rams">Less, but better.</Quote>
-    </Modes>
-  ),
+type Story = StoryObj<typeof meta>;
+
+export const Playground: Story = {};
+
+export const Pull: Story = {
+  tags: ['!dev'],
+  args: { attribution: 'Case study', children: 'Two days, not two weeks.', variant: 'pull' },
 };
-export const Pull = {
-  render: () => (
-    <Modes>
-      <Quote attribution="Case study" variant="pull">
-        Two days.
-      </Quote>
-    </Modes>
-  ),
+export const Statement: Story = {
+  tags: ['!dev'],
+  args: { attribution: 'Lúmina W', children: 'Make it simple.', variant: 'statement' },
 };
-export const Statement = {
-  render: () => (
-    <Modes>
-      <Quote attribution="Acme" variant="statement">
-        Make it simple.
-      </Quote>
-    </Modes>
-  ),
+export const Emphasis: Story = {
+  tags: ['!dev'],
+  args: {
+    children: (
+      <>
+        Less, but <em>better</em>.
+      </>
+    ),
+  },
+};
+export const NoAttribution: Story = {
+  tags: ['!dev'],
+  args: { attribution: undefined },
+};
+export const LongText: Story = {
+  tags: ['!dev'],
+  args: {
+    children:
+      'Good design is as little design as possible, because it concentrates on the essential.',
+  },
+  decorators: [
+    (Story) => (
+      <div className="w-60">
+        <Story />
+      </div>
+    ),
+  ],
 };

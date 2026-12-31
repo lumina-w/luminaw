@@ -1,15 +1,25 @@
-import type { ReactNode } from 'react';
+import type { ComponentProps, ReactNode } from 'react';
 import { cn } from '@/lib/cn';
 
-export interface FloatingActionsProps {
+export interface FloatingActionsProps extends ComponentProps<'div'> {
+  /** One to three FloatingButton, the main one last. */
   children: ReactNode;
+  /** The name of the group for screen readers, such as "Quick actions". */
   label: string;
-  className?: string;
 }
-/** Stack of persistent shortcuts. The caller supplies the actions and their behavior. */
-export function FloatingActions({ children, label, className }: FloatingActionsProps) {
+
+/** A stack of floating buttons in the bottom corner, over the page. */
+export function FloatingActions({ children, className, label, ...props }: FloatingActionsProps) {
   return (
-    <div role="group" aria-label={label} className={cn('w-floating-actions', className)}>
+    <div
+      aria-label={label}
+      role="group"
+      className={cn(
+        'fixed end-6 bottom-6 z-(--w-z-index-overlay) flex flex-col items-center gap-2',
+        className,
+      )}
+      {...props}
+    >
       {children}
     </div>
   );

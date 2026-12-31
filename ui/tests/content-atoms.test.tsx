@@ -1,22 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import { CodeBlock, Figure, Logo, brandNames, Meta, Notice, Quote, Stat, Stepper } from '@/.';
-
-describe('Meta', () => {
-  it('separates items with hidden markers', () => {
-    const { container } = render(
-      <Meta
-        items={[
-          { id: 'date', children: 'May 4' },
-          { id: 'time', children: '6 min', icon: 'clock' },
-        ]}
-      />,
-    );
-    expect(container.textContent).toBe('May 4  6 min');
-    expect(container.querySelectorAll('[data-marker]')).toHaveLength(1);
-    expect(container.querySelectorAll('svg')).toHaveLength(1);
-  });
-});
+import { CodeBlock, Figure, Notice, Stat, Stepper } from '@/.';
 
 describe('CodeBlock', () => {
   it('renders captioned code blocks', () => {
@@ -28,24 +12,6 @@ describe('CodeBlock', () => {
     );
     expect(screen.getByText('bash').closest('figure')).toHaveTextContent('pnpm test');
     expect(screen.getByText('ls').closest('pre')).toBeInTheDocument();
-  });
-});
-
-describe('Quote', () => {
-  it('renders the quotation, source and attribution', () => {
-    const { container } = render(
-      <Quote attribution="Ana" source="https://example.com" variant="pull">
-        Less, but better.
-      </Quote>,
-    );
-    expect(container.querySelector('blockquote')).toHaveAttribute('cite', 'https://example.com');
-    expect(screen.getByText('Ana').tagName.toLowerCase()).toBe('figcaption');
-    expect(container.firstElementChild).toHaveClass('w-quote--pull');
-  });
-
-  it('omits the attribution', () => {
-    const { container } = render(<Quote>Quote</Quote>);
-    expect(container.querySelector('figcaption')).toBeNull();
   });
 });
 
@@ -131,18 +97,5 @@ describe('Stepper', () => {
       <Stepper current={9} progressLabel="Done" steps={[{ label: 'One' }, { label: 'Two' }]} />,
     );
     expect(screen.getByText('Two').closest('li')).toHaveAttribute('aria-current', 'step');
-  });
-});
-
-describe('Logo', () => {
-  it('renders the brand wordmark with a decorative mark', () => {
-    const { container } = render(<Logo brand="lumina-w" product="Docs" src="/m.png" />);
-    expect(container.textContent).toBe(`${brandNames['lumina-w']} Docs`);
-    expect(container.querySelector('img')).toHaveAttribute('alt', '');
-  });
-
-  it('links home', () => {
-    render(<Logo brand="wavival" href="/" size="sm" src="/m.png" />);
-    expect(screen.getByRole('link', { name: brandNames.wavival })).toHaveClass('w-logo--sm');
   });
 });

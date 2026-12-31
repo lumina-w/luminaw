@@ -82,7 +82,7 @@ Pending, in order:
 - Component API conventions (section 5), the rest of each layer. An audit on 2026-12-14
   counted 148 exported components:
   - Native element contract (`ref`, native attributes, `className` on one root): done for
-    every atom (`tests/native-contract.test.tsx`); pending for 45 molecules, 44 organisms
+    every atom (`tests/native-contract.test.tsx`); pending for 35 molecules, 44 organisms
     and 9 templates.
   - Radix primitives under the widgets with focus management: `Tooltip` and `Select` are on
     them; `Dialog`, `DropdownMenu`, `DateInput`, `Tabs` and `ModuleSearch` are still
@@ -95,8 +95,9 @@ Pending, in order:
   tests per component: the criteria that move a component to `beta`.
 - The component docs standard, one component at a time: Tailwind utilities instead of `w-*` classes,
   Lucide icons, a Docs page, one story per state and its own test file.
-  - Done: the Guides (Installation, Brand files), the eight Foundations pages, `Button`, `Icon`,
-    `Spinner`, `Tooltip`, `VisuallyHidden`, `Link`, `IconButton`, `Avatar`, `StatusBadge`, `Badge`, `StatusDot`, `FilterChip`, `Chip`, `ChoiceChip`, `Code`, `Kbd`, `Divider`, `Eyebrow`, `FloatingButton`, `Numeral`, `IndexNumber`, `Marker`, `List`, `Price`, `ProgressBar`, `Skeleton`, `Tag`, `NavLink`, `LanguageToggle`, `ThemeToggle`, `Label`, `HelperText`, `ErrorText`, `Input`, `Textarea`, `Checkbox`, `Radio`, `Switch`, `Slider`, `Select`, `Text` and `Heading`.
+  - Done: the Guides (Installation, Brand files), the eight Foundations pages, every atom and these
+    molecules: `Byline`, `Meta`, `Quote`, `Bento`, `Row`, `FloatingActions`, `ProjectBrief`,
+    `Logo`.
   - Next: the molecules, the organisms and the templates. The folders left are the `legacyPages` list of `tests/docs-rules.ts`:
     43 molecules, 50 organisms and 9 templates; a folder leaves the list when it migrates.
   - Folders that hold several components are split first: `card`, `chip-list`, `cookie-consent`,

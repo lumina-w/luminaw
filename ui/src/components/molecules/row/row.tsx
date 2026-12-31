@@ -1,24 +1,33 @@
-import type { ReactNode } from 'react';
+import type { ComponentProps, ReactNode } from 'react';
+import { Text } from '@/components/atoms/text/text';
 import { cn } from '@/lib/cn';
-import { Text } from '@/components/atoms/text';
 
-export interface RowProps {
-  label: ReactNode;
-  children: ReactNode;
+export interface RowProps extends ComponentProps<'div'> {
+  /** Controls at the end of the row, such as a small Button. */
   actions?: ReactNode;
-  className?: string;
+  /** The value of the fact. */
+  children: ReactNode;
+  /** The name of the fact. */
+  label: ReactNode;
 }
-/** A labelled row with content and optional independent actions. */
-export function Row({ label, children, actions, className }: RowProps) {
+
+/** A named fact on its own line, with optional actions at its end. */
+export function Row({ actions, children, className, label, ...props }: RowProps) {
   return (
-    <div className={cn('w-row', className)}>
-      <div className="w-row__main">
-        <Text asChild tone="secondary" className="w-row__label">
+    <div
+      className={cn(
+        'flex items-center justify-between gap-4 border-b border-border py-4',
+        className,
+      )}
+      {...props}
+    >
+      <div className="grid min-w-0 gap-2">
+        <Text asChild tone="secondary">
           <div>{label}</div>
         </Text>
         <div>{children}</div>
       </div>
-      {actions && <div className="w-row__actions">{actions}</div>}
+      {actions && <div>{actions}</div>}
     </div>
   );
 }

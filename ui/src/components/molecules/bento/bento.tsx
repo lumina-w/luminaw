@@ -1,25 +1,34 @@
 import { Slot } from '@radix-ui/react-slot';
-import type { ElementType, HTMLAttributes, ReactNode, Ref } from 'react';
+import type { ComponentProps, ReactNode } from 'react';
 import { cn } from '@/lib/cn';
 
-export interface BentoProps extends HTMLAttributes<HTMLElement> {
-  /** Render the only child, such as a `ul`, instead of a `div`. */
+export interface BentoProps extends ComponentProps<'div'> {
+  /** Renders the only child, such as a `ul`, instead of a `div`. */
   asChild?: boolean;
-  ref?: Ref<HTMLElement>;
-  children: ReactNode;
+  /** Joins the cells with no gap between them, for cells that draw their own borders. */
   cells?: boolean;
+  /** The cells, such as cards; with `asChild`, the list that holds them. */
+  children: ReactNode;
 }
-/** Responsive grid; with `asChild` on a list, callers provide the list items. */
+
+/** A grid that fits as many columns of at least 240 px as its container holds. */
 export function Bento({
   asChild = false,
   cells = false,
-  className,
   children,
+  className,
   ...props
 }: BentoProps) {
-  const Root = (asChild ? Slot : 'div') as ElementType;
+  const Root = asChild ? Slot : 'div';
   return (
-    <Root className={cn('w-bento', cells && 'w-bento--cells', className)} {...props}>
+    <Root
+      className={cn(
+        'm-0 grid list-none grid-cols-[repeat(auto-fit,minmax(min(100%,15rem),1fr))] p-0',
+        cells ? 'gap-0' : 'gap-4',
+        className,
+      )}
+      {...props}
+    >
       {children}
     </Root>
   );

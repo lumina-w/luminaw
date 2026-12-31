@@ -202,8 +202,8 @@ describe('section pieces', () => {
         onSave={() => {}}
       />,
     );
-    const metadata = container.querySelector('.w-meta');
-    expect(metadata?.querySelectorAll('.w-meta__item')).toHaveLength(2);
+    const metadata = container.querySelector('[data-meta]');
+    expect(metadata?.querySelectorAll('[data-meta] > span:not([data-marker])')).toHaveLength(2);
     expect(metadata?.querySelector('.w-icon')).toBeInTheDocument();
     expect(metadata?.textContent).toContain('6 min read');
   });

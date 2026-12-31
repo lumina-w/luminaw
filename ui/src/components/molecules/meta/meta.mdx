@@ -1,0 +1,273 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Meta as MetaLine } from '@/components/molecules/meta';
+import * as MetaStories from './meta.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
+import { ComponentTokens, PracticeExample, PropsTable, ThemePreview } from '@/foundations/blocks';
+
+<Meta of={MetaStories} />
+
+# Meta
+
+## Overview
+
+**Status:** `beta`
+
+A meta line gathers a few facts about a piece, such as its date and reading time.
+
+It is a [Text](?path=/docs/atoms-text--docs) in the `meta` style, with a [Marker](?path=/docs/atoms-marker--docs) between facts and an optional [Icon](?path=/docs/atoms-icon--docs) before each.
+
+## When to use
+
+- **Facts about an article:** its date, its reading time.
+- **The author:** Use [Byline](?path=/docs/molecules-byline--docs) instead.
+- **A fact with a name:** Use [Row](?path=/docs/molecules-row--docs) instead.
+
+## Anatomy
+
+1. **Fact:** a short text, with an optional icon.
+2. **Diamond:** between two facts, hidden from assistive technology.
+
+<ThemePreview of={MetaStories.Playground} layout="light" />
+
+## Variants
+
+Each fact may carry an icon.
+
+### Text
+
+Only words.
+
+**When to use:** facts that explain themselves.
+
+**When not to use:** a number with no unit.
+
+<ThemePreview of={MetaStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Text', component: 'Atoms/Text', token: '--w-color-text-secondary', value: 'meta' },
+    { part: 'Separator', component: 'Atoms/Marker', value: 'diamond' },
+  ]}
+/>
+
+### With icons
+
+An icon before each fact.
+
+**When to use:** a header with room.
+
+**When not to use:** a dense list.
+
+<ThemePreview of={MetaStories.WithIcons} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Icon', component: 'Atoms/Icon', token: '--w-size-icon-sm', value: 'sm' },
+    { part: 'Gap to the icon', token: '--w-space-1-5', utility: 'gap-1.5' },
+  ]}
+/>
+
+### Single
+
+One fact, with no diamond.
+
+**When to use:** a card with only its date.
+
+**When not to use:** a title.
+
+<ThemePreview of={MetaStories.Single} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Text', component: 'Atoms/Text', token: '--w-color-text-secondary', value: 'meta' },
+  ]}
+/>
+
+## Sizes
+
+### Default
+
+One size.
+
+**When to use:** every meta line.
+
+**When not to use:** a longer text; use Text.
+
+<ThemePreview of={MetaStories.Playground} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Type', token: '--w-font-meta-size' }]} />
+
+## States
+
+Meta is static: it has no hover, focus or pressed state.
+
+### Default
+
+The only state.
+
+**When to use:** always.
+
+**When not to use:** a fact that opens something; put a Link in it.
+
+<ThemePreview of={MetaStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Cursor', utility: 'cursor-auto', value: 'the one of the text' }]}
+/>
+
+## Responsive
+
+### Phone
+
+It takes the width of its container and its texts wrap.
+
+**Applies:** container below 768 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={MetaStories.LongText} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Facts', utility: 'flex-wrap', value: 'more lines' }]}
+/>
+
+### Tablet
+
+Nothing changes.
+
+**Applies:** container from 768 to 1023 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={MetaStories.LongText} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Facts', utility: 'flex-wrap', value: 'more lines' }]}
+/>
+
+### Desktop
+
+Nothing changes.
+
+**Applies:** container from 1024 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={MetaStories.LongText} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Facts', utility: 'flex-wrap', value: 'more lines' }]}
+/>
+
+## Shared tokens
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Gap', token: '--w-space-2-5', utility: 'gap-2.5' },
+    { part: 'Case', utility: 'uppercase', value: 'capitals' },
+  ]}
+/>
+
+## Props
+
+<PropsTable of={MetaStories} />
+
+Every attribute of the native `p` passes through. Each item takes `id`, `children` and an optional `icon`.
+
+## Accessibility
+
+- [1.1.1 Non-text Content](https://www.w3.org/TR/WCAG22/#non-text-content). Non-text content has a text alternative. The diamonds and the icons are hidden; the words say it all.
+- [1.3.1 Info and Relationships](https://www.w3.org/TR/WCAG22/#info-and-relationships). Structure shown visually is also in the markup. It is one paragraph, read in order.
+
+Meta has no keyboard interaction.
+
+## Content
+
+- **Facts:** two or three, each of a few words.
+- **Case:** write it in sentence case; the style turns it into capitals.
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Write whole facts.
+        <PracticeExample>
+          <MetaLine items={[{ id: 'a', children: '6 min read' }]} />
+        </PracticeExample>
+      </td>
+      <td>
+        Leave a number alone.
+        <PracticeExample>
+          <MetaLine items={[{ id: 'a', children: '6' }]} />
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Keep two or three.
+        <PracticeExample>
+          <MetaLine
+            items={[
+              { id: 'a', children: 'May 4' },
+              { id: 'b', children: '6 min read' },
+            ]}
+          />
+        </PracticeExample>
+      </td>
+      <td>
+        List everything.
+        <PracticeExample>
+          <code>{'items={[date, time, author, category, comments]}'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Let it separate the facts.
+        <PracticeExample>
+          <MetaLine
+            items={[
+              { id: 'a', children: 'May 4' },
+              { id: 'b', children: 'News' },
+            ]}
+          />
+        </PracticeExample>
+      </td>
+      <td>
+        Type the separator.
+        <PracticeExample>
+          <MetaLine items={[{ id: 'a', children: 'May 4 / News' }]} />
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Write in sentence case.
+        <PracticeExample>
+          <code>{`{ children: 'May 4, 2026' }`}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Type the capitals.
+        <PracticeExample>
+          <code>{`{ children: 'MAY 4, 2026' }`}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>

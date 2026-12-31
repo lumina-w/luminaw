@@ -1,16 +1,50 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Modes } from '@/components/story-kit';
-import { Row } from '@/components/molecules/row/row';
+import { Button } from '@/components/atoms/button';
+import { Row } from '@/components/molecules/row';
 
-const meta = { title: 'Molecules/Row', tags: ['experimental'], component: Row } satisfies Meta<
-  typeof Row
->;
+// Only Docs and Playground are listed; the other stories are tested and shown by the Docs page.
+const meta = {
+  title: 'Molecules/Row',
+  component: Row,
+  tags: ['beta'],
+  args: { label: 'Status', children: 'Published' },
+} satisfies Meta<typeof Row>;
+
 export default meta;
-type Story = StoryObj;
-export const Default: Story = {
+type Story = StoryObj<typeof meta>;
+
+export const Playground: Story = {};
+
+export const WithActions: Story = {
+  tags: ['!dev'],
+  args: {
+    actions: (
+      <Button size="sm" variant="ghost">
+        Edit
+      </Button>
+    ),
+  },
+};
+export const Stacked: Story = {
+  tags: ['!dev'],
   render: () => (
-    <Modes>
+    <div>
       <Row label="Status">Published</Row>
-    </Modes>
+      <Row label="Owner">Ana Torres</Row>
+    </div>
   ),
+};
+export const LongText: Story = {
+  tags: ['!dev'],
+  args: {
+    label: 'Description',
+    children: 'A service that reviews the permissions of an API before each release.',
+  },
+  decorators: [
+    (Story) => (
+      <div className="w-60">
+        <Story />
+      </div>
+    ),
+  ],
 };

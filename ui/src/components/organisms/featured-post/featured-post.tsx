@@ -58,7 +58,9 @@ export function FeaturedPost({
             <div>{description}</div>
           </Text>
         ) : undefined}
-        {author != null ? <Byline {...author} /> : undefined}
+        {author != null ? (
+          <Byline {...author} className={cn('relative z-(--w-z-index-raised)', author.className)} />
+        ) : undefined}
         {meta != null && meta.length > 0 ? <Meta items={meta} /> : undefined}
         <Button asChild variant="secondary" icon={ArrowRight}>
           <span aria-hidden="true">{readLabel}</span>

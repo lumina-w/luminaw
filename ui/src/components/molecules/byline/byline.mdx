@@ -1,0 +1,362 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Byline } from '@/components/molecules/byline';
+import * as BylineStories from './byline.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
+import { ComponentTokens, PracticeExample, PropsTable, ThemePreview } from '@/foundations/blocks';
+
+<Meta of={BylineStories} />
+
+# Byline
+
+## Overview
+
+**Status:** `beta`
+
+A byline says who wrote something: an [Avatar](?path=/docs/atoms-avatar--docs) next to a name.
+
+The name is a [Link](?path=/docs/atoms-link--docs) when the author has a page, and both lines are [Text](?path=/docs/atoms-text--docs).
+
+## When to use
+
+- **The author of an article:** under its title or in its card.
+- **A person on their own:** Use [Avatar](?path=/docs/atoms-avatar--docs) instead.
+
+## Anatomy
+
+1. **Avatar:** the photo or the initials, hidden from assistive technology.
+2. **Name:** text, or a link to the author.
+3. **Second line (optional):** a role or a date, passed in `meta`.
+
+<ThemePreview of={BylineStories.Playground} layout="light" />
+
+## Variants
+
+`href` and `meta` add to the name.
+
+### Name and role
+
+The name over a second line.
+
+**When to use:** an author with a role.
+
+**When not to use:** a text that is not about the person.
+
+<ThemePreview of={BylineStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Name', component: 'Atoms/Text', token: '--w-color-text-primary', value: 'bodyMd' },
+    {
+      part: 'Second line',
+      component: 'Atoms/Text',
+      token: '--w-color-text-secondary',
+      value: 'caption',
+    },
+  ]}
+/>
+
+### Linked
+
+The name leads to the author.
+
+**When to use:** an author with a page.
+
+**When not to use:** inside a card that is already a link.
+
+<ThemePreview of={BylineStories.Linked} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Name', component: 'Atoms/Link', token: '--w-color-text-link' }]}
+/>
+
+### Name only
+
+One line, centred on the avatar.
+
+**When to use:** a name that needs no role.
+
+**When not to use:** two authors with the same name.
+
+<ThemePreview of={BylineStories.NameOnly} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Name', component: 'Atoms/Text', token: '--w-color-text-primary' }]}
+/>
+
+## Sizes
+
+`size` is the one of Avatar.
+
+### Small
+
+With `sm`, 28 px.
+
+**When to use:** a card or a list; the default.
+
+**When not to use:** the header of an article.
+
+<ThemePreview of={BylineStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Avatar', component: 'Atoms/Avatar', token: '--w-size-avatar-sm', value: 'sm' }]}
+/>
+
+### Medium
+
+With `md`, 40 px.
+
+**When to use:** the header of an article.
+
+**When not to use:** a dense list.
+
+<ThemePreview of={BylineStories.Medium} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Avatar', component: 'Atoms/Avatar', token: '--w-size-avatar-md', value: 'md' }]}
+/>
+
+### Large
+
+With `lg`, 56 px; `xl` is 104 px.
+
+**When to use:** the presentation of an author.
+
+**When not to use:** a card.
+
+<ThemePreview of={BylineStories.Large} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Avatar', component: 'Atoms/Avatar', token: '--w-size-avatar-lg', value: 'lg' }]}
+/>
+
+## States
+
+Only the link has states.
+
+### Default
+
+Nothing is over it.
+
+**When to use:** always.
+
+**When not to use:** an action; use a button.
+
+<ThemePreview of={BylineStories.Linked} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Name', component: 'Atoms/Link', token: '--w-color-text-link' }]}
+/>
+
+### Hover
+
+A pointer is over the name: its line grows.
+
+**When to use:** shown by the browser.
+
+**When not to use:** a name with no page.
+
+<ThemePreview of={BylineStories.LinkHover} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Name', component: 'Atoms/Link', token: '--w-color-text-link-hover' }]}
+/>
+
+### Focus
+
+The name has keyboard focus.
+
+**When to use:** shown by the browser.
+
+**When not to use:** never removed or restyled.
+
+<ThemePreview of={BylineStories.LinkFocus} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Focus outline width', token: '--w-focus-ring-width' },
+    { part: 'Focus outline offset', token: '--w-focus-ring-offset' },
+    { part: 'Focus outline colour', token: '--w-color-focus-ring', utility: 'outline-focus' },
+  ]}
+/>
+
+## Responsive
+
+### Phone
+
+It takes the width of its container and its texts wrap.
+
+**Applies:** container below 768 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={BylineStories.LongText} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Texts', utility: 'min-w-0', value: 'wrap' },
+    { part: 'Avatar', component: 'Atoms/Avatar', utility: 'shrink-0', value: 'keeps its size' },
+  ]}
+/>
+
+### Tablet
+
+Nothing changes.
+
+**Applies:** container from 768 to 1023 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={BylineStories.LongText} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Texts', utility: 'min-w-0', value: 'wrap' },
+    { part: 'Avatar', component: 'Atoms/Avatar', utility: 'shrink-0', value: 'keeps its size' },
+  ]}
+/>
+
+### Desktop
+
+Nothing changes.
+
+**Applies:** container from 1024 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={BylineStories.LongText} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Texts', utility: 'min-w-0', value: 'wrap' },
+    { part: 'Avatar', component: 'Atoms/Avatar', utility: 'shrink-0', value: 'keeps its size' },
+  ]}
+/>
+
+## Shared tokens
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Gap', token: '--w-space-3', utility: 'gap-3' },
+    { part: 'Alignment', utility: 'items-center', value: 'centred' },
+  ]}
+/>
+
+## Props
+
+<PropsTable of={BylineStories} />
+
+Every attribute of the native `div` passes through.
+
+## Accessibility
+
+- [1.1.1 Non-text Content](https://www.w3.org/TR/WCAG22/#non-text-content). Non-text content has a text alternative. The avatar is decorative: the name is written next to it.
+- [2.4.4 Link Purpose (In Context)](https://www.w3.org/TR/WCAG22/#link-purpose-in-context). The purpose of a link is clear from its text or context. The link is named by the author.
+
+<table>
+  <thead>
+    <tr>
+      <th>Key</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <kbd>Tab</kbd>
+      </td>
+      <td>Moves focus to the name, when it is a link.</td>
+    </tr>
+    <tr>
+      <td>
+        <kbd>Enter</kbd>
+      </td>
+      <td>Opens the page of the author.</td>
+    </tr>
+  </tbody>
+</table>
+
+## Content
+
+- **Name:** the full name, as the person writes it.
+- **Second line:** one role or one date.
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Write the name.
+        <PracticeExample>
+          <Byline name="Ana Torres" />
+        </PracticeExample>
+      </td>
+      <td>
+        Show only the photo.
+        <PracticeExample>
+          <code>{'<Avatar name="Ana Torres" />'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Link to the author.
+        <PracticeExample>
+          <code>{'<Byline href="/ana" name="Ana Torres" />'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Link to the article.
+        <PracticeExample>
+          <code>{'<Byline href="/post" name="Ana Torres" />'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Keep the second line short.
+        <PracticeExample>
+          <Byline meta="Editor" name="Ana Torres" />
+        </PracticeExample>
+      </td>
+      <td>
+        Write a biography.
+        <PracticeExample>
+          <code>{'<Byline meta="Ana has written since 2012…" />'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Use it for a person.
+        <PracticeExample>
+          <Byline name="Ana Torres" />
+        </PracticeExample>
+      </td>
+      <td>
+        Use it for a brand.
+        <PracticeExample>
+          <code>{'<Byline name="Lúmina W" />'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>

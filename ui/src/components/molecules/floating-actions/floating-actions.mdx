@@ -1,0 +1,277 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import * as FloatingActionsStories from './floating-actions.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
+import { ComponentTokens, PracticeExample, PropsTable, ThemePreview } from '@/foundations/blocks';
+
+<Meta of={FloatingActionsStories} />
+
+# FloatingActions
+
+## Overview
+
+**Status:** `beta`
+
+Floating actions keep one to three [FloatingButton](?path=/docs/atoms-floatingbutton--docs) in the bottom corner, over the page.
+
+FloatingActions renders no other component; the buttons come in as children.
+
+## When to use
+
+- **A shortcut always at hand:** the contact channel of a site, the way back to the top.
+- **The actions of a page:** Use [Button](?path=/docs/atoms-button--docs) instead.
+
+## Anatomy
+
+1. **Group:** a named group, fixed to the corner.
+2. **Buttons:** one to three, the main one last.
+
+<ThemePreview of={FloatingActionsStories.Playground} layout="light" />
+
+## Variants
+
+It holds one or more buttons.
+
+### Stack
+
+The main button at the bottom, the others over it.
+
+**When to use:** two or three shortcuts.
+
+**When not to use:** four or more.
+
+<ThemePreview of={FloatingActionsStories.Playground} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap', token: '--w-space-2', utility: 'gap-2' }]} />
+
+### Single
+
+One button.
+
+**When to use:** the contact channel of a site.
+
+**When not to use:** an action of the page.
+
+<ThemePreview of={FloatingActionsStories.Single} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Size', component: 'Atoms/FloatingButton', token: '--w-size-fab' }]}
+/>
+
+## Sizes
+
+### Default
+
+The size of the buttons.
+
+**When to use:** every screen.
+
+**When not to use:** a smaller stack; the buttons have one size.
+
+<ThemePreview of={FloatingActionsStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Button', component: 'Atoms/FloatingButton', token: '--w-size-fab' }]}
+/>
+
+## States
+
+Each button has its own states.
+
+### Default
+
+The stack is over the page.
+
+**When to use:** always.
+
+**When not to use:** over a dialog.
+
+<ThemePreview of={FloatingActionsStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Layer', token: '--w-z-index-overlay', utility: 'z-(--w-z-index-overlay)' }]}
+/>
+
+### Focus
+
+A button has keyboard focus.
+
+**When to use:** shown by the browser.
+
+**When not to use:** never removed or restyled.
+
+<ThemePreview of={FloatingActionsStories.Focus} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Focus outline width', token: '--w-focus-ring-width' },
+    { part: 'Focus outline offset', token: '--w-focus-ring-offset' },
+    { part: 'Focus outline colour', token: '--w-color-focus-ring', utility: 'outline-focus' },
+  ]}
+/>
+
+## Responsive
+
+### Phone
+
+24 px from the corner.
+
+**Applies:** container below 768 px.
+
+**Behaviour:** `fixed`.
+
+<ThemePreview of={FloatingActionsStories.Corner} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Offset', token: '--w-space-6', utility: 'end-6 bottom-6' }]}
+/>
+
+### Tablet
+
+Nothing changes.
+
+**Applies:** container from 768 to 1023 px.
+
+**Behaviour:** `fixed`.
+
+<ThemePreview of={FloatingActionsStories.Corner} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Offset', token: '--w-space-6', utility: 'end-6 bottom-6' }]}
+/>
+
+### Desktop
+
+Nothing changes.
+
+**Applies:** container from 1024 px.
+
+**Behaviour:** `fixed`.
+
+<ThemePreview of={FloatingActionsStories.Corner} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Offset', token: '--w-space-6', utility: 'end-6 bottom-6' }]}
+/>
+
+## Shared tokens
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Position', utility: 'fixed', value: 'the bottom corner' },
+    { part: 'Layer', token: '--w-z-index-overlay', utility: 'z-(--w-z-index-overlay)' },
+  ]}
+/>
+
+## Props
+
+<PropsTable of={FloatingActionsStories} />
+
+Every attribute of the native `div` passes through; `className="static"` takes it out of the corner.
+
+## Accessibility
+
+- [4.1.2 Name, Role, Value](https://www.w3.org/TR/WCAG22/#name-role-value). Controls expose their name, role and state. It is a group named by `label`.
+
+<table>
+  <thead>
+    <tr>
+      <th>Key</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <kbd>Tab</kbd>
+      </td>
+      <td>Moves between the buttons, from top to bottom.</td>
+    </tr>
+    <tr>
+      <td>
+        <kbd>Enter</kbd>
+      </td>
+      <td>Opens the focused button.</td>
+    </tr>
+  </tbody>
+</table>
+
+## Content
+
+- **Name:** what the group is: Quick actions.
+- **Order:** the main button last, nearest to the thumb.
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Keep one to three.
+        <PracticeExample>
+          <code>{'<FloatingButton /><FloatingButton />'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Hide the page.
+        <PracticeExample>
+          <code>{'<FloatingButton /> × 5'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Put the main one last.
+        <PracticeExample>
+          <code>{'<TopButton /><ChatButton />'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Put it first.
+        <PracticeExample>
+          <code>{'<ChatButton /><TopButton />'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Name the group.
+        <PracticeExample>
+          <code>{'label="Quick actions"'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Name its place.
+        <PracticeExample>
+          <code>{'label="Bottom right"'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Use it for shortcuts.
+        <PracticeExample>
+          <code>{'<FloatingButton aria-label="Chat on WhatsApp" />'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Use it to save a form.
+        <PracticeExample>
+          <code>{'<FloatingButton aria-label="Save" />'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>

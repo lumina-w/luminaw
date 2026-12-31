@@ -2,14 +2,14 @@ export { CodeBlock } from '@/components/molecules/code-block/code-block';
 export type { CodeBlockProps } from '@/components/molecules/code-block/code-block';
 export { Figure } from '@/components/molecules/figure/figure';
 export type { FigureProps, FigureRatio } from '@/components/molecules/figure/figure';
-export { Logo, brandNames } from '@/components/molecules/logo/logo';
-export type { LogoProps, LogoSize } from '@/components/molecules/logo/logo';
-export { Meta } from '@/components/molecules/meta/meta';
-export type { MetaItem, MetaProps } from '@/components/molecules/meta/meta';
+export { Logo, brandNames } from '@/components/molecules/logo';
+export type { LogoProps, LogoSize } from '@/components/molecules/logo';
+export { Meta } from '@/components/molecules/meta';
+export type { MetaItem, MetaProps } from '@/components/molecules/meta';
 export { Notice } from '@/components/molecules/notice/notice';
 export type { NoticeProps, NoticeTone } from '@/components/molecules/notice/notice';
-export { Quote } from '@/components/molecules/quote/quote';
-export type { QuoteProps, QuoteVariant } from '@/components/molecules/quote/quote';
+export { Quote } from '@/components/molecules/quote';
+export type { QuoteProps, QuoteVariant } from '@/components/molecules/quote';
 export { Stat } from '@/components/molecules/stat/stat';
 export type { StatProps, StatSize, StatTrend } from '@/components/molecules/stat/stat';
 export { Stepper } from '@/components/molecules/stepper/stepper';
@@ -82,25 +82,22 @@ export type {
   ArticleCardProps,
   ProjectCardProps,
 } from '@/components/molecules/card/card';
-export { Row } from '@/components/molecules/row/row';
-export type { RowProps } from '@/components/molecules/row/row';
-export { Byline } from '@/components/molecules/byline/byline';
-export type { BylineProps } from '@/components/molecules/byline/byline';
+export { Row } from '@/components/molecules/row';
+export type { RowProps } from '@/components/molecules/row';
+export { Byline } from '@/components/molecules/byline';
+export type { BylineProps } from '@/components/molecules/byline';
 export { EmptyState } from '@/components/molecules/empty-state/empty-state';
 export type { EmptyStateProps } from '@/components/molecules/empty-state/empty-state';
 export { Pagination } from '@/components/molecules/pagination/pagination';
 export type { PaginationProps } from '@/components/molecules/pagination/pagination';
 export { ConfirmDialog, Dialog } from '@/components/molecules/dialog/dialog';
 export type { ConfirmDialogProps, DialogProps } from '@/components/molecules/dialog/dialog';
-export { ProjectBrief } from '@/components/molecules/project-brief/project-brief';
-export type {
-  ProjectBriefItem,
-  ProjectBriefProps,
-} from '@/components/molecules/project-brief/project-brief';
-export { Bento } from '@/components/molecules/bento/bento';
-export type { BentoProps } from '@/components/molecules/bento/bento';
-export { FloatingActions } from '@/components/molecules/floating-actions/floating-actions';
-export type { FloatingActionsProps } from '@/components/molecules/floating-actions/floating-actions';
+export { ProjectBrief } from '@/components/molecules/project-brief';
+export type { ProjectBriefItem, ProjectBriefProps } from '@/components/molecules/project-brief';
+export { Bento } from '@/components/molecules/bento';
+export type { BentoProps } from '@/components/molecules/bento';
+export { FloatingActions } from '@/components/molecules/floating-actions';
+export type { FloatingActionsProps } from '@/components/molecules/floating-actions';
 export { FileUpload } from '@/components/molecules/file-upload/file-upload';
 export type { FileUploadProps } from '@/components/molecules/file-upload/file-upload';
 export {

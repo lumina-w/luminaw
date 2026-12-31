@@ -1,0 +1,330 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import * as LogoStories from './logo.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
+import { ComponentTokens, PracticeExample, PropsTable, ThemePreview } from '@/foundations/blocks';
+
+<Meta of={LogoStories} />
+
+# Logo
+
+## Overview
+
+**Status:** `beta`
+
+A logo is the mark of a brand with its name, for headers and footers.
+
+Logo renders no other component. The marks are in [Brand files](?path=/docs/guides-brand-files--docs).
+
+## When to use
+
+- **The brand of a site or an app:** in its header or its footer.
+- **The mark alone:** Use the file of the mark instead.
+
+## Anatomy
+
+1. **Mark:** the picture, hidden from assistive technology.
+2. **Name:** the wordmark of the brand.
+3. **Product (optional):** after a divider.
+
+<ThemePreview of={LogoStories.Playground} layout="light" />
+
+## Variants
+
+`brand` picks the name; `product` and `href` add to it.
+
+### Lúmina W
+
+The mark with Lúmina W.
+
+**When to use:** the products of Lúmina W.
+
+**When not to use:** the site of wavival.
+
+<ThemePreview of={LogoStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Name', token: '--w-color-text-primary', utility: 'text-fg' }]}
+/>
+
+### Wavival
+
+The mark with wavival.
+
+**When to use:** the site of wavival.
+
+**When not to use:** the products of Lúmina W.
+
+<ThemePreview of={LogoStories.Wavival} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Name', token: '--w-color-text-primary', utility: 'text-fg' }]}
+/>
+
+### With a product
+
+The product in blue after a divider.
+
+**When to use:** the documentation or an app of the brand.
+
+**When not to use:** the name of a page.
+
+<ThemePreview of={LogoStories.WithProduct} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Product', token: '--w-color-text-link', utility: 'text-link' },
+    { part: 'Divider', token: '--w-color-border-strong', utility: 'bg-border-strong' },
+  ]}
+/>
+
+### Linked
+
+With `href`, the whole logo is a link.
+
+**When to use:** a header, to go home.
+
+**When not to use:** the home page itself.
+
+<ThemePreview of={LogoStories.Linked} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Underline', utility: 'no-underline', value: 'none' }]}
+/>
+
+## Sizes
+
+`size` sets the type; the mark follows it.
+
+### Medium
+
+With `md`, 18 px and a mark of 27 px.
+
+**When to use:** the header of a site; the default.
+
+**When not to use:** a dense app.
+
+<ThemePreview of={LogoStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Type', utility: 'text-[1.125rem]', value: '18 px' },
+    { part: 'Mark', utility: 'size-[1.5em]', value: '27 px' },
+  ]}
+/>
+
+### Small
+
+With `sm`, 16 px and a mark of 24 px.
+
+**When to use:** an app or a footer.
+
+**When not to use:** the header of a site.
+
+<ThemePreview of={LogoStories.Small} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Type', utility: 'text-[1rem]', value: '16 px' },
+    { part: 'Mark', utility: 'size-[1.5em]', value: '24 px' },
+  ]}
+/>
+
+## States
+
+Only the link has a state.
+
+### Default
+
+Nothing is over it.
+
+**When to use:** always.
+
+**When not to use:** an action; use a button.
+
+<ThemePreview of={LogoStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Name', token: '--w-color-text-primary', utility: 'text-fg' }]}
+/>
+
+### Focus
+
+The link has keyboard focus.
+
+**When to use:** shown by the browser.
+
+**When not to use:** never removed or restyled.
+
+<ThemePreview of={LogoStories.Focus} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Focus outline width', token: '--w-focus-ring-width' },
+    { part: 'Focus outline offset', token: '--w-focus-ring-offset' },
+    { part: 'Focus outline colour', token: '--w-color-focus-ring', utility: 'outline-focus' },
+  ]}
+/>
+
+## Responsive
+
+### Phone
+
+It never shrinks next to a long text.
+
+**Applies:** container below 768 px.
+
+**Behaviour:** `fixed`.
+
+<ThemePreview of={LogoStories.Playground} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Width', value: 'its content' }]} />
+
+### Tablet
+
+Nothing changes.
+
+**Applies:** container from 768 to 1023 px.
+
+**Behaviour:** `fixed`.
+
+<ThemePreview of={LogoStories.Playground} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Width', value: 'its content' }]} />
+
+### Desktop
+
+Nothing changes.
+
+**Applies:** container from 1024 px.
+
+**Behaviour:** `fixed`.
+
+<ThemePreview of={LogoStories.Playground} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Width', value: 'its content' }]} />
+
+## Shared tokens
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Family', token: '--w-font-family-display', utility: 'font-display' },
+    { part: 'Weight', token: '--w-weight-mark', utility: 'font-(weight:--w-weight-mark)' },
+    { part: 'Gap', token: '--w-space-2-5', utility: 'gap-2.5' },
+  ]}
+/>
+
+## Props
+
+<PropsTable of={LogoStories} />
+
+The mark is a file of the package; import its address and pass it in `src`.
+
+## Accessibility
+
+- [1.1.1 Non-text Content](https://www.w3.org/TR/WCAG22/#non-text-content). Non-text content has a text alternative. The mark is hidden, because the name is written next to it.
+- [2.4.4 Link Purpose (In Context)](https://www.w3.org/TR/WCAG22/#link-purpose-in-context). The purpose of a link is clear from its text or context. The link is named by the brand.
+
+<table>
+  <thead>
+    <tr>
+      <th>Key</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <kbd>Tab</kbd>
+      </td>
+      <td>Moves focus to the logo, when it is a link.</td>
+    </tr>
+    <tr>
+      <td>
+        <kbd>Enter</kbd>
+      </td>
+      <td>Opens the page it leads to.</td>
+    </tr>
+  </tbody>
+</table>
+
+## Content
+
+- **Brand:** never translated.
+- **Product:** one word: Docs, App.
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Show the mark with its name.
+        <PracticeExample>
+          <code>{'<Logo brand="lumina-w" src={mark} />'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Write the name by hand.
+        <PracticeExample>
+          <code>{'<h1>Lúmina W</h1>'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Link the header to home.
+        <PracticeExample>
+          <code>{'<Logo href="/" />'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Link it to another page.
+        <PracticeExample>
+          <code>{'<Logo href="/prices" />'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Name the product after it.
+        <PracticeExample>
+          <code>{'<Logo product="Docs" />'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Name a page.
+        <PracticeExample>
+          <code>{'<Logo product="Contact us" />'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Use the generated mark.
+        <PracticeExample>
+          <code>{'src={icon192}'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Redraw it.
+        <PracticeExample>
+          <code>{'src="/my-logo.svg"'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>

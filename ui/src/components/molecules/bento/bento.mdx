@@ -1,0 +1,232 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import * as BentoStories from './bento.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
+import { ComponentTokens, PracticeExample, PropsTable, ThemePreview } from '@/foundations/blocks';
+
+<Meta of={BentoStories} />
+
+# Bento
+
+## Overview
+
+**Status:** `beta`
+
+A bento lays its cells in as many equal columns as fit, each at least 240 px wide.
+
+Bento renders no other component.
+
+## When to use
+
+- **A group of cards of the same weight:** services, products, features.
+- **Rows of facts:** Use [Row](?path=/docs/molecules-row--docs) instead.
+
+## Anatomy
+
+1. **Grid:** a `div`, or the only child with `asChild`.
+2. **Cell:** any content.
+
+<ThemePreview of={BentoStories.Playground} layout="light" />
+
+## Variants
+
+`cells` joins the cells.
+
+### Apart
+
+16 px between the cells.
+
+**When to use:** cards with their own surface.
+
+**When not to use:** cells that share borders.
+
+<ThemePreview of={BentoStories.Playground} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap', token: '--w-space-4', utility: 'gap-4' }]} />
+
+### Joined
+
+With `cells`, no gap.
+
+**When to use:** cells that draw their own borders.
+
+**When not to use:** cards.
+
+<ThemePreview of={BentoStories.Cells} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap', token: '--w-space-0', utility: 'gap-0' }]} />
+
+## Sizes
+
+### Default
+
+One size; the cells share the width.
+
+**When to use:** every grid of equal cells.
+
+**When not to use:** one cell that must weigh more.
+
+<ThemePreview of={BentoStories.Pair} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    {
+      part: 'Column',
+      utility: 'grid-cols-[repeat(auto-fit,minmax(min(100%,15rem),1fr))]',
+      value: 'from 240 px',
+    },
+  ]}
+/>
+
+## States
+
+Bento is static: it has no hover, focus or pressed state.
+
+### Default
+
+The only state.
+
+**When to use:** always.
+
+**When not to use:** a grid the person reorders.
+
+<ThemePreview of={BentoStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Cursor', utility: 'cursor-auto', value: 'the one of the text' }]}
+/>
+
+## Responsive
+
+### Phone
+
+One column.
+
+**Applies:** container below 768 px.
+
+**Behaviour:** `reflow`.
+
+<ThemePreview of={BentoStories.Narrow} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Columns', value: 'one' }]} />
+
+### Tablet
+
+Two or three columns.
+
+**Applies:** container from 768 to 1023 px.
+
+**Behaviour:** `reflow`.
+
+<ThemePreview of={BentoStories.Narrow} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Columns', value: 'two or three' }]} />
+
+### Desktop
+
+As many columns of 240 px as fit.
+
+**Applies:** container from 1024 px.
+
+**Behaviour:** `reflow`.
+
+<ThemePreview of={BentoStories.Narrow} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Columns', value: 'as many as fit' }]} />
+
+## Shared tokens
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Gap', token: '--w-space-4', utility: 'gap-4' },
+    { part: 'List style', utility: 'list-none', value: 'none' },
+  ]}
+/>
+
+## Props
+
+<PropsTable of={BentoStories} />
+
+Every attribute of the native `div` passes through. With `asChild` the grid goes on the only child, such as a `ul` with its `li` cells.
+
+## Accessibility
+
+- [1.3.1 Info and Relationships](https://www.w3.org/TR/WCAG22/#info-and-relationships). Structure shown visually is also in the markup. With `asChild` on a list, the cells stay list items.
+- [1.4.10 Reflow](https://www.w3.org/TR/WCAG22/#reflow). Content fits 320 CSS pixels with no horizontal scroll. On a narrow screen the cells stack in one column.
+
+Bento has no keyboard interaction.
+
+## Content
+
+- **Cells:** of the same kind and a similar length.
+- **Order:** the most important first; it is the reading order.
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Use a list for items.
+        <PracticeExample>
+          <code>{'<Bento asChild><ul>…</ul></Bento>'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Leave them as loose blocks.
+        <PracticeExample>
+          <code>{'<Bento><div /><div /></Bento>'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Join cells with borders.
+        <PracticeExample>
+          <code>{'<Bento cells>…</Bento>'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Join cards.
+        <PracticeExample>
+          <code>{'<Bento cells><Card /></Bento>'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Keep the cells alike.
+        <PracticeExample>
+          <code>{'<Bento><Card /><Card /></Bento>'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Mix kinds.
+        <PracticeExample>
+          <code>{'<Bento><Card /><Button /></Bento>'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Let the grid choose the columns.
+        <PracticeExample>
+          <code>{'<Bento>…</Bento>'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Fix them.
+        <PracticeExample>
+          <code>{'<Bento className="grid-cols-4" />'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>
