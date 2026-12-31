@@ -1,0 +1,270 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import * as ToastRegionStories from './toast-region.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
+import { ComponentTokens, PracticeExample, PropsTable, ThemePreview } from '@/foundations/blocks';
+
+<Meta of={ToastRegionStories} />
+
+# ToastRegion
+
+## Overview
+
+**Status:** `beta`
+
+A toast region is the corner of the window where the [Toast](?path=/docs/molecules-toast--docs) messages show.
+
+Render it once in the app and add messages with the `useToasts` hook.
+
+## When to use
+
+- **Once in each app:** near its root.
+- **A message in the page:** Use [Notice](?path=/docs/molecules-notice--docs) instead.
+
+## Anatomy
+
+1. **Region:** fixed to a corner.
+2. **Messages:** one over the other, the newest last.
+
+<ThemePreview of={ToastRegionStories.Playground} layout="light" />
+
+## Variants
+
+It takes one of two corners.
+
+### Bottom
+
+The default.
+
+**When to use:** most apps.
+
+**When not to use:** an app with buttons in that corner.
+
+<ThemePreview of={ToastRegionStories.Playground} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Distance', token: '--w-layout-float-offset' }]} />
+
+### Top
+
+With `placement="top-end"`.
+
+**When to use:** an app with forms and buttons at the foot.
+
+**When not to use:** covering the menu of the account.
+
+<ThemePreview of={ToastRegionStories.TopEnd} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Distance', token: '--w-layout-float-offset' }]} />
+
+### Added by the hook
+
+`show` adds a message and `dismiss` takes it out.
+
+**When to use:** every product.
+
+**When not to use:** a list the product keeps by hand.
+
+<ThemePreview of={ToastRegionStories.Live} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Message', component: 'Molecules/Toast' }]} />
+
+## Sizes
+
+### Default
+
+384 px, or the window less its margins.
+
+**When to use:** every app.
+
+**When not to use:** a message as wide as the page.
+
+<ThemePreview of={ToastRegionStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Width', value: '384px' },
+    { part: 'Gap', token: '--w-layout-float-gap' },
+  ]}
+/>
+
+## States
+
+It shows as many messages as there are.
+
+### Several
+
+They stack.
+
+**When to use:** two actions in a row.
+
+**When not to use:** a list of news.
+
+<ThemePreview of={ToastRegionStories.Several} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap', token: '--w-layout-float-gap' }]} />
+
+### Focus
+
+The button of a message has keyboard focus.
+
+**When to use:** shown by the browser.
+
+**When not to use:** never removed or restyled.
+
+<ThemePreview of={ToastRegionStories.Focus} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Focus outline width', token: '--w-focus-ring-width' },
+    { part: 'Focus outline offset', token: '--w-focus-ring-offset' },
+    { part: 'Focus outline colour', token: '--w-color-focus-ring', utility: 'outline-focus' },
+  ]}
+/>
+
+## Responsive
+
+### Phone
+
+It takes the window less its margins.
+
+**Applies:** container below 768 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={ToastRegionStories.Playground} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Width', value: 'the window less its margins' }]} />
+
+### Tablet
+
+384 px.
+
+**Applies:** container from 768 to 1023 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={ToastRegionStories.Playground} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Width', value: 'the window less its margins' }]} />
+
+### Desktop
+
+Nothing changes.
+
+**Applies:** container from 1024 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={ToastRegionStories.Playground} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Width', value: 'the window less its margins' }]} />
+
+## Shared tokens
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Layer', token: '--w-z-index-toast', utility: 'z-(--w-z-index-toast)' }]}
+/>
+
+## Props
+
+<PropsTable of={ToastRegionStories} />
+
+Every attribute of the native `section` passes through. While a modal dialog is open, the region moves inside it.
+
+## Accessibility
+
+- [1.3.1 Info and Relationships](https://www.w3.org/TR/WCAG22/#info-and-relationships). Structure shown visually is also in the markup. It is a region with a name.
+- [2.1.1 Keyboard](https://www.w3.org/TR/WCAG22/#keyboard). Every function works from a keyboard. It can be reached while a modal dialog is open.
+- [4.1.3 Status Messages](https://www.w3.org/TR/WCAG22/#status-messages). A status message is announced without moving focus. What it says is announced without moving the focus.
+
+<table>
+  <thead>
+    <tr>
+      <th>Key</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <kbd>Tab</kbd>
+      </td>
+      <td>Moves through the buttons of the messages.</td>
+    </tr>
+  </tbody>
+</table>
+
+## Content
+
+- **Name:** Notifications, in the language of the page.
+- **Messages:** one for each action.
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Render it once.
+        <PracticeExample>
+          <code>{'<App><ToastRegion /></App>'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Render one on each page.
+        <PracticeExample>
+          <code>{'<Page><ToastRegion /></Page>'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Take out the ones that left.
+        <PracticeExample>
+          <code>{'onDismiss={dismiss}'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Leave them in the list.
+        <PracticeExample>
+          <code>{'onDismiss={() => {}}'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Use the hook.
+        <PracticeExample>
+          <code>{'useToasts()'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Build the list by hand.
+        <PracticeExample>
+          <code>{'useState([])'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Keep one corner.
+        <PracticeExample>
+          <code>{'placement="top-end"'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Change it on each page.
+        <PracticeExample>
+          <code>{'placement={corner}'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>

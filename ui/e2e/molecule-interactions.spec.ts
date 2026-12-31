@@ -29,7 +29,7 @@ test('code block wraps long content within the viewport', async ({ page }) => {
 for (const story of ['dialog', 'confirmdialog']) {
   test(`${story} has a responsive panel`, async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 700 });
-    await page.goto(`/iframe.html?id=molecules-${story}--default&viewMode=story`);
+    await page.goto(`/iframe.html?id=molecules-${story}--over-the-page&viewMode=story`);
     const trigger = page.locator('[data-button]').first();
     await expect(trigger).toBeVisible();
     await trigger.click();
@@ -45,10 +45,10 @@ for (const story of ['dialog', 'confirmdialog']) {
 }
 
 test('confirmation dialog traps focus and restores it when cancelled', async ({ page }) => {
-  await page.goto('/iframe.html?id=molecules-confirmdialog--default&viewMode=story');
-  const open = page.getByRole('button', { name: 'Open confirmation' }).first();
+  await page.goto('/iframe.html?id=molecules-confirmdialog--over-the-page&viewMode=story');
+  const open = page.getByRole('button', { name: 'Delete Agenda' });
   await open.click();
-  const dialog = page.getByRole('dialog', { name: 'Remove item?' });
+  const dialog = page.getByRole('dialog', { name: 'Delete Agenda?' });
   await expect(dialog).toBeVisible();
   await page.keyboard.press('Tab');
   await expect(dialog.locator(':focus')).toHaveCount(1);

@@ -1,14 +1,7 @@
 import { act, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
-import {
-  Breadcrumbs,
-  IconButton,
-  PageLoader,
-  Tooltip,
-  internalNavigation,
-  pageLoaderTiming,
-} from '@/.';
+import { Breadcrumbs, IconButton, Tooltip, internalNavigation, pageLoaderTiming } from '@/.';
 
 describe('Tooltip', () => {
   it('describes its trigger, opens on focus and closes with Escape', async () => {
@@ -73,29 +66,6 @@ describe('Breadcrumbs', () => {
     expect(screen.queryByRole('link', { name: 'Post' })).toBeNull();
     expect(screen.getByText('Post')).toHaveAttribute('aria-current', 'page');
     expect(screen.getByText('Section')).not.toHaveAttribute('aria-current');
-  });
-});
-
-describe('PageLoader', () => {
-  it('covers the page while active and announces it', () => {
-    const { container, rerender } = render(<PageLoader active mark="/mark.png" />);
-    const loader = container.querySelector('.w-page-loader')!;
-    expect(loader).toHaveAttribute('data-active');
-    expect(loader).not.toHaveAttribute('data-surface');
-    expect(container.querySelector('.w-page-loader__bar')).not.toBeNull();
-    expect(screen.getByRole('status')).toHaveTextContent('Loading page');
-    rerender(<PageLoader active={false} mark="/mark.png" />);
-    expect(loader).not.toHaveAttribute('data-active');
-    expect(screen.getByRole('status')).toBeEmptyDOMElement();
-  });
-
-  it('uses the theme canvas and supports hiding the bar', () => {
-    const { container } = render(
-      <PageLoader active label="Please wait" mark="/mark.png" progress={false} tone="canvas" />,
-    );
-    expect(container.querySelector('.w-page-loader')).not.toHaveAttribute('data-surface');
-    expect(container.querySelector('.w-page-loader__bar')).toBeNull();
-    expect(screen.getByRole('status')).toHaveTextContent('Please wait');
   });
 });
 

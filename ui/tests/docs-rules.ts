@@ -205,21 +205,8 @@ export const standardSections = [
  * both surfaces. The list only shrinks; every other folder follows standardPageProblems.
  */
 export const legacyPages: ReadonlySet<string> = new Set([
-  'molecules/action-bar',
-  'molecules/avatar-upload',
-  'molecules/card',
-  'molecules/composer',
-  'molecules/cookie-consent',
-  'molecules/data-state',
   'molecules/date-input',
-  'molecules/dialog',
-  'molecules/figure',
-  'molecules/file-upload',
-  'molecules/money',
-  'molecules/page-loader',
   'molecules/stat',
-  'molecules/tag-input',
-  'molecules/toast',
   'organisms/agenda',
   'organisms/article-header',
   'organisms/author-card',

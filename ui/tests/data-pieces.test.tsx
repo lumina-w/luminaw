@@ -1,36 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
-import { DataState, FilterToolbar, ResponsiveTabs } from '@/.';
-
-const messages = {
-  loadingLabel: 'Cargando',
-  error: { title: 'Falló', action: <button type="button">Reintentar</button> },
-  empty: { title: 'Vacío', description: 'Crea uno' },
-};
-
-describe('DataState', () => {
-  it('switches between loading, error, empty and the data', () => {
-    const { rerender, container } = render(<DataState status="loading" {...messages} />);
-    expect(container.querySelector('[aria-busy="true"]')).not.toBeNull();
-    rerender(<DataState status="error" {...messages} />);
-    expect(screen.getByText('Falló')).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Reintentar' })).toBeInTheDocument();
-    rerender(<DataState status="empty" {...messages} />);
-    expect(screen.getByText('Crea uno')).toBeInTheDocument();
-    rerender(
-      <DataState status="ready" {...messages}>
-        datos
-      </DataState>,
-    );
-    expect(container).toHaveTextContent('datos');
-    expect(container.querySelector('.w-data-state')).toBeNull();
-  });
-
-  it('shows a custom loading view', () => {
-    render(<DataState status="loading" {...messages} loading={<span>esqueleto</span>} />);
-    expect(screen.getByText('esqueleto')).toBeInTheDocument();
-  });
-});
+import { FilterToolbar, ResponsiveTabs } from '@/.';
 
 describe('FilterToolbar', () => {
   it('renders only the parts given and clears', () => {

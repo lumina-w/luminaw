@@ -1,0 +1,320 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import * as ComposerStories from './composer.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
+import { ComponentTokens, PracticeExample, PropsTable, ThemePreview } from '@/foundations/blocks';
+
+<Meta of={ComposerStories} />
+
+# Composer
+
+## Overview
+
+**Status:** `beta`
+
+A composer is a field to write a message, with a button to send it.
+
+It is a [Textarea](?path=/docs/atoms-textarea--docs) that grows with the text and an [IconButton](?path=/docs/atoms-iconbutton--docs).
+
+## When to use
+
+- **A conversation:** a message to a person or to an agent.
+- **A comment:** under an article or in a thread.
+- **A long text in a form:** Use [Textarea](?path=/docs/atoms-textarea--docs) instead.
+
+## Anatomy
+
+1. **Field:** one line that grows.
+2. **Button:** sends the text.
+
+<ThemePreview of={ComposerStories.Playground} layout="light" />
+
+## Variants
+
+It is the same everywhere; the text changes.
+
+### Empty
+
+With an example of what to write.
+
+**When to use:** the start of a message.
+
+**When not to use:** an example that repeats the label.
+
+<ThemePreview of={ComposerStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Field', component: 'Atoms/Textarea' },
+    { part: 'Button', component: 'Atoms/IconButton', value: 'secondary' },
+  ]}
+/>
+
+### Written
+
+The button can send.
+
+**When to use:** the person wrote something.
+
+**When not to use:** a text the product wrote for them.
+
+<ThemePreview of={ComposerStories.Written} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Field', component: 'Atoms/Textarea' }]} />
+
+## Sizes
+
+### Default
+
+One size; the field grows with its lines.
+
+**When to use:** every conversation.
+
+**When not to use:** a full article.
+
+<ThemePreview of={ComposerStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Field', component: 'Atoms/Textarea', token: '--w-size-input' },
+    { part: 'Gap', token: '--w-space-2', utility: 'gap-2' },
+  ]}
+/>
+
+## States
+
+The field and the button share the state.
+
+### Focus
+
+The field has keyboard focus.
+
+**When to use:** shown by the browser.
+
+**When not to use:** never removed or restyled.
+
+<ThemePreview of={ComposerStories.Focus} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Focus outline width', token: '--w-focus-ring-width' },
+    { part: 'Focus outline offset', token: '--w-focus-ring-offset' },
+    { part: 'Focus outline colour', token: '--w-color-focus-ring', utility: 'outline-focus' },
+  ]}
+/>
+
+### Nothing written
+
+The button says that there is nothing to send.
+
+**When to use:** the field is empty.
+
+**When not to use:** an error; nothing went wrong.
+
+<ThemePreview of={ComposerStories.Empty} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Reason', component: 'Atoms/Tooltip' }]} />
+
+### Sending
+
+With `loading`, the button waits.
+
+**When to use:** the message is on its way.
+
+**When not to use:** the answer; show it in the conversation.
+
+<ThemePreview of={ComposerStories.Loading} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Button', component: 'Atoms/IconButton' }]} />
+
+### Disabled
+
+Nobody can write, and it says why.
+
+**When to use:** a closed conversation.
+
+**When not to use:** while it sends.
+
+<ThemePreview of={ComposerStories.Disabled} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Field', component: 'Atoms/Textarea' },
+    { part: 'Button', component: 'Atoms/IconButton' },
+  ]}
+/>
+
+## Responsive
+
+### Phone
+
+The field takes the width the button leaves.
+
+**Applies:** container below 768 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={ComposerStories.Narrow} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Field', utility: 'flex-1', value: 'the container' }]}
+/>
+
+### Tablet
+
+Nothing changes.
+
+**Applies:** container from 768 to 1023 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={ComposerStories.Narrow} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Field', utility: 'flex-1', value: 'the container' }]}
+/>
+
+### Desktop
+
+Nothing changes.
+
+**Applies:** container from 1024 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={ComposerStories.Narrow} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Field', utility: 'flex-1', value: 'the container' }]}
+/>
+
+## Shared tokens
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap', token: '--w-space-2', utility: 'gap-2' }]} />
+
+## Props
+
+<PropsTable
+  of={ComposerStories}
+  requiredWhen={{
+    disabledReason: 'When disabled is true',
+    loadingReason: 'When loading is true',
+  }}
+/>
+
+Every attribute of the native `form` passes through, except `onSubmit`.
+
+## Accessibility
+
+- [2.1.1 Keyboard](https://www.w3.org/TR/WCAG22/#keyboard). Every function works from a keyboard. Enter sends; Shift with Enter breaks the line.
+- [3.3.2 Labels or Instructions](https://www.w3.org/TR/WCAG22/#labels-or-instructions). A field that needs input has a label or instructions. The field has a name, and the button says what is missing.
+- [4.1.2 Name, Role, Value](https://www.w3.org/TR/WCAG22/#name-role-value). Controls expose their name, role and state. The button says why it waits or cannot send.
+
+<table>
+  <thead>
+    <tr>
+      <th>Key</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <kbd>Enter</kbd>
+      </td>
+      <td>Sends the message.</td>
+    </tr>
+    <tr>
+      <td>
+        <kbd>Shift and Enter</kbd>
+      </td>
+      <td>Starts a new line.</td>
+    </tr>
+    <tr>
+      <td>
+        <kbd>Tab</kbd>
+      </td>
+      <td>Moves to the button.</td>
+    </tr>
+  </tbody>
+</table>
+
+## Content
+
+- **Label:** what the person writes: Message.
+- **Example:** short: Write a message.
+- **Button:** Send.
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Show the message at once.
+        <PracticeExample>
+          <code>{'onSend={add}'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Leave the person in doubt.
+        <PracticeExample>
+          <code>{'onSend={wait}'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Say why it is closed.
+        <PracticeExample>
+          <code>{'disabledReason="The conversation is closed"'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Hide the field.
+        <PracticeExample>
+          <code>{'null'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Name the field.
+        <PracticeExample>
+          <code>{'label="Message"'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Trust the example.
+        <PracticeExample>
+          <code>{'placeholder="Message"'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Keep what was not sent.
+        <PracticeExample>
+          <code>{'onSend={retry}'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Lose it when it fails.
+        <PracticeExample>
+          <code>{'onSend={() => {}}'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>

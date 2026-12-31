@@ -158,10 +158,11 @@ function PhotoSection({ user, jobTitle }: { user: UserSummary; jobTitle: string 
 
   const uploadProps = {
     size: 'xl' as const,
-    uploadLabel: busy === 'upload' ? p.uploadingPhoto : p.changePhoto,
+    uploadLabel: p.changePhoto,
     accept: PHOTO_ACCEPT,
     inputName: 'photo',
     busy: busy === 'upload',
+    busyReason: p.uploadingPhoto,
     onFiles: upload,
     onReject: () => notify('danger', p.fileTypeTitle, p.fileTypeError),
   };

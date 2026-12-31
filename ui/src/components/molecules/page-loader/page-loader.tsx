@@ -1,51 +1,59 @@
+import type { ComponentProps } from 'react';
+import { VisuallyHidden } from '@/components/atoms/visually-hidden/visually-hidden';
 import { cn } from '@/lib/cn';
 
-export type PageLoaderTone = 'brand' | 'canvas';
-
-export interface PageLoaderProps {
-  /** Shown while true; it fades out when it turns false. */
+export interface PageLoaderProps extends Omit<ComponentProps<'div'>, 'children'> {
+  /** Covers the page while it is true, and fades out when it stops. */
   active: boolean;
-  /** Brand mark URL (`@luminaw/ui/brands/<brand>/icon-192.png`). */
+  /** What is loading, announced while it is active, such as "Loading the page". */
+  label: string;
+  /** The address of the mark of the brand. */
   mark: string;
-  /** @deprecated The loader now always follows the current theme. */
-  tone?: PageLoaderTone;
-  /** Draws the loading bar under the mark; enabled by default. */
+  /** Draws a bar under the mark that fills while the page loads. */
   progress?: boolean;
-  /** Announced while active ("Loading page"). */
-  label?: string;
-  className?: string;
 }
 
 /**
- * Full-screen cover for the first load and for navigation between pages: the mark breathes
- * and the loading bar fills.
- * Render it once at the top of the body and drive
- * `active` with `pageLoaderTiming` and `internalNavigation`.
+ * A cover for the first load and for the change of page: the mark breathes and a bar fills. Render
+ * it once, at the start of the page, and drive `active`.
  */
 export function PageLoader({
   active,
+  className,
+  label,
   mark,
   progress = true,
-  label = 'Loading page',
-  className,
+  ...props
 }: PageLoaderProps) {
   return (
     <>
       <div
         aria-hidden="true"
-        className={cn('w-page-loader', className)}
+        data-page-loader=""
         data-active={active || undefined}
+        className={cn(
+          'group/loader pointer-events-none invisible fixed inset-0 z-(--w-z-index-loader) flex flex-col items-center justify-center gap-(--w-gap-loader) bg-canvas opacity-0 transition-[opacity,visibility] duration-(--w-duration-slow) ease-exit data-active:pointer-events-auto data-active:visible data-active:opacity-100 data-active:transition-none',
+          className,
+        )}
+        {...props}
       >
-        <img alt="" className="w-page-loader__mark" height={48} src={mark} width={48} />
+        <img
+          alt=""
+          className="h-auto w-(--w-size-loader-mark) group-data-active/loader:animate-[w-pulse_var(--w-duration-pulse)_var(--w-easing-standard)_infinite]"
+          height={48}
+          src={mark}
+          width={48}
+        />
         {progress && (
-          <span className="w-page-loader__bar">
-            <span className="w-page-loader__fill" />
+          <span
+            data-page-loader-bar=""
+            className="h-(--w-size-progress) w-(--w-size-loader-bar) overflow-hidden bg-(--w-color-border-default)"
+          >
+            <span className="block h-full w-0 bg-accent group-data-active/loader:animate-[w-fill_var(--w-duration-page)_var(--w-easing-standard)_forwards]" />
           </span>
         )}
       </div>
-      <span className="w-sr-only" role="status">
-        {active ? label : ''}
-      </span>
+      <VisuallyHidden role="status">{active ? label : ''}</VisuallyHidden>
     </>
   );
 }

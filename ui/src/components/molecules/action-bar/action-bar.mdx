@@ -1,0 +1,335 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import * as ActionBarStories from './action-bar.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
+import { ComponentTokens, PracticeExample, PropsTable, ThemePreview } from '@/foundations/blocks';
+
+<Meta of={ActionBarStories} />
+
+# ActionBar
+
+## Overview
+
+**Status:** `beta`
+
+An action bar groups what a person can do with a record.
+
+Its actions are a [Button](?path=/docs/atoms-button--docs) each, and those that do not fit go into a [DropdownMenu](?path=/docs/molecules-dropdownmenu--docs).
+
+## When to use
+
+- **The actions of a record:** a proposal, a task, a post.
+- **The buttons of a form:** Use [Button](?path=/docs/atoms-button--docs) instead, under the last field.
+- **Many actions in a row of a table:** Use [DropdownMenu](?path=/docs/molecules-dropdownmenu--docs) instead.
+
+## Anatomy
+
+1. **Main action:** filled, at the end of the row.
+2. **Other actions:** with a border.
+3. **Menu (optional):** at the start, with the rest.
+
+<ThemePreview of={ActionBarStories.Playground} layout="light" />
+
+## Variants
+
+The bar sets the look of each action from its place and its tone.
+
+### Two or three actions
+
+All of them are buttons.
+
+**When to use:** most records.
+
+**When not to use:** one action alone.
+
+<ThemePreview of={ActionBarStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Main action', component: 'Atoms/Button', value: 'primary' },
+    { part: 'Others', component: 'Atoms/Button', value: 'secondary' },
+  ]}
+/>
+
+### With a menu
+
+Past `visible`, the actions go into a menu.
+
+**When to use:** a record with many actions.
+
+**When not to use:** hiding the main one.
+
+<ThemePreview of={ActionBarStories.WithMenu} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Menu', component: 'Molecules/DropdownMenu' }]} />
+
+### Leads with a deletion
+
+The first has `tone="danger"`.
+
+**When to use:** a screen to delete something.
+
+**When not to use:** a record in use.
+
+<ThemePreview of={ActionBarStories.MainDanger} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Main action', component: 'Atoms/Button', value: 'danger' }]}
+/>
+
+### Deletion after others
+
+It is quiet: red text and no icon.
+
+**When to use:** any record that can be deleted.
+
+**When not to use:** the only action.
+
+<ThemePreview of={ActionBarStories.QuietDanger} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Action', component: 'Atoms/Button', value: 'dangerGhost' }]}
+/>
+
+### At the end
+
+With `align="end"`.
+
+**When to use:** the foot of a dialog or of a card.
+
+**When not to use:** the start of a page.
+
+<ThemePreview of={ActionBarStories.AlignEnd} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Position', utility: 'justify-end', value: 'the end' }]}
+/>
+
+## Sizes
+
+### Default
+
+One size, with small buttons.
+
+**When to use:** every bar.
+
+**When not to use:** the main button of a page.
+
+<ThemePreview of={ActionBarStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Height', component: 'Atoms/Button', token: '--w-size-control-sm', value: 'sm' },
+    { part: 'Gap', token: '--w-space-2', utility: 'gap-2' },
+  ]}
+/>
+
+## States
+
+Each action has its state.
+
+### Loading
+
+The action runs; its button ignores clicks and says what it does.
+
+**When to use:** an action that takes time.
+
+**When not to use:** loading the page.
+
+<ThemePreview of={ActionBarStories.Loading} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Button', component: 'Atoms/Button' }]} />
+
+### Disabled
+
+It keeps the focus and says why.
+
+**When to use:** an action that needs a step first.
+
+**When not to use:** an action the person never has.
+
+<ThemePreview of={ActionBarStories.Disabled} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Button', component: 'Atoms/Button' }]} />
+
+### Focus
+
+A button has keyboard focus.
+
+**When to use:** shown by the browser.
+
+**When not to use:** never removed or restyled.
+
+<ThemePreview of={ActionBarStories.Focus} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Focus outline width', token: '--w-focus-ring-width' },
+    { part: 'Focus outline offset', token: '--w-focus-ring-offset' },
+    { part: 'Focus outline colour', token: '--w-color-focus-ring', utility: 'outline-focus' },
+  ]}
+/>
+
+## Responsive
+
+### Phone
+
+The buttons wrap and the main one takes the first line.
+
+**Applies:** container below 768 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={ActionBarStories.LongText} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Lines', utility: 'flex-wrap-reverse', value: 'the main action first' }]}
+/>
+
+### Tablet
+
+Nothing changes.
+
+**Applies:** container from 768 to 1023 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={ActionBarStories.LongText} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Lines', utility: 'flex-wrap-reverse', value: 'the main action first' }]}
+/>
+
+### Desktop
+
+Nothing changes.
+
+**Applies:** container from 1024 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={ActionBarStories.LongText} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Lines', utility: 'flex-wrap-reverse', value: 'the main action first' }]}
+/>
+
+## Shared tokens
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap', token: '--w-space-2', utility: 'gap-2' }]} />
+
+## Props
+
+<PropsTable of={ActionBarStories} />
+
+Every attribute of the native `div` passes through.
+
+## Accessibility
+
+- [1.3.1 Info and Relationships](https://www.w3.org/TR/WCAG22/#info-and-relationships). Structure shown visually is also in the markup. It is a group with a name.
+- [2.1.1 Keyboard](https://www.w3.org/TR/WCAG22/#keyboard). Every function works from a keyboard. Every action is a button, a link or an item of a menu.
+- [4.1.2 Name, Role, Value](https://www.w3.org/TR/WCAG22/#name-role-value). Controls expose their name, role and state. An action that waits or cannot run says why.
+
+<table>
+  <thead>
+    <tr>
+      <th>Key</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <kbd>Tab</kbd>
+      </td>
+      <td>Moves through the buttons.</td>
+    </tr>
+    <tr>
+      <td>
+        <kbd>Enter or Space</kbd>
+      </td>
+      <td>Runs the action or opens the menu.</td>
+    </tr>
+  </tbody>
+</table>
+
+## Content
+
+- **Name of the group:** what the actions are about.
+- **Actions:** a verb, with its object when the bar has several subjects.
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Order by importance.
+        <PracticeExample>
+          <code>{'[approve, edit]'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Order by alphabet.
+        <PracticeExample>
+          <code>{'[archive, approve]'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Keep three in sight.
+        <PracticeExample>
+          <code>{'visible={3}'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Show eight buttons.
+        <PracticeExample>
+          <code>{'visible={8}'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Explain a disabled action.
+        <PracticeExample>
+          <code>{'disabledReason="Add a price first"'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Leave it with no reason.
+        <PracticeExample>
+          <code>{'disabledReason=""'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Use one main action.
+        <PracticeExample>
+          <code>{'actions={[approve]}'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Add a second filled button.
+        <PracticeExample>
+          <code>{'<Button>Send</Button>'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>

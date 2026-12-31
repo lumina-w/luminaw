@@ -1,149 +1,69 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { useState } from 'react';
-import { Modes } from '@/components/story-kit';
-import { Card, ProductCard, ArticleCard, ProjectCard } from '@/components/molecules/card/card';
-import logo from '@/brands/wavival/source/mark.webp';
+import cover from '@/brands/lumina-w/generated/og-image.png';
+import { Heading } from '@/components/atoms/heading';
+import { Text } from '@/components/atoms/text';
+import { Card } from '@/components/molecules/card';
+import { Figure } from '@/components/molecules/figure';
 
-const meta = { title: 'Molecules/Card', tags: ['experimental'], component: Card } satisfies Meta<
-  typeof Card
->;
+const content = (
+  <>
+    <Heading level={3}>Web design</Heading>
+    <Text tone="secondary">A site that loads fast and is easy to change.</Text>
+  </>
+);
+const picture = <Figure alt="Lúmina W" ratio="og" src={cover} />;
+
+// Only Docs and Playground are listed; the other stories are tested and shown by the Docs page.
+const meta = {
+  title: 'Molecules/Card',
+  component: Card,
+  tags: ['beta'],
+  args: { children: content },
+  argTypes: { children: { control: false }, media: { control: false } },
+  decorators: [
+    (Story) => (
+      <div className="w-72 max-w-full">
+        <Story />
+      </div>
+    ),
+  ],
+} satisfies Meta<typeof Card>;
+
 export default meta;
-type Story = StoryObj;
-const image = { src: logo, alt: 'Example cover' };
-export const Default: Story = {
-  render: () => (
-    <Modes>
-      <Card>
-        <h3>Example</h3>
-        <p>A short description.</p>
-      </Card>
-    </Modes>
-  ),
-};
+type Story = StoryObj<typeof meta>;
 
-function ArticleExample({
-  featured = false,
-  horizontal = false,
-  tall = false,
-}: {
-  featured?: boolean;
-  horizontal?: boolean;
-  tall?: boolean;
-}) {
-  const [saved, setSaved] = useState(false);
-  return (
-    <ArticleCard
-      image={image}
-      category={{ label: 'Technology', href: '#category' }}
-      title="An example article"
-      href="#article"
-      description="A short introduction to the article."
-      author={{ name: 'Ana Torres', meta: 'Editor' }}
-      meta={[
-        { id: 'date', children: 'December 3, 2026' },
-        { id: 'time', children: '6 min read', icon: 'clock' },
-      ]}
-      featured={featured}
-      featuredLabel="Featured"
-      readLabel="Read article"
-      tall={tall}
-      layout={horizontal ? 'horizontal' : 'grid'}
-      saved={saved}
-      saveLabel={saved ? 'Remove bookmark' : 'Save article'}
-      onSave={() => setSaved(!saved)}
-    />
-  );
-}
-export const Article: Story = {
-  render: () => (
-    <Modes stacked>
-      <ArticleExample horizontal />
-    </Modes>
-  ),
+export const Playground: Story = {};
+
+export const Flat: Story = {
+  tags: ['!dev'],
+  args: { variant: 'flat' },
 };
-export const FeaturedArticle: Story = {
-  render: () => (
-    <Modes stacked>
-      <ArticleExample featured />
-    </Modes>
-  ),
+export const MediaEdge: Story = {
+  tags: ['!dev'],
+  args: { media: picture },
 };
-export const Product: Story = {
-  render: () => (
-    <Modes>
-      <ProductCard
-        image={image}
-        status="live"
-        statusLabel="Live"
-        title="Example product"
-        tagline="A platform for your team"
-        description="A short product description."
-        featuresLabel="Features"
-        features={['Manage your work', 'See progress at a glance']}
-        chips={[
-          { value: 'web', label: 'Web' },
-          { value: 'cloud', label: 'Cloud' },
-        ]}
-        action={{ href: '#product', label: 'Explore product' }}
-        note="Available online."
-      />
-    </Modes>
-  ),
+export const MediaInset: Story = {
+  tags: ['!dev'],
+  args: { media: picture, mediaPlacement: 'inset' },
 };
-const brief = [
-  { id: 'challenge', label: 'Challenge', content: 'Organize complex work.' },
-  { id: 'solution', label: 'Solution', content: 'A focused platform.' },
-];
-export const Project: Story = {
-  render: () => (
-    <Modes>
-      <ProjectCard
-        image={image}
-        index={1}
-        status="Live"
-        title="Example project"
-        href="#case"
-        linkLabel="Read case study"
-        brief={brief}
-        stack="Stack: React · TypeScript"
-      />
-    </Modes>
-  ),
+export const Spacious: Story = {
+  tags: ['!dev'],
+  args: { padding: 'spacious' },
 };
-export const FeaturedProject: Story = {
-  render: () => (
-    <Modes>
-      <ProjectCard
-        image={image}
-        index={1}
-        status="Live"
-        title="Example project"
-        href="#case"
-        linkLabel="Read case study"
-        brief={brief}
-        stack="Stack: React · TypeScript"
-        featured
-        featuredLabel="Featured"
-      />
-    </Modes>
-  ),
+export const AsSection: Story = {
+  tags: ['!dev'],
+  args: { asChild: true, children: <section aria-label="Plan">{content}</section> },
 };
-export const WideProject: Story = {
-  render: () => (
-    <Modes stacked>
-      <ProjectCard
-        image={image}
-        index={1}
-        status="Live"
-        title="Example project"
-        href="#case"
-        linkLabel="Read case study"
-        brief={brief}
-        stack="Stack: React · TypeScript"
-        wide
-        featured
-        featuredLabel="Featured"
-      />
-    </Modes>
-  ),
+export const LongText: Story = {
+  tags: ['!dev'],
+  args: {
+    children: (
+      <>
+        <Heading level={3}>A studio that turns the work of a small team into software</Heading>
+        <Text tone="secondary">
+          Design, code and support from the same people, from the first sketch to the last fix.
+        </Text>
+      </>
+    ),
+  },
 };

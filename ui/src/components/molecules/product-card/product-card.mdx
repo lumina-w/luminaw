@@ -1,0 +1,284 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import * as ProductCardStories from './product-card.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
+import { ComponentTokens, PracticeExample, PropsTable, ThemePreview } from '@/foundations/blocks';
+
+<Meta of={ProductCardStories} />
+
+# ProductCard
+
+## Overview
+
+**Status:** `beta`
+
+A product card presents a product: its status, what it does and the way to it.
+
+It is a [Card](?path=/docs/molecules-card--docs) with a [Figure](?path=/docs/molecules-figure--docs), a [StatusBadge](?path=/docs/atoms-statusbadge--docs), a [Heading](?path=/docs/atoms-heading--docs), [Text](?path=/docs/atoms-text--docs), a [List](?path=/docs/atoms-list--docs), a [ChipList](?path=/docs/molecules-chiplist--docs) and a [Button](?path=/docs/atoms-button--docs).
+
+## When to use
+
+- **A product of the company:** the page that lists them.
+- **A piece of work:** Use [ProjectCard](?path=/docs/molecules-projectcard--docs) instead.
+- **Any other content:** Use [Card](?path=/docs/molecules-card--docs) instead.
+
+## Anatomy
+
+1. **Image (optional):** a picture of the product.
+2. **Status:** available or not yet.
+3. **Name and tagline:** what it is.
+4. **Description and features:** what it does.
+5. **Chips (optional):** short facts.
+6. **Button and note:** the next step and its terms.
+
+<ThemePreview of={ProductCardStories.Playground} layout="light" />
+
+## Variants
+
+`status` changes the border and the button.
+
+### Available
+
+A green line on top and the main button.
+
+**When to use:** people can use it today.
+
+**When not to use:** a product in private testing.
+
+<ThemePreview of={ProductCardStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Line', token: '--w-color-status-success', utility: 'border-t-success' },
+    { part: 'Button', component: 'Atoms/Button', value: 'primary' },
+  ]}
+/>
+
+### Not yet
+
+A dashed border and a secondary button.
+
+**When to use:** a product on its way.
+
+**When not to use:** an idea with no date.
+
+<ThemePreview of={ProductCardStories.Soon} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Border', utility: 'border-dashed', value: 'dashed' },
+    { part: 'Button', component: 'Atoms/Button', value: 'secondary' },
+  ]}
+/>
+
+### With an image
+
+With `image`.
+
+**When to use:** the product has a screen to show.
+
+**When not to use:** a picture that says nothing.
+
+<ThemePreview of={ProductCardStories.WithImage} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Image', component: 'Molecules/Figure' }]} />
+
+### With chips
+
+With `chips`.
+
+**When to use:** where it runs or what it needs.
+
+**When not to use:** features.
+
+<ThemePreview of={ProductCardStories.WithChips} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Chips', component: 'Molecules/ChipList' }]} />
+
+## Sizes
+
+### Default
+
+One size; it is as wide as its container.
+
+**When to use:** a grid of one or two columns.
+
+**When not to use:** a narrow side column.
+
+<ThemePreview of={ProductCardStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Padding', utility: 'p-9', value: '36px' },
+    { part: 'Gap', token: '--w-space-4', utility: 'gap-4' },
+  ]}
+/>
+
+## States
+
+ProductCard is static: it has no hover, focus or pressed state.
+
+### Default
+
+The only state.
+
+**When to use:** always.
+
+**When not to use:** opening the product from the whole surface.
+
+<ThemePreview of={ProductCardStories.Playground} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Button', component: 'Atoms/Button' }]} />
+
+## Responsive
+
+### Phone
+
+The image reaches the borders of the card.
+
+**Applies:** window below 768 px.
+
+**Behaviour:** `change`.
+
+<ThemePreview of={ProductCardStories.WithImage} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Image', utility: 'max-md:-mx-9', value: 'to the border' }]}
+/>
+
+### Tablet
+
+The image sits inside the padding.
+
+**Applies:** window from 768 to 1023 px.
+
+**Behaviour:** `change`.
+
+<ThemePreview of={ProductCardStories.WithImage} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Image', utility: 'w-full', value: 'inside the padding' }]}
+/>
+
+### Desktop
+
+Nothing changes.
+
+**Applies:** window from 1024 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={ProductCardStories.WithImage} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Image', utility: 'w-full', value: 'inside the padding' }]}
+/>
+
+## Shared tokens
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    {
+      part: 'Surface',
+      component: 'Molecules/Card',
+      token: '--w-color-bg-surface',
+      utility: 'bg-surface',
+    },
+    { part: 'Title', token: '--w-font-heading-md-size', utility: 'text-heading-md' },
+    { part: 'Note', token: '--w-color-text-secondary', utility: 'text-fg-muted' },
+  ]}
+/>
+
+## Props
+
+<PropsTable of={ProductCardStories} />
+
+Every attribute of the native `article` passes through.
+
+## Accessibility
+
+- [1.3.1 Info and Relationships](https://www.w3.org/TR/WCAG22/#info-and-relationships). Structure shown visually is also in the markup. It is an `article` with a heading, and the features are a list with a name.
+- [1.4.1 Use of Color](https://www.w3.org/TR/WCAG22/#use-of-color). Color is not the only way to convey information. The status is a word; the border only repeats it.
+- [2.4.4 Link Purpose (In Context)](https://www.w3.org/TR/WCAG22/#link-purpose-in-context). The purpose of a link is clear from its text or context. The button names the product.
+
+ProductCard has no keyboard interaction.
+
+## Content
+
+- **Tagline:** what it is, in up to six words.
+- **Features:** three to five lines that start with a verb.
+- **Button:** names the product: See Agenda.
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Name the product in the button.
+        <PracticeExample>
+          <code>{'See Agenda'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Write a loose verb.
+        <PracticeExample>
+          <code>{'Learn more'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Say what people can do.
+        <PracticeExample>
+          <code>{'Takes bookings'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        List technology.
+        <PracticeExample>
+          <code>{'Built with React'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Say when it is not ready.
+        <PracticeExample>
+          <code>{'status="soon"'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Show it as available.
+        <PracticeExample>
+          <code>{'status="live"'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Keep the note short.
+        <PracticeExample>
+          <code>{'No card needed.'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Hide a condition in it.
+        <PracticeExample>
+          <code>{'Price may change.'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>

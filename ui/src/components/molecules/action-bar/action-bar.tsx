@@ -1,98 +1,103 @@
 import type { LucideIcon } from 'lucide-react';
-import type { DisabledState } from '@/lib/disabled';
-import { Button, type ButtonIconProps } from '@/components/atoms/button';
+import type { ComponentProps } from 'react';
+import { Button, type ButtonIconProps } from '@/components/atoms/button/button';
 import { DropdownMenu } from '@/components/molecules/dropdown-menu/dropdown-menu';
 import { cn } from '@/lib/cn';
+import type { DisabledState } from '@/lib/disabled';
 
 export type ActionBarAction = DisabledState & {
-  id: string;
-  /** Starts with its verb ("Approve", "Send to agent"). */
-  label: string;
-  icon: LucideIcon;
-  onSelect?: () => void;
+  /** Makes the action a link to this address. */
   href?: string;
-  tone?: 'default' | 'danger';
+  /** The icon before the text. */
+  icon: LucideIcon;
+  /** A key unique among the actions. */
+  id: string;
+  /** What the action does, a verb and its object. */
+  label: string;
+  /** Shows a spinner on the button and ignores clicks. */
   loading?: boolean;
-  /** What is running, in the tooltip of the button; without it, the label. */
+  /** What is running, in the tooltip of the button; the label without it. */
   loadingReason?: string;
+  /** Called when the person chooses the action. */
+  onSelect?: () => void;
+  /** `danger` for an action that deletes or cannot be undone. */
+  tone?: 'danger' | 'default';
 };
 
-export interface ActionBarProps {
-  /** Names the group ("Task actions"). */
-  label: string;
-  /** In order of importance: the first is the primary button. */
+export interface ActionBarProps extends Omit<ComponentProps<'div'>, 'children' | 'role'> {
+  /** The actions by importance: the first is the main one. */
   actions: readonly ActionBarAction[];
-  /** How many stay as buttons; the rest go into a "More" menu. */
-  visible?: number;
+  /** The edge of the container the bar lines up with. */
+  align?: 'end' | 'start';
+  /** What the actions are about, such as "Actions of the proposal". */
+  label: string;
+  /** The name of the button that opens the rest of the actions. */
   moreLabel: string;
-  align?: 'start' | 'end';
-  className?: string;
+  /** How many actions stay as buttons; the others go into a menu. */
+  visible?: number;
+}
+
+/** The look of an action: the main one is filled, and one that deletes is quiet unless it leads. */
+function lookOf({ icon, tone }: ActionBarAction, main: boolean): ButtonIconProps {
+  if (tone === 'danger') return main ? { variant: 'danger', icon } : { variant: 'dangerGhost' };
+  return { variant: main ? 'primary' : 'secondary', icon };
 }
 
 /**
- * The moves a record allows, as buttons: the first is primary, the next secondary, and past
- * `visible` they collapse into a menu. Buttons sit by variant, the primary on the right and the
- * menu on the left. Wraps on small screens.
+ * The actions a record allows. The main one sits at the end of the row, and those that do not fit
+ * in `visible` go into a menu at the start.
  */
 export function ActionBar({
-  label,
   actions,
-  visible = 3,
-  moreLabel,
   align = 'start',
   className,
+  label,
+  moreLabel,
+  visible = 3,
+  ...props
 }: ActionBarProps) {
-  const shown = actions.slice(0, visible);
   const rest = actions.slice(visible);
   return (
     <div
       role="group"
       aria-label={label}
-      className={cn('w-action-bar', `w-action-bar--${align}`, className)}
+      data-action-bar={align}
+      // Wrapped the other way round, so a main action that does not fit takes the first line.
+      className={cn(
+        'flex flex-wrap-reverse items-center gap-2',
+        align === 'end' && 'justify-end',
+        className,
+      )}
+      {...props}
     >
       {rest.length > 0 && (
         <DropdownMenu
-          label={moreLabel}
           icon="dots-three"
           iconOnly
-          variant="ghost"
-          align="start"
           items={rest.map(
-            ({ label: text, icon, onSelect, href, tone, disabled, disabledReason }) =>
-              disabled
-                ? {
-                    label: text,
-                    icon,
-                    onSelect,
-                    href,
-                    danger: tone === 'danger',
-                    disabled,
-                    disabledReason,
-                  }
-                : { label: text, icon, onSelect, href, danger: tone === 'danger' },
+            ({ disabled, disabledReason, href, icon, label: text, onSelect, tone }) => ({
+              disabled: disabled ?? false,
+              disabledReason: disabledReason ?? '',
+              danger: tone === 'danger',
+              href,
+              icon,
+              label: text,
+              onSelect,
+            }),
           )}
+          label={moreLabel}
         />
       )}
-      {/* Lowest first, so the primary ends on the right. */}
-      {shown
-        .map((action, index) => ({ action, index }))
-        .reverse()
-        .map(({ action, index }) => {
-          const { id, label: text, icon, onSelect, href, tone } = action;
-          // A destructive action that is not the main one stays quiet: danger text, no icon.
-          const look: ButtonIconProps =
-            tone === 'danger'
-              ? index === 0
-                ? { variant: 'danger', icon }
-                : { variant: 'dangerGhost' }
-              : { variant: index === 0 ? 'primary' : 'secondary', icon };
-          const { disabled, disabledReason, loading = false, loadingReason = text } = action;
-          const state = disabled ? { disabled, disabledReason } : {};
+      {actions
+        .slice(0, visible)
+        .map((action, index) => {
+          const { disabled, disabledReason, href, id, label: text, loading = false } = action;
           const shared = {
-            ...look,
-            ...state,
+            ...lookOf(action, index === 0),
+            disabled: disabled ?? false,
+            disabledReason: disabledReason ?? '',
             loading,
-            loadingReason,
+            loadingReason: action.loadingReason ?? text,
             size: 'sm',
           } as const;
           return href ? (
@@ -100,11 +105,12 @@ export function ActionBar({
               <a href={href}>{text}</a>
             </Button>
           ) : (
-            <Button key={id} onClick={onSelect} {...shared}>
+            <Button key={id} onClick={action.onSelect} {...shared}>
               {text}
             </Button>
           );
-        })}
+        })
+        .reverse()}
     </div>
   );
 }

@@ -50,9 +50,9 @@ describe('StatGrid and SectionCard', () => {
     ];
     const { container, rerender } = render(<StatGrid items={items} label="Este mes" />);
     expect(screen.getByRole('group', { name: 'Este mes' })).toBeInTheDocument();
-    expect(container.querySelectorAll('.w-card')).toHaveLength(2);
+    expect(container.querySelectorAll('[data-card]')).toHaveLength(2);
     rerender(<StatGrid items={items} framed={false} />);
-    expect(container.querySelectorAll('.w-card')).toHaveLength(0);
+    expect(container.querySelectorAll('[data-card]')).toHaveLength(0);
     expect(screen.queryByRole('group')).toBeNull();
   });
 

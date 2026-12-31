@@ -7,7 +7,7 @@ import { Textarea } from '@/components/atoms/textarea';
 import { Select, type SelectOption } from '@/components/atoms/select';
 import { DateInput, type DateInputLabels } from '@/components/molecules/date-input/date-input';
 import { Field } from '@/components/molecules/field/field';
-import { MoneyInput } from '@/components/molecules/money/money-input';
+import { MoneyInput } from '@/components/molecules/money-input/money-input';
 import { TagInput } from '@/components/molecules/tag-input/tag-input';
 import { Form } from '@/components/organisms/form/form';
 import { cn } from '@/lib/cn';

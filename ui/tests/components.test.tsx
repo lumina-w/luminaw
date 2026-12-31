@@ -1,14 +1,13 @@
-import { Mail, Trash2 } from 'lucide-react';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { Mail } from 'lucide-react';
+import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import { execFileSync } from 'node:child_process';
 import { mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import {
-  AvatarUpload,
   Checkbox,
   ErrorText,
   HelperText,
@@ -25,9 +24,6 @@ import {
   brandFiles,
   brands,
   iconNames,
-  ConfirmDialog,
-  Card,
-  Dialog,
   Field,
 } from '@/.';
 
@@ -88,57 +84,6 @@ describe('Form controls', () => {
     expect(screen.getByRole('checkbox', { name: 'News' })).not.toHaveAttribute('aria-invalid');
     await userEvent.click(screen.getByText('Idea'));
     expect(screen.getByRole('radio', { name: 'Idea' })).toBeChecked();
-  });
-});
-
-describe('AvatarUpload', () => {
-  it('opens the file selector from the button on the avatar and passes the files', () => {
-    const onFiles = vi.fn();
-    const { container } = render(
-      <AvatarUpload name="Ana Torres" size="xl" uploadLabel="Change photo" onFiles={onFiles} />,
-    );
-    expect(screen.getByText('AT')).toHaveAttribute('data-size', 'xl');
-    const input = container.querySelector('input[type="file"]') as HTMLInputElement;
-    const pick = vi.spyOn(input, 'click');
-    fireEvent.click(screen.getByRole('button', { name: 'Change photo' }));
-    expect(pick).toHaveBeenCalledOnce();
-    const file = new File(['img'], 'me.png', { type: 'image/png' });
-    fireEvent.change(input, { target: { files: [file] } });
-    expect(onFiles).toHaveBeenCalledWith([file]);
-  });
-
-  it('sends files outside accept to onReject, whatever the picker allowed', () => {
-    const onFiles = vi.fn();
-    const onReject = vi.fn();
-    const { container } = render(
-      <AvatarUpload
-        name="Ana"
-        uploadLabel="Change photo"
-        accept="image/png,image/jpeg,.webp"
-        onFiles={onFiles}
-        onReject={onReject}
-      />,
-    );
-    const input = container.querySelector('input[type="file"]') as HTMLInputElement;
-    const shell = new File(['#!/bin/sh'], 'run.sh', { type: 'application/x-sh' });
-    const php = new File(['<?php'], 'x.php', { type: 'application/x-php' });
-    fireEvent.change(input, { target: { files: [shell, php] } });
-    expect(onReject).toHaveBeenCalledWith([shell, php]);
-    expect(onFiles).not.toHaveBeenCalled();
-    const webp = new File(['img'], 'me.WEBP', { type: '' });
-    fireEvent.change(input, { target: { files: [webp] } });
-    expect(onFiles).toHaveBeenCalledWith([webp]);
-  });
-
-  it('ignores clicks while busy', () => {
-    const { container } = render(
-      <AvatarUpload name="Ana" uploadLabel="Change photo" onFiles={() => undefined} busy />,
-    );
-    const pick = vi.spyOn(container.querySelector('input')!, 'click');
-    const button = screen.getByRole('button', { name: 'Change photo' });
-    expect(button).toHaveAttribute('aria-busy', 'true');
-    fireEvent.click(button);
-    expect(pick).not.toHaveBeenCalled();
   });
 });
 
@@ -228,137 +173,5 @@ describe('Field placeholder', () => {
       </Field>,
     );
     expect(screen.getByLabelText('Email')).toHaveAttribute('placeholder', 'name@luminaw.co');
-  });
-});
-
-describe('Card padding', () => {
-  it('is spacious only when asked', () => {
-    const { rerender } = render(<Card padding="spacious">Body</Card>);
-    expect(screen.getByText('Body')).toHaveClass('w-card--spacious');
-    rerender(<Card>Body</Card>);
-    expect(screen.getByText('Body')).not.toHaveClass('w-card--spacious');
-  });
-});
-
-describe('Dialog', () => {
-  it('centres itself and lets a narrow one grow with its content', () => {
-    const css = readFileSync(resolve('src/styles/components.css'), 'utf8');
-    expect(css).toMatch(/\.w-dialog \{[^}]*margin: auto;/);
-    expect(css).toMatch(/\.w-dialog--sm \{[^}]*width: fit-content;/);
-  });
-
-  it('takes the narrow panel width only when asked', () => {
-    const { rerender } = render(
-      <Dialog open title="Sign in" onClose={() => {}} size="sm">
-        <p>Body</p>
-      </Dialog>,
-    );
-    expect(screen.getByRole('dialog', { hidden: true })).toHaveClass('w-dialog--sm');
-    rerender(
-      <Dialog open title="Sign in" onClose={() => {}}>
-        <p>Body</p>
-      </Dialog>,
-    );
-    expect(screen.getByRole('dialog', { hidden: true })).not.toHaveClass('w-dialog--sm');
-  });
-
-  function renderDialog() {
-    const onClose = vi.fn();
-    render(
-      <Dialog open title="Edit profile" onClose={onClose}>
-        <p>Body</p>
-      </Dialog>,
-    );
-    const dialog = screen.getByRole('dialog', { hidden: true });
-    dialog.getBoundingClientRect = () =>
-      ({ left: 100, right: 300, top: 100, bottom: 300, width: 200, height: 200 }) as DOMRect;
-    return { dialog, onClose };
-  }
-
-  it('closes on a click on the backdrop', () => {
-    const { dialog, onClose } = renderDialog();
-    fireEvent.mouseDown(dialog, { clientX: 20, clientY: 20 });
-    fireEvent.click(dialog, { clientX: 20, clientY: 20 });
-    expect(onClose).toHaveBeenCalledOnce();
-  });
-
-  it('stays open on clicks inside, and on a press that starts inside and ends outside', () => {
-    const { dialog, onClose } = renderDialog();
-    fireEvent.mouseDown(dialog, { clientX: 150, clientY: 150 });
-    fireEvent.click(dialog, { clientX: 150, clientY: 150 });
-    const body = screen.getByText('Body');
-    fireEvent.mouseDown(body, { clientX: 150, clientY: 150 });
-    fireEvent.click(body, { clientX: 150, clientY: 150 });
-    fireEvent.mouseDown(dialog, { clientX: 150, clientY: 150 });
-    fireEvent.click(dialog, { clientX: 20, clientY: 20 });
-    expect(onClose).not.toHaveBeenCalled();
-  });
-});
-
-describe('ConfirmDialog', () => {
-  it('confirms a destructive action with a red trash button and a loading state', () => {
-    const onConfirm = vi.fn();
-    const { rerender } = render(
-      <ConfirmDialog
-        open
-        tone="danger"
-        title="Delete Acme?"
-        confirmLabel="Delete"
-        cancelLabel="Cancel"
-        onClose={() => undefined}
-        onConfirm={onConfirm}
-      >
-        This cannot be undone.
-      </ConfirmDialog>,
-    );
-    const confirm = screen.getByRole('button', { name: 'Delete', hidden: true });
-    expect(confirm).toHaveAttribute('data-button', 'danger');
-    expect(confirm.querySelector('svg')?.innerHTML).toBe(
-      document
-        .createRange()
-        .createContextualFragment(renderToStaticMarkup(<Icon icon={Trash2} />))
-        .querySelector('svg')?.innerHTML,
-    );
-    fireEvent.click(confirm);
-    expect(onConfirm).toHaveBeenCalledOnce();
-    rerender(
-      <ConfirmDialog
-        open
-        tone="danger"
-        title="Delete Acme?"
-        confirmLabel="Delete"
-        cancelLabel="Cancel"
-        loading
-        loadingReason="Deleting"
-        onClose={() => undefined}
-        onConfirm={onConfirm}
-      >
-        This cannot be undone.
-      </ConfirmDialog>,
-    );
-    const busy = screen.getByRole('button', { name: 'Delete', hidden: true });
-    expect(busy).toHaveAccessibleDescription('Deleting');
-    expect(busy).toHaveAttribute('aria-busy', 'true');
-    fireEvent.click(busy);
-    expect(onConfirm).toHaveBeenCalledOnce();
-  });
-
-  it('keeps the default confirmation blue with a check icon', () => {
-    render(
-      <ConfirmDialog
-        open
-        title="Publish?"
-        confirmLabel="Publish"
-        cancelLabel="Cancel"
-        onClose={() => undefined}
-        onConfirm={() => undefined}
-      >
-        It becomes public.
-      </ConfirmDialog>,
-    );
-    expect(screen.getByRole('button', { name: 'Publish', hidden: true })).toHaveAttribute(
-      'data-button',
-      'primary',
-    );
   });
 });

@@ -1,0 +1,333 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import * as TagInputStories from './tag-input.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
+import { ComponentTokens, PracticeExample, PropsTable, ThemePreview } from '@/foundations/blocks';
+
+<Meta of={TagInputStories} />
+
+# TagInput
+
+## Overview
+
+**Status:** `beta`
+
+A tag input turns what a person types into tags.
+
+Each tag has an [Icon](?path=/docs/atoms-icon--docs) to take it out, and the limit is a [Text](?path=/docs/atoms-text--docs). Put it in a [Field](?path=/docs/molecules-field--docs) to give it a label.
+
+## When to use
+
+- **Free words that sort something:** the topics of an article.
+- **Several options of a closed list:** Use [Checkbox](?path=/docs/atoms-checkbox--docs) instead.
+- **Filters of a list:** Use [FilterBar](?path=/docs/molecules-filterbar--docs) instead.
+- **Tags to read:** Use [ChipList](?path=/docs/molecules-chiplist--docs) instead.
+
+## Anatomy
+
+1. **Tags:** each with a button to take it out.
+2. **Field:** after the last tag.
+3. **Limit (optional):** when no more fit.
+
+<ThemePreview of={TagInputStories.Playground} layout="light" />
+
+## Variants
+
+It offers tags or not.
+
+### With tags
+
+The tags before the field.
+
+**When to use:** editing.
+
+**When not to use:** a list of ten or more.
+
+<ThemePreview of={TagInputStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Tag', token: '--w-color-accent-subtle', utility: 'bg-accent-subtle' },
+    { part: 'Button', component: 'Atoms/Icon' },
+  ]}
+/>
+
+### Empty
+
+With an example.
+
+**When to use:** a new form.
+
+**When not to use:** an example that repeats the label.
+
+<ThemePreview of={TagInputStories.Empty} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Example', token: '--w-color-text-secondary', utility: 'text-fg-muted' }]}
+/>
+
+### With suggestions
+
+With `suggestions`, the list of the browser.
+
+**When to use:** words the team already uses.
+
+**When not to use:** a closed list.
+
+<ThemePreview of={TagInputStories.WithSuggestions} />
+
+<ComponentTokens componentColumn rows={[{ part: 'List', value: 'the browser' }]} />
+
+## Sizes
+
+### Default
+
+The height of a field; it grows with its lines.
+
+**When to use:** every form.
+
+**When not to use:** a toolbar.
+
+<ThemePreview of={TagInputStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Height', token: '--w-size-input', utility: 'min-h-(--w-size-input)' },
+    { part: 'Gap', utility: 'gap-1.5', value: '6px' },
+  ]}
+/>
+
+## States
+
+The field shows its state on the whole box.
+
+### Focus
+
+The field has keyboard focus.
+
+**When to use:** shown by the browser.
+
+**When not to use:** never removed or restyled.
+
+<ThemePreview of={TagInputStories.Focus} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Focus outline width', token: '--w-focus-ring-width' },
+    { part: 'Focus outline offset', token: '--w-focus-ring-offset' },
+    { part: 'Focus outline colour', token: '--w-color-focus-ring', utility: 'outline-focus' },
+  ]}
+/>
+
+### Full
+
+With `max`, no more tags fit and it says so.
+
+**When to use:** a list with a limit.
+
+**When not to use:** an error; nothing is wrong.
+
+<ThemePreview of={TagInputStories.Full} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Limit', component: 'Atoms/Text' }]} />
+
+### Invalid
+
+With `invalid`.
+
+**When to use:** a tag is wrong; say why in the field.
+
+**When not to use:** a repeated tag; it is not added.
+
+<ThemePreview of={TagInputStories.Invalid} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Border', token: '--w-color-status-danger', utility: 'border-danger' }]}
+/>
+
+## Responsive
+
+### Phone
+
+The tags wrap and the box grows.
+
+**Applies:** container below 768 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={TagInputStories.LongText} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Width', value: 'the container' },
+    { part: 'Lines', utility: 'flex-wrap', value: 'those it needs' },
+  ]}
+/>
+
+### Tablet
+
+Nothing changes.
+
+**Applies:** container from 768 to 1023 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={TagInputStories.LongText} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Width', value: 'the container' },
+    { part: 'Lines', utility: 'flex-wrap', value: 'those it needs' },
+  ]}
+/>
+
+### Desktop
+
+Nothing changes.
+
+**Applies:** container from 1024 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={TagInputStories.LongText} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Width', value: 'the container' },
+    { part: 'Lines', utility: 'flex-wrap', value: 'those it needs' },
+  ]}
+/>
+
+## Shared tokens
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Border', token: '--w-color-border-strong', utility: 'border-border-strong' },
+    { part: 'Surface', token: '--w-color-bg-input', utility: 'bg-(--w-color-bg-input)' },
+    { part: 'Tag', token: '--w-font-chip-size', utility: 'text-chip' },
+  ]}
+/>
+
+## Props
+
+<PropsTable of={TagInputStories} />
+
+The attributes of the native `input` pass through to the field.
+
+## Accessibility
+
+- [2.1.1 Keyboard](https://www.w3.org/TR/WCAG22/#keyboard). Every function works from a keyboard. Tags are added and taken out with the keyboard.
+- [3.3.1 Error Identification](https://www.w3.org/TR/WCAG22/#error-identification). An error is identified and described in text. A wrong value is marked on the field.
+- [3.3.2 Labels or Instructions](https://www.w3.org/TR/WCAG22/#labels-or-instructions). A field that needs input has a label or instructions. The limit is written and described by the field.
+- [4.1.2 Name, Role, Value](https://www.w3.org/TR/WCAG22/#name-role-value). Controls expose their name, role and state. The button of each tag says which one it takes out.
+
+<table>
+  <thead>
+    <tr>
+      <th>Key</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <kbd>Enter or comma</kbd>
+      </td>
+      <td>Adds what is written.</td>
+    </tr>
+    <tr>
+      <td>
+        <kbd>Backspace</kbd>
+      </td>
+      <td>Takes out the last tag when the field is empty.</td>
+    </tr>
+    <tr>
+      <td>
+        <kbd>Tab</kbd>
+      </td>
+      <td>Adds what is written and moves on.</td>
+    </tr>
+  </tbody>
+</table>
+
+## Content
+
+- **Label:** what the tags are: Topics.
+- **Button:** the verb and the tag: Remove Finance.
+- **Limit:** how many fit: Three at most.
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Say how many fit.
+        <PracticeExample>
+          <code>{'limitText="Three at most"'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Lock it in silence.
+        <PracticeExample>
+          <code>{'max={3}'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Name the tag in the button.
+        <PracticeExample>
+          <code>{'`Remove ${tag}`'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Repeat one name.
+        <PracticeExample>
+          <code>{`() => 'Remove'`}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Offer known words.
+        <PracticeExample>
+          <code>{'suggestions={topics}'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Let each person invent them.
+        <PracticeExample>
+          <code>{'suggestions={[]}'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Keep the tags short.
+        <PracticeExample>
+          <code>{`['Finance']`}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Write sentences.
+        <PracticeExample>
+          <code>{`['All about finance']`}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>

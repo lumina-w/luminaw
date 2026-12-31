@@ -1,26 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import { Figure, Stat } from '@/.';
-
-describe('Figure', () => {
-  it('renders image, ratio, bar and caption', () => {
-    const { container } = render(
-      <Figure accentBar alt="Portrait" caption="Fig. 01" ratio="4/5" src="/a.png" />,
-    );
-    const image = screen.getByRole('img', { name: 'Portrait' });
-    expect(image).toHaveAttribute('loading', 'lazy');
-    expect(container.querySelector('.w-figure__frame')).toHaveClass(
-      'w-figure__frame--4-5',
-      'w-figure__frame--bar',
-    );
-    expect(screen.getByText('Fig. 01').tagName.toLowerCase()).toBe('figcaption');
-  });
-
-  it('renders without caption', () => {
-    const { container } = render(<Figure alt="" src="/a.png" />);
-    expect(container.querySelector('figcaption')).toBeNull();
-  });
-});
+import { Stat } from '@/.';
 
 describe('Stat', () => {
   it('colors the trend by meaning', () => {

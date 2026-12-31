@@ -1,0 +1,315 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import * as AvatarUploadStories from './avatar-upload.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
+import { ComponentTokens, PracticeExample, PropsTable, ThemePreview } from '@/foundations/blocks';
+
+<Meta of={AvatarUploadStories} />
+
+# AvatarUpload
+
+## Overview
+
+**Status:** `beta`
+
+An avatar upload shows the photo of a person and lets them change it.
+
+It is an [Avatar](?path=/docs/atoms-avatar--docs) with an [IconButton](?path=/docs/atoms-iconbutton--docs) on its edge.
+
+## When to use
+
+- **The photo of the person who signed in:** their profile.
+- **A photo that cannot change:** Use [Avatar](?path=/docs/atoms-avatar--docs) instead.
+- **Other files:** Use [FileUpload](?path=/docs/molecules-fileupload--docs) instead.
+
+## Anatomy
+
+1. **Photo:** or the initials.
+2. **Button:** round, over the lower edge.
+
+<ThemePreview of={AvatarUploadStories.Playground} layout="light" />
+
+## Variants
+
+The person has a photo or not.
+
+### Initials
+
+With no `src`.
+
+**When to use:** the person has no photo.
+
+**When not to use:** a photo that failed to load; it falls back alone.
+
+<ThemePreview of={AvatarUploadStories.Playground} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Avatar', component: 'Atoms/Avatar' }]} />
+
+### Photo
+
+With `src`.
+
+**When to use:** the person has one.
+
+**When not to use:** the logo of a company.
+
+<ThemePreview of={AvatarUploadStories.Photo} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Avatar', component: 'Atoms/Avatar' }]} />
+
+## Sizes
+
+`size` is that of the avatar; the button does not change.
+
+### Extra large
+
+The size for a profile.
+
+**When to use:** the page of the profile.
+
+**When not to use:** a row.
+
+<ThemePreview of={AvatarUploadStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Avatar', component: 'Atoms/Avatar', token: '--w-size-avatar-xl', value: 'xl' },
+    { part: 'Button', token: '--w-size-control-sm', utility: 'size-(--w-size-control-sm)' },
+  ]}
+/>
+
+### Large
+
+The smallest that leaves room for the button.
+
+**When to use:** a form.
+
+**When not to use:** a smaller photo: the button covers it.
+
+<ThemePreview of={AvatarUploadStories.Large} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Avatar', component: 'Atoms/Avatar', token: '--w-size-avatar-lg', value: 'lg' }]}
+/>
+
+## States
+
+The states are those of the button.
+
+### Hover
+
+A pointer is over the button.
+
+**When to use:** shown by the browser.
+
+**When not to use:** showing the button; it is always there.
+
+<ThemePreview of={AvatarUploadStories.Hover} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Button', component: 'Atoms/IconButton' }]} />
+
+### Focus
+
+The button has keyboard focus.
+
+**When to use:** shown by the browser.
+
+**When not to use:** never removed or restyled.
+
+<ThemePreview of={AvatarUploadStories.Focus} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Focus outline width', token: '--w-focus-ring-width' },
+    { part: 'Focus outline offset', token: '--w-focus-ring-offset' },
+    { part: 'Focus outline colour', token: '--w-color-focus-ring', utility: 'outline-focus' },
+  ]}
+/>
+
+### Uploading
+
+With `busy`, the button shows a spinner and says what runs.
+
+**When to use:** while the photo uploads.
+
+**When not to use:** loading the page.
+
+<ThemePreview of={AvatarUploadStories.Busy} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Button', component: 'Atoms/IconButton' },
+    { part: 'Reason', component: 'Atoms/Tooltip' },
+  ]}
+/>
+
+## Responsive
+
+### Phone
+
+It never shrinks next to a long text.
+
+**Applies:** container below 768 px.
+
+**Behaviour:** `fixed`.
+
+<ThemePreview of={AvatarUploadStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Size', utility: 'flex-none', value: 'its own' }]}
+/>
+
+### Tablet
+
+Nothing changes.
+
+**Applies:** container from 768 to 1023 px.
+
+**Behaviour:** `fixed`.
+
+<ThemePreview of={AvatarUploadStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Size', utility: 'flex-none', value: 'its own' }]}
+/>
+
+### Desktop
+
+Nothing changes.
+
+**Applies:** container from 1024 px.
+
+**Behaviour:** `fixed`.
+
+<ThemePreview of={AvatarUploadStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Size', utility: 'flex-none', value: 'its own' }]}
+/>
+
+## Shared tokens
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Shadow of the button', token: '--w-shadow-floating' },
+    {
+      part: 'Border of the button',
+      token: '--w-color-border-strong',
+      utility: 'border-border-strong',
+    },
+  ]}
+/>
+
+## Props
+
+<PropsTable
+  of={AvatarUploadStories}
+  requiredWhen={{
+    busyReason: 'When busy is true',
+  }}
+/>
+
+It takes every prop of [Avatar](?path=/docs/atoms-avatar--docs). `accept` only filters by type and extension: check the content of the file on the server.
+
+## Accessibility
+
+- [2.1.1 Keyboard](https://www.w3.org/TR/WCAG22/#keyboard). Every function works from a keyboard. The button opens the picker of the device.
+- [4.1.2 Name, Role, Value](https://www.w3.org/TR/WCAG22/#name-role-value). Controls expose their name, role and state. The button has a name; the native input is hidden.
+- [4.1.3 Status Messages](https://www.w3.org/TR/WCAG22/#status-messages). A status message is announced without moving focus. The button says that the photo is uploading.
+
+<table>
+  <thead>
+    <tr>
+      <th>Key</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <kbd>Enter or Space</kbd>
+      </td>
+      <td>Opens the picker.</td>
+    </tr>
+  </tbody>
+</table>
+
+## Content
+
+- **Button:** a verb and its object: Change the photo.
+- **Limits:** write the formats and the size near it.
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Say what happens.
+        <PracticeExample>
+          <code>{'busyReason="Uploading the photo"'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Only spin.
+        <PracticeExample>
+          <code>{'busyReason=""'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Explain a file it rejects.
+        <PracticeExample>
+          <code>{'onReject={explain}'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Ignore it in silence.
+        <PracticeExample>
+          <code>{'onReject={undefined}'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Use it at a large size.
+        <PracticeExample>
+          <code>{'size="xl"'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Use it in a row.
+        <PracticeExample>
+          <code>{'size="sm"'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Check the file on the server.
+        <PracticeExample>
+          <code>{'accept="image/png"'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Trust the name of the file.
+        <PracticeExample>
+          <code>{'photo.png'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>

@@ -5,13 +5,9 @@ import {
   Bento,
   Byline,
   Card,
-  ProductCard,
   ArticleCard,
-  ProjectCard,
   ChipList,
-  CookieConsent,
   EmptyState,
-  FileUpload,
   FilterBar,
   FloatingActions,
   Footer,
@@ -204,72 +200,6 @@ describe('section pieces', () => {
     expect(metadata?.querySelector('.w-icon')).toBeInTheDocument();
     expect(metadata?.textContent).toContain('6 min read');
   });
-  it('renders the product, article and project card content and independent save control', async () => {
-    const save = vi.fn();
-    render(
-      <>
-        <ProductCard
-          image={{ src: '/product.png', alt: 'Product cover' }}
-          status="live"
-          statusLabel="Live"
-          title="Product"
-          tagline="Tagline"
-          description="Description"
-          featuresLabel="Features"
-          features={['Feature']}
-          chips={[{ value: 'web', label: 'Web' }]}
-          action={{ href: '/product', label: 'Explore' }}
-          note="Product note"
-        />
-        <ArticleCard
-          image={{ src: '/article.png', alt: 'Article cover' }}
-          category={{ label: 'News', href: '/news' }}
-          title="Article"
-          href="/article"
-          description="Excerpt"
-          author={{ name: 'Author' }}
-          saved={false}
-          saveLabel="Save article"
-          onSave={save}
-          layout="horizontal"
-        />
-        <ProjectCard
-          index={1}
-          status="Live"
-          title="Project"
-          href="/project"
-          linkLabel="Read case"
-          brief={[{ id: 'challenge', label: 'Challenge', content: 'Example' }]}
-          stack="Stack"
-          featured
-          featuredLabel="Featured"
-        />
-      </>,
-    );
-    expect(screen.getByText('Feature')).toBeInTheDocument();
-    expect(screen.getByText('Product note')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Explore' })).toHaveAttribute('href', '/product');
-    await userEvent.click(screen.getByRole('button', { name: 'Save article' }));
-    expect(save).toHaveBeenCalledOnce();
-    expect(screen.getByRole('link', { name: 'Read case' })).toHaveAttribute('href', '/project');
-    expect(screen.getByText('Featured')).toBeInTheDocument();
-  });
-  it('renders media and independent links in edge and inset cards', () => {
-    const { rerender } = render(
-      <Card media={<img src="/cover.png" alt="Cover" />}>
-        <a href="/article">Article</a>
-      </Card>,
-    );
-    expect(screen.getByRole('img', { name: 'Cover' })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Article' })).toHaveAttribute('href', '/article');
-    expect(screen.getByRole('article')).toHaveClass('w-card--media-edge');
-    rerender(
-      <Card media={<img src="/cover.png" alt="Cover" />} mediaPlacement="inset">
-        Product
-      </Card>,
-    );
-    expect(screen.getByRole('article')).toHaveClass('w-card--media-inset');
-  });
   it('preserves content semantics and independent actions', () => {
     render(
       <>
@@ -337,73 +267,9 @@ describe('section pieces', () => {
 });
 
 describe('interactive molecules', () => {
-  it('passes selected files to the caller', async () => {
-    const onFiles = vi.fn();
-    const file = new File(['image'], 'photo.png', { type: 'image/png' });
-    render(
-      <FileUpload label="Choose image" accept="image/png" onFiles={onFiles} hint="PNG only" />,
-    );
-    expect(screen.getByRole('button', { name: 'Choose image' })).toHaveAttribute(
-      'data-button',
-      'ghost',
-    );
-    await userEvent.upload(screen.getByLabelText('Choose image'), file);
-    expect(onFiles).toHaveBeenCalledWith([file]);
-    expect(screen.getByLabelText('Choose image')).toHaveAccessibleDescription('PNG only');
-  });
-  it('sends distinct consent choices to the caller', async () => {
-    const accept = vi.fn();
-    const reject = vi.fn();
-    const preferences = vi.fn();
-    render(
-      <CookieConsent
-        label="Cookies"
-        acceptLabel="Accept"
-        rejectLabel="Reject"
-        preferencesLabel="Cookie preferences"
-        onPreferences={preferences}
-        onAccept={accept}
-        onReject={reject}
-      >
-        Choose cookies.
-      </CookieConsent>,
-    );
-    const region = screen.getByRole('region', { name: 'Cookies' });
-    const text = region.querySelector('.w-cookie-consent__text')!;
-    expect(text).toHaveTextContent('Choose cookies.');
-    expect(text.querySelector('button')).toHaveTextContent('Cookie preferences');
-    const actions = region.querySelector('.w-cookie-consent__actions')!.querySelectorAll('button');
-    expect(Array.from(actions, (button) => button.textContent)).toEqual(['Reject', 'Accept']);
-    await userEvent.click(screen.getByRole('button', { name: 'Cookie preferences' }));
-    expect(preferences).toHaveBeenCalledOnce();
-    await userEvent.click(screen.getByRole('button', { name: 'Reject' }));
-    expect(reject).toHaveBeenCalledOnce();
-    expect(accept).not.toHaveBeenCalled();
-  });
   it('exposes marquee items once and has no pause control', () => {
     render(<Marquee items={['Design', 'Code']} label="Topics" />);
     expect(screen.getAllByRole('listitem')).toHaveLength(2);
     expect(screen.queryByRole('button')).toBeNull();
-  });
-});
-
-describe('Card asChild', () => {
-  it('renders the child as the card and keeps the media and the body inside it', () => {
-    const ref = { current: null as HTMLElement | null };
-    render(
-      <Card asChild media={<img alt="Cover" src="/cover.png" />} ref={ref} className="mine">
-        <section aria-label="Plan">Content</section>
-      </Card>,
-    );
-    const card = screen.getByRole('region', { name: 'Plan' });
-    expect(card).toHaveClass('w-card', 'w-card--media', 'mine');
-    expect(ref.current).toBe(card);
-    expect(card.querySelector('.w-card__media img')).toHaveAttribute('alt', 'Cover');
-    expect(card.querySelector('.w-card__body')).toHaveTextContent('Content');
-  });
-
-  it('is an article by default', () => {
-    render(<Card>Content</Card>);
-    expect(screen.getByText('Content').tagName).toBe('ARTICLE');
   });
 });

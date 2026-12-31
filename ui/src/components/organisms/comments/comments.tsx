@@ -70,6 +70,7 @@ export function Comments({
   maxDepth = 3,
   className,
 }: CommentsProps) {
+  const sending = pending ? ({ loading: true, loadingReason: labels.send } as const) : {};
   const [replyingTo, setReplyingTo] = useState<string | null>(null);
 
   function renderList(list: readonly CommentItem[], depth: number): ReactNode {
@@ -117,7 +118,7 @@ export function Comments({
                 sendLabel={labels.send}
                 emptyReason={labels.emptyReason}
                 placeholder={placeholder}
-                pending={pending}
+                {...sending}
                 onSend={(text) => {
                   onReply(item.id, text);
                   setReplyingTo(null);
@@ -151,7 +152,7 @@ export function Comments({
           sendLabel={labels.send}
           emptyReason={labels.emptyReason}
           placeholder={placeholder}
-          pending={pending}
+          {...sending}
           onSend={onSubmit}
         />
       ) : (

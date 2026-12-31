@@ -1,46 +1,57 @@
 'use client';
 
-import { useId, useState, type KeyboardEvent } from 'react';
+import { X } from 'lucide-react';
+import { type ComponentProps, type KeyboardEvent, useId, useState } from 'react';
 import { Icon } from '@/components/atoms/icon/icon';
-import { Text } from '@/components/atoms/text';
+import { Text } from '@/components/atoms/text/text';
 import { cn } from '@/lib/cn';
 import { describedBy } from '@/lib/disabled';
 
-export interface TagInputProps {
-  value: readonly string[];
-  onValueChange: (value: string[]) => void;
-  /** Most tags allowed; the input locks when reached. */
-  max?: number;
-  /** Shown when the limit is reached ("Three at most"). */
-  limitText?: string;
-  /** Accessible name of each tag's remove button ("Remove finance"). */
-  removeLabel: (tag: string) => string;
-  /** Suggestions offered while typing. */
-  suggestions?: readonly string[];
-  placeholder?: string;
-  id?: string;
+export interface TagInputProps extends Omit<
+  ComponentProps<'input'>,
+  | 'defaultValue'
+  | 'disabled'
+  | 'list'
+  | 'max'
+  | 'onBlur'
+  | 'onChange'
+  | 'onKeyDown'
+  | 'readOnly'
+  | 'type'
+  | 'value'
+> {
+  /** Whether a tag is wrong; the text that explains it belongs to the field. */
   invalid?: boolean;
-  'aria-describedby'?: string;
-  'aria-label'?: string;
-  className?: string;
+  /** What to say when no more tags fit, such as "Three at most". */
+  limitText?: string;
+  /** How many tags fit; then the field only lets the person take one out. */
+  max?: number;
+  /** Called with the whole list when the person adds a tag or takes one out. */
+  onValueChange: (value: string[]) => void;
+  /** The name of the button that takes a tag out, such as "Remove finance". */
+  removeLabel: (tag: string) => string;
+  /** Tags to offer while the person types. */
+  suggestions?: readonly string[];
+  /** The tags, in order. */
+  value: readonly string[];
 }
 
-/**
- * Free tags with an optional limit: Enter or a comma adds, Backspace on an empty field removes
- * the last one, duplicates are ignored. At the limit the field locks and says why.
- */
+const same = (one: string, other: string) => one.toLocaleLowerCase() === other.toLocaleLowerCase();
+
+/** A field that turns what a person types into tags. A tag that is already there is not repeated. */
 export function TagInput({
-  value,
-  onValueChange,
-  max,
+  'aria-describedby': ownDescription,
+  className,
+  id,
+  invalid = false,
   limitText,
+  max,
+  onValueChange,
+  placeholder,
   removeLabel,
   suggestions = [],
-  placeholder,
-  id,
-  invalid,
-  className,
-  ...aria
+  value,
+  ...props
 }: TagInputProps) {
   const autoId = useId();
   const inputId = id ?? autoId;
@@ -48,73 +59,71 @@ export function TagInput({
   const limitId = `${inputId}-limit`;
   const [draft, setDraft] = useState('');
   const full = max !== undefined && value.length >= max;
+  const offered = suggestions.filter((suggestion) => !value.some((tag) => same(tag, suggestion)));
 
-  function add(raw: string) {
-    const tag = raw.trim();
-    if (!tag || full) return;
-    if (value.some((existing) => existing.toLocaleLowerCase() === tag.toLocaleLowerCase())) {
-      setDraft('');
-      return;
-    }
-    onValueChange([...value, tag]);
+  const add = () => {
+    const tag = draft.trim();
+    if (tag !== '' && !value.some((existing) => same(existing, tag)))
+      onValueChange([...value, tag]);
     setDraft('');
-  }
+  };
 
-  function onKeyDown(event: KeyboardEvent<HTMLInputElement>) {
+  const onKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
+    // Enter and the comma also accept a suggestion of the keyboard, which adds nothing.
     if (event.nativeEvent.isComposing) return;
     if (event.key === 'Enter' || event.key === ',') {
       event.preventDefault();
-      add(draft);
+      add();
     } else if (event.key === 'Backspace' && draft === '' && value.length > 0) {
       onValueChange(value.slice(0, -1));
     }
-  }
-
-  const open = suggestions.filter(
-    (suggestion) =>
-      !value.includes(suggestion) &&
-      suggestion.toLocaleLowerCase().includes(draft.trim().toLocaleLowerCase()),
-  );
+  };
 
   return (
-    <div className={cn('w-tag-input', className)} data-invalid={invalid || undefined}>
-      <ul className="w-tag-input__tags">
+    <div data-tag-input={invalid ? 'invalid' : ''} className={cn('grid min-w-0 gap-1', className)}>
+      <ul
+        className={cn(
+          'm-0 box-border flex min-h-(--w-size-input) list-none flex-wrap items-center gap-1.5 rounded-control border border-border-strong bg-(--w-color-bg-input) px-3 py-1.5 transition-[border-color] duration-(--w-duration-base) ease-standard focus-within:border-link has-[input:focus-visible]:outline-(length:--w-focus-ring-width) has-[input:focus-visible]:outline-offset-(--w-focus-ring-offset) has-[input:focus-visible]:outline-focus has-[input:focus-visible]:outline-solid',
+          invalid && 'border-danger focus-within:border-danger',
+        )}
+      >
         {value.map((tag) => (
-          <li key={tag} className="w-tag-input__tag">
+          <li
+            key={tag}
+            className="inline-flex max-w-full min-w-0 items-center gap-1 rounded-control bg-accent-subtle py-1 ps-2.5 pe-1 text-chip wrap-anywhere text-fg"
+          >
             {tag}
             <button
               type="button"
-              className="w-tag-input__remove"
               aria-label={removeLabel(tag)}
+              className="inline-grid size-6 flex-none cursor-pointer place-items-center rounded-(--w-radius-round) border-0 bg-transparent p-0 text-fg-muted hover:text-danger"
               onClick={() => onValueChange(value.filter((existing) => existing !== tag))}
             >
-              <Icon name="x" size="sm" />
+              <Icon icon={X} size="sm" />
             </button>
           </li>
         ))}
-        <li className="w-tag-input__field">
+        <li className="min-w-0 flex-[1_1_var(--w-size-tag-field)]">
           <input
+            {...props}
             id={inputId}
-            className="w-tag-input__input"
-            value={draft}
-            placeholder={full ? undefined : placeholder}
-            readOnly={full}
+            type="text"
+            aria-describedby={describedBy(ownDescription, full && limitText ? limitId : undefined)}
             aria-invalid={invalid || undefined}
-            aria-label={aria['aria-label']}
-            aria-describedby={describedBy(
-              aria['aria-describedby'],
-              full && limitText ? limitId : undefined,
-            )}
-            list={suggestions.length > 0 ? listId : undefined}
+            className="w-full min-w-0 border-0 bg-transparent px-0 py-1 font-body text-(length:--w-font-body-md-size) text-fg outline-none placeholder:text-fg-muted placeholder:opacity-100"
+            list={offered.length > 0 ? listId : undefined}
+            onBlur={add}
             onChange={(event) => setDraft(event.target.value.replace(',', ''))}
             onKeyDown={onKeyDown}
-            onBlur={() => add(draft)}
+            placeholder={full ? undefined : placeholder}
+            readOnly={full}
+            value={draft}
           />
         </li>
       </ul>
-      {suggestions.length > 0 && (
+      {offered.length > 0 && (
         <datalist id={listId}>
-          {open.map((suggestion) => (
+          {offered.map((suggestion) => (
             <option key={suggestion} value={suggestion} />
           ))}
         </datalist>

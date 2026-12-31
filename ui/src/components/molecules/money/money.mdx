@@ -1,0 +1,280 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import * as MoneyStories from './money.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
+import { ComponentTokens, PracticeExample, PropsTable, ThemePreview } from '@/foundations/blocks';
+
+<Meta of={MoneyStories} />
+
+# Money
+
+## Overview
+
+**Status:** `beta`
+
+An amount of money, written as people do in each place.
+
+The equivalent is a [Text](?path=/docs/atoms-text--docs).
+
+## When to use
+
+- **A price, a total, an invoice:** any amount a person reads.
+- **An amount a person writes:** Use [MoneyInput](?path=/docs/molecules-moneyinput--docs) instead.
+- **A quantity that is not money:** Use [Text](?path=/docs/atoms-text--docs) instead.
+
+## Anatomy
+
+1. **Amount:** with the symbol of its currency.
+2. **Code:** in a quieter voice.
+3. **Equivalent (optional):** in another currency.
+
+<ThemePreview of={MoneyStories.Playground} layout="light" />
+
+## Variants
+
+The currency, the equivalent and the sign change.
+
+### Pesos
+
+No decimals.
+
+**When to use:** an amount in COP.
+
+**When not to use:** cents.
+
+<ThemePreview of={MoneyStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Code', token: '--w-color-text-secondary', utility: 'text-fg-muted' }]}
+/>
+
+### Dollars
+
+Two decimals.
+
+**When to use:** an amount in USD.
+
+**When not to use:** an amount in COP.
+
+<ThemePreview of={MoneyStories.Dollars} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Code', token: '--w-color-text-secondary', utility: 'text-fg-muted' }]}
+/>
+
+### With an equivalent
+
+With `equivalent`, what it is worth in another currency.
+
+**When to use:** a price in dollars for a person who pays in pesos.
+
+**When not to use:** an exact charge.
+
+<ThemePreview of={MoneyStories.WithEquivalent} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Equivalent', component: 'Atoms/Text' },
+    { part: 'Gap', token: '--w-space-0-5', utility: 'gap-0.5' },
+  ]}
+/>
+
+### Income
+
+With `signed`, green when it comes in.
+
+**When to use:** a list of movements.
+
+**When not to use:** a price.
+
+<ThemePreview of={MoneyStories.Income} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Amount', token: '--w-color-status-success', utility: 'text-success' }]}
+/>
+
+### Expense
+
+With `signed`, red and with its minus sign.
+
+**When to use:** a list of movements.
+
+**When not to use:** a debt with no sign.
+
+<ThemePreview of={MoneyStories.Expense} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Amount', token: '--w-color-status-danger', utility: 'text-danger' }]}
+/>
+
+## Sizes
+
+### Default
+
+The size of the text around it.
+
+**When to use:** a table, a card or a title.
+
+**When not to use:** a different size for the symbol.
+
+<ThemePreview of={MoneyStories.Playground} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Code', token: '--w-font-caption-size' }]} />
+
+## States
+
+Money is static: it has no hover, focus or pressed state.
+
+### Default
+
+The only state.
+
+**When to use:** always.
+
+**When not to use:** an action; use a control.
+
+<ThemePreview of={MoneyStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Cursor', utility: 'cursor-auto', value: 'the one of the text' }]}
+/>
+
+## Responsive
+
+### Phone
+
+It never shrinks next to a long text.
+
+**Applies:** container below 768 px.
+
+**Behaviour:** `fixed`.
+
+<ThemePreview of={MoneyStories.Large} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Width', value: 'its figure' }]} />
+
+### Tablet
+
+Nothing changes.
+
+**Applies:** container from 768 to 1023 px.
+
+**Behaviour:** `fixed`.
+
+<ThemePreview of={MoneyStories.Large} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Width', value: 'its figure' }]} />
+
+### Desktop
+
+Nothing changes.
+
+**Applies:** container from 1024 px.
+
+**Behaviour:** `fixed`.
+
+<ThemePreview of={MoneyStories.Large} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Width', value: 'its figure' }]} />
+
+## Shared tokens
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Code', token: '--w-color-text-secondary', utility: 'text-fg-muted' },
+    { part: 'Income', token: '--w-color-status-success', utility: 'text-success' },
+    { part: 'Expense', token: '--w-color-status-danger', utility: 'text-danger' },
+  ]}
+/>
+
+## Props
+
+<PropsTable of={MoneyStories} />
+
+`formatMoney` gives the same text with no element, for a chart or an email.
+
+## Accessibility
+
+- [1.3.1 Info and Relationships](https://www.w3.org/TR/WCAG22/#info-and-relationships). Structure shown visually is also in the markup. The currency is written, not only its symbol.
+- [1.4.1 Use of Color](https://www.w3.org/TR/WCAG22/#use-of-color). Color is not the only way to convey information. An expense has a minus sign; the colour repeats it.
+
+Money has no keyboard interaction.
+
+## Content
+
+- **Place:** the one of the person, not of the product.
+- **Equivalent:** say the day of the rate near it.
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Pass the number.
+        <PracticeExample>
+          <code>{'amount={1250000}'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Pass a text.
+        <PracticeExample>
+          <code>{'"$1.250.000"'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Use the place of the person.
+        <PracticeExample>
+          <code>{'locale="es-CO"'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Write the points by hand.
+        <PracticeExample>
+          <code>{`'1.250.000'`}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Mark an equivalent as near.
+        <PracticeExample>
+          <code>{'equivalentPrefix="≈"'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Show it as exact.
+        <PracticeExample>
+          <code>{'equivalentPrefix=""'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Colour movements only.
+        <PracticeExample>
+          <code>{'signed'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Colour a price.
+        <PracticeExample>
+          <code>{'<Money signed />'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>

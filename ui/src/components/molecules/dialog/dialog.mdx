@@ -1,0 +1,328 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import * as DialogStories from './dialog.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
+import { ComponentTokens, PracticeExample, PropsTable, ThemePreview } from '@/foundations/blocks';
+
+<Meta of={DialogStories} />
+
+# Dialog
+
+## Overview
+
+**Status:** `beta`
+
+A dialog stops the page to ask for something or to show it.
+
+It has a [Heading](?path=/docs/atoms-heading--docs), an optional [Text](?path=/docs/atoms-text--docs) and an [IconButton](?path=/docs/atoms-iconbutton--docs) to close it.
+
+## When to use
+
+- **A short task:** edit a name, choose a plan.
+- **A yes or no:** Use [ConfirmDialog](?path=/docs/molecules-confirmdialog--docs) instead.
+- **Something that just happened:** Use [Toast](?path=/docs/molecules-toast--docs) instead.
+- **A long form:** Use a page instead.
+
+## Anatomy
+
+1. **Title:** the name of the dialog.
+2. **Close button (optional):** an X in the corner.
+3. **Description (optional):** a line under the title.
+4. **Content:** what you put inside.
+5. **Actions (optional):** at the foot, with the main one last.
+
+<ThemePreview of={DialogStories.Playground} layout="light" />
+
+## Variants
+
+What it has around the content changes. The previews show it in its place; over the page, it dims what is behind.
+
+### With actions
+
+Buttons at the foot.
+
+**When to use:** a task with an end.
+
+**When not to use:** a record to read.
+
+<ThemePreview of={DialogStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Surface', token: '--w-color-bg-surface', utility: 'bg-surface' },
+    { part: 'Border', token: '--w-color-border-default', utility: 'border-border' },
+    { part: 'Actions', component: 'Atoms/Button' },
+  ]}
+/>
+
+### With a close button
+
+With `closeLabel`.
+
+**When to use:** a record to read, with no other button.
+
+**When not to use:** a task with a Cancel.
+
+<ThemePreview of={DialogStories.WithClose} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Button', component: 'Atoms/IconButton' }]} />
+
+### No description
+
+Only the title.
+
+**When to use:** the content explains itself.
+
+**When not to use:** a change with consequences.
+
+<ThemePreview of={DialogStories.NoDescription} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Title', component: 'Atoms/Heading' }]} />
+
+### Over the page
+
+With `open` and no `inline`.
+
+**When to use:** every product.
+
+**When not to use:** a page of documentation.
+
+<ThemePreview of={DialogStories.OverThePage} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Backdrop', token: '--w-color-scrim', utility: 'bg-scrim' },
+    { part: 'Movement', token: '--w-duration-moderate' },
+  ]}
+/>
+
+## Sizes
+
+`size` sets the width.
+
+### Medium
+
+576 px, or the window less 32 px.
+
+**When to use:** most dialogs.
+
+**When not to use:** a table.
+
+<ThemePreview of={DialogStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Width', value: '576px' },
+    { part: 'Padding', token: '--w-space-6', utility: 'p-6' },
+  ]}
+/>
+
+### Small
+
+As wide as its content, from 384 px, with `size="sm"`.
+
+**When to use:** one column: a code, a password.
+
+**When not to use:** two columns.
+
+<ThemePreview of={DialogStories.Small} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Width', token: '--w-layout-panel-narrow' },
+    { part: 'Padding', token: '--w-space-8', utility: 'p-8' },
+  ]}
+/>
+
+## States
+
+The dialog is open or it is not there; its buttons have their states.
+
+### Focus
+
+The close button has keyboard focus.
+
+**When to use:** shown by the browser.
+
+**When not to use:** never removed or restyled.
+
+<ThemePreview of={DialogStories.Focus} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Focus outline width', token: '--w-focus-ring-width' },
+    { part: 'Focus outline offset', token: '--w-focus-ring-offset' },
+    { part: 'Focus outline colour', token: '--w-color-focus-ring', utility: 'outline-focus' },
+  ]}
+/>
+
+## Responsive
+
+### Phone
+
+It takes the window less 32 px and its buttons wrap.
+
+**Applies:** container below 768 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={DialogStories.LongText} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Width', utility: 'max-w-[calc(100vw-2rem)]', value: 'the window less 32px' }]}
+/>
+
+### Tablet
+
+576 px.
+
+**Applies:** container from 768 to 1023 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={DialogStories.LongText} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Width', utility: 'max-w-[calc(100vw-2rem)]', value: 'the window less 32px' }]}
+/>
+
+### Desktop
+
+Nothing changes.
+
+**Applies:** container from 1024 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={DialogStories.LongText} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Width', utility: 'max-w-[calc(100vw-2rem)]', value: 'the window less 32px' }]}
+/>
+
+## Shared tokens
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Surface', token: '--w-color-bg-surface', utility: 'bg-surface' },
+    { part: 'Border width', token: '--w-border-width-thin', utility: 'border' },
+  ]}
+/>
+
+## Props
+
+<PropsTable of={DialogStories} />
+
+The product owns `open`: `onClose` only asks to close.
+
+## Accessibility
+
+- [1.3.1 Info and Relationships](https://www.w3.org/TR/WCAG22/#info-and-relationships). Structure shown visually is also in the markup. The title names it and the description describes it.
+- [2.1.2 No Keyboard Trap](https://www.w3.org/TR/WCAG22/#no-keyboard-trap). Focus can always leave with the keyboard. Escape asks to close it, so the focus is never trapped.
+- [2.4.3 Focus Order](https://www.w3.org/TR/WCAG22/#focus-order). Focus moves in an order that keeps the meaning. The focus enters when it opens and goes back when it closes.
+- [4.1.2 Name, Role, Value](https://www.w3.org/TR/WCAG22/#name-role-value). Controls expose their name, role and state. It is a native `dialog`.
+
+<table>
+  <thead>
+    <tr>
+      <th>Key</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <kbd>Escape</kbd>
+      </td>
+      <td>Asks to close it.</td>
+    </tr>
+    <tr>
+      <td>
+        <kbd>Tab</kbd>
+      </td>
+      <td>Moves inside it, without leaving.</td>
+    </tr>
+  </tbody>
+</table>
+
+## Content
+
+- **Title:** what the person does here: Change the plan.
+- **Main button:** the verb of the title.
+- **Way out:** Cancel in a task, Close in a record.
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Name the action.
+        <PracticeExample>
+          <code>{'<Button>Save</Button>'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Write a loose word.
+        <PracticeExample>
+          <code>{'<Button>OK</Button>'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Give it a way out.
+        <PracticeExample>
+          <code>{'closeLabel="Close"'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Leave only Escape.
+        <PracticeExample>
+          <code>{'actions={undefined}'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Close it when it is done.
+        <PracticeExample>
+          <code>{'onSave={close}'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Open another on top.
+        <PracticeExample>
+          <code>{'onSave={openNext}'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Keep it short.
+        <PracticeExample>
+          <code>{'title="Change the plan"'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Put a page inside.
+        <PracticeExample>
+          <code>{'<SettingsPage />'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>

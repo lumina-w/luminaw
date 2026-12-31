@@ -1,62 +1,80 @@
 'use client';
 
-import { useId, useRef, type ChangeEvent } from 'react';
+import { type ChangeEvent, type ComponentProps, useId, useRef } from 'react';
+import { Button, type ButtonLoadingProps } from '@/components/atoms/button/button';
+import { ErrorText } from '@/components/atoms/error-text/error-text';
+import { HelperText } from '@/components/atoms/helper-text/helper-text';
 import { cn } from '@/lib/cn';
-import { Button } from '@/components/atoms/button';
-import { Text } from '@/components/atoms/text';
+import type { DisabledState } from '@/lib/disabled';
 
-export interface FileUploadProps {
-  label: string;
-  name?: string;
-  accept?: string;
-  multiple?: boolean;
-  onFiles: (files: File[]) => void;
-  hint?: string;
-  className?: string;
-}
-/** File selection only; uploading and validation belong to the consuming product. */
+export type FileUploadProps = Omit<ComponentProps<'div'>, 'children'> &
+  DisabledState &
+  ButtonLoadingProps & {
+    /** The files it takes, as in a native file input: `image/*`, `.pdf`. */
+    accept?: string;
+    /** What is wrong with the chosen file; it takes the place of the helper. */
+    error?: string;
+    /** What the file can be: its formats and its size. */
+    helper?: string;
+    /** The text of the button, a verb and its object. */
+    label: string;
+    /** Takes several files at once. */
+    multiple?: boolean;
+    /** The name of the files in a form. */
+    name?: string;
+    /** Called with the files the person chose. */
+    onFiles: (files: File[]) => void;
+  };
+
+/** A button that opens the picker of the device. The product uploads the files and checks them. */
 export function FileUpload({
-  label,
-  name,
   accept,
-  multiple,
-  onFiles,
-  hint,
   className,
+  disabled = false,
+  disabledReason,
+  error,
+  helper,
+  label,
+  loading = false,
+  loadingReason,
+  multiple,
+  name,
+  onFiles,
+  ...props
 }: FileUploadProps) {
-  const id = useId();
+  const messageId = useId();
   const input = useRef<HTMLInputElement>(null);
-  const hintId = `${id}-hint`;
-  function change(event: ChangeEvent<HTMLInputElement>) {
-    onFiles(Array.from(event.currentTarget.files ?? []));
-  }
+  const change = (event: ChangeEvent<HTMLInputElement>) => {
+    const files = Array.from(event.currentTarget.files ?? []);
+    if (files.length > 0) onFiles(files);
+  };
+  const Message = error ? ErrorText : HelperText;
   return (
-    <div className={cn('w-file-upload', className)}>
+    <div data-file-upload="" className={cn('grid justify-items-start gap-2', className)} {...props}>
       <Button
-        variant="ghost"
+        aria-describedby={error || helper ? messageId : undefined}
+        disabled={disabled}
+        disabledReason={disabledReason ?? ''}
+        loading={loading}
+        loadingReason={loadingReason ?? ''}
         onClick={() => input.current?.click()}
-        aria-describedby={hint ? hintId : undefined}
+        variant="ghost"
       >
         {label}
       </Button>
       <input
-        id={id}
         ref={input}
-        className="w-sr-only"
-        tabIndex={-1}
-        aria-label={label}
         type="file"
-        name={name}
         accept={accept}
+        // The button is the control; the native one only opens the picker of the device.
+        aria-hidden="true"
+        className="sr-only"
         multiple={multiple}
+        name={name}
         onChange={change}
-        aria-describedby={hint ? hintId : undefined}
+        tabIndex={-1}
       />
-      {hint && (
-        <Text id={hintId} tone="secondary">
-          {hint}
-        </Text>
-      )}
+      {(error || helper) && <Message id={messageId}>{error ?? helper}</Message>}
     </div>
   );
 }

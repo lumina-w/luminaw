@@ -1,0 +1,325 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import * as ArticleCardStories from './article-card.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
+import { ComponentTokens, PracticeExample, PropsTable, ThemePreview } from '@/foundations/blocks';
+
+<Meta of={ArticleCardStories} />
+
+# ArticleCard
+
+## Overview
+
+**Status:** `beta`
+
+An article card leads to an article of a blog and lets the person save it.
+
+It is a [Card](?path=/docs/molecules-card--docs) with a [Figure](?path=/docs/molecules-figure--docs), a [Link](?path=/docs/atoms-link--docs) to the category, [Meta](?path=/docs/molecules-meta--docs), a [Heading](?path=/docs/atoms-heading--docs), [Text](?path=/docs/atoms-text--docs), a [Byline](?path=/docs/molecules-byline--docs) and an [IconButton](?path=/docs/atoms-iconbutton--docs). A featured one adds a [Badge](?path=/docs/atoms-badge--docs) and a [Button](?path=/docs/atoms-button--docs).
+
+## When to use
+
+- **The list of a blog:** one card for each article.
+- **A project of the company:** Use [ProjectCard](?path=/docs/molecules-projectcard--docs) instead.
+- **Any other content:** Use [Card](?path=/docs/molecules-card--docs) instead.
+
+## Anatomy
+
+1. **Cover:** the image of the article.
+2. **Category:** a link to its section.
+3. **Facts (optional):** the date and the reading time.
+4. **Title:** the link to the article.
+5. **Description:** two lines at most in a grid.
+6. **Author and save button:** after a line.
+
+<ThemePreview of={ArticleCardStories.Playground} layout="light" />
+
+## Variants
+
+The layout changes the place of the cover.
+
+### In a grid
+
+The cover sits over the text.
+
+**When to use:** a grid of two or three columns.
+
+**When not to use:** a single column.
+
+<ThemePreview of={ArticleCardStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Cover', component: 'Molecules/Figure' },
+    { part: 'Line', token: '--w-color-border-default', utility: 'border-border' },
+  ]}
+/>
+
+### Horizontal
+
+With `layout="horizontal"`, the cover sits beside the text.
+
+**When to use:** a list in one column.
+
+**When not to use:** a grid.
+
+<ThemePreview of={ArticleCardStories.Horizontal} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Cover', utility: 'md:grid-cols-[minmax(0,30%)_minmax(0,1fr)]', value: '30%' }]}
+/>
+
+### Featured
+
+With `featured`, large and with a badge.
+
+**When to use:** the first article of the blog.
+
+**When not to use:** more than one.
+
+<ThemePreview of={ArticleCardStories.Featured} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Badge', component: 'Atoms/Badge' },
+    { part: 'Title', token: '--w-font-display-sm-size', utility: 'text-display-sm' },
+  ]}
+/>
+
+### Tall
+
+With `tall`, two rows of a grid.
+
+**When to use:** the most read of a grid.
+
+**When not to use:** a list.
+
+<ThemePreview of={ArticleCardStories.Tall} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Cover', utility: 'lg:min-h-90', value: '360px' }]}
+/>
+
+## Sizes
+
+### Default
+
+One size; it is as wide as its container.
+
+**When to use:** every article.
+
+**When not to use:** a side column; use a link.
+
+<ThemePreview of={ArticleCardStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Padding', token: '--w-space-5', utility: 'pt-5' },
+    { part: 'Gap', utility: 'gap-2.5', value: '10px' },
+  ]}
+/>
+
+## States
+
+The title and the button are the controls; the surface is static.
+
+### Saved
+
+The button is pressed and its icon changes.
+
+**When to use:** the person saved the article.
+
+**When not to use:** an article they read.
+
+<ThemePreview of={ArticleCardStories.Saved} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Button', component: 'Atoms/IconButton' }]} />
+
+### Focus
+
+The title has keyboard focus.
+
+**When to use:** shown by the browser.
+
+**When not to use:** never removed or restyled.
+
+<ThemePreview of={ArticleCardStories.Focus} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Focus outline width', token: '--w-focus-ring-width' },
+    { part: 'Focus outline offset', token: '--w-focus-ring-offset' },
+    { part: 'Focus outline colour', token: '--w-color-focus-ring', utility: 'outline-focus' },
+  ]}
+/>
+
+## Responsive
+
+### Phone
+
+The cover takes the width of the card.
+
+**Applies:** window below 768 px.
+
+**Behaviour:** `change`.
+
+<ThemePreview of={ArticleCardStories.Playground} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Cover', utility: 'w-full', value: 'the card' }]} />
+
+### Tablet
+
+The horizontal one puts the cover beside the text.
+
+**Applies:** window from 768 to 1023 px.
+
+**Behaviour:** `change`.
+
+<ThemePreview of={ArticleCardStories.Horizontal} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Cover', utility: 'md:grid', value: '30%' }]} />
+
+### Desktop
+
+The featured one splits in two halves.
+
+**Applies:** window from 1024 px.
+
+**Behaviour:** `change`.
+
+<ThemePreview of={ArticleCardStories.Featured} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Cover', utility: 'lg:grid-cols-2', value: '50%' }]}
+/>
+
+## Shared tokens
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Surface', token: '--w-color-bg-surface', utility: 'bg-surface' },
+    { part: 'Title', token: '--w-font-heading-sm-size', utility: 'text-heading-sm' },
+    { part: 'Description', token: '--w-color-text-secondary', utility: 'text-fg-muted' },
+  ]}
+/>
+
+## Props
+
+<PropsTable of={ArticleCardStories} />
+
+Every attribute of the native `article` passes through.
+
+## Accessibility
+
+- [1.3.1 Info and Relationships](https://www.w3.org/TR/WCAG22/#info-and-relationships). Structure shown visually is also in the markup. It is an `article` with a heading.
+- [2.4.4 Link Purpose (In Context)](https://www.w3.org/TR/WCAG22/#link-purpose-in-context). The purpose of a link is clear from its text or context. The text of the link is the title of the article.
+- [4.1.2 Name, Role, Value](https://www.w3.org/TR/WCAG22/#name-role-value). Controls expose their name, role and state. The button says whether the article is saved.
+
+<table>
+  <thead>
+    <tr>
+      <th>Key</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <kbd>Tab</kbd>
+      </td>
+      <td>Moves through the category, the title and the save button.</td>
+    </tr>
+    <tr>
+      <td>
+        <kbd>Enter</kbd>
+      </td>
+      <td>Opens the link.</td>
+    </tr>
+    <tr>
+      <td>
+        <kbd>Enter or Space</kbd>
+      </td>
+      <td>Saves the article or takes it out.</td>
+    </tr>
+  </tbody>
+</table>
+
+## Content
+
+- **Title:** up to ten words.
+- **Description:** why to read it, in two lines.
+- **Save button:** says what it does now.
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Change the name with the state.
+        <PracticeExample>
+          <code>{`saveLabel={saved ? 'Remove' : 'Save'}`}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Keep one name.
+        <PracticeExample>
+          <code>{'saveLabel="Bookmark"'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Feature one article.
+        <PracticeExample>
+          <code>{'featured={i === 0}'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Feature all of them.
+        <PracticeExample>
+          <code>{'featured'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Describe the cover.
+        <PracticeExample>
+          <code>{`alt: 'Colour chart'`}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Repeat the title.
+        <PracticeExample>
+          <code>{'alt: title'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Say why to read it.
+        <PracticeExample>
+          <code>{'Three questions before you start.'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Copy the first paragraph.
+        <PracticeExample>
+          <code>{'In today’s world…'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>

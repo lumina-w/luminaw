@@ -1,0 +1,291 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import * as CardStories from './card.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
+import { ComponentTokens, PracticeExample, PropsTable, ThemePreview } from '@/foundations/blocks';
+
+<Meta of={CardStories} />
+
+# Card
+
+## Overview
+
+**Status:** `beta`
+
+A card is a surface for one piece of content.
+
+## When to use
+
+- **One thing among several:** a service, a plan, a record.
+- **A block with a title and actions:** Use [SectionCard](?path=/docs/molecules-sectioncard--docs) instead.
+- **A product, an article or a project:** Use [ProductCard](?path=/docs/molecules-productcard--docs), [ArticleCard](?path=/docs/molecules-articlecard--docs) or [ProjectCard](?path=/docs/molecules-projectcard--docs) instead.
+- **Two facts:** Use [Row](?path=/docs/molecules-row--docs) instead.
+
+## Anatomy
+
+1. **Surface:** with a border.
+2. **Media (optional):** before the content.
+3. **Content:** what you put inside.
+
+<ThemePreview of={CardStories.Playground} layout="light" />
+
+## Variants
+
+The border and the media change.
+
+### Bordered
+
+The default.
+
+**When to use:** on the background of the page.
+
+**When not to use:** inside another border.
+
+<ThemePreview of={CardStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Surface', token: '--w-color-bg-surface', utility: 'bg-surface' },
+    { part: 'Border', token: '--w-color-border-default', utility: 'border-border' },
+  ]}
+/>
+
+### Flat
+
+With `variant="flat"`.
+
+**When to use:** inside a box that has a border.
+
+**When not to use:** on the background of the page.
+
+<ThemePreview of={CardStories.Flat} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Surface', token: '--w-color-bg-surface', utility: 'bg-surface' }]}
+/>
+
+### Media at the edge
+
+With `media`, it touches the border.
+
+**When to use:** a cover.
+
+**When not to use:** a small mark.
+
+<ThemePreview of={CardStories.MediaEdge} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Line', token: '--w-color-border-default', utility: 'border-border' }]}
+/>
+
+### Media inside
+
+With `mediaPlacement="inset"`.
+
+**When to use:** an image that needs air.
+
+**When not to use:** a photo that fills.
+
+<ThemePreview of={CardStories.MediaInset} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap', token: '--w-space-4', utility: 'gap-4' }]} />
+
+### Another element
+
+With `asChild`, the child is the card.
+
+**When to use:** a `section` with a name or an item of a list.
+
+**When not to use:** content that stands alone: keep `article`.
+
+<ThemePreview of={CardStories.AsSection} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Element', value: 'the child' }]} />
+
+## Sizes
+
+`padding` sets the space around the content.
+
+### Default
+
+24 px.
+
+**When to use:** a card among others.
+
+**When not to use:** a panel alone on a page.
+
+<ThemePreview of={CardStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Padding', token: '--w-space-6', utility: 'p-6' }]}
+/>
+
+### Spacious
+
+32 px, with `padding="spacious"`.
+
+**When to use:** a sign-in panel.
+
+**When not to use:** a grid of cards.
+
+<ThemePreview of={CardStories.Spacious} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Padding', token: '--w-space-8', utility: 'p-8' }]}
+/>
+
+## States
+
+Card is static: it has no hover, focus or pressed state.
+
+### Default
+
+The only state.
+
+**When to use:** always.
+
+**When not to use:** opening a page from the whole surface; put a link in its title.
+
+<ThemePreview of={CardStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Cursor', utility: 'cursor-auto', value: 'the one of the text' }]}
+/>
+
+## Responsive
+
+### Phone
+
+It takes the width of its container and its texts wrap.
+
+**Applies:** container below 768 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={CardStories.LongText} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Width', value: 'the container' }]} />
+
+### Tablet
+
+Nothing changes.
+
+**Applies:** container from 768 to 1023 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={CardStories.LongText} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Width', value: 'the container' }]} />
+
+### Desktop
+
+Nothing changes.
+
+**Applies:** container from 1024 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={CardStories.LongText} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Width', value: 'the container' }]} />
+
+## Shared tokens
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Surface', token: '--w-color-bg-surface', utility: 'bg-surface' },
+    { part: 'Border width', token: '--w-border-width-thin', utility: 'border' },
+  ]}
+/>
+
+## Props
+
+<PropsTable of={CardStories} />
+
+Every attribute of the native element passes through.
+
+## Accessibility
+
+- [1.3.1 Info and Relationships](https://www.w3.org/TR/WCAG22/#info-and-relationships). Structure shown visually is also in the markup. It is an `article`, or the element you choose with `asChild`.
+
+Card has no keyboard interaction.
+
+## Content
+
+- **Title:** what the card is about, as a heading.
+- **Text:** two or three lines.
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Link the title.
+        <PracticeExample>
+          <code>{'<a href="/web">Web design</a>'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Make the whole card a link.
+        <PracticeExample>
+          <code>{'<a><Card /></a>'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Give a card one subject.
+        <PracticeExample>
+          <code>{'<Card>Web design</Card>'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Mix several.
+        <PracticeExample>
+          <code>{'<Card>Web, prices and team</Card>'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Use flat inside a border.
+        <PracticeExample>
+          <code>{'variant="flat"'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Draw a border inside another.
+        <PracticeExample>
+          <code>{'<Card><Card /></Card>'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Keep one padding in a grid.
+        <PracticeExample>
+          <code>{'padding="default"'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Mix both.
+        <PracticeExample>
+          <code>{'padding={i ? "default" : "spacious"}'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>

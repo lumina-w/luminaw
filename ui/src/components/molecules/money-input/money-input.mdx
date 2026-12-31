@@ -1,0 +1,325 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import * as MoneyInputStories from './money-input.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
+import { ComponentTokens, PracticeExample, PropsTable, ThemePreview } from '@/foundations/blocks';
+
+<Meta of={MoneyInputStories} />
+
+# MoneyInput
+
+## Overview
+
+**Status:** `beta`
+
+A money input is a field for an amount in a currency.
+
+It is an [Input](?path=/docs/atoms-input--docs) with the code of the currency or a [Select](?path=/docs/atoms-select--docs), and the conversion is a [Text](?path=/docs/atoms-text--docs). Put it in a [Field](?path=/docs/molecules-field--docs) to give it a label.
+
+## When to use
+
+- **A price or a total in a form:** that a person writes.
+- **An amount to read:** Use [Money](?path=/docs/molecules-money--docs) instead.
+- **A quantity:** Use [Input](?path=/docs/atoms-input--docs) instead.
+
+## Anatomy
+
+1. **Currency:** its code, or a list to pick it.
+2. **Field:** takes the number.
+3. **Conversion (optional):** what it is worth in another currency.
+
+<ThemePreview of={MoneyInputStories.Playground} layout="light" />
+
+## Variants
+
+The currency and the line under the field change.
+
+### One currency
+
+Its code beside the field.
+
+**When to use:** most forms.
+
+**When not to use:** a client who pays in several.
+
+<ThemePreview of={MoneyInputStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Code', token: '--w-color-text-secondary', utility: 'text-fg-muted' },
+    { part: 'Surface of the code', token: '--w-color-bg-subtle', utility: 'bg-subtle' },
+    { part: 'Field', component: 'Atoms/Input' },
+  ]}
+/>
+
+### Several currencies
+
+With `currencies`, a list.
+
+**When to use:** a client who pays in several.
+
+**When not to use:** a currency nobody uses.
+
+<ThemePreview of={MoneyInputStories.WithCurrencies} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Currency', component: 'Atoms/Select' }]} />
+
+### With a conversion
+
+With `conversion`, what it is worth in another.
+
+**When to use:** a price in dollars for a person who thinks in pesos.
+
+**When not to use:** an exact charge.
+
+<ThemePreview of={MoneyInputStories.WithConversion} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Conversion', component: 'Atoms/Text' }]} />
+
+### Empty
+
+With no amount.
+
+**When to use:** a new form.
+
+**When not to use:** a zero that nobody wrote.
+
+<ThemePreview of={MoneyInputStories.Empty} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Field', component: 'Atoms/Input' }]} />
+
+## Sizes
+
+### Default
+
+The size of the other fields.
+
+**When to use:** every form.
+
+**When not to use:** a table; edit it in a dialog.
+
+<ThemePreview of={MoneyInputStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Height', component: 'Atoms/Input', token: '--w-size-input' },
+    { part: 'Gap', token: '--w-space-2', utility: 'gap-2' },
+  ]}
+/>
+
+## States
+
+The field has the states of any field.
+
+### Focus
+
+The field has keyboard focus.
+
+**When to use:** shown by the browser.
+
+**When not to use:** never removed or restyled.
+
+<ThemePreview of={MoneyInputStories.Focus} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Focus outline width', token: '--w-focus-ring-width' },
+    { part: 'Focus outline offset', token: '--w-focus-ring-offset' },
+    { part: 'Focus outline colour', token: '--w-color-focus-ring', utility: 'outline-focus' },
+  ]}
+/>
+
+### Invalid
+
+With `invalid`.
+
+**When to use:** the amount is wrong; say why in the field.
+
+**When not to use:** an empty field nobody touched.
+
+<ThemePreview of={MoneyInputStories.Invalid} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Field', component: 'Atoms/Input' }]} />
+
+### Disabled
+
+It keeps the focus and says why.
+
+**When to use:** an invoice that is paid.
+
+**When not to use:** an amount to read.
+
+<ThemePreview of={MoneyInputStories.Disabled} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Field', component: 'Atoms/Input' },
+    { part: 'Reason', component: 'Atoms/Tooltip' },
+  ]}
+/>
+
+## Responsive
+
+### Phone
+
+It takes the width of its container and its texts wrap.
+
+**Applies:** container below 768 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={MoneyInputStories.LongText} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Width', value: 'the container' }]} />
+
+### Tablet
+
+Nothing changes.
+
+**Applies:** container from 768 to 1023 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={MoneyInputStories.LongText} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Width', value: 'the container' }]} />
+
+### Desktop
+
+Nothing changes.
+
+**Applies:** container from 1024 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={MoneyInputStories.LongText} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Width', value: 'the container' }]} />
+
+## Shared tokens
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Gap', token: '--w-space-1', utility: 'gap-1' },
+    { part: 'Border of the code', token: '--w-color-border-default', utility: 'border-border' },
+  ]}
+/>
+
+## Props
+
+<PropsTable
+  of={MoneyInputStories}
+  requiredWhen={{
+    disabledReason: 'When disabled is true',
+  }}
+/>
+
+It takes the props of [Input](?path=/docs/atoms-input--docs). `parseMoney` reads a written amount with no field, such as one from a file.
+
+## Accessibility
+
+- [1.3.1 Info and Relationships](https://www.w3.org/TR/WCAG22/#info-and-relationships). Structure shown visually is also in the markup. The label of the field is that of the amount.
+- [3.3.2 Labels or Instructions](https://www.w3.org/TR/WCAG22/#labels-or-instructions). A field that needs input has a label or instructions. The currency is in sight before the person types.
+- [4.1.2 Name, Role, Value](https://www.w3.org/TR/WCAG22/#name-role-value). Controls expose their name, role and state. The list of currencies has its own name.
+- [4.1.3 Status Messages](https://www.w3.org/TR/WCAG22/#status-messages). A status message is announced without moving focus. The conversion is announced as it changes.
+
+<table>
+  <thead>
+    <tr>
+      <th>Key</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <kbd>Tab</kbd>
+      </td>
+      <td>Moves from the currency to the amount.</td>
+    </tr>
+    <tr>
+      <td>
+        <kbd>Down</kbd>
+      </td>
+      <td>Opens the list of currencies.</td>
+    </tr>
+  </tbody>
+</table>
+
+## Content
+
+- **Label:** what the amount is: Monthly price.
+- **Name of the list:** Currency.
+- **Note:** where the rate comes from.
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Keep a number.
+        <PracticeExample>
+          <code>{'value={1250000}'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Keep a text.
+        <PracticeExample>
+          <code>{`value={'1.250.000'}`}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Say what the rate is.
+        <PracticeExample>
+          <code>{`note: 'rate of today'`}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Leave it in doubt.
+        <PracticeExample>
+          <code>{'{ rate: 4100 }'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Leave it empty.
+        <PracticeExample>
+          <code>{'value={undefined}'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Fill it with a zero.
+        <PracticeExample>
+          <code>{'value={0}'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Name the list.
+        <PracticeExample>
+          <code>{'currencyLabel="Currency"'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Leave it with no name.
+        <PracticeExample>
+          <code>{`currencies={['COP', 'USD']}`}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>

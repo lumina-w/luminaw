@@ -1,0 +1,328 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import * as FigureStories from './figure.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
+import { ComponentTokens, PracticeExample, PropsTable, ThemePreview } from '@/foundations/blocks';
+
+<Meta of={FigureStories} />
+
+# Figure
+
+## Overview
+
+**Status:** `beta`
+
+A figure shows an image in a frame, with an optional caption.
+
+## When to use
+
+- **An image of the content:** a cover, a portrait, a screenshot.
+- **The photo of a person beside their name:** Use [Avatar](?path=/docs/atoms-avatar--docs) instead.
+- **A brand:** Use [Logo](?path=/docs/molecules-logo--docs) instead.
+
+## Anatomy
+
+1. **Frame:** a thin border and a surface while the image loads.
+2. **Image:** fills the frame.
+3. **Caption (optional):** a line under the frame.
+
+<ThemePreview of={FigureStories.Playground} layout="light" />
+
+## Variants
+
+The caption and the bar change, the frame does not.
+
+### With a caption
+
+A line under the image.
+
+**When to use:** the image needs a name or a source.
+
+**When not to use:** repeating the alternative text.
+
+<ThemePreview of={FigureStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Caption', token: '--w-color-text-secondary', utility: 'text-fg-muted' },
+    { part: 'Gap', utility: 'gap-2.5', value: '10px' },
+  ]}
+/>
+
+### No caption
+
+Only the image.
+
+**When to use:** the text around it says enough.
+
+**When not to use:** a chart or a screenshot.
+
+<ThemePreview of={FigureStories.NoCaption} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Frame', token: '--w-color-border-default', utility: 'border-border' }]}
+/>
+
+### Brand bar
+
+With `accentBar`.
+
+**When to use:** a portrait or a featured picture.
+
+**When not to use:** every image of a page.
+
+<ThemePreview of={FigureStories.Portrait} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Bar', token: '--w-color-accent', utility: 'border-b-accent' },
+    { part: 'Bar height', token: '--w-border-width-bar' },
+  ]}
+/>
+
+## Sizes
+
+`ratio` sets the proportion; the width is that of the container.
+
+### Automatic
+
+The proportion of the image.
+
+**When to use:** an image of known size.
+
+**When not to use:** a list, where it moves the text as it loads.
+
+<ThemePreview of={FigureStories.Playground} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Frame', value: 'auto' }]} />
+
+### Square
+
+With `ratio="1/1"`.
+
+**When to use:** a tile.
+
+**When not to use:** a wide screenshot.
+
+<ThemePreview of={FigureStories.Square} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Frame', utility: 'aspect-square', value: '1 / 1' }]}
+/>
+
+### Portrait
+
+With `ratio="4/5"`.
+
+**When to use:** a person.
+
+**When not to use:** a landscape.
+
+<ThemePreview of={FigureStories.Portrait} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Frame', utility: 'aspect-4/5', value: '4 / 5' }]}
+/>
+
+### Landscape
+
+With `ratio="4/3"`.
+
+**When to use:** the cover of a card.
+
+**When not to use:** a portrait.
+
+<ThemePreview of={FigureStories.Landscape} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Frame', utility: 'aspect-4/3', value: '4 / 3' }]}
+/>
+
+### Wide
+
+With `ratio="16/9"`.
+
+**When to use:** the cover of a post or a video.
+
+**When not to use:** a portrait.
+
+<ThemePreview of={FigureStories.Wide} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Frame', utility: 'aspect-video', value: '16 / 9' }]}
+/>
+
+### Social card
+
+With `ratio="og"`.
+
+**When to use:** the image a page shares.
+
+**When not to use:** other images.
+
+<ThemePreview of={FigureStories.Social} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Frame', utility: 'aspect-[1200/630]', value: '1200 / 630' }]}
+/>
+
+## States
+
+Figure is static: it has no hover, focus or pressed state.
+
+### Default
+
+The only state.
+
+**When to use:** always.
+
+**When not to use:** an action; use a control.
+
+<ThemePreview of={FigureStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Surface while it loads', token: '--w-color-bg-subtle', utility: 'bg-subtle' }]}
+/>
+
+## Responsive
+
+### Phone
+
+It takes the width of its container and its texts wrap.
+
+**Applies:** container below 768 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={FigureStories.LongText} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Width', value: 'the container' }]} />
+
+### Tablet
+
+Nothing changes.
+
+**Applies:** container from 768 to 1023 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={FigureStories.LongText} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Width', value: 'the container' }]} />
+
+### Desktop
+
+Nothing changes.
+
+**Applies:** container from 1024 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={FigureStories.LongText} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Width', value: 'the container' }]} />
+
+## Shared tokens
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Border', token: '--w-color-border-default', utility: 'border-border' },
+    { part: 'Border width', token: '--w-border-width-thin', utility: 'border' },
+    { part: 'Caption', token: '--w-font-caption-sm-size', utility: 'text-caption-sm' },
+  ]}
+/>
+
+## Props
+
+<PropsTable of={FigureStories} />
+
+Every attribute of the native `img` passes through to the image; `className` goes to the figure.
+
+## Accessibility
+
+- [1.1.1 Non-text Content](https://www.w3.org/TR/WCAG22/#non-text-content). Non-text content has a text alternative. `alt` is required.
+- [1.3.1 Info and Relationships](https://www.w3.org/TR/WCAG22/#info-and-relationships). Structure shown visually is also in the markup. The caption is the `figcaption` of the figure.
+
+Figure has no keyboard interaction.
+
+## Content
+
+- **Alternative text:** what the image shows, with no “image of”.
+- **Caption:** one line: a name, a date or a source.
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Describe what it shows.
+        <PracticeExample>
+          <code>{'alt="A team at a table"'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Name the file.
+        <PracticeExample>
+          <code>{'alt="team-02.jpg"'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Set a ratio in a list.
+        <PracticeExample>
+          <code>{'ratio="16/9"'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Mix proportions in one grid.
+        <PracticeExample>
+          <code>{'ratio="auto"'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Add what the image does not say.
+        <PracticeExample>
+          <code>{'caption="Medellín, 2026"'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Repeat the alternative text.
+        <PracticeExample>
+          <code>{'caption={alt}'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Keep the bar for one image.
+        <PracticeExample>
+          <code>{'accentBar'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Add it to all of them.
+        <PracticeExample>
+          <code>{'images.map(() => accentBar)'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>

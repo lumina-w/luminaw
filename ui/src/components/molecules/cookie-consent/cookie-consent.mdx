@@ -1,0 +1,266 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import * as CookieConsentStories from './cookie-consent.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
+import { ComponentTokens, PracticeExample, PropsTable, ThemePreview } from '@/foundations/blocks';
+
+<Meta of={CookieConsentStories} />
+
+# CookieConsent
+
+## Overview
+
+**Status:** `beta`
+
+A cookie consent asks a person whether the site may use cookies.
+
+It is [Text](?path=/docs/atoms-text--docs) with two [Button](?path=/docs/atoms-button--docs)s and, when there is more to choose, [CookiePreferences](?path=/docs/molecules-cookiepreferences--docs).
+
+## When to use
+
+- **The first visit:** before the site measures anything.
+- **Changing the answer later:** Use [CookiePreferences](?path=/docs/molecules-cookiepreferences--docs) instead.
+- **Any other message:** Use [Notice](?path=/docs/molecules-notice--docs) instead.
+
+## Anatomy
+
+1. **Message:** what the cookies are for.
+2. **Preferences (optional):** to choose among kinds.
+3. **Reject and accept:** the two answers, equally easy.
+
+<ThemePreview of={CookieConsentStories.Playground} layout="light" />
+
+## Variants
+
+It offers preferences or not.
+
+### Two answers
+
+Yes or no.
+
+**When to use:** a site with one kind of cookies.
+
+**When not to use:** a site with several.
+
+<ThemePreview of={CookieConsentStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Surface', token: '--w-color-bg-surface', utility: 'bg-surface' },
+    { part: 'Reject', component: 'Atoms/Button', value: 'secondary' },
+    { part: 'Accept', component: 'Atoms/Button', value: 'primary' },
+  ]}
+/>
+
+### With preferences
+
+With `preferencesLabel` and `onPreferences`.
+
+**When to use:** several kinds of cookies.
+
+**When not to use:** hiding the no behind it.
+
+<ThemePreview of={CookieConsentStories.WithPreferences} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Preferences', component: 'Molecules/CookiePreferences' }]}
+/>
+
+## Sizes
+
+### Default
+
+One size; it is as wide as its container.
+
+**When to use:** the foot of the window.
+
+**When not to use:** the middle of a page.
+
+<ThemePreview of={CookieConsentStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Padding', token: '--w-space-4', utility: 'p-4' },
+    { part: 'Gap', token: '--w-space-4', utility: 'gap-4' },
+  ]}
+/>
+
+## States
+
+The message is static; its buttons have their states.
+
+### Focus
+
+A button has keyboard focus.
+
+**When to use:** shown by the browser.
+
+**When not to use:** never removed or restyled.
+
+<ThemePreview of={CookieConsentStories.Focus} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Focus outline width', token: '--w-focus-ring-width' },
+    { part: 'Focus outline offset', token: '--w-focus-ring-offset' },
+    { part: 'Focus outline colour', token: '--w-color-focus-ring', utility: 'outline-focus' },
+  ]}
+/>
+
+## Responsive
+
+### Phone
+
+The buttons go under the message.
+
+**Applies:** container below 768 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={CookieConsentStories.Narrow} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Lines', utility: 'flex-wrap', value: 'two' }]} />
+
+### Tablet
+
+The buttons sit beside the message.
+
+**Applies:** container from 768 to 1023 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={CookieConsentStories.Narrow} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Lines', utility: 'flex-wrap', value: 'two' }]} />
+
+### Desktop
+
+Nothing changes.
+
+**Applies:** container from 1024 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={CookieConsentStories.Narrow} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Lines', utility: 'flex-wrap', value: 'two' }]} />
+
+## Shared tokens
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Border', token: '--w-color-border-default', utility: 'border-border' },
+    { part: 'Surface', token: '--w-color-bg-surface', utility: 'bg-surface' },
+  ]}
+/>
+
+## Props
+
+<PropsTable of={CookieConsentStories} />
+
+Every attribute of the native `section` passes through. The product fixes it to the foot of the window and keeps the answer.
+
+## Accessibility
+
+- [1.3.1 Info and Relationships](https://www.w3.org/TR/WCAG22/#info-and-relationships). Structure shown visually is also in the markup. It is a region with a name.
+- [2.4.3 Focus Order](https://www.w3.org/TR/WCAG22/#focus-order). Focus moves in an order that keeps the meaning. The focus goes from the message to the no and then to the yes.
+
+<table>
+  <thead>
+    <tr>
+      <th>Key</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <kbd>Tab</kbd>
+      </td>
+      <td>Moves through the buttons.</td>
+    </tr>
+    <tr>
+      <td>
+        <kbd>Enter or Space</kbd>
+      </td>
+      <td>Gives the answer.</td>
+    </tr>
+  </tbody>
+</table>
+
+## Content
+
+- **Message:** what for, in one sentence; link the policy.
+- **Buttons:** Accept and Reject, with the same number of words.
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Say what they are for.
+        <PracticeExample>
+          <code>{'We use cookies to count visits.'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Speak of the experience.
+        <PracticeExample>
+          <code>{'We value your privacy.'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Make the no as easy as the yes.
+        <PracticeExample>
+          <code>{'Reject'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Hide it.
+        <PracticeExample>
+          <code>{'Manage options'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Wait for the answer.
+        <PracticeExample>
+          <code>{'onAccept={measure}'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Measure before it.
+        <PracticeExample>
+          <code>{'useEffect(measure)'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Remember the answer.
+        <PracticeExample>
+          <code>{'onReject={save}'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Ask on every page.
+        <PracticeExample>
+          <code>{'onReject={hide}'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>

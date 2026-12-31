@@ -1,29 +1,44 @@
 'use client';
 
-import { useRef, type ChangeEvent } from 'react';
-import { cn } from '@/lib/cn';
+import { Upload } from 'lucide-react';
+import { type ChangeEvent, useRef } from 'react';
 import { Avatar, type AvatarProps } from '@/components/atoms/avatar/avatar';
-import { Icon } from '@/components/atoms/icon/icon';
+import { IconButton } from '@/components/atoms/icon-button/icon-button';
+import { cn } from '@/lib/cn';
 
-export type AvatarUploadProps = AvatarProps & {
-  /** Accessible name of the upload button ("Change profile photo"). */
-  uploadLabel: string;
-  /** Files that match `accept`. Not called when every chosen file was rejected. */
-  onFiles: (files: File[]) => void;
-  /**
-   * Comma-separated MIME types (`image/png`, `image/*`) and extensions (`.webp`), as on a file
-   * input. The picker filters by it, and a file that still does not match goes to `onReject`.
-   */
-  accept?: string;
-  /** Files that do not match `accept`, for the product to explain (a danger toast). */
-  onReject?: (files: File[]) => void;
-  /** Form name of the file input; `name` is the person's name, as on `Avatar`. */
-  inputName?: string;
-  /** While the caller uploads: the button is busy and ignores clicks. */
-  busy?: boolean;
-};
+/** An upload in progress says what it does. */
+export type AvatarUploadBusyProps =
+  | {
+      /** Shows a spinner on the button and ignores clicks while the photo uploads. */
+      busy?: false;
+      /** What is running, such as "Uploading the photo", in the tooltip of the button. */
+      busyReason?: string;
+    }
+  | {
+      /** Shows a spinner on the button and ignores clicks while the photo uploads. */
+      busy: true;
+      /** What is running, such as "Uploading the photo", in the tooltip of the button. */
+      busyReason: string;
+    };
 
-/** True when the file's MIME type or extension is one of the accepted tokens. */
+export type AvatarUploadProps = AvatarProps &
+  AvatarUploadBusyProps & {
+    /**
+     * The files it takes, as in a native file input: types (`image/png`, `image/*`) and
+     * extensions (`.webp`) with commas between them.
+     */
+    accept?: string;
+    /** The name of the file in a form; `name` is that of the person. */
+    inputName?: string;
+    /** Called with the files that match `accept`. */
+    onFiles: (files: File[]) => void;
+    /** Called with the files that do not match, so the product says why. */
+    onReject?: (files: File[]) => void;
+    /** The name of the button, such as "Change the photo". */
+    uploadLabel: string;
+  };
+
+/** Whether the type or the extension of a file is one of those accepted. */
 export function matchesAccept(file: File, accept: string) {
   const name = file.name.toLowerCase();
   const type = file.type.toLowerCase();
@@ -39,53 +54,56 @@ export function matchesAccept(file: File, accept: string) {
 }
 
 /**
- * An avatar with a round upload button on its lower edge, for a person changing their own photo.
- * File selection and the `accept` check only; uploading and content validation belong to the
- * consuming product (a file can lie about its type).
+ * The photo of a person with a button to change it. It only picks the file and checks `accept`: the
+ * product uploads it and checks its content, since a file can lie about its type.
  */
 export function AvatarUpload({
-  uploadLabel,
+  accept = 'image/*',
+  busy = false,
+  busyReason,
+  className,
+  inputName,
   onFiles,
   onReject,
-  accept = 'image/*',
-  inputName,
-  busy = false,
-  className,
+  size = 'xl',
+  uploadLabel,
   ...avatar
 }: AvatarUploadProps) {
   const input = useRef<HTMLInputElement>(null);
-  function change(event: ChangeEvent<HTMLInputElement>) {
+  const change = (event: ChangeEvent<HTMLInputElement>) => {
     const files = Array.from(event.currentTarget.files ?? []);
     const accepted = files.filter((file) => matchesAccept(file, accept));
     const rejected = files.filter((file) => !accepted.includes(file));
-    if (rejected.length) onReject?.(rejected);
-    if (accepted.length) onFiles(accepted);
+    if (rejected.length > 0) onReject?.(rejected);
+    if (accepted.length > 0) onFiles(accepted);
     // The same file can be chosen again after a failed upload.
     event.currentTarget.value = '';
-  }
+  };
   return (
-    <span className={cn('w-avatar-upload', className)}>
-      <Avatar {...avatar} />
-      <button
-        type="button"
-        className="w-avatar-upload__button"
-        aria-label={uploadLabel}
-        aria-busy={busy || undefined}
-        onClick={() => {
-          if (!busy) input.current?.click();
-        }}
-      >
-        <Icon name="upload-simple" size="sm" />
-      </button>
+    <span data-avatar-upload="" className={cn('relative inline-flex flex-none', className)}>
+      <Avatar {...avatar} size={size} />
+      <span className="absolute end-0 bottom-0 inline-flex">
+        <IconButton
+          aria-label={uploadLabel}
+          className="size-(--w-size-control-sm) shadow-(--w-shadow-floating)"
+          icon={Upload}
+          loading={busy}
+          loadingReason={busyReason ?? ''}
+          onClick={() => input.current?.click()}
+          shape="circle"
+          variant="secondary"
+        />
+      </span>
       <input
         ref={input}
-        className="w-sr-only"
-        tabIndex={-1}
-        aria-hidden="true"
         type="file"
-        name={inputName}
         accept={accept}
+        // The button is the control; the native one only opens the picker of the device.
+        aria-hidden="true"
+        className="sr-only"
+        name={inputName}
         onChange={change}
+        tabIndex={-1}
       />
     </span>
   );

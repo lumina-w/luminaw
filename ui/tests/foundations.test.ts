@@ -40,10 +40,15 @@ describe('foundation tokens', () => {
     expect(loops.map(({ keyframes }) => keyframes)).toEqual([
       'w-marquee-scroll',
       'w-pulse',
+      'w-pulse',
       'w-spin',
     ]);
     const stopped = loops.filter((animation) => animation.reduced === 'Stopped');
-    expect(stopped.map(({ keyframes }) => keyframes)).toEqual(['w-marquee-scroll', 'w-spin']);
+    expect(stopped.map(({ keyframes }) => keyframes)).toEqual([
+      'w-marquee-scroll',
+      'w-pulse',
+      'w-spin',
+    ]);
     expect(read('src/styles/theme.css')).toContain('animation-iteration-count: 1 !important;');
   });
 
@@ -133,7 +138,7 @@ describe('docs blocks', () => {
     expect(rulerScale(0, 1280)).toBe(1);
   });
 
-  it('says what each animation of the stylesheet is for', () => {
+  it('says what each animation is for', () => {
     const page = read('src/foundations/motion.mdx');
     for (const { keyframes } of animations) expect(page).toContain(`'${keyframes}':`);
   });

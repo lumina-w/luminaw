@@ -1,0 +1,321 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import * as ToastStories from './toast.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
+import { ComponentTokens, PracticeExample, PropsTable, ThemePreview } from '@/foundations/blocks';
+
+<Meta of={ToastStories} />
+
+# Toast
+
+## Overview
+
+**Status:** `beta`
+
+A toast says what just happened, in a corner of the screen, and leaves on its own.
+
+It is [Text](?path=/docs/atoms-text--docs) with an [IconButton](?path=/docs/atoms-iconbutton--docs) to close it. [ToastRegion](?path=/docs/molecules-toastregion--docs) places it and stacks several.
+
+## When to use
+
+- **The result of an action:** saved, copied, sent, not sent.
+- **Something that stays true:** Use [Notice](?path=/docs/molecules-notice--docs) instead.
+- **A question:** Use [ConfirmDialog](?path=/docs/molecules-confirmdialog--docs) instead.
+- **An error in a field:** Use [Field](?path=/docs/molecules-field--docs) instead.
+
+## Anatomy
+
+1. **Bar:** the colour of the kind.
+2. **Title:** what happened.
+3. **Text (optional):** what it means or what to do.
+4. **Close button:** takes it away.
+
+<ThemePreview of={ToastStories.Playground} layout="light" />
+
+## Variants
+
+`tone` sets the bar and how long it stays.
+
+### Success
+
+The default.
+
+**When to use:** an action that went well.
+
+**When not to use:** a page that loaded.
+
+<ThemePreview of={ToastStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Bar', token: '--w-color-status-success', utility: 'border-s-success' },
+    { part: 'Time', value: '5 seconds' },
+  ]}
+/>
+
+### Info
+
+With `tone="info"`.
+
+**When to use:** something the product did alone.
+
+**When not to use:** news.
+
+<ThemePreview of={ToastStories.Info} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Bar', token: '--w-color-status-info', utility: 'border-s-info' },
+    { part: 'Time', value: '5 seconds' },
+  ]}
+/>
+
+### Warning
+
+With `tone="warning"`.
+
+**When to use:** something is left to do.
+
+**When not to use:** a failure.
+
+<ThemePreview of={ToastStories.Warning} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Bar', token: '--w-color-status-warning', utility: 'border-s-warning' },
+    { part: 'Time', value: '5 seconds' },
+  ]}
+/>
+
+### Danger
+
+With `tone="danger"`; it stays until the person closes it.
+
+**When to use:** an action that failed.
+
+**When not to use:** a mistake in a form.
+
+<ThemePreview of={ToastStories.Danger} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Bar', token: '--w-color-status-danger', utility: 'border-s-danger' },
+    { part: 'Time', value: 'until it is closed' },
+  ]}
+/>
+
+### Title only
+
+With no text.
+
+**When to use:** a small action.
+
+**When not to use:** a failure with no way out.
+
+<ThemePreview of={ToastStories.TitleOnly} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Title', component: 'Atoms/Text' }]} />
+
+## Sizes
+
+### Default
+
+One size; it is as wide as its region.
+
+**When to use:** every message.
+
+**When not to use:** a long text.
+
+<ThemePreview of={ToastStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Padding', token: '--w-space-3', utility: 'py-3' },
+    { part: 'Bar', token: '--w-border-width-bar' },
+  ]}
+/>
+
+## States
+
+Its button has the states of a button.
+
+### Focus
+
+The close button has keyboard focus, and the message waits.
+
+**When to use:** shown by the browser.
+
+**When not to use:** never removed or restyled.
+
+<ThemePreview of={ToastStories.Focus} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Focus outline width', token: '--w-focus-ring-width' },
+    { part: 'Focus outline offset', token: '--w-focus-ring-offset' },
+    { part: 'Focus outline colour', token: '--w-color-focus-ring', utility: 'outline-focus' },
+  ]}
+/>
+
+## Responsive
+
+### Phone
+
+It takes the width of its container and its texts wrap.
+
+**Applies:** container below 768 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={ToastStories.LongText} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Width', value: 'the region' }]} />
+
+### Tablet
+
+Nothing changes.
+
+**Applies:** container from 768 to 1023 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={ToastStories.LongText} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Width', value: 'the region' }]} />
+
+### Desktop
+
+Nothing changes.
+
+**Applies:** container from 1024 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={ToastStories.LongText} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Width', value: 'the region' }]} />
+
+## Shared tokens
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Surface', token: '--w-color-bg-surface', utility: 'bg-surface' },
+    { part: 'Shadow', token: '--w-shadow-overlay', utility: 'shadow-overlay' },
+    { part: 'Entrance', token: '--w-duration-moderate' },
+    { part: 'Exit', token: '--w-duration-base' },
+  ]}
+/>
+
+## Props
+
+<PropsTable of={ToastStories} />
+
+It does not take itself out of the list: do it in `onClose`.
+
+## Accessibility
+
+- [1.4.1 Use of Color](https://www.w3.org/TR/WCAG22/#use-of-color). Color is not the only way to convey information. The title says what happened; the colour repeats it.
+- [2.1.1 Keyboard](https://www.w3.org/TR/WCAG22/#keyboard). Every function works from a keyboard. It waits while it has the focus.
+- [4.1.3 Status Messages](https://www.w3.org/TR/WCAG22/#status-messages). A status message is announced without moving focus. A failure is announced at once; the region announces the rest.
+
+<table>
+  <thead>
+    <tr>
+      <th>Key</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <kbd>Tab</kbd>
+      </td>
+      <td>Reaches the close button.</td>
+    </tr>
+    <tr>
+      <td>
+        <kbd>Enter or Space</kbd>
+      </td>
+      <td>Closes it.</td>
+    </tr>
+  </tbody>
+</table>
+
+## Content
+
+- **Title:** the thing and what happened to it: Link copied.
+- **Text:** one line, with the way out of a failure.
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Say what happened.
+        <PracticeExample>
+          <code>{'title="Link copied"'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Say that it went well.
+        <PracticeExample>
+          <code>{'title="Success"'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Say what to do.
+        <PracticeExample>
+          <code>{'Check the connection.'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Show a code.
+        <PracticeExample>
+          <code>{'Error 503'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Leave a failure in sight.
+        <PracticeExample>
+          <code>{'tone="danger"'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Take it away.
+        <PracticeExample>
+          <code>{'duration={2000}'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Report an action.
+        <PracticeExample>
+          <code>{'onCopy={show}'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Report each page.
+        <PracticeExample>
+          <code>{'useEffect(show)'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>

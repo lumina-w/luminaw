@@ -1,0 +1,243 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import * as CookiePreferencesStories from './cookie-preferences.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
+import { ComponentTokens, PracticeExample, PropsTable, ThemePreview } from '@/foundations/blocks';
+
+<Meta of={CookiePreferencesStories} />
+
+# CookiePreferences
+
+## Overview
+
+**Status:** `beta`
+
+A button that takes the person back to their choice about cookies.
+
+It is a [Button](?path=/docs/atoms-button--docs); the choice itself is [CookieConsent](?path=/docs/molecules-cookieconsent--docs).
+
+## When to use
+
+- **The foot of a site that uses cookies:** so the choice can change on any day.
+- **The first visit:** Use [CookieConsent](?path=/docs/molecules-cookieconsent--docs) instead.
+
+## Anatomy
+
+1. **Button:** text alone.
+
+<ThemePreview of={CookiePreferencesStories.Playground} layout="light" />
+
+## Variants
+
+It has one look.
+
+### Default
+
+Text in the colour of a link.
+
+**When to use:** the foot of a site or the page of an account.
+
+**When not to use:** the message about cookies, which already has it.
+
+<ThemePreview of={CookiePreferencesStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Button', component: 'Atoms/Button', value: 'ghost' }]}
+/>
+
+## Sizes
+
+### Default
+
+The size of a medium button.
+
+**When to use:** everywhere.
+
+**When not to use:** a line of text; it is a button.
+
+<ThemePreview of={CookiePreferencesStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Height', component: 'Atoms/Button', token: '--w-size-control-md', value: 'md' }]}
+/>
+
+## States
+
+It has the states of a button.
+
+### Hover
+
+A pointer is over it.
+
+**When to use:** shown by the browser.
+
+**When not to use:** telling it is a button.
+
+<ThemePreview of={CookiePreferencesStories.Hover} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Button', component: 'Atoms/Button' }]} />
+
+### Focus
+
+It has keyboard focus.
+
+**When to use:** shown by the browser.
+
+**When not to use:** never removed or restyled.
+
+<ThemePreview of={CookiePreferencesStories.Focus} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Focus outline width', token: '--w-focus-ring-width' },
+    { part: 'Focus outline offset', token: '--w-focus-ring-offset' },
+    { part: 'Focus outline colour', token: '--w-color-focus-ring', utility: 'outline-focus' },
+  ]}
+/>
+
+## Responsive
+
+### Phone
+
+It never shrinks next to a long text.
+
+**Applies:** container below 768 px.
+
+**Behaviour:** `fixed`.
+
+<ThemePreview of={CookiePreferencesStories.Playground} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Width', value: 'its text' }]} />
+
+### Tablet
+
+Nothing changes.
+
+**Applies:** container from 768 to 1023 px.
+
+**Behaviour:** `fixed`.
+
+<ThemePreview of={CookiePreferencesStories.Playground} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Width', value: 'its text' }]} />
+
+### Desktop
+
+Nothing changes.
+
+**Applies:** container from 1024 px.
+
+**Behaviour:** `fixed`.
+
+<ThemePreview of={CookiePreferencesStories.Playground} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Width', value: 'its text' }]} />
+
+## Shared tokens
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Text', token: '--w-color-text-link', utility: 'text-link' }]}
+/>
+
+## Props
+
+<PropsTable of={CookiePreferencesStories} />
+
+Every attribute of the native `button` passes through, except `onClick`: use `onOpen`.
+
+## Accessibility
+
+- [2.1.1 Keyboard](https://www.w3.org/TR/WCAG22/#keyboard). Every function works from a keyboard. It is a native button.
+- [4.1.2 Name, Role, Value](https://www.w3.org/TR/WCAG22/#name-role-value). Controls expose their name, role and state. Its text is its name.
+
+<table>
+  <thead>
+    <tr>
+      <th>Key</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <kbd>Enter or Space</kbd>
+      </td>
+      <td>Opens the choice.</td>
+    </tr>
+  </tbody>
+</table>
+
+## Content
+
+- **Text:** Cookie preferences, as in the message.
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Leave it in the foot.
+        <PracticeExample>
+          <code>{'<CookiePreferences />'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Hide the way back.
+        <PracticeExample>
+          <code>{'/privacy'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Use the words of the message.
+        <PracticeExample>
+          <code>{'Cookie preferences'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Change them.
+        <PracticeExample>
+          <code>{'Privacy options'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Open the choice.
+        <PracticeExample>
+          <code>{'onOpen={open}'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Accept for the person.
+        <PracticeExample>
+          <code>{'onOpen={accept}'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Show it on every page.
+        <PracticeExample>
+          <code>{'<Footer />'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Only on the first.
+        <PracticeExample>
+          <code>{'<Home />'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>

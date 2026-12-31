@@ -34,7 +34,7 @@ export function RelatedPosts({ title, items, level = 2, className }: RelatedPost
         {items.map((item) => (
           <li key={item.id} className="w-related-posts__item">
             {item.image != null ? (
-              <Figure src={item.image.src} alt={item.image.alt} ratio="16/9" />
+              <Figure className="mb-2" src={item.image.src} alt={item.image.alt} ratio="16/9" />
             ) : undefined}
             <Heading level={level === 2 ? 3 : 4} variant="heading-xs">
               <a className="w-related-posts__link" href={item.href}>

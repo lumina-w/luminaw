@@ -61,6 +61,9 @@ import {
   LayoutGrid,
   CreditCard,
   Settings,
+  Bookmark,
+  BookmarkCheck,
+  Archive,
   X,
 } from 'lucide-react';
 import { brandFiles, brands, type BrandFile, type BrandName } from '@/brands';
@@ -926,6 +929,7 @@ export function LetterSpacings() {
   );
 }
 
+const PLAYS_ONCE = 'Duration 0 ms, plays once';
 const REDUCED_MOTION = '@media (prefers-reduced-motion: reduce)';
 
 /** The body of every reduced-motion block of a stylesheet, joined. */
@@ -944,26 +948,50 @@ function reducedMotionRules(css: string): string {
     .join('\n');
 }
 
-/** Every animation the component stylesheet runs, with the part it runs on. */
-export function componentAnimations(source: string) {
+/** The source of each component, by its path. */
+const componentSources = import.meta.glob<string>(
+  ['@/components/**/*.tsx', '!@/components/**/*.{stories,test}.tsx'],
+  { eager: true, import: 'default', query: '?raw' },
+);
+
+/** Every animation a component runs through its classes, with the name of the component. */
+function classAnimations(sources: Record<string, string>) {
+  return Object.entries(sources).flatMap(([path, source]) =>
+    Array.from(
+      source.matchAll(/animate-\[(w-[a-z-]+)_([^\]]+)\]/g),
+      ([, keyframes = '', timing = '']) => ({
+        keyframes,
+        part: /export function (\w+)/.exec(source)?.[1] ?? path,
+        value: timing.replaceAll('_', ' '),
+        reduced: source.includes('motion-reduce:animate-none') ? 'Stopped' : PLAYS_ONCE,
+      }),
+    ),
+  );
+}
+
+/** Every animation the components run, in the stylesheet or in their classes. */
+export function componentAnimations(source: string, sources = componentSources) {
   const css = source.replace(/\/\*[\s\S]*?\*\//g, '');
   const reduced = reducedMotionRules(css);
   const rules = css.matchAll(/([^{};]+)\{([^{}]*?\banimation:\s*(w-[a-z-]+)([^;]*);[^{}]*)\}/g);
-  return Array.from(rules, ([, selector = '', , keyframes = '', timing = '']) => {
+  const styled = Array.from(rules, ([, selector = '', , keyframes = '', timing = '']) => {
     const part = selector.replace(/\s+/g, ' ').trim();
     const stopped = new RegExp(`\\${part.split(' ').at(-1)} \\{[^}]*animation: none`);
     return {
       keyframes,
       part,
       value: timing.replace(/\s+/g, ' ').trim(),
-      reduced: stopped.test(reduced) ? 'Stopped' : 'Duration 0 ms, plays once',
+      reduced: stopped.test(reduced) ? 'Stopped' : PLAYS_ONCE,
     };
-  }).sort((a, b) => byName(a.keyframes, b.keyframes) || byName(a.part, b.part));
+  });
+  return [...styled, ...classAnimations(sources)].sort(
+    (a, b) => byName(a.keyframes, b.keyframes) || byName(a.part, b.part),
+  );
 }
 
 export function AnimationTable({ uses }: { uses: Record<string, string> }) {
   return (
-    <DocsTable columns={['Keyframes', 'CSS selector', 'Value', 'Reduced motion', 'Use']}>
+    <DocsTable columns={['Keyframes', 'Component or selector', 'Value', 'Reduced motion', 'Use']}>
       <tbody>
         {componentAnimations(componentCss).map(({ keyframes, part, value, reduced }) => (
           <tr key={`${keyframes} ${part}`}>
@@ -1037,6 +1065,9 @@ export function IconCatalog() {
     LayoutGrid,
     CreditCard,
     Settings,
+    Bookmark,
+    BookmarkCheck,
+    Archive,
     X,
   };
   return (

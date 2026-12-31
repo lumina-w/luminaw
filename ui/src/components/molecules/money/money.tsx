@@ -1,66 +1,81 @@
-import { Text } from '@/components/atoms/text';
+import type { ComponentProps } from 'react';
+import { Text } from '@/components/atoms/text/text';
 import { cn } from '@/lib/cn';
 
 export interface MoneyAmount {
+  /** The number, with no format. */
   amount: number;
-  /** ISO 4217 code: COP, USD. */
+  /** The code of the currency: COP, USD. */
   currency: string;
 }
 
-/** Formats an amount in its currency for a locale; COP shows no decimals. */
+export interface MoneyProps extends Omit<ComponentProps<'span'>, 'children'>, MoneyAmount {
+  /** The same amount in another currency, smaller and under it. */
+  equivalent?: MoneyAmount;
+  /** What goes before the equivalent. */
+  equivalentPrefix?: string;
+  /** The language and the country that set the format: es-CO, en-US. */
+  locale: string;
+  /** Colours what comes in green and what goes out red. */
+  signed?: boolean;
+}
+
+/** The currencies people write with no decimals. */
+const wholeCurrencies: readonly string[] = ['CLP', 'COP', 'JPY'];
+
+/** How many decimals people write in a currency. */
+export function decimalsOf(currency: string): number {
+  return wholeCurrencies.includes(currency) ? 0 : 2;
+}
+
+/** Writes an amount in its currency as people do in a place: $ 1.250.000 in es-CO. */
 export function formatMoney({ amount, currency }: MoneyAmount, locale: string): string {
-  const whole = currency === 'COP' || currency === 'CLP' || currency === 'JPY';
+  const decimals = decimalsOf(currency);
   return new Intl.NumberFormat(locale, {
     style: 'currency',
     currency,
     currencyDisplay: 'symbol',
-    minimumFractionDigits: whole ? 0 : 2,
-    maximumFractionDigits: whole ? 0 : 2,
+    minimumFractionDigits: decimals,
+    maximumFractionDigits: decimals,
   }).format(amount);
 }
 
-/** Converts an amount with a rate of `rate` units of `to` per unit of the amount's currency. */
+/** Converts an amount: one unit of its currency is `rate` units of `to`. */
 export function convertMoney(value: MoneyAmount, rate: number, to: string): MoneyAmount {
   return { amount: value.amount * rate, currency: to };
 }
 
-export interface MoneyProps extends MoneyAmount {
-  /** BCP 47 locale ("es-CO", "en-US"). */
-  locale: string;
-  /** The same amount in another currency, shown smaller after it. */
-  equivalent?: MoneyAmount;
-  /** Prefix of the equivalent ("≈"). */
-  equivalentPrefix?: string;
-  /** Colors income green and expenses red by sign. */
-  signed?: boolean;
-  className?: string;
+function toneOf(amount: number, signed: boolean) {
+  if (!signed || amount === 0) return undefined;
+  return amount < 0 ? 'negative' : 'positive';
 }
 
-/** An amount with its currency, and optionally its equivalent in another one. */
+/** An amount with its currency and, when it helps, what it is worth in another one. */
 export function Money({
   amount,
+  className,
   currency,
-  locale,
   equivalent,
   equivalentPrefix = '≈',
+  locale,
   signed = false,
-  className,
+  ...props
 }: MoneyProps) {
-  const tone = signed
-    ? amount < 0
-      ? 'w-money--negative'
-      : amount > 0
-        ? 'w-money--positive'
-        : undefined
-    : undefined;
+  const tone = toneOf(amount, signed);
   return (
-    <span className={cn('w-money', tone, className)}>
-      <span className="w-money__amount">
-        {formatMoney({ amount, currency }, locale)}
-        <span className="w-money__code"> {currency}</span>
+    <span
+      data-money={tone ?? ''}
+      className={cn('inline-grid gap-0.5 tabular-nums', className)}
+      {...props}
+    >
+      <span
+        className={cn(tone === 'positive' && 'text-success', tone === 'negative' && 'text-danger')}
+      >
+        {formatMoney({ amount, currency }, locale)}{' '}
+        <span className="text-(length:--w-font-caption-size) text-fg-muted">{currency}</span>
       </span>
       {equivalent && (
-        <Text asChild variant="caption" tone="secondary" className="w-money__equivalent">
+        <Text asChild variant="caption" tone="secondary">
           <span>
             {equivalentPrefix} {formatMoney(equivalent, locale)} {equivalent.currency}
           </span>

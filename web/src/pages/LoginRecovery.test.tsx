@@ -237,7 +237,7 @@ describe('Password recovery from the sign-in page', () => {
     const reset = await openRecovery();
     await userEvent.click(reset.getByRole('button', { name: 'Ask an owner' }));
     const box = await screen.findByRole('dialog', { name: 'Ask an owner for help' });
-    expect(box).toHaveClass('w-dialog--sm');
+    expect(box).toHaveAttribute('data-dialog', 'sm');
     const dialog = within(box);
     await waitFor(() =>
       expect(dialog.getByRole('combobox', { name: /^owner/i })).toHaveTextContent('Sam Ríos'),

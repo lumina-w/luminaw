@@ -1,17 +1,6 @@
-import { Check, Trash2 } from 'lucide-react';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
-import {
-  ActionBar,
-  DataTable,
-  Money,
-  MoneyInput,
-  RecordList,
-  SchemaForm,
-  TagInput,
-  formatMoney,
-  parseMoney,
-} from '@/.';
+import { DataTable, RecordList, SchemaForm } from '@/.';
 
 const rows = [
   { id: 'a', name: 'Ana' },
@@ -70,7 +59,7 @@ describe('DataTable', () => {
   });
 });
 
-describe('RecordList and ActionBar', () => {
+describe('RecordList', () => {
   it('renders records with links and an empty state', () => {
     const { rerender } = render(
       <RecordList
@@ -81,103 +70,6 @@ describe('RecordList and ActionBar', () => {
     expect(screen.getByRole('link', { name: 'Uno' })).toHaveAttribute('href', '#1');
     rerender(<RecordList label="Propuestas" items={[]} empty={<p>Vacío</p>} />);
     expect(screen.getByText('Vacío')).toBeInTheDocument();
-  });
-
-  it('keeps the first actions as buttons and the rest in a menu', () => {
-    const onSelect = vi.fn();
-    render(
-      <ActionBar
-        label="Acciones"
-        moreLabel="Más"
-        visible={1}
-        actions={[
-          { id: 'a', label: 'Aprobar', icon: Check, onSelect },
-          { id: 'b', label: 'Borrar', icon: Trash2, tone: 'danger' },
-        ]}
-      />,
-    );
-    fireEvent.click(screen.getByRole('button', { name: 'Aprobar' }));
-    expect(onSelect).toHaveBeenCalled();
-    expect(screen.getByRole('button', { name: 'Más' })).toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: 'Borrar' })).toBeNull();
-  });
-});
-
-describe('Money', () => {
-  it('formats and parses by locale', () => {
-    expect(formatMoney({ amount: 1250000, currency: 'COP' }, 'es-CO')).toMatch(/1\.250\.000/);
-    expect(formatMoney({ amount: 12.5, currency: 'USD' }, 'en-US')).toBe('$12.50');
-    expect(parseMoney('1.250.000,5', 'es-CO')).toBe(1250000.5);
-    expect(parseMoney('', 'es-CO')).toBeUndefined();
-    render(
-      <Money
-        amount={-5}
-        currency="USD"
-        locale="en-US"
-        signed
-        equivalent={{ amount: 20000, currency: 'COP' }}
-      />,
-    );
-    expect(document.querySelector('.w-money--negative')).not.toBeNull();
-    expect(screen.getByText(/COP/)).toBeInTheDocument();
-  });
-
-  it('reads typed amounts and shows the conversion', () => {
-    const onValueChange = vi.fn();
-    render(
-      <MoneyInput
-        aria-label="Monto"
-        currency="USD"
-        locale="en-US"
-        value={10}
-        onValueChange={onValueChange}
-        conversion={{ rate: 4000, currency: 'COP' }}
-      />,
-    );
-    const input = screen.getByRole('textbox', { name: 'Monto' });
-    expect(input).toHaveValue('10.00');
-    fireEvent.change(input, { target: { value: '1,200.5' } });
-    expect(onValueChange).toHaveBeenCalledWith(1200.5);
-    expect(screen.getByText(/40,000/)).toBeInTheDocument();
-  });
-});
-
-describe('TagInput', () => {
-  it('adds, removes and locks at the limit', () => {
-    const onValueChange = vi.fn();
-    const { rerender } = render(
-      <TagInput
-        aria-label="Tags"
-        value={['a']}
-        onValueChange={onValueChange}
-        removeLabel={(t) => `Quitar ${t}`}
-        max={2}
-        limitText="Dos máximo"
-      />,
-    );
-    const input = screen.getByRole('textbox', { name: 'Tags' });
-    fireEvent.change(input, { target: { value: 'b' } });
-    fireEvent.keyDown(input, { key: 'Enter' });
-    expect(onValueChange).toHaveBeenCalledWith(['a', 'b']);
-    fireEvent.change(input, { target: { value: 'A' } });
-    fireEvent.keyDown(input, { key: 'Enter' });
-    expect(onValueChange).toHaveBeenCalledTimes(1);
-    fireEvent.click(screen.getByRole('button', { name: 'Quitar a' }));
-    expect(onValueChange).toHaveBeenLastCalledWith([]);
-    fireEvent.keyDown(input, { key: 'Backspace' });
-    expect(onValueChange).toHaveBeenLastCalledWith([]);
-    rerender(
-      <TagInput
-        aria-label="Tags"
-        value={['a', 'b']}
-        onValueChange={onValueChange}
-        removeLabel={(t) => `Quitar ${t}`}
-        max={2}
-        limitText="Dos máximo"
-      />,
-    );
-    expect(screen.getByText('Dos máximo')).toBeInTheDocument();
-    expect(screen.getByRole('textbox', { name: 'Tags' })).toHaveAttribute('readonly');
   });
 });
 

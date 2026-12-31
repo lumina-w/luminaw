@@ -1,0 +1,277 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import * as ProjectCardStories from './project-card.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
+import { ComponentTokens, PracticeExample, PropsTable, ThemePreview } from '@/foundations/blocks';
+
+<Meta of={ProjectCardStories} />
+
+# ProjectCard
+
+## Overview
+
+**Status:** `beta`
+
+A project card sums up a piece of work and leads to its case study.
+
+It is a [Card](?path=/docs/molecules-card--docs) with a [Figure](?path=/docs/molecules-figure--docs), an [IndexNumber](?path=/docs/atoms-indexnumber--docs), a [StatusDot](?path=/docs/atoms-statusdot--docs), a [Heading](?path=/docs/atoms-heading--docs), a [ProjectBrief](?path=/docs/molecules-projectbrief--docs), [Text](?path=/docs/atoms-text--docs) and a [Button](?path=/docs/atoms-button--docs). A featured one adds a [Badge](?path=/docs/atoms-badge--docs).
+
+## When to use
+
+- **The work of the company:** one card for each project with a case study.
+- **A product on sale:** Use [ProductCard](?path=/docs/molecules-productcard--docs) instead.
+- **Any other content:** Use [Card](?path=/docs/molecules-card--docs) instead.
+
+## Anatomy
+
+1. **Image (optional):** the result.
+2. **Number and status:** its place in the list and how it is today.
+3. **Title:** the name of the project.
+4. **Brief:** the problem and the solution.
+5. **Stack:** what it was made with.
+6. **Link:** to the case study.
+
+<ThemePreview of={ProjectCardStories.Playground} layout="light" />
+
+## Variants
+
+The image and the mark change.
+
+### Text only
+
+With no image.
+
+**When to use:** work that cannot be shown.
+
+**When not to use:** a project with screens.
+
+<ThemePreview of={ProjectCardStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Surface', token: '--w-color-bg-surface', utility: 'bg-surface' }]}
+/>
+
+### With an image
+
+With `image`.
+
+**When to use:** most projects.
+
+**When not to use:** a stock photo.
+
+<ThemePreview of={ProjectCardStories.WithImage} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Image', component: 'Molecules/Figure' }]} />
+
+### Featured
+
+With `featured`: brand colour and a badge.
+
+**When to use:** the project to look at first.
+
+**When not to use:** more than one.
+
+<ThemePreview of={ProjectCardStories.Featured} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Surface', token: '--w-color-accent-subtle', utility: 'bg-accent-subtle' },
+    { part: 'Border', token: '--w-color-accent', utility: 'border-accent' },
+    { part: 'Badge', component: 'Atoms/Badge' },
+  ]}
+/>
+
+### Wide
+
+With `wide`, two columns of a grid.
+
+**When to use:** the first of a grid.
+
+**When not to use:** a list in one column.
+
+<ThemePreview of={ProjectCardStories.Wide} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Columns', utility: 'xl:col-span-2', value: '2' }]}
+/>
+
+## Sizes
+
+### Default
+
+One size; it is as wide as its container.
+
+**When to use:** a grid of one or two columns.
+
+**When not to use:** a narrow side column.
+
+<ThemePreview of={ProjectCardStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Padding', utility: 'p-7', value: '28px' },
+    { part: 'Gap', token: '--w-space-6', utility: 'gap-6' },
+  ]}
+/>
+
+## States
+
+ProjectCard is static: it has no hover, focus or pressed state.
+
+### Default
+
+The only state.
+
+**When to use:** always.
+
+**When not to use:** opening the case from the whole surface.
+
+<ThemePreview of={ProjectCardStories.Playground} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Link', component: 'Atoms/Button' }]} />
+
+## Responsive
+
+### Phone
+
+28 px of padding, and 32 px from 640 px.
+
+**Applies:** window below 768 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={ProjectCardStories.Playground} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Padding', utility: 'p-7', value: '28px' }]} />
+
+### Tablet
+
+Nothing changes.
+
+**Applies:** window from 768 to 1023 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={ProjectCardStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Padding', token: '--w-space-8', utility: 'sm:p-8' }]}
+/>
+
+### Desktop
+
+From 1280 px, the wide one puts its image beside the text.
+
+**Applies:** window from 1024 px.
+
+**Behaviour:** `change`.
+
+<ThemePreview of={ProjectCardStories.Wide} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Image', utility: 'xl:basis-[56%]', value: '56%' }]}
+/>
+
+## Shared tokens
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Border', token: '--w-color-border-default', utility: 'border-border' },
+    { part: 'Title', token: '--w-font-heading-xl-size', utility: 'text-heading-xl' },
+    { part: 'Stack', token: '--w-color-text-secondary', utility: 'text-fg-muted' },
+  ]}
+/>
+
+## Props
+
+<PropsTable of={ProjectCardStories} />
+
+Every attribute of the native `article` passes through.
+
+## Accessibility
+
+- [1.3.1 Info and Relationships](https://www.w3.org/TR/WCAG22/#info-and-relationships). Structure shown visually is also in the markup. It is an `article` with a heading; the brief is a list of terms.
+- [1.4.1 Use of Color](https://www.w3.org/TR/WCAG22/#use-of-color). Color is not the only way to convey information. A badge says that it is featured; the colour only repeats it.
+- [2.4.4 Link Purpose (In Context)](https://www.w3.org/TR/WCAG22/#link-purpose-in-context). The purpose of a link is clear from its text or context. The link names the project.
+
+ProjectCard has no keyboard interaction.
+
+## Content
+
+- **Brief:** one line for each part.
+- **Stack:** the three or four that matter.
+- **Link:** names the project: See the Agenda case.
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Name the project in the link.
+        <PracticeExample>
+          <code>{'See the Agenda case'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Write a loose link.
+        <PracticeExample>
+          <code>{'Read more'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Say the problem first.
+        <PracticeExample>
+          <code>{'Bookings by phone.'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Start with the technology.
+        <PracticeExample>
+          <code>{'A React app.'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Feature one project.
+        <PracticeExample>
+          <code>{'featured={i === 0}'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Feature all of them.
+        <PracticeExample>
+          <code>{'featured'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Show the result.
+        <PracticeExample>
+          <code>{`alt: 'Agenda on a phone'`}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Use a stock photo.
+        <PracticeExample>
+          <code>{`alt: 'Handshake'`}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>

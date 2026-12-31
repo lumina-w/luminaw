@@ -1,56 +1,63 @@
-import type { ReactNode } from 'react';
+import type { ComponentProps, ReactNode } from 'react';
 import { Spinner } from '@/components/atoms/spinner/spinner';
 import { EmptyState } from '@/components/molecules/empty-state/empty-state';
 import { Notice } from '@/components/molecules/notice/notice';
 import { cn } from '@/lib/cn';
 
-export type DataStatus = 'loading' | 'error' | 'empty' | 'ready';
+export type DataStatus = 'empty' | 'error' | 'loading' | 'ready';
 
 export interface DataStateMessage {
-  title: ReactNode;
-  description?: ReactNode;
-  /** A button: retry, create the first record, clear filters. */
+  /** A button: try again, create the first one or clear the filters. */
   action?: ReactNode;
+  /** What to do about it. */
+  description?: ReactNode;
+  /** What happened, in one line. */
+  title: ReactNode;
 }
 
-export interface DataStateProps {
-  status: DataStatus;
-  /** Read by screen readers while loading ("Loading prospects"). */
-  loadingLabel: string;
-  /** Shown instead of the spinner while loading: a skeleton of the content. */
-  loading?: ReactNode;
-  error: DataStateMessage;
-  empty: DataStateMessage;
-  /** The data, rendered only when `status` is `ready`. */
+export interface DataStateProps extends Omit<ComponentProps<'div'>, 'title'> {
+  /** The data; it shows only when `status` is `ready`. */
   children?: ReactNode;
-  className?: string;
+  /** The message when there is nothing to show. */
+  empty: DataStateMessage;
+  /** The message when the data could not load. */
+  error: DataStateMessage;
+  /** A skeleton of the content, in the place of the spinner. */
+  loading?: ReactNode;
+  /** What is loading, for assistive technology, such as "Loading the clients". */
+  loadingLabel: string;
+  /** What shows now: the wait, the failure, the lack of data or the data. */
+  status: DataStatus;
 }
 
-/** The one switch between loading, error, empty and the data, so every screen says the same. */
+/** Chooses among the wait, the failure, the lack of data and the data, the same on every screen. */
 export function DataState({
-  status,
-  loadingLabel,
-  loading,
-  error,
-  empty,
   children,
   className,
+  empty,
+  error,
+  loading,
+  loadingLabel,
+  status,
+  ...props
 }: DataStateProps) {
   if (status === 'ready') return <>{children}</>;
   return (
     <div
-      className={cn('w-data-state', `w-data-state--${status}`, className)}
+      data-data-state={status}
       aria-busy={status === 'loading' || undefined}
+      className={cn('grid', status === 'error' ? '' : 'justify-items-center py-8', className)}
+      {...props}
     >
       {status === 'loading' && (loading ?? <Spinner label={loadingLabel} />)}
       {status === 'error' && (
-        <Notice tone="danger" title={error.title}>
+        <Notice title={error.title} tone="danger">
           {error.description}
-          {error.action && <div className="w-data-state__action">{error.action}</div>}
+          {error.action && <div className="mt-3">{error.action}</div>}
         </Notice>
       )}
       {status === 'empty' && (
-        <EmptyState title={empty.title} description={empty.description} action={empty.action} />
+        <EmptyState action={empty.action} description={empty.description} title={empty.title} />
       )}
     </div>
   );

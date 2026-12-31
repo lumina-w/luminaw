@@ -1,0 +1,309 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import * as FileUploadStories from './file-upload.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
+import { ComponentTokens, PracticeExample, PropsTable, ThemePreview } from '@/foundations/blocks';
+
+<Meta of={FileUploadStories} />
+
+# FileUpload
+
+## Overview
+
+**Status:** `beta`
+
+A file upload is a button that opens the files of the device.
+
+It is a [Button](?path=/docs/atoms-button--docs) with a [HelperText](?path=/docs/atoms-helpertext--docs), or an [ErrorText](?path=/docs/atoms-errortext--docs) when the file is wrong.
+
+## When to use
+
+- **A file of the person:** a contract, a list, an image.
+- **Their own photo:** Use [AvatarUpload](?path=/docs/molecules-avatarupload--docs) instead.
+- **A link to a file:** Use [Input](?path=/docs/atoms-input--docs) instead.
+
+## Anatomy
+
+1. **Button:** opens the picker of the device.
+2. **Message (optional):** the limits, or what is wrong.
+
+<ThemePreview of={FileUploadStories.Playground} layout="light" />
+
+## Variants
+
+It has a message or not.
+
+### With a helper
+
+The limits under the button.
+
+**When to use:** most files.
+
+**When not to use:** repeating the button.
+
+<ThemePreview of={FileUploadStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Button', component: 'Atoms/Button', value: 'ghost' },
+    { part: 'Helper', component: 'Atoms/HelperText' },
+  ]}
+/>
+
+### No helper
+
+Only the button.
+
+**When to use:** the limits are written near it.
+
+**When not to use:** a file with limits nobody knows.
+
+<ThemePreview of={FileUploadStories.NoHelper} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Button', component: 'Atoms/Button', value: 'ghost' }]}
+/>
+
+## Sizes
+
+### Default
+
+One size, that of a medium button.
+
+**When to use:** every form.
+
+**When not to use:** the main button of a page.
+
+<ThemePreview of={FileUploadStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Height', component: 'Atoms/Button', token: '--w-size-control-md', value: 'md' },
+    { part: 'Gap', token: '--w-space-2', utility: 'gap-2' },
+  ]}
+/>
+
+## States
+
+The button has the states of any button.
+
+### Invalid
+
+With `error`, in the place of the helper.
+
+**When to use:** after checking the file.
+
+**When not to use:** before the person chooses one.
+
+<ThemePreview of={FileUploadStories.Invalid} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Error', component: 'Atoms/ErrorText' }]} />
+
+### Hover
+
+A pointer is over the button.
+
+**When to use:** shown by the browser.
+
+**When not to use:** telling it is a button.
+
+<ThemePreview of={FileUploadStories.Hover} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Button', component: 'Atoms/Button' }]} />
+
+### Focus
+
+The button has keyboard focus.
+
+**When to use:** shown by the browser.
+
+**When not to use:** never removed or restyled.
+
+<ThemePreview of={FileUploadStories.Focus} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Focus outline width', token: '--w-focus-ring-width' },
+    { part: 'Focus outline offset', token: '--w-focus-ring-offset' },
+    { part: 'Focus outline colour', token: '--w-color-focus-ring', utility: 'outline-focus' },
+  ]}
+/>
+
+### Loading
+
+It shows a spinner and says what runs.
+
+**When to use:** while the file uploads.
+
+**When not to use:** loading the page.
+
+<ThemePreview of={FileUploadStories.Loading} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Button', component: 'Atoms/Button' }]} />
+
+### Disabled
+
+It keeps the focus and says why.
+
+**When to use:** a file that needs a step first.
+
+**When not to use:** a file nobody may send.
+
+<ThemePreview of={FileUploadStories.Disabled} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Button', component: 'Atoms/Button' }]} />
+
+## Responsive
+
+### Phone
+
+It takes the width of its container and its texts wrap.
+
+**Applies:** container below 768 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={FileUploadStories.LongText} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Width', value: 'the container' }]} />
+
+### Tablet
+
+Nothing changes.
+
+**Applies:** container from 768 to 1023 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={FileUploadStories.LongText} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Width', value: 'the container' }]} />
+
+### Desktop
+
+Nothing changes.
+
+**Applies:** container from 1024 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={FileUploadStories.LongText} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Width', value: 'the container' }]} />
+
+## Shared tokens
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap', token: '--w-space-2', utility: 'gap-2' }]} />
+
+## Props
+
+<PropsTable
+  of={FileUploadStories}
+  requiredWhen={{
+    disabledReason: 'When disabled is true',
+    loadingReason: 'When loading is true',
+  }}
+/>
+
+Every attribute of the native `div` passes through.
+
+## Accessibility
+
+- [2.1.1 Keyboard](https://www.w3.org/TR/WCAG22/#keyboard). Every function works from a keyboard. The button opens the picker of the device.
+- [3.3.1 Error Identification](https://www.w3.org/TR/WCAG22/#error-identification). An error is identified and described in text. What is wrong is written and described by the button.
+- [3.3.2 Labels or Instructions](https://www.w3.org/TR/WCAG22/#labels-or-instructions). A field that needs input has a label or instructions. The helper says the limits before the person chooses.
+- [4.1.2 Name, Role, Value](https://www.w3.org/TR/WCAG22/#name-role-value). Controls expose their name, role and state. The button says why it waits or cannot run.
+
+<table>
+  <thead>
+    <tr>
+      <th>Key</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <kbd>Enter or Space</kbd>
+      </td>
+      <td>Opens the picker.</td>
+    </tr>
+  </tbody>
+</table>
+
+## Content
+
+- **Button:** a verb and its object: Choose a file.
+- **Helper:** formats and size: PDF, up to 10 MB.
+- **Error:** what is wrong and what to do.
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Write the limits.
+        <PracticeExample>
+          <code>{'helper="PDF, up to 10 MB"'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Tell them after it fails.
+        <PracticeExample>
+          <code>{'error="Too large"'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Name the file.
+        <PracticeExample>
+          <code>{'label="Choose the contract"'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Write a loose verb.
+        <PracticeExample>
+          <code>{'label="Browse"'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Check it on the server.
+        <PracticeExample>
+          <code>{'accept=".pdf"'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Trust the extension.
+        <PracticeExample>
+          <code>{'plan.pdf'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Say how to fix it.
+        <PracticeExample>
+          <code>{'error="Use a PDF"'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Say only that it failed.
+        <PracticeExample>
+          <code>{'error="Error"'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>
