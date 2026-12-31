@@ -82,8 +82,8 @@ Pending, in order:
 - Component API conventions (section 5), the rest of each layer. An audit on 2026-12-14
   counted 148 exported components:
   - Native element contract (`ref`, native attributes, `className` on one root): done for
-    every atom (`tests/native-contract.test.tsx`); pending for 35 molecules, 44 organisms
-    and 9 templates.
+    every atom (`tests/native-contract.test.tsx`); done for every
+    organism (its own test file); pending for the 9 templates.
   - Radix primitives under the widgets with focus management: `Tooltip` and `Select` are on
     them; `Dialog`, `DropdownMenu`, `DateInput`, `Tabs` and `ModuleSearch` are still
     hand-built.
@@ -105,16 +105,8 @@ Pending, in order:
     `CookiePreferences`, `DataState`, `PageLoader`, `Dialog`, `ConfirmDialog`, `Money`,
     `MoneyInput`, `TagInput`, `Toast`, `ToastRegion`,
     `DateInput`, `TimeInput`, `Stat`.
-    Organisms: `SchemaForm`, `ProcessGuide`, `BarChart`, `Sidebar`, `CodeVerification`,
-    `LineChart`, `Sparkline`, `CohortGrid`, `StatGrid`, `Timeline`, `Statement`, `ContactBand`,
-    `Hero`, `FeatureGrid`, `ProductFeature`, `ProcessSteps`, `CaseStudy`, `ProjectGrid`,
-    `Pricing`, `FaqSection`, `ArticleHeader`, `AuthorCard`, `FeaturedPost`, `RelatedPosts`,
-    `TableOfContents`, `ReadingProgress`, `Prose`, `Newsletter`, `Comments`, `PageHeader`,
-    `FilterToolbar`, `RecordList`, `DataTable`, `DetailDialog`, `StageBoard`, `Conversation`,
-    `NotificationList`, `Agenda`, `SignInForm`, `SignUpForm`, `SocialSignIn`, `TwoFactorSetup`,
-    `PasswordRecovery`, `Invitation`, `Form`, `Navbar`, `Footer`, `NotFound`, `ModuleSearch`,
-    `MarkdownEditor`.
-  - Next: the organisms and the templates. The folders left are the `legacyPages` list of `tests/docs-rules.ts`:
+    Every organism is done too.
+  - Next: the templates. The folders left are the `legacyPages` list of `tests/docs-rules.ts`:
     0 organisms and 9 templates; a folder leaves the list when it migrates.
   - `Marquee` has no pause control (WCAG 2.2.2), and parts of the Lúmina W mark are under 3:1.
 - A Docs page (MDX) for each component (section 6), and each component moved to `beta` and

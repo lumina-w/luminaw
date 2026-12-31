@@ -674,10 +674,14 @@ sheet where the browser offers one (`nativeLabel`). `shareHref` builds the addre
 
 # Organisms
 
+Every organism follows the component standard: Tailwind utilities, Lucide icons in `icon`, `ref`,
+`className` and the native attributes on its root, a Docs page with one story per state and its own
+test file. They follow the width of their container, not of the window. The Docs page of each one
+holds its anatomy, variants, states and accessibility; this section keeps how they work together.
+
 ## Navbar
 
-`Navbar` combines a supplied `Logo`, `NavLink` navigation links and a primary `Button` CTA. The
-`lumina` variant serves Lúmina W page, Blog W and OS; `wavival` uses a content-height mobile menu.
+`Navbar` combines a supplied `Logo`, `NavLink` navigation links and a primary `Button` CTA.
 Supply translated labels and links; the consumer owns routes. Navigation collapses when the component
 is narrower than 900px, placing the CTA inside the mobile menu. Link groups use `DropdownMenu`
 on desktop and mobile. The mobile menu fades and slides; Escape closes it and returns focus to
@@ -687,7 +691,7 @@ Navigation in the navbar is text only: links, link groups and account menu items
 icons, so `NavbarLink`, `NavbarGroup` and the account items take none (an icon passed from
 JavaScript is dropped). Controls are icon buttons: menu toggle, theme toggle, search and account.
 
-Signed-in apps (OS, dashboards) pass `account` instead of `cta`: an icon button (`user`) named with
+Signed-in apps (OS, dashboards) pass `account` instead of `cta`: an icon button (`User`) named with
 the account label (the person's name) opens a `DropdownMenu` aligned to the end, with the account
 actions. Use it for the profile link and sign out, in that order, with sign out last and `danger`.
 Do not open a dialog from the CTA to fake a menu. When both are given, `account` wins; in the mobile
@@ -738,11 +742,11 @@ it off (`shortcut={false}`) on any extra instance.
       id: 'products',
       label: t.products,
       category: t.module,
-      icon: 'stack',
+      icon: Package,
       href: '/products',
       primary: true,
     },
-    { id: 'profile', label: t.profile, category: t.account, icon: 'user', onSelect: openProfile },
+    { id: 'profile', label: t.profile, category: t.account, icon: User, onSelect: openProfile },
   ]}
 />
 ```
@@ -769,9 +773,9 @@ screen of the flow but sign-in shares one width.
 
 Layout:
 
-- Fields sit in two columns above the small breakpoint (640px) and one below it (`SignUpForm`,
-  `PasswordRecovery`); `SignInForm` keeps one column.
-- A code input and its submit button share a row, two columns, one below the breakpoint.
+- Fields sit in two columns when the form is at least 448px wide and in one below it
+  (`SignUpForm`, `PasswordRecovery`); `SignInForm` keeps one column.
+- A code input and its submit button share a row, two columns, one in a narrow form.
 - Every other button sits on the right, by variant from right to left: primary, secondary,
   ghost; when the row wraps, the primary keeps the top line. A form never shows two buttons
   of the same tier side by side; a further action takes `ghost` (resend in the recovery).
@@ -815,7 +819,7 @@ Behaviour:
 
 | Organism           | What it shows                                                                                                         | Below `sm` (640px)                           |
 | ------------------ | --------------------------------------------------------------------------------------------------------------------- | -------------------------------------------- |
-| `FilterToolbar`    | `role="toolbar"` with `search`, `filters`, `view`, `actions`, `summary` and a clear button                            | slots wrap                                   |
+| `FilterToolbar`    | a named group with `search`, `filters`, `view`, `actions`, `summary` and a clear button                               | slots wrap                                   |
 | `DataTable`        | typed `columns`, sortable headers (`aria-sort`), selection, row actions, `empty`, `footer`                            | rows stack; each cell keeps its label        |
 | `RecordList`       | records with title, link, description, media, badges, meta and actions; `rows` or `cards`                             | one column                                   |
 | `DetailDialog`     | a `Dialog` with status, labelled fields, free content and actions                                                     | full width                                   |
@@ -831,20 +835,20 @@ both themes, and always carry a hidden table with the same figures.
 
 ## Publishing
 
-| Organism          | What it shows                                                                                                                    |
-| ----------------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| `ArticleHeader`   | category, `h1`, standfirst, `Byline`, `Meta`, actions and cover                                                                  |
-| `FeaturedPost`    | the lead story: a large visual (image or `art`) beside eyebrow, title, standfirst and author; the whole card links               |
-| `TableOfContents` | links to the headings, the one in view marked with `aria-current`, following the scroll unless `activeId` is given               |
-| `ReadingProgress` | a `ProgressBar` fixed to the top that fills as the article (`targetId`) or the page is read                                      |
-| `AuthorCard`      | portrait, name, `headline`, bio, social links and an action                                                                      |
-| `RelatedPosts`    | two or three posts with image, title and facts; renders nothing when empty                                                       |
-| `Comments`        | a `Composer` for a new comment (or `signedOut`), nested threads that indent up to `maxDepth`, a reply field per comment          |
-| `Prose`           | long-form typography from tokens: headings, lists, quotes, code, tables that scroll inside their box, images, rules              |
-| `MarkdownEditor`  | write and preview tabs, a toolbar (headings, bold, italic, link, lists, quote, code); `renderPreview` uses the product's parser  |
-| `Newsletter`      | title, pitch, one email field checked before `onSubmit`, and the success or error outcome; one design that follows its own width |
-| `ContactBand`     | the closing call to action: title, a line, one or two buttons and contact details; `inverse` sets it on the dark surface         |
-| `Invitation`      | who invited, to what and with which role, then the accept form; an expired, used or unknown link shows `unavailable`             |
+| Organism          | What it shows                                                                                                                                   |
+| ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| `ArticleHeader`   | category, `h1`, standfirst, `Byline`, `Meta`, actions and cover                                                                                 |
+| `FeaturedPost`    | the lead story: a large visual (image or `art`) beside eyebrow, title, standfirst and author; the whole card links                              |
+| `TableOfContents` | links to the headings, the one in view marked with `aria-current`, following the scroll unless `activeId` is given                              |
+| `ReadingProgress` | a `ProgressBar` fixed to the top that fills as the article (`targetId`) or the page is read                                                     |
+| `AuthorCard`      | portrait, name, `headline`, bio, social links and an action                                                                                     |
+| `RelatedPosts`    | two or three posts with image, title and facts; renders nothing when empty                                                                      |
+| `Comments`        | a `Composer` for a new comment (or `signedOut`), nested threads that indent up to `maxDepth`, a reply field per comment                         |
+| `Prose`           | long-form typography from tokens: headings, lists, quotes, code, tables that scroll inside their box, images, rules                             |
+| `MarkdownEditor`  | write and preview tabs, a group of format buttons (headings, bold, italic, link, lists, quote, code); `renderPreview` uses the product's parser |
+| `Newsletter`      | title, pitch, one email field checked before `onSubmit`, and the success or error outcome; one design that follows its own width                |
+| `ContactBand`     | the closing call to action: title, a line, one or two buttons and contact details; `inverse` sets it on the dark surface                        |
+| `Invitation`      | who invited, to what and with which role, then the accept form; an expired, used or unknown link shows `unavailable`                            |
 
 `Prose` takes React elements only. A product that renders user markdown sanitizes it before
 turning it into elements; w-ui never injects HTML strings.

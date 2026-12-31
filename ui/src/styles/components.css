@@ -241,16 +241,6 @@
   }
 }
 
-@layer components {
-}
-
-@layer components {
-  /* Search, status, language and theme share one gap: the search group pulls the actions in. */
-}
-
-@layer components {
-}
-
 .w-form-layout {
   display: grid;
   gap: var(--w-gap-2xl);
@@ -272,12 +262,6 @@
 }
 
 @layer components {
-  /* Page header (organisms/page-header): text, actions on the right from the small breakpoint. */
-
-  /* Stat grid (organisms/stat-grid): one column, two from small, up to four on wide screens. */
-
-  /* Section card (molecules/section-card). */
-
   /* Templates: skeletons whose regions are all optional but the main content. */
   .w-app-shell {
     display: flex;
@@ -517,75 +501,6 @@
   .w-auth-panel__footer {
     padding-top: var(--w-inset-lg);
     border-top: var(--w-border-width-thin) solid var(--w-color-border-default);
-  }
-
-  /* Flex columns, not grids: a closed reveal's negative margin can take back the gap. */
-
-  /* Fields in two columns above the small breakpoint, one column below it. */
-
-  /*
-   * A code input and its submit button share a row above the small breakpoint: the field's
-   * label, control and message rows are shared, so the button lines up with the input even
-   * while a message shows under it. Below it, the button stacks under the field.
-   */
-
-  /*
-   * Like every form, the buttons sit on the right by variant, right to left: primary, secondary,
-   * ghost (the source lists them in the reverse order). When they wrap, the primary
-   * keeps the top line.
-   */
-
-  /* A long label wraps instead of widening the card on a phone. */
-
-  /* Identity providers: one equal column each at every width, icons centred, then the divider. */
-
-  /* Phones: the logo alone, so three providers keep one row; the name stays for screen readers. */
-
-  /* The instruction, the QR code and its key, centred. */
-
-  /* Scanners need dark modules on light: the image carries data-surface="light". */
-
-  /* A closed block also takes back the gap its form column puts before it. */
-}
-
-/* Data and workflow pieces: responsive tabs, data state, filter toolbar and the rest. */
-@layer components {
-  /* Publishing */
-
-  /* One design that follows its own width (container query), page band or footer alike. */
-
-  /* The button, or the tooltip box around it while it can load. */
-
-  /* Field and button side by side; the button lines up with the input (subgrid rows). */
-
-  /* Copy beside the form on a wide band. */
-
-  /* A wrapped primary (last in the source) lands on the top line. */
-
-  @media (max-width: 639.98px) {
-    /* Stacked, the primary (last in the source) goes on top. */
-  }
-
-  /* Marketing */
-
-  /* Marketing images show whole, never cropped: screenshots and portraits keep every edge. */
-
-  @media (max-width: 639.98px) {
-    /* Stacked, the primary (last in the source) goes on top. */
-  }
-}
-
-/*
- * Windows high contrast and other forced colours (design system standard, section 4): the
- * browser replaces every fill with the page colour, so a state shown by a fill, a shadow or a
- * colour alone would vanish. Selected states take the system highlight; shapes drawn only by
- * a fill get a border or a system-colour fill of their own.
- */
-@layer components {
-  @media (forced-colors: active) {
-    /* Selected, pressed, checked and current. */
-
-    /* Shapes drawn only by a fill. */
   }
 }
 

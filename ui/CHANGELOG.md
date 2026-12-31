@@ -96,6 +96,16 @@ All notable changes to `@lumina-w/w-ui` are documented here, in
 
 ### Removed
 
+- **Breaking.** The classes of the organisms: `w-agenda`, `w-article-header`, `w-auth-actions`,
+  `w-auth-code`, `w-auth-form`, `w-auth-grid`, `w-auth-inline`, `w-auth-qr`, `w-auth-scan`,
+  `w-auth-secret`, `w-auth-social`, `w-author-card`, `w-case-study`, `w-chart`, `w-check-list`,
+  `w-cohort-grid`, `w-comment`, `w-comments`, `w-contact-band`, `w-conversation`, `w-data-table`,
+  `w-detail-dialog`, `w-faq-section`, `w-feature-grid`, `w-featured-post`, `w-filter-toolbar`,
+  `w-footer`, `w-hero`, `w-invitation`, `w-markdown-editor`, `w-module-search`, `w-navbar`,
+  `w-newsletter`, `w-not-found`, `w-notification-list`, `w-page-header`, `w-pricing`,
+  `w-process-steps`, `w-product-feature`, `w-project-grid`, `w-prose`, `w-reading-progress`,
+  `w-record-list`, `w-related-posts`, `w-reveal`, `w-sparkline`, `w-stage-board`, `w-stat-grid`,
+  `w-statement`, `w-text`, `w-timeline` and `w-toc`.
 - **Breaking.** The `w-icon-button` classes and the `IconButtonSize` type.
 - **Breaking.** The `w-figure`, `w-card`, `w-product-card`, `w-article-card`, `w-project-card`, `w-action-bar`,
   `w-avatar-upload`, `w-file-upload`, `w-composer`, `w-cookie-consent`, `w-data-state`, `w-page-loader`,
