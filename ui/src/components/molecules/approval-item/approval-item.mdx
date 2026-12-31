@@ -1,0 +1,316 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import * as ApprovalItemStories from './approval-item.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
+import { ComponentTokens, PracticeExample, PropsTable, ThemePreview } from '@/foundations/blocks';
+
+<Meta of={ApprovalItemStories} />
+
+# ApprovalItem
+
+## Overview
+
+**Status:** `beta`
+
+An approval item is a change that waits for a decision: who asks, what changes, and approve or reject.
+
+It is a [Card](?path=/docs/molecules-card--docs) with a [Heading](?path=/docs/atoms-heading--docs), a [Text](?path=/docs/atoms-text--docs) and two [Button](?path=/docs/atoms-button--docs).
+
+## When to use
+
+- **A request someone must decide:** an expense, a proposal, a change of data.
+- **An action of the person themselves:** Use [ConfirmDialog](?path=/docs/molecules-confirmdialog--docs) instead.
+
+## Anatomy
+
+1. **Title:** what is asked, with the state at the end once decided.
+2. **Who asks (optional):** a byline or a name.
+3. **Summary (optional):** what changes.
+4. **Facts (optional):** an amount, a date.
+5. **Buttons:** reject, then approve; only while it is pending.
+
+<ThemePreview of={ApprovalItemStories.Playground} layout="light" />
+
+## Variants
+
+Every part but the title is optional.
+
+### Pending
+
+It shows the two buttons.
+
+**When to use:** a request nobody has decided.
+
+**When not to use:** a request the person only reads.
+
+<ThemePreview of={ApprovalItemStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Surface', component: 'Molecules/Card', token: '--w-color-bg-surface' },
+    { part: 'Reject', component: 'Atoms/Button', value: 'danger, no fill' },
+    { part: 'Approve', component: 'Atoms/Button', token: '--w-color-action-primary' },
+  ]}
+/>
+
+### With facts
+
+A line with what decides it.
+
+**When to use:** an amount or a date.
+
+**When not to use:** the whole request.
+
+<ThemePreview of={ApprovalItemStories.WithFacts} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap', token: '--w-space-2', utility: 'gap-2' }]} />
+
+### Decided
+
+With `pending={false}`, `status` replaces the buttons.
+
+**When to use:** the history of requests.
+
+**When not to use:** a request that can be undone.
+
+<ThemePreview of={ApprovalItemStories.Decided} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Alignment', utility: 'justify-between', value: 'at the ends' }]}
+/>
+
+## Sizes
+
+### Default
+
+One size; the buttons are small.
+
+**When to use:** every request.
+
+**When not to use:** a row of a table.
+
+<ThemePreview of={ApprovalItemStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Button', component: 'Atoms/Button', token: '--w-size-control-sm', value: 'sm' }]}
+/>
+
+## States
+
+The states are those of its buttons.
+
+### Approving
+
+With `deciding="approve"`, Approve loads and Reject waits.
+
+**When to use:** until the server answers.
+
+**When not to use:** after it answers.
+
+<ThemePreview of={ApprovalItemStories.Approving} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Reject', component: 'Atoms/Button', token: '--w-opacity-disabled' }]}
+/>
+
+### Rejecting
+
+With `deciding="reject"`, Reject loads and Approve waits.
+
+**When to use:** until the server answers.
+
+**When not to use:** after it answers.
+
+<ThemePreview of={ApprovalItemStories.Rejecting} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Approve', component: 'Atoms/Button', token: '--w-opacity-disabled' }]}
+/>
+
+### Focus
+
+A button has keyboard focus.
+
+**When to use:** shown by the browser.
+
+**When not to use:** never removed or restyled.
+
+<ThemePreview of={ApprovalItemStories.Focus} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Focus outline width', token: '--w-focus-ring-width' },
+    { part: 'Focus outline offset', token: '--w-focus-ring-offset' },
+    { part: 'Focus outline colour', token: '--w-color-focus-ring', utility: 'outline-focus' },
+  ]}
+/>
+
+## Responsive
+
+### Phone
+
+It takes the width of its container; when the buttons wrap, Approve stays on top.
+
+**Applies:** container below 768 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={ApprovalItemStories.LongText} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Buttons', utility: 'flex-wrap-reverse', value: 'approve stays on top' }]}
+/>
+
+### Tablet
+
+Nothing changes.
+
+**Applies:** container from 768 to 1023 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={ApprovalItemStories.LongText} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Buttons', utility: 'flex-wrap-reverse', value: 'approve stays on top' }]}
+/>
+
+### Desktop
+
+Nothing changes.
+
+**Applies:** container from 1024 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={ApprovalItemStories.LongText} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Buttons', utility: 'flex-wrap-reverse', value: 'approve stays on top' }]}
+/>
+
+## Shared tokens
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Gap', token: '--w-space-3', utility: 'gap-3' },
+    { part: 'Gap between the buttons', token: '--w-space-2', utility: 'gap-2' },
+  ]}
+/>
+
+## Props
+
+<PropsTable of={ApprovalItemStories} />
+
+Every attribute of the native `article` passes through, except `title`, which is the heading.
+
+## Accessibility
+
+- [1.3.1 Info and Relationships](https://www.w3.org/TR/WCAG22/#info-and-relationships). Structure shown visually is also in the markup. It is an article with a real heading.
+- [2.1.1 Keyboard](https://www.w3.org/TR/WCAG22/#keyboard). Every function works from a keyboard. Both decisions work from the keyboard.
+- [4.1.2 Name, Role, Value](https://www.w3.org/TR/WCAG22/#name-role-value). Controls expose their name, role and state. While a decision is sent, its button is busy and the other one says why it waits.
+
+<table>
+  <thead>
+    <tr>
+      <th>Key</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <kbd>Tab</kbd>
+      </td>
+      <td>Moves between Reject and Approve.</td>
+    </tr>
+    <tr>
+      <td>
+        <kbd>Enter or Space</kbd>
+      </td>
+      <td>Sends the decision of the focused button.</td>
+    </tr>
+  </tbody>
+</table>
+
+## Content
+
+- **Title:** the kind of request and its subject: Expense: design license.
+- **Buttons:** one verb each: Approve, Reject.
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Say what changes.
+        <PracticeExample>
+          <code>{'summary="Yearly renewal for the design team."'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Say that something changes.
+        <PracticeExample>
+          <code>{'summary="A change was requested."'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Name the decision.
+        <PracticeExample>
+          <code>{'approveLabel="Approve"'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Answer yes or no.
+        <PracticeExample>
+          <code>{'approveLabel="Yes"'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Show who decided it.
+        <PracticeExample>
+          <code>{'status={<Badge>Approved</Badge>}'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Hide it once decided.
+        <PracticeExample>
+          <code>{'{pending && <ApprovalItem />}'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Say why it waits.
+        <PracticeExample>
+          <code>{'decidingLabel="Sending the decision"'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Leave it in silence.
+        <PracticeExample>
+          <code>{'decidingLabel=""'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>

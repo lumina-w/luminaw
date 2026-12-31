@@ -1,0 +1,296 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import * as SectionCardStories from './section-card.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
+import { ComponentTokens, PracticeExample, PropsTable, ThemePreview } from '@/foundations/blocks';
+
+<Meta of={SectionCardStories} />
+
+# SectionCard
+
+## Overview
+
+**Status:** `beta`
+
+A section card is a titled section on a card: a panel of a dashboard, a group of settings.
+
+It is a [Card](?path=/docs/molecules-card--docs) whose header is a [Heading](?path=/docs/atoms-heading--docs) and a [Text](?path=/docs/atoms-text--docs).
+
+## When to use
+
+- **A panel of an app:** follow-ups, recent invoices.
+- **A section of a landing page:** Use [SectionHeader](?path=/docs/molecules-sectionheader--docs) instead.
+
+## Anatomy
+
+1. **Title:** the heading, with an optional badge after it.
+2. **Actions (optional):** at the end of the header.
+3. **Description (optional):** one sentence under the title.
+4. **Content:** any content.
+
+<ThemePreview of={SectionCardStories.Playground} layout="light" />
+
+## Variants
+
+Only the title and the content are required.
+
+### Title
+
+The title over the content.
+
+**When to use:** a panel that explains itself.
+
+**When not to use:** content with its own title.
+
+<ThemePreview of={SectionCardStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    {
+      part: 'Title',
+      component: 'Atoms/Heading',
+      token: '--w-font-heading-xs-size',
+      value: 'heading-xs',
+    },
+    { part: 'Surface', component: 'Molecules/Card', token: '--w-color-bg-surface' },
+  ]}
+/>
+
+### Complete
+
+Badge, description and actions.
+
+**When to use:** a panel the person works in.
+
+**When not to use:** a panel that is only read.
+
+<ThemePreview of={SectionCardStories.Complete} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Description', component: 'Atoms/Text', token: '--w-color-text-secondary' },
+    { part: 'Gap in the header', token: '--w-space-3', utility: 'gap-x-3' },
+  ]}
+/>
+
+### With a badge
+
+A count or a state after the title.
+
+**When to use:** how many there are.
+
+**When not to use:** a second title.
+
+<ThemePreview of={SectionCardStories.WithBadge} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap', token: '--w-space-2', utility: 'gap-2' }]} />
+
+## Sizes
+
+The level changes, not the size.
+
+### Level 2
+
+The default.
+
+**When to use:** the panels of a page.
+
+**When not to use:** a panel inside another section.
+
+<ThemePreview of={SectionCardStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    {
+      part: 'Title',
+      component: 'Atoms/Heading',
+      token: '--w-font-heading-xs-size',
+      value: 'heading-xs',
+    },
+  ]}
+/>
+
+### Level 3
+
+With `level={3}`.
+
+**When to use:** a panel inside another section.
+
+**When not to use:** a smaller title.
+
+<ThemePreview of={SectionCardStories.Inner} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    {
+      part: 'Title',
+      component: 'Atoms/Heading',
+      token: '--w-font-heading-xs-size',
+      value: 'heading-xs',
+    },
+  ]}
+/>
+
+## States
+
+SectionCard is static: it has no hover, focus or pressed state.
+
+### Default
+
+The only state.
+
+**When to use:** always.
+
+**When not to use:** a panel that opens; use [Disclosure](?path=/docs/molecules-disclosure--docs).
+
+<ThemePreview of={SectionCardStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Cursor', utility: 'cursor-auto', value: 'the one of the text' }]}
+/>
+
+## Responsive
+
+### Phone
+
+It takes the width of its container; the title wraps next to the actions.
+
+**Applies:** container below 768 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={SectionCardStories.LongText} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Title', utility: 'flex-wrap', value: 'wraps next to the actions' }]}
+/>
+
+### Tablet
+
+Nothing changes.
+
+**Applies:** container from 768 to 1023 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={SectionCardStories.LongText} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Title', utility: 'flex-wrap', value: 'wraps next to the actions' }]}
+/>
+
+### Desktop
+
+Nothing changes.
+
+**Applies:** container from 1024 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={SectionCardStories.LongText} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Title', utility: 'flex-wrap', value: 'wraps next to the actions' }]}
+/>
+
+## Shared tokens
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Gap', token: '--w-space-4', utility: 'gap-4' },
+    { part: 'Gap in the content', token: '--w-space-3', utility: 'gap-3' },
+  ]}
+/>
+
+## Props
+
+<PropsTable of={SectionCardStories} />
+
+Every attribute of the native `section` passes through, except `title`, which is the heading.
+
+## Accessibility
+
+- [1.3.1 Info and Relationships](https://www.w3.org/TR/WCAG22/#info-and-relationships). Structure shown visually is also in the markup. It is a section with a real heading; `level` follows the outline of the page.
+
+SectionCard has no keyboard interaction.
+
+## Content
+
+- **Title:** what the panel has, in up to four words.
+- **Actions:** one or two, small.
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Name what it has.
+        <PracticeExample>
+          <code>{'title="Next follow-ups"'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Name its place.
+        <PracticeExample>
+          <code>{'title="Right panel"'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Keep the actions small.
+        <PracticeExample>
+          <code>{'<Button size="sm" />'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Fill the header.
+        <PracticeExample>
+          <code>{'<Button size="lg" /><Button size="lg" />'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Count what is inside.
+        <PracticeExample>
+          <code>{'badge={<Badge>3</Badge>}'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Repeat the title.
+        <PracticeExample>
+          <code>{'badge={<Badge>Follow-ups</Badge>}'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Follow the outline.
+        <PracticeExample>
+          <code>{'level={3}'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Nest cards.
+        <PracticeExample>
+          <code>{'<SectionCard><SectionCard /></SectionCard>'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>

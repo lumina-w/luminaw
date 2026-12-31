@@ -1,0 +1,327 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import * as ShareActionsStories from './share-actions.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
+import { ComponentTokens, PracticeExample, PropsTable, ThemePreview } from '@/foundations/blocks';
+
+<Meta of={ShareActionsStories} />
+
+# ShareActions
+
+## Overview
+
+**Status:** `beta`
+
+Share actions are the ways to share a page: networks, copying its address and the menu of the system.
+
+Each one is an [IconButton](?path=/docs/atoms-iconbutton--docs).
+
+## When to use
+
+- **A page people pass on:** an article, a product.
+- **The profiles of a brand:** Use [SocialLinks](?path=/docs/molecules-sociallinks--docs) instead.
+
+## Anatomy
+
+1. **Group:** named by `label`.
+2. **Networks (optional):** links that open in a new tab.
+3. **Copy (optional):** copies the address and says so for two seconds.
+4. **Share (optional):** the menu of the system, only where the browser has one.
+
+<ThemePreview of={ShareActionsStories.Playground} layout="light" />
+
+## Variants
+
+Each way is optional.
+
+### Networks and copy
+
+The usual set.
+
+**When to use:** an article.
+
+**When not to use:** a private page.
+
+<ThemePreview of={ShareActionsStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Button', component: 'Atoms/IconButton', value: 'secondary' },
+    { part: 'Gap', token: '--w-space-2', utility: 'gap-2' },
+  ]}
+/>
+
+### Networks only
+
+With no `copyLabel`.
+
+**When to use:** a page with a short address.
+
+**When not to use:** an internal page.
+
+<ThemePreview of={ShareActionsStories.NetworksOnly} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Button', component: 'Atoms/IconButton', value: 'secondary' }]}
+/>
+
+### Copy only
+
+With no `targets`.
+
+**When to use:** an internal page.
+
+**When not to use:** a public article.
+
+<ThemePreview of={ShareActionsStories.CopyOnly} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Button', component: 'Atoms/IconButton', value: 'secondary' }]}
+/>
+
+### Every network
+
+LinkedIn, X, Facebook, WhatsApp and email.
+
+**When to use:** a page for everyone.
+
+**When not to use:** a page for one audience.
+
+<ThemePreview of={ShareActionsStories.AllNetworks} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Button', component: 'Atoms/IconButton', value: 'secondary' }]}
+/>
+
+## Sizes
+
+### Default
+
+One size, 44 px.
+
+**When to use:** every page.
+
+**When not to use:** a smaller target.
+
+<ThemePreview of={ShareActionsStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Button', component: 'Atoms/IconButton', token: '--w-size-touch-target' }]}
+/>
+
+## States
+
+The copy button has a state of its own.
+
+### Copied
+
+The icon is a check and the name changes for two seconds.
+
+**When to use:** after copying.
+
+**When not to use:** when the browser refuses.
+
+<ThemePreview of={ShareActionsStories.Copied} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Icon', component: 'Atoms/IconButton', token: '--w-size-icon-md', value: 'check' },
+  ]}
+/>
+
+### Hover
+
+A pointer is over a button.
+
+**When to use:** shown by the browser.
+
+**When not to use:** telling the networks apart.
+
+<ThemePreview of={ShareActionsStories.Hover} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Border', component: 'Atoms/IconButton', token: '--w-color-text-link' }]}
+/>
+
+### Focus
+
+A button has keyboard focus.
+
+**When to use:** shown by the browser.
+
+**When not to use:** never removed or restyled.
+
+<ThemePreview of={ShareActionsStories.Focus} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Focus outline width', token: '--w-focus-ring-width' },
+    { part: 'Focus outline offset', token: '--w-focus-ring-offset' },
+    { part: 'Focus outline colour', token: '--w-color-focus-ring', utility: 'outline-focus' },
+  ]}
+/>
+
+## Responsive
+
+### Phone
+
+The buttons that do not fit go to the next line.
+
+**Applies:** container below 768 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={ShareActionsStories.Narrow} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Buttons', utility: 'flex-wrap', value: 'more lines' }]}
+/>
+
+### Tablet
+
+Nothing changes.
+
+**Applies:** container from 768 to 1023 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={ShareActionsStories.Narrow} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Buttons', utility: 'flex-wrap', value: 'more lines' }]}
+/>
+
+### Desktop
+
+Nothing changes.
+
+**Applies:** container from 1024 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={ShareActionsStories.Narrow} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Buttons', utility: 'flex-wrap', value: 'more lines' }]}
+/>
+
+## Shared tokens
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap', token: '--w-space-2', utility: 'gap-2' }]} />
+
+## Props
+
+<PropsTable of={ShareActionsStories} />
+
+Every attribute of the native `div` passes through. `shareHref` gives the address of a network for a link of your own.
+
+## Accessibility
+
+- [2.4.4 Link Purpose (In Context)](https://www.w3.org/TR/WCAG22/#link-purpose-in-context). The purpose of a link is clear from its text or context. Each link is named by what it does and where; the logo is hidden.
+- [4.1.2 Name, Role, Value](https://www.w3.org/TR/WCAG22/#name-role-value). Controls expose their name, role and state. The copy button names its copied state.
+
+<table>
+  <thead>
+    <tr>
+      <th>Key</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <kbd>Tab</kbd>
+      </td>
+      <td>Moves between the buttons.</td>
+    </tr>
+    <tr>
+      <td>
+        <kbd>Enter</kbd>
+      </td>
+      <td>Opens the network or copies the address.</td>
+    </tr>
+  </tbody>
+</table>
+
+## Content
+
+- **Links:** the action and the network: Share on LinkedIn.
+- **Copy:** Copy link, then Link copied.
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Name the action.
+        <PracticeExample>
+          <code>{`{ label: 'Share on X' }`}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Name only the network.
+        <PracticeExample>
+          <code>{`{ label: 'X' }`}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Pick the networks of the audience.
+        <PracticeExample>
+          <code>{'targets={[linkedin, whatsapp]}'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Show every one.
+        <PracticeExample>
+          <code>{'targets={[…5]}'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Pass the full address.
+        <PracticeExample>
+          <code>{'url="https://example.com/post"'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Pass a path.
+        <PracticeExample>
+          <code>{'url="/post"'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Name both states.
+        <PracticeExample>
+          <code>{'copiedLabel="Link copied"'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Name only one.
+        <PracticeExample>
+          <code>{'copyLabel="Copy link"'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>

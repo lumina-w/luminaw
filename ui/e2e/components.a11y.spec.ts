@@ -203,7 +203,8 @@ for (const { id } of components) {
       if (!root || !active || !root.contains(active)) return null;
       const probe = document.createElement('span');
       probe.style.color = 'var(--w-color-focus-ring)';
-      document.body.append(probe);
+      // Beside the control: a block that is always dark has its own ring colour.
+      active.parentElement!.append(probe);
       const ring = getComputedStyle(probe).color;
       probe.remove();
       const candidates: Element[] = [active];

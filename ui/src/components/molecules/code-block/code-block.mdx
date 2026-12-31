@@ -1,0 +1,320 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import * as CodeBlockStories from './code-block.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
+import { ComponentTokens, PracticeExample, PropsTable, ThemePreview } from '@/foundations/blocks';
+
+<Meta of={CodeBlockStories} />
+
+# CodeBlock
+
+## Overview
+
+**Status:** `beta`
+
+A code block shows several lines of code, with a button that copies them.
+
+Its button is an [IconButton](?path=/docs/atoms-iconbutton--docs).
+
+## When to use
+
+- **Commands or a file:** in documentation or an article.
+- **A name of code inside a sentence:** Use [Code](?path=/docs/atoms-code--docs) instead.
+
+## Anatomy
+
+1. **Label (optional):** the language or the name of the file.
+2. **Copy (optional):** copies the code and says so for two seconds.
+3. **Code:** in the font of code, dark in both themes.
+
+<ThemePreview of={CodeBlockStories.Playground} layout="light" />
+
+## Variants
+
+The header shows when it has a label or the button.
+
+### Label and copy
+
+The usual block.
+
+**When to use:** commands the person will run.
+
+**When not to use:** one word.
+
+<ThemePreview of={CodeBlockStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Surface', token: '--w-color-bg-code', utility: 'bg-(--w-color-bg-code)' },
+    { part: 'Code', token: '--w-color-text-code' },
+    { part: 'Border', token: '--w-color-border-strong', utility: 'border-border-strong' },
+  ]}
+/>
+
+### No label
+
+Only the button.
+
+**When to use:** commands whose language is clear.
+
+**When not to use:** a file.
+
+<ThemePreview of={CodeBlockStories.NoLabel} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Header padding', token: '--w-space-1', utility: 'p-1' }]}
+/>
+
+### Not copyable
+
+With `copyable={false}`.
+
+**When to use:** the output of a command.
+
+**When not to use:** a command.
+
+<ThemePreview of={CodeBlockStories.NotCopyable} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Label', token: '--w-font-label-sm-size' }]} />
+
+### Code only
+
+With neither.
+
+**When to use:** a short output.
+
+**When not to use:** a file.
+
+<ThemePreview of={CodeBlockStories.CodeOnly} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Code padding', token: '--w-space-5', utility: 'py-5' }]}
+/>
+
+## Sizes
+
+### Default
+
+One size; at most 768 px wide.
+
+**When to use:** every block.
+
+**When not to use:** a figure with a title.
+
+<ThemePreview of={CodeBlockStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Width', utility: 'max-w-3xl', value: '768 px' },
+    { part: 'Type', token: '--w-font-code-size', utility: 'text-code' },
+  ]}
+/>
+
+## States
+
+The copy button has a state of its own.
+
+### Copied
+
+The icon is a check and the name changes for two seconds.
+
+**When to use:** after copying.
+
+**When not to use:** when the browser refuses.
+
+<ThemePreview of={CodeBlockStories.Copied} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Icon', component: 'Atoms/IconButton', token: '--w-size-icon-md', value: 'check' },
+  ]}
+/>
+
+### Focus
+
+The button has keyboard focus.
+
+**When to use:** shown by the browser.
+
+**When not to use:** never removed or restyled.
+
+<ThemePreview of={CodeBlockStories.Focus} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Focus outline width', token: '--w-focus-ring-width' },
+    { part: 'Focus outline offset', token: '--w-focus-ring-offset' },
+    { part: 'Focus outline colour', token: '--w-color-focus-ring', utility: 'outline-focus' },
+  ]}
+/>
+
+## Responsive
+
+### Phone
+
+It takes the width of its container and long lines wrap.
+
+**Applies:** container below 768 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={CodeBlockStories.LongLine} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Lines', utility: 'whitespace-pre-wrap', value: 'wrap' }]}
+/>
+
+### Tablet
+
+Nothing changes.
+
+**Applies:** container from 768 to 1023 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={CodeBlockStories.LongLine} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Lines', utility: 'whitespace-pre-wrap', value: 'wrap' }]}
+/>
+
+### Desktop
+
+Nothing changes.
+
+**Applies:** container from 1024 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={CodeBlockStories.LongLine} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Lines', utility: 'whitespace-pre-wrap', value: 'wrap' }]}
+/>
+
+## Shared tokens
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Radius', token: '--w-radius-compact', utility: 'rounded-(--w-radius-compact)' },
+    { part: 'Header line', token: '--w-color-border-default', utility: 'border-border' },
+    { part: 'Inline padding', token: '--w-space-6', utility: 'px-6' },
+  ]}
+/>
+
+## Props
+
+<PropsTable of={CodeBlockStories} />
+
+Every attribute of the native `figure` passes through. `children` is the text that is copied.
+
+## Accessibility
+
+- [1.3.1 Info and Relationships](https://www.w3.org/TR/WCAG22/#info-and-relationships). Structure shown visually is also in the markup. It is a figure whose caption names the language or the file.
+- [1.4.10 Reflow](https://www.w3.org/TR/WCAG22/#reflow). Content fits 320 CSS pixels with no horizontal scroll. Long lines wrap, so nothing scrolls sideways.
+- [4.1.2 Name, Role, Value](https://www.w3.org/TR/WCAG22/#name-role-value). Controls expose their name, role and state. The copy button names its copied state.
+
+<table>
+  <thead>
+    <tr>
+      <th>Key</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <kbd>Tab</kbd>
+      </td>
+      <td>Moves focus to the copy button.</td>
+    </tr>
+    <tr>
+      <td>
+        <kbd>Enter or Space</kbd>
+      </td>
+      <td>Copies the code.</td>
+    </tr>
+  </tbody>
+</table>
+
+## Content
+
+- **Label:** the language or the file: bash, `.env.example`.
+- **Code:** ready to paste, with no prompt sign.
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Write what is pasted.
+        <PracticeExample>
+          <code>{'pnpm test'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Add the prompt.
+        <PracticeExample>
+          <code>{'$ pnpm test'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Name the file.
+        <PracticeExample>
+          <code>{'label="settings.py"'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Describe it.
+        <PracticeExample>
+          <code>{'label="Some Python code"'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Keep it short.
+        <PracticeExample>
+          <code>{'two commands'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Paste a whole file.
+        <PracticeExample>
+          <code>{'300 lines'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Let people copy commands.
+        <PracticeExample>
+          <code>{'<CodeBlock>pnpm test</CodeBlock>'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Turn it off.
+        <PracticeExample>
+          <code>{'<CodeBlock copyable={false}>pnpm test</CodeBlock>'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>

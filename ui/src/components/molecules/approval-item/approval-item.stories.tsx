@@ -1,39 +1,63 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Badge } from '@/components/atoms/badge/badge';
-import { Byline } from '@/components/molecules/byline/byline';
-import { Money } from '@/components/molecules/money/money';
-import { ApprovalItem } from '@/components/molecules/approval-item/approval-item';
-import { Modes } from '@/components/story-kit';
+import { Badge } from '@/components/atoms/badge';
+import { Byline } from '@/components/molecules/byline';
+import { ApprovalItem } from '@/components/molecules/approval-item';
 
+// Only Docs and Playground are listed; the other stories are tested and shown by the Docs page.
 const meta = {
   title: 'Molecules/ApprovalItem',
-  tags: ['experimental'],
   component: ApprovalItem,
+  tags: ['beta'],
   args: {
-    title: 'Gasto: licencia de diseño',
+    title: 'Expense: design license',
+    requester: <Byline meta="2 hours ago" name="Ana Torres" />,
+    summary: 'Yearly renewal for the design team.',
     pending: true,
-    approveLabel: 'Aprobar',
-    rejectLabel: 'Rechazar',
+    approveLabel: 'Approve',
+    rejectLabel: 'Reject',
   },
+  decorators: [
+    (Story) => (
+      <div className="w-80 max-w-full">
+        <Story />
+      </div>
+    ),
+  ],
 } satisfies Meta<typeof ApprovalItem>;
+
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Default: Story = {
-  render: (args) => (
-    <Modes>
-      <ApprovalItem
-        {...args}
-        requester={<Byline name="Ana Restrepo" meta="Hace 2 horas" />}
-        summary="Renovación anual para el equipo de diseño."
-        meta={<Money amount={480000} currency="COP" locale="es-CO" />}
-      />
-      <ApprovalItem
-        {...args}
-        title="Propuesta para Creador A"
-        pending={false}
-        status={<Badge variant="subtle">Aprobada</Badge>}
-      />
-    </Modes>
-  ),
+export const Playground: Story = {};
+
+export const WithFacts: Story = {
+  tags: ['!dev'],
+  args: { meta: 'USD 120, due on May 4' },
+};
+export const Decided: Story = {
+  tags: ['!dev'],
+  args: { pending: false, status: <Badge>Approved</Badge> },
+};
+export const Approving: Story = {
+  tags: ['!dev'],
+  args: { deciding: 'approve', decidingLabel: 'Sending the decision' },
+};
+export const Rejecting: Story = {
+  tags: ['!dev'],
+  args: { deciding: 'reject', decidingLabel: 'Sending the decision' },
+};
+export const Focus: Story = {
+  tags: ['!dev'],
+  parameters: { pseudo: { focusVisible: ['button:last-child'] } },
+};
+export const LongText: Story = {
+  tags: ['!dev'],
+  args: { title: 'Expense: yearly license of the design tools' },
+  decorators: [
+    (Story) => (
+      <div className="w-60">
+        <Story />
+      </div>
+    ),
+  ],
 };

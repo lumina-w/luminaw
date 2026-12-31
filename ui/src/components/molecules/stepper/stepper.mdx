@@ -1,0 +1,252 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import * as StepperStories from './stepper.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
+import { ComponentTokens, PracticeExample, PropsTable, ThemePreview } from '@/foundations/blocks';
+
+<Meta of={StepperStories} />
+
+# Stepper
+
+## Overview
+
+**Status:** `beta`
+
+A stepper shows where the person is in a task done in steps, such as signing up.
+
+Each step is an [IndexNumber](?path=/docs/atoms-indexnumber--docs) and a [Text](?path=/docs/atoms-text--docs), over a [ProgressBar](?path=/docs/atoms-progressbar--docs).
+
+## When to use
+
+- **A task of two to four steps:** signing up, a new password.
+- **A task with no steps:** Use [ProgressBar](?path=/docs/atoms-progressbar--docs) instead.
+- **Sections in any order:** Use [Tabs](?path=/docs/molecules-tabs--docs) instead.
+
+## Anatomy
+
+1. **Step:** its number and its name.
+2. **Bar:** how far the task is.
+
+<ThemePreview of={StepperStories.Playground} layout="light" />
+
+## Variants
+
+It has as many steps as the task.
+
+### Two steps
+
+Each takes half of the row.
+
+**When to use:** a short task.
+
+**When not to use:** a single step.
+
+<ThemePreview of={StepperStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Number', component: 'Atoms/IndexNumber', value: 'accent or muted' },
+    { part: 'Name', component: 'Atoms/Text', token: '--w-font-label-md-size', value: 'label-md' },
+  ]}
+/>
+
+### Three steps
+
+The steps share the row.
+
+**When to use:** up to four steps.
+
+**When not to use:** more than four.
+
+<ThemePreview of={StepperStories.ThreeSteps} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap', token: '--w-space-3', utility: 'gap-3' }]} />
+
+## Sizes
+
+### Default
+
+One size; it is as wide as its container.
+
+**When to use:** the top of the task.
+
+**When not to use:** a card of a list.
+
+<ThemePreview of={StepperStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Bar', component: 'Atoms/ProgressBar', token: '--w-size-progress' }]}
+/>
+
+## States
+
+Each step has one of three states.
+
+### First step
+
+The current step is in the colour of the text; those ahead are muted.
+
+**When to use:** the start.
+
+**When not to use:** a step the person can skip.
+
+<ThemePreview of={StepperStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Current', component: 'Atoms/Text', token: '--w-color-text-primary' },
+    { part: 'Ahead', component: 'Atoms/Text', token: '--w-color-text-secondary' },
+  ]}
+/>
+
+### Last step
+
+The steps done keep their number in blue.
+
+**When to use:** the end.
+
+**When not to use:** a task that is finished; show its outcome.
+
+<ThemePreview of={StepperStories.LastStep} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Done', component: 'Atoms/IndexNumber', token: '--w-color-text-link' }]}
+/>
+
+## Responsive
+
+### Phone
+
+The steps stay in one row and their names wrap.
+
+**Applies:** container below 768 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={StepperStories.Narrow} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Names', utility: 'min-w-0', value: 'wrap' }]} />
+
+### Tablet
+
+Nothing changes.
+
+**Applies:** container from 768 to 1023 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={StepperStories.Narrow} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Names', utility: 'min-w-0', value: 'wrap' }]} />
+
+### Desktop
+
+Nothing changes.
+
+**Applies:** container from 1024 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={StepperStories.Narrow} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Names', utility: 'min-w-0', value: 'wrap' }]} />
+
+## Shared tokens
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Gap', token: '--w-space-3', utility: 'gap-3' },
+    { part: 'Gap to the number', token: '--w-space-2', utility: 'gap-2' },
+    { part: 'Colour change', token: '--w-duration-moderate' },
+  ]}
+/>
+
+## Props
+
+<PropsTable of={StepperStories} />
+
+Every attribute of the native `div` passes through. Each step takes `label` and an optional `id`.
+
+## Accessibility
+
+- [1.3.1 Info and Relationships](https://www.w3.org/TR/WCAG22/#info-and-relationships). Structure shown visually is also in the markup. It is an ordered list; the current step has `aria-current`.
+- [4.1.2 Name, Role, Value](https://www.w3.org/TR/WCAG22/#name-role-value). Controls expose their name, role and state. The bar says the position in words.
+
+Stepper has no keyboard interaction.
+
+## Content
+
+- **Names:** one or two words: Company, Team.
+- **Position:** the step and the total: Step 1 of 3.
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Count every step.
+        <PracticeExample>
+          <code>{'steps={[company, team, billing]}'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Add steps on the way.
+        <PracticeExample>
+          <code>{'steps={[…steps, surprise]}'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Say the position in words.
+        <PracticeExample>
+          <code>{'progressLabel="Step 1 of 3"'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Say a percentage.
+        <PracticeExample>
+          <code>{'progressLabel="33%"'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Keep up to four.
+        <PracticeExample>
+          <code>{'steps={[…3]}'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Split every field.
+        <PracticeExample>
+          <code>{'steps={[…9]}'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Move with the buttons of the task.
+        <PracticeExample>
+          <code>{'<Button>Continue</Button>'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Make the steps clickable.
+        <PracticeExample>
+          <code>{'<li onClick={…} />'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>

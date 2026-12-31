@@ -53,6 +53,9 @@ import {
   UserPlus,
   Users,
   ChevronRight,
+  CircleCheck,
+  Share2,
+  TriangleAlert,
   X,
 } from 'lucide-react';
 import { brandFiles, brands, type BrandFile, type BrandName } from '@/brands';
@@ -1021,6 +1024,9 @@ export function IconCatalog() {
     UserPlus,
     Users,
     ChevronRight,
+    CircleCheck,
+    Share2,
+    TriangleAlert,
     X,
   };
   return (

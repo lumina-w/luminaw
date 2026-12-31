@@ -12,10 +12,8 @@ import {
   Prose,
   ReadingProgress,
   RelatedPosts,
-  ShareActions,
   TableOfContents,
   applyMarkdown,
-  shareHref,
 } from '@/.';
 
 const commentLabels = {
@@ -123,7 +121,7 @@ describe('TableOfContents and ReadingProgress', () => {
   });
 });
 
-describe('AuthorCard, ShareActions and RelatedPosts', () => {
+describe('AuthorCard and RelatedPosts', () => {
   it('shows the author with links', () => {
     render(
       <AuthorCard
@@ -137,36 +135,6 @@ describe('AuthorCard, ShareActions and RelatedPosts', () => {
     );
     expect(screen.getByRole('link', { name: 'Ana' })).toHaveAttribute('href', '/ana');
     expect(screen.getByRole('link', { name: 'GitHub' })).toBeInTheDocument();
-  });
-
-  it('builds share links and copies the url', async () => {
-    expect(shareHref('linkedin', 'https://a.co/x', 'T')).toContain(
-      encodeURIComponent('https://a.co/x'),
-    );
-    expect(shareHref('email', 'https://a.co', 'Hi there')).toBe(
-      'mailto:?subject=Hi%20there&body=https%3A%2F%2Fa.co',
-    );
-    expect(shareHref('x', 'u', 't')).toContain('x.com/intent/post');
-    expect(shareHref('facebook', 'u', 't')).toContain('facebook.com');
-    expect(shareHref('whatsapp', 'u', 't')).toContain('wa.me');
-    const writeText = vi.fn().mockResolvedValue(undefined);
-    Object.assign(navigator, { clipboard: { writeText } });
-    render(
-      <ShareActions
-        url="https://a.co"
-        title="T"
-        label="Share"
-        targets={[{ network: 'x', label: 'Share on X' }]}
-        copyLabel="Copy link"
-        copiedLabel="Link copied"
-      />,
-    );
-    expect(screen.getByRole('link', { name: 'Share on X' })).toHaveAttribute('target', '_blank');
-    await act(async () => {
-      fireEvent.click(screen.getByRole('button', { name: 'Copy link' }));
-    });
-    expect(writeText).toHaveBeenCalledWith('https://a.co');
-    expect(screen.getByRole('button', { name: 'Link copied' })).toBeInTheDocument();
   });
 
   it('lists related posts and hides when empty', () => {

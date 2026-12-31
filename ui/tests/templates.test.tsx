@@ -68,7 +68,7 @@ describe('StatGrid and SectionCard', () => {
       </SectionCard>,
     );
     expect(screen.getByRole('heading', { level: 2, name: 'Hoy' })).toBeInTheDocument();
-    expect(container.querySelector('.w-section-card__actions')).not.toBeNull();
+    expect(container.querySelector('[data-section-actions]')).not.toBeNull();
     expect(screen.getByText('Pendientes')).toBeInTheDocument();
   });
 });

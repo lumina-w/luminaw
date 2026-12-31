@@ -1,37 +1,43 @@
 import { Check } from 'lucide-react';
-import type { ReactNode } from 'react';
-import { Button } from '@/components/atoms/button';
-import { Heading, type HeadingLevel } from '@/components/atoms/heading';
-import { Text } from '@/components/atoms/text';
+import type { ComponentProps, ReactNode } from 'react';
+import { Button } from '@/components/atoms/button/button';
+import { Heading, type HeadingLevel } from '@/components/atoms/heading/heading';
+import { Text } from '@/components/atoms/text/text';
 import { Card } from '@/components/molecules/card/card';
 import { cn } from '@/lib/cn';
 
-export interface ApprovalItemProps {
+export interface ApprovalItemProps extends Omit<ComponentProps<'article'>, 'title'> {
+  /** What is asked, in a few words. */
   title: ReactNode;
   /** Who asks: a Byline or a name. */
   requester?: ReactNode;
   /** What changes, in a sentence or a diff. */
   summary?: ReactNode;
-  /** Amount, dates, product. */
+  /** The facts that decide it: an amount, a date, a product. */
   meta?: ReactNode;
   /** A status badge; once decided, it replaces the buttons. */
   status?: ReactNode;
   /** Pending: shows the approve and reject buttons. */
   pending: boolean;
+  /** The text of the button that approves. */
   approveLabel: string;
+  /** The text of the button that rejects. */
   rejectLabel: string;
+  /** Called when the person approves. */
   onApprove?: () => void;
+  /** Called when the person rejects. */
   onReject?: () => void;
-  /** The decision being sent. */
+  /** The decision being sent: its button loads and the other one waits. */
   deciding?: 'approve' | 'reject';
+  /** Why both buttons wait while a decision is sent, such as "Sending the decision". */
   decidingLabel?: string;
+  /** The level of the heading, from the outline of the page. */
   level?: HeadingLevel;
-  /** Extra content: the full proposal, the expense receipt. */
+  /** More content, such as the whole proposal or a receipt. */
   children?: ReactNode;
-  className?: string;
 }
 
-/** A change that waits on someone: who asks, what changes, approve or reject. */
+/** A change that waits for a decision: who asks, what changes, and approve or reject. */
 export function ApprovalItem({
   title,
   requester,
@@ -48,22 +54,23 @@ export function ApprovalItem({
   level = 3,
   children,
   className,
+  ...props
 }: ApprovalItemProps) {
   return (
-    <Card asChild className={cn('w-approval-item', className)}>
-      <article>
-        <div className="w-approval-item__head">
+    <Card asChild className={cn('grid gap-3', className)}>
+      <article {...props}>
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <Heading level={level} variant="heading-xs">
             {title}
           </Heading>
           {status}
         </div>
-        {requester && <div className="w-approval-item__requester">{requester}</div>}
+        {requester && <div>{requester}</div>}
         {summary && <Text variant="body-sm">{summary}</Text>}
-        {meta && <div className="w-approval-item__meta">{meta}</div>}
+        {meta && <div className="flex flex-wrap items-center gap-2">{meta}</div>}
         {children}
         {pending && (
-          <div className="w-approval-item__actions">
+          <div className="flex flex-wrap-reverse items-center gap-2">
             <Button
               type="button"
               variant="dangerGhost"

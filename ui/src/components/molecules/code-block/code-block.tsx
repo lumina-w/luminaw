@@ -1,24 +1,25 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { Check, Copy } from 'lucide-react';
+import { type ComponentProps, useEffect, useState } from 'react';
+import { IconButton } from '@/components/atoms/icon-button/icon-button';
 import { cn } from '@/lib/cn';
 import { timing } from '@/tokens/timing';
-import { IconButton } from '@/components/atoms/icon-button';
 
-export interface CodeBlockProps {
+export interface CodeBlockProps extends Omit<ComponentProps<'figure'>, 'children'> {
+  /** The code, as text. */
   children: string;
-  /** Language or file name shown above the code. */
+  /** The language or the name of the file, over the code. */
   label?: string;
-  /** Shows the copy button (on by default). */
+  /** Shows the button that copies the code. */
   copyable?: boolean;
-  /** Name of the copy button. */
+  /** The name of that button. */
   copyLabel?: string;
-  /** Name of the button once the code is on the clipboard: it names the state. */
+  /** The name of that button for two seconds once copied. */
   copiedLabel?: string;
-  className?: string;
 }
 
-/** Multi-line code. Always dark, in both themes, like a terminal, with a copy button. */
+/** Several lines of code on a dark surface in both themes, with a button that copies them. */
 export function CodeBlock({
   children,
   label,
@@ -26,6 +27,7 @@ export function CodeBlock({
   copyLabel = 'Copy code',
   copiedLabel = 'Copied',
   className,
+  ...props
 }: CodeBlockProps) {
   const [copied, setCopied] = useState(false);
 
@@ -45,14 +47,23 @@ export function CodeBlock({
   }
 
   return (
-    <figure className={cn('w-code-block', className)} data-surface="dark">
+    <figure
+      data-code-block=""
+      data-surface="dark"
+      className={cn(
+        'm-0 w-full max-w-3xl min-w-0 overflow-hidden rounded-(--w-radius-compact) border border-border-strong bg-(--w-color-bg-code) text-(--w-color-text-code)',
+        className,
+      )}
+      {...props}
+    >
       {(label || copyable) && (
-        <figcaption className="w-code-block__header">
-          <span className="w-code-block__label">{label}</span>
+        <figcaption className="flex items-center justify-between gap-3 border-b border-border p-1 ps-4">
+          <span className="min-w-0 font-mono text-(length:--w-font-label-sm-size) tracking-[0.06em] wrap-anywhere">
+            {label}
+          </span>
           {copyable && (
             <IconButton
-              className="w-code-block__copy"
-              icon={copied ? 'check' : 'copy'}
+              icon={copied ? Check : Copy}
               aria-label={copied ? copiedLabel : copyLabel}
               onClick={copy}
               variant="secondary"
@@ -60,7 +71,7 @@ export function CodeBlock({
           )}
         </figcaption>
       )}
-      <pre className="w-code-block__pre">
+      <pre className="m-0 px-6 py-5 font-mono text-code whitespace-pre-wrap wrap-anywhere">
         <code>{children}</code>
       </pre>
     </figure>

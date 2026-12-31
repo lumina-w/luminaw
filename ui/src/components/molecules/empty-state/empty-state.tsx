@@ -1,24 +1,35 @@
-import type { ReactNode } from 'react';
+import type { ComponentProps, ReactNode } from 'react';
+import { Heading, type HeadingLevel } from '@/components/atoms/heading/heading';
+import { Text } from '@/components/atoms/text/text';
 import { cn } from '@/lib/cn';
-import { Heading, type HeadingLevel } from '@/components/atoms/heading';
-import { Text } from '@/components/atoms/text';
 
-export interface EmptyStateProps {
-  title: ReactNode;
-  description?: ReactNode;
+export interface EmptyStateProps extends Omit<ComponentProps<'div'>, 'children' | 'title'> {
+  /** The one way out, such as a Button "Add a client". */
   action?: ReactNode;
+  /** Why it is empty and what the action does, in one or two sentences. */
+  description?: ReactNode;
+  /** The level of the heading, from the outline of the page. */
   level?: HeadingLevel;
-  className?: string;
+  /** What is empty, in a few words. */
+  title: ReactNode;
 }
-/** Explains an empty result and optionally offers a next action. */
-export function EmptyState({ title, description, action, level = 2, className }: EmptyStateProps) {
+
+/** What a list, a screen or a card shows when it has nothing yet. */
+export function EmptyState({
+  action,
+  className,
+  description,
+  level = 2,
+  title,
+  ...props
+}: EmptyStateProps) {
   return (
-    <div className={cn('w-empty-state', className)}>
+    <div className={cn('grid justify-items-start gap-3', className)} {...props}>
       <Heading level={level} variant="heading-sm">
         {title}
       </Heading>
       {description && (
-        <Text asChild tone="secondary" className="w-empty-state__description">
+        <Text asChild tone="secondary">
           <div>{description}</div>
         </Text>
       )}

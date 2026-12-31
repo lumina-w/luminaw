@@ -15,8 +15,8 @@ test('sign out and its icon share the danger color', async ({ page }) => {
 
 test('code block wraps long content within the viewport', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 700 });
-  await page.goto('/iframe.html?id=molecules-codeblock--default&viewMode=story');
-  const block = page.locator('.w-code-block').first();
+  await page.goto('/iframe.html?id=molecules-codeblock--playground&viewMode=story');
+  const block = page.locator('[data-code-block]').first();
   const code = block.locator('code');
   await code.evaluate((node) => {
     node.textContent = 'a'.repeat(200);

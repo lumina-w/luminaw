@@ -4,7 +4,6 @@ import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   Accordion,
-  CodeBlock,
   DateInput,
   Disclosure,
   DropdownMenu,
@@ -295,37 +294,6 @@ describe('ToastRegion placement', () => {
     rerender(<ToastRegion onDismiss={() => undefined} placement="top-end" toasts={toasts} />);
     expect(dialog).toContainElement(region());
     dialog.remove();
-  });
-});
-
-describe('CodeBlock copy', () => {
-  it('copies the code and names the copied state for two seconds', async () => {
-    const writeText = vi.fn().mockResolvedValue(undefined);
-    Object.defineProperty(navigator, 'clipboard', { value: { writeText }, configurable: true });
-    render(<CodeBlock label="bash">pnpm test</CodeBlock>);
-    vi.useFakeTimers({ shouldAdvanceTime: true });
-    fireEvent.click(screen.getByRole('button', { name: 'Copy code' }));
-    await vi.waitFor(() =>
-      expect(screen.getByRole('button', { name: 'Copied' })).toBeInTheDocument(),
-    );
-    expect(writeText).toHaveBeenCalledWith('pnpm test');
-    act(() => vi.advanceTimersByTime(2000));
-    expect(screen.getByRole('button', { name: 'Copy code' })).toBeInTheDocument();
-  });
-
-  it('stays ready when the clipboard refuses, and can hide the button', async () => {
-    const writeText = vi.fn().mockRejectedValue(new Error('denied'));
-    Object.defineProperty(navigator, 'clipboard', { value: { writeText }, configurable: true });
-    const { container } = render(
-      <>
-        <CodeBlock>ls</CodeBlock>
-        <CodeBlock copyable={false}>pwd</CodeBlock>
-      </>,
-    );
-    await userEvent.click(screen.getByRole('button', { name: 'Copy code' }));
-    expect(writeText).toHaveBeenCalledWith('ls');
-    expect(screen.getByRole('button', { name: 'Copy code' })).toBeInTheDocument();
-    expect(container.querySelectorAll('.w-code-block__header')).toHaveLength(1);
   });
 });
 

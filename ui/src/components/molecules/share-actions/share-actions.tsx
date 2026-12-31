@@ -1,41 +1,45 @@
 'use client';
 
-import { useEffect, useState, useSyncExternalStore } from 'react';
-import { IconButton } from '@/components/atoms/icon-button';
-import type { IconName } from '@/icons/icon-data';
+import { Check, Link as LinkIcon, Mail, Share2 } from 'lucide-react';
+import { type ComponentProps, useEffect, useState, useSyncExternalStore } from 'react';
+import { IconButton } from '@/components/atoms/icon-button/icon-button';
 import { cn } from '@/lib/cn';
+import type { Glyph } from '@/lib/glyph';
 import { externalRel } from '@/lib/link';
 import { timing } from '@/tokens/timing';
 
 export type ShareNetwork = 'x' | 'linkedin' | 'facebook' | 'whatsapp' | 'email';
 
 export interface ShareTarget {
+  /** Where the page is shared. */
   network: ShareNetwork;
-  /** Accessible name ("Share on LinkedIn"). */
+  /** The name of the link, such as "Share on LinkedIn". */
   label: string;
 }
 
-export interface ShareActionsProps {
+export interface ShareActionsProps extends Omit<ComponentProps<'div'>, 'children' | 'title'> {
+  /** The full address of the page. */
   url: string;
+  /** The title of the page, used as the text of the message. */
   title: string;
-  /** Names the group ("Share this article"). */
+  /** The name of the group, such as "Share this article". */
   label: string;
+  /** The networks, in order. */
   targets?: readonly ShareTarget[];
-  /** Adds a copy-link button with this name ("Copy link"). */
+  /** Adds a button that copies the address, with this name, such as "Copy link". */
   copyLabel?: string;
-  /** Name once copied ("Link copied"). */
+  /** The name of that button for two seconds once copied, such as "Link copied". */
   copiedLabel?: string;
-  /** Adds the system share sheet, where the browser has one ("Share"). */
+  /** Adds the share menu of the system, where there is one, with this name, such as "Share". */
   nativeLabel?: string;
-  className?: string;
 }
 
-const icons: Record<ShareNetwork, IconName> = {
+const icons: Record<ShareNetwork, Glyph> = {
   x: 'logo-x',
   linkedin: 'logo-linkedin',
   facebook: 'logo-facebook',
   whatsapp: 'logo-whatsapp',
-  email: 'envelope',
+  email: Mail,
 };
 
 const subscribeNever = () => () => undefined;
@@ -58,7 +62,7 @@ export function shareHref(network: ShareNetwork, url: string, title: string): st
   }
 }
 
-/** Share links for an article, plus copy-link and the system share sheet. */
+/** The ways to share a page: networks, copy its address and the menu of the system. */
 export function ShareActions({
   url,
   title,
@@ -68,6 +72,7 @@ export function ShareActions({
   copiedLabel,
   nativeLabel,
   className,
+  ...props
 }: ShareActionsProps) {
   const [copied, setCopied] = useState(false);
   const canShare = useSyncExternalStore(
@@ -83,10 +88,15 @@ export function ShareActions({
   }, [copied]);
 
   return (
-    <div role="group" aria-label={label} className={cn('w-share-actions', className)}>
+    <div
+      role="group"
+      aria-label={label}
+      className={cn('flex flex-wrap gap-2', className)}
+      {...props}
+    >
       {nativeLabel != null && canShare ? (
         <IconButton
-          icon="share-network"
+          icon={Share2}
           aria-label={nativeLabel}
           variant="secondary"
           onClick={() => {
@@ -106,7 +116,7 @@ export function ShareActions({
       ))}
       {copyLabel != null ? (
         <IconButton
-          icon={copied ? 'check' : 'link'}
+          icon={copied ? Check : LinkIcon}
           aria-label={copied ? (copiedLabel ?? copyLabel) : copyLabel}
           variant="secondary"
           onClick={() => {
