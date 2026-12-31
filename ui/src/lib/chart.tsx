@@ -1,5 +1,5 @@
 /* Pieces shared by the chart organisms: series types, scales, the frame and its grid. */
-import type { ReactNode } from 'react';
+import type { HTMLAttributes, ReactNode, Ref } from 'react';
 import { Text } from '@/components/atoms/text';
 import { cn } from '@/lib/cn';
 
@@ -14,19 +14,29 @@ export interface ChartSeries {
 }
 
 export interface ChartBaseProps {
-  /** Title of the chart, also its accessible name. */
+  /** Title of the chart, also the caption of its data table. */
   label: string;
+  /** One line under the title: the period, the source. */
   description?: ReactNode;
-  /** One label per value, along the x axis. */
+  /** One label per value, along the category axis. */
   categories: readonly string[];
+  /** The values, one list per series, in the order of `categories`. */
   series: readonly ChartSeries[];
   /** Formats axis ticks and the data table ("$1.2M"). */
   formatValue?: (value: number) => string;
   /** Header of the first column of the hidden data table ("Month"). */
   categoryLabel: string;
+  /** The height of the plot, or of each bar when the bars are horizontal. */
   size?: 'sm' | 'md' | 'lg';
+  /** Extra classes for layout; never a colour or a size. */
   className?: string;
 }
+
+/** The native attributes of the `figure` a chart renders. */
+export type ChartRootProps = Omit<HTMLAttributes<HTMLElement>, 'children'> & {
+  /** The root element. */
+  ref?: Ref<HTMLElement>;
+};
 
 export const tone = (series: ChartSeries, index: number): ChartTone =>
   series.tone ?? (((index % 5) + 1) as ChartTone);
@@ -53,11 +63,21 @@ export function ChartFrame({
   className,
   min,
   max,
+  rootProps,
+  body,
   children,
-}: ChartBaseProps & { min: number; max: number; children: ReactNode }) {
+}: ChartBaseProps & {
+  min: number;
+  max: number;
+  /** Native attributes for the figure, passed apart because charts hand over all their props. */
+  rootProps?: ChartRootProps;
+  /** Replaces the plot with the ticks on its left and the categories below. */
+  body?: ReactNode;
+  children?: ReactNode;
+}) {
   const ticks = [max, (max + min) / 2, min];
   return (
-    <figure className={cn('w-chart', `w-chart--${size}`, className)}>
+    <figure {...rootProps} className={cn('w-chart', `w-chart--${size}`, className)}>
       <figcaption className="w-chart__caption">
         <Text asChild variant="heading-xs">
           <span>{label}</span>
@@ -78,22 +98,24 @@ export function ChartFrame({
           ))}
         </ul>
       )}
-      <div className="w-chart__body" aria-hidden="true">
-        <div className="w-chart__ticks">
-          {ticks.map((tick, index) => (
-            <span key={index}>{formatValue(tick)}</span>
-          ))}
+      {body ?? (
+        <div className="w-chart__body" aria-hidden="true">
+          <div className="w-chart__ticks">
+            {ticks.map((tick, index) => (
+              <span key={index}>{formatValue(tick)}</span>
+            ))}
+          </div>
+          <div className="w-chart__plot">{children}</div>
+          <div
+            className="w-chart__categories"
+            style={{ gridTemplateColumns: `repeat(${categories.length}, minmax(0, 1fr))` }}
+          >
+            {categories.map((category) => (
+              <span key={category}>{category}</span>
+            ))}
+          </div>
         </div>
-        <div className="w-chart__plot">{children}</div>
-        <div
-          className="w-chart__categories"
-          style={{ gridTemplateColumns: `repeat(${categories.length}, minmax(0, 1fr))` }}
-        >
-          {categories.map((category) => (
-            <span key={category}>{category}</span>
-          ))}
-        </div>
-      </div>
+      )}
       <div className="w-sr-only">
         <table>
           <caption>{label}</caption>
