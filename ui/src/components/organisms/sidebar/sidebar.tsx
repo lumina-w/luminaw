@@ -1,15 +1,16 @@
 'use client';
 
-import { useState, type ReactNode } from 'react';
+import { useState, type HTMLAttributes, type ReactNode, type Ref } from 'react';
 import { IconButton } from '@/components/atoms/icon-button';
 import type { IconName } from '@/icons/icon-data';
 import { Icon } from '@/components/atoms/icon/icon';
 import { Disclosure } from '@/components/molecules/disclosure/disclosure';
 import { NavLink } from '@/components/atoms/nav-link';
-import { Tooltip } from '@/components/atoms/tooltip/tooltip';
+import { Tooltip } from '@/components/atoms/tooltip';
 import { cn } from '@/lib/cn';
 import type { DisabledState } from '@/lib/disabled';
-import { Badge } from '@/components/atoms/badge/badge';
+import { Badge } from '@/components/atoms/badge';
+import { StatusBadge, type StatusTone } from '@/components/atoms/status-badge';
 
 /**
  * `badge` names the item's state ("Planned"). A disabled item stays in the menu so the whole
@@ -21,22 +22,43 @@ export type SidebarItem = DisabledState & {
   current?: boolean;
   icon?: IconName;
   badge?: string;
+  /** Colours the badge as a status ("3" replies waiting, `danger`); without it the badge is quiet. */
+  badgeTone?: StatusTone;
 };
 export interface SidebarGroup {
   label: string;
   items: SidebarItem[];
 }
-export interface SidebarProps {
+export interface SidebarProps extends Omit<HTMLAttributes<HTMLElement>, 'children'> {
+  /** Accessible name of the navigation ("Main"). */
   label: string;
   /** Ungrouped entry above the groups (Home); mark it `current` while its page is open. */
   home?: SidebarItem;
+  /** The folding groups of links; one stays open at a time and an empty one is not shown. */
   groups: SidebarGroup[];
+  /** The product logo at the top. */
   brand?: ReactNode;
+  /** What sits at the bottom, such as the account menu. */
   footer?: ReactNode;
+  /** Name of the button that folds the sidebar into the rail. */
   collapseLabel: string;
+  /** Name of the button that opens the rail again. */
   expandLabel: string;
+  /** Extra classes for layout; never a colour or a size. */
   className?: string;
+  /** The root element. */
+  ref?: Ref<HTMLElement>;
 }
+
+function badgeOf({ badge, badgeTone }: SidebarItem) {
+  if (!badge) return undefined;
+  return badgeTone ? (
+    <StatusBadge tone={badgeTone}>{badge}</StatusBadge>
+  ) : (
+    <Badge variant="subtle">{badge}</Badge>
+  );
+}
+
 function state(item: SidebarItem): DisabledState {
   return item.disabled
     ? { disabled: true, disabledReason: item.disabledReason }
@@ -52,6 +74,7 @@ export function Sidebar({
   collapseLabel,
   expandLabel,
   className,
+  ...props
 }: SidebarProps) {
   const [collapsed, setCollapsed] = useState(false);
   const visible = groups.filter((group) => group.items.length > 0);
@@ -101,7 +124,7 @@ export function Sidebar({
             href={entry.href}
             variant="pill"
             current={entry.current}
-            badge={entry.badge ? <Badge variant="subtle">{entry.badge}</Badge> : undefined}
+            badge={badgeOf(entry)}
           >
             {entry.icon && <Icon name={entry.icon} />}
             {entry.label}
@@ -112,7 +135,7 @@ export function Sidebar({
   }
 
   return (
-    <aside className={cn('w-sidebar', collapsed && 'w-sidebar--collapsed', className)}>
+    <aside {...props} className={cn('w-sidebar', collapsed && 'w-sidebar--collapsed', className)}>
       <div className="w-sidebar__top">
         <nav aria-label={label}>
           <div className={cn('w-sidebar__brand', collapsed && 'w-sidebar__brand--collapsed')}>

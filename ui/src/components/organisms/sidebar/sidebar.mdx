@@ -1,0 +1,291 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Badge } from '@/components/atoms/badge';
+import { StatusBadge } from '@/components/atoms/status-badge';
+import * as SidebarStories from './sidebar.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
+import { ComponentTokens, PracticeExample, PropsTable, ThemePreview } from '@/foundations/blocks';
+
+<Meta of={SidebarStories} />
+
+# Sidebar
+
+## Overview
+
+**Status:** `beta`
+
+A sidebar is the main navigation of an app: every section in one column, in groups that fold. Each entry is a [NavLink](?path=/docs/atoms-navlink--docs) with an [Icon](?path=/docs/atoms-icon--docs) and, when it has something to say, a [Badge](?path=/docs/atoms-badge--docs) or a [StatusBadge](?path=/docs/atoms-statusbadge--docs). A group folds in a [Disclosure](?path=/docs/molecules-disclosure--docs), and an [IconButton](?path=/docs/atoms-iconbutton--docs) turns the whole sidebar into a rail of icons, each named by a [Tooltip](?path=/docs/atoms-tooltip--docs).
+
+## When to use
+
+- **An app with more than five sections:** in the AppShell, on a wide screen.
+- **A website:** Use [Navbar](?path=/docs/organisms-navbar--docs) instead.
+- **Views of one page:** Use [Tabs](?path=/docs/molecules-tabs--docs) instead.
+
+## Anatomy
+
+1. **Brand:** the logo of the product, with the button that folds the sidebar.
+2. **Home (optional):** one entry above the groups.
+3. **Groups:** a title that opens and closes its entries; one stays open at a time.
+4. **Entry:** an icon, a label and an optional badge.
+5. **Footer (optional):** the account menu.
+
+<ThemePreview of={SidebarStories.Playground} layout="light" />
+
+## Variants
+
+The variants are what an entry can carry.
+
+### Quiet badge
+
+`badge`: a count or a state, tinted.
+
+**When to use:** a number to know, with nothing to do about it.
+
+**When not to use:** a number that asks for something; give it a tone.
+
+<ThemePreview of={SidebarStories.QuietBadge} layout="rows" />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Badge', component: 'Atoms/Badge', value: 'subtle' },
+    { part: 'Fill', token: '--w-color-accent-subtle' },
+  ]}
+/>
+
+### Badge with a tone
+
+`badgeTone` with `badge`: the badge takes the colours of a status.
+
+**When to use:** something waits in that section, such as a reply.
+
+**When not to use:** more than one entry at a time; if everything is urgent, nothing is.
+
+<ThemePreview of={SidebarStories.ToneBadge} layout="rows" />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Badge', component: 'Atoms/StatusBadge', value: 'badgeTone' },
+    { part: 'Danger', token: '--w-color-status-danger' },
+    { part: 'Danger fill', token: '--w-color-status-danger-subtle' },
+  ]}
+/>
+
+## Sizes
+
+The sidebar is open or a rail; the person decides.
+
+### Open
+
+Labels, badges and folding groups.
+
+**When to use:** a wide screen.
+
+**When not to use:** the content needs the room; fold it.
+
+<ThemePreview of={SidebarStories.Playground} layout="rows" />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Entry', component: 'Atoms/NavLink', value: 'pill' }]}
+/>
+
+### Rail
+
+Only the icons. The badge is not drawn, and its text stays in the name of the link.
+
+**When to use:** working in one section for a while.
+
+**When not to use:** the entries have no icon.
+
+<ThemePreview of={SidebarStories.Collapsed} layout="rows" />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Icon', component: 'Atoms/Icon', value: 'md' },
+    { part: 'Name', component: 'Atoms/Tooltip', value: 'label' },
+  ]}
+/>
+
+## States
+
+Hover and focus are those of NavLink.
+
+### Current
+
+`current` in one entry: a tinted fill and `aria-current="page"`.
+
+**When to use:** the section that is open.
+
+**When not to use:** more than one entry.
+
+<ThemePreview of={SidebarStories.Playground} layout="rows" />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Fill', token: '--w-color-accent-subtle' },
+    { part: 'Text', token: '--w-color-text-link' },
+  ]}
+/>
+
+### Disabled
+
+`disabled` with `disabledReason` in an entry: it goes nowhere and says why.
+
+**When to use:** a section that is planned.
+
+**When not to use:** a section the person may never open; leave it out.
+
+<ThemePreview of={SidebarStories.DisabledItem} layout="rows" />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Reason', component: 'Atoms/Tooltip', value: 'disabledReason' }]}
+/>
+
+## Responsive
+
+The sidebar belongs to a wide screen; the AppShell decides what a phone shows.
+
+### Phone
+
+The AppShell hides it and shows its own navigation.
+
+**Applies:** container below 768 px.
+
+**Behaviour:** `hidden`.
+
+<ThemePreview of={SidebarStories.Playground} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Width at phone', value: 'fixed' }]} />
+
+### Tablet
+
+The rail leaves more room for the content.
+
+**Applies:** container from 768 to 1023 px.
+
+**Behaviour:** `fixed`.
+
+<ThemePreview of={SidebarStories.Playground} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Width at tablet', value: 'fixed' }]} />
+
+### Desktop
+
+Open by default.
+
+**Applies:** container from 1024 px.
+
+**Behaviour:** `fixed`.
+
+<ThemePreview of={SidebarStories.Playground} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Width at desktop', value: 'fixed' }]} />
+
+## Shared tokens
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Fold button', component: 'Atoms/IconButton', value: 'arrow' },
+    { part: 'Groups', component: 'Molecules/Disclosure', value: 'headingLevel 2' },
+    { part: 'Badge', component: 'Atoms/Badge', value: 'badge' },
+  ]}
+/>
+
+## Props
+
+<PropsTable of={SidebarStories} />
+
+`badge` is text: format the number before passing it. Without `badgeTone` it looks as it always did.
+
+## Accessibility
+
+- [1.3.1 Info and Relationships](https://www.w3.org/TR/WCAG22/#info-and-relationships). Structure is in code too. The entries are lists inside a named navigation, and each group has a heading.
+- [1.4.1 Use of Color](https://www.w3.org/TR/WCAG22/#use-of-color). Colour is not the only way to tell something. The badge is text with a dot, and the text is read with the link.
+- [2.1.1 Keyboard](https://www.w3.org/TR/WCAG22/#keyboard). Everything works with a keyboard: the fold button, the groups and the entries.
+- [2.4.4 Link Purpose (In Context)](https://www.w3.org/TR/WCAG22/#link-purpose-in-context). A link says where it goes. In the rail each link keeps its label and its badge as its name (Today, 3).
+- [4.1.2 Name, Role, Value](https://www.w3.org/TR/WCAG22/#name-role-value). A control has a name, a role and a value. Each group says whether it is open, and the entry of the open page is the current one.
+
+Tab moves through the fold button, the entries and the titles of the groups; Enter or Space open a group.
+
+## Content
+
+- **Entries:** one word, the same as the title of the page.
+- **Badge:** a number or one word (3, Planned).
+- **Fold button:** what it does (Collapse sidebar, Expand sidebar).
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Give a tone to what waits for an answer.
+        <PracticeExample>
+          <StatusBadge tone="danger">3</StatusBadge>
+        </PracticeExample>
+      </td>
+      <td>
+        Give a tone to every count.
+        <PracticeExample>
+          <span className="inline-flex gap-2">
+            <StatusBadge tone="danger">3</StatusBadge>
+            <StatusBadge tone="danger">42</StatusBadge>
+          </span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Show a count.
+        <PracticeExample>
+          <Badge variant="subtle">42</Badge>
+        </PracticeExample>
+      </td>
+      <td>
+        Show a sentence.
+        <PracticeExample>
+          <Badge variant="subtle">42 prospects are open</Badge>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Drop the badge at zero.
+        <PracticeExample>
+          <span>Today</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Count nothing.
+        <PracticeExample>
+          <Badge variant="subtle">0</Badge>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Name an entry like its page.
+        <PracticeExample>
+          <span>Prospects</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Describe the entry.
+        <PracticeExample>
+          <span>See all your prospects</span>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>
