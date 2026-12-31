@@ -254,7 +254,7 @@ test('uses Lucide for the interface icon catalog', async ({ page }) => {
   const productIcons = page
     .locator('.sbdocs-content table')
     .filter({ has: page.getByRole('columnheader', { name: 'Export', exact: true }) });
-  await expect(productIcons.locator('tbody svg')).toHaveCount(4);
+  await expect(productIcons.locator('tbody svg')).toHaveCount(5);
   const sizes = page.locator('.sbdocs-content table').first().locator('tbody svg.lucide-search');
   const widths = await sizes.evaluateAll((icons) =>
     icons.map((icon) => icon.getBoundingClientRect().width),

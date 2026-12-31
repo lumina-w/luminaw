@@ -5,7 +5,7 @@ as a component (`icon={Save}`), drawn by the `Icon` atom, and new code uses only
 brand marks Lucide does not carry are in `src/icons/brand-icons.tsx`. The set below stays until
 the last component migrates.
 
-124 icons in `src/assets/icons/`, all from [Phosphor](https://phosphoricons.com) (MIT, the set
+125 icons in `src/assets/icons/`, all from [Phosphor](https://phosphoricons.com) (MIT, the set
 wavival.dev already used) except the `logo-platzi` mark. Standalone icons use the primary brand
 blue in every theme; icons inside buttons inherit the button's color.
 
@@ -86,6 +86,7 @@ blue in every theme; icons inside buttons inherit the button's color.
 | `paperclip`, `quotes`, `image`, `tag`, `download-simple`, `export`, `play`                                                                | Attachment, quote, image, label, download, export, play   |
 | `arrow-counter-clockwise`, `lock`, `phone`, `map-pin`                                                                                     | Undo, locked, call, place                                 |
 | `logo-facebook`, `logo-github`, `logo-google`, `logo-instagram`, `logo-linkedin`, `logo-platzi`, `logo-tiktok`, `logo-whatsapp`, `logo-x` | Third-party marks                                         |
+| `logo-youtube`                                                                                                                            | Third-party marks (YouTube)                               |
 
 ## Migration from each product
 

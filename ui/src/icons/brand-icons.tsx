@@ -29,4 +29,5 @@ export const brandIcons = {
   google: brandIcon('logo-google'),
   linkedin: brandIcon('logo-linkedin'),
   whatsapp: brandIcon('logo-whatsapp'),
+  youtube: brandIcon('logo-youtube'),
 };
