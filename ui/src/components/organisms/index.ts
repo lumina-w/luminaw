@@ -113,7 +113,10 @@ export type {
 export { LineChart } from '@/components/organisms/line-chart/line-chart';
 export type { LineChartProps } from '@/components/organisms/line-chart/line-chart';
 export { BarChart } from '@/components/organisms/bar-chart/bar-chart';
-export type { BarChartProps } from '@/components/organisms/bar-chart/bar-chart';
+export type {
+  BarChartOrientation,
+  BarChartProps,
+} from '@/components/organisms/bar-chart/bar-chart';
 export { Sparkline } from '@/components/organisms/sparkline/sparkline';
 export type { SparklineProps } from '@/components/organisms/sparkline/sparkline';
 export { CohortGrid } from '@/components/organisms/cohort-grid/cohort-grid';
@@ -210,4 +213,6 @@ export { ProcessGuide } from '@/components/organisms/process-guide/process-guide
 export type {
   ProcessGuideProps,
   ProcessGuideStep,
+  ProcessGuideStepLink,
+  ProcessGuideStatus,
 } from '@/components/organisms/process-guide/process-guide';

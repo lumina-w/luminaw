@@ -1,71 +1,57 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import luminaWIcon from '@/brands/lumina-w/generated/icon-192.png';
-import { Logo } from '@/components/molecules/logo/logo';
 import { authCopy } from '@/components/auth-example';
-import { CenteredModes } from '@/components/story-kit';
-import { AuthPanel } from '@/components/templates/auth-panel/auth-panel';
-import { CodeVerification } from '@/components/organisms/code-verification/code-verification';
+import { CodeVerification } from '@/components/organisms/code-verification';
 
-type Language = 'en' | 'es';
-interface Args {
-  language: Language;
-}
+const copy = authCopy.en;
 
+// Only Docs and Playground are listed; the other stories are tested and shown by the Docs page.
 const meta = {
   title: 'Organisms/CodeVerification',
-  tags: ['experimental'],
-  args: { language: 'es' },
-  argTypes: { language: { control: 'inline-radio', options: ['en', 'es'] } },
-  parameters: { layout: 'fullscreen' },
-} satisfies Meta<Args>;
+  component: CodeVerification,
+  tags: ['beta'],
+  args: { labels: copy.twoFactor, onSubmit: () => {} },
+  decorators: [
+    (Story) => (
+      <div className="w-full max-w-lg">
+        <Story />
+      </div>
+    ),
+  ],
+} satisfies Meta<typeof CodeVerification>;
+
 export default meta;
-type Story = StoryObj<Args>;
+type Story = StoryObj<typeof meta>;
 
-const noop = () => undefined;
+export const Playground: Story = {};
 
-/** The second step of a sign-in with an authenticator app. */
-export const TwoFactor: Story = {
-  render: ({ language }) => {
-    const copy = authCopy[language];
-    return (
-      <CenteredModes>
-        {() => (
-          <AuthPanel
-            header={<Logo brand="lumina-w" src={luminaWIcon} />}
-            width="compact"
-            title={copy.titles.twoFactor}
-            description={copy.descriptions.twoFactor}
-          >
-            <CodeVerification labels={copy.twoFactor} onSubmit={noop} onAlternative={noop} />
-          </AuthPanel>
-        )}
-      </CenteredModes>
-    );
-  },
-};
-
-/** Confirming an email after sign-up; resend waits a minute after each code. */
+export const Alternative: Story = { tags: ['!dev'], args: { onAlternative: () => {} } };
 export const Email: Story = {
-  render: ({ language }) => {
-    const copy = authCopy[language];
-    return (
-      <CenteredModes>
-        {() => (
-          <AuthPanel
-            header={<Logo brand="lumina-w" src={luminaWIcon} />}
-            width="compact"
-            title={copy.titles.emailCode}
-            description={copy.descriptions.emailCode}
-          >
-            <CodeVerification
-              labels={copy.emailCode}
-              onSubmit={noop}
-              onResend={noop}
-              resendAvailableAt={Date.now() + 42_000}
-            />
-          </AuthPanel>
-        )}
-      </CenteredModes>
-    );
+  tags: ['!dev'],
+  args: { labels: copy.emailCode, onResend: () => {} },
+};
+export const ResendLocked: Story = {
+  tags: ['!dev'],
+  args: {
+    labels: { ...copy.emailCode, resendIn: () => 'Resend in 0:42' },
+    onResend: () => {},
+    // Far enough ahead that the story never unlocks while it is on screen.
+    resendAvailableAt: Date.now() + 86_400_000,
   },
 };
+export const Recovery: Story = {
+  tags: ['!dev'],
+  args: {
+    alphanumeric: true,
+    length: 10,
+    labels: {
+      code: 'Recovery code',
+      codePlaceholder: 'a1b2c3d4e5',
+      submit: 'Verify',
+      pending: 'Checking the code',
+      fillRequired: 'Enter the 10 characters of the code',
+      alternative: 'Use the authenticator app',
+    },
+    onAlternative: () => {},
+  },
+};
+export const Pending: Story = { tags: ['!dev'], args: { pending: true } };

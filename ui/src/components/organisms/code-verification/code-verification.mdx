@@ -1,0 +1,291 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import * as CodeVerificationStories from './code-verification.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
+import { ComponentTokens, PracticeExample, PropsTable, ThemePreview } from '@/foundations/blocks';
+
+<Meta of={CodeVerificationStories} />
+
+# CodeVerification
+
+## Overview
+
+**Status:** `beta`
+
+A code verification asks for one code and checks it: the second step of a sign-in, the confirmation of an email or a recovery code. It is one [Field](?path=/docs/molecules-field--docs) with an [Input](?path=/docs/atoms-input--docs) and its [Button](?path=/docs/atoms-button--docs). Whatever is not part of the code, such as spaces and dashes, is dropped while the person types or pastes.
+
+## When to use
+
+- **The second step of a sign-in:** the code of an authenticator app.
+- **Confirming an email or a phone:** with `onResend`.
+- **A recovery code:** with `length` and `alphanumeric`.
+- **Linking an authenticator app:** Use [TwoFactorSetup](?path=/docs/organisms-twofactorsetup--docs) instead, which holds this form.
+
+## Anatomy
+
+1. **Label:** where the code comes from.
+2. **Input:** the code, with wide spacing.
+3. **Submit button:** beside the input, disabled until the code is complete.
+4. **Alternative (optional):** another way to prove who it is.
+5. **Resend (optional):** asks for another code, with a countdown.
+
+<ThemePreview of={CodeVerificationStories.Playground} layout="light" />
+
+## Variants
+
+The variants are the kinds of code.
+
+### Authenticator
+
+The default: six digits, the number keyboard on a phone and autofill.
+
+**When to use:** the code of an authenticator app.
+
+**When not to use:** codes sent by email; add `onResend`.
+
+<ThemePreview of={CodeVerificationStories.Playground} layout="rows" />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Input', component: 'Atoms/Input', value: 'inputMode numeric' }]}
+/>
+
+### With an alternative
+
+`onAlternative` with `labels.alternative`: a quiet button under the code.
+
+**When to use:** people can lose the phone.
+
+**When not to use:** there is no other way in.
+
+<ThemePreview of={CodeVerificationStories.Alternative} layout="rows" />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Alternative', component: 'Atoms/Button', value: 'ghost' }]}
+/>
+
+### Email
+
+`onResend` with `labels.resend`: a second button asks for another code.
+
+**When to use:** the code travels by email or by message.
+
+**When not to use:** an authenticator app; it always has a code.
+
+<ThemePreview of={CodeVerificationStories.Email} layout="rows" />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Resend', component: 'Atoms/Button', value: 'secondary' }]}
+/>
+
+### Recovery
+
+`alphanumeric` with `length`: letters and digits, the full keyboard and no autofill. Letters keep their case.
+
+**When to use:** a recovery code kept from the day the account was made.
+
+**When not to use:** a code of six digits.
+
+<ThemePreview of={CodeVerificationStories.Recovery} layout="rows" />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Input', component: 'Atoms/Input', value: 'inputMode text' }]}
+/>
+
+## Sizes
+
+CodeVerification has one size.
+
+### Default
+
+The input and the button share a row and take half of it each.
+
+**When to use:** every code.
+
+**When not to use:** a code of more than 16 characters; it does not fit in view.
+
+<ThemePreview of={CodeVerificationStories.Playground} layout="rows" />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Control height', token: '--w-size-input' },
+    { part: 'Letter spacing', token: '--w-font-code-entry-letter-spacing' },
+  ]}
+/>
+
+## States
+
+Until the code is complete the submit button is disabled and `fillRequired` says why.
+
+### Pending
+
+`pending`: the submit button spins and does nothing.
+
+**When to use:** the code is being checked.
+
+**When not to use:** the code was wrong; say so in a toast.
+
+<ThemePreview of={CodeVerificationStories.Pending} layout="rows" />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Submit button', component: 'Atoms/Button', value: 'loading' }]}
+/>
+
+### Resend locked
+
+`resendAvailableAt` in the future: the resend button is disabled and counts down.
+
+**When to use:** after each code, to avoid sending many.
+
+**When not to use:** the first code did not go out; let the person ask again.
+
+<ThemePreview of={CodeVerificationStories.ResendLocked} layout="rows" />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Resend', component: 'Atoms/Button', value: 'disabled' }]}
+/>
+
+## Responsive
+
+The form takes the width of its container.
+
+### Phone
+
+The button goes under the input, both at full width.
+
+**Applies:** container below 768 px.
+
+**Behaviour:** `stack`.
+
+<ThemePreview of={CodeVerificationStories.Playground} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Row at phone', value: 'reflow' }]} />
+
+### Tablet
+
+The input and the button share a row.
+
+**Applies:** container from 768 to 1023 px.
+
+**Behaviour:** `reflow`.
+
+<ThemePreview of={CodeVerificationStories.Playground} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Row at tablet', value: 'reflow' }]} />
+
+### Desktop
+
+The input and the button share a row, inside a compact AuthPanel.
+
+**Applies:** container from 1024 px.
+
+**Behaviour:** `reflow`.
+
+<ThemePreview of={CodeVerificationStories.Playground} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Row at desktop', value: 'reflow' }]} />
+
+## Shared tokens
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Label', component: 'Molecules/Field', value: 'label' },
+    { part: 'Gap', token: '--w-gap-lg' },
+    { part: 'Space before the actions', token: '--w-gap-2xl' },
+  ]}
+/>
+
+## Props
+
+<PropsTable of={CodeVerificationStories} />
+
+`length` counts the characters of the code itself: a code printed as `a1b2c-d3e4f` has a length of 10, and `onSubmit` receives it without the dash. When the service compares the dash too, put it back in `onSubmit`.
+
+## Accessibility
+
+- [1.3.5 Identify Input Purpose](https://www.w3.org/TR/WCAG22/#identify-input-purpose). A field about the person says what it holds. A code of digits is a `one-time-code`, so the device can fill it in.
+- [3.3.2 Labels or Instructions](https://www.w3.org/TR/WCAG22/#labels-or-instructions). A field says what it expects. The disabled button says what is missing.
+- [3.3.8 Accessible Authentication (Minimum)](https://www.w3.org/TR/WCAG22/#accessible-authentication-minimum). Signing in does not ask to remember or copy by hand. The whole code can be pasted, with its spaces, and filled in by the device.
+- [4.1.2 Name, Role, Value](https://www.w3.org/TR/WCAG22/#name-role-value). A control has a name, a role and a value. The submit button stays focusable while it is disabled.
+
+Tab moves from the input to the submit button and then to the other actions. Enter in the input sends a complete code.
+
+## Content
+
+- **Label:** where the code is (Code from your authenticator app).
+- **Placeholder:** a code of the same length.
+- **Fill required:** how many characters (Enter the 6 digits).
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Say where the code comes from.
+        <PracticeExample>
+          <span>Code from your authenticator app</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Name the field Code.
+        <PracticeExample>
+          <span>Code</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Accept a pasted code with its spaces.
+        <PracticeExample>
+          <code>123 456</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Split the code in six inputs.
+        <PracticeExample>
+          <code>[1] [2] [3] [4] [5] [6]</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Set the length of a recovery code.
+        <PracticeExample>
+          <code>{'<CodeVerification alphanumeric length={10} />'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Ask for a recovery code in six digits.
+        <PracticeExample>
+          <code>{'<CodeVerification />'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Offer another way in.
+        <PracticeExample>
+          <span>Use a recovery code</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Leave people outside.
+        <PracticeExample>
+          <span>Contact support</span>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>
