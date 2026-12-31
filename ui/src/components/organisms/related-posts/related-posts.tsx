@@ -1,55 +1,66 @@
-import type { ReactNode } from 'react';
-import { Heading } from '@/components/atoms/heading';
-import { Text } from '@/components/atoms/text';
-import { Figure } from '@/components/molecules/figure/figure';
+import type { ComponentProps, ReactNode } from 'react';
+import { Heading } from '@/components/atoms/heading/heading';
+import { Text } from '@/components/atoms/text/text';
+import { Figure, type FigureProps } from '@/components/molecules/figure/figure';
 import { Meta, type MetaItem } from '@/components/molecules/meta/meta';
 import { cn } from '@/lib/cn';
+import { stretchedLink } from '@/lib/stretched-link';
 
 export interface RelatedPost {
-  id: string;
-  title: string;
-  href: string;
+  /** What it is about, in a line. */
   description?: ReactNode;
-  image?: { src: string; alt: string };
+  /** The address of the article. */
+  href: string;
+  /** A stable key. */
+  id: string;
+  /** The cover. */
+  image?: Pick<FigureProps, 'alt' | 'src'>;
+  /** The date, the time it takes to read and similar facts. */
   meta?: MetaItem[];
+  /** The title of the article. */
+  title: string;
 }
 
-export interface RelatedPostsProps {
-  title: ReactNode;
+export interface RelatedPostsProps extends Omit<ComponentProps<'section'>, 'title' | 'children'> {
+  /** The articles; with none the section is not there. */
   items: readonly RelatedPost[];
-  /** Heading level of the section title (default 2); each post takes the next one. */
+  /** The level of the title of the section; each article takes the next one. */
   level?: 2 | 3;
-  className?: string;
+  /** The title of the section. */
+  title: ReactNode;
 }
 
-/** Further reading after an article: two or three posts with image, title and facts. */
-export function RelatedPosts({ title, items, level = 2, className }: RelatedPostsProps) {
+/** What to read next: two or three articles after the one that ends. */
+export function RelatedPosts({ className, items, level = 2, title, ...props }: RelatedPostsProps) {
   if (items.length === 0) return null;
   return (
-    <section className={cn('w-related-posts', className)}>
-      <Heading level={level} variant="heading-md">
-        {title}
-      </Heading>
-      <ul className="w-related-posts__list">
-        {items.map((item) => (
-          <li key={item.id} className="w-related-posts__item">
-            {item.image != null ? (
-              <Figure className="mb-2" src={item.image.src} alt={item.image.alt} ratio="16/9" />
-            ) : undefined}
-            <Heading level={level === 2 ? 3 : 4} variant="heading-xs">
-              <a className="w-related-posts__link" href={item.href}>
-                {item.title}
-              </a>
-            </Heading>
-            {item.description != null ? (
-              <Text asChild variant="body-sm" tone="secondary">
-                <div>{item.description}</div>
-              </Text>
-            ) : undefined}
-            {item.meta != null && item.meta.length > 0 ? <Meta items={item.meta} /> : undefined}
-          </li>
-        ))}
-      </ul>
+    <section className={cn('@container min-w-0', className)} {...props}>
+      <div className="grid gap-(--w-gap-2xl)">
+        <Heading level={level} variant="heading-md">
+          {title}
+        </Heading>
+        <ul className="m-0 grid list-none gap-x-(--w-gap-2xl) gap-y-(--w-gap-3xl) p-0 @xl:grid-cols-2 @4xl:grid-cols-3">
+          {items.map((item) => (
+            <li
+              key={item.id}
+              className="group relative grid min-w-0 content-start gap-(--w-gap-xs)"
+            >
+              {item.image && <Figure {...item.image} className="mb-2" ratio="16/9" />}
+              <Heading level={level === 2 ? 3 : 4} variant="heading-xs">
+                <a className={stretchedLink} href={item.href}>
+                  {item.title}
+                </a>
+              </Heading>
+              {item.description && (
+                <Text asChild variant="body-sm" tone="secondary">
+                  <div>{item.description}</div>
+                </Text>
+              )}
+              {item.meta && item.meta.length > 0 && <Meta items={item.meta} />}
+            </li>
+          ))}
+        </ul>
+      </div>
     </section>
   );
 }

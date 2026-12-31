@@ -1,0 +1,291 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { ArrowRight } from 'lucide-react';
+import { Badge } from '@/components/atoms/badge';
+import { Button } from '@/components/atoms/button';
+import * as PricingStories from './pricing.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
+import {
+  ComponentTokens,
+  DesktopPreview,
+  PracticeExample,
+  PropsTable,
+  ThemePreview,
+} from '@/foundations/blocks';
+
+<Meta of={PricingStories} />
+
+# Pricing
+
+## Overview
+
+**Status:** `beta`
+
+Pricing puts the plans side by side so the person can compare and choose. Each plan has a [Heading](?path=/docs/atoms-heading--docs), its price, a [List](?path=/docs/atoms-list--docs) of what it includes and a button; the one you recommend has a [Badge](?path=/docs/atoms-badge--docs). A [SectionHeader](?path=/docs/molecules-sectionheader--docs) introduces them and [Text](?path=/docs/atoms-text--docs) has the notes.
+
+## When to use
+
+- **Two to four plans:** with a price each.
+- **One product in a catalogue:** Use [ProductCard](?path=/docs/molecules-productcard--docs) instead.
+- **Services with no price:** Use [FeatureGrid](?path=/docs/organisms-featuregrid--docs) instead.
+
+## Anatomy
+
+1. **Header (optional):** the title of the section, its label and introduction.
+2. **Controls (optional):** the period or the currency.
+3. **Name and badge:** what the plan is called and why to look at it.
+4. **Description (optional):** who it is for.
+5. **Price:** the figure, its period and a note.
+6. **What it includes:** with a check each.
+7. **Button:** the choice, at the bottom of the plan.
+8. **Footnote (optional):** the taxes and the conditions.
+
+<ThemePreview of={PricingStories.Playground} layout="light" />
+
+## Variants
+
+### Side by side
+
+The plans share the row, from the smallest to the largest.
+
+**When to use:** two to four plans.
+
+**When not to use:** more; group them.
+
+<DesktopPreview of={PricingStories.Desktop} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Surface', token: '--w-color-bg-surface', utility: 'bg-surface' },
+    { part: 'Border', token: '--w-color-border-default', utility: 'border-border' },
+    { part: 'Padding', token: '--w-inset-2xl' },
+  ]}
+/>
+
+### Recommended
+
+`highlighted` in a plan, with its `badge`.
+
+**When to use:** you know which one most people need.
+
+**When not to use:** two plans at once.
+
+<ThemePreview of={PricingStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Border', token: '--w-color-action-primary', utility: 'border-action' },
+    { part: 'Border width', token: '--w-border-width-thick' },
+    { part: 'Top line', token: '--w-shadow-featured' },
+    { part: 'Badge', component: 'Atoms/Badge' },
+  ]}
+/>
+
+### With notes
+
+`description`, `priceNote` and `footnote`.
+
+**When to use:** the price has a condition.
+
+**When not to use:** it is long; link to it.
+
+<ThemePreview of={PricingStories.WithNotes} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Notes', component: 'Atoms/Text', value: 'caption' }]}
+/>
+
+### With controls
+
+`controls`, over the plans.
+
+**When to use:** the price changes with the period or the currency.
+
+**When not to use:** there is one price.
+
+<ThemePreview of={PricingStories.WithControls} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Period', component: 'Molecules/SegmentedFilter' }]}
+/>
+
+## Sizes
+
+### Default
+
+One size; the plans share the width.
+
+**When to use:** always.
+
+**When not to use:** a side column.
+
+<ThemePreview of={PricingStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Plan', value: 'min 16 rem' },
+    { part: 'Gap', token: '--w-gap-2xl' },
+  ]}
+/>
+
+## States
+
+The plans are static; their buttons have their own states.
+
+### Default
+
+The only state.
+
+**When to use:** the prices are ready.
+
+**When not to use:** they are loading; show a Skeleton for each plan.
+
+<ThemePreview of={PricingStories.OnePlan} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap in a plan', token: '--w-gap-lg' }]} />
+
+## Responsive
+
+The plans follow the width of the container.
+
+### Phone
+
+One plan under another.
+
+**Applies:** container below 672 px.
+
+**Behaviour:** `stack`.
+
+<ThemePreview of={PricingStories.Playground} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Columns at phone', value: '1' }]} />
+
+### Tablet
+
+Two in a row.
+
+**Applies:** container from 672 to 895 px.
+
+**Behaviour:** `grid`.
+
+<DesktopPreview of={PricingStories.Desktop} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Columns at tablet', value: '2' }]} />
+
+### Desktop
+
+Every plan in a row, with the buttons on one line.
+
+**Applies:** container from 896 px.
+
+**Behaviour:** `grid`.
+
+<DesktopPreview of={PricingStories.Desktop} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Columns at desktop', value: 'one per plan' }]} />
+
+## Shared tokens
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Price', component: 'Atoms/Price' },
+    { part: 'Included', component: 'Atoms/List' },
+    { part: 'Button', component: 'Atoms/Button' },
+    { part: 'Corner', token: '--w-radius-surface' },
+  ]}
+/>
+
+## Props
+
+<PropsTable of={PricingStories} />
+
+Give `price` a Price, so the currency is always visible. The buttons take the width of the plan by themselves.
+
+## Accessibility
+
+- [1.3.1 Info and Relationships](https://www.w3.org/TR/WCAG22/#info-and-relationships). Structure shown visually is also in the markup. The plans are a list, each with its heading and a list of what it includes.
+- [1.4.1 Use of Color](https://www.w3.org/TR/WCAG22/#use-of-color). Colour is never the only way to say something. The recommended plan says it in its badge, not only with a colour.
+
+Pricing has no keyboard interaction.
+
+## Content
+
+- **Names:** one word each.
+- **Features:** in the same order in every plan, so they compare line by line.
+- **Buttons:** with the name of the plan: Choose Team.
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Recommend one plan.
+        <PracticeExample>
+          <Badge>Most chosen</Badge>
+        </PracticeExample>
+      </td>
+      <td>
+        Recommend them all.
+        <PracticeExample>
+          <>
+            <Badge>Best</Badge>
+            <Badge>Top</Badge>
+          </>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Name the plan in its button.
+        <PracticeExample>
+          <Button icon={ArrowRight}>Choose Team</Button>
+        </PracticeExample>
+      </td>
+      <td>
+        Repeat the same button.
+        <PracticeExample>
+          <Button icon={ArrowRight}>Buy</Button>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Say if taxes are included.
+        <PracticeExample>
+          <span>Prices include taxes.</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Let people find out later.
+        <PracticeExample>
+          <span>From 90,000</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        List what changes.
+        <PracticeExample>
+          <span>5 people, 1 person</span>
+        </PracticeExample>
+      </td>
+      <td>
+        List what every plan has.
+        <PracticeExample>
+          <span>Secure, fast, modern</span>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>

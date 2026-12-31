@@ -1,0 +1,270 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Calendar } from 'lucide-react';
+import { Button } from '@/components/atoms/button';
+import * as HeroStories from './hero.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
+import {
+  ComponentTokens,
+  DesktopPreview,
+  PracticeExample,
+  PropsTable,
+  ThemePreview,
+} from '@/foundations/blocks';
+
+<Meta of={HeroStories} />
+
+# Hero
+
+## Overview
+
+**Status:** `beta`
+
+A hero opens a page: it says what you offer and to whom before the person scrolls. It has an [Eyebrow](?path=/docs/atoms-eyebrow--docs), a [Heading](?path=/docs/atoms-heading--docs), a line of [Text](?path=/docs/atoms-text--docs) and one or two buttons.
+
+## When to use
+
+- **The home and the landing pages:** one per page, at the top.
+- **A page inside a site:** Use [PageIntro](?path=/docs/molecules-pageintro--docs) instead.
+- **A screen of an app:** Use [PageHeader](?path=/docs/organisms-pageheader--docs) instead.
+
+## Anatomy
+
+1. **Label (optional):** who you are or what the page is about.
+2. **Title:** the promise.
+3. **Line (optional):** what it means for the person.
+4. **Buttons (optional):** one or two; the main one is last.
+5. **Proof (optional):** figures, logos or a rating.
+6. **Visual (optional):** the product, a portrait or a drawing.
+
+<ThemePreview of={HeroStories.Playground} layout="light" />
+
+## Variants
+
+### Text only
+
+From the start, with the largest type.
+
+**When to use:** the words are enough.
+
+**When not to use:** you have a good picture of the product.
+
+<ThemePreview of={HeroStories.Playground} layout="rows" />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Title', component: 'Atoms/Heading', value: 'display-xl' }]}
+/>
+
+### With a visual
+
+`media` goes under the text, or beside it when there is room.
+
+**When to use:** the person needs to see the product.
+
+**When not to use:** the picture only decorates.
+
+<ThemePreview of={HeroStories.WithMedia} layout="rows" />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Title', component: 'Atoms/Heading', value: 'display-lg' },
+    { part: 'Picture', component: 'Molecules/Figure' },
+  ]}
+/>
+
+### Centred
+
+`align="center"`, with no visual.
+
+**When to use:** a short title.
+
+**When not to use:** the title takes three lines or more.
+
+<ThemePreview of={HeroStories.Centred} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Reading width', token: '--w-layout-reading' }]} />
+
+### With proof
+
+`proof`, under the buttons.
+
+**When to use:** you have a figure or clients to show.
+
+**When not to use:** the figure is small or cannot be checked.
+
+<ThemePreview of={HeroStories.WithProof} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Figure', component: 'Molecules/Stat' }]} />
+
+## Sizes
+
+### Default
+
+One size: the type and the space follow the window.
+
+**When to use:** always.
+
+**When not to use:** a section in the middle of a page; use a SectionHeader.
+
+<ThemePreview of={HeroStories.OnlyTitle} layout="rows" />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Space above and below, narrow', token: '--w-layout-section-compact' },
+    { part: 'Space above and below, wide', token: '--w-layout-section' },
+  ]}
+/>
+
+## States
+
+The hero is static; its buttons have their own states.
+
+### Default
+
+The only state.
+
+**When to use:** always.
+
+**When not to use:** never empty.
+
+<ThemePreview of={HeroStories.Playground} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap', token: '--w-gap-xl' }]} />
+
+## Responsive
+
+The hero follows the width of its container.
+
+### Phone
+
+One column, with full-width buttons, the main one on top.
+
+**Applies:** container below 448 px.
+
+**Behaviour:** `stack`.
+
+<ThemePreview of={HeroStories.WithMedia} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Columns at phone', value: '1' }]} />
+
+### Tablet
+
+One column, with the buttons in a line.
+
+**Applies:** container from 448 to 895 px.
+
+**Behaviour:** `stack`.
+
+<ThemePreview of={HeroStories.Centred} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Columns at tablet', value: '1' }]} />
+
+### Desktop
+
+The visual goes beside the text, in 7 and 5 parts.
+
+**Applies:** container from 896 px.
+
+**Behaviour:** `row`.
+
+<DesktopPreview of={HeroStories.Desktop} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap between columns', token: '--w-gap-6xl' }]} />
+
+## Shared tokens
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Label', component: 'Atoms/Eyebrow' },
+    { part: 'Line', component: 'Atoms/Text', value: 'lead' },
+  ]}
+/>
+
+## Props
+
+<PropsTable of={HeroStories} />
+
+`align` has no effect on the columns of a hero with a visual; use it only without `media`. Write the main button last: on a phone it goes to the top.
+
+## Accessibility
+
+- [1.3.1 Info and Relationships](https://www.w3.org/TR/WCAG22/#info-and-relationships). Structure shown visually is also in the markup. The title is the level 1 heading of the page.
+- [1.3.2 Meaningful Sequence](https://www.w3.org/TR/WCAG22/#meaningful-sequence). The reading order keeps the meaning. The text comes before the visual in the reading order.
+
+Hero has no keyboard interaction.
+
+## Content
+
+- **Title:** what the person gets, up to ten words.
+- **Line:** how, in one or two sentences.
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Say what the person gets.
+        <PracticeExample>
+          <span>Software your team will use</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Talk about yourself.
+        <PracticeExample>
+          <span>Welcome to our website</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Give one main action.
+        <PracticeExample>
+          <Button icon={Calendar}>Book a call</Button>
+        </PracticeExample>
+      </td>
+      <td>
+        Offer four.
+        <PracticeExample>
+          <span>Call, write, see prices, sign up</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Show the real product.
+        <PracticeExample>
+          <span>A screen of the product</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Show a stock photo.
+        <PracticeExample>
+          <span>People smiling at a laptop</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Show proof with a source.
+        <PracticeExample>
+          <span>12 projects delivered</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Write a figure nobody can check.
+        <PracticeExample>
+          <span>Thousands of happy clients</span>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>

@@ -1,0 +1,278 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import * as StatementStories from './statement.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
+import {
+  ComponentTokens,
+  DesktopPreview,
+  PracticeExample,
+  PropsTable,
+  ThemePreview,
+} from '@/foundations/blocks';
+
+<Meta of={StatementStories} />
+
+# Statement
+
+## Overview
+
+**Status:** `beta`
+
+A statement gives a whole section to one sentence. It has an [Eyebrow](?path=/docs/atoms-eyebrow--docs), a [Heading](?path=/docs/atoms-heading--docs) and its development in [Text](?path=/docs/atoms-text--docs).
+
+## When to use
+
+- **One idea between two sections:** what you believe, or the problem you solve.
+- **The start of a page:** Use [Hero](?path=/docs/organisms-hero--docs) instead.
+- **The words of a client:** Use [Quote](?path=/docs/molecules-quote--docs) instead.
+
+## Anatomy
+
+1. **Label (optional):** the kind of section.
+2. **Sentence:** the idea, in one line or two.
+3. **Development (optional):** one to three short paragraphs.
+4. **Footer (optional):** a signature, a figure or an action.
+
+<ThemePreview of={StatementStories.Playground} layout="light" />
+
+## Variants
+
+`tone` picks the surface and `align` the side.
+
+### Default
+
+On the surface of the page, from the start.
+
+**When to use:** most pages.
+
+**When not to use:** the sections around it look the same; use the dark one.
+
+<ThemePreview of={StatementStories.Playground} layout="rows" />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Sentence', token: '--w-color-text-primary', utility: 'text-fg' },
+    { part: 'Development', token: '--w-color-text-secondary', utility: 'text-fg-muted' },
+  ]}
+/>
+
+### Inverse
+
+`tone="inverse"`: a dark band in both themes.
+
+**When to use:** once in a page, to break its rhythm.
+
+**When not to use:** another dark band is near.
+
+<ThemePreview of={StatementStories.Inverse} layout="rows" />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Surface', token: '--w-color-bg-canvas', utility: 'bg-canvas' },
+    { part: 'Corner', token: '--w-radius-surface' },
+    { part: 'Side space', token: '--w-layout-gutter' },
+  ]}
+/>
+
+### Centred
+
+`align="center"`.
+
+**When to use:** a short sentence.
+
+**When not to use:** there are paragraphs; centred lines are hard to read.
+
+<ThemePreview of={StatementStories.Centred} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Reading width', token: '--w-layout-reading' }]} />
+
+### With a footer
+
+`footer`, under the text.
+
+**When to use:** the sentence has an author or an action.
+
+**When not to use:** the action closes the page; use a ContactBand.
+
+<ThemePreview of={StatementStories.WithFooter} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Person', component: 'Molecules/Byline' }]} />
+
+## Sizes
+
+### Default
+
+One size; the type shrinks by itself on a phone.
+
+**When to use:** always.
+
+**When not to use:** a sentence inside a card; use a Heading.
+
+<ThemePreview of={StatementStories.OnlyTitle} layout="rows" />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Space above and below', token: '--w-layout-section-compact' },
+    { part: 'Gap', token: '--w-gap-xl' },
+  ]}
+/>
+
+## States
+
+Statement is static: it has no hover, focus or pressed state.
+
+### Default
+
+The only state.
+
+**When to use:** always.
+
+**When not to use:** never empty.
+
+<ThemePreview of={StatementStories.Playground} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap', token: '--w-gap-xl' }]} />
+
+## Responsive
+
+The text keeps a comfortable line and the band takes the width of its container.
+
+### Phone
+
+The type and the space get smaller.
+
+**Applies:** container below 768 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={StatementStories.Playground} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Width at phone', value: 'container' }]} />
+
+### Tablet
+
+The text stops growing at its reading width.
+
+**Applies:** container from 768 to 1023 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={StatementStories.Inverse} layout="rows" />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Width at tablet', token: '--w-layout-reading' }]}
+/>
+
+### Desktop
+
+The same, in a wider band.
+
+**Applies:** container from 1024 px.
+
+**Behaviour:** `fluid`.
+
+<DesktopPreview of={StatementStories.Desktop} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Width at desktop', token: '--w-layout-reading' }]}
+/>
+
+## Shared tokens
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Label', component: 'Atoms/Eyebrow' },
+    { part: 'Sentence', component: 'Atoms/Heading', value: 'display-md' },
+    { part: 'Development', component: 'Atoms/Text', value: 'body-lg' },
+  ]}
+/>
+
+## Props
+
+<PropsTable of={StatementStories} />
+
+The sentence is always a level 2 heading.
+
+## Accessibility
+
+- [1.3.1 Info and Relationships](https://www.w3.org/TR/WCAG22/#info-and-relationships). Structure shown visually is also in the markup. The sentence is a heading of the page.
+
+Statement has no keyboard interaction.
+
+## Content
+
+- **Sentence:** one idea, up to fifteen words, with a full stop.
+- **Development:** what the sentence means in practice.
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Write one idea.
+        <PracticeExample>
+          <span>Small companies deserve careful software.</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Write three ideas.
+        <PracticeExample>
+          <span>Careful, fast and cheap software for everyone</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Use one dark band in a page.
+        <PracticeExample>
+          <span>One statement before the prices</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Alternate dark bands.
+        <PracticeExample>
+          <span>Dark, light, dark, light</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Say something you can prove.
+        <PracticeExample>
+          <span>We answer in one working day.</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Say what everyone says.
+        <PracticeExample>
+          <span>We are leaders in innovation.</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Keep the development short.
+        <PracticeExample>
+          <span>Two paragraphs</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Tell the history of the company.
+        <PracticeExample>
+          <span>Six paragraphs</span>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>

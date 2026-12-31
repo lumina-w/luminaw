@@ -1,102 +1,76 @@
-import { ArrowRight, Calendar } from 'lucide-react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { useState } from 'react';
+import { ArrowRight } from 'lucide-react';
 import { Button } from '@/components/atoms/button';
-import { Text } from '@/components/atoms/text';
-import { Modes } from '@/components/story-kit';
-import { Price } from '@/components/atoms/price/price';
-import { SegmentedFilter } from '@/components/molecules/segmented-filter/segmented-filter';
-import { Pricing } from '@/components/organisms/pricing/pricing';
+import { Price } from '@/components/atoms/price';
+import { SegmentedFilter } from '@/components/molecules/segmented-filter';
+import { deviceFrame } from '@/foundations/desktop-frame';
+import { Pricing } from '@/components/organisms/pricing';
 
+const plans = [
+  {
+    id: 'start',
+    name: 'Start',
+    price: <Price amount={90000} currency="COP" period="/ month" />,
+    features: ['1 person', '100 clients', 'Email support'],
+    action: (
+      <Button variant="secondary" icon={ArrowRight}>
+        Choose Start
+      </Button>
+    ),
+  },
+  {
+    id: 'team',
+    name: 'Team',
+    price: <Price amount={240000} currency="COP" period="/ month" />,
+    features: ['5 people', 'Clients with no limit', 'Answers in one day', 'Reports'],
+    action: <Button icon={ArrowRight}>Choose Team</Button>,
+    highlighted: true,
+    badge: 'Most chosen',
+  },
+];
+
+// Only Docs and Playground are listed; the other stories are tested and shown by the Docs page.
 const meta = {
   title: 'Organisms/Pricing',
-  tags: ['experimental'],
   component: Pricing,
+  tags: ['beta'],
+  args: { title: 'Prices', plans },
+  decorators: [deviceFrame('w-full max-w-md', { className: 'p-8', height: 'auto' })],
 } satisfies Meta<typeof Pricing>;
+
 export default meta;
-type Story = StoryObj;
+type Story = StoryObj<typeof meta>;
 
-function PricingDemo() {
-  const [period, setPeriod] = useState('month');
-  const yearly = period === 'year';
-  return (
-    <Pricing
-      eyebrow="Planes"
-      title="Precios claros"
-      controls={
-        <SegmentedFilter
-          label="Periodo de cobro"
-          value={period}
-          onValueChange={setPeriod}
-          options={[
-            { value: 'month', label: 'Mensual' },
-            { value: 'year', label: 'Anual' },
-          ]}
-        />
-      }
-      footnote="Los precios incluyen IVA."
-      plans={[
-        {
-          id: 'start',
-          name: 'Inicial',
-          description: 'Para equipos pequeños.',
-          price: (
-            <Price
-              amount={yearly ? 4500000 : 450000}
-              currency="COP"
-              period={yearly ? 'año' : 'mes'}
-            />
-          ),
-          features: ['3 usuarios', 'Soporte por correo'],
-          action: (
-            <Button asChild variant="secondary" icon={ArrowRight}>
-              <a href="#start">Empezar</a>
-            </Button>
-          ),
-        },
-        {
-          id: 'team',
-          name: 'Equipo',
-          badge: 'Recomendado',
-          highlighted: true,
-          description: 'Para equipos que venden todos los días.',
-          price: (
-            <Price
-              amount={yearly ? 9000000 : 900000}
-              currency="COP"
-              period={yearly ? 'año' : 'mes'}
-            />
-          ),
-          priceNote: yearly ? 'Dos meses gratis' : undefined,
-          features: ['10 usuarios', 'Automatizaciones', 'Soporte prioritario'],
-          action: (
-            <Button asChild icon={ArrowRight}>
-              <a href="#team">Elegir Equipo</a>
-            </Button>
-          ),
-        },
-        {
-          id: 'company',
-          name: 'Empresa',
-          description: 'Volumen y acuerdos a medida.',
-          price: <Text variant="heading-sm">A medida</Text>,
-          features: ['Usuarios ilimitados', 'Acuerdo de nivel de servicio'],
-          action: (
-            <Button asChild variant="secondary" icon={Calendar}>
-              <a href="#sales">Hablar con ventas</a>
-            </Button>
-          ),
-        },
-      ]}
-    />
-  );
-}
+export const Playground: Story = {};
 
-/** Plans side by side, the recommended one marked, with a billing period switch. */
-export const Default: Story = {
-  render: () => (
-    <Modes stacked>
-      <PricingDemo />
-    </Modes>
-  ),
+export const OnePlan: Story = { tags: ['!dev'], args: { plans: plans.slice(0, 1) } };
+export const WithNotes: Story = {
+  tags: ['!dev'],
+  args: {
+    intro: 'Change or leave when you want.',
+    footnote: 'Prices include taxes.',
+    plans: plans.slice(1).map((plan) => ({
+      ...plan,
+      priceNote: 'Billed yearly',
+      description: 'For teams that sell every day.',
+    })),
+  },
 };
+export const WithControls: Story = {
+  tags: ['!dev'],
+  args: {
+    controls: (
+      <SegmentedFilter
+        label="Billing"
+        options={[
+          { value: 'month', label: 'Monthly' },
+          { value: 'year', label: 'Yearly' },
+        ]}
+        value="month"
+        onValueChange={() => undefined}
+      />
+    ),
+    plans: plans.slice(0, 1),
+  },
+};
+export const Desktop: Story = { tags: ['!dev'], parameters: { desktop: true } };

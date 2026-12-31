@@ -1,40 +1,52 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { type ComponentProps, useEffect, useState } from 'react';
 import { ProgressBar } from '@/components/atoms/progress-bar/progress-bar';
 import { cn } from '@/lib/cn';
 
-export interface ReadingProgressProps {
-  /** Accessible name ("Reading progress"). */
+export interface ReadingProgressProps extends Omit<ComponentProps<'div'>, 'children'> {
+  /** Names the bar for screen readers, such as "Reading progress". */
   label: string;
-  /** Id of the element whose reading is measured; the whole page when absent. */
+  /** The id of the article; without it the bar measures the whole page. */
   targetId?: string;
-  className?: string;
+  /** From 0 to 100 when the product measures it; without it the bar follows the scroll. */
+  value?: number;
 }
 
-/** A bar fixed to the top of the viewport that fills as the reader scrolls the article. */
-export function ReadingProgress({ label, targetId, className }: ReadingProgressProps) {
-  const [value, setValue] = useState(0);
+function measure(targetId: string | undefined) {
+  const view = window.innerHeight;
+  const target = targetId === undefined ? null : document.getElementById(targetId);
+  if (!target) {
+    const span = document.documentElement.scrollHeight - view;
+    return span <= 0 ? 100 : (window.scrollY / span) * 100;
+  }
+  const { height, top } = target.getBoundingClientRect();
+  const span = height - view;
+  if (span > 0) return (-top / span) * 100;
+  return top <= 0 ? 100 : 0;
+}
+
+/** A bar at the top of the window that fills as the person reads the article. */
+export function ReadingProgress({
+  className,
+  label,
+  targetId,
+  value,
+  ...props
+}: ReadingProgressProps) {
+  const [read, setRead] = useState(0);
 
   useEffect(() => {
+    if (value !== undefined) return undefined;
     let frame = 0;
-    const measure = () => {
+    const update = () => {
       frame = 0;
-      const target = targetId != null ? document.getElementById(targetId) : null;
-      const view = window.innerHeight;
-      if (target != null) {
-        const box = target.getBoundingClientRect();
-        const span = box.height - view;
-        setValue(span <= 0 ? (box.top <= 0 ? 100 : 0) : (-box.top / span) * 100);
-      } else {
-        const span = document.documentElement.scrollHeight - view;
-        setValue(span <= 0 ? 100 : (window.scrollY / span) * 100);
-      }
+      setRead(measure(targetId));
     };
     const schedule = () => {
-      if (frame === 0) frame = window.requestAnimationFrame(measure);
+      if (frame === 0) frame = window.requestAnimationFrame(update);
     };
-    measure();
+    schedule();
     window.addEventListener('scroll', schedule, { passive: true });
     window.addEventListener('resize', schedule);
     return () => {
@@ -42,11 +54,14 @@ export function ReadingProgress({ label, targetId, className }: ReadingProgressP
       window.removeEventListener('resize', schedule);
       if (frame !== 0) window.cancelAnimationFrame(frame);
     };
-  }, [targetId]);
+  }, [targetId, value]);
 
   return (
-    <div className={cn('w-reading-progress', className)}>
-      <ProgressBar value={value} label={label} />
+    <div
+      className={cn('fixed inset-x-0 top-0 z-50 [&_[role=progressbar]]:rounded-none', className)}
+      {...props}
+    >
+      <ProgressBar value={value ?? read} label={label} />
     </div>
   );
 }

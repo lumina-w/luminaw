@@ -1,35 +1,55 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Modes } from '@/components/story-kit';
-import { RelatedPosts } from '@/components/organisms/related-posts/related-posts';
-import logo from '@/brands/wavival/source/mark.webp';
+import cover from '@/brands/lumina-w/generated/og-image.png';
+import { deviceFrame } from '@/foundations/desktop-frame';
+import { RelatedPosts } from '@/components/organisms/related-posts';
 
+// Only Docs and Playground are listed; the other stories are tested and shown by the Docs page.
 const meta = {
   title: 'Organisms/RelatedPosts',
-  tags: ['experimental'],
   component: RelatedPosts,
+  tags: ['beta'],
+  args: {
+    title: 'Keep reading',
+    items: [
+      {
+        id: '1',
+        title: 'What a limit is',
+        href: '#1',
+        image: { src: cover, alt: 'A gate' },
+        meta: [{ id: 't', children: '4 min' }],
+      },
+      {
+        id: '2',
+        title: 'How to read a log',
+        href: '#2',
+        image: { src: cover, alt: 'A page of a log' },
+        meta: [{ id: 't', children: '5 min' }],
+      },
+    ],
+  },
+  decorators: [deviceFrame('w-full max-w-md', { className: 'p-8', height: 'auto' })],
 } satisfies Meta<typeof RelatedPosts>;
+
 export default meta;
-type Story = StoryObj;
+type Story = StoryObj<typeof meta>;
 
-const image = { src: logo, alt: 'Captura de ejemplo' };
+export const Playground: Story = {};
 
-const facts = [
-  { id: 'date', children: '9 dic 2026', icon: 'calendar-blank' as const },
-  { id: 'time', children: '8 min de lectura', icon: 'clock' as const },
-];
-
-/** Further reading after the article. */
-export const Default: Story = {
-  render: () => (
-    <Modes stacked>
-      <RelatedPosts
-        title="Sigue leyendo"
-        items={[
-          { id: '1', title: 'Llaves de API que se pueden rotar', href: '#1', image, meta: facts },
-          { id: '2', title: 'Errores que no filtran datos', href: '#2', image, meta: facts },
-          { id: '3', title: 'Auditoría sin ruido', href: '#3', image, meta: facts },
-        ]}
-      />
-    </Modes>
-  ),
+export const TextOnly: Story = {
+  tags: ['!dev'],
+  args: {
+    items: [
+      { id: '1', title: 'What a limit is', href: '#1', description: 'The idea in five minutes.' },
+      { id: '2', title: 'How to read a log', href: '#2', description: 'Where to look first.' },
+    ],
+  },
 };
+export const Hover: Story = {
+  tags: ['!dev'],
+  parameters: { pseudo: { hover: ['li:first-child'] } },
+};
+export const Focus: Story = {
+  tags: ['!dev'],
+  parameters: { pseudo: { focusVisible: ['li:first-child a'] } },
+};
+export const Desktop: Story = { tags: ['!dev'], parameters: { desktop: true } };

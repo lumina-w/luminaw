@@ -1,48 +1,52 @@
-import { Mail } from 'lucide-react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { Calendar } from 'lucide-react';
 import { Button } from '@/components/atoms/button';
-import { Text } from '@/components/atoms/text';
-import { Modes } from '@/components/story-kit';
-import { FaqSection } from '@/components/organisms/faq-section/faq-section';
+import { SectionCard } from '@/components/molecules/section-card';
+import { deviceFrame } from '@/foundations/desktop-frame';
+import { FaqSection } from '@/components/organisms/faq-section';
 
+const aside = (
+  <SectionCard title="Is it not here?">
+    <Button asChild icon={Calendar}>
+      <a href="#call">Book a call</a>
+    </Button>
+  </SectionCard>
+);
+
+// Only Docs and Playground are listed; the other stories are tested and shown by the Docs page.
 const meta = {
   title: 'Organisms/FaqSection',
-  tags: ['experimental'],
   component: FaqSection,
+  tags: ['beta'],
+  args: {
+    title: 'Questions',
+    items: [
+      {
+        id: 'time',
+        question: 'How long does it take?',
+        answer: 'Six weeks on average.',
+        answerText: 'Six weeks on average.',
+      },
+      { id: 'pay', question: 'How do I pay?', answer: 'In two parts, by transfer.' },
+      {
+        id: 'after',
+        question: 'What happens after the launch?',
+        answer: 'A person answers you for as long as you need.',
+      },
+    ],
+  },
+  decorators: [deviceFrame('w-full max-w-md', { className: 'p-8', height: 'auto' })],
 } satisfies Meta<typeof FaqSection>;
-export default meta;
-type Story = StoryObj;
 
-/** Frequent questions, with a contact aside. */
-export const Default: Story = {
-  render: () => (
-    <Modes stacked>
-      <FaqSection
-        eyebrow="Preguntas"
-        title="Preguntas frecuentes"
-        items={[
-          {
-            id: '1',
-            question: '¿Cuánto tarda un MVP?',
-            answer: 'Entre cuatro y ocho semanas.',
-            answerText: 'Entre cuatro y ocho semanas.',
-          },
-          {
-            id: '2',
-            question: '¿Firmas acuerdo de confidencialidad?',
-            answer: 'Sí, antes de ver el código.',
-          },
-          { id: '3', question: '¿Facturas en pesos?', answer: 'Sí, en COP o USD.' },
-        ]}
-        aside={
-          <div style={{ display: 'grid', gap: 'var(--w-gap-md)', justifyItems: 'start' }}>
-            <Text variant="heading-sm">¿Otra pregunta?</Text>
-            <Button asChild variant="secondary" icon={Mail}>
-              <a href="#contact">Escribirnos</a>
-            </Button>
-          </div>
-        }
-      />
-    </Modes>
-  ),
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Playground: Story = {};
+
+export const WithHeader: Story = {
+  tags: ['!dev'],
+  args: { eyebrow: 'Before you decide', index: 5, intro: 'What people ask us most.' },
 };
+export const WithAside: Story = { tags: ['!dev'], args: { aside } };
+export const Open: Story = { tags: ['!dev'], args: { defaultValue: 'time' } };
+export const Desktop: Story = { tags: ['!dev'], parameters: { desktop: true }, args: { aside } };

@@ -1,0 +1,311 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import * as ProjectGridStories from './project-grid.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
+import {
+  ComponentTokens,
+  DesktopPreview,
+  PracticeExample,
+  PropsTable,
+  ThemePreview,
+} from '@/foundations/blocks';
+
+<Meta of={ProjectGridStories} />
+
+# ProjectGrid
+
+## Overview
+
+**Status:** `beta`
+
+A project grid lists the work with a picture of each result. Each project has a [Figure](?path=/docs/molecules-figure--docs), a [Heading](?path=/docs/atoms-heading--docs) with the link, a line of [Text](?path=/docs/atoms-text--docs) and its tags as [Badge](?path=/docs/atoms-badge--docs).
+
+## When to use
+
+- **The page of projects:** from two to a dozen, with a picture each.
+- **The problem and the solution in the card:** Use [ProjectCard](?path=/docs/molecules-projectcard--docs) instead.
+- **Articles of a blog:** Use [ArticleCard](?path=/docs/molecules-articlecard--docs) instead.
+
+## Anatomy
+
+1. **Picture (optional):** the result.
+2. **Fact (optional):** the year or the client.
+3. **Title:** the name, and the link of the whole project.
+4. **Description (optional):** what it is.
+5. **Tags (optional):** the tools, the sector or the role.
+
+<ThemePreview of={ProjectGridStories.Playground} layout="light" />
+
+## Variants
+
+### Equal
+
+Every project takes the same room.
+
+**When to use:** most lists.
+
+**When not to use:** one project is much better than the others.
+
+<DesktopPreview of={ProjectGridStories.Desktop} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Column gap', token: '--w-gap-2xl' },
+    { part: 'Row gap', token: '--w-gap-4xl' },
+  ]}
+/>
+
+### First featured
+
+`featuredFirst`: the first takes the whole width, with its text beside the picture.
+
+**When to use:** you want people to look at one first.
+
+**When not to use:** the list is ordered by date.
+
+<DesktopPreview of={ProjectGridStories.Featured} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Gap in the featured one', token: '--w-gap-4xl' }]}
+/>
+
+### No pictures
+
+The text alone.
+
+**When to use:** internal tools you cannot show.
+
+**When not to use:** only one lacks its picture; find one.
+
+<ThemePreview of={ProjectGridStories.NoImages} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Title', component: 'Atoms/Heading', value: 'heading-md' }]}
+/>
+
+## Sizes
+
+### Default
+
+One size; the columns share the width.
+
+**When to use:** always.
+
+**When not to use:** a side column.
+
+<ThemePreview of={ProjectGridStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Picture', component: 'Molecules/Figure', value: '16 by 9' }]}
+/>
+
+## States
+
+### Default
+
+At rest.
+
+**When to use:** always.
+
+**When not to use:** there are no projects; leave the section out.
+
+<ThemePreview of={ProjectGridStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Title', token: '--w-color-text-primary', utility: 'text-fg' }]}
+/>
+
+### Hover
+
+The title changes colour.
+
+**When to use:** the pointer is anywhere on the project.
+
+**When not to use:** the page is on a phone.
+
+<ThemePreview of={ProjectGridStories.Hover} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Title', token: '--w-color-text-link-hover', utility: 'text-link-hover' }]}
+/>
+
+### Focus
+
+The outline goes around the title.
+
+**When to use:** the link has the keyboard focus.
+
+**When not to use:** the pointer is on it.
+
+<ThemePreview of={ProjectGridStories.Focus} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Outline', token: '--w-focus-ring-width' },
+    { part: 'Outline colour', token: '--w-color-focus-ring', utility: 'outline-focus' },
+  ]}
+/>
+
+## Responsive
+
+The columns follow the width of the container.
+
+### Phone
+
+One project under another.
+
+**Applies:** container below 672 px.
+
+**Behaviour:** `stack`.
+
+<ThemePreview of={ProjectGridStories.Playground} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Columns at phone', value: '1' }]} />
+
+### Tablet
+
+Two columns; the featured one takes both.
+
+**Applies:** container from 672 to 895 px.
+
+**Behaviour:** `grid`.
+
+<DesktopPreview of={ProjectGridStories.Desktop} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Columns at tablet', value: '2' }]} />
+
+### Desktop
+
+The featured one puts its text beside the picture.
+
+**Applies:** container from 896 px.
+
+**Behaviour:** `grid`.
+
+<DesktopPreview of={ProjectGridStories.Featured} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Columns at desktop', value: '2' }]} />
+
+## Shared tokens
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Tag', component: 'Atoms/Badge' },
+    { part: 'Fact', component: 'Atoms/Text', value: 'caption' },
+    { part: 'Gap in the text', token: '--w-gap-xs' },
+  ]}
+/>
+
+## Props
+
+<PropsTable of={ProjectGridStories} />
+
+The title is the only link of each project and its area covers all of it, so do not put another link in the description.
+
+## Accessibility
+
+- [1.3.1 Info and Relationships](https://www.w3.org/TR/WCAG22/#info-and-relationships). Structure shown visually is also in the markup. The projects are a list, each with its heading.
+- [2.4.4 Link Purpose (In Context)](https://www.w3.org/TR/WCAG22/#link-purpose-in-context). The purpose of a link is clear from its text or context. The link has the name of the project.
+
+<table>
+  <thead>
+    <tr>
+      <th>Key</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <kbd>Tab</kbd>
+      </td>
+      <td>Moves the focus to the next project.</td>
+    </tr>
+    <tr>
+      <td>
+        <kbd>Enter</kbd>
+      </td>
+      <td>Opens the project in focus.</td>
+    </tr>
+  </tbody>
+</table>
+
+## Content
+
+- **Title:** the name of the project, with no "Project".
+- **Tags:** two to four, the ones a client would look for.
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Describe what it is for.
+        <PracticeExample>
+          <span>A page that takes the bookings of a clinic.</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Describe how it was made.
+        <PracticeExample>
+          <span>Built with nine libraries.</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Show the result.
+        <PracticeExample>
+          <span>The screen people use</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Show the logo again.
+        <PracticeExample>
+          <span>The logo of the client</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Say what the picture shows.
+        <PracticeExample>
+          <span>The booking page</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Describe the file.
+        <PracticeExample>
+          <span>image-01.png</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Use few tags.
+        <PracticeExample>
+          <span>React, Django</span>
+        </PracticeExample>
+      </td>
+      <td>
+        List every library.
+        <PracticeExample>
+          <span>React, Vite, Zod, Axios, ESLint</span>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>

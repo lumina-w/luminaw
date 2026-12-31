@@ -1,0 +1,292 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import * as RelatedPostsStories from './related-posts.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
+import {
+  ComponentTokens,
+  DesktopPreview,
+  PracticeExample,
+  PropsTable,
+  ThemePreview,
+} from '@/foundations/blocks';
+
+<Meta of={RelatedPostsStories} />
+
+# RelatedPosts
+
+## Overview
+
+**Status:** `beta`
+
+Related posts give the reader somewhere to go when an article ends. Each one has a [Figure](?path=/docs/molecules-figure--docs), a [Heading](?path=/docs/atoms-heading--docs) with the link, a line of [Text](?path=/docs/atoms-text--docs) and a [Meta](?path=/docs/molecules-meta--docs).
+
+## When to use
+
+- **The end of an article:** two or three about the same thing.
+- **The list of the blog:** Use [ArticleCard](?path=/docs/molecules-articlecard--docs) instead.
+- **The previous and the next page:** Use [Pagination](?path=/docs/molecules-pagination--docs) instead.
+
+## Anatomy
+
+1. **Title:** names the section.
+2. **Picture (optional):** the cover of each article.
+3. **Title of the article:** the link of the whole block.
+4. **Description (optional):** one line.
+5. **Facts (optional):** the date or how long it takes.
+
+<ThemePreview of={RelatedPostsStories.Playground} layout="light" />
+
+## Variants
+
+### With pictures
+
+`image` in every article.
+
+**When to use:** the blog has covers.
+
+**When not to use:** only some have one.
+
+<ThemePreview of={RelatedPostsStories.Playground} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Picture', component: 'Molecules/Figure' }]} />
+
+### Text only
+
+A line in place of the picture.
+
+**When to use:** the page is long already.
+
+**When not to use:** the rest of the blog has pictures.
+
+<ThemePreview of={RelatedPostsStories.TextOnly} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Description', component: 'Atoms/Text', value: 'body-sm' }]}
+/>
+
+## Sizes
+
+### Default
+
+One size; the columns share the width.
+
+**When to use:** always.
+
+**When not to use:** a side column.
+
+<DesktopPreview of={RelatedPostsStories.Desktop} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Column gap', token: '--w-gap-2xl' },
+    { part: 'Row gap', token: '--w-gap-3xl' },
+  ]}
+/>
+
+## States
+
+### Default
+
+At rest. With no articles the section is not there.
+
+**When to use:** always.
+
+**When not to use:** the articles have nothing to do with this one.
+
+<ThemePreview of={RelatedPostsStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Title', token: '--w-color-text-primary', utility: 'text-fg' }]}
+/>
+
+### Hover
+
+The title changes colour.
+
+**When to use:** the pointer is anywhere on the block.
+
+**When not to use:** the page is on a phone.
+
+<ThemePreview of={RelatedPostsStories.Hover} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Title', token: '--w-color-text-link-hover', utility: 'text-link-hover' }]}
+/>
+
+### Focus
+
+The outline goes around the title.
+
+**When to use:** the link has the keyboard focus.
+
+**When not to use:** the pointer is on it.
+
+<ThemePreview of={RelatedPostsStories.Focus} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Outline', token: '--w-focus-ring-width' },
+    { part: 'Outline colour', token: '--w-color-focus-ring', utility: 'outline-focus' },
+  ]}
+/>
+
+## Responsive
+
+The columns follow the width of the container.
+
+### Phone
+
+One article under another.
+
+**Applies:** container below 576 px.
+
+**Behaviour:** `stack`.
+
+<ThemePreview of={RelatedPostsStories.Playground} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Columns at phone', value: '1' }]} />
+
+### Tablet
+
+Two columns.
+
+**Applies:** container from 576 to 895 px.
+
+**Behaviour:** `grid`.
+
+<ThemePreview of={RelatedPostsStories.TextOnly} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Columns at tablet', value: '2' }]} />
+
+### Desktop
+
+Three columns.
+
+**Applies:** container from 896 px.
+
+**Behaviour:** `grid`.
+
+<DesktopPreview of={RelatedPostsStories.Desktop} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Columns at desktop', value: '3' }]} />
+
+## Shared tokens
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Section title', component: 'Atoms/Heading', value: 'heading-md' },
+    { part: 'Article title', component: 'Atoms/Heading', value: 'heading-xs' },
+    { part: 'Facts', component: 'Molecules/Meta' },
+  ]}
+/>
+
+## Props
+
+<PropsTable of={RelatedPostsStories} />
+
+You do not need to check whether there are articles: with an empty list the component shows nothing.
+
+## Accessibility
+
+- [1.3.1 Info and Relationships](https://www.w3.org/TR/WCAG22/#info-and-relationships). Structure shown visually is also in the markup. The articles are a list, each with a heading one level under the one of the section.
+- [2.4.4 Link Purpose (In Context)](https://www.w3.org/TR/WCAG22/#link-purpose-in-context). The purpose of a link is clear from its text or context. Each link has the title of its article.
+
+<table>
+  <thead>
+    <tr>
+      <th>Key</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <kbd>Tab</kbd>
+      </td>
+      <td>Moves the focus to the next article.</td>
+    </tr>
+    <tr>
+      <td>
+        <kbd>Enter</kbd>
+      </td>
+      <td>Opens the article in focus.</td>
+    </tr>
+  </tbody>
+</table>
+
+## Content
+
+- **Title:** an invitation: Keep reading.
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Pick articles about the same thing.
+        <PracticeExample>
+          <span>Three about security</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Show the newest.
+        <PracticeExample>
+          <span>Whatever came out this week</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Show two or three.
+        <PracticeExample>
+          <span>Three in a row</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Show the whole blog.
+        <PracticeExample>
+          <span>Twelve articles</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Say how long each takes.
+        <PracticeExample>
+          <span>4 min</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Say nothing.
+        <PracticeExample>
+          <span>Article</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Leave it out when there is nothing.
+        <PracticeExample>
+          <span>No section</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Say there is nothing.
+        <PracticeExample>
+          <span>No related articles</span>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>

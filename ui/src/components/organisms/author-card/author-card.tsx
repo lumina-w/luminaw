@@ -1,75 +1,88 @@
-import type { ReactNode } from 'react';
+import type { ComponentProps, ReactNode } from 'react';
 import { Avatar } from '@/components/atoms/avatar/avatar';
-import { Heading } from '@/components/atoms/heading';
-import { Text } from '@/components/atoms/text';
-import { Link } from '@/components/atoms/link';
+import { Heading } from '@/components/atoms/heading/heading';
+import { Text } from '@/components/atoms/text/text';
+import { Card } from '@/components/molecules/card/card';
 import { SocialLinks, type SocialLink } from '@/components/molecules/social-links/social-links';
 import { cn } from '@/lib/cn';
 
-export interface AuthorCardProps {
-  name: string;
-  src?: string;
-  /** Role or job title ("Backend developer"). */
-  headline?: ReactNode;
-  bio?: ReactNode;
-  /** Profile page; links the name. */
-  href?: string;
-  links?: readonly SocialLink[];
-  /** Names the social links ("Ana on the web"). */
-  linksLabel?: string;
-  /** Eyebrow above the name ("Written by"). */
-  label?: ReactNode;
-  /** Follow or contact action. */
+export interface AuthorCardProps extends Omit<ComponentProps<'section'>, 'children'> {
+  /** A button to follow or to write. */
   action?: ReactNode;
-  className?: string;
+  /** Who the person is, in one or two sentences. */
+  bio?: ReactNode;
+  /** The role, such as "Backend developer". */
+  headline?: ReactNode;
+  /** The page of the person; it makes the name a link. */
+  href?: string;
+  /** A line over the name, such as "Written by". */
+  label?: ReactNode;
+  /** The profiles of the person. */
+  links?: readonly SocialLink[];
+  /** Names the profiles for screen readers; the name of the person by default. */
+  linksLabel?: string;
+  /** The name of the person. */
+  name: string;
+  /** The address of the photo; without it the avatar shows the initials. */
+  src?: string;
 }
 
-/** Who wrote the article: portrait, name, role, short bio and profile links. */
+/** Who wrote the article: photo, name, role, a short biography and profiles. */
 export function AuthorCard({
-  name,
-  src,
-  headline,
+  action,
   bio,
+  className,
+  headline,
   href,
+  label,
   links,
   linksLabel,
-  label,
-  action,
-  className,
+  name,
+  src,
+  ...props
 }: AuthorCardProps) {
+  const hasLinks = links !== undefined && links.length > 0;
   return (
-    <section className={cn('w-author-card', className)} aria-label={name}>
-      <span aria-hidden="true">
-        <Avatar name={name} size="lg" src={src} />
-      </span>
-      <div className="w-author-card__body">
-        {label != null ? (
-          <Text asChild variant="caption" tone="secondary">
-            <div>{label}</div>
-          </Text>
-        ) : undefined}
-        <Heading level={2} variant="heading-sm">
-          {href != null ? <Link href={href}>{name}</Link> : name}
-        </Heading>
-        {headline != null ? (
-          <Text asChild variant="body-sm" tone="secondary">
-            <div>{headline}</div>
-          </Text>
-        ) : undefined}
-        {bio != null ? (
-          <Text asChild>
-            <div>{bio}</div>
-          </Text>
-        ) : undefined}
-        {(links != null && links.length > 0) || action != null ? (
-          <div className="w-author-card__footer">
-            {links != null && links.length > 0 ? (
-              <SocialLinks links={links} label={linksLabel ?? name} />
-            ) : undefined}
-            {action}
+    <Card asChild>
+      <section aria-label={name} className={cn('@container min-w-0', className)} {...props}>
+        <div className="grid gap-(--w-gap-lg) @md:grid-cols-[auto_minmax(0,1fr)]">
+          <span aria-hidden="true">
+            <Avatar name={name} size="lg" src={src} />
+          </span>
+          <div className="grid min-w-0 gap-(--w-gap-xs)">
+            {label && (
+              <Text asChild variant="caption" tone="secondary">
+                <div>{label}</div>
+              </Text>
+            )}
+            <Heading level={2} variant="heading-sm">
+              {href ? (
+                <a className="text-inherit hover:text-link-hover" href={href}>
+                  {name}
+                </a>
+              ) : (
+                name
+              )}
+            </Heading>
+            {headline && (
+              <Text asChild variant="body-sm" tone="secondary">
+                <div>{headline}</div>
+              </Text>
+            )}
+            {bio && (
+              <Text asChild>
+                <div>{bio}</div>
+              </Text>
+            )}
+            {(hasLinks || action) && (
+              <div className="mt-(--w-gap-xs) flex flex-wrap items-center justify-between gap-(--w-gap-md)">
+                {hasLinks && <SocialLinks links={links} label={linksLabel ?? name} />}
+                {action}
+              </div>
+            )}
           </div>
-        ) : undefined}
-      </div>
-    </section>
+        </div>
+      </section>
+    </Card>
   );
 }

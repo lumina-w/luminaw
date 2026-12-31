@@ -1,0 +1,301 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import * as FeaturedPostStories from './featured-post.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
+import {
+  ComponentTokens,
+  DesktopPreview,
+  PracticeExample,
+  PropsTable,
+  ThemePreview,
+} from '@/foundations/blocks';
+
+<Meta of={FeaturedPostStories} />
+
+# FeaturedPost
+
+## Overview
+
+**Status:** `beta`
+
+A featured post gives the main story the first place of the blog. It has a [Figure](?path=/docs/molecules-figure--docs), an [Eyebrow](?path=/docs/atoms-eyebrow--docs), a [Heading](?path=/docs/atoms-heading--docs) with the link, a summary in [Text](?path=/docs/atoms-text--docs), a [Byline](?path=/docs/molecules-byline--docs), a [Meta](?path=/docs/molecules-meta--docs) and a [Button](?path=/docs/atoms-button--docs) that says what the click does.
+
+## When to use
+
+- **The top of the blog:** one article, the one you want people to read first.
+- **The rest of the articles:** Use [ArticleCard](?path=/docs/molecules-articlecard--docs) instead.
+- **What to read next:** Use [RelatedPosts](?path=/docs/organisms-relatedposts--docs) instead.
+
+## Anatomy
+
+1. **Picture (optional):** the cover or a drawing.
+2. **Label (optional):** Featured, or the category.
+3. **Title:** the link of the whole block.
+4. **Summary (optional):** one or two sentences.
+5. **Author and facts (optional):** who and how long.
+6. **Button:** shows that the block opens the article.
+
+<ThemePreview of={FeaturedPostStories.Playground} layout="light" />
+
+## Variants
+
+### With an image
+
+`image`.
+
+**When to use:** the article has a cover.
+
+**When not to use:** the cover is small.
+
+<ThemePreview of={FeaturedPostStories.Playground} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Picture', component: 'Molecules/Figure' }]} />
+
+### With art
+
+`art`, any other visual.
+
+**When to use:** the blog draws its covers.
+
+**When not to use:** the drawing says nothing by itself; mark it as decoration.
+
+<ThemePreview of={FeaturedPostStories.WithArt} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap', token: '--w-gap-2xl' }]} />
+
+### With no picture
+
+The text alone.
+
+**When to use:** the cover is not ready.
+
+**When not to use:** the rest of the articles have one.
+
+<ThemePreview of={FeaturedPostStories.NoPicture} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Title', component: 'Atoms/Heading', value: 'heading-xl' }]}
+/>
+
+## Sizes
+
+### Default
+
+One size.
+
+**When to use:** always.
+
+**When not to use:** a side column.
+
+<DesktopPreview of={FeaturedPostStories.Desktop} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap between columns', token: '--w-gap-4xl' }]} />
+
+## States
+
+### Default
+
+At rest.
+
+**When to use:** always.
+
+**When not to use:** there is no article; leave the block out.
+
+<ThemePreview of={FeaturedPostStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Title', token: '--w-color-text-primary', utility: 'text-fg' }]}
+/>
+
+### Hover
+
+The title changes colour.
+
+**When to use:** the pointer is anywhere on the block.
+
+**When not to use:** the page is on a phone.
+
+<ThemePreview of={FeaturedPostStories.Hover} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Title', token: '--w-color-text-link-hover', utility: 'text-link-hover' }]}
+/>
+
+### Focus
+
+The outline goes around the title.
+
+**When to use:** the link has the keyboard focus.
+
+**When not to use:** the pointer is on it.
+
+<ThemePreview of={FeaturedPostStories.Focus} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Outline', token: '--w-focus-ring-width' },
+    { part: 'Outline colour', token: '--w-color-focus-ring', utility: 'outline-focus' },
+  ]}
+/>
+
+## Responsive
+
+The picture follows the width of the container.
+
+### Phone
+
+The picture goes over the text.
+
+**Applies:** container below 768 px.
+
+**Behaviour:** `stack`.
+
+<ThemePreview of={FeaturedPostStories.Playground} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Columns at phone', value: '1' }]} />
+
+### Tablet
+
+The picture goes beside the text, in 7 and 5 parts.
+
+**Applies:** container from 768 to 1023 px.
+
+**Behaviour:** `row`.
+
+<DesktopPreview of={FeaturedPostStories.Desktop} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Columns at tablet', value: '2' }]} />
+
+### Desktop
+
+The same, larger.
+
+**Applies:** container from 1024 px.
+
+**Behaviour:** `row`.
+
+<DesktopPreview of={FeaturedPostStories.Desktop} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Columns at desktop', value: '2' }]} />
+
+## Shared tokens
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Label', component: 'Atoms/Eyebrow' },
+    { part: 'Summary', component: 'Atoms/Text', value: 'body-lg' },
+    { part: 'Author', component: 'Molecules/Byline' },
+    { part: 'Button', component: 'Atoms/Button' },
+  ]}
+/>
+
+## Props
+
+<PropsTable of={FeaturedPostStories} />
+
+The button is only a sign: the link is the title, so a screen reader finds one link and not two. When the author has a page, their link still works over the block.
+
+## Accessibility
+
+- [2.4.4 Link Purpose (In Context)](https://www.w3.org/TR/WCAG22/#link-purpose-in-context). The purpose of a link is clear from its text or context. The link has the title of the article.
+- [4.1.2 Name, Role, Value](https://www.w3.org/TR/WCAG22/#name-role-value). Controls expose their name, role and state. The button is hidden from screen readers because the title already is the link.
+
+<table>
+  <thead>
+    <tr>
+      <th>Key</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <kbd>Tab</kbd>
+      </td>
+      <td>Moves the focus to the article, and then to the author when they have a page.</td>
+    </tr>
+    <tr>
+      <td>
+        <kbd>Enter</kbd>
+      </td>
+      <td>Opens what has the focus.</td>
+    </tr>
+  </tbody>
+</table>
+
+## Content
+
+- **Title:** the one of the article, word for word.
+- **Button:** what the click does: Read the article.
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Feature one article.
+        <PracticeExample>
+          <span>One block at the top</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Feature three.
+        <PracticeExample>
+          <span>Three large blocks</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Change it often.
+        <PracticeExample>
+          <span>The best of this month</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Leave it for a year.
+        <PracticeExample>
+          <span>An article of last year</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Say what the button does.
+        <PracticeExample>
+          <span>Read the article</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Say it halfway.
+        <PracticeExample>
+          <span>More</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Describe the picture.
+        <PracticeExample>
+          <span>A gate that opens for one person</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Repeat the title.
+        <PracticeExample>
+          <span>How to protect an API</span>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>

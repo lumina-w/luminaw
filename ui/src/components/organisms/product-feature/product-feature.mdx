@@ -1,0 +1,269 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import * as ProductFeatureStories from './product-feature.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
+import {
+  ComponentTokens,
+  DesktopPreview,
+  PracticeExample,
+  PropsTable,
+  ThemePreview,
+} from '@/foundations/blocks';
+
+<Meta of={ProductFeatureStories} />
+
+# ProductFeature
+
+## Overview
+
+**Status:** `beta`
+
+A product feature explains one capability with its visual beside it. It has a [SectionHeader](?path=/docs/molecules-sectionheader--docs) and a [List](?path=/docs/atoms-list--docs) of what it includes.
+
+## When to use
+
+- **One capability in depth:** with a screen or a drawing that shows it.
+- **Several in short:** Use [FeatureGrid](?path=/docs/organisms-featuregrid--docs) instead.
+- **The start of a page:** Use [Hero](?path=/docs/organisms-hero--docs) instead.
+
+## Anatomy
+
+1. **Header:** the title, its label, number and description.
+2. **Points (optional):** what it includes.
+3. **Buttons (optional):** the way to try it or read more.
+4. **Visual (optional):** what it looks like.
+
+<ThemePreview of={ProductFeatureStories.Playground} layout="light" />
+
+## Variants
+
+### Text first
+
+The default.
+
+**When to use:** the first capability of the page.
+
+**When not to use:** the one before has the same order.
+
+<DesktopPreview of={ProductFeatureStories.Desktop} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Point', component: 'Atoms/List' },
+    { part: 'Header', component: 'Molecules/SectionHeader' },
+  ]}
+/>
+
+### Visual first
+
+`reverse`, when they are side by side.
+
+**When to use:** every second capability.
+
+**When not to use:** a page with only one.
+
+<DesktopPreview of={ProductFeatureStories.Reversed} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap between columns', token: '--w-gap-6xl' }]} />
+
+### With buttons
+
+`actions`, under the points.
+
+**When to use:** the person can try it now.
+
+**When not to use:** every capability has the same button; put it once at the end.
+
+<ThemePreview of={ProductFeatureStories.WithActions} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Button', component: 'Atoms/Button' }]} />
+
+### Numbered
+
+`index`, with the other sections of the page.
+
+**When to use:** a page that tells a story in order.
+
+**When not to use:** sections in any order.
+
+<ThemePreview of={ProductFeatureStories.Numbered} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Number', component: 'Atoms/IndexNumber' }]} />
+
+## Sizes
+
+### Default
+
+One size.
+
+**When to use:** always.
+
+**When not to use:** inside a card.
+
+<ThemePreview of={ProductFeatureStories.Playground} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap', token: '--w-gap-3xl' }]} />
+
+## States
+
+The section is static; its buttons have their own states.
+
+### Default
+
+The only state.
+
+**When to use:** always.
+
+**When not to use:** never empty.
+
+<ThemePreview of={ProductFeatureStories.Playground} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap in the text', token: '--w-gap-xl' }]} />
+
+### No visual
+
+The text takes the width.
+
+**When to use:** the picture is not ready.
+
+**When not to use:** three in a row; use a FeatureGrid.
+
+<ThemePreview of={ProductFeatureStories.TextOnly} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Point', component: 'Atoms/List' }]} />
+
+## Responsive
+
+The columns follow the width of the container.
+
+### Phone
+
+The visual goes under the text.
+
+**Applies:** container below 768 px.
+
+**Behaviour:** `stack`.
+
+<ThemePreview of={ProductFeatureStories.Playground} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Columns at phone', value: '1' }]} />
+
+### Tablet
+
+The same, wider.
+
+**Applies:** container from 768 to 895 px.
+
+**Behaviour:** `stack`.
+
+<ThemePreview of={ProductFeatureStories.Playground} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Columns at tablet', value: '1' }]} />
+
+### Desktop
+
+Two equal columns.
+
+**Applies:** container from 896 px.
+
+**Behaviour:** `row`.
+
+<DesktopPreview of={ProductFeatureStories.Desktop} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Columns at desktop', value: '2' }]} />
+
+## Shared tokens
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Header', component: 'Molecules/SectionHeader' },
+    { part: 'Gap', token: '--w-gap-xl' },
+  ]}
+/>
+
+## Props
+
+<PropsTable of={ProductFeatureStories} />
+
+`reverse` moves only what is seen: the text is always read first.
+
+## Accessibility
+
+- [1.3.1 Info and Relationships](https://www.w3.org/TR/WCAG22/#info-and-relationships). Structure shown visually is also in the markup. The title is a heading and the points are a list.
+- [1.3.2 Meaningful Sequence](https://www.w3.org/TR/WCAG22/#meaningful-sequence). The reading order keeps the meaning. The text comes first in the reading order, also with `reverse`.
+
+ProductFeature has no keyboard interaction.
+
+## Content
+
+- **Title:** what the person gains: Nobody forgets a follow-up.
+- **Points:** three to five, short and with the same form.
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Title it with the gain.
+        <PracticeExample>
+          <span>Nobody forgets a follow-up</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Title it with the function.
+        <PracticeExample>
+          <span>Notification module</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Alternate the side.
+        <PracticeExample>
+          <span>Text first, visual first, text first</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Repeat the same side.
+        <PracticeExample>
+          <span>Text first three times</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Show the capability at work.
+        <PracticeExample>
+          <span>A screen with real tasks</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Show an empty screen.
+        <PracticeExample>
+          <span>A screen with no data</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Keep the points short.
+        <PracticeExample>
+          <span>Works on the phone</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Write a paragraph in each.
+        <PracticeExample>
+          <span>It also works on the phone because we built it with that in mind</span>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>

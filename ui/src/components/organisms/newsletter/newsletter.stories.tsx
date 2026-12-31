@@ -1,39 +1,45 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Modes } from '@/components/story-kit';
-import { Newsletter } from '@/components/organisms/newsletter/newsletter';
 
+import { deviceFrame } from '@/foundations/desktop-frame';
+import { Newsletter } from '@/components/organisms/newsletter';
+
+// Only Docs and Playground are listed; the other stories are tested and shown by the Docs page.
 const meta = {
   title: 'Organisms/Newsletter',
-  tags: ['experimental'],
   component: Newsletter,
+  tags: ['beta'],
+  args: {
+    labels: {
+      title: 'One letter a month',
+      description: 'What we learnt and what went wrong.',
+      email: 'Email',
+      placeholder: 'you@company.com',
+      submit: 'Subscribe',
+      pending: 'Subscribing',
+      success: 'Check your inbox to confirm.',
+      invalidEmail: 'Write an email such as you@company.com.',
+    },
+    onSubmit: () => undefined,
+  },
+  decorators: [deviceFrame('w-full max-w-sm', { className: 'p-8', height: 'auto' })],
 } satisfies Meta<typeof Newsletter>;
+
 export default meta;
-type Story = StoryObj;
+type Story = StoryObj<typeof meta>;
 
-const newsletterLabels = {
-  title: 'Un correo al mes',
-  description: 'Lo que aprendimos construyendo software B2B, sin relleno.',
-  email: 'Correo',
-  placeholder: 'tu@empresa.co',
-  submit: 'Suscribirme',
-  pending: 'Suscribiendo',
-  success: 'Revisa tu correo para confirmar la suscripción.',
-  invalidEmail: 'Escribe un correo válido.',
-};
+export const Playground: Story = {};
 
-/** Email sign-up and its confirmed state; it adapts to the width it is given. */
-export const Default: Story = {
-  render: () => (
-    <Modes stacked>
-      <Newsletter
-        labels={newsletterLabels}
-        onSubmit={() => undefined}
-        note="Puedes darte de baja cuando quieras."
-      />
-      <div style={{ maxWidth: '22rem' }}>
-        <Newsletter labels={newsletterLabels} onSubmit={() => undefined} />
-      </div>
-      <Newsletter labels={newsletterLabels} status="success" onSubmit={() => undefined} />
-    </Modes>
-  ),
+export const WithNote: Story = { tags: ['!dev'], args: { note: 'We only use it for the letter.' } };
+export const Invalid: Story = {
+  tags: ['!dev'],
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Subscribe' }));
+  },
 };
+export const Pending: Story = { tags: ['!dev'], args: { status: 'pending' } };
+export const Success: Story = { tags: ['!dev'], args: { status: 'success' } };
+export const Failed: Story = {
+  tags: ['!dev'],
+  args: { status: 'error', error: 'We could not subscribe you. Try again in a minute.' },
+};
+export const Desktop: Story = { tags: ['!dev'], parameters: { desktop: true } };

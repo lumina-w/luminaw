@@ -1,0 +1,276 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import * as ProcessStepsStories from './process-steps.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
+import {
+  ComponentTokens,
+  DesktopPreview,
+  PracticeExample,
+  PropsTable,
+  ThemePreview,
+} from '@/foundations/blocks';
+
+<Meta of={ProcessStepsStories} />
+
+# ProcessSteps
+
+## Overview
+
+**Status:** `beta`
+
+Process steps tell how the work goes from the first day to the last. Each step has an [IndexNumber](?path=/docs/atoms-indexnumber--docs), a [Heading](?path=/docs/atoms-heading--docs) and its [Text](?path=/docs/atoms-text--docs), under a [SectionHeader](?path=/docs/molecules-sectionheader--docs).
+
+## When to use
+
+- **How you work with a client:** three to six steps, in order.
+- **Steps the person does now:** Use [Stepper](?path=/docs/molecules-stepper--docs) instead.
+- **A checklist with its progress:** Use [ProcessGuide](?path=/docs/organisms-processguide--docs) instead.
+- **Things with no order:** Use [FeatureGrid](?path=/docs/organisms-featuregrid--docs) instead.
+
+## Anatomy
+
+1. **Header (optional):** the title of the section, its label, number and introduction.
+2. **Line:** marks the start of each step.
+3. **Number:** the place of the step.
+4. **Title:** the name of the step.
+5. **Duration (optional):** how long it takes.
+6. **Description (optional):** what happens.
+
+<ThemePreview of={ProcessStepsStories.Playground} layout="light" />
+
+## Variants
+
+### With detail
+
+Duration and description in each step.
+
+**When to use:** the person asks how long it takes.
+
+**When not to use:** the dates change with each client.
+
+<ThemePreview of={ProcessStepsStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Line', token: '--w-color-accent', utility: 'border-accent' },
+    { part: 'Duration', component: 'Atoms/Text', value: 'caption' },
+  ]}
+/>
+
+### Only titles
+
+A step may have only its title.
+
+**When to use:** the way to start: write, talk, begin.
+
+**When not to use:** the steps need an explanation.
+
+<ThemePreview of={ProcessStepsStories.Short} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Step title', component: 'Atoms/Heading', value: 'heading-sm' }]}
+/>
+
+### With a full header
+
+`eyebrow`, `index` and `intro`.
+
+**When to use:** a page with numbered sections.
+
+**When not to use:** a short page.
+
+<ThemePreview of={ProcessStepsStories.WithHeader} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Header', component: 'Molecules/SectionHeader' }]}
+/>
+
+## Sizes
+
+### Default
+
+One size; the steps share the width.
+
+**When to use:** three to six steps.
+
+**When not to use:** more; group them.
+
+<DesktopPreview of={ProcessStepsStories.Desktop} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Column', value: 'min 12 rem' },
+    { part: 'Line width', token: '--w-border-width-thick' },
+  ]}
+/>
+
+## States
+
+The steps are static: they have no hover, focus or pressed state.
+
+### Default
+
+The only state.
+
+**When to use:** always.
+
+**When not to use:** the steps have a progress; use a ProcessGuide.
+
+<ThemePreview of={ProcessStepsStories.Playground} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap in a step', token: '--w-gap-xs' }]} />
+
+### No title
+
+Each step takes a level 2 heading.
+
+**When to use:** the page already names the section.
+
+**When not to use:** the steps need a context.
+
+<ThemePreview of={ProcessStepsStories.NoTitle} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Step title', component: 'Atoms/Heading', value: 'heading-sm' }]}
+/>
+
+## Responsive
+
+The columns follow the width of the container.
+
+### Phone
+
+One step under another.
+
+**Applies:** container below 576 px.
+
+**Behaviour:** `stack`.
+
+<ThemePreview of={ProcessStepsStories.Playground} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Columns at phone', value: '1' }]} />
+
+### Tablet
+
+Two columns.
+
+**Applies:** container from 576 to 895 px.
+
+**Behaviour:** `grid`.
+
+<ThemePreview of={ProcessStepsStories.Short} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Columns at tablet', value: '2' }]} />
+
+### Desktop
+
+Every step in a row.
+
+**Applies:** container from 896 px.
+
+**Behaviour:** `row`.
+
+<DesktopPreview of={ProcessStepsStories.Desktop} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Columns at desktop', value: 'one per step' }]} />
+
+## Shared tokens
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Number', component: 'Atoms/IndexNumber' },
+    { part: 'Header', component: 'Molecules/SectionHeader' },
+    { part: 'Space over the number', token: '--w-inset-lg' },
+  ]}
+/>
+
+## Props
+
+<PropsTable of={ProcessStepsStories} />
+
+The numbers follow the order of `steps`; you do not write them.
+
+## Accessibility
+
+- [1.3.1 Info and Relationships](https://www.w3.org/TR/WCAG22/#info-and-relationships). Structure shown visually is also in the markup. The steps are an ordered list, each with its heading.
+- [1.3.2 Meaningful Sequence](https://www.w3.org/TR/WCAG22/#meaningful-sequence). The reading order keeps the meaning. The reading order is the order of the work.
+
+ProcessSteps has no keyboard interaction.
+
+## Content
+
+- **Title:** one or two words: Plan, Build, Launch.
+- **Duration:** with its unit: Week 1, Two days.
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Name each step with a verb.
+        <PracticeExample>
+          <span>Plan, Build, Launch</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Name the department.
+        <PracticeExample>
+          <span>Consulting, Engineering, Success</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Say how long it takes.
+        <PracticeExample>
+          <span>Week 1</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Leave it open.
+        <PracticeExample>
+          <span>As soon as possible</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Keep it to six.
+        <PracticeExample>
+          <span>Three to six steps</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Tell every task.
+        <PracticeExample>
+          <span>Fourteen steps</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Say what the client sees.
+        <PracticeExample>
+          <span>You see it grow every week.</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Say how you work inside.
+        <PracticeExample>
+          <span>We hold a daily meeting at nine.</span>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>

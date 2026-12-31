@@ -58,6 +58,9 @@ All notable changes to `@lumina-w/w-ui` are documented here, in
 - `Money` follows one rule for decimals, also in `MoneyInput`: none in CLP, COP and JPY.
 - **Breaking.** `Timeline` takes a Lucide component in `icon`.
 - `LineChart` takes `size`, as `BarChart` does.
+- **Breaking.** `FeatureGrid` takes Lucide components in `icon`.
+- **Breaking.** `CaseStudy` has no `CaseStudyResult`: each result takes the props of `Stat`.
+- `ReadingProgress` takes `value` when the product measures the progress, and `FaqSection` takes `defaultValue`.
 - **Breaking.** `SocialLinks` has no `size`.
 - **Breaking.** `Spinner` draws the Lucide loader through `Icon` and its sizes are `sm` and `md`;
   `lg` is gone, so the spinner of `DataState` is now 20 px.

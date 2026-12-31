@@ -1,0 +1,341 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import * as FeatureGridStories from './feature-grid.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
+import {
+  ComponentTokens,
+  DesktopPreview,
+  PracticeExample,
+  PropsTable,
+  ThemePreview,
+} from '@/foundations/blocks';
+
+<Meta of={FeatureGridStories} />
+
+# FeatureGrid
+
+## Overview
+
+**Status:** `beta`
+
+A feature grid shows things of the same kind side by side. Each has an [Icon](?path=/docs/atoms-icon--docs), a [Heading](?path=/docs/atoms-heading--docs) that may be a link, a line of [Text](?path=/docs/atoms-text--docs) and a [List](?path=/docs/atoms-list--docs) of what it includes. A [SectionHeader](?path=/docs/molecules-sectionheader--docs) introduces them.
+
+## When to use
+
+- **Services, benefits or problems:** two to eight, all told the same way.
+- **One capability in depth:** Use [ProductFeature](?path=/docs/organisms-productfeature--docs) instead.
+- **Steps in order:** Use [ProcessSteps](?path=/docs/organisms-processsteps--docs) instead.
+- **Plans with prices:** Use [Pricing](?path=/docs/organisms-pricing--docs) instead.
+
+## Anatomy
+
+1. **Header (optional):** the title of the section, its label, number and introduction.
+2. **Icon (optional):** on a tinted square.
+3. **Title:** the name of the item, a link when it has a page.
+4. **Description (optional):** one or two lines.
+5. **Points (optional):** what it includes.
+6. **Facts and action (optional):** a price or a duration, and a button.
+
+<ThemePreview of={FeatureGridStories.Playground} layout="light" />
+
+## Variants
+
+`variant` picks the surface and `tone` the colour of the icons.
+
+### Plain
+
+`variant="plain"`, the default.
+
+**When to use:** short items.
+
+**When not to use:** the items have points and buttons.
+
+<ThemePreview of={FeatureGridStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Icon square', token: '--w-color-accent-subtle', utility: 'bg-accent-subtle' },
+    { part: 'Icon', token: '--w-color-text-accent', utility: 'text-accent-text' },
+  ]}
+/>
+
+### Cards
+
+`variant="cards"`: each item on a surface.
+
+**When to use:** items with several parts.
+
+**When not to use:** the section is inside a card.
+
+<ThemePreview of={FeatureGridStories.Cards} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Surface', token: '--w-color-bg-surface', utility: 'bg-surface' },
+    { part: 'Border', token: '--w-color-border-default', utility: 'border-border' },
+    { part: 'Padding', token: '--w-inset-2xl' },
+  ]}
+/>
+
+### Problems
+
+`tone="danger"`.
+
+**When to use:** the section that names what hurts.
+
+**When not to use:** errors of a form; use a Notice.
+
+<ThemePreview of={FeatureGridStories.Problems} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Icon square', token: '--w-color-status-danger-subtle', utility: 'bg-danger-subtle' },
+    { part: 'Icon', token: '--w-color-status-danger', utility: 'text-danger' },
+  ]}
+/>
+
+### Gains
+
+`tone="success"`.
+
+**When to use:** the section that answers the problems.
+
+**When not to use:** the messages of an app.
+
+<ThemePreview of={FeatureGridStories.Gains} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Icon square', token: '--w-color-status-success-subtle' },
+    { part: 'Icon', token: '--w-color-status-success', utility: 'text-success' },
+  ]}
+/>
+
+### Complete
+
+An item with every part.
+
+**When to use:** the page of services.
+
+**When not to use:** a home; leave the detail to each page.
+
+<ThemePreview of={FeatureGridStories.Complete} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Points', component: 'Atoms/List' },
+    { part: 'Action', component: 'Atoms/Button' },
+  ]}
+/>
+
+## Sizes
+
+`columns` sets how many fit when there is room.
+
+### Two
+
+`columns={2}`.
+
+**When to use:** items with long text.
+
+**When not to use:** short items; they look empty.
+
+<DesktopPreview of={FeatureGridStories.TwoColumns} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Column gap', token: '--w-gap-2xl' }]} />
+
+### Three
+
+`columns={3}`, the default.
+
+**When to use:** most sections.
+
+**When not to use:** four items; one is left alone.
+
+<DesktopPreview of={FeatureGridStories.Desktop} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Column gap', token: '--w-gap-2xl' }]} />
+
+### Four
+
+`columns={4}`.
+
+**When to use:** four or eight short items.
+
+**When not to use:** text of more than two lines.
+
+<DesktopPreview of={FeatureGridStories.FourColumns} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Column gap', token: '--w-gap-2xl' }]} />
+
+## States
+
+The grid is static; its links and buttons have their own states.
+
+### Default
+
+The only state.
+
+**When to use:** there are two items or more.
+
+**When not to use:** there is one; use a ProductFeature.
+
+<ThemePreview of={FeatureGridStories.Playground} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Row gap', token: '--w-gap-3xl' }]} />
+
+### No title
+
+Without `title` each item takes a level 2 heading.
+
+**When to use:** the page already has a title for the section.
+
+**When not to use:** the items need a context.
+
+<ThemePreview of={FeatureGridStories.NoTitle} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Item title', component: 'Atoms/Heading', value: 'heading-sm' }]}
+/>
+
+## Responsive
+
+The columns follow the width of the container.
+
+### Phone
+
+One column.
+
+**Applies:** container below 576 px.
+
+**Behaviour:** `stack`.
+
+<ThemePreview of={FeatureGridStories.Playground} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Columns at phone', value: '1' }]} />
+
+### Tablet
+
+Two columns.
+
+**Applies:** container from 576 to 895 px.
+
+**Behaviour:** `grid`.
+
+<DesktopPreview of={FeatureGridStories.TwoColumns} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Columns at tablet', value: '2' }]} />
+
+### Desktop
+
+The number in `columns`.
+
+**Applies:** container from 896 px.
+
+**Behaviour:** `grid`.
+
+<DesktopPreview of={FeatureGridStories.Desktop} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Columns at desktop', value: '2 to 4' }]} />
+
+## Shared tokens
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Header', component: 'Molecules/SectionHeader' },
+    { part: 'Icon square', token: '--w-size-feature-icon' },
+    { part: 'Corner', token: '--w-radius-control', utility: 'rounded-control' },
+  ]}
+/>
+
+## Props
+
+<PropsTable of={FeatureGridStories} />
+
+`icon` takes a Lucide component, not a name.
+
+## Accessibility
+
+- [1.1.1 Non-text Content](https://www.w3.org/TR/WCAG22/#non-text-content). Non-text content has a text alternative. The icons repeat the title, so screen readers skip them.
+- [1.3.1 Info and Relationships](https://www.w3.org/TR/WCAG22/#info-and-relationships). Structure shown visually is also in the markup. The items are a list, each with its heading under the one of the section.
+
+FeatureGrid has no keyboard interaction.
+
+## Content
+
+- **Titles:** all with the same form: three names or three verbs.
+- **Descriptions:** about the same length.
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Write the titles in the same form.
+        <PracticeExample>
+          <span>Design, Build, Care</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Mix the forms.
+        <PracticeExample>
+          <span>Design, We build things, Caring</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Pick an icon that means something.
+        <PracticeExample>
+          <span>A shield for security</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Use the same icon for all.
+        <PracticeExample>
+          <span>Three stars</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Keep the texts of one length.
+        <PracticeExample>
+          <span>Two lines each</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Let one grow.
+        <PracticeExample>
+          <span>Two lines, two lines, nine lines</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Fill the row.
+        <PracticeExample>
+          <span>Three items in three columns</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Leave one alone.
+        <PracticeExample>
+          <span>Four items in three columns</span>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>

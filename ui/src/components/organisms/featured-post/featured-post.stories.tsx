@@ -1,39 +1,36 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Modes } from '@/components/story-kit';
-import { FeaturedPost } from '@/components/organisms/featured-post/featured-post';
-import logo from '@/brands/wavival/source/mark.webp';
+import cover from '@/brands/lumina-w/generated/og-image.png';
+import { deviceFrame } from '@/foundations/desktop-frame';
+import { FeaturedPost } from '@/components/organisms/featured-post';
 
+// Only Docs and Playground are listed; the other stories are tested and shown by the Docs page.
 const meta = {
   title: 'Organisms/FeaturedPost',
-  tags: ['experimental'],
   component: FeaturedPost,
+  tags: ['beta'],
+  args: {
+    eyebrow: 'Featured',
+    title: 'How to protect an API',
+    href: '#article',
+    description: 'Three limits that keep a service up on a bad day.',
+    image: { src: cover, alt: 'A gate that opens for one person' },
+    author: { name: 'Ana Torres' },
+    meta: [{ id: 'time', children: '6 min' }],
+    readLabel: 'Read the article',
+  },
+  decorators: [deviceFrame('w-full max-w-md', { className: 'p-8', height: 'auto' })],
 } satisfies Meta<typeof FeaturedPost>;
+
 export default meta;
-type Story = StoryObj;
+type Story = StoryObj<typeof meta>;
 
-const image = { src: logo, alt: 'Captura de ejemplo' };
+export const Playground: Story = {};
 
-const author = { name: 'Ana Restrepo', href: '#autora', meta: 'Backend y AppSec' };
-
-const facts = [
-  { id: 'date', children: '9 dic 2026', icon: 'calendar-blank' as const },
-  { id: 'time', children: '8 min de lectura', icon: 'clock' as const },
-];
-
-/** The lead story of a blog home, with image or generative art. */
-export const Default: Story = {
-  render: () => (
-    <Modes stacked>
-      <FeaturedPost
-        eyebrow="Destacado"
-        title="Limitar peticiones sin castigar a quien paga"
-        href="#post"
-        description="Cuotas por llave, ventana deslizante y respuestas que explican cuándo volver."
-        image={image}
-        author={author}
-        meta={facts}
-        readLabel="Leer el artículo"
-      />
-    </Modes>
-  ),
+export const WithArt: Story = {
+  tags: ['!dev'],
+  args: { image: undefined, art: <div className="aspect-video bg-accent-subtle" /> },
 };
+export const NoPicture: Story = { tags: ['!dev'], args: { image: undefined } };
+export const Hover: Story = { tags: ['!dev'], parameters: { pseudo: { hover: ['article'] } } };
+export const Focus: Story = { tags: ['!dev'], parameters: { pseudo: { focusVisible: ['h2 a'] } } };
+export const Desktop: Story = { tags: ['!dev'], parameters: { desktop: true } };

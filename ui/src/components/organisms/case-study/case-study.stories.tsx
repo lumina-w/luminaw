@@ -1,59 +1,62 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Text } from '@/components/atoms/text';
-import { Figure } from '@/components/molecules/figure/figure';
-import { Modes } from '@/components/story-kit';
-import logo from '@/brands/wavival/source/mark.webp';
-import { CaseStudy } from '@/components/organisms/case-study/case-study';
+import cover from '@/brands/lumina-w/generated/og-image.png';
+import { Figure } from '@/components/molecules/figure';
+import { deviceFrame } from '@/foundations/desktop-frame';
+import { CaseStudy } from '@/components/organisms/case-study';
 
+const picture = <Figure src={cover} alt="The booking page" ratio="16/9" />;
+const brief = [
+  { id: 'role', label: 'Role', content: 'Design and development' },
+  { id: 'time', label: 'Time', content: 'Six weeks' },
+];
+const results = [
+  { id: 'calls', value: '-80%', label: 'Phone calls' },
+  { id: 'missed', value: '3', label: 'Missed bookings a week' },
+];
+
+// Only Docs and Playground are listed; the other stories are tested and shown by the Docs page.
 const meta = {
   title: 'Organisms/CaseStudy',
-  tags: ['experimental'],
   component: CaseStudy,
+  tags: ['beta'],
+  args: {
+    eyebrow: 'Agenda',
+    title: 'Bookings with no phone calls',
+    summary: 'A clinic went from a notebook to a page that takes its bookings.',
+    sections: [
+      {
+        id: 'challenge',
+        label: 'Challenge',
+        title: 'Forty calls a day',
+        content: <p>Two people answered the phone all morning.</p>,
+      },
+      {
+        id: 'approach',
+        label: 'Approach',
+        title: 'A page that knows the free hours',
+        content: <p>The patient picks an hour and gets a reminder.</p>,
+      },
+      {
+        id: 'result',
+        label: 'Result',
+        title: 'The phone is quiet',
+        content: <p>The team uses the morning to see patients.</p>,
+      },
+    ],
+  },
+  decorators: [deviceFrame('w-full max-w-md', { className: 'p-8', height: 'auto' })],
 } satisfies Meta<typeof CaseStudy>;
-export default meta;
-type Story = StoryObj;
 
-/** A project in numbered sections, with brief, results and an index on wide screens. */
-export const Default: Story = {
-  render: () => (
-    <Modes stacked>
-      <CaseStudy
-        eyebrow="TerraCore"
-        title="Un ERP agrícola que funciona sin conexión"
-        summary="Cómo llevamos el registro de campo a fincas sin señal."
-        cover={<Figure src={logo} alt="TerraCore" ratio="16/9" />}
-        brief={[
-          { id: 'role', label: 'Rol', content: 'Backend y AppSec' },
-          { id: 'time', label: 'Duración', content: '6 meses' },
-          { id: 'stack', label: 'Stack', content: 'Django, PostgreSQL, React' },
-        ]}
-        resultsTitle="Resultados"
-        results={[
-          { id: '1', value: '98%', label: 'Registros sincronizados al primer intento' },
-          { id: '2', value: '3x', label: 'Más rápido que la hoja de cálculo' },
-        ]}
-        indexLabel="En este caso"
-        sections={[
-          {
-            id: 'challenge',
-            label: 'Reto',
-            title: 'Sin señal en el campo',
-            content: <Text>Las fincas pasan días sin conexión.</Text>,
-          },
-          {
-            id: 'approach',
-            label: 'Enfoque',
-            title: 'Cola local y versiones',
-            content: <Text>Cada escritura se guarda en el dispositivo.</Text>,
-          },
-          {
-            id: 'tech',
-            label: 'Detalle técnico',
-            title: 'Conflictos y reintentos',
-            content: <Text>Cada registro lleva su versión.</Text>,
-          },
-        ]}
-      />
-    </Modes>
-  ),
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Playground: Story = {};
+
+export const WithBrief: Story = { tags: ['!dev'], args: { brief } };
+export const WithResults: Story = { tags: ['!dev'], args: { results, resultsTitle: 'Results' } };
+export const WithCover: Story = { tags: ['!dev'], args: { cover: picture } };
+export const Desktop: Story = {
+  tags: ['!dev'],
+  parameters: { desktop: true },
+  args: { brief, results, resultsTitle: 'Results', indexLabel: 'In this case' },
 };

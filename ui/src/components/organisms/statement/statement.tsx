@@ -1,48 +1,61 @@
-import type { ReactNode } from 'react';
+import type { ComponentProps, ReactNode } from 'react';
 import { Eyebrow } from '@/components/atoms/eyebrow/eyebrow';
-import { Heading } from '@/components/atoms/heading';
-import { Text } from '@/components/atoms/text';
+import { Heading } from '@/components/atoms/heading/heading';
+import { Text } from '@/components/atoms/text/text';
 import { cn } from '@/lib/cn';
 
-export interface StatementProps {
-  /** The one sentence that carries the section (manifesto, agitation of the problem). */
-  title: ReactNode;
-  eyebrow?: ReactNode;
-  /** Paragraphs that develop it. */
+export type StatementAlign = 'start' | 'center';
+export type StatementTone = 'default' | 'inverse';
+
+export interface StatementProps extends Omit<ComponentProps<'section'>, 'title'> {
+  /** Puts the text at the start or in the centre. */
+  align?: StatementAlign;
+  /** The paragraphs that develop the sentence. */
   children?: ReactNode;
-  /** Signature, figure or action under the text. */
+  /** A short label over the sentence. */
+  eyebrow?: ReactNode;
+  /** A signature, a figure or an action under the text. */
   footer?: ReactNode;
-  /** `inverse` sets it on the inverse background, to break the rhythm of the page. */
-  tone?: 'default' | 'inverse';
-  align?: 'start' | 'center';
-  className?: string;
+  /** The one sentence that carries the section. */
+  title: ReactNode;
+  /** `inverse` sets it on a dark band, to break the rhythm of the page. */
+  tone?: StatementTone;
 }
 
-/** A large statement with its development: manifesto, agitation, a belief. */
+/** A large sentence with its development: a manifesto, a problem, a belief. */
 export function Statement({
-  title,
-  eyebrow,
-  children,
-  footer,
-  tone = 'default',
   align = 'start',
+  children,
   className,
+  eyebrow,
+  footer,
+  title,
+  tone = 'default',
+  ...props
 }: StatementProps) {
   return (
     <section
-      className={cn('w-statement', `w-statement--${tone}`, `w-statement--${align}`, className)}
+      data-statement={tone}
       data-surface={tone === 'inverse' ? 'dark' : undefined}
+      className={cn(
+        'grid min-w-0 gap-(--w-gap-xl) py-(--w-layout-section-compact)',
+        tone === 'inverse' &&
+          'rounded-(--w-radius-surface) bg-canvas px-(--w-layout-gutter) text-fg',
+        align === 'center' && 'justify-items-center text-center',
+        className,
+      )}
+      {...props}
     >
-      {eyebrow != null ? <Eyebrow>{eyebrow}</Eyebrow> : undefined}
-      <Heading level={2} variant="display-md">
+      {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
+      <Heading level={2} variant="display-md" className="max-w-(--w-layout-reading)">
         {title}
       </Heading>
-      {children != null ? (
-        <Text asChild variant="body-lg" tone="secondary" className="w-statement__body">
-          <div>{children}</div>
+      {children && (
+        <Text asChild variant="body-lg" tone="secondary">
+          <div className="grid max-w-(--w-layout-reading) gap-(--w-gap-lg)">{children}</div>
         </Text>
-      ) : undefined}
-      {footer != null ? <div className="w-statement__footer">{footer}</div> : undefined}
+      )}
+      {footer && <div>{footer}</div>}
     </section>
   );
 }

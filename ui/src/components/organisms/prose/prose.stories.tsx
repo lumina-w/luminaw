@@ -1,63 +1,109 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Modes } from '@/components/story-kit';
-import { Prose } from '@/components/organisms/prose/prose';
+import cover from '@/brands/lumina-w/generated/og-image.png';
+import { deviceFrame } from '@/foundations/desktop-frame';
+import { Prose } from '@/components/organisms/prose';
 
-const meta = { title: 'Organisms/Prose', tags: ['experimental'], component: Prose } satisfies Meta<
-  typeof Prose
->;
-export default meta;
-type Story = StoryObj;
-
-/** Long-form typography: headings, lists, quotes, code, tables and rules. */
-export const Default: Story = {
-  render: () => (
-    <Modes stacked>
-      <Prose>
+// Only Docs and Playground are listed; the other stories are tested and shown by the Docs page.
+const meta = {
+  title: 'Organisms/Prose',
+  component: Prose,
+  tags: ['beta'],
+  args: {
+    children: (
+      <>
+        <h2>Three limits</h2>
         <p>
-          Una API pública recibe dos tipos de tráfico: el de quien paga y el de quien abusa. El
-          límite debe <a href="#x">separarlos</a> sin castigar al primero.
-        </p>
-        <h2 id="window">Ventana deslizante</h2>
-        <p>
-          Cada llave tiene una cuota por minuto. Guardamos las marcas de tiempo en <code>ZSET</code>{' '}
-          y descartamos las viejas.
+          A limit says how many calls a person may make. It keeps the service{' '}
+          <strong>up for everyone</strong>, and <a href="#more">there are three kinds</a>.
         </p>
         <ul>
-          <li>Cuota por llave, no por IP.</li>
-          <li>Respuesta 429 con la cabecera Retry-After.</li>
+          <li>By address</li>
+          <li>By person</li>
+          <li>By the cost of the call</li>
         </ul>
-        <blockquote>Un límite que no explica cuándo volver genera reintentos inútiles.</blockquote>
+        <blockquote>
+          <p>A limit is a promise to the rest of the people.</p>
+        </blockquote>
+      </>
+    ),
+  },
+  decorators: [deviceFrame('w-full max-w-2xl', { className: 'p-8', height: 'auto' })],
+} satisfies Meta<typeof Prose>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Playground: Story = {};
+
+export const Small: Story = { tags: ['!dev'], args: { size: 'sm' } };
+export const Headings: Story = {
+  tags: ['!dev'],
+  args: {
+    children: (
+      <>
+        <h2>Three limits</h2>
+        <p>What each one does.</p>
+        <h3>By address</h3>
+        <p>The simplest one.</p>
+        <h4>Its problem</h4>
+        <p>An office shares one address.</p>
+      </>
+    ),
+  },
+};
+export const CodeBlocks: Story = {
+  tags: ['!dev'],
+  args: {
+    children: (
+      <>
+        <p>
+          Set <code>LIMIT_PER_MINUTE</code> in the service:
+        </p>
         <pre>
-          <code>{'ZREMRANGEBYSCORE key 0 (now - 60)\nZCARD key'}</code>
+          <code>{'limit = 60\nwindow = "1m"'}</code>
         </pre>
-        <h3>Planes</h3>
+      </>
+    ),
+  },
+};
+export const TableAndRule: Story = {
+  tags: ['!dev'],
+  args: {
+    children: (
+      <>
         <table>
           <thead>
             <tr>
-              <th>Plan</th>
-              <th>Peticiones por minuto</th>
-              <th>Ráfaga</th>
-              <th>Soporte</th>
+              <th>Limit</th>
+              <th>Calls</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td>Inicial</td>
-              <td>60</td>
-              <td>10</td>
-              <td>Correo</td>
+              <td>By address</td>
+              <td>60 a minute</td>
             </tr>
             <tr>
-              <td>Empresa</td>
-              <td>1.200</td>
-              <td>200</td>
-              <td>Dedicado</td>
+              <td>By person</td>
+              <td>600 an hour</td>
             </tr>
           </tbody>
         </table>
         <hr />
-        <p>Fin.</p>
-      </Prose>
-    </Modes>
-  ),
+        <p>The figures of a small service.</p>
+      </>
+    ),
+  },
 };
+export const Picture: Story = {
+  tags: ['!dev'],
+  args: {
+    children: (
+      <>
+        <p>What the person sees:</p>
+        <img src={cover} alt="The page of the limit" />
+      </>
+    ),
+  },
+};
+export const Desktop: Story = { tags: ['!dev'], parameters: { desktop: true } };

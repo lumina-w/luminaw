@@ -1,79 +1,95 @@
-import type { ReactNode } from 'react';
+import type { ComponentProps, ReactNode } from 'react';
 import { Badge } from '@/components/atoms/badge/badge';
-import { Heading } from '@/components/atoms/heading';
-import { Text } from '@/components/atoms/text';
-import { Figure } from '@/components/molecules/figure/figure';
+import { Heading } from '@/components/atoms/heading/heading';
+import { Text } from '@/components/atoms/text/text';
+import { Figure, type FigureProps } from '@/components/molecules/figure/figure';
 import { cn } from '@/lib/cn';
+import { stretchedLink } from '@/lib/stretched-link';
 
 export interface ProjectGridItem {
-  id: string;
-  title: string;
-  href: string;
+  /** What it is, in one or two lines. */
   description?: ReactNode;
-  image?: { src: string; alt: string };
-  /** Stack, sector or role. */
-  tags?: readonly string[];
-  /** Year, client. */
+  /** The page of the project. */
+  href: string;
+  /** A stable key. */
+  id: string;
+  /** A picture of the result. */
+  image?: Pick<FigureProps, 'alt' | 'src'>;
+  /** The year or the client, over the title. */
   meta?: ReactNode;
+  /** The tools, the sector or the role. */
+  tags?: readonly string[];
+  /** The name of the project. */
+  title: string;
 }
 
-export interface ProjectGridProps {
-  items: readonly ProjectGridItem[];
-  /** Makes the first project span the full width. */
+export interface ProjectGridProps extends Omit<ComponentProps<'div'>, 'children'> {
+  /** Gives the first project the whole width when there is room. */
   featuredFirst?: boolean;
-  /** Heading level of each title (default 2). */
+  /** The projects, in the order shown. */
+  items: readonly ProjectGridItem[];
+  /** The level of the title of each project. */
   level?: 2 | 3;
-  className?: string;
 }
 
-/** Projects or case studies as image cards that link to their page. */
+/** Projects with their picture; the whole of each one opens its page. */
 export function ProjectGrid({
-  items,
-  featuredFirst = false,
-  level = 2,
   className,
+  featuredFirst = false,
+  items,
+  level = 2,
+  ...props
 }: ProjectGridProps) {
   return (
-    <ul
-      className={cn(
-        'w-project-grid',
-        featuredFirst ? 'w-project-grid--featured' : undefined,
-        className,
-      )}
-    >
-      {items.map((item) => (
-        <li key={item.id} className="w-project-grid__item">
-          {item.image != null ? (
-            <Figure src={item.image.src} alt={item.image.alt} ratio="16/9" />
-          ) : undefined}
-          <div className="w-project-grid__body">
-            {item.meta != null ? (
-              <Text asChild variant="caption" tone="secondary">
-                <div>{item.meta}</div>
-              </Text>
-            ) : undefined}
-            <Heading level={level} variant="heading-md">
-              <a className="w-project-grid__link" href={item.href}>
-                {item.title}
-              </a>
-            </Heading>
-            {item.description != null ? (
-              <Text asChild tone="secondary">
-                <div>{item.description}</div>
-              </Text>
-            ) : undefined}
-            {item.tags != null && item.tags.length > 0 ? (
-              <div className="w-project-grid__tags">
-                {item.tags.map((tag) => (
-                  <Badge key={tag} variant="subtle">
-                    {tag}
-                  </Badge>
-                ))}
+    <div className={cn('@container min-w-0', className)} {...props}>
+      <ul className="m-0 grid list-none gap-x-(--w-gap-2xl) gap-y-(--w-gap-4xl) p-0 @2xl:grid-cols-2">
+        {items.map((item, position) => {
+          const featured = featuredFirst && position === 0;
+          return (
+            <li
+              key={item.id}
+              data-project={featured ? 'featured' : ''}
+              className={cn(
+                'group relative grid min-w-0 content-start gap-(--w-gap-lg)',
+                featured && '@2xl:col-span-2',
+                featured &&
+                  item.image &&
+                  '@4xl:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] @4xl:items-center @4xl:gap-(--w-gap-4xl)',
+              )}
+            >
+              {item.image && (
+                <Figure {...item.image} ratio="16/9" className="[&_img]:object-contain" />
+              )}
+              <div className="grid min-w-0 gap-(--w-gap-xs)">
+                {item.meta && (
+                  <Text asChild variant="caption" tone="secondary">
+                    <div>{item.meta}</div>
+                  </Text>
+                )}
+                <Heading level={level} variant="heading-md">
+                  <a className={stretchedLink} href={item.href}>
+                    {item.title}
+                  </a>
+                </Heading>
+                {item.description && (
+                  <Text asChild tone="secondary">
+                    <div>{item.description}</div>
+                  </Text>
+                )}
+                {item.tags && item.tags.length > 0 && (
+                  <div className="mt-(--w-gap-3xs) flex flex-wrap gap-(--w-gap-xs)">
+                    {item.tags.map((tag) => (
+                      <Badge key={tag} variant="subtle">
+                        {tag}
+                      </Badge>
+                    ))}
+                  </div>
+                )}
               </div>
-            ) : undefined}
-          </div>
-        </li>
-      ))}
-    </ul>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
   );
 }

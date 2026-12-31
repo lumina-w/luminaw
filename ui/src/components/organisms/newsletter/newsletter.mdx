@@ -1,0 +1,304 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import * as NewsletterStories from './newsletter.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
+import {
+  ComponentTokens,
+  DesktopPreview,
+  PracticeExample,
+  PropsTable,
+  ThemePreview,
+} from '@/foundations/blocks';
+
+<Meta of={NewsletterStories} />
+
+# Newsletter
+
+## Overview
+
+**Status:** `beta`
+
+The newsletter block asks for one thing: an email. It has a [Heading](?path=/docs/atoms-heading--docs), a line of [Text](?path=/docs/atoms-text--docs), a [Field](?path=/docs/molecules-field--docs) with an [Input](?path=/docs/atoms-input--docs) and a [Button](?path=/docs/atoms-button--docs); a [Notice](?path=/docs/molecules-notice--docs) tells how it went.
+
+## When to use
+
+- **The end of an article or a footer:** you send news on a date people can expect.
+- **Writing to the company:** Use [ContactBand](?path=/docs/organisms-contactband--docs) instead.
+- **Creating an account:** Use [SignUpForm](?path=/docs/organisms-signupform--docs) instead.
+
+## Anatomy
+
+1. **Title:** what the person gets.
+2. **Description (optional):** what is in it and how often.
+3. **Field:** the email, with its label always visible.
+4. **Note (optional):** what you do with the email.
+5. **Button:** sends it.
+6. **Message:** in place of the form when it is done, or under it when it fails.
+
+<ThemePreview of={NewsletterStories.Playground} layout="light" />
+
+## Variants
+
+### Plain
+
+With no note.
+
+**When to use:** the policy is next to it.
+
+**When not to use:** the law asks you to say what you do with the email.
+
+<ThemePreview of={NewsletterStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Surface', token: '--w-color-bg-subtle', utility: 'bg-subtle' },
+    { part: 'Field', component: 'Molecules/Field' },
+  ]}
+/>
+
+### With a note
+
+`note`, under the field.
+
+**When to use:** people ask what you do with it.
+
+**When not to use:** it takes more than a line; link to the policy.
+
+<ThemePreview of={NewsletterStories.WithNote} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Note', component: 'Molecules/Field' }]} />
+
+## Sizes
+
+### Default
+
+One size, which follows its own width.
+
+**When to use:** always.
+
+**When not to use:** inside a card.
+
+<ThemePreview of={NewsletterStories.Playground} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Padding', token: '--w-inset-2xl' }]} />
+
+## States
+
+### Ready
+
+Waiting for the email.
+
+**When to use:** always.
+
+**When not to use:** the person is already in the list.
+
+<ThemePreview of={NewsletterStories.Playground} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Button', component: 'Atoms/Button' }]} />
+
+### Not valid
+
+The error goes under the field and the email is not sent.
+
+**When to use:** the text is not an email.
+
+**When not to use:** the server says no; use the failed state.
+
+<ThemePreview of={NewsletterStories.Invalid} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Error', component: 'Molecules/Field' }]} />
+
+### Sending
+
+`status="pending"`: the button waits.
+
+**When to use:** the request is on its way.
+
+**When not to use:** the page loads.
+
+<ThemePreview of={NewsletterStories.Pending} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Button', component: 'Atoms/Button' }]} />
+
+### Done
+
+`status="success"`: the message takes the place of the form.
+
+**When to use:** the email is in the list.
+
+**When not to use:** the person still has to confirm and the message does not say it.
+
+<ThemePreview of={NewsletterStories.Success} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Message', component: 'Molecules/Notice' }]} />
+
+### Failed
+
+`status="error"` with `error`.
+
+**When to use:** the server did not answer.
+
+**When not to use:** the email is not valid.
+
+<ThemePreview of={NewsletterStories.Failed} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Message', component: 'Molecules/Notice' }]} />
+
+## Responsive
+
+The block follows its own width, so it works in a column, a footer or a page.
+
+### Phone
+
+One column.
+
+**Applies:** block below 448 px.
+
+**Behaviour:** `stack`.
+
+<ThemePreview of={NewsletterStories.Playground} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap', token: '--w-gap-xl' }]} />
+
+### Tablet
+
+The button goes beside the field.
+
+**Applies:** block from 448 to 767 px.
+
+**Behaviour:** `row`.
+
+<ThemePreview of={NewsletterStories.Playground} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap', token: '--w-gap-md' }]} />
+
+### Desktop
+
+The text goes beside the form.
+
+**Applies:** block from 768 px.
+
+**Behaviour:** `row`.
+
+<DesktopPreview of={NewsletterStories.Desktop} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap between columns', token: '--w-gap-4xl' }]} />
+
+## Shared tokens
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Title', component: 'Atoms/Heading', value: 'heading-md' },
+    { part: 'Corner', token: '--w-radius-surface' },
+  ]}
+/>
+
+## Props
+
+<PropsTable of={NewsletterStories} />
+
+Write every text in `labels`, in the language of the page. `onSubmit` receives the email with no spaces around it, and only when it looks like one.
+
+## Accessibility
+
+- [1.3.5 Identify Input Purpose](https://www.w3.org/TR/WCAG22/#identify-input-purpose). The purpose of a field about the person can be read by software. The field says that it is an email, so the browser can fill it in.
+- [3.3.1 Error Identification](https://www.w3.org/TR/WCAG22/#error-identification). An error is described in text. The error says what is wrong and how to fix it.
+- [3.3.2 Labels or Instructions](https://www.w3.org/TR/WCAG22/#labels-or-instructions). A field has a label or instructions. The field has a visible label.
+- [4.1.3 Status Messages](https://www.w3.org/TR/WCAG22/#status-messages). A message is announced without moving focus. The result is announced with no change of focus.
+
+<table>
+  <thead>
+    <tr>
+      <th>Key</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <kbd>Tab</kbd>
+      </td>
+      <td>Moves the focus from the field to the button.</td>
+    </tr>
+    <tr>
+      <td>
+        <kbd>Enter</kbd>
+      </td>
+      <td>Sends the email from the field.</td>
+    </tr>
+  </tbody>
+</table>
+
+## Content
+
+- **Title:** what and how often: One letter a month.
+- **Success:** what to do now: Check your inbox to confirm.
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Say how often.
+        <PracticeExample>
+          <span>One letter a month</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Leave it open.
+        <PracticeExample>
+          <span>Stay up to date</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Ask only for the email.
+        <PracticeExample>
+          <span>Email</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Ask for more.
+        <PracticeExample>
+          <span>Name, company, phone, email</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Say how to fix the error.
+        <PracticeExample>
+          <span>Write an email such as you@company.com.</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Only say it is wrong.
+        <PracticeExample>
+          <span>Invalid</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Say what comes next.
+        <PracticeExample>
+          <span>Check your inbox to confirm.</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Only say thanks.
+        <PracticeExample>
+          <span>Thank you!</span>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>

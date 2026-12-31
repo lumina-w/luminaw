@@ -1,0 +1,287 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import * as CaseStudyStories from './case-study.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
+import {
+  ComponentTokens,
+  DesktopPreview,
+  PracticeExample,
+  PropsTable,
+  ThemePreview,
+} from '@/foundations/blocks';
+
+<Meta of={CaseStudyStories} />
+
+# CaseStudy
+
+## Overview
+
+**Status:** `beta`
+
+A case study tells a project from the problem to the result. It has an [Eyebrow](?path=/docs/atoms-eyebrow--docs), a [Heading](?path=/docs/atoms-heading--docs) and a summary in [Text](?path=/docs/atoms-text--docs); then a [ProjectBrief](?path=/docs/molecules-projectbrief--docs), a [StatGrid](?path=/docs/organisms-statgrid--docs) of results and the story in sections, each with a [SectionHeader](?path=/docs/molecules-sectionheader--docs). A [TableOfContents](?path=/docs/organisms-tableofcontents--docs) follows the reading.
+
+## When to use
+
+- **The page of a project:** the whole story, for a person who may hire you.
+- **A list of projects:** Use [ProjectGrid](?path=/docs/organisms-projectgrid--docs) instead.
+- **An article:** Use [ArticleHeader](?path=/docs/organisms-articleheader--docs) with [Prose](?path=/docs/organisms-prose--docs) instead.
+
+## Anatomy
+
+1. **Header:** the client, the title and the summary.
+2. **Cover (optional):** a picture of the result.
+3. **Brief (optional):** the role, the time and the tools.
+4. **Results (optional):** the figures that changed.
+5. **Index (optional):** the sections, beside the text on a wide screen.
+6. **Sections:** the story, numbered.
+7. **After (optional):** the next case or a contact band.
+
+<ThemePreview of={CaseStudyStories.Playground} layout="light" />
+
+## Variants
+
+### Text
+
+The header and the sections.
+
+**When to use:** a short story.
+
+**When not to use:** you have figures.
+
+<ThemePreview of={CaseStudyStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Label', component: 'Atoms/Eyebrow' },
+    { part: 'Section title', component: 'Molecules/SectionHeader' },
+  ]}
+/>
+
+### With a brief
+
+`brief`, under the header.
+
+**When to use:** the reader asks what you did.
+
+**When not to use:** the facts are in the summary.
+
+<ThemePreview of={CaseStudyStories.WithBrief} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Facts', component: 'Molecules/ProjectBrief' }]} />
+
+### With results
+
+`results` and `resultsTitle`.
+
+**When to use:** the figures are real and can be checked.
+
+**When not to use:** you have only one small figure; put it in the text.
+
+<ThemePreview of={CaseStudyStories.WithResults} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Figures', component: 'Organisms/StatGrid' }]} />
+
+### With a cover
+
+`cover`, under the header.
+
+**When to use:** the result can be seen.
+
+**When not to use:** the picture only decorates.
+
+<ThemePreview of={CaseStudyStories.WithCover} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Picture', component: 'Molecules/Figure' }]} />
+
+### With an index
+
+`indexLabel` names a list of the sections that follows the scroll.
+
+**When to use:** four sections or more.
+
+**When not to use:** a short story.
+
+<DesktopPreview of={CaseStudyStories.Desktop} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Index', component: 'Organisms/TableOfContents' },
+    { part: 'Index width', token: '--w-layout-rail' },
+  ]}
+/>
+
+## Sizes
+
+### Default
+
+One size.
+
+**When to use:** always.
+
+**When not to use:** a summary; use a ProjectCard.
+
+<ThemePreview of={CaseStudyStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Gap', token: '--w-gap-4xl' },
+    { part: 'Gap between sections', token: '--w-gap-6xl' },
+  ]}
+/>
+
+## States
+
+The page is static; the index marks the section in view.
+
+### Default
+
+At rest.
+
+**When to use:** always.
+
+**When not to use:** there are no sections.
+
+<ThemePreview of={CaseStudyStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Title', component: 'Atoms/Heading', value: 'display-lg' }]}
+/>
+
+## Responsive
+
+The story follows the width of its container.
+
+### Phone
+
+One column, with no index.
+
+**Applies:** container below 768 px.
+
+**Behaviour:** `stack`.
+
+<ThemePreview of={CaseStudyStories.Playground} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Columns at phone', value: '1' }]} />
+
+### Tablet
+
+The same, and the figures share a row.
+
+**Applies:** container from 768 to 895 px.
+
+**Behaviour:** `stack`.
+
+<ThemePreview of={CaseStudyStories.WithResults} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Columns at tablet', value: '1' }]} />
+
+### Desktop
+
+The index stays beside the text.
+
+**Applies:** container from 896 px.
+
+**Behaviour:** `row`.
+
+<DesktopPreview of={CaseStudyStories.Desktop} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Index width', token: '--w-layout-rail' }]} />
+
+## Shared tokens
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Summary', component: 'Atoms/Text', value: 'lead' },
+    { part: 'Reading width', token: '--w-layout-reading' },
+  ]}
+/>
+
+## Props
+
+<PropsTable of={CaseStudyStories} />
+
+Each `id` is the anchor of its section: keep it when the title changes, so that shared links still work. Each result takes the props of Stat.
+
+## Accessibility
+
+- [1.3.1 Info and Relationships](https://www.w3.org/TR/WCAG22/#info-and-relationships). Structure shown visually is also in the markup. It is an article with one level 1 heading, and each section is a region with the name of its title.
+- [2.4.4 Link Purpose (In Context)](https://www.w3.org/TR/WCAG22/#link-purpose-in-context). The purpose of a link is clear from its text or context. Each link of the index has the title of its section.
+
+CaseStudy has no keyboard interaction.
+
+## Content
+
+- **Title:** what changed for the client.
+- **Sections:** the problem in the words of the client, then what you did, then how it ended.
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Title it with the result.
+        <PracticeExample>
+          <span>Bookings with no phone calls</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Title it with the work.
+        <PracticeExample>
+          <span>Web development for a clinic</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Tell the problem first.
+        <PracticeExample>
+          <span>Forty calls a day</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Start with the tools.
+        <PracticeExample>
+          <span>We used React</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Show figures you can prove.
+        <PracticeExample>
+          <span>80% fewer calls in three months</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Write a vague success.
+        <PracticeExample>
+          <span>The client was delighted</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Give each section one idea.
+        <PracticeExample>
+          <span>Three to five sections</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Write one long text.
+        <PracticeExample>
+          <span>A page with no titles</span>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>

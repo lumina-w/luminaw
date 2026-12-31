@@ -1,0 +1,316 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Badge } from '@/components/atoms/badge';
+import * as CommentsStories from './comments.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
+import {
+  ComponentTokens,
+  DesktopPreview,
+  PracticeExample,
+  PropsTable,
+  ThemePreview,
+} from '@/foundations/blocks';
+
+<Meta of={CommentsStories} />
+
+# Comments
+
+## Overview
+
+**Status:** `beta`
+
+Comments hold the conversation under an article. A [Composer](?path=/docs/molecules-composer--docs) takes the new ones; each comment has an [Avatar](?path=/docs/atoms-avatar--docs), a name that may be a [Link](?path=/docs/atoms-link--docs), its [Text](?path=/docs/atoms-text--docs) and a [Button](?path=/docs/atoms-button--docs) to answer. A [Heading](?path=/docs/atoms-heading--docs) names the section.
+
+## When to use
+
+- **Under an article:** people ask and answer in public.
+- **Messages between two sides:** Use [Conversation](?path=/docs/organisms-conversation--docs) instead.
+- **What happened in a record:** Use [Timeline](?path=/docs/organisms-timeline--docs) instead.
+
+## Anatomy
+
+1. **Title:** names the section.
+2. **Field:** for a new comment, or a message for who cannot write.
+3. **Comment:** who, when and what.
+4. **Badge (optional):** says that the person is the author.
+5. **Reply:** opens a field under the comment.
+6. **Answers:** further in, joined by a line.
+
+<ThemePreview of={CommentsStories.Playground} layout="light" />
+
+## Variants
+
+### Open
+
+With `onSubmit` and `onReply`.
+
+**When to use:** anyone signed in can write.
+
+**When not to use:** nobody will read them.
+
+<ThemePreview of={CommentsStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Field', component: 'Molecules/Composer' },
+    { part: 'Line', token: '--w-color-border-default', utility: 'border-border' },
+  ]}
+/>
+
+### Read only
+
+With neither.
+
+**When to use:** the conversation is closed.
+
+**When not to use:** people can write after signing in; say so.
+
+<ThemePreview of={CommentsStories.ReadOnly} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Comment', token: '--w-color-text-primary', utility: 'text-fg' }]}
+/>
+
+### Signed out
+
+`signedOut` in place of the field.
+
+**When to use:** an account is needed.
+
+**When not to use:** anyone can write.
+
+<ThemePreview of={CommentsStories.SignedOut} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Message', component: 'Molecules/Notice' }]} />
+
+### Deep answers
+
+From `maxDepth` they stop going further in.
+
+**When to use:** long threads.
+
+**When not to use:** one level is enough; set it to 1.
+
+<ThemePreview of={CommentsStories.Deep} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Line up', token: '--w-gap-xl' }]} />
+
+## Sizes
+
+### Default
+
+One size.
+
+**When to use:** always.
+
+**When not to use:** a side panel.
+
+<ThemePreview of={CommentsStories.Playground} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap between comments', token: '--w-gap-xl' }]} />
+
+## States
+
+### Empty
+
+`empty` in place of the list.
+
+**When to use:** nobody has written.
+
+**When not to use:** the comments are loading.
+
+<ThemePreview of={CommentsStories.Empty} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Message', component: 'Molecules/EmptyState' }]} />
+
+### Answering
+
+The button opens the field and turns into Cancel; one at a time.
+
+**When to use:** the person answers.
+
+**When not to use:** a new comment.
+
+<ThemePreview of={CommentsStories.Answering} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Field', component: 'Molecules/Composer' }]} />
+
+### Sending
+
+`pending`: the buttons wait.
+
+**When to use:** the text is on its way.
+
+**When not to use:** the list loads.
+
+<ThemePreview of={CommentsStories.Pending} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Field', component: 'Molecules/Composer' }]} />
+
+## Responsive
+
+The answers follow the width of the section.
+
+### Phone
+
+They go in a little.
+
+**Applies:** section below 576 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={CommentsStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Space before an answer', token: '--w-inset-md' }]}
+/>
+
+### Tablet
+
+They go further in.
+
+**Applies:** section from 576 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={CommentsStories.Playground} layout="rows" />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Space before an answer', token: '--w-inset-xl' }]}
+/>
+
+### Desktop
+
+The same.
+
+**Applies:** container from 1024 px.
+
+**Behaviour:** `fluid`.
+
+<DesktopPreview of={CommentsStories.Desktop} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Space before an answer', token: '--w-inset-xl' }]}
+/>
+
+## Shared tokens
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Photo', component: 'Atoms/Avatar' },
+    { part: 'Name', component: 'Atoms/Text', value: 'label-md' },
+    { part: 'Time', component: 'Atoms/Text', value: 'caption' },
+  ]}
+/>
+
+## Props
+
+<PropsTable of={CommentsStories} />
+
+`onReply` receives the `id` of the comment and the text. The component keeps only which field is open; add the new text to `items` yourself.
+
+## Accessibility
+
+- [1.3.1 Info and Relationships](https://www.w3.org/TR/WCAG22/#info-and-relationships). Structure shown visually is also in the markup. The comments are lists inside lists, and each one is an article with the name of its author.
+- [4.1.2 Name, Role, Value](https://www.w3.org/TR/WCAG22/#name-role-value). Controls expose their name, role and state. The button to answer says whether its field is open.
+
+<table>
+  <thead>
+    <tr>
+      <th>Key</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <kbd>Tab</kbd>
+      </td>
+      <td>Moves the focus through the field, the names and the buttons.</td>
+    </tr>
+    <tr>
+      <td>
+        <kbd>Enter or Space</kbd>
+      </td>
+      <td>Opens or closes the field of an answer.</td>
+    </tr>
+  </tbody>
+</table>
+
+## Content
+
+- **Time:** how long ago it was: 2 hours ago.
+- **Empty:** an invitation to write.
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Say who is the author.
+        <PracticeExample>
+          <Badge variant="subtle">Author</Badge>
+        </PracticeExample>
+      </td>
+      <td>
+        Leave it to the photo.
+        <PracticeExample>
+          <span>A face with no name</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Say why people cannot write.
+        <PracticeExample>
+          <span>Sign in to write a comment.</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Hide the field.
+        <PracticeExample>
+          <span>Nothing over the list</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Invite the first one.
+        <PracticeExample>
+          <span>Ask or tell how it went.</span>
+        </PracticeExample>
+      </td>
+      <td>
+        State the void.
+        <PracticeExample>
+          <span>0 comments</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Keep few levels.
+        <PracticeExample>
+          <span>Three at most</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Let them go in for ever.
+        <PracticeExample>
+          <span>One word per line</span>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>

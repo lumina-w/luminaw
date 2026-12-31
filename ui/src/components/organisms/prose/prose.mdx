@@ -1,0 +1,320 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import * as ProseStories from './prose.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
+import {
+  ComponentTokens,
+  DesktopPreview,
+  PracticeExample,
+  PropsTable,
+  ThemePreview,
+} from '@/foundations/blocks';
+
+<Meta of={ProseStories} />
+
+# Prose
+
+## Overview
+
+**Status:** `beta`
+
+Prose gives a long text its type and its space. You put plain elements inside, such as the ones that come from Markdown, and it styles each one.
+
+## When to use
+
+- **An article or a policy:** text that comes from Markdown or an editor.
+- **A paragraph in a screen:** Use [Text](?path=/docs/atoms-text--docs) instead.
+- **Code people copy:** Use [CodeBlock](?path=/docs/molecules-codeblock--docs) instead.
+
+## Anatomy
+
+1. **Column:** keeps a comfortable line.
+2. **Elements:** headings, paragraphs, lists, quotes, code, tables, pictures and rules.
+
+<ThemePreview of={ProseStories.Playground} layout="light" />
+
+## Variants
+
+The look depends on the elements inside.
+
+### Text
+
+Paragraphs, links, lists and quotes.
+
+**When to use:** most articles.
+
+**When not to use:** the text has one line.
+
+<ThemePreview of={ProseStories.Playground} layout="rows" />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Text', token: '--w-color-text-primary', utility: 'text-fg' },
+    { part: 'Link', token: '--w-color-text-link', utility: 'text-link' },
+    { part: 'Bar of the quote', token: '--w-color-accent', utility: 'border-accent' },
+    { part: 'Bar width', token: '--w-border-width-bar' },
+  ]}
+/>
+
+### Headings
+
+Levels 2 to 4, each with less space over it.
+
+**When to use:** the text has parts.
+
+**When not to use:** level 1; it belongs to the header of the page.
+
+<ThemePreview of={ProseStories.Headings} layout="rows" />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Space over level 2', token: '--w-gap-5xl' },
+    { part: 'Space over level 3', token: '--w-gap-3xl' },
+    { part: 'Space over level 4', token: '--w-gap-2xl' },
+  ]}
+/>
+
+### Code
+
+A word in a line, or a block.
+
+**When to use:** names and commands.
+
+**When not to use:** the reader copies it; use a CodeBlock.
+
+<ThemePreview of={ProseStories.CodeBlocks} layout="rows" />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Surface', token: '--w-color-bg-code' },
+    { part: 'Text', token: '--w-color-text-code' },
+  ]}
+/>
+
+### Tables and rules
+
+A wide table scrolls inside its own box.
+
+**When to use:** a few figures.
+
+**When not to use:** many rows; use a DataTable.
+
+<ThemePreview of={ProseStories.TableAndRule} layout="rows" />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Border', token: '--w-color-border-default', utility: 'border-border' }]}
+/>
+
+### Pictures
+
+They never go over the column.
+
+**When to use:** they explain something.
+
+**When not to use:** they need a caption; use a Figure.
+
+<ThemePreview of={ProseStories.Picture} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Corner', token: '--w-radius-surface' }]} />
+
+## Sizes
+
+### Medium
+
+`size="md"`, the default.
+
+**When to use:** an article.
+
+**When not to use:** a comment.
+
+<ThemePreview of={ProseStories.Playground} layout="rows" />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Text size', token: '--w-font-body-lg-size', utility: 'text-body-lg' },
+    { part: 'Space between parts', token: '--w-gap-xl' },
+  ]}
+/>
+
+### Small
+
+`size="sm"`.
+
+**When to use:** comments and previews.
+
+**When not to use:** an article.
+
+<ThemePreview of={ProseStories.Small} layout="rows" />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Text size', token: '--w-font-body-md-size', utility: 'text-body-md' },
+    { part: 'Space between parts', token: '--w-gap-md' },
+  ]}
+/>
+
+## States
+
+Prose is static; its links have hover and focus.
+
+### Default
+
+The only state.
+
+**When to use:** always.
+
+**When not to use:** the text is loading; show a Skeleton.
+
+<ThemePreview of={ProseStories.Playground} layout="rows" />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Link on hover', token: '--w-color-text-link-hover', utility: 'text-link-hover' }]}
+/>
+
+## Responsive
+
+The column takes the width it has, up to the reading width.
+
+### Phone
+
+The whole width; long words break.
+
+**Applies:** container below 768 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={ProseStories.Playground} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Width at phone', value: 'container' }]} />
+
+### Tablet
+
+The column stops growing.
+
+**Applies:** container from 768 to 1023 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={ProseStories.Playground} layout="rows" />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Width at tablet', token: '--w-layout-reading' }]}
+/>
+
+### Desktop
+
+The same.
+
+**Applies:** container from 1024 px.
+
+**Behaviour:** `fluid`.
+
+<DesktopPreview of={ProseStories.Desktop} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Width at desktop', token: '--w-layout-reading' }]}
+/>
+
+## Shared tokens
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Reading width', token: '--w-layout-reading' },
+    { part: 'Space over a heading in view', token: '--w-layout-scroll-padding' },
+  ]}
+/>
+
+## Props
+
+<PropsTable of={ProseStories} />
+
+Prose does not clean the text. Clean what people write before you turn it into elements.
+
+## Accessibility
+
+- [1.3.1 Info and Relationships](https://www.w3.org/TR/WCAG22/#info-and-relationships). Structure shown visually is also in the markup. The elements stay as they are: headings, lists, quotes and tables.
+- [1.4.10 Reflow](https://www.w3.org/TR/WCAG22/#reflow). Content fits 320 CSS pixels with no horizontal scroll. A wide table or a line of code scrolls inside its box and not the page.
+
+Prose has no keyboard interaction.
+
+## Content
+
+- **Headings:** start at level 2 and do not skip levels.
+- **Paragraphs:** three or four lines.
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Start at level 2.
+        <PracticeExample>
+          <span>A level 2 under the title</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Skip a level.
+        <PracticeExample>
+          <span>A level 4 under the title</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Write lists for lists.
+        <PracticeExample>
+          <span>By address, by person, by cost</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Write them in a line.
+        <PracticeExample>
+          <span>First by address, then by person, and also by cost</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Describe each picture.
+        <PracticeExample>
+          <span>The page of the limit</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Leave it empty.
+        <PracticeExample>
+          <span>No text</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Keep the column.
+        <PracticeExample>
+          <span>Up to 760 px</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Make it wider.
+        <PracticeExample>
+          <span>The whole screen</span>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>

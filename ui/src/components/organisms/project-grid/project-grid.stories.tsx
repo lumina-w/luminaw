@@ -1,52 +1,63 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Modes } from '@/components/story-kit';
-import logo from '@/brands/wavival/source/mark.webp';
-import { ProjectGrid } from '@/components/organisms/project-grid/project-grid';
+import cover from '@/brands/lumina-w/generated/og-image.png';
+import { deviceFrame } from '@/foundations/desktop-frame';
+import { ProjectGrid } from '@/components/organisms/project-grid';
 
+// Only Docs and Playground are listed; the other stories are tested and shown by the Docs page.
 const meta = {
   title: 'Organisms/ProjectGrid',
-  tags: ['experimental'],
   component: ProjectGrid,
+  tags: ['beta'],
+  args: {
+    items: [
+      {
+        id: 'agenda',
+        title: 'Agenda',
+        href: '#agenda',
+        image: { src: cover, alt: 'The booking page' },
+        meta: '2026',
+        description: 'A page that takes the bookings of a clinic.',
+        tags: ['React', 'Django'],
+      },
+      {
+        id: 'store',
+        title: 'Store',
+        href: '#store',
+        image: { src: cover, alt: 'The home of the store' },
+        meta: '2025',
+        description: 'A shop for a coffee farm.',
+        tags: ['Astro'],
+      },
+    ],
+  },
+  decorators: [deviceFrame('w-full max-w-md', { className: 'p-8', height: 'auto' })],
 } satisfies Meta<typeof ProjectGrid>;
+
 export default meta;
-type Story = StoryObj;
+type Story = StoryObj<typeof meta>;
 
-const image = { src: logo, alt: 'Captura de ejemplo' };
+export const Playground: Story = {};
 
-/** Projects as image cards; the first one can span the row. */
-export const Default: Story = {
-  render: () => (
-    <Modes stacked>
-      <ProjectGrid
-        featuredFirst
-        items={[
-          {
-            id: '1',
-            title: 'TerraCore',
-            href: '#1',
-            image,
-            meta: '2026 · ERP agrícola',
-            description: 'Registro de campo sin conexión.',
-            tags: ['Django', 'React'],
-          },
-          {
-            id: '2',
-            title: 'OKroot',
-            href: '#2',
-            image,
-            meta: '2026 · Seguridad',
-            tags: ['Node', 'AppSec'],
-          },
-          {
-            id: '3',
-            title: 'NullBreach',
-            href: '#3',
-            image,
-            meta: '2025 · Portafolio',
-            tags: ['AppSec'],
-          },
-        ]}
-      />
-    </Modes>
-  ),
+export const NoImages: Story = {
+  tags: ['!dev'],
+  args: {
+    items: [
+      { id: 'agenda', title: 'Agenda', href: '#agenda', description: 'Bookings of a clinic.' },
+      { id: 'store', title: 'Store', href: '#store', meta: '2025' },
+    ],
+  },
+};
+export const Hover: Story = {
+  tags: ['!dev'],
+  parameters: { pseudo: { hover: ['li:first-child'] } },
+};
+export const Focus: Story = {
+  tags: ['!dev'],
+  parameters: { pseudo: { focusVisible: ['li:first-child a'] } },
+};
+export const Desktop: Story = { tags: ['!dev'], parameters: { desktop: true } };
+export const Featured: Story = {
+  tags: ['!dev'],
+  parameters: { desktop: true },
+  args: { featuredFirst: true },
 };

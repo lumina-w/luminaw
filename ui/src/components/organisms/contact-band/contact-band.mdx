@@ -1,0 +1,277 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Calendar, Mail } from 'lucide-react';
+import { Button } from '@/components/atoms/button';
+import * as ContactBandStories from './contact-band.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
+import {
+  ComponentTokens,
+  DesktopPreview,
+  PracticeExample,
+  PropsTable,
+  ThemePreview,
+} from '@/foundations/blocks';
+
+<Meta of={ContactBandStories} />
+
+# ContactBand
+
+## Overview
+
+**Status:** `beta`
+
+A contact band closes a page with one invitation and the way to accept it. It has an [Eyebrow](?path=/docs/atoms-eyebrow--docs), a [Heading](?path=/docs/atoms-heading--docs), a line of [Text](?path=/docs/atoms-text--docs) and one or two buttons.
+
+## When to use
+
+- **The end of a page:** the person knows enough and can write or book.
+- **The start of a page:** Use [Hero](?path=/docs/organisms-hero--docs) instead.
+- **Signing up for news:** Use [Newsletter](?path=/docs/organisms-newsletter--docs) instead.
+
+## Anatomy
+
+1. **Label (optional):** what the band is for.
+2. **Title:** a question or an invitation.
+3. **Line (optional):** what happens next.
+4. **Buttons:** one or two; the main one is last.
+5. **Details (optional):** an email, a phone or social links.
+
+<ThemePreview of={ContactBandStories.Playground} layout="light" />
+
+## Variants
+
+### Subtle
+
+`tone="subtle"`, the default.
+
+**When to use:** most pages.
+
+**When not to use:** the section before it has the same surface.
+
+<ThemePreview of={ContactBandStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Surface', token: '--w-color-bg-subtle', utility: 'bg-subtle' }]}
+/>
+
+### Inverse
+
+`tone="inverse"`: dark in both themes.
+
+**When to use:** the end of a long page.
+
+**When not to use:** the footer under it is dark too.
+
+<ThemePreview of={ContactBandStories.Inverse} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Surface', token: '--w-color-bg-canvas', utility: 'bg-canvas' }]}
+/>
+
+### One action
+
+Only the main button.
+
+**When to use:** there is one way to go on.
+
+**When not to use:** people ask for another way to write.
+
+<ThemePreview of={ContactBandStories.OneAction} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Button', component: 'Atoms/Button' }]} />
+
+### With details
+
+`details`, under the buttons.
+
+**When to use:** the person may prefer to copy an address.
+
+**When not to use:** they repeat the footer.
+
+<ThemePreview of={ContactBandStories.WithDetails} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Address', component: 'Atoms/Link' }]} />
+
+## Sizes
+
+### Default
+
+One size: it takes the width of its container.
+
+**When to use:** always.
+
+**When not to use:** inside a card; use a SectionCard.
+
+<ThemePreview of={ContactBandStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Side space', token: '--w-layout-gutter' },
+    { part: 'Corner', token: '--w-radius-surface' },
+  ]}
+/>
+
+## States
+
+The band is static; its buttons and links have their own states.
+
+### Default
+
+The only state.
+
+**When to use:** always.
+
+**When not to use:** the form is on the same page; leave the band out.
+
+<ThemePreview of={ContactBandStories.Playground} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap', token: '--w-gap-2xl' }]} />
+
+## Responsive
+
+The buttons follow the width of the band.
+
+### Phone
+
+Full-width buttons, one above another, the main one first.
+
+**Applies:** band below 448 px.
+
+**Behaviour:** `stack`.
+
+<ThemePreview of={ContactBandStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Space above and below', token: '--w-inset-4xl' }]}
+/>
+
+### Tablet
+
+The buttons share a line in the centre.
+
+**Applies:** band from 448 px.
+
+**Behaviour:** `row`.
+
+<DesktopPreview of={ContactBandStories.Desktop} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap between buttons', token: '--w-gap-md' }]} />
+
+### Desktop
+
+More space above and below.
+
+**Applies:** window from 768 px.
+
+**Behaviour:** `row`.
+
+<DesktopPreview of={ContactBandStories.Desktop} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Space above and below', token: '--w-inset-6xl' }]}
+/>
+
+## Shared tokens
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Label', component: 'Atoms/Eyebrow' },
+    { part: 'Title', component: 'Atoms/Heading', value: 'display-sm' },
+    { part: 'Line', component: 'Atoms/Text', value: 'body-lg' },
+    { part: 'Reading width', token: '--w-layout-reading' },
+  ]}
+/>
+
+## Props
+
+<PropsTable of={ContactBandStories} />
+
+Write the secondary button first and the main one last: on a phone the order turns over and the main one is on top.
+
+## Accessibility
+
+- [1.3.1 Info and Relationships](https://www.w3.org/TR/WCAG22/#info-and-relationships). Structure shown visually is also in the markup. The title is a heading of the page.
+- [2.4.4 Link Purpose (In Context)](https://www.w3.org/TR/WCAG22/#link-purpose-in-context). The purpose of a link is clear from its text or context. Each button says where it goes, so it is clear out of context.
+
+ContactBand has no keyboard interaction.
+
+## Content
+
+- **Title:** a question the person can answer with a yes.
+- **Line:** a promise you keep: We answer in one working day.
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Say what the button does.
+        <PracticeExample>
+          <span>Book a call</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Say nothing.
+        <PracticeExample>
+          <span>Click here</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Give one main action.
+        <PracticeExample>
+          <Button icon={Calendar}>Book a call</Button>
+        </PracticeExample>
+      </td>
+      <td>
+        Make both the same.
+        <PracticeExample>
+          <>
+            <Button icon={Calendar}>Book a call</Button>
+            <Button icon={Mail}>Write to us</Button>
+          </>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Say what happens next.
+        <PracticeExample>
+          <span>We answer in one working day.</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Ask with no answer.
+        <PracticeExample>
+          <span>Contact us.</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Use it once, at the end.
+        <PracticeExample>
+          <span>One band before the footer</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Repeat it in every section.
+        <PracticeExample>
+          <span>Three bands in a page</span>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>

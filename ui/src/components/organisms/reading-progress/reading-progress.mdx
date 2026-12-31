@@ -1,0 +1,237 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import * as ReadingProgressStories from './reading-progress.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
+import {
+  ComponentTokens,
+  DesktopPreview,
+  PracticeExample,
+  PropsTable,
+  ThemePreview,
+} from '@/foundations/blocks';
+
+<Meta of={ReadingProgressStories} />
+
+# ReadingProgress
+
+## Overview
+
+**Status:** `beta`
+
+A reading bar at the top of the window shows how much of the article is left. It is a [ProgressBar](?path=/docs/atoms-progressbar--docs) fixed to the edge.
+
+## When to use
+
+- **A long article:** more than five minutes.
+- **A task that is running:** Use [ProgressBar](?path=/docs/atoms-progressbar--docs) instead.
+- **The sections of the page:** Use [TableOfContents](?path=/docs/organisms-tableofcontents--docs) instead.
+
+## Anatomy
+
+1. **Track:** the width of the window.
+2. **Fill:** what the person has read.
+
+<ThemePreview of={ReadingProgressStories.Playground} layout="light" />
+
+## Variants
+
+### Of the page
+
+With no `targetId` it measures the whole page.
+
+**When to use:** the page is only the article.
+
+**When not to use:** the page has a long footer or comments.
+
+<ThemePreview of={ReadingProgressStories.Playground} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Bar', component: 'Atoms/ProgressBar' }]} />
+
+### Of the article
+
+`targetId` is the id of the article.
+
+**When to use:** something comes after the text.
+
+**When not to use:** the id is not in the page; the bar measures the page.
+
+<ThemePreview of={ReadingProgressStories.Playground} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Bar', component: 'Atoms/ProgressBar' }]} />
+
+## Sizes
+
+### Default
+
+One height, on every window.
+
+**When to use:** always.
+
+**When not to use:** inside a card; use a ProgressBar.
+
+<ThemePreview of={ReadingProgressStories.Playground} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Height', token: '--w-size-progress' }]} />
+
+## States
+
+### Start
+
+Empty: only the track.
+
+**When to use:** the person has not moved.
+
+**When not to use:** the article fits in the window; the bar is full.
+
+<ThemePreview of={ReadingProgressStories.Start} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Bar', component: 'Atoms/ProgressBar' }]} />
+
+### Reading
+
+The fill grows with the scroll.
+
+**When to use:** the person reads.
+
+**When not to use:** the value comes from another place; use `value`.
+
+<ThemePreview of={ReadingProgressStories.Playground} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Bar', component: 'Atoms/ProgressBar' }]} />
+
+### End
+
+Full.
+
+**When to use:** the end of the article is in view.
+
+**When not to use:** there are comments after it; use `targetId`.
+
+<ThemePreview of={ReadingProgressStories.End} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Bar', component: 'Atoms/ProgressBar' }]} />
+
+## Responsive
+
+### Phone
+
+The whole width, over the header of the page.
+
+**Applies:** window below 768 px.
+
+**Behaviour:** `fixed`.
+
+<ThemePreview of={ReadingProgressStories.Playground} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Width at phone', value: 'window' }]} />
+
+### Tablet
+
+The same.
+
+**Applies:** window from 768 to 1023 px.
+
+**Behaviour:** `fixed`.
+
+<ThemePreview of={ReadingProgressStories.Playground} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Width at tablet', value: 'window' }]} />
+
+### Desktop
+
+The same.
+
+**Applies:** window from 1024 px.
+
+**Behaviour:** `fixed`.
+
+<DesktopPreview of={ReadingProgressStories.Desktop} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Width at desktop', value: 'window' }]} />
+
+## Shared tokens
+
+<ComponentTokens componentColumn rows={[{ part: 'Bar', component: 'Atoms/ProgressBar' }]} />
+
+## Props
+
+<PropsTable of={ReadingProgressStories} />
+
+Use it once in a page. When you give `value` the bar stops listening to the scroll.
+
+## Accessibility
+
+- [4.1.2 Name, Role, Value](https://www.w3.org/TR/WCAG22/#name-role-value). Controls expose their name, role and state. It is a progress bar with a name and its value.
+
+ReadingProgress has no keyboard interaction.
+
+## Content
+
+- **Label:** Reading progress, in the language of the page.
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Measure the article.
+        <PracticeExample>
+          <span>The text ends and the bar is full</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Measure the comments too.
+        <PracticeExample>
+          <span>The text ends and the bar is at half</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Use it in long articles.
+        <PracticeExample>
+          <span>More than five minutes</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Use it everywhere.
+        <PracticeExample>
+          <span>A page of contact</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Keep one bar.
+        <PracticeExample>
+          <span>At the top of the window</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Repeat it.
+        <PracticeExample>
+          <span>At the top and beside the text</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Leave it as a sign.
+        <PracticeExample>
+          <span>It only shows the progress</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Make it a control.
+        <PracticeExample>
+          <span>Drag to move</span>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>

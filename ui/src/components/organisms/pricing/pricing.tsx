@@ -1,100 +1,108 @@
-import type { ReactNode } from 'react';
+import type { ComponentProps, ReactNode } from 'react';
 import { Badge } from '@/components/atoms/badge/badge';
-import { Icon } from '@/components/atoms/icon/icon';
-import { Heading } from '@/components/atoms/heading';
-import { Text } from '@/components/atoms/text';
+import { Heading } from '@/components/atoms/heading/heading';
+import { List } from '@/components/atoms/list/list';
+import { Text } from '@/components/atoms/text/text';
 import { SectionHeader } from '@/components/molecules/section-header/section-header';
 import { cn } from '@/lib/cn';
 
 export interface PricingPlan {
-  id: string;
-  name: ReactNode;
-  description?: ReactNode;
-  /** The figure, usually a `Price` ("COP 450.000 / month"). */
-  price: ReactNode;
-  /** Under the price ("Billed yearly", "From"). */
-  priceNote?: ReactNode;
-  features: readonly ReactNode[];
-  /** The plan's button. */
+  /** The button of the plan. */
   action: ReactNode;
-  /** Marks the recommended plan with a border and the badge. */
-  highlighted?: boolean;
+  /** A word beside the name, such as "Most chosen". */
   badge?: ReactNode;
+  /** Who the plan is for. */
+  description?: ReactNode;
+  /** What it includes, with a check each. */
+  features: readonly ReactNode[];
+  /** Marks the plan you recommend with the brand colour. */
+  highlighted?: boolean;
+  /** A stable key. */
+  id: string;
+  /** The name of the plan. */
+  name: ReactNode;
+  /** The figure, a `Price` most of the time. */
+  price: ReactNode;
+  /** A line under the price, such as "Billed yearly". */
+  priceNote?: ReactNode;
 }
 
-export interface PricingProps {
-  plans: readonly PricingPlan[];
-  title?: ReactNode;
-  eyebrow?: ReactNode;
-  intro?: ReactNode;
-  /** Billing period switch or currency picker, above the plans. */
+export interface PricingProps extends Omit<ComponentProps<'section'>, 'title' | 'children'> {
+  /** The choice of period or currency, over the plans. */
   controls?: ReactNode;
-  /** Under the plans ("Prices include VAT"). */
+  /** A short label over the title. */
+  eyebrow?: ReactNode;
+  /** A line under the plans, such as the taxes. */
   footnote?: ReactNode;
-  className?: string;
+  /** One or two sentences under the title. */
+  intro?: ReactNode;
+  /** The plans, from the smallest to the largest. */
+  plans: readonly PricingPlan[];
+  /** The title of the section; without it each plan takes a level 2 heading. */
+  title?: ReactNode;
 }
 
-/** Plans or service packages side by side, each with price, inclusions and its action. */
+/** Plans or packages side by side, each with its price, what it includes and its button. */
 export function Pricing({
+  className,
+  controls,
+  eyebrow,
+  footnote,
+  intro,
   plans,
   title,
-  eyebrow,
-  intro,
-  controls,
-  footnote,
-  className,
+  ...props
 }: PricingProps) {
   return (
-    <section className={cn('w-pricing', className)}>
-      {title != null ? <SectionHeader title={title} label={eyebrow} intro={intro} /> : undefined}
-      {controls != null ? <div className="w-pricing__controls">{controls}</div> : undefined}
-      <ul className="w-pricing__list">
-        {plans.map((plan) => (
-          <li
-            key={plan.id}
-            className={cn(
-              'w-pricing__plan',
-              plan.highlighted ? 'w-pricing__plan--highlighted' : undefined,
-            )}
-          >
-            <div className="w-pricing__head">
-              <Heading level={title != null ? 3 : 2} variant="heading-sm">
-                {plan.name}
-              </Heading>
-              {plan.badge != null ? <Badge>{plan.badge}</Badge> : undefined}
-            </div>
-            {plan.description != null ? (
-              <Text asChild variant="body-sm" tone="secondary">
-                <div>{plan.description}</div>
-              </Text>
-            ) : undefined}
-            <div className="w-pricing__price">
-              {plan.price}
-              {plan.priceNote != null ? (
-                <Text asChild variant="caption" tone="secondary">
-                  <div>{plan.priceNote}</div>
+    <section className={cn('@container min-w-0', className)} {...props}>
+      <div className="grid gap-(--w-gap-3xl)">
+        {title && <SectionHeader title={title} label={eyebrow} intro={intro} />}
+        {controls && <div className="flex flex-wrap gap-(--w-gap-md)">{controls}</div>}
+        <ul className="m-0 grid list-none gap-(--w-gap-2xl) p-0 @2xl:grid-cols-[repeat(auto-fit,minmax(16rem,1fr))]">
+          {plans.map((plan) => (
+            <li
+              key={plan.id}
+              data-plan={plan.highlighted ? 'highlighted' : ''}
+              className={cn(
+                'flex min-w-0 flex-col gap-(--w-gap-lg) rounded-(--w-radius-surface) border border-border bg-surface p-(--w-inset-2xl)',
+                plan.highlighted &&
+                  'border-(length:--w-border-width-thick) border-action [box-shadow:var(--w-shadow-featured)]',
+              )}
+            >
+              <div className="flex flex-wrap items-center justify-between gap-(--w-gap-xs)">
+                <Heading level={title ? 3 : 2} variant="heading-sm">
+                  {plan.name}
+                </Heading>
+                {plan.badge && <Badge>{plan.badge}</Badge>}
+              </div>
+              {plan.description && (
+                <Text asChild variant="body-sm" tone="secondary">
+                  <div>{plan.description}</div>
                 </Text>
-              ) : undefined}
-            </div>
-            <ul className="w-check-list">
-              {plan.features.map((feature, position) => (
-                <li key={position} className="w-check-list__item">
-                  <Icon name="check" size="sm" className="w-check-list__icon" />
-                  <Text asChild variant="body-sm">
-                    <span>{feature}</span>
+              )}
+              <div className="grid gap-(--w-gap-3xs)">
+                {plan.price}
+                {plan.priceNote && (
+                  <Text asChild variant="caption" tone="secondary">
+                    <div>{plan.priceNote}</div>
                   </Text>
-                </li>
-              ))}
-            </ul>
-            <div className="w-pricing__action">{plan.action}</div>
-          </li>
-        ))}
-      </ul>
-      {footnote != null ? (
-        <Text asChild variant="caption" tone="secondary">
-          <div>{footnote}</div>
-        </Text>
-      ) : undefined}
+                )}
+              </div>
+              <List marker="check">
+                {plan.features.map((feature, position) => (
+                  <li key={position}>{feature}</li>
+                ))}
+              </List>
+              <div className="mt-auto [&>[data-button]]:w-full">{plan.action}</div>
+            </li>
+          ))}
+        </ul>
+        {footnote && (
+          <Text asChild variant="caption" tone="secondary">
+            <div>{footnote}</div>
+          </Text>
+        )}
+      </div>
     </section>
   );
 }

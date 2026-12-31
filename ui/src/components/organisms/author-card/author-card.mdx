@@ -1,0 +1,266 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import * as AuthorCardStories from './author-card.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
+import {
+  ComponentTokens,
+  DesktopPreview,
+  PracticeExample,
+  PropsTable,
+  ThemePreview,
+} from '@/foundations/blocks';
+
+<Meta of={AuthorCardStories} />
+
+# AuthorCard
+
+## Overview
+
+**Status:** `beta`
+
+An author card tells who wrote the article, at its end. It is a [Card](?path=/docs/molecules-card--docs) with an [Avatar](?path=/docs/atoms-avatar--docs), a [Heading](?path=/docs/atoms-heading--docs), [Text](?path=/docs/atoms-text--docs) and the profiles in [SocialLinks](?path=/docs/molecules-sociallinks--docs).
+
+## When to use
+
+- **The end of an article:** the reader wants to know more of the person.
+- **The author at the start:** Use [Byline](?path=/docs/molecules-byline--docs) instead.
+- **The words of a client:** Use [Quote](?path=/docs/molecules-quote--docs) instead.
+
+## Anatomy
+
+1. **Photo:** or the initials when there is none.
+2. **Line (optional):** what the person did: Written by.
+3. **Name:** a link when the person has a page.
+4. **Role (optional):** what they do.
+5. **Biography (optional):** one or two sentences.
+6. **Profiles and action (optional):** where to follow them.
+
+<ThemePreview of={AuthorCardStories.Playground} layout="light" />
+
+## Variants
+
+### With no link
+
+The name alone.
+
+**When to use:** the person has no page in the site.
+
+**When not to use:** there is one; link to it.
+
+<ThemePreview of={AuthorCardStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Photo', component: 'Atoms/Avatar' },
+    { part: 'Name', component: 'Atoms/Heading', value: 'heading-sm' },
+  ]}
+/>
+
+### With a page
+
+`href` makes the name a link.
+
+**When to use:** there is a list of their articles.
+
+**When not to use:** the page is outside the site; use a profile.
+
+<ThemePreview of={AuthorCardStories.WithPage} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Name on hover', token: '--w-color-text-link-hover', utility: 'text-link-hover' }]}
+/>
+
+### With profiles
+
+`links`.
+
+**When to use:** the person writes in other places.
+
+**When not to use:** more than four.
+
+<ThemePreview of={AuthorCardStories.WithProfiles} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Profiles', component: 'Molecules/SocialLinks' }]}
+/>
+
+### With an action
+
+`action`, at the end.
+
+**When to use:** there is one thing to do.
+
+**When not to use:** it repeats the link of the name.
+
+<ThemePreview of={AuthorCardStories.WithAction} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Button', component: 'Atoms/Button' }]} />
+
+## Sizes
+
+### Default
+
+One size.
+
+**When to use:** always.
+
+**When not to use:** a line under a title; use a Byline.
+
+<ThemePreview of={AuthorCardStories.OnlyName} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap', token: '--w-gap-lg' }]} />
+
+## States
+
+The card is static; its links have their own states.
+
+### Default
+
+The only state.
+
+**When to use:** always.
+
+**When not to use:** the author is the company; leave the card out.
+
+<ThemePreview of={AuthorCardStories.Playground} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Surface', component: 'Molecules/Card' }]} />
+
+## Responsive
+
+The photo follows the width of the card.
+
+### Phone
+
+The photo goes over the text.
+
+**Applies:** card below 448 px.
+
+**Behaviour:** `stack`.
+
+<ThemePreview of={AuthorCardStories.Playground} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap', token: '--w-gap-lg' }]} />
+
+### Tablet
+
+The photo goes beside the text.
+
+**Applies:** card from 448 px.
+
+**Behaviour:** `row`.
+
+<DesktopPreview of={AuthorCardStories.Desktop} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap', token: '--w-gap-lg' }]} />
+
+### Desktop
+
+The same.
+
+**Applies:** container from 1024 px.
+
+**Behaviour:** `row`.
+
+<DesktopPreview of={AuthorCardStories.Desktop} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap', token: '--w-gap-lg' }]} />
+
+## Shared tokens
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Line', component: 'Atoms/Text', value: 'caption' },
+    { part: 'Role', component: 'Atoms/Text', value: 'body-sm' },
+    { part: 'Surface', component: 'Molecules/Card' },
+  ]}
+/>
+
+## Props
+
+<PropsTable of={AuthorCardStories} />
+
+The photo is hidden from screen readers because the name is next to it.
+
+## Accessibility
+
+- [1.1.1 Non-text Content](https://www.w3.org/TR/WCAG22/#non-text-content). Non-text content has a text alternative. The photo repeats the name, so screen readers skip it.
+- [1.3.1 Info and Relationships](https://www.w3.org/TR/WCAG22/#info-and-relationships). Structure shown visually is also in the markup. The card is a region with the name of the person, which is also its heading.
+
+AuthorCard has no keyboard interaction.
+
+## Content
+
+- **Biography:** what the person writes about, not their whole career.
+- **Role:** as the person says it.
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Say what they write about.
+        <PracticeExample>
+          <span>She writes about services that stay up.</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Tell the career.
+        <PracticeExample>
+          <span>Engineer since 2009, MBA, speaker</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Name the profiles.
+        <PracticeExample>
+          <span>Ana on the web</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Leave them with no name.
+        <PracticeExample>
+          <span>Links</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Use a photo of the face.
+        <PracticeExample>
+          <span>A portrait</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Use a logo.
+        <PracticeExample>
+          <span>The mark of the company</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Put it at the end.
+        <PracticeExample>
+          <span>After the last paragraph</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Put it before the text.
+        <PracticeExample>
+          <span>Over the title</span>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>

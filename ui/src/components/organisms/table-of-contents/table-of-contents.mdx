@@ -1,0 +1,303 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import * as TableOfContentsStories from './table-of-contents.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
+import { ComponentTokens, PracticeExample, PropsTable, ThemePreview } from '@/foundations/blocks';
+
+<Meta of={TableOfContentsStories} />
+
+# TableOfContents
+
+## Overview
+
+**Status:** `beta`
+
+A table of contents lists the headings of a long page and marks the one the person is reading. Its title is [Text](?path=/docs/atoms-text--docs).
+
+## When to use
+
+- **A long article or a policy:** with four headings or more.
+- **The pages of a site:** Use [Sidebar](?path=/docs/organisms-sidebar--docs) instead.
+- **Views of the same thing:** Use [Tabs](?path=/docs/molecules-tabs--docs) instead.
+
+## Anatomy
+
+1. **Title:** names the list.
+2. **Line:** joins the links.
+3. **Link:** the text of a heading.
+4. **Mark:** the bar and the colour of the section in view.
+
+<ThemePreview of={TableOfContentsStories.Playground} layout="light" />
+
+## Variants
+
+### Two levels
+
+`level: 3` goes further in.
+
+**When to use:** a section has several parts.
+
+**When not to use:** every section has only one.
+
+<ThemePreview of={TableOfContentsStories.Playground} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Inner link', token: '--w-inset-2xl' }]} />
+
+### One level
+
+Only the sections.
+
+**When to use:** a page of up to ten headings.
+
+**When not to use:** the parts are what people look for.
+
+<ThemePreview of={TableOfContentsStories.Sections} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Link', token: '--w-inset-md' }]} />
+
+## Sizes
+
+### Default
+
+One size; it takes the width of its column.
+
+**When to use:** always.
+
+**When not to use:** a menu.
+
+<ThemePreview of={TableOfContentsStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Text', value: 'body-sm' },
+    { part: 'Space in a link', token: '--w-inset-2xs' },
+  ]}
+/>
+
+## States
+
+### Default
+
+The links at rest.
+
+**When to use:** always.
+
+**When not to use:** the page has fewer than four headings.
+
+<ThemePreview of={TableOfContentsStories.Sections} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Link', token: '--w-color-text-secondary', utility: 'text-fg-muted' },
+    { part: 'Line', token: '--w-color-border-default', utility: 'border-border' },
+  ]}
+/>
+
+### Current
+
+The section in view has the bar and the accent colour.
+
+**When to use:** the person reads that section.
+
+**When not to use:** more than one at a time.
+
+<ThemePreview of={TableOfContentsStories.InnerCurrent} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Bar', token: '--w-color-action-primary', utility: 'border-action' },
+    { part: 'Text', token: '--w-color-text-accent', utility: 'text-accent-text' },
+  ]}
+/>
+
+### Hover
+
+The text gets darker.
+
+**When to use:** the pointer is on a link.
+
+**When not to use:** the page is on a phone.
+
+<ThemePreview of={TableOfContentsStories.Hover} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Text', token: '--w-color-text-primary', utility: 'text-fg' }]}
+/>
+
+### Focus
+
+The outline goes inside the link.
+
+**When to use:** the link has the keyboard focus.
+
+**When not to use:** the pointer is on it.
+
+<ThemePreview of={TableOfContentsStories.Focus} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Outline', token: '--w-focus-ring-width' },
+    { part: 'Outline colour', token: '--w-color-focus-ring', utility: 'outline-focus' },
+  ]}
+/>
+
+## Responsive
+
+The list takes the width of its container; the page decides where it goes.
+
+### Phone
+
+Put it before the text, or leave it out.
+
+**Applies:** window below 768 px.
+
+**Behaviour:** `stack`.
+
+<ThemePreview of={TableOfContentsStories.LongText} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Width at phone', value: 'container' }]} />
+
+### Tablet
+
+The same.
+
+**Applies:** window from 768 to 1023 px.
+
+**Behaviour:** `stack`.
+
+<ThemePreview of={TableOfContentsStories.Playground} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Width at tablet', value: 'container' }]} />
+
+### Desktop
+
+Beside the text, and it stays in view.
+
+**Applies:** window from 1024 px.
+
+**Behaviour:** `sticky`.
+
+<ThemePreview of={TableOfContentsStories.Playground} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Width at desktop', token: '--w-layout-rail' }]} />
+
+## Shared tokens
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Title', component: 'Atoms/Text', value: 'label-sm' },
+    { part: 'Bar width', token: '--w-border-width-thick' },
+  ]}
+/>
+
+## Props
+
+<PropsTable of={TableOfContentsStories} />
+
+Each `id` must exist in the page. Give the headings a scroll margin when the page has a fixed header, so it does not cover them.
+
+## Accessibility
+
+- [1.3.1 Info and Relationships](https://www.w3.org/TR/WCAG22/#info-and-relationships). Structure shown visually is also in the markup. It is a navigation with a name and an ordered list.
+- [2.4.4 Link Purpose (In Context)](https://www.w3.org/TR/WCAG22/#link-purpose-in-context). The purpose of a link is clear from its text or context. Each link has the text of its heading.
+- [2.4.8 Location](https://www.w3.org/TR/WCAG22/#location). The person can tell where they are in a set of pages. The section in view is marked for screen readers too.
+
+<table>
+  <thead>
+    <tr>
+      <th>Key</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <kbd>Tab</kbd>
+      </td>
+      <td>Moves the focus to the next link.</td>
+    </tr>
+    <tr>
+      <td>
+        <kbd>Enter</kbd>
+      </td>
+      <td>Goes to the section.</td>
+    </tr>
+  </tbody>
+</table>
+
+## Content
+
+- **Links:** the heading word for word; shorten the heading, not the link.
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Use the words of the heading.
+        <PracticeExample>
+          <span>Three limits</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Write another text.
+        <PracticeExample>
+          <span>See the limits here</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        List two levels.
+        <PracticeExample>
+          <span>Sections and their parts</span>
+        </PracticeExample>
+      </td>
+      <td>
+        List four.
+        <PracticeExample>
+          <span>1.2.3.4</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Keep it beside the text.
+        <PracticeExample>
+          <span>In view while people read</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Leave it at the top.
+        <PracticeExample>
+          <span>Gone after the first paragraph</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Use it in long pages.
+        <PracticeExample>
+          <span>Four headings or more</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Use it in a note.
+        <PracticeExample>
+          <span>One heading</span>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>

@@ -1,54 +1,55 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Figure } from '@/components/molecules/figure/figure';
-import { ShareActions } from '@/components/molecules/share-actions/share-actions';
-import { Modes } from '@/components/story-kit';
-import { ArticleHeader } from '@/components/organisms/article-header/article-header';
-import logo from '@/brands/wavival/source/mark.webp';
+import cover from '@/brands/lumina-w/generated/og-image.png';
+import { Bookmark } from 'lucide-react';
+import { IconButton } from '@/components/atoms/icon-button';
+import { Figure } from '@/components/molecules/figure';
+import { deviceFrame } from '@/foundations/desktop-frame';
+import { ArticleHeader } from '@/components/organisms/article-header';
 
+// Only Docs and Playground are listed; the other stories are tested and shown by the Docs page.
 const meta = {
   title: 'Organisms/ArticleHeader',
-  tags: ['experimental'],
   component: ArticleHeader,
+  tags: ['beta'],
+  args: {
+    title: 'How to protect an API from too many calls',
+    category: { label: 'Security', href: '#security' },
+    description: 'Three limits that keep a service up on a bad day.',
+    author: { name: 'Ana Torres' },
+    meta: [
+      { id: 'date', children: 'December 9, 2026' },
+      { id: 'time', children: '6 min' },
+    ],
+  },
+  decorators: [deviceFrame('w-full max-w-2xl', { className: 'p-8', height: 'auto' })],
 } satisfies Meta<typeof ArticleHeader>;
+
 export default meta;
-type Story = StoryObj;
+type Story = StoryObj<typeof meta>;
 
-const author = { name: 'Ana Restrepo', href: '#autora', meta: 'Backend y AppSec' };
+export const Playground: Story = {};
 
-const facts = [
-  { id: 'date', children: '9 dic 2026', icon: 'calendar-blank' as const },
-  { id: 'time', children: '8 min de lectura', icon: 'clock' as const },
-];
-
-const share = (
-  <ShareActions
-    url="https://blog.luminaw.co/rate-limiting"
-    title="Limitar peticiones sin castigar a quien paga"
-    label="Compartir el artículo"
-    targets={[
-      { network: 'linkedin', label: 'Compartir en LinkedIn' },
-      { network: 'x', label: 'Compartir en X' },
-      { network: 'whatsapp', label: 'Compartir por WhatsApp' },
-    ]}
-    copyLabel="Copiar enlace"
-    copiedLabel="Enlace copiado"
-    nativeLabel="Compartir"
-  />
-);
-
-/** The title block of an article: category, title, standfirst, author, facts, share and cover. */
-export const Default: Story = {
-  render: () => (
-    <Modes stacked>
-      <ArticleHeader
-        category={{ label: 'Seguridad', href: '#seguridad' }}
-        title="Limitar peticiones sin castigar a quien paga"
-        description="Cómo separar el tráfico de clientes del abuso con cuotas por llave y una ventana deslizante."
-        author={author}
-        meta={facts}
-        actions={share}
-        cover={<Figure src={logo} alt="Portada" ratio="16/9" />}
-      />
-    </Modes>
-  ),
+export const WithActions: Story = {
+  tags: ['!dev'],
+  args: {
+    actions: <IconButton aria-label="Save the article" icon={Bookmark} variant="secondary" />,
+  },
+};
+export const WithCover: Story = {
+  tags: ['!dev'],
+  args: {
+    cover: <Figure src={cover} alt="A gate that opens for one person at a time" ratio="16/9" />,
+  },
+};
+export const PlainCategory: Story = { tags: ['!dev'], args: { category: { label: 'News' } } };
+export const OnlyTitle: Story = {
+  tags: ['!dev'],
+  args: { category: undefined, description: undefined, author: undefined, meta: undefined },
+};
+export const Desktop: Story = {
+  tags: ['!dev'],
+  parameters: { desktop: true },
+  args: {
+    actions: <IconButton aria-label="Save the article" icon={Bookmark} variant="secondary" />,
+  },
 };

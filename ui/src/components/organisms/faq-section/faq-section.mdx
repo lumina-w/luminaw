@@ -1,0 +1,284 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import * as FaqSectionStories from './faq-section.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
+import {
+  ComponentTokens,
+  DesktopPreview,
+  PracticeExample,
+  PropsTable,
+  ThemePreview,
+} from '@/foundations/blocks';
+
+<Meta of={FaqSectionStories} />
+
+# FaqSection
+
+## Overview
+
+**Status:** `beta`
+
+A section of questions answers the doubts that stop a person before they decide. It has a [SectionHeader](?path=/docs/molecules-sectionheader--docs) and an [Accordion](?path=/docs/molecules-accordion--docs) with the answers.
+
+## When to use
+
+- **Doubts before buying:** four to ten, near the end of the page.
+- **Help for people who use the product:** write an article for each instead.
+- **Parts of a long form:** Use [Disclosure](?path=/docs/molecules-disclosure--docs) instead.
+
+## Anatomy
+
+1. **Header:** the title of the section, its label, number and introduction.
+2. **Questions:** each one is a button that opens its answer.
+3. **Side text (optional):** what to do when the answer is not there.
+
+<ThemePreview of={FaqSectionStories.Playground} layout="light" />
+
+## Variants
+
+### Questions only
+
+The default.
+
+**When to use:** the page ends with a contact band.
+
+**When not to use:** people write to ask other things.
+
+<ThemePreview of={FaqSectionStories.Playground} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Questions', component: 'Molecules/Accordion' }]} />
+
+### With a side text
+
+`aside`, beside the questions when there is room.
+
+**When to use:** you want the rest of the doubts to reach you.
+
+**When not to use:** it repeats the band under it.
+
+<ThemePreview of={FaqSectionStories.WithAside} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Box', component: 'Molecules/SectionCard' }]} />
+
+### With a full header
+
+`eyebrow`, `index` and `intro`.
+
+**When to use:** a page with numbered sections.
+
+**When not to use:** a short page.
+
+<ThemePreview of={FaqSectionStories.WithHeader} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Header', component: 'Molecules/SectionHeader' }]}
+/>
+
+## Sizes
+
+### Default
+
+One size.
+
+**When to use:** always.
+
+**When not to use:** inside a card.
+
+<ThemePreview of={FaqSectionStories.Playground} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap', token: '--w-gap-2xl' }]} />
+
+## States
+
+### Closed
+
+Every answer is closed at the start.
+
+**When to use:** always.
+
+**When not to use:** there are two questions; write them open.
+
+<ThemePreview of={FaqSectionStories.Playground} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Question', component: 'Molecules/Accordion' }]} />
+
+### Open
+
+One answer at a time: opening one closes the other.
+
+**When to use:** the person chose it.
+
+**When not to use:** the answer needs a page of its own; link to it.
+
+<ThemePreview of={FaqSectionStories.Open} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Answer', component: 'Molecules/Accordion' }]} />
+
+## Responsive
+
+The side text follows the width of the container.
+
+### Phone
+
+The side text goes under the questions.
+
+**Applies:** container below 768 px.
+
+**Behaviour:** `stack`.
+
+<ThemePreview of={FaqSectionStories.WithAside} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Columns at phone', value: '1' }]} />
+
+### Tablet
+
+The same, wider.
+
+**Applies:** container from 768 to 895 px.
+
+**Behaviour:** `stack`.
+
+<ThemePreview of={FaqSectionStories.WithAside} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Columns at tablet', value: '1' }]} />
+
+### Desktop
+
+The side text stays in view beside the questions.
+
+**Applies:** container from 896 px.
+
+**Behaviour:** `row`.
+
+<DesktopPreview of={FaqSectionStories.Desktop} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap between columns', token: '--w-gap-5xl' }]} />
+
+## Shared tokens
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Header', component: 'Molecules/SectionHeader' },
+    { part: 'Questions', component: 'Molecules/Accordion' },
+  ]}
+/>
+
+## Props
+
+<PropsTable of={FaqSectionStories} />
+
+`faqJsonLd(items)` gives the data that search engines read. Put it in the page as JSON, with `answerText` in the questions you want there.
+
+## Accessibility
+
+- [1.3.1 Info and Relationships](https://www.w3.org/TR/WCAG22/#info-and-relationships). Structure shown visually is also in the markup. Each question is a level 3 heading under the one of the section.
+- [4.1.2 Name, Role, Value](https://www.w3.org/TR/WCAG22/#name-role-value). Controls expose their name, role and state. Each question is a button that says whether its answer is open.
+
+<table>
+  <thead>
+    <tr>
+      <th>Key</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <kbd>Tab</kbd>
+      </td>
+      <td>Moves the focus to the next question.</td>
+    </tr>
+    <tr>
+      <td>
+        <kbd>Enter or Space</kbd>
+      </td>
+      <td>Opens or closes the answer.</td>
+    </tr>
+    <tr>
+      <td>
+        <kbd>Arrow Up and Arrow Down</kbd>
+      </td>
+      <td>Move between the questions.</td>
+    </tr>
+    <tr>
+      <td>
+        <kbd>Home and End</kbd>
+      </td>
+      <td>Go to the first and the last question.</td>
+    </tr>
+  </tbody>
+</table>
+
+## Content
+
+- **Question:** as the person would say it, with a question mark.
+- **Answer:** the answer in the first sentence, then the detail.
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Write what people ask.
+        <PracticeExample>
+          <span>How long does it take?</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Write what you want to say.
+        <PracticeExample>
+          <span>Why are we the best?</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Answer in the first sentence.
+        <PracticeExample>
+          <span>Six weeks on average.</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Go around it.
+        <PracticeExample>
+          <span>It depends on many factors.</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Put the most asked first.
+        <PracticeExample>
+          <span>Time, price, support</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Order them by letter.
+        <PracticeExample>
+          <span>After, before, cost</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Keep it to ten.
+        <PracticeExample>
+          <span>Four to ten questions</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Put the whole help there.
+        <PracticeExample>
+          <span>Forty questions</span>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>

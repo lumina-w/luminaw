@@ -1,0 +1,263 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import * as ArticleHeaderStories from './article-header.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
+import {
+  ComponentTokens,
+  DesktopPreview,
+  PracticeExample,
+  PropsTable,
+  ThemePreview,
+} from '@/foundations/blocks';
+
+<Meta of={ArticleHeaderStories} />
+
+# ArticleHeader
+
+## Overview
+
+**Status:** `beta`
+
+The header of an article says what it is about, who wrote it and how long it takes. It has an [Eyebrow](?path=/docs/atoms-eyebrow--docs) with a [Link](?path=/docs/atoms-link--docs), a [Heading](?path=/docs/atoms-heading--docs), a summary in [Text](?path=/docs/atoms-text--docs), a [Byline](?path=/docs/molecules-byline--docs) and a [Meta](?path=/docs/molecules-meta--docs).
+
+## When to use
+
+- **The start of an article:** one per page, over its Prose.
+- **An article in a list:** Use [ArticleCard](?path=/docs/molecules-articlecard--docs) instead.
+- **Any other page:** Use [PageIntro](?path=/docs/molecules-pageintro--docs) instead.
+
+## Anatomy
+
+1. **Category (optional):** the section of the blog.
+2. **Title:** what the article is about.
+3. **Summary (optional):** one or two sentences.
+4. **Author and facts (optional):** who, when and how long.
+5. **Actions (optional):** save or share.
+6. **Cover (optional):** the picture of the article.
+
+<ThemePreview of={ArticleHeaderStories.Playground} layout="light" />
+
+## Variants
+
+### With author and facts
+
+The line between two borders.
+
+**When to use:** every article with an author.
+
+**When not to use:** a note of the company with no author.
+
+<ThemePreview of={ArticleHeaderStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Borders', token: '--w-color-border-default', utility: 'border-border' },
+    { part: 'Space in the line', token: '--w-inset-lg' },
+  ]}
+/>
+
+### With actions
+
+`actions`, at the end of the line.
+
+**When to use:** the person can save or share.
+
+**When not to use:** there are more than three; use ShareActions.
+
+<ThemePreview of={ArticleHeaderStories.WithActions} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Save', component: 'Atoms/IconButton' }]} />
+
+### With a cover
+
+`cover`, under the line.
+
+**When to use:** the picture explains or sets the tone.
+
+**When not to use:** it is a stock photo.
+
+<ThemePreview of={ArticleHeaderStories.WithCover} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Picture', component: 'Molecules/Figure' }]} />
+
+### Category with no link
+
+`category` with no `href`.
+
+**When to use:** there is no page for it.
+
+**When not to use:** there is one; link to it.
+
+<ThemePreview of={ArticleHeaderStories.PlainCategory} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Category', component: 'Atoms/Eyebrow' }]} />
+
+## Sizes
+
+### Default
+
+One size.
+
+**When to use:** always.
+
+**When not to use:** inside a card.
+
+<ThemePreview of={ArticleHeaderStories.OnlyTitle} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap', token: '--w-gap-lg' }]} />
+
+## States
+
+The header is static; its links and buttons have their own states.
+
+### Default
+
+The only state.
+
+**When to use:** always.
+
+**When not to use:** the article is loading; show a Skeleton.
+
+<ThemePreview of={ArticleHeaderStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Title', component: 'Atoms/Heading', value: 'display-md' }]}
+/>
+
+## Responsive
+
+The line of facts wraps when it does not fit.
+
+### Phone
+
+The facts and the actions go under the author.
+
+**Applies:** container below 768 px.
+
+**Behaviour:** `wrap`.
+
+<ThemePreview of={ArticleHeaderStories.WithActions} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap between lines', token: '--w-gap-md' }]} />
+
+### Tablet
+
+One line, with the actions at the end.
+
+**Applies:** container from 768 to 1023 px.
+
+**Behaviour:** `row`.
+
+<DesktopPreview of={ArticleHeaderStories.Desktop} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap in the line', token: '--w-gap-2xl' }]} />
+
+### Desktop
+
+The same; keep the width of the text of the article.
+
+**Applies:** container from 1024 px.
+
+**Behaviour:** `row`.
+
+<DesktopPreview of={ArticleHeaderStories.Desktop} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap in the line', token: '--w-gap-2xl' }]} />
+
+## Shared tokens
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Summary', component: 'Atoms/Text', value: 'lead' },
+    { part: 'Author', component: 'Molecules/Byline' },
+    { part: 'Facts', component: 'Molecules/Meta' },
+  ]}
+/>
+
+## Props
+
+<PropsTable of={ArticleHeaderStories} />
+
+`author` takes the props of Byline and `meta` the items of Meta.
+
+## Accessibility
+
+- [1.3.1 Info and Relationships](https://www.w3.org/TR/WCAG22/#info-and-relationships). Structure shown visually is also in the markup. The title is the level 1 heading of the page.
+- [2.4.4 Link Purpose (In Context)](https://www.w3.org/TR/WCAG22/#link-purpose-in-context). The purpose of a link is clear from its text or context. The link of the category has its name.
+
+ArticleHeader has no keyboard interaction.
+
+## Content
+
+- **Title:** what the reader will learn, up to twelve words.
+- **Summary:** why to read it, with no repetition of the title.
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Say what the reader learns.
+        <PracticeExample>
+          <span>How to protect an API</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Hide it.
+        <PracticeExample>
+          <span>You will not believe this</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Say how long it takes.
+        <PracticeExample>
+          <span>6 min</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Leave the reader guessing.
+        <PracticeExample>
+          <span>A long read</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Write the whole date.
+        <PracticeExample>
+          <span>December 9, 2026</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Write it in numbers.
+        <PracticeExample>
+          <span>12/09/26</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Use a cover that explains.
+        <PracticeExample>
+          <span>A diagram of the limit</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Decorate.
+        <PracticeExample>
+          <span>Hands on a keyboard</span>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>

@@ -1,70 +1,86 @@
-import type { ReactNode } from 'react';
 import { ArrowRight } from 'lucide-react';
-import { Button } from '@/components/atoms/button';
+import type { ComponentProps, ReactNode } from 'react';
+import { Button } from '@/components/atoms/button/button';
 import { Eyebrow } from '@/components/atoms/eyebrow/eyebrow';
-import { Heading } from '@/components/atoms/heading';
-import { Text } from '@/components/atoms/text';
+import { Heading } from '@/components/atoms/heading/heading';
+import { Text } from '@/components/atoms/text/text';
 import { Byline, type BylineProps } from '@/components/molecules/byline/byline';
-import { Figure } from '@/components/molecules/figure/figure';
+import { Figure, type FigureProps } from '@/components/molecules/figure/figure';
 import { Meta, type MetaItem } from '@/components/molecules/meta/meta';
 import { cn } from '@/lib/cn';
+import { stretchedLink } from '@/lib/stretched-link';
 
-export interface FeaturedPostProps {
-  title: string;
-  href: string;
+export interface FeaturedPostProps extends Omit<ComponentProps<'article'>, 'title' | 'children'> {
+  /** Any other visual in place of the image, such as a drawing. */
+  art?: ReactNode;
+  /** Who wrote it. */
+  author?: BylineProps;
+  /** What it is about, in one or two sentences. */
+  description?: ReactNode;
   /** "Featured", or the category. */
   eyebrow?: ReactNode;
-  description?: ReactNode;
-  image?: { src: string; alt: string };
-  /** Any visual in place of an image (generative cover art). */
-  art?: ReactNode;
-  author?: BylineProps;
-  meta?: MetaItem[];
-  /** Label of the reading link ("Read the article"). */
-  readLabel: string;
-  /** Heading level of the title (default 2). */
+  /** The address of the article. */
+  href: string;
+  /** The cover. */
+  image?: Pick<FigureProps, 'alt' | 'src'>;
+  /** The level of the title. */
   level?: 2 | 3;
-  className?: string;
+  /** The date, the time it takes to read and similar facts. */
+  meta?: MetaItem[];
+  /** The text of the button, such as "Read the article". */
+  readLabel: string;
+  /** The title of the article; it is the link of the whole block. */
+  title: string;
 }
 
-/** The lead story of a blog home: a large visual beside its title, standfirst and author. */
+/** The main story of a blog: a large picture beside its title, summary and author. */
 export function FeaturedPost({
-  title,
-  href,
-  eyebrow,
-  description,
-  image,
   art,
   author,
+  className,
+  description,
+  eyebrow,
+  href,
+  image,
+  level = 2,
   meta,
   readLabel,
-  level = 2,
-  className,
+  title,
+  ...props
 }: FeaturedPostProps) {
-  const visual =
-    art ?? (image != null ? <Figure src={image.src} alt={image.alt} ratio="16/9" /> : undefined);
+  const visual = art ?? (image && <Figure {...image} ratio="16/9" />);
   return (
-    <article className={cn('w-featured-post', className)}>
-      {visual != null ? <div className="w-featured-post__visual">{visual}</div> : undefined}
-      <div className="w-featured-post__body">
-        {eyebrow != null ? <Eyebrow>{eyebrow}</Eyebrow> : undefined}
-        <Heading level={level} variant="heading-xl">
-          <a className="w-featured-post__link" href={href}>
-            {title}
-          </a>
-        </Heading>
-        {description != null ? (
-          <Text asChild variant="body-lg" tone="secondary">
-            <div>{description}</div>
-          </Text>
-        ) : undefined}
-        {author != null ? (
-          <Byline {...author} className={cn('relative z-(--w-z-index-raised)', author.className)} />
-        ) : undefined}
-        {meta != null && meta.length > 0 ? <Meta items={meta} /> : undefined}
-        <Button asChild variant="secondary" icon={ArrowRight}>
-          <span aria-hidden="true">{readLabel}</span>
-        </Button>
+    <article className={cn('group @container relative min-w-0', className)} {...props}>
+      <div
+        className={cn(
+          'grid items-center gap-(--w-gap-2xl)',
+          Boolean(visual) && '@3xl:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] @3xl:gap-(--w-gap-4xl)',
+        )}
+      >
+        {visual && <div className="min-w-0">{visual}</div>}
+        <div className="grid min-w-0 justify-items-start gap-(--w-gap-md)">
+          {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
+          <Heading level={level} variant="heading-xl">
+            <a className={stretchedLink} href={href}>
+              {title}
+            </a>
+          </Heading>
+          {description && (
+            <Text asChild variant="body-lg" tone="secondary">
+              <div>{description}</div>
+            </Text>
+          )}
+          {author && (
+            <Byline
+              {...author}
+              className={cn('relative z-(--w-z-index-raised)', author.className)}
+            />
+          )}
+          {meta && meta.length > 0 && <Meta items={meta} />}
+          <Button asChild variant="secondary" icon={ArrowRight}>
+            <span aria-hidden="true">{readLabel}</span>
+          </Button>
+        </div>
       </div>
     </article>
   );
