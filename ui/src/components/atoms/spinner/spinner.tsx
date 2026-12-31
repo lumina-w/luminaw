@@ -14,6 +14,7 @@ export interface SpinnerProps extends Omit<HTMLAttributes<HTMLSpanElement>, 'chi
    * that already says it is busy (`aria-busy`).
    */
   label?: string;
+  /** The wrapping `span`. */
   ref?: Ref<HTMLSpanElement>;
   /** The ring size: `sm` (16 px) inside a control, `md` (20 px) alone in a region. */
   size?: SpinnerSize;

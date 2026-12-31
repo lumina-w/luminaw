@@ -23,6 +23,7 @@ interface IconBaseProps extends Omit<
    * name. Without it the icon is decorative and `aria-hidden`.
    */
   label?: string;
+  /** The `svg` element. */
   ref?: Ref<SVGSVGElement>;
   /** The square glyph size: the `icon-sm` (16 px), `icon-md` (20 px) or `icon-lg` (24 px) token. */
   size?: IconSize;

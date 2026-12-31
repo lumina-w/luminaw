@@ -37,7 +37,7 @@ describe('FloatingButton', () => {
     await userEvent.tab();
     const link = screen.getByRole('link', { name: 'Help' });
     expect(link).toHaveFocus();
-    expect(link).toHaveClass('size-(--w-size-fab)', 'focus-visible:outline-border-emphasis');
+    expect(link).toHaveClass('size-(--w-size-fab)');
     expect(link.className).not.toMatch(/outline-none|outline-0/);
   });
 
@@ -48,7 +48,7 @@ describe('FloatingButton', () => {
       ['text-primary', 'bg-surface'],
       ['text-link', 'bg-surface'],
       ['border-strong', 'bg-surface'],
-      ['border-emphasis', 'bg-canvas'],
+      ['focus-ring', 'bg-canvas'],
     ] as const;
     for (const mode of modes)
       for (const [foreground, background] of pairs)

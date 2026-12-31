@@ -144,7 +144,7 @@ A pointer is over a secondary button: its border and icon turn blue.
 
 ### Focus
 
-The link has keyboard focus and shows an ink outline, visible over any content.
+The link has keyboard focus and shows the 2 px focus outline.
 
 **When to use:** shown by the browser when it is reached with the keyboard.
 
@@ -156,12 +156,8 @@ The link has keyboard focus and shows an ink outline, visible over any content.
   componentColumn
   rows={[
     { part: 'Focus outline width', token: '--w-focus-ring-width' },
-    { part: 'Focus outline offset', utility: 'focus-visible:outline-offset-3', value: '3 px' },
-    {
-      part: 'Focus outline colour',
-      token: '--w-color-border-emphasis',
-      utility: 'focus-visible:outline-border-emphasis',
-    },
+    { part: 'Focus outline offset', token: '--w-focus-ring-offset' },
+    { part: 'Focus outline colour', token: '--w-color-focus-ring', utility: 'outline-focus' },
   ]}
 />
 
@@ -235,7 +231,7 @@ Nothing changes.
 - [1.4.11 Non-text Contrast](https://www.w3.org/TR/WCAG22/#non-text-contrast). User interface components have 3:1 against their surroundings. The icon, the outline and the focus have it, in both themes.
 - [2.1.1 Keyboard](https://www.w3.org/TR/WCAG22/#keyboard). Every function works from a keyboard. It is a native link, followed with Enter.
 - [2.4.4 Link Purpose (In Context)](https://www.w3.org/TR/WCAG22/#link-purpose-in-context). The purpose of a link is clear from its text or context. `aria-label` says where it goes.
-- [2.4.7 Focus Visible](https://www.w3.org/TR/WCAG22/#focus-visible). A focused control shows a visible indicator. A 2 px ink outline, offset 3 px.
+- [2.4.7 Focus Visible](https://www.w3.org/TR/WCAG22/#focus-visible). A focused control shows a visible indicator. A 2 px outline of `focus-ring`, offset 2 px.
 - [2.5.8 Target Size (Minimum)](https://www.w3.org/TR/WCAG22/#target-size-minimum). A target is at least 24 by 24 CSS pixels. It is 56 px wide and high.
 - [4.1.2 Name, Role, Value](https://www.w3.org/TR/WCAG22/#name-role-value). Controls expose their name, role and state. It is a link with a name.
 

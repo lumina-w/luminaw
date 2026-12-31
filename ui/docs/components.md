@@ -502,9 +502,9 @@ renders inside it, so toasts stay above the backdrop and can be closed.
 For messages that belong to the page flow, use `Notice`.
 
 Disabled controls require `disabledReason`, which explains why the action is unavailable.
-The reason appears in a tooltip and contributes to the accessible description. Disabled buttons,
-icon buttons and filter chips remain keyboard focusable while blocking activation; native form
-controls retain their disabled behavior and their tooltip wrapper can receive keyboard focus.
+The reason appears in a tooltip and contributes to the accessible description. Disabled atoms, form
+controls included, remain keyboard focusable while blocking activation; `DateInput` and the search
+field still use the native attribute, and their tooltip wrapper can receive keyboard focus.
 
 ## Date input
 

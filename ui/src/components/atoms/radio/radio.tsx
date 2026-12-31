@@ -6,10 +6,12 @@ import { checkFocusClasses, checkInputClasses, checkRowClasses } from '@/lib/con
 import type { DisabledState } from '@/lib/disabled';
 import { inactiveCheck, InactiveTooltip, useInactive } from '@/lib/inactive';
 
-export type RadioProps = Omit<ComponentProps<'input'>, 'type' | 'disabled'> &
+export type RadioProps = Omit<ComponentProps<'input'>, 'type' | 'disabled' | 'value'> &
   DisabledState & {
     /** The visible text; the whole row is the hit area. */
     children: ReactNode;
+    /** What the form sends when this option is chosen. */
+    value?: ComponentProps<'input'>['value'];
   };
 
 // A native radio, invisible over its row, drives the circle drawn beside it.

@@ -8,12 +8,14 @@ import { checkInputClasses } from '@/lib/control-classes';
 import type { DisabledState } from '@/lib/disabled';
 import { inactiveCheck, InactiveTooltip, useInactive } from '@/lib/inactive';
 
-export type ChoiceChipProps = Omit<ComponentProps<'input'>, 'type' | 'disabled'> &
+export type ChoiceChipProps = Omit<ComponentProps<'input'>, 'type' | 'disabled' | 'value'> &
   DisabledState & {
     /** The visible text; it names the option. */
     children: ReactNode;
     /** `radio` picks one option of a group; `checkbox` picks several. */
     type?: 'radio' | 'checkbox';
+    /** What the form sends when this option is chosen. */
+    value?: ComponentProps<'input'>['value'];
   };
 
 export function ChoiceChip({

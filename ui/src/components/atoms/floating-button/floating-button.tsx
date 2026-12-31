@@ -45,7 +45,7 @@ export function FloatingButton({
       rel={externalRel(target, rel)}
       target={target}
       className={cn(
-        'inline-flex size-(--w-size-fab) items-center justify-center rounded-control no-underline shadow-(--w-shadow-floating) transition-[background-color,border-color,color] duration-(--w-duration-base) ease-standard focus-visible:outline-offset-3 focus-visible:outline-border-emphasis',
+        'inline-flex size-(--w-size-fab) items-center justify-center rounded-control no-underline shadow-(--w-shadow-floating) transition-[background-color,border-color,color] duration-(--w-duration-base) ease-standard',
         variantClasses[variant],
         className,
       )}

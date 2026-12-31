@@ -6,6 +6,8 @@ export interface LabelProps extends ComponentProps<'label'> {
   children: ReactNode;
   /** Softens the label together with its unavailable field; it still reads at 4.5:1. */
   disabled?: boolean;
+  /** The `id` of the field it names. */
+  htmlFor?: string;
   /** The word after the label of an optional field (Optional), in the product's language. */
   optionalText?: string;
   /**
