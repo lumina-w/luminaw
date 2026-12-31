@@ -1,0 +1,350 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Meter } from '@/components/atoms/meter';
+import { ProgressBar } from '@/components/atoms/progress-bar';
+import * as MeterStories from './meter.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
+import { ComponentTokens, PracticeExample, PropsTable, ThemePreview } from '@/foundations/blocks';
+
+<Meta of={MeterStories} />
+
+# Meter
+
+## Overview
+
+**Status:** `beta`
+
+A meter shows where an amount falls against a target window: under it, inside it or over it. The two marks on the track are the start and the end of the window, and the fill takes the colour of the zone it reaches. Its label and its value in words are [Text](?path=/docs/atoms-text--docs).
+
+## When to use
+
+- **An amount with a lower and an upper limit:** messages sent today against a daily range, storage used against a healthy band.
+- **Progress towards an end:** Use [ProgressBar](?path=/docs/atoms-progressbar--docs) instead; more is always better there, and here it is not.
+- **A figure with no window:** Use [Stat](?path=/docs/molecules-stat--docs) instead.
+
+## Anatomy
+
+1. **Label:** what is measured; it names the meter.
+2. **Value in words:** `valueText`, beside the label, in the tone of the zone.
+3. **Track:** the whole scale, from `min` to `max`.
+4. **Fill:** the value, from the start of the scale, in the tone of the zone.
+5. **Window marks:** two lines at `low` and `high`, taller than the track.
+
+<ThemePreview of={MeterStories.Playground} layout="light" />
+
+## Variants
+
+The variant is the zone the value falls in; the meter works it out from `value`, `low` and `high`.
+
+### Under
+
+`value` below `low`: the `warning` tone.
+
+**When to use:** the amount has not reached the window yet.
+
+**When not to use:** an amount that is fine when it is low; put `low` at `min`.
+
+<ThemePreview of={MeterStories.Under} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Fill', token: '--w-color-status-warning' },
+    { part: 'Value in words', token: '--w-color-status-warning' },
+  ]}
+/>
+
+### Inside
+
+`value` from `low` to `high`, both included: the `success` tone.
+
+**When to use:** the amount is where it should be.
+
+**When not to use:** an amount with no target; use a Stat.
+
+<ThemePreview of={MeterStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Fill', token: '--w-color-status-success' },
+    { part: 'Value in words', token: '--w-color-status-success' },
+  ]}
+/>
+
+### Over
+
+`value` above `high`: the `danger` tone.
+
+**When to use:** going past the window has a cost, such as a blocked account.
+
+**When not to use:** an amount where more is better; use a ProgressBar.
+
+<ThemePreview of={MeterStories.Over} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Fill', token: '--w-color-status-danger' },
+    { part: 'Value in words', token: '--w-color-status-danger' },
+  ]}
+/>
+
+## Sizes
+
+Meter has one size.
+
+### Default
+
+The track is `meter` high and as wide as its container.
+
+**When to use:** every meter.
+
+**When not to use:** a decorative line; use a Divider.
+
+<ThemePreview of={MeterStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Track height', token: '--w-size-meter', utility: 'h-(--w-size-meter)' },
+    { part: 'Corner', token: '--w-radius-mark', utility: 'rounded-(--w-radius-mark)' },
+  ]}
+/>
+
+## States
+
+The fill moves to a new value over `duration-moderate`, and at once under `prefers-reduced-motion: reduce`.
+
+### Empty
+
+`value` at `min`: the track shows no fill, and the words say so.
+
+**When to use:** nothing has been counted yet today.
+
+**When not to use:** the value is unknown or loading; use a Skeleton.
+
+<ThemePreview of={MeterStories.Empty} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Track', token: '--w-color-bg-subtle' },
+    { part: 'Track edge', token: '--w-color-border-strong', utility: 'outline-border-strong' },
+  ]}
+/>
+
+### Past the scale
+
+`value` above `max`: the fill stops at the end of the track and `valueText` gives the real amount.
+
+**When to use:** an amount that can grow without limit.
+
+**When not to use:** most values land here; raise `max` instead.
+
+<ThemePreview of={MeterStories.Full} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Fill', token: '--w-color-status-danger' }]} />
+
+## Responsive
+
+The track takes the width of its container at every width.
+
+### Phone
+
+The label and the value in words wrap onto two lines when they do not fit on one.
+
+**Applies:** container below 768 px.
+
+**Behaviour:** `wrap`.
+
+<ThemePreview of={MeterStories.Narrow} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Width at phone', value: 'container' }]} />
+
+### Tablet
+
+The label and the value share one line, at the two ends of the track.
+
+**Applies:** container from 768 to 1023 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={MeterStories.Playground} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Width at tablet', value: 'container' }]} />
+
+### Desktop
+
+Nothing changes from the tablet; give the meter a column so the track stays short enough to read at a glance.
+
+**Applies:** container from 1024 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={MeterStories.Playground} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Width at desktop', value: 'container' }]} />
+
+## Shared tokens
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Label', component: 'Atoms/Text', value: 'caption' },
+    { part: 'Window mark', token: '--w-color-text-primary', utility: 'bg-fg' },
+    { part: 'Window mark width', token: '--w-border-width-thick' },
+    { part: 'Gap over the track', token: '--w-gap-xs' },
+    { part: 'Fill movement', token: '--w-duration-moderate' },
+  ]}
+/>
+
+## Props
+
+<PropsTable of={MeterStories} />
+
+`low` and `high` belong to the target, `min` and `max` to the scale: leave room after `high`, so going over the window still moves the fill. `className` goes on the root; set its width there.
+
+## Accessibility
+
+- [1.1.1 Non-text Content](https://www.w3.org/TR/WCAG22/#non-text-content). A drawing has a text alternative. The track is a `meter` named by its label, and `aria-valuetext` carries the value in words.
+- [1.4.1 Use of Color](https://www.w3.org/TR/WCAG22/#use-of-color). Colour is not the only way to tell something. The zone is in `valueText`, in view, and the two marks show the window without any colour.
+- [4.1.2 Name, Role, Value](https://www.w3.org/TR/WCAG22/#name-role-value). A control has a name, a role and a value. `role="meter"` with its label, `aria-valuemin`, `aria-valuemax` and `aria-valuenow`, kept inside the scale.
+
+Meter has no keyboard interaction. Under forced colors the fill takes the system highlight colour and the marks the system text colour.
+
+## Content
+
+- **Label:** what is counted and over what time (Instagram, sent today).
+- **Value in words:** the amount and what it means against the window (12 sent, 8 to go), never the number alone.
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Say what the value means.
+        <PracticeExample>
+          <Meter
+            className="w-56"
+            label="Sent today"
+            value={12}
+            max={40}
+            low={20}
+            high={30}
+            valueText="12 sent, 8 to go"
+          />
+        </PracticeExample>
+      </td>
+      <td>
+        Leave the zone to the colour.
+        <PracticeExample>
+          <Meter
+            className="w-56"
+            label="Sent today"
+            value={12}
+            max={40}
+            low={20}
+            high={30}
+            valueText="12"
+          />
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Leave room after the window.
+        <PracticeExample>
+          <Meter
+            className="w-56"
+            label="Sent today"
+            value={34}
+            max={40}
+            low={20}
+            high={30}
+            valueText="34 sent, 4 over"
+          />
+        </PracticeExample>
+      </td>
+      <td>
+        End the scale where the window ends.
+        <PracticeExample>
+          <Meter
+            className="w-56"
+            label="Sent today"
+            value={34}
+            max={30}
+            low={20}
+            high={30}
+            valueText="34 sent, 4 over"
+          />
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Use a meter for a range.
+        <PracticeExample>
+          <Meter
+            className="w-56"
+            label="Sent today"
+            value={24}
+            max={40}
+            low={20}
+            high={30}
+            valueText="24 sent, on target"
+          />
+        </PracticeExample>
+      </td>
+      <td>
+        Use a meter for progress.
+        <PracticeExample>
+          <Meter
+            className="w-56"
+            label="Course"
+            value={3}
+            max={7}
+            low={7}
+            high={7}
+            valueText="3 of 7 lessons"
+          />
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Show one meter per channel.
+        <PracticeExample>
+          <Meter
+            className="w-56"
+            label="Sent today"
+            value={22}
+            max={40}
+            low={20}
+            high={30}
+            valueText="22 sent, on target"
+          />
+        </PracticeExample>
+      </td>
+      <td>
+        Add up channels that have their own limits.
+        <PracticeExample>
+          <Meter
+            className="w-56"
+            label="All channels"
+            value={61}
+            max={90}
+            low={40}
+            high={60}
+            valueText="61 sent"
+          />
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>

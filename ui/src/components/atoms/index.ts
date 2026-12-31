@@ -59,6 +59,8 @@ export type { TextareaProps } from '@/components/atoms/textarea';
 export { Select } from '@/components/atoms/select';
 export type { SelectOption, SelectProps } from '@/components/atoms/select';
 export { Kbd } from '@/components/atoms/kbd';
+export { Meter } from '@/components/atoms/meter';
+export type { MeterProps, MeterZone } from '@/components/atoms/meter';
 export { ProgressBar } from '@/components/atoms/progress-bar';
 export type { ProgressBarProps } from '@/components/atoms/progress-bar';
 export { VisuallyHidden } from '@/components/atoms/visually-hidden';
