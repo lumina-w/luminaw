@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 import { Row } from '@/components/molecules/row/row';
-import { FilterBar } from '@/components/molecules/chip-list/chip-list';
+import { FilterBar } from '@/components/molecules/filter-bar';
 import { Pagination } from '@/components/molecules/pagination/pagination';
 import { SectionCard } from '@/components/molecules/section-card/section-card';
 import { PageHeader } from '@/components/organisms/page-header/page-header';

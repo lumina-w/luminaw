@@ -1,25 +1,52 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Modes } from '@/components/story-kit';
-import { SocialLinks } from '@/components/molecules/social-links/social-links';
+import { SocialLinks } from '@/components/molecules/social-links';
 
+// Only Docs and Playground are listed; the other stories are tested and shown by the Docs page.
 const meta = {
   title: 'Molecules/SocialLinks',
-  tags: ['experimental'],
   component: SocialLinks,
+  tags: ['beta'],
+  args: {
+    label: 'Our profiles',
+    links: [
+      { href: '#github', icon: 'logo-github', label: 'GitHub' },
+      { href: '#linkedin', icon: 'logo-linkedin', label: 'LinkedIn' },
+    ],
+  },
 } satisfies Meta<typeof SocialLinks>;
+
 export default meta;
-type Story = StoryObj;
-export const Default: Story = {
-  render: () => (
-    <Modes>
-      <SocialLinks
-        label="Social profiles"
-        links={[
-          { href: 'https://github.com', label: 'GitHub', icon: 'logo-github' },
-          { href: 'https://linkedin.com', label: 'LinkedIn', icon: 'logo-linkedin' },
-          { href: 'https://instagram.com', label: 'Instagram', icon: 'logo-instagram' },
-        ]}
-      />
-    </Modes>
-  ),
+type Story = StoryObj<typeof meta>;
+
+export const Playground: Story = {};
+
+export const Single: Story = {
+  tags: ['!dev'],
+  args: { links: [{ href: '#github', icon: 'logo-github', label: 'GitHub' }] },
+};
+export const Hover: Story = {
+  tags: ['!dev'],
+  parameters: { pseudo: { hover: ['li:first-child a'] } },
+};
+export const Focus: Story = {
+  tags: ['!dev'],
+  parameters: { pseudo: { focusVisible: ['li:first-child a'] } },
+};
+export const Narrow: Story = {
+  tags: ['!dev'],
+  args: {
+    links: [
+      { href: '#github', icon: 'logo-github', label: 'GitHub' },
+      { href: '#linkedin', icon: 'logo-linkedin', label: 'LinkedIn' },
+      { href: '#x', icon: 'logo-x', label: 'X' },
+      { href: '#facebook', icon: 'logo-facebook', label: 'Facebook' },
+    ],
+  },
+  decorators: [
+    (Story) => (
+      <div className="w-40">
+        <Story />
+      </div>
+    ),
+  ],
 };

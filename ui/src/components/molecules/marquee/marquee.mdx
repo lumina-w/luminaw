@@ -1,0 +1,244 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import * as MarqueeStories from './marquee.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
+import { ComponentTokens, PracticeExample, PropsTable, ThemePreview } from '@/foundations/blocks';
+
+<Meta of={MarqueeStories} />
+
+# Marquee
+
+## Overview
+
+**Status:** `beta`
+
+A marquee moves a few words across the page without end.
+
+Marquee renders no other component.
+
+## When to use
+
+- **A band of a landing page:** what the company does, in a few words.
+- **Words the person must read:** Use [ChipList](?path=/docs/molecules-chiplist--docs) instead.
+
+## Anatomy
+
+1. **Band:** a named group that hides what leaves it.
+2. **Words:** a list; its second copy is hidden from assistive technology.
+
+<ThemePreview of={MarqueeStories.Playground} layout="light" />
+
+## Variants
+
+It has one look.
+
+### Several words
+
+The band is full of words.
+
+**When to use:** four or more words.
+
+**When not to use:** sentences.
+
+<ThemePreview of={MarqueeStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Text', token: '--w-color-text-link', utility: 'text-link' },
+    { part: 'Space between words', token: '--w-space-4', utility: 'px-4' },
+  ]}
+/>
+
+### Few words
+
+The words spread over the band.
+
+**When to use:** two or three words.
+
+**When not to use:** one word.
+
+<ThemePreview of={MarqueeStories.Few} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Copy', utility: 'w-1/2', value: 'half of the track' }]}
+/>
+
+## Sizes
+
+### Default
+
+The type is the one around it.
+
+**When to use:** every band.
+
+**When not to use:** a title.
+
+<ThemePreview of={MarqueeStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Text', token: '--w-color-text-link', utility: 'text-link' }]}
+/>
+
+## States
+
+Marquee is static: it has no hover, focus or pressed state.
+
+### Default
+
+The only state.
+
+**When to use:** always.
+
+**When not to use:** links or controls; they would move under the pointer.
+
+<ThemePreview of={MarqueeStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Loop', utility: 'w-marquee', value: '24 s' },
+    { part: 'Reduced motion', utility: 'motion-reduce:hidden', value: 'one copy, still' },
+  ]}
+/>
+
+## Responsive
+
+### Phone
+
+The band takes the width of its container.
+
+**Applies:** container below 768 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={MarqueeStories.Narrow} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Track', utility: 'min-w-[200%]', value: 'two bands' }]}
+/>
+
+### Tablet
+
+Nothing changes.
+
+**Applies:** container from 768 to 1023 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={MarqueeStories.Narrow} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Track', utility: 'min-w-[200%]', value: 'two bands' }]}
+/>
+
+### Desktop
+
+Nothing changes.
+
+**Applies:** container from 1024 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={MarqueeStories.Narrow} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Track', utility: 'min-w-[200%]', value: 'two bands' }]}
+/>
+
+## Shared tokens
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Overflow', utility: 'overflow-hidden', value: 'hidden' }]}
+/>
+
+## Props
+
+<PropsTable of={MarqueeStories} />
+
+Every attribute of the native `div` passes through.
+
+## Accessibility
+
+- [1.3.1 Info and Relationships](https://www.w3.org/TR/WCAG22/#info-and-relationships). Structure shown visually is also in the markup. It is a named group with a list, read once.
+- [2.3.3 Animation from Interactions](https://www.w3.org/TR/WCAG22/#animation-from-interactions). Motion can be turned off. Under reduced motion the words stand still and wrap.
+
+Marquee has no keyboard interaction.
+
+## Content
+
+- **Words:** one or two each, in sentence case.
+- **Name:** what the words are: What we do.
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Use it once per page.
+        <PracticeExample>
+          <code>{'<Marquee />'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Stack several.
+        <PracticeExample>
+          <code>{'<Marquee /><Marquee />'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Repeat what the page says.
+        <PracticeExample>
+          <code>{`items={['Design', 'Code']}`}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Say it only here.
+        <PracticeExample>
+          <code>{`items={['Closed on Monday']}`}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Keep it decorative.
+        <PracticeExample>
+          <code>{`items={['Design']}`}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Put a link in it.
+        <PracticeExample>
+          <code>{`items={['See prices']}`}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Name the group.
+        <PracticeExample>
+          <code>{'label="What we do"'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Describe the effect.
+        <PracticeExample>
+          <code>{'label="Moving text"'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>

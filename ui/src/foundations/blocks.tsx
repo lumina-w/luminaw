@@ -52,6 +52,7 @@ import {
   User,
   UserPlus,
   Users,
+  ChevronRight,
   X,
 } from 'lucide-react';
 import { brandFiles, brands, type BrandFile, type BrandName } from '@/brands';
@@ -1019,6 +1020,7 @@ export function IconCatalog() {
     User,
     UserPlus,
     Users,
+    ChevronRight,
     X,
   };
   return (

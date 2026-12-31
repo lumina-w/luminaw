@@ -63,6 +63,8 @@ All notable changes to `@lumina-w/w-ui` are documented here, in
 ### Removed
 
 - **Breaking.** The `w-icon-button` classes and the `IconButtonSize` type.
+- **Breaking.** The `w-breadcrumbs`, `w-section-header`, `w-page-intro`, `w-social-links` and
+  `w-chip-list` classes, and the `w-marquee__*` parts.
 - **Breaking.** The `w-byline`, `w-meta`, `w-quote`, `w-bento`, `w-row`, `w-floating-actions`,
   `w-project-brief` and `w-logo` classes.
 - **Breaking.** The `w-input`, `w-password-input`, `w-textarea`, `w-check`, `w-switch`, `w-slider` and `w-select` classes.

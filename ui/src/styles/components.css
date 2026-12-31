@@ -537,31 +537,6 @@
     }
   }
 
-  .w-section-header,
-  .w-page-intro {
-    display: grid;
-    gap: var(--w-gap-lg);
-  }
-  .w-section-header__label {
-    display: flex;
-    align-items: baseline;
-    gap: var(--w-gap-md);
-  }
-  .w-section-header__intro,
-  .w-page-intro__body {
-    color: var(--w-color-text-secondary);
-  }
-  .w-social-links ul,
-  .w-chip-list {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--w-gap-xs);
-    padding: 0;
-    margin: 0;
-    list-style: none;
-  }
-
   .w-card {
     padding: var(--w-inset-2xl);
     background: var(--w-color-bg-surface);
@@ -967,28 +942,9 @@
     flex-wrap: wrap-reverse;
     gap: var(--w-gap-xs);
   }
-  .w-marquee__viewport {
-    overflow: hidden;
-  }
-  .w-marquee__track,
-  .w-marquee__track ul {
-    display: flex;
-    width: max-content;
-  }
-  .w-marquee__track {
-    min-width: 200%;
-    color: var(--w-color-text-link);
+  /* The two copies of the Marquee text cross the page once per loop. */
+  .w-marquee {
     animation: w-marquee-scroll 24s linear infinite;
-  }
-  .w-marquee__track ul {
-    width: 50%;
-    flex-shrink: 0;
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-  .w-marquee__track li {
-    padding-inline: var(--w-inset-lg);
   }
   .w-pagination button {
     transition:
@@ -1044,18 +1000,8 @@
     }
   }
   @media (prefers-reduced-motion: reduce) {
-    .w-marquee__viewport {
-      overflow-x: auto;
-    }
-    .w-marquee__track {
-      min-width: 0;
+    .w-marquee {
       animation: none;
-    }
-    .w-marquee__track ul {
-      width: max-content;
-    }
-    .w-marquee__track ul[aria-hidden='true'] {
-      display: none;
     }
   }
 
@@ -1108,43 +1054,6 @@
   }
   .w-page-loader[data-active] .w-page-loader__fill {
     animation: w-fill var(--w-duration-page) var(--w-easing-standard) forwards;
-  }
-
-  .w-breadcrumbs__list {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--w-gap-xs);
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    font-family: var(--w-font-meta-family);
-    font-size: var(--w-font-meta-size);
-    font-weight: var(--w-font-meta-weight);
-    letter-spacing: var(--w-font-meta-letter-spacing);
-    line-height: var(--w-font-meta-line-height);
-    text-transform: uppercase;
-  }
-  .w-breadcrumbs__item {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--w-gap-xs);
-  }
-  .w-breadcrumbs__item a {
-    display: inline-flex;
-    align-items: center;
-    line-height: inherit;
-  }
-  .w-breadcrumbs__item + .w-breadcrumbs__item::before {
-    content: '/';
-    color: var(--w-color-text-secondary);
-  }
-  .w-breadcrumbs__current {
-    display: inline-flex;
-    align-items: center;
-    font-size: var(--w-font-body-sm-size);
-    line-height: inherit;
-    color: var(--w-color-text-link);
   }
 
   /* The rule is an inset shadow, not a border, so the selected bar can cover it without

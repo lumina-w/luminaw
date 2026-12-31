@@ -1,0 +1,328 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import * as BreadcrumbsStories from './breadcrumbs.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
+import { ComponentTokens, PracticeExample, PropsTable, ThemePreview } from '@/foundations/blocks';
+
+<Meta of={BreadcrumbsStories} />
+
+# Breadcrumbs
+
+## Overview
+
+**Status:** `beta`
+
+Breadcrumbs show the path from the home page to the current one, above its title.
+
+Each step is a [Link](?path=/docs/atoms-link--docs) in the [Text](?path=/docs/atoms-text--docs) style `body-sm`, with an [Icon](?path=/docs/atoms-icon--docs) between steps.
+
+## When to use
+
+- **A page two or more levels deep:** an article, a setting.
+- **The sections of one page:** Use [Tabs](?path=/docs/molecules-tabs--docs) instead.
+
+## Anatomy
+
+1. **Step:** a link to a page above.
+2. **Chevron:** between two steps, hidden from assistive technology.
+3. **Current page:** the last step, text in the link colour.
+
+<ThemePreview of={BreadcrumbsStories.Playground} layout="light" />
+
+## Variants
+
+The path has as many steps as the page is deep.
+
+### Three steps
+
+Home, a section and the page.
+
+**When to use:** an article or a detail.
+
+**When not to use:** more than four steps.
+
+<ThemePreview of={BreadcrumbsStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Step', component: 'Atoms/Link', token: '--w-color-text-secondary' },
+    { part: 'Chevron', component: 'Atoms/Icon', token: '--w-size-icon-sm', value: 'sm' },
+    { part: 'Current page', token: '--w-color-text-link', utility: 'text-link' },
+  ]}
+/>
+
+### Two steps
+
+Home and the page.
+
+**When to use:** a section.
+
+**When not to use:** the home page itself.
+
+<ThemePreview of={BreadcrumbsStories.TwoSteps} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Current page', token: '--w-color-text-link', utility: 'text-link' }]}
+/>
+
+### A step with no page
+
+A step without `href` is plain text.
+
+**When to use:** a group that has no page of its own.
+
+**When not to use:** a page that exists.
+
+<ThemePreview of={BreadcrumbsStories.NoLink} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Step', token: '--w-color-text-secondary', utility: 'text-fg-muted' }]}
+/>
+
+## Sizes
+
+### Default
+
+One size.
+
+**When to use:** every path.
+
+**When not to use:** a menu.
+
+<ThemePreview of={BreadcrumbsStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Type', component: 'Atoms/Text', token: '--w-font-body-sm-size', value: 'body-sm' },
+  ]}
+/>
+
+## States
+
+Only the links have states.
+
+### Default
+
+Nothing is over it.
+
+**When to use:** always.
+
+**When not to use:** an action.
+
+<ThemePreview of={BreadcrumbsStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Step', component: 'Atoms/Link', token: '--w-color-text-secondary' }]}
+/>
+
+### Hover
+
+A pointer is over a step: its line grows.
+
+**When to use:** shown by the browser.
+
+**When not to use:** the current page.
+
+<ThemePreview of={BreadcrumbsStories.Hover} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Step', component: 'Atoms/Link', token: '--w-color-text-primary' }]}
+/>
+
+### Focus
+
+A step has keyboard focus.
+
+**When to use:** shown by the browser.
+
+**When not to use:** never removed or restyled.
+
+<ThemePreview of={BreadcrumbsStories.Focus} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Focus outline width', token: '--w-focus-ring-width' },
+    { part: 'Focus outline offset', token: '--w-focus-ring-offset' },
+    { part: 'Focus outline colour', token: '--w-color-focus-ring', utility: 'outline-focus' },
+  ]}
+/>
+
+## Responsive
+
+### Phone
+
+It takes the width of its container and its texts wrap.
+
+**Applies:** container below 768 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={BreadcrumbsStories.LongText} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Steps', utility: 'flex-wrap', value: 'more lines' },
+    { part: 'Row gap', token: '--w-space-0-5', utility: 'gap-y-0.5' },
+  ]}
+/>
+
+### Tablet
+
+Nothing changes.
+
+**Applies:** container from 768 to 1023 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={BreadcrumbsStories.LongText} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Steps', utility: 'flex-wrap', value: 'more lines' },
+    { part: 'Row gap', token: '--w-space-0-5', utility: 'gap-y-0.5' },
+  ]}
+/>
+
+### Desktop
+
+Nothing changes.
+
+**Applies:** container from 1024 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={BreadcrumbsStories.LongText} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Steps', utility: 'flex-wrap', value: 'more lines' },
+    { part: 'Row gap', token: '--w-space-0-5', utility: 'gap-y-0.5' },
+  ]}
+/>
+
+## Shared tokens
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Gap', token: '--w-space-1', utility: 'gap-1' },
+    { part: 'Right to left', utility: 'rtl:-scale-x-100', value: 'the chevron turns' },
+  ]}
+/>
+
+## Props
+
+<PropsTable of={BreadcrumbsStories} />
+
+Every attribute of the native `nav` passes through. Each item takes `label` and `href`.
+
+## Accessibility
+
+- [1.1.1 Non-text Content](https://www.w3.org/TR/WCAG22/#non-text-content). Non-text content has a text alternative. The chevrons are hidden; the list carries the order.
+- [1.3.1 Info and Relationships](https://www.w3.org/TR/WCAG22/#info-and-relationships). Structure shown visually is also in the markup. It is a named landmark with an ordered list.
+- [2.4.8 Location](https://www.w3.org/TR/WCAG22/#location). The person can tell where they are in a set of pages. The last step says which page this is with `aria-current`.
+
+<table>
+  <thead>
+    <tr>
+      <th>Key</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <kbd>Tab</kbd>
+      </td>
+      <td>Moves between the links.</td>
+    </tr>
+    <tr>
+      <td>
+        <kbd>Enter</kbd>
+      </td>
+      <td>Opens the focused step.</td>
+    </tr>
+  </tbody>
+</table>
+
+## Content
+
+- **Steps:** the title of each page, shortened when it is long.
+- **Name:** Breadcrumb, translated with the page.
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        End with the page.
+        <PracticeExample>
+          <code>{`[…, { label: 'Secure an API' }]`}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        End with its section.
+        <PracticeExample>
+          <code>{`[…, { label: 'Blog', href: '/blog' }]`}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Start at home.
+        <PracticeExample>
+          <code>{`[{ label: 'Home', href: '/' }, …]`}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Start in the middle.
+        <PracticeExample>
+          <code>{`[{ label: 'Security' }, …]`}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Use the titles of the pages.
+        <PracticeExample>
+          <code>{`{ label: 'Team' }`}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Use addresses.
+        <PracticeExample>
+          <code>{`{ label: '/settings/team' }`}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Show where the page is.
+        <PracticeExample>
+          <code>{'Home, Blog, Secure an API'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Show where the person has been.
+        <PracticeExample>
+          <code>{'Home, Search, Secure an API'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>

@@ -1,55 +1,34 @@
-'use client';
-
-import type { ReactNode } from 'react';
-import { cn } from '@/lib/cn';
+import type { ComponentProps, ReactNode } from 'react';
 import { Chip } from '@/components/atoms/chip/chip';
-import { FilterChip } from '@/components/atoms/filter-chip';
+import { cn } from '@/lib/cn';
 
 export interface ChipListItem {
-  value: string;
-  label: ReactNode;
+  /** A visible counter after the text. */
   count?: number;
+  /** The text of the chip. */
+  label: ReactNode;
+  /** A stable key, and the value of a filter. */
+  value: string;
 }
-export interface ChipListProps {
+
+export interface ChipListProps extends Omit<ComponentProps<'ul'>, 'children' | 'onChange'> {
+  /** The chips, in order. */
   items: readonly ChipListItem[];
+  /** What the list is, for screen readers, such as "Topics". */
   label?: string;
-  className?: string;
 }
-export function ChipList({ items, label, className }: ChipListProps) {
+
+/** A list of short attributes, such as the topics of an article. */
+export function ChipList({ className, items, label, ...props }: ChipListProps) {
   return (
-    <ul aria-label={label} className={cn('w-chip-list', className)}>
+    <ul
+      aria-label={label}
+      className={cn('m-0 flex list-none flex-wrap items-center gap-2 p-0', className)}
+      {...props}
+    >
       {items.map((item) => (
         <li key={item.value}>
           <Chip count={item.count}>{item.label}</Chip>
-        </li>
-      ))}
-    </ul>
-  );
-}
-
-export interface FilterBarProps extends ChipListProps {
-  selected: readonly string[];
-  onChange: (selected: string[]) => void;
-}
-/** Independent filters controlled by the caller. */
-export function FilterBar({ items, label, selected, onChange, className }: FilterBarProps) {
-  return (
-    <ul aria-label={label} className={cn('w-chip-list', className)}>
-      {items.map((item) => (
-        <li key={item.value}>
-          <FilterChip
-            count={item.count}
-            selected={selected.includes(item.value)}
-            onClick={() =>
-              onChange(
-                selected.includes(item.value)
-                  ? selected.filter((value) => value !== item.value)
-                  : [...selected, item.value],
-              )
-            }
-          >
-            {item.label}
-          </FilterChip>
         </li>
       ))}
     </ul>

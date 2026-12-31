@@ -1,0 +1,240 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import * as ChipListStories from './chip-list.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
+import { ComponentTokens, PracticeExample, PropsTable, ThemePreview } from '@/foundations/blocks';
+
+<Meta of={ChipListStories} />
+
+# ChipList
+
+## Overview
+
+**Status:** `beta`
+
+A chip list shows a few short attributes, such as the topics of an article.
+
+Each one is a [Chip](?path=/docs/atoms-chip--docs).
+
+## When to use
+
+- **The attributes of one thing:** topics, technologies.
+- **Filters the person turns on:** Use [FilterBar](?path=/docs/molecules-filterbar--docs) instead.
+
+## Anatomy
+
+1. **List:** named by `label`.
+2. **Chip:** a short text, with an optional counter.
+
+<ThemePreview of={ChipListStories.Playground} layout="light" />
+
+## Variants
+
+A chip may carry a counter.
+
+### Text
+
+Only words.
+
+**When to use:** the topics of an article.
+
+**When not to use:** words that need an explanation.
+
+<ThemePreview of={ChipListStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Chip', component: 'Atoms/Chip', token: '--w-color-border-default' }]}
+/>
+
+### With counts
+
+A number after the text.
+
+**When to use:** how many pieces each topic has.
+
+**When not to use:** a number with no meaning.
+
+<ThemePreview of={ChipListStories.WithCounts} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Counter', component: 'Atoms/Chip', token: '--w-color-text-secondary' }]}
+/>
+
+## Sizes
+
+### Default
+
+One size.
+
+**When to use:** every list.
+
+**When not to use:** a status; use Badge.
+
+<ThemePreview of={ChipListStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Type', component: 'Atoms/Chip', token: '--w-font-chip-size' }]}
+/>
+
+## States
+
+ChipList is static: it has no hover, focus or pressed state.
+
+### Default
+
+The only state.
+
+**When to use:** always.
+
+**When not to use:** chips that filter; use [FilterBar](?path=/docs/molecules-filterbar--docs).
+
+<ThemePreview of={ChipListStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Cursor', utility: 'cursor-auto', value: 'the one of the text' }]}
+/>
+
+## Responsive
+
+### Phone
+
+The chips that do not fit go to the next line.
+
+**Applies:** container below 768 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={ChipListStories.Narrow} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Chips', utility: 'flex-wrap', value: 'more lines' }]}
+/>
+
+### Tablet
+
+Nothing changes.
+
+**Applies:** container from 768 to 1023 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={ChipListStories.Narrow} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Chips', utility: 'flex-wrap', value: 'more lines' }]}
+/>
+
+### Desktop
+
+Nothing changes.
+
+**Applies:** container from 1024 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={ChipListStories.Narrow} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Chips', utility: 'flex-wrap', value: 'more lines' }]}
+/>
+
+## Shared tokens
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Gap', token: '--w-space-2', utility: 'gap-2' },
+    { part: 'List style', utility: 'list-none', value: 'none' },
+  ]}
+/>
+
+## Props
+
+<PropsTable of={ChipListStories} />
+
+Every attribute of the native `ul` passes through. Each item takes `value`, `label` and an optional `count`.
+
+## Accessibility
+
+- [1.3.1 Info and Relationships](https://www.w3.org/TR/WCAG22/#info-and-relationships). Structure shown visually is also in the markup. It is a list named by `label`.
+
+ChipList has no keyboard interaction.
+
+## Content
+
+- **Chips:** one or two words, in sentence case.
+- **Amount:** up to six; more hide the important ones.
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Keep them short.
+        <PracticeExample>
+          <code>{`{ label: 'Security' }`}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Write sentences.
+        <PracticeExample>
+          <code>{`{ label: 'All about application security' }`}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Name the list.
+        <PracticeExample>
+          <code>{'<ChipList label="Topics" />'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Leave it with no name.
+        <PracticeExample>
+          <code>{'<ChipList />'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Use it for attributes.
+        <PracticeExample>
+          <code>{`['Design', 'Code']`}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Use it for actions.
+        <PracticeExample>
+          <code>{`['Save', 'Delete']`}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Keep a few.
+        <PracticeExample>
+          <code>{'items={[…4]}'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Show every tag.
+        <PracticeExample>
+          <code>{'items={[…30]}'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>

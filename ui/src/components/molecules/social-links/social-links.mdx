@@ -1,0 +1,306 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import * as SocialLinksStories from './social-links.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
+import { ComponentTokens, PracticeExample, PropsTable, ThemePreview } from '@/foundations/blocks';
+
+<Meta of={SocialLinksStories} />
+
+# SocialLinks
+
+## Overview
+
+**Status:** `beta`
+
+Social links lead to the profiles of a brand or a person on social networks.
+
+Each one is an [IconButton](?path=/docs/atoms-iconbutton--docs) on a link, with its name in a [Tooltip](?path=/docs/atoms-tooltip--docs).
+
+## When to use
+
+- **The profiles of a brand or an author:** in a footer or next to a biography.
+- **Sharing a page:** Use [ShareActions](?path=/docs/molecules-shareactions--docs) instead.
+
+## Anatomy
+
+1. **Landmark:** a named navigation.
+2. **Link:** the logo of the network; its name is in the tooltip and is read.
+
+<ThemePreview of={SocialLinksStories.Playground} layout="light" />
+
+## Variants
+
+It holds one or more profiles.
+
+### Several
+
+The most active first.
+
+**When to use:** a footer.
+
+**When not to use:** profiles nobody updates.
+
+<ThemePreview of={SocialLinksStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Link', component: 'Atoms/IconButton', value: 'secondary' },
+    { part: 'Gap', token: '--w-space-2', utility: 'gap-2' },
+  ]}
+/>
+
+### Single
+
+One profile.
+
+**When to use:** an author with one network.
+
+**When not to use:** a contact channel; use a button.
+
+<ThemePreview of={SocialLinksStories.Single} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Link', component: 'Atoms/IconButton', value: 'secondary' }]}
+/>
+
+## Sizes
+
+### Default
+
+One size, 44 px.
+
+**When to use:** every profile.
+
+**When not to use:** a smaller target.
+
+<ThemePreview of={SocialLinksStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Link', component: 'Atoms/IconButton', token: '--w-size-touch-target' }]}
+/>
+
+## States
+
+The states are those of the icon button.
+
+### Default
+
+Nothing is over it.
+
+**When to use:** always.
+
+**When not to use:** a network with no profile.
+
+<ThemePreview of={SocialLinksStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Border', component: 'Atoms/IconButton', token: '--w-color-border-strong' }]}
+/>
+
+### Hover
+
+A pointer is over a link; its name shows.
+
+**When to use:** shown by the browser.
+
+**When not to use:** telling the networks apart.
+
+<ThemePreview of={SocialLinksStories.Hover} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Border', component: 'Atoms/IconButton', token: '--w-color-text-link' }]}
+/>
+
+### Focus
+
+A link has keyboard focus; its name shows.
+
+**When to use:** shown by the browser.
+
+**When not to use:** never removed or restyled.
+
+<ThemePreview of={SocialLinksStories.Focus} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Focus outline width', token: '--w-focus-ring-width' },
+    { part: 'Focus outline offset', token: '--w-focus-ring-offset' },
+    { part: 'Focus outline colour', token: '--w-color-focus-ring', utility: 'outline-focus' },
+  ]}
+/>
+
+## Responsive
+
+### Phone
+
+The links that do not fit go to the next line.
+
+**Applies:** container below 768 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={SocialLinksStories.Narrow} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Links', utility: 'flex-wrap', value: 'more lines' }]}
+/>
+
+### Tablet
+
+Nothing changes.
+
+**Applies:** container from 768 to 1023 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={SocialLinksStories.Narrow} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Links', utility: 'flex-wrap', value: 'more lines' }]}
+/>
+
+### Desktop
+
+Nothing changes.
+
+**Applies:** container from 1024 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={SocialLinksStories.Narrow} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Links', utility: 'flex-wrap', value: 'more lines' }]}
+/>
+
+## Shared tokens
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Gap', token: '--w-space-2', utility: 'gap-2' },
+    { part: 'List style', utility: 'list-none', value: 'none' },
+  ]}
+/>
+
+## Props
+
+<PropsTable of={SocialLinksStories} />
+
+Every attribute of the native `nav` passes through. Each link takes `href`, `icon` and `label`.
+
+## Accessibility
+
+- [1.3.1 Info and Relationships](https://www.w3.org/TR/WCAG22/#info-and-relationships). Structure shown visually is also in the markup. It is a named landmark with a list.
+- [1.4.13 Content on Hover or Focus](https://www.w3.org/TR/WCAG22/#content-on-hover-or-focus). Content shown on hover or focus can be dismissed and hovered, and stays visible. The name shows on hover and on focus.
+- [2.4.4 Link Purpose (In Context)](https://www.w3.org/TR/WCAG22/#link-purpose-in-context). The purpose of a link is clear from its text or context. Each link is named by its network; the logo is hidden.
+
+<table>
+  <thead>
+    <tr>
+      <th>Key</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <kbd>Tab</kbd>
+      </td>
+      <td>Moves between the links and shows the name of each.</td>
+    </tr>
+    <tr>
+      <td>
+        <kbd>Enter</kbd>
+      </td>
+      <td>Opens the profile.</td>
+    </tr>
+    <tr>
+      <td>
+        <kbd>Esc</kbd>
+      </td>
+      <td>Closes the tooltip.</td>
+    </tr>
+  </tbody>
+</table>
+
+## Content
+
+- **Names:** the network, as it writes itself: GitHub, LinkedIn.
+- **Landmark:** whose profiles they are.
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Name the network.
+        <PracticeExample>
+          <code>{`{ label: 'GitHub' }`}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Describe the action.
+        <PracticeExample>
+          <code>{`{ label: 'Follow us on our GitHub' }`}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Say whose they are.
+        <PracticeExample>
+          <code>{'label="Ana on social networks"'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Say what they are.
+        <PracticeExample>
+          <code>{'label="Icons"'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Show the active ones.
+        <PracticeExample>
+          <code>{'links={[github, linkedin]}'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Show every network.
+        <PracticeExample>
+          <code>{'links={[…12]}'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Lead to the profile.
+        <PracticeExample>
+          <code>{`href: 'https://github.com/ana'`}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Lead to the network.
+        <PracticeExample>
+          <code>{`href: 'https://github.com'`}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>

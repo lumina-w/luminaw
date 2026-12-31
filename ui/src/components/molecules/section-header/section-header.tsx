@@ -1,36 +1,43 @@
-import type { ReactNode } from 'react';
-import { cn } from '@/lib/cn';
+import type { ComponentProps, ReactNode } from 'react';
 import { Eyebrow } from '@/components/atoms/eyebrow/eyebrow';
-import { IndexNumber } from '@/components/atoms/index-number';
-import { Heading, type HeadingLevel } from '@/components/atoms/heading';
-import type { TextStyle } from '@/components/atoms/text';
+import { Heading, type HeadingLevel } from '@/components/atoms/heading/heading';
+import { IndexNumber } from '@/components/atoms/index-number/index-number';
+import type { TextStyle } from '@/components/atoms/text/text';
+import { cn } from '@/lib/cn';
 
-export interface SectionHeaderProps {
-  title: ReactNode;
-  label?: ReactNode;
-  index?: number;
-  intro?: ReactNode;
-  level?: HeadingLevel;
-  variant?: TextStyle;
+export interface SectionHeaderProps extends Omit<ComponentProps<'div'>, 'title'> {
+  /** Anything under the introduction, such as a Button. */
   children?: ReactNode;
-  className?: string;
+  /** The number of the section on the page, from 1. */
+  index?: number;
+  /** One or two sentences under the title. */
+  intro?: ReactNode;
+  /** The kind of section, in an Eyebrow over the title. */
+  label?: ReactNode;
+  /** The level of the heading, from the outline of the page. */
+  level?: HeadingLevel;
+  /** The title of the section. */
+  title: ReactNode;
+  /** A type style for the title other than the one of its level. */
+  variant?: TextStyle;
 }
 
-/** Introductory heading and optional index for a section. */
+/** The title of a section, with an optional number, label and introduction. */
 export function SectionHeader({
-  title,
-  label,
-  index,
-  intro,
-  level = 2,
-  variant,
   children,
   className,
+  index,
+  intro,
+  label,
+  level = 2,
+  title,
+  variant,
+  ...props
 }: SectionHeaderProps) {
   return (
-    <div className={cn('w-section-header', className)}>
+    <div className={cn('grid gap-4', className)} {...props}>
       {(label || index !== undefined) && (
-        <div className="w-section-header__label">
+        <div className="flex items-baseline gap-3">
           {index !== undefined && <IndexNumber value={index} />}
           {label && <Eyebrow>{label}</Eyebrow>}
         </div>
@@ -38,29 +45,8 @@ export function SectionHeader({
       <Heading level={level} variant={variant}>
         {title}
       </Heading>
-      {intro && <div className="w-section-header__intro">{intro}</div>}
+      {intro && <div className="text-fg-muted">{intro}</div>}
       {children}
     </div>
-  );
-}
-
-export interface PageIntroProps {
-  title: ReactNode;
-  eyebrow?: ReactNode;
-  children?: ReactNode;
-  variant?: TextStyle;
-  className?: string;
-}
-
-/** Page title with its introductory content. */
-export function PageIntro({ title, eyebrow, children, variant, className }: PageIntroProps) {
-  return (
-    <header className={cn('w-page-intro', className)}>
-      {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
-      <Heading level={1} variant={variant}>
-        {title}
-      </Heading>
-      {children && <div className="w-page-intro__body">{children}</div>}
-    </header>
   );
 }

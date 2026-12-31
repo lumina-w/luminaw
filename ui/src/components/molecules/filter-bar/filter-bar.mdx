@@ -1,0 +1,311 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import * as FilterBarStories from './filter-bar.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
+import { ComponentTokens, PracticeExample, PropsTable, ThemePreview } from '@/foundations/blocks';
+
+<Meta of={FilterBarStories} />
+
+# FilterBar
+
+## Overview
+
+**Status:** `beta`
+
+A filter bar narrows a list with filters that are on or off, each on its own.
+
+Each one is a [FilterChip](?path=/docs/atoms-filterchip--docs); the items have the shape of [ChipList](?path=/docs/molecules-chiplist--docs).
+
+## When to use
+
+- **Filters that add up:** topics, states, owners.
+- **One option out of a few:** Use [SegmentedFilter](?path=/docs/molecules-segmentedfilter--docs) instead.
+
+## Anatomy
+
+1. **List:** named by `label`.
+2. **Filter:** a toggle; when on, it is filled and has a check mark.
+
+<ThemePreview of={FilterBarStories.Playground} layout="light" />
+
+## Variants
+
+A filter may carry a counter.
+
+### Text
+
+Only words.
+
+**When to use:** filters that explain themselves.
+
+**When not to use:** a single filter; use a switch.
+
+<ThemePreview of={FilterBarStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Filter on', component: 'Atoms/FilterChip', token: '--w-color-action-primary' },
+    { part: 'Filter off', component: 'Atoms/FilterChip', token: '--w-color-border-default' },
+  ]}
+/>
+
+### With counts
+
+How many results each filter has.
+
+**When to use:** counts the product knows.
+
+**When not to use:** a count that is late.
+
+<ThemePreview of={FilterBarStories.WithCounts} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap', token: '--w-space-2', utility: 'gap-2' }]} />
+
+## Sizes
+
+### Default
+
+One size.
+
+**When to use:** every bar.
+
+**When not to use:** the actions of a page; use Button.
+
+<ThemePreview of={FilterBarStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Type', component: 'Atoms/FilterChip', token: '--w-font-chip-size' }]}
+/>
+
+## States
+
+The states are those of the filter chip.
+
+### Some on
+
+The filters that narrow the list are filled.
+
+**When to use:** a list with a filter.
+
+**When not to use:** a step the person has done.
+
+<ThemePreview of={FilterBarStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Filter on', component: 'Atoms/FilterChip', token: '--w-color-action-primary' }]}
+/>
+
+### None on
+
+The list is whole.
+
+**When to use:** the start.
+
+**When not to use:** an empty list.
+
+<ThemePreview of={FilterBarStories.NoneOn} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Filter off', component: 'Atoms/FilterChip', token: '--w-color-border-default' }]}
+/>
+
+### Hover
+
+A pointer is over a filter.
+
+**When to use:** shown by the browser.
+
+**When not to use:** telling the filters apart.
+
+<ThemePreview of={FilterBarStories.Hover} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Border', component: 'Atoms/FilterChip', token: '--w-color-text-link' }]}
+/>
+
+### Focus
+
+A filter has keyboard focus.
+
+**When to use:** shown by the browser.
+
+**When not to use:** never removed or restyled.
+
+<ThemePreview of={FilterBarStories.Focus} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Focus outline width', token: '--w-focus-ring-width' },
+    { part: 'Focus outline offset', token: '--w-focus-ring-offset' },
+    { part: 'Focus outline colour', token: '--w-color-focus-ring', utility: 'outline-focus' },
+  ]}
+/>
+
+## Responsive
+
+### Phone
+
+The filters that do not fit go to the next line.
+
+**Applies:** container below 768 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={FilterBarStories.Narrow} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Filters', utility: 'flex-wrap', value: 'more lines' }]}
+/>
+
+### Tablet
+
+Nothing changes.
+
+**Applies:** container from 768 to 1023 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={FilterBarStories.Narrow} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Filters', utility: 'flex-wrap', value: 'more lines' }]}
+/>
+
+### Desktop
+
+Nothing changes.
+
+**Applies:** container from 1024 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={FilterBarStories.Narrow} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Filters', utility: 'flex-wrap', value: 'more lines' }]}
+/>
+
+## Shared tokens
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Gap', token: '--w-space-2', utility: 'gap-2' },
+    { part: 'List style', utility: 'list-none', value: 'none' },
+  ]}
+/>
+
+## Props
+
+<PropsTable of={FilterBarStories} />
+
+Every attribute of the native `ul` passes through. The product keeps `selected` and updates it in `onChange`.
+
+## Accessibility
+
+- [2.1.1 Keyboard](https://www.w3.org/TR/WCAG22/#keyboard). Every function works from a keyboard. Every filter works with Tab and Space or Enter.
+- [4.1.2 Name, Role, Value](https://www.w3.org/TR/WCAG22/#name-role-value). Controls expose their name, role and state. Each filter says whether it is on.
+
+<table>
+  <thead>
+    <tr>
+      <th>Key</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <kbd>Tab</kbd>
+      </td>
+      <td>Moves between the filters.</td>
+    </tr>
+    <tr>
+      <td>
+        <kbd>Space or Enter</kbd>
+      </td>
+      <td>Turns the focused filter on or off.</td>
+    </tr>
+  </tbody>
+</table>
+
+## Content
+
+- **Filters:** one or two words, in sentence case.
+- **Name:** what they narrow: Topics.
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Let them add up.
+        <PracticeExample>
+          <code>{`selected={['design', 'code']}`}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Allow only one.
+        <PracticeExample>
+          <code>{'onChange={([last]) => …}'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Update the list at once.
+        <PracticeExample>
+          <code>{'onChange={setTopics}'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Ask for a button.
+        <PracticeExample>
+          <code>{'<Button>Apply</Button>'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Name the bar.
+        <PracticeExample>
+          <code>{'label="Topics"'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Leave it with no name.
+        <PracticeExample>
+          <code>{'<FilterBar />'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Say when nothing fits.
+        <PracticeExample>
+          <code>{'<EmptyState title="No results" />'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Show an empty space.
+        <PracticeExample>
+          <code>{'{[]}'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>

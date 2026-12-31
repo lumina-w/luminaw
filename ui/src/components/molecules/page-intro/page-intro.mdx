@@ -1,0 +1,268 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import * as PageIntroStories from './page-intro.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
+import { ComponentTokens, PracticeExample, PropsTable, ThemePreview } from '@/foundations/blocks';
+
+<Meta of={PageIntroStories} />
+
+# PageIntro
+
+## Overview
+
+**Status:** `beta`
+
+A page intro opens a page with its title and a short introduction.
+
+Its title is a [Heading](?path=/docs/atoms-heading--docs) of level 1 in a [Text](?path=/docs/atoms-text--docs) style, under an optional [Eyebrow](?path=/docs/atoms-eyebrow--docs).
+
+## When to use
+
+- **The start of a page:** about, contact, terms.
+- **The start of a section:** Use [SectionHeader](?path=/docs/molecules-sectionheader--docs) instead.
+
+## Anatomy
+
+1. **Kind of page (optional):** an eyebrow over the title.
+2. **Title:** the only level 1 heading.
+3. **Introduction (optional):** a paragraph or two.
+
+<ThemePreview of={PageIntroStories.Playground} layout="light" />
+
+## Variants
+
+Every part but the title is optional.
+
+### Complete
+
+Kind, title and introduction.
+
+**When to use:** a page of a site.
+
+**When not to use:** a screen of an app.
+
+<ThemePreview of={PageIntroStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Kind', component: 'Atoms/Eyebrow', token: '--w-color-text-link' },
+    { part: 'Introduction', token: '--w-color-text-secondary', utility: 'text-fg-muted' },
+  ]}
+/>
+
+### Without the kind
+
+Title and introduction.
+
+**When to use:** a page whose title says it all.
+
+**When not to use:** one page of a group.
+
+<ThemePreview of={PageIntroStories.WithoutEyebrow} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Title', component: 'Atoms/Heading', token: '--w-color-text-primary' }]}
+/>
+
+### Title only
+
+Just the title.
+
+**When to use:** a list or a form.
+
+**When not to use:** a page that needs context.
+
+<ThemePreview of={PageIntroStories.TitleOnly} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Title', component: 'Atoms/Heading', token: '--w-color-text-primary' }]}
+/>
+
+## Sizes
+
+`variant` changes the style of the title.
+
+### Default
+
+The style of level 1.
+
+**When to use:** every page.
+
+**When not to use:** a narrow column.
+
+<ThemePreview of={PageIntroStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Title', component: 'Atoms/Heading', value: 'heading-xl' }]}
+/>
+
+### Smaller
+
+With `variant="heading-lg"`.
+
+**When to use:** a long title.
+
+**When not to use:** one page out of a group.
+
+<ThemePreview of={PageIntroStories.Smaller} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    {
+      part: 'Title',
+      component: 'Atoms/Heading',
+      token: '--w-font-heading-lg-size',
+      value: 'heading-lg',
+    },
+  ]}
+/>
+
+## States
+
+PageIntro is static: it has no hover, focus or pressed state.
+
+### Default
+
+The only state.
+
+**When to use:** always.
+
+**When not to use:** a page with its own actions; use [PageHeader](?path=/docs/organisms-pageheader--docs).
+
+<ThemePreview of={PageIntroStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Cursor', utility: 'cursor-auto', value: 'the one of the text' }]}
+/>
+
+## Responsive
+
+### Phone
+
+It takes the width of its container and its texts wrap.
+
+**Applies:** container below 768 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={PageIntroStories.LongText} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Texts', value: 'wrap' }]} />
+
+### Tablet
+
+Nothing changes.
+
+**Applies:** container from 768 to 1023 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={PageIntroStories.LongText} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Texts', value: 'wrap' }]} />
+
+### Desktop
+
+Nothing changes.
+
+**Applies:** container from 1024 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={PageIntroStories.LongText} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Texts', value: 'wrap' }]} />
+
+## Shared tokens
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap', token: '--w-space-4', utility: 'gap-4' }]} />
+
+## Props
+
+<PropsTable of={PageIntroStories} />
+
+Every attribute of the native `header` passes through, except `title`, which is the heading.
+
+## Accessibility
+
+- [1.3.1 Info and Relationships](https://www.w3.org/TR/WCAG22/#info-and-relationships). Structure shown visually is also in the markup. The title is the level 1 heading of the page, whatever its style.
+
+PageIntro has no keyboard interaction.
+
+## Content
+
+- **Title:** the name of the page, in up to six words.
+- **Introduction:** who the page is for and what it has.
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Use it once per page.
+        <PracticeExample>
+          <code>{'<PageIntro title="About" />'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Use it for a section.
+        <PracticeExample>
+          <code>{'<PageIntro title="Our team" />'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Name the page.
+        <PracticeExample>
+          <code>{'title="Contact"'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Greet.
+        <PracticeExample>
+          <code>{'title="Welcome to our contact page"'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Keep it short.
+        <PracticeExample>
+          <code>{'<p>One paragraph.</p>'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Write the whole page in it.
+        <PracticeExample>
+          <code>{'<p>…</p> × 6'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Change the style with variant.
+        <PracticeExample>
+          <code>{'variant="heading-lg"'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Change the level.
+        <PracticeExample>
+          <code>{'<h2>About</h2>'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>

@@ -53,7 +53,7 @@ const stories = [
   'molecules-codeblock--default',
   'molecules-notice--default',
   'molecules-stat--default',
-  'molecules-breadcrumbs--default',
+  'molecules-breadcrumbs--playground',
   'molecules-tabs--default',
   'molecules-pageloader--default',
   'molecules-field--default',

@@ -14,11 +14,8 @@ export { Stat } from '@/components/molecules/stat/stat';
 export type { StatProps, StatSize, StatTrend } from '@/components/molecules/stat/stat';
 export { Stepper } from '@/components/molecules/stepper/stepper';
 export type { StepperProps, StepperStep } from '@/components/molecules/stepper/stepper';
-export { Breadcrumbs } from '@/components/molecules/breadcrumbs/breadcrumbs';
-export type {
-  BreadcrumbItem,
-  BreadcrumbsProps,
-} from '@/components/molecules/breadcrumbs/breadcrumbs';
+export { Breadcrumbs } from '@/components/molecules/breadcrumbs';
+export type { BreadcrumbItem, BreadcrumbsProps } from '@/components/molecules/breadcrumbs';
 export { Tabs } from '@/components/molecules/tabs/tabs';
 export type { TabItem, TabsProps } from '@/components/molecules/tabs/tabs';
 export { PageLoader } from '@/components/molecules/page-loader/page-loader';
@@ -59,22 +56,16 @@ export type {
   DisclosureIndicator,
   DisclosureProps,
 } from '@/components/molecules/disclosure/disclosure';
-export { PageIntro, SectionHeader } from '@/components/molecules/section-header/section-header';
-export type {
-  PageIntroProps,
-  SectionHeaderProps,
-} from '@/components/molecules/section-header/section-header';
-export { SocialLinks } from '@/components/molecules/social-links/social-links';
-export type {
-  SocialLink,
-  SocialLinksProps,
-} from '@/components/molecules/social-links/social-links';
-export { ChipList, FilterBar } from '@/components/molecules/chip-list/chip-list';
-export type {
-  ChipListItem,
-  ChipListProps,
-  FilterBarProps,
-} from '@/components/molecules/chip-list/chip-list';
+export { PageIntro } from '@/components/molecules/page-intro';
+export type { PageIntroProps } from '@/components/molecules/page-intro';
+export { SectionHeader } from '@/components/molecules/section-header';
+export type { SectionHeaderProps } from '@/components/molecules/section-header';
+export { SocialLinks } from '@/components/molecules/social-links';
+export type { SocialLink, SocialLinksProps } from '@/components/molecules/social-links';
+export { ChipList } from '@/components/molecules/chip-list';
+export type { ChipListItem, ChipListProps } from '@/components/molecules/chip-list';
+export { FilterBar } from '@/components/molecules/filter-bar';
+export type { FilterBarProps } from '@/components/molecules/filter-bar';
 export { Card, ProductCard, ArticleCard, ProjectCard } from '@/components/molecules/card/card';
 export type {
   CardProps,
@@ -108,8 +99,8 @@ export type {
   CookieConsentProps,
   CookiePreferencesProps,
 } from '@/components/molecules/cookie-consent/cookie-consent';
-export { Marquee } from '@/components/molecules/marquee/marquee';
-export type { MarqueeProps } from '@/components/molecules/marquee/marquee';
+export { Marquee } from '@/components/molecules/marquee';
+export type { MarqueeProps } from '@/components/molecules/marquee';
 export { AvatarUpload, matchesAccept } from '@/components/molecules/avatar-upload/avatar-upload';
 export type { AvatarUploadProps } from '@/components/molecules/avatar-upload/avatar-upload';
 export { SectionCard } from '@/components/molecules/section-card/section-card';

@@ -16,11 +16,9 @@ import {
   FloatingActions,
   Footer,
   Marquee,
-  PageIntro,
   Pagination,
   ProjectBrief,
   Row,
-  SectionHeader,
   Sidebar,
   SocialLinks,
 } from '@/.';
@@ -304,17 +302,6 @@ describe('section pieces', () => {
     expect(
       screen.getByRole('group', { name: 'Shortcuts' }).querySelectorAll('button'),
     ).toHaveLength(2);
-  });
-  it('uses the requested heading levels and labels', () => {
-    render(
-      <>
-        <PageIntro eyebrow="About" title="Hello" />
-        <SectionHeader index={1} label="Work" level={3} title="Projects" />
-      </>,
-    );
-    expect(screen.getByRole('heading', { level: 1, name: 'Hello' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { level: 3, name: 'Projects' })).toBeInTheDocument();
-    expect(screen.getByText('01')).toBeInTheDocument();
   });
   it('exposes social links in a labelled landmark', () => {
     render(

@@ -1,0 +1,282 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import * as SectionHeaderStories from './section-header.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
+import { ComponentTokens, PracticeExample, PropsTable, ThemePreview } from '@/foundations/blocks';
+
+<Meta of={SectionHeaderStories} />
+
+# SectionHeader
+
+## Overview
+
+**Status:** `beta`
+
+A section header opens a section of a page with its title.
+
+Its title is a [Heading](?path=/docs/atoms-heading--docs) in a [Text](?path=/docs/atoms-text--docs) style, under an optional [IndexNumber](?path=/docs/atoms-indexnumber--docs) and [Eyebrow](?path=/docs/atoms-eyebrow--docs).
+
+## When to use
+
+- **The start of a section:** services, projects, prices.
+- **The start of a page:** Use [PageIntro](?path=/docs/molecules-pageintro--docs) instead.
+
+## Anatomy
+
+1. **Number (optional):** the place of the section on the page.
+2. **Label (optional):** the kind of section.
+3. **Title:** the heading.
+4. **Introduction (optional):** one or two sentences.
+
+<ThemePreview of={SectionHeaderStories.Playground} layout="light" />
+
+## Variants
+
+Every part but the title is optional.
+
+### Complete
+
+Number, label, title and introduction.
+
+**When to use:** the sections of a landing page.
+
+**When not to use:** a panel of an app.
+
+<ThemePreview of={SectionHeaderStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Number', component: 'Atoms/IndexNumber', value: 'accent' },
+    { part: 'Label', component: 'Atoms/Eyebrow', token: '--w-color-text-link' },
+    { part: 'Introduction', token: '--w-color-text-secondary', utility: 'text-fg-muted' },
+  ]}
+/>
+
+### Without a number
+
+The sections are not counted.
+
+**When to use:** sections in any order.
+
+**When not to use:** steps.
+
+<ThemePreview of={SectionHeaderStories.WithoutIndex} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Label', component: 'Atoms/Eyebrow', token: '--w-color-text-link' }]}
+/>
+
+### Title only
+
+Just the heading.
+
+**When to use:** a section that explains itself.
+
+**When not to use:** a landing page.
+
+<ThemePreview of={SectionHeaderStories.TitleOnly} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Title', component: 'Atoms/Heading', token: '--w-color-text-primary' }]}
+/>
+
+### With an action
+
+Content under the introduction.
+
+**When to use:** one link to the whole list.
+
+**When not to use:** several buttons.
+
+<ThemePreview of={SectionHeaderStories.WithAction} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap', token: '--w-space-4', utility: 'gap-4' }]} />
+
+## Sizes
+
+The size of the title comes with its level.
+
+### Level 2
+
+The default.
+
+**When to use:** the sections of a page.
+
+**When not to use:** a section inside another.
+
+<ThemePreview of={SectionHeaderStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Title', component: 'Atoms/Heading', value: 'heading-lg' }]}
+/>
+
+### Level 3
+
+With `level={3}`.
+
+**When to use:** a section inside another.
+
+**When not to use:** skipping a level.
+
+<ThemePreview of={SectionHeaderStories.Small} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Title', component: 'Atoms/Heading', value: 'heading-md' }]}
+/>
+
+## States
+
+SectionHeader is static: it has no hover, focus or pressed state.
+
+### Default
+
+The only state.
+
+**When to use:** always.
+
+**When not to use:** a title that opens the section; use [Disclosure](?path=/docs/molecules-disclosure--docs).
+
+<ThemePreview of={SectionHeaderStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Cursor', utility: 'cursor-auto', value: 'the one of the text' }]}
+/>
+
+## Responsive
+
+### Phone
+
+It takes the width of its container and its texts wrap.
+
+**Applies:** container below 768 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={SectionHeaderStories.LongText} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Texts', value: 'wrap' }]} />
+
+### Tablet
+
+Nothing changes.
+
+**Applies:** container from 768 to 1023 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={SectionHeaderStories.LongText} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Texts', value: 'wrap' }]} />
+
+### Desktop
+
+Nothing changes.
+
+**Applies:** container from 1024 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={SectionHeaderStories.LongText} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Texts', value: 'wrap' }]} />
+
+## Shared tokens
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Gap', token: '--w-space-4', utility: 'gap-4' },
+    { part: 'Gap in the label row', token: '--w-space-3', utility: 'gap-3' },
+    { part: 'Alignment', utility: 'items-baseline', value: 'on the baseline' },
+  ]}
+/>
+
+## Props
+
+<PropsTable of={SectionHeaderStories} />
+
+Every attribute of the native `div` passes through, except `title`, which is the heading.
+
+## Accessibility
+
+- [1.3.1 Info and Relationships](https://www.w3.org/TR/WCAG22/#info-and-relationships). Structure shown visually is also in the markup. The title is a real heading; `level` follows the outline of the page.
+
+SectionHeader has no keyboard interaction.
+
+## Content
+
+- **Title:** what the section answers, in up to eight words.
+- **Label:** one or two words.
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Follow the outline.
+        <PracticeExample>
+          <code>{'<SectionHeader level={2} />'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Pick a level by its size.
+        <PracticeExample>
+          <code>{'<SectionHeader level={4} />'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Count every section or none.
+        <PracticeExample>
+          <code>{'index={1}, index={2}'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Count one of them.
+        <PracticeExample>
+          <code>{'index={2}'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Say what is in the section.
+        <PracticeExample>
+          <code>{'title="What we build"'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Greet.
+        <PracticeExample>
+          <code>{'title="Welcome"'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Keep the label short.
+        <PracticeExample>
+          <code>{'label="Services"'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Repeat the title.
+        <PracticeExample>
+          <code>{'label="What we build"'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>
