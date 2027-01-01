@@ -4,7 +4,6 @@ import {
   Button,
   Card,
   Dialog,
-  EmptyState,
   Field,
   Heading,
   Input,
@@ -17,7 +16,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { apiRequest } from '@/lib/api';
 import { apiMessage } from '@/lib/work';
-import { LoadingPage } from '@/components/layout/LoadingPage';
+import { PageState } from '@/components/layout/PageState';
 
 export interface FieldSpec {
   name: string;
@@ -262,12 +261,8 @@ export function RecordCards<T extends { id: number | null }>({
           }}
         />
       )}
-      {loading ? (
-        <LoadingPage />
-      ) : failed ? (
-        <Notice tone="danger">{t.work.loadError}</Notice>
-      ) : shown.length === 0 ? (
-        <EmptyState title={emptyText} />
+      {loading || failed || shown.length === 0 ? (
+        <PageState loading={loading} failed={failed} empty={emptyText} />
       ) : (
         <div className="grid gap-(--w-space-4) lg:grid-cols-2">
           {shown.map((item, index) => {

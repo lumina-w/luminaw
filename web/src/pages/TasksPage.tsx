@@ -5,7 +5,6 @@ import {
   Button,
   Card,
   Dialog,
-  EmptyState,
   Field,
   Heading,
   Input,
@@ -14,7 +13,7 @@ import {
   StatusBadge,
   Text,
 } from '@luminaw/ui';
-import { LoadingPage } from '@/components/layout/LoadingPage';
+import { PageState } from '@/components/layout/PageState';
 import {
   TaskFields,
   emptyTaskFields,
@@ -228,12 +227,13 @@ export function TasksPage({
 
       <TaskDetailDialog taskId={openTask} onClose={() => setOpenTask(null)} onChanged={reload} />
 
-      {loading ? (
-        <LoadingPage />
-      ) : loadFailed ? (
-        <Notice tone="danger">{w.loadError}</Notice>
-      ) : tasks.length === 0 ? (
-        <EmptyState title={view === 'mine' ? w.emptyMine : w.emptyAll} />
+      {loading || loadFailed || tasks.length === 0 ? (
+        <PageState
+          loading={loading}
+          failed={loadFailed}
+          error={w.loadError}
+          empty={view === 'mine' ? w.emptyMine : w.emptyAll}
+        />
       ) : (
         <div className="grid gap-(--w-space-4) lg:grid-cols-2">
           {tasks.map((task) => (

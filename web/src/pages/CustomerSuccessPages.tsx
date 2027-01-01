@@ -26,7 +26,7 @@ import {
   Text,
   type StatusTone,
 } from '@luminaw/ui';
-import { LoadingPage } from '@/components/layout/LoadingPage';
+import { PageState } from '@/components/layout/PageState';
 import { RecordCards } from '@/components/platform/RecordCards';
 import {
   AgentButton,
@@ -119,8 +119,7 @@ export function SupportOverviewPage() {
   const { t } = useLanguage();
   const s = t.phase5.support;
   const { data, loading, failed } = useFetch<SupportOverview>('/api/v1/support/overview/');
-  if (loading) return <LoadingPage />;
-  if (failed || !data) return <Notice tone="danger">{t.work.loadError}</Notice>;
+  if (loading || failed || !data) return <PageState loading={loading} />;
   return (
     <div className="grid gap-(--w-space-6)">
       <StatGrid
@@ -169,8 +168,8 @@ function Conversation({ ticket, revision }: { ticket: number; revision: number }
     if (revision) reload();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [revision]);
-  if (loading && !data) return <LoadingPage />;
-  if (failed || !Array.isArray(data)) return <Notice tone="danger">{t.work.loadError}</Notice>;
+  if ((loading && !data) || failed || !Array.isArray(data))
+    return <PageState loading={loading && !data} />;
   return (
     <div className="grid gap-(--w-space-2)">
       {data.map((message) => (
@@ -360,8 +359,8 @@ export function SupportPolicyPage() {
     if (data) setTargets(data.targets);
   }, [data]);
 
-  if (loading || (!targets && !failed)) return <LoadingPage />;
-  if (failed || !targets) return <Notice tone="danger">{t.work.loadError}</Notice>;
+  if (loading || failed || !targets)
+    return <PageState loading={loading || (!targets && !failed)} />;
 
   async function save(event: FormEvent) {
     event.preventDefault();

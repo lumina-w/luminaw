@@ -10,12 +10,11 @@ import {
   Field,
   Heading,
   Input,
-  Notice,
   StatusBadge,
   Text,
 } from '@luminaw/ui';
 import { GrantsFields } from '@/components/people/GrantsFields';
-import { LoadingPage } from '@/components/layout/LoadingPage';
+import { PageState } from '@/components/layout/PageState';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useToast } from '@/contexts/ToastContext';
 import { apiRequest } from '@/lib/api';
@@ -138,8 +137,7 @@ export function PeoplePage() {
       ? [p.allProducts]
       : products.filter((product) => ids.includes(product.id)).map((product) => product.name);
 
-  if (loading) return <LoadingPage />;
-  if (loadFailed) return <Notice tone="danger">{p.loadError}</Notice>;
+  if (loading || loadFailed) return <PageState loading={loading} error={p.loadError} />;
 
   return (
     <div className="grid gap-(--w-space-6)">

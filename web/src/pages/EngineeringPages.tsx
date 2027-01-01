@@ -5,7 +5,6 @@ import {
   Button,
   Card,
   Disclosure,
-  EmptyState,
   Heading,
   Notice,
   Row,
@@ -14,7 +13,7 @@ import {
   Link,
   type StatusTone,
 } from '@luminaw/ui';
-import { LoadingPage } from '@/components/layout/LoadingPage';
+import { PageState } from '@/components/layout/PageState';
 import { RecordCards } from '@/components/platform/RecordCards';
 import {
   AgentButton,
@@ -58,9 +57,14 @@ export function EngineeringHistoryPage() {
   const { data, loading, failed } = useFetch<EngineeringHistoryRow[]>(
     '/api/v1/engineering/history/',
   );
-  if (loading) return <LoadingPage />;
-  if (failed || !Array.isArray(data)) return <Notice tone="danger">{t.work.loadError}</Notice>;
-  if (data.length === 0) return <EmptyState title={e.noRepositories} />;
+  if (loading || failed || !Array.isArray(data) || data.length === 0)
+    return (
+      <PageState
+        loading={loading}
+        failed={failed || !Array.isArray(data)}
+        empty={e.noRepositories}
+      />
+    );
   return (
     <div className="grid gap-(--w-space-4) lg:grid-cols-2">
       {data.map((row) => {

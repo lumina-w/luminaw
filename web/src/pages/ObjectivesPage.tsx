@@ -5,7 +5,6 @@ import {
   Button,
   Card,
   Dialog,
-  EmptyState,
   Field,
   Heading,
   Input,
@@ -16,7 +15,7 @@ import {
   Text,
   Textarea,
 } from '@luminaw/ui';
-import { LoadingPage } from '@/components/layout/LoadingPage';
+import { PageState } from '@/components/layout/PageState';
 import { useAuth } from '@/contexts/AuthContext';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { apiRequest } from '@/lib/api';
@@ -203,12 +202,13 @@ export function ObjectivesPage() {
         </form>
       </Dialog>
 
-      {loading ? (
-        <LoadingPage />
-      ) : loadFailed ? (
-        <Notice tone="danger">{w.loadError}</Notice>
-      ) : objectives.length === 0 ? (
-        <EmptyState title={w.emptyObjectives} />
+      {loading || loadFailed || objectives.length === 0 ? (
+        <PageState
+          loading={loading}
+          failed={loadFailed}
+          error={w.loadError}
+          empty={w.emptyObjectives}
+        />
       ) : (
         <div className="grid gap-(--w-space-4) lg:grid-cols-2">
           {objectives.map((objective) => (

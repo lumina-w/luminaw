@@ -16,6 +16,7 @@ import {
   type StatusTone,
 } from '@luminaw/ui';
 import { LoadingPage } from '@/components/layout/LoadingPage';
+import { PageState } from '@/components/layout/PageState';
 import { RecordCards, type FieldSpec } from '@/components/platform/RecordCards';
 import { Moves, choices, useDates, useProductChoices } from '@/components/platform/shared';
 import { useLanguage } from '@/contexts/LanguageContext';
@@ -221,8 +222,7 @@ export function AutonomyPage() {
   const { data, loading, failed, reload } = useFetch<AutonomyScorecards>(
     '/api/v1/autonomy/scorecards/',
   );
-  if (loading && !data) return <LoadingPage />;
-  if (failed || !data) return <Notice tone="danger">{t.work.loadError}</Notice>;
+  if ((loading && !data) || failed || !data) return <PageState loading={loading && !data} />;
   return (
     <div className="grid gap-(--w-space-4)">
       <Text variant="body-sm" tone="secondary">
@@ -686,8 +686,7 @@ export function WorkflowsPage() {
   const { data, loading, failed, reload } = useFetch<WorkflowOverview>(
     '/api/v1/autonomy/workflows/',
   );
-  if (loading && !data) return <LoadingPage />;
-  if (failed || !data) return <Notice tone="danger">{t.work.loadError}</Notice>;
+  if ((loading && !data) || failed || !data) return <PageState loading={loading && !data} />;
   return (
     <div className="grid gap-(--w-space-6)">
       <div className="grid gap-(--w-space-4) lg:grid-cols-3">

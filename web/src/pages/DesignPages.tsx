@@ -1,16 +1,14 @@
 import {
   Badge,
   Card,
-  EmptyState,
   Heading,
-  Notice,
   Row,
   StatusBadge,
   Text,
   Link,
   type StatusTone,
 } from '@luminaw/ui';
-import { LoadingPage } from '@/components/layout/LoadingPage';
+import { PageState } from '@/components/layout/PageState';
 import { RecordCards } from '@/components/platform/RecordCards';
 import {
   AgentButton,
@@ -37,9 +35,10 @@ export function DesignCatalogPage() {
   const d = t.phase3.design;
   const dates = useDates();
   const { data, loading, failed } = useFetch<DesignCatalogRow[]>('/api/v1/design/catalog/');
-  if (loading) return <LoadingPage />;
-  if (failed || !Array.isArray(data)) return <Notice tone="danger">{t.work.loadError}</Notice>;
-  if (data.length === 0) return <EmptyState title={d.noSystems} />;
+  if (loading || failed || !Array.isArray(data) || data.length === 0)
+    return (
+      <PageState loading={loading} failed={failed || !Array.isArray(data)} empty={d.noSystems} />
+    );
   return (
     <div className="grid gap-(--w-space-4) lg:grid-cols-2">
       {data.map((system) => (

@@ -1,6 +1,17 @@
 import { Search } from 'lucide-react';
 import { useEffect, useState, type FormEvent } from 'react';
-import { Badge, Button, Dialog, Field, Heading, Input, Notice, Text, Link } from '@luminaw/ui';
+import {
+  Badge,
+  Button,
+  Dialog,
+  Field,
+  Heading,
+  Input,
+  Notice,
+  RecordList,
+  Text,
+  Link,
+} from '@luminaw/ui';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { ApiError, requestNow } from '@/lib/api';
 
@@ -154,15 +165,14 @@ function ClientSourcesPanel({ clientId, readOnly }: { clientId: number; readOnly
               <Heading level={3} variant="heading-xs">
                 {copy.contacts}
               </Heading>
-              <ul className="grid gap-(--w-space-2)">
-                {data.contacts.map((contact) => (
-                  <li
-                    key={contact.id}
-                    className="flex flex-wrap items-center justify-between gap-(--w-space-2)"
-                  >
-                    <Text>
-                      {contact.name} · {contact.email}
-                    </Text>
+              <RecordList
+                label={copy.contacts}
+                level={4}
+                items={data.contacts.map((contact) => ({
+                  id: String(contact.id),
+                  title: contact.name,
+                  description: contact.email,
+                  actions: (
                     <Button
                       type="button"
                       variant="ghost"
@@ -178,9 +188,9 @@ function ClientSourcesPanel({ clientId, readOnly }: { clientId: number; readOnly
                     >
                       {contact.verified ? copy.removeVerification : copy.confirmContact}
                     </Button>
-                  </li>
-                ))}
-              </ul>
+                  ),
+                }))}
+              />
             </section>
           )}
           {!readOnly && (

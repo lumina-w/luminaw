@@ -112,7 +112,8 @@ Pending, in order:
     `StatGrid` for its groups of figures, `DetailList` for its named facts, `SectionCard` for its
     titled cards, `Conversation` for its chats, `Timeline` for task and incident history,
     `StageBoard` for the sprint board, `ProcessGuide` for the steps of an onboarding, `LineChart` for
-    the activity of a product, the sign-in forms (`SignInForm`, `PasswordRecovery`,
+    the activity of a product, `DataState` for the wait, failure and lack of data of its pages, `RecordList` for
+    its lists with buttons, the sign-in forms (`SignInForm`, `PasswordRecovery`,
     `TwoFactorSetup`, `CodeVerification`, `Invitation`), and its forms no longer use `w-form-layout`.
   - `Marquee` has no pause control (WCAG 2.2.2), and parts of the Lúmina W mark are under 3:1.
 - A Docs page (MDX) for each component (section 6), and each component moved to `beta` and

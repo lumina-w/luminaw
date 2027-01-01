@@ -5,12 +5,11 @@ import {
   Button,
   EmptyState,
   Notice,
-  Row,
+  RecordList,
   SectionCard,
   SegmentedFilter,
   StatusBadge,
   Switch,
-  Text,
 } from '@luminaw/ui';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useToast } from '@/contexts/ToastContext';
@@ -148,72 +147,57 @@ export function AttentionPanel({ product, limit }: AttentionPanelProps) {
       {items.length === 0 ? (
         <EmptyState title={a.empty} level={3} />
       ) : (
-        <ul className="grid gap-(--w-space-2)">
-          {shown.map((item) => {
+        <RecordList
+          label={a.title}
+          items={shown.map((item) => {
             const reference = item.repository
               ? `${item.repository.split('/').pop()}${item.number ? `#${item.number}` : ''}`
               : '';
-            const label = [a.kinds[item.kind] ?? item.kind, reference, item.title || a.alert]
-              .filter(Boolean)
-              .join(' · ');
             const href = item.url || IN_APP[item.kind];
-            return (
-              <li key={item.key}>
-                <Row
-                  label={label}
-                  className="flex-wrap wrap-anywhere"
-                  actions={
-                    <div className="flex flex-wrap items-center gap-(--w-space-2)">
-                      {href && (
-                        <Button asChild variant="secondary" icon={ExternalLink} size="sm">
-                          <a
-                            href={href}
-                            {...(item.url ? { target: '_blank', rel: 'noreferrer' } : {})}
-                          >
-                            {a.actions[item.action] ?? a.open}
-                          </a>
-                        </Button>
-                      )}
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        onClick={() => snooze(item, item.snoozed_until ? 0 : 24)}
+            return {
+              id: item.key,
+              title: [a.kinds[item.kind] ?? item.kind, reference, item.title || a.alert]
+                .filter(Boolean)
+                .join(' · '),
+              badges: (
+                <StatusBadge tone={SEVERITY[item.severity]}>
+                  {a.severities[item.severity]}
+                </StatusBadge>
+              ),
+              description: item.reasons
+                .map((reason) => fill(a.reasons[reason.code] ?? reason.code, reason.params))
+                .join(' · '),
+              meta: [
+                item.product_name || (product ? '' : a.general),
+                a.since.replace('{date}', day(item.since)),
+                item.snoozed_until ? a.snoozed.replace('{date}', when(item.snoozed_until)) : '',
+              ]
+                .filter(Boolean)
+                .join(' · '),
+              actions: (
+                <>
+                  {href && (
+                    <Button asChild variant="secondary" icon={ExternalLink} size="sm">
+                      <a
+                        href={href}
+                        {...(item.url ? { target: '_blank', rel: 'noreferrer' } : {})}
                       >
-                        {item.snoozed_until ? a.unsnooze : a.snooze}
-                      </Button>
-                    </div>
-                  }
-                >
-                  <div className="flex flex-wrap items-center gap-(--w-space-2)">
-                    <StatusBadge tone={SEVERITY[item.severity]}>
-                      {a.severities[item.severity]}
-                    </StatusBadge>
-                    <Text asChild variant="body-sm">
-                      <span>
-                        {item.reasons
-                          .map((reason) =>
-                            fill(a.reasons[reason.code] ?? reason.code, reason.params),
-                          )
-                          .join(' · ')}
-                      </span>
-                    </Text>
-                  </div>
-                  <Text variant="caption" tone="secondary">
-                    {[
-                      item.product_name || (product ? '' : a.general),
-                      a.since.replace('{date}', day(item.since)),
-                      item.snoozed_until
-                        ? a.snoozed.replace('{date}', when(item.snoozed_until))
-                        : '',
-                    ]
-                      .filter(Boolean)
-                      .join(' · ')}
-                  </Text>
-                </Row>
-              </li>
-            );
+                        {a.actions[item.action] ?? a.open}
+                      </a>
+                    </Button>
+                  )}
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    onClick={() => snooze(item, item.snoozed_until ? 0 : 24)}
+                  >
+                    {item.snoozed_until ? a.unsnooze : a.snooze}
+                  </Button>
+                </>
+              ),
+            };
           })}
-        </ul>
+        />
       )}
 
       {limit && items.length > limit && (

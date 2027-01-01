@@ -6,19 +6,18 @@ import {
   Card,
   Code,
   Dialog,
-  EmptyState,
   Field,
   Heading,
   Input,
   Notice,
-  Row,
+  RecordList,
   StatusBadge,
   Text,
   Textarea,
 } from '@luminaw/ui';
 import { AgentSpecFields, emptySpec, specOf } from '@/components/agents/AgentSpecFields';
 import { DEFAULT_SECTIONS, GrantsFields } from '@/components/people/GrantsFields';
-import { LoadingPage } from '@/components/layout/LoadingPage';
+import { PageState } from '@/components/layout/PageState';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { ApiError, apiRequest } from '@/lib/api';
 import { apiMessage, useWorkOptions } from '@/lib/work';
@@ -368,12 +367,8 @@ export function AgentsPage() {
         )}
       </Dialog>
 
-      {loading ? (
-        <LoadingPage />
-      ) : loadFailed ? (
-        <Notice tone="danger">{g.loadError}</Notice>
-      ) : agents.length === 0 ? (
-        <EmptyState title={g.empty} />
+      {loading || loadFailed || agents.length === 0 ? (
+        <PageState loading={loading} failed={loadFailed} error={g.loadError} empty={g.empty} />
       ) : (
         <div className="grid gap-(--w-space-4) lg:grid-cols-2">
           {agents.map((agent) => (
@@ -429,40 +424,28 @@ export function AgentsPage() {
                 {agent.can_request_changes && `. ${t.people.canRequestChanges}`}
               </Text>
               {agent.tokens.length > 0 && (
-                <ul>
-                  {agent.tokens.map((token) => (
-                    <li key={token.id}>
-                      <Row
-                        label={`${token.label} (${token.prefix}...)`}
-                        className="flex-wrap wrap-anywhere"
-                        actions={
-                          token.revoked_at ? (
-                            <Badge>{g.revoked}</Badge>
-                          ) : (
-                            <Button
-                              type="button"
-                              size="sm"
-                              variant="ghost"
-                              aria-label={`${g.revoke} ${token.label}`}
-                              onClick={() => void revoke(agent, token.id)}
-                            >
-                              {g.revoke}
-                            </Button>
-                          )
-                        }
+                <RecordList
+                  label={g.tokenList.replace('{name}', agent.name)}
+                  items={agent.tokens.map((token) => ({
+                    id: String(token.id),
+                    title: `${token.label} (${token.prefix}...)`,
+                    badges: token.revoked_at && <Badge>{g.revoked}</Badge>,
+                    meta: token.last_used_at
+                      ? g.lastUsed.replace('{date}', dates.format(new Date(token.last_used_at)))
+                      : g.neverUsed,
+                    actions: !token.revoked_at && (
+                      <Button
+                        type="button"
+                        size="sm"
+                        variant="ghost"
+                        aria-label={`${g.revoke} ${token.label}`}
+                        onClick={() => void revoke(agent, token.id)}
                       >
-                        <Text variant="caption" tone="secondary">
-                          {token.last_used_at
-                            ? g.lastUsed.replace(
-                                '{date}',
-                                dates.format(new Date(token.last_used_at)),
-                              )
-                            : g.neverUsed}
-                        </Text>
-                      </Row>
-                    </li>
-                  ))}
-                </ul>
+                        {g.revoke}
+                      </Button>
+                    ),
+                  }))}
+                />
               )}
               <div className="flex flex-wrap gap-(--w-space-2)">
                 <Button

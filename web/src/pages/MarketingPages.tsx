@@ -18,6 +18,7 @@ import {
   type StatusTone,
 } from '@luminaw/ui';
 import { LoadingPage } from '@/components/layout/LoadingPage';
+import { PageState } from '@/components/layout/PageState';
 import { RecordCards, type FieldSpec } from '@/components/platform/RecordCards';
 import {
   AgentButton,
@@ -84,8 +85,8 @@ export function MarketingOverviewPage() {
   const overview = useFetch<MarketingOverview>('/api/v1/marketing/overview/');
   const attribution = useFetch<MarketingAttribution>(`/api/v1/marketing/attribution/${applied}`);
 
-  if (overview.loading) return <LoadingPage />;
-  if (overview.failed || !overview.data) return <Notice tone="danger">{t.work.loadError}</Notice>;
+  if (overview.loading || overview.failed || !overview.data)
+    return <PageState loading={overview.loading} />;
   const o = overview.data;
   const data = attribution.data;
   const none = m.notApplicable;

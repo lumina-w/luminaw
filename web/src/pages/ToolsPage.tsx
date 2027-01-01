@@ -1,12 +1,11 @@
 import { Check, Plus, X } from 'lucide-react';
-import { LoadingPage } from '@/components/layout/LoadingPage';
+import { PageState } from '@/components/layout/PageState';
 import { useEffect, useState, type FormEvent } from 'react';
 import {
   Badge,
   Button,
   Card,
   Dialog,
-  EmptyState,
   Field,
   Heading,
   Input,
@@ -220,12 +219,13 @@ export function ToolsPage() {
         </Dialog>
       )}
 
-      {loading ? (
-        <LoadingPage />
-      ) : loadFailed ? (
-        <Notice tone="danger">{t.tools.loadError}</Notice>
-      ) : items.length === 0 ? (
-        <EmptyState title={t.common.empty} />
+      {loading || loadFailed || items.length === 0 ? (
+        <PageState
+          loading={loading}
+          failed={loadFailed}
+          error={t.tools.loadError}
+          empty={t.common.empty}
+        />
       ) : (
         <div className="grid gap-(--w-space-4) sm:grid-cols-2 xl:grid-cols-3">
           {items.map((tool) => (

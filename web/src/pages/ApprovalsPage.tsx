@@ -5,7 +5,6 @@ import {
   Button,
   Card,
   Dialog,
-  EmptyState,
   Field,
   Heading,
   Notice,
@@ -14,7 +13,7 @@ import {
   Text,
   Textarea,
 } from '@luminaw/ui';
-import { LoadingPage } from '@/components/layout/LoadingPage';
+import { PageState } from '@/components/layout/PageState';
 import { useAuth } from '@/contexts/AuthContext';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { ApiError, apiRequest } from '@/lib/api';
@@ -109,9 +108,10 @@ export function ApprovalsPage({ view }: { view: ApprovalsView }) {
     }
   }
 
-  if (loading) return <LoadingPage />;
-  if (loadFailed) return <Notice tone="danger">{a.loadError}</Notice>;
-  if (items.length === 0) return <EmptyState title={a.empty[view]} />;
+  if (loading || loadFailed || items.length === 0)
+    return (
+      <PageState loading={loading} failed={loadFailed} error={a.loadError} empty={a.empty[view]} />
+    );
 
   return (
     <div className="grid gap-(--w-space-4)">

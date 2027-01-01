@@ -17,6 +17,7 @@ import {
   type StatusTone,
 } from '@luminaw/ui';
 import { LoadingPage } from '@/components/layout/LoadingPage';
+import { PageState } from '@/components/layout/PageState';
 import { RecordCards, type FieldSpec } from '@/components/platform/RecordCards';
 import { useAuth } from '@/contexts/AuthContext';
 import { useLanguage } from '@/contexts/LanguageContext';
@@ -621,8 +622,7 @@ export function EngineeringPage({ ciFirst = false }: { ciFirst?: boolean }) {
   const p = t.platform;
   const h = t.hub;
   const { data, loading, failed } = useFetch<EngineeringRow[]>('/api/v1/platform/engineering/');
-  if (loading) return <LoadingPage />;
-  if (failed) return <Notice tone="danger">{t.work.loadError}</Notice>;
+  if (loading || failed) return <PageState loading={loading} />;
   const rank = { failure: 0, pending: 1, unknown: 2, success: 3 };
   const rows = [...(data ?? [])].sort((a, b) =>
     ciFirst ? rank[a.ci_status] - rank[b.ci_status] : a.repository.localeCompare(b.repository),
@@ -807,8 +807,7 @@ export function ProductPlatformPanel({ productId }: { productId: number }) {
   const { data, loading, failed } = useFetch<ProductPlatform>(
     `/api/v1/products/${productId}/platform/`,
   );
-  if (loading) return <LoadingPage />;
-  if (failed || !data) return <Notice tone="danger">{t.work.loadError}</Notice>;
+  if (loading || failed || !data) return <PageState loading={loading} />;
   const sections = [
     {
       title: t.shell.modules.infrastructure.label,

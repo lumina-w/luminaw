@@ -13,7 +13,7 @@ import {
   Text,
   type StatusTone,
 } from '@luminaw/ui';
-import { LoadingPage } from '@/components/layout/LoadingPage';
+import { PageState } from '@/components/layout/PageState';
 import { RecordCards, RecordForm, type FieldSpec } from '@/components/platform/RecordCards';
 import { useAuth } from '@/contexts/AuthContext';
 import { useLanguage } from '@/contexts/LanguageContext';
@@ -118,8 +118,7 @@ export function SalesOverviewPage() {
   const dates = new Intl.DateTimeFormat(locale, { dateStyle: 'medium' });
   const { data, loading, failed } = useFetch<CommercialSummary>('/api/v1/commercial/summary/');
 
-  if (loading) return <LoadingPage />;
-  if (failed || !data || !data.pipeline) return <Notice tone="danger">{t.work.loadError}</Notice>;
+  if (loading || failed || !data || !data.pipeline) return <PageState loading={loading} />;
 
   const rate =
     data.conversion_90d.rate === null

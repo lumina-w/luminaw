@@ -5,7 +5,6 @@ import {
   Button,
   Card,
   Dialog,
-  EmptyState,
   Field,
   Heading,
   Input,
@@ -19,6 +18,7 @@ import {
   type StatusTone,
 } from '@luminaw/ui';
 import { LoadingPage } from '@/components/layout/LoadingPage';
+import { PageState } from '@/components/layout/PageState';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { apiRequest } from '@/lib/api';
 import { useSyncState } from '@/lib/outbox';
@@ -279,12 +279,8 @@ export function HubIntegrationsPage() {
           </div>
         </form>
       </Dialog>
-      {loading ? (
-        <LoadingPage />
-      ) : failed ? (
-        <Notice tone="danger">{h.loadError}</Notice>
-      ) : !data || data.length === 0 ? (
-        <EmptyState title={h.empty} />
+      {loading || failed || !data || data.length === 0 ? (
+        <PageState loading={loading} failed={failed} error={h.loadError} empty={h.empty} />
       ) : (
         <div className="grid gap-(--w-space-4) lg:grid-cols-2">
           {data.map((item) => (
@@ -341,9 +337,20 @@ export function IntegrationActivityPage() {
     current ? `/api/v1/hub/integrations/${current}/activity/` : null,
   );
 
-  if (integrations.loading) return <LoadingPage />;
-  if (integrations.failed) return <Notice tone="danger">{h.loadError}</Notice>;
-  if (!integrations.data || integrations.data.length === 0) return <EmptyState title={h.empty} />;
+  if (
+    integrations.loading ||
+    integrations.failed ||
+    !integrations.data ||
+    integrations.data.length === 0
+  )
+    return (
+      <PageState
+        loading={integrations.loading}
+        failed={integrations.failed}
+        error={h.loadError}
+        empty={h.empty}
+      />
+    );
 
   return (
     <div className="grid gap-(--w-space-6)">
@@ -364,12 +371,13 @@ export function IntegrationActivityPage() {
           )}
         </Field>
       </div>
-      {activity.loading ? (
-        <LoadingPage />
-      ) : activity.failed ? (
-        <Notice tone="danger">{h.loadError}</Notice>
-      ) : !activity.data || activity.data.length === 0 ? (
-        <EmptyState title={h.activityEmpty} />
+      {activity.loading || activity.failed || !activity.data || activity.data.length === 0 ? (
+        <PageState
+          loading={activity.loading}
+          failed={activity.failed}
+          error={h.loadError}
+          empty={h.activityEmpty}
+        />
       ) : (
         <Card>
           <ul>
@@ -485,12 +493,13 @@ export function RepositoriesPage({ productId }: { productId?: number }) {
           </div>
         )}
       </Dialog>
-      {loading ? (
-        <LoadingPage />
-      ) : failed ? (
-        <Notice tone="danger">{h.loadError}</Notice>
-      ) : !data || data.length === 0 ? (
-        <EmptyState title={h.repositoriesEmpty} />
+      {loading || failed || !data || data.length === 0 ? (
+        <PageState
+          loading={loading}
+          failed={failed}
+          error={h.loadError}
+          empty={h.repositoriesEmpty}
+        />
       ) : (
         <div className="grid gap-(--w-space-4) lg:grid-cols-2">
           {data.map((repo) => (

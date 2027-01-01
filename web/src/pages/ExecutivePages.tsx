@@ -4,14 +4,13 @@ import {
   Card,
   EmptyState,
   Heading,
-  Notice,
   Row,
   StatGrid,
   StatusBadge,
   Text,
   type StatusTone,
 } from '@luminaw/ui';
-import { LoadingPage } from '@/components/layout/LoadingPage';
+import { PageState } from '@/components/layout/PageState';
 import { RecordCards } from '@/components/platform/RecordCards';
 import { Moves, choices, useDates, useProductChoices } from '@/components/platform/shared';
 import { useAuth } from '@/contexts/AuthContext';
@@ -51,8 +50,7 @@ export function ExecutiveDashboardPage() {
   const e = t.phase4.executive;
   const value = useValue();
   const { data, loading, failed } = useFetch<ExecutiveDashboard>('/api/v1/executive/dashboard/');
-  if (loading) return <LoadingPage />;
-  if (failed || !data || !data.kpis) return <Notice tone="danger">{t.work.loadError}</Notice>;
+  if (loading || failed || !data || !data.kpis) return <PageState loading={loading} />;
   return (
     <div className="grid gap-(--w-space-6)">
       <StatGrid

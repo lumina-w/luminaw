@@ -1,12 +1,11 @@
 import { Check, Plus, X } from 'lucide-react';
-import { LoadingPage } from '@/components/layout/LoadingPage';
+import { PageState } from '@/components/layout/PageState';
 import { useEffect, useState, type FormEvent } from 'react';
 import {
   Button,
   Card,
   Dialog,
   Code,
-  EmptyState,
   Field,
   Heading,
   Input,
@@ -202,12 +201,13 @@ export function ProcessesPage() {
         </Dialog>
       )}
 
-      {loading ? (
-        <LoadingPage />
-      ) : loadFailed ? (
-        <Notice tone="danger">{t.processes.loadError}</Notice>
-      ) : items.length === 0 ? (
-        <EmptyState title={t.common.empty} />
+      {loading || loadFailed || items.length === 0 ? (
+        <PageState
+          loading={loading}
+          failed={loadFailed}
+          error={t.processes.loadError}
+          empty={t.common.empty}
+        />
       ) : (
         <div className="grid gap-(--w-space-4)">
           {items.map((guide) => (

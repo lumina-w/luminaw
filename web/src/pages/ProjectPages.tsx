@@ -6,7 +6,6 @@ import {
   Badge,
   Button,
   Card,
-  EmptyState,
   Field,
   Heading,
   Notice,
@@ -18,6 +17,7 @@ import {
   type StatusTone,
 } from '@luminaw/ui';
 import { LoadingPage } from '@/components/layout/LoadingPage';
+import { PageState } from '@/components/layout/PageState';
 import { RecordCards, RecordForm } from '@/components/platform/RecordCards';
 import { useAuth } from '@/contexts/AuthContext';
 import { useLanguage } from '@/contexts/LanguageContext';
@@ -95,9 +95,10 @@ function ProjectPicker({
 function WithProject({ children }: { children: (project: ClientProject) => React.ReactNode }) {
   const { t } = useLanguage();
   const choice = useProjectChoice();
-  if (choice.loading) return <LoadingPage />;
-  if (choice.failed) return <Notice tone="danger">{t.work.loadError}</Notice>;
-  if (!choice.project) return <EmptyState title={t.projects.noProjects} />;
+  if (choice.loading || choice.failed || !choice.project)
+    return (
+      <PageState loading={choice.loading} failed={choice.failed} empty={t.projects.noProjects} />
+    );
   return (
     <div className="grid gap-(--w-space-6)">
       <div className="flex flex-wrap items-end gap-(--w-space-4)">

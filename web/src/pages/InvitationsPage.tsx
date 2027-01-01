@@ -6,7 +6,6 @@ import {
   Card,
   Code,
   Dialog,
-  EmptyState,
   Field,
   Figure,
   Heading,
@@ -16,7 +15,7 @@ import {
   Text,
 } from '@luminaw/ui';
 import { DEFAULT_SECTIONS, GrantsFields } from '@/components/people/GrantsFields';
-import { LoadingPage } from '@/components/layout/LoadingPage';
+import { PageState } from '@/components/layout/PageState';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { ApiError, apiRequest } from '@/lib/api';
 import type { Grants, Invitation, IssuedInvitation, Product } from '@/types/api';
@@ -241,12 +240,13 @@ export function InvitationsPage() {
         )}
       </Dialog>
 
-      {loading ? (
-        <LoadingPage />
-      ) : loadFailed ? (
-        <Notice tone="danger">{p.loadError}</Notice>
-      ) : items.length === 0 ? (
-        <EmptyState title={p.noInvitations} />
+      {loading || loadFailed || items.length === 0 ? (
+        <PageState
+          loading={loading}
+          failed={loadFailed}
+          error={p.loadError}
+          empty={p.noInvitations}
+        />
       ) : (
         <div className="grid gap-(--w-space-4) sm:grid-cols-2 xl:grid-cols-3">
           {items.map((invitation) => (

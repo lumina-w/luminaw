@@ -1,6 +1,6 @@
 import { Check, Plus, X } from 'lucide-react';
 import { localizeSeededText } from '@/i18n/translations';
-import { LoadingPage } from '@/components/layout/LoadingPage';
+import { PageState } from '@/components/layout/PageState';
 import { Link, useParams } from 'react-router-dom';
 import { useEffect, useState, type FormEvent } from 'react';
 import {
@@ -8,7 +8,6 @@ import {
   Card,
   Dialog,
   Checkbox,
-  EmptyState,
   Field,
   Heading,
   Input,
@@ -203,12 +202,13 @@ export function ServicesPage() {
         </Dialog>
       )}
 
-      {loading ? (
-        <LoadingPage />
-      ) : loadFailed ? (
-        <Notice tone="danger">{t.services.loadError}</Notice>
-      ) : visibleItems.length === 0 ? (
-        <EmptyState title={t.common.empty} />
+      {loading || loadFailed || visibleItems.length === 0 ? (
+        <PageState
+          loading={loading}
+          failed={loadFailed}
+          error={t.services.loadError}
+          empty={t.common.empty}
+        />
       ) : (
         <div className="grid gap-(--w-space-4) sm:grid-cols-2">
           {visibleItems.map((service) => (

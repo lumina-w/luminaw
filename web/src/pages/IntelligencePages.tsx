@@ -2,7 +2,6 @@ import { useState } from 'react';
 import {
   Badge,
   Card,
-  EmptyState,
   Field,
   LineChart,
   Notice,
@@ -15,6 +14,7 @@ import {
   type StatusTone,
 } from '@luminaw/ui';
 import { LoadingPage } from '@/components/layout/LoadingPage';
+import { PageState } from '@/components/layout/PageState';
 import { RecordCards } from '@/components/platform/RecordCards';
 import { Moves, choices, useDates } from '@/components/platform/shared';
 import { useAuth } from '@/contexts/AuthContext';
@@ -75,9 +75,8 @@ export function ProductIntelligencePage() {
     selected ? `/api/v1/product-intel/${selected}/` : null,
   );
 
-  if (portfolio.loading) return <LoadingPage />;
-  if (portfolio.failed) return <Notice tone="danger">{t.work.loadError}</Notice>;
-  if (rows.length === 0) return <EmptyState title={p.noProducts} />;
+  if (portfolio.loading || portfolio.failed || rows.length === 0)
+    return <PageState loading={portfolio.loading} failed={portfolio.failed} empty={p.noProducts} />;
   const data = intel.data;
   const numbers = new Intl.NumberFormat(locale, { maximumFractionDigits: 1 });
   const shortDay = new Intl.DateTimeFormat(locale, {

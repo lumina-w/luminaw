@@ -1,13 +1,12 @@
 import { Check, Plus, X } from 'lucide-react';
 import { localizeSeededText } from '@/i18n/translations';
-import { LoadingPage } from '@/components/layout/LoadingPage';
+import { PageState } from '@/components/layout/PageState';
 import { useEffect, useState, type FormEvent } from 'react';
 import {
   Button,
   Card,
   DetailList,
   Dialog,
-  EmptyState,
   Field,
   Heading,
   Input,
@@ -480,12 +479,13 @@ export function OpportunitiesPage() {
         </Dialog>
       )}
 
-      {loading ? (
-        <LoadingPage />
-      ) : loadFailed ? (
-        <Notice tone="danger">{t.sales.loadError}</Notice>
-      ) : items.length === 0 ? (
-        <EmptyState title={t.common.empty} />
+      {loading || loadFailed || items.length === 0 ? (
+        <PageState
+          loading={loading}
+          failed={loadFailed}
+          error={t.sales.loadError}
+          empty={t.common.empty}
+        />
       ) : (
         <Card>
           <ul>

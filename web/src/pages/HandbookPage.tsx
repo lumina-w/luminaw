@@ -17,6 +17,7 @@ import {
 } from '@luminaw/ui';
 import { useNavigate, useParams } from 'react-router-dom';
 import { LoadingPage } from '@/components/layout/LoadingPage';
+import { PageState } from '@/components/layout/PageState';
 import { DeleteRecordDialog } from '@/components/records/DeleteRecordDialog';
 import { useAuth } from '@/contexts/AuthContext';
 import { useLanguage } from '@/contexts/LanguageContext';
@@ -203,8 +204,7 @@ export function HandbookPage() {
     reload();
   }
 
-  if (loading) return <LoadingPage />;
-  if (loadFailed) return <Notice tone="danger">{h.loadError}</Notice>;
+  if (loading || loadFailed) return <PageState loading={loading} error={h.loadError} />;
 
   const dates = new Intl.DateTimeFormat(locale, { dateStyle: 'medium' });
   const body = article ? (locale === 'es' ? article.body_es : article.body_en) : '';

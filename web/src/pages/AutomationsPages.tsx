@@ -7,7 +7,6 @@ import {
   Checkbox,
   Code,
   Dialog,
-  EmptyState,
   Field,
   Heading,
   Input,
@@ -16,7 +15,7 @@ import {
   StatusBadge,
   Text,
 } from '@luminaw/ui';
-import { LoadingPage } from '@/components/layout/LoadingPage';
+import { PageState } from '@/components/layout/PageState';
 import { RunDetailDialog } from '@/components/work/RunDetailDialog';
 import { TaskDetailDialog } from '@/components/work/TaskDetailDialog';
 import {
@@ -77,9 +76,8 @@ function ListState({
   children: ReactNode;
 }) {
   const { t } = useLanguage();
-  if (loading) return <LoadingPage />;
-  if (loadFailed) return <Notice tone="danger">{t.work.loadError}</Notice>;
-  if (empty) return <EmptyState title={emptyText} />;
+  if (loading || loadFailed || empty)
+    return <PageState loading={loading} failed={loadFailed} empty={emptyText} />;
   return <>{children}</>;
 }
 

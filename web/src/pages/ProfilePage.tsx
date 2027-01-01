@@ -1,4 +1,4 @@
-import { LogOut } from 'lucide-react';
+import { LogOut, Pencil, UserCheck } from 'lucide-react';
 import { useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import {
@@ -9,12 +9,12 @@ import {
   DetailList,
   Divider,
   Heading,
-  Icon,
   List,
   Notice,
   Pagination,
   Tabs,
   Text,
+  Timeline,
   type DetailListItem,
 } from '@luminaw/ui';
 import { ProfileEditDialog } from '@/components/profile/ProfileEditDialog';
@@ -295,26 +295,17 @@ export function ProfilePage() {
           {p.activityEmpty}
         </Text>
       ) : (
-        <ul className="grid gap-(--w-space-3)">
-          {(events ?? []).map((item) => (
-            <li
-              key={`${item.kind}-${item.at}-${item.action}-${item.object_label}`}
-              className="flex items-start gap-(--w-space-3)"
-            >
-              <Icon
-                name={item.kind === 'sign_in' ? 'user-check' : 'pencil-simple'}
-                size="sm"
-                label={item.kind === 'sign_in' ? p.activityKinds.sign_in : p.activityKinds.change}
-              />
-              <Text asChild variant="body-sm" className="min-w-0 flex-1">
-                <span>{describe(item)}</span>
-              </Text>
-              <Text asChild variant="caption" tone="secondary" className="shrink-0 text-end">
-                <span>{when(item.at)}</span>
-              </Text>
-            </li>
-          ))}
-        </ul>
+        <Timeline
+          label={p.activity}
+          items={(events ?? []).map((item) => ({
+            id: `${item.kind}-${item.at}-${item.action}-${item.object_label}`,
+            title: describe(item),
+            icon: item.kind === 'sign_in' ? UserCheck : Pencil,
+            tone: item.kind === 'sign_in' ? 'info' : 'neutral',
+            dateTime: item.at,
+            time: when(item.at),
+          }))}
+        />
       )}
       {activityPages > 1 && (
         <Pagination

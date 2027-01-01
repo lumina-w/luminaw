@@ -1,5 +1,5 @@
 import { Check, Plus, X } from 'lucide-react';
-import { LoadingPage } from '@/components/layout/LoadingPage';
+import { PageState } from '@/components/layout/PageState';
 import { useEffect, useState, type FormEvent } from 'react';
 import {
   Badge,
@@ -7,12 +7,10 @@ import {
   Card,
   DetailList,
   Dialog,
-  EmptyState,
   Field,
-  Heading,
   Input,
   Notice,
-  Row,
+  RecordList,
   Text,
 } from '@luminaw/ui';
 import { ClientSourcesButton } from '@/components/clients/ClientSourcesButton';
@@ -208,72 +206,66 @@ export function ClientsPage() {
         </Dialog>
       )}
 
-      {loading ? (
-        <LoadingPage />
-      ) : loadFailed ? (
-        <Notice tone="danger">{t.clients.loadError}</Notice>
-      ) : items.length === 0 ? (
-        <EmptyState title={t.common.empty} />
+      {loading || loadFailed || items.length === 0 ? (
+        <PageState
+          loading={loading}
+          failed={loadFailed}
+          error={t.clients.loadError}
+          empty={t.common.empty}
+        />
       ) : (
         <Card>
-          <ul>
-            {items.map((client) => (
-              <li key={client.id}>
-                <Row
-                  className="wrap-anywhere"
-                  actions={
-                    canEdit && (
-                      <div
-                        className="flex gap-(--w-space-2)"
-                        role="group"
-                        aria-label={t.common.actions}
-                      >
-                        {auth.user?.role === 'owner' && (
-                          <ClientSourcesButton clientId={client.id} name={client.name} />
-                        )}
-                        <Button
-                          type="button"
-                          variant="ghost"
-                          size="sm"
-                          aria-label={`${t.common.edit} ${client.name}`}
-                          onClick={() => openForm(client)}
-                        >
-                          {t.common.edit}
-                        </Button>
-                        <Button
-                          type="button"
-                          variant="dangerGhost"
-                          size="sm"
-                          aria-label={`${t.common.delete} ${client.name}`}
-                          onClick={() => setDeleting(client)}
-                        >
-                          {t.common.delete}
-                        </Button>
-                      </div>
-                    )
-                  }
-                  label={
-                    <Heading level={2} variant="heading-xs">
-                      {client.name}
-                    </Heading>
-                  }
+          <RecordList
+            label={t.nav.clients}
+            level={2}
+            items={items.map((client) => ({
+              id: String(client.id),
+              title: client.name,
+              description: (
+                <DetailList
+                  layout="inline"
+                  items={[
+                    { id: 'contact', label: t.clients.contact, value: client.contact_name },
+                    { id: 'email', label: t.clients.email, value: client.email },
+                    {
+                      id: 'relationships',
+                      label: t.clients.relationships,
+                      value: <Badge>{numbers.format(client.relationship_count)}</Badge>,
+                    },
+                  ]}
+                />
+              ),
+              actions: canEdit && (
+                <div
+                  className="flex flex-wrap gap-(--w-space-2)"
+                  role="group"
+                  aria-label={t.common.actions}
                 >
-                  <DetailList
-                    layout="inline"
-                    items={[
-                      { id: 'contact', label: t.clients.contact, value: client.contact_name },
-                      { id: 'email', label: t.clients.email, value: client.email },
-                      {
-                        id: 'relationships',
-                        label: t.clients.relationships,
-                        value: <Badge>{numbers.format(client.relationship_count)}</Badge>,
-                      },
-                    ]}
-                  />
-                </Row>
-              </li>
-            ))}
-          </ul>
+                  {auth.user?.role === 'owner' && (
+                    <ClientSourcesButton clientId={client.id} name={client.name} />
+                  )}
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="sm"
+                    aria-label={`${t.common.edit} ${client.name}`}
+                    onClick={() => openForm(client)}
+                  >
+                    {t.common.edit}
+                  </Button>
+                  <Button
+                    type="button"
+                    variant="dangerGhost"
+                    size="sm"
+                    aria-label={`${t.common.delete} ${client.name}`}
+                    onClick={() => setDeleting(client)}
+                  >
+                    {t.common.delete}
+                  </Button>
+                </div>
+              ),
+            }))}
+          />
         </Card>
       )}
       <DeleteRecordDialog

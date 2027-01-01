@@ -2,16 +2,14 @@ import { useEffect, useState } from 'react';
 import {
   Badge,
   Card,
-  EmptyState,
   Field,
   Heading,
-  Notice,
   Row,
   Select,
   Text,
   Link,
 } from '@luminaw/ui';
-import { LoadingPage } from '@/components/layout/LoadingPage';
+import { PageState } from '@/components/layout/PageState';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { apiRequest } from '@/lib/api';
 import type { ChangeAction, ChangeRecord } from '@/types/api';
@@ -89,12 +87,8 @@ export function AuditLogPage() {
           )}
         </Field>
       </div>
-      {loading ? (
-        <LoadingPage />
-      ) : loadFailed ? (
-        <Notice tone="danger">{a.loadError}</Notice>
-      ) : records.length === 0 ? (
-        <EmptyState title={a.empty} />
+      {loading || loadFailed || records.length === 0 ? (
+        <PageState loading={loading} failed={loadFailed} error={a.loadError} empty={a.empty} />
       ) : (
         <div className="grid gap-(--w-space-4)">
           {records.map((entry) => {

@@ -22,6 +22,7 @@ import {
   type StatusTone,
 } from '@luminaw/ui';
 import { LoadingPage } from '@/components/layout/LoadingPage';
+import { PageState } from '@/components/layout/PageState';
 import { RecordCards } from '@/components/platform/RecordCards';
 import {
   Moves,
@@ -99,9 +100,8 @@ export function SecurityOverviewPage() {
     }
   }
 
-  if (loading) return <LoadingPage />;
-  if (failed || !data || !data.open_vulnerabilities)
-    return <Notice tone="danger">{t.work.loadError}</Notice>;
+  if (loading || failed || !data || !data.open_vulnerabilities)
+    return <PageState loading={loading} />;
   const severities = ['critical', 'high', 'medium', 'low'] as const;
   return (
     <div className="grid gap-(--w-space-6)">
@@ -488,8 +488,7 @@ export function AccessReviewsPage() {
     }
   }
 
-  if (loading) return <LoadingPage />;
-  if (failed || !Array.isArray(data)) return <Notice tone="danger">{t.work.loadError}</Notice>;
+  if (loading || failed || !Array.isArray(data)) return <PageState loading={loading} />;
   const open = data.find((review) => review.status === 'open');
   const done = data.filter((review) => review.status === 'completed');
   return (

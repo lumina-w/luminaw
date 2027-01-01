@@ -1,15 +1,13 @@
 import {
   Badge,
   Card,
-  EmptyState,
   Heading,
-  Notice,
   ProgressBar,
   Row,
   StatusBadge,
   Text,
 } from '@luminaw/ui';
-import { LoadingPage } from '@/components/layout/LoadingPage';
+import { PageState } from '@/components/layout/PageState';
 import { useDates } from '@/components/platform/shared';
 import { useLanguage } from '@/contexts/LanguageContext';
 import type { IntegrationCatalogRow } from '@/types/api';
@@ -21,9 +19,14 @@ export function IntegrationLimitsPage() {
   const g = t.phase3.governance;
   const dates = useDates();
   const { data, loading, failed } = useFetch<IntegrationCatalogRow[]>('/api/v1/hub/catalog/');
-  if (loading) return <LoadingPage />;
-  if (failed || !Array.isArray(data)) return <Notice tone="danger">{t.work.loadError}</Notice>;
-  if (data.length === 0) return <EmptyState title={g.noIntegrations} />;
+  if (loading || failed || !Array.isArray(data) || data.length === 0)
+    return (
+      <PageState
+        loading={loading}
+        failed={failed || !Array.isArray(data)}
+        empty={g.noIntegrations}
+      />
+    );
   return (
     <div className="grid gap-(--w-space-4) lg:grid-cols-2">
       {data.map((row) => {

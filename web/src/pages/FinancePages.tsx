@@ -13,7 +13,7 @@ import {
   Text,
   type StatusTone,
 } from '@luminaw/ui';
-import { LoadingPage } from '@/components/layout/LoadingPage';
+import { PageState } from '@/components/layout/PageState';
 import { RecordCards } from '@/components/platform/RecordCards';
 import { useAuth } from '@/contexts/AuthContext';
 import { useLanguage } from '@/contexts/LanguageContext';
@@ -71,8 +71,7 @@ export function FinanceOverviewPage() {
   const { data, loading, failed } = useFetch<FinanceOverview>('/api/v1/finance/overview/');
   const flow = useFetch<CashFlowMonth[]>('/api/v1/finance/cash-flow/?months=6');
 
-  if (loading) return <LoadingPage />;
-  if (failed || !data || !data.income) return <Notice tone="danger">{t.work.loadError}</Notice>;
+  if (loading || failed || !data || !data.income) return <PageState loading={loading} />;
 
   return (
     <div className="grid gap-(--w-space-4) lg:grid-cols-2">
@@ -139,9 +138,10 @@ export function SubscriptionRevenuePage() {
   const f = t.finance;
   const { cop, totals } = useMoney();
   const { data, loading, failed } = useFetch<SubscriptionRevenue>('/api/v1/finance/subscriptions/');
-  if (loading) return <LoadingPage />;
-  if (failed || !data || !data.products) return <Notice tone="danger">{t.work.loadError}</Notice>;
-  if (data.products.length === 0) return <EmptyState title={f.noSources} />;
+  if (loading || failed || !data || !data.products || data.products.length === 0)
+    return (
+      <PageState loading={loading} failed={failed || !data || !data.products} empty={f.noSources} />
+    );
   return (
     <div className="grid gap-(--w-space-4) lg:grid-cols-2">
       {data.products.map((row) => (
@@ -187,8 +187,7 @@ export function ProfitabilityPage() {
   const f = t.finance;
   const { cop, totals } = useMoney();
   const { data, loading, failed } = useFetch<Profitability>('/api/v1/finance/profitability/');
-  if (loading) return <LoadingPage />;
-  if (failed || !data || !data.products) return <Notice tone="danger">{t.work.loadError}</Notice>;
+  if (loading || failed || !data || !data.products) return <PageState loading={loading} />;
   return (
     <div className="grid gap-(--w-space-6)">
       <section className="grid gap-(--w-space-3)">
@@ -653,8 +652,7 @@ export function FinanceReportsPage() {
     }
   }
 
-  if (loading) return <LoadingPage />;
-  if (failed) return <Notice tone="danger">{t.work.loadError}</Notice>;
+  if (loading || failed) return <PageState loading={loading} />;
   const reports = list(data);
 
   return (

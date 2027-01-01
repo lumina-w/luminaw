@@ -12,7 +12,7 @@ import {
   Link,
   type StatusTone,
 } from '@luminaw/ui';
-import { LoadingPage } from '@/components/layout/LoadingPage';
+import { PageState } from '@/components/layout/PageState';
 import { RecordCards } from '@/components/platform/RecordCards';
 import {
   Moves,
@@ -48,8 +48,7 @@ export function AvailabilityPage() {
   const { t } = useLanguage();
   const o = t.phase3.operations;
   const { data, loading, failed } = useFetch<AvailabilityRow[]>('/api/v1/platform/availability/');
-  if (loading) return <LoadingPage />;
-  if (failed || !Array.isArray(data)) return <Notice tone="danger">{t.work.loadError}</Notice>;
+  if (loading || failed || !Array.isArray(data)) return <PageState loading={loading} />;
   const monitored = data.filter((row) => row.availability !== null);
   if (monitored.length === 0) return <EmptyState title={o.noChecks} />;
   return (
@@ -110,8 +109,7 @@ export function BackupsPage() {
   const { data, loading, failed, reload } = useFetch<AvailabilityRow[]>(
     '/api/v1/platform/availability/',
   );
-  if (loading) return <LoadingPage />;
-  if (failed || !Array.isArray(data)) return <Notice tone="danger">{t.work.loadError}</Notice>;
+  if (loading || failed || !Array.isArray(data)) return <PageState loading={loading} />;
   const backups = data.filter((row) => row.backup !== null);
   const refresh = () => {
     reload();
