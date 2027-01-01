@@ -10,6 +10,8 @@
 - The app's forms use utilities instead of `w-form-layout`, and that class left the library.
 - The app uses the library's `ResponsiveTabs` (product detail and technical profile) and its own copy is gone; the select now follows the width of the page, and the narrow-screen test changed with it.
 - The groups of figures of the app use `StatGrid` and its titled cards `SectionCard`.
+- The sign-in screens use the library's `SignInForm`, `PasswordRecovery`, `TwoFactorSetup`, `CodeVerification` and `Invitation`; their tests changed with them.
+- In the library, `AuthPanel` takes no `title` when its form brings one, and `PasswordRecovery` asks for another code when the email changes.
 - The reference images of the nine templates were retaken.
 
 ## Verified

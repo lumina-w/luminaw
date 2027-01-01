@@ -7,8 +7,9 @@ import { useTheme } from '@/contexts/ThemeContext';
 import { LoadingPage } from '@/components/layout/LoadingPage';
 
 interface AuthLayoutProps {
-  title: ReactNode;
-  description: string;
+  /** Left out when the content brings its own heading, as the invitation does. */
+  title?: ReactNode;
+  description?: string;
   children: ReactNode;
   /** `compact` gives the password reset form a fixed width; `regular` hugs the sign-in form. */
   width?: 'regular' | 'compact';

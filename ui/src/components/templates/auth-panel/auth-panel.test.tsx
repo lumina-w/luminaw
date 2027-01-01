@@ -47,4 +47,13 @@ describe('AuthPanel', () => {
     expect(ref).toHaveBeenCalledWith(container.firstElementChild);
     expect(screen.getByTestId('root')).toHaveClass('extra');
   });
+
+  it('leaves the heading to a form that brings its own (WCAG 1.3.1)', () => {
+    render(
+      <AuthPanel>
+        <h1>You are invited</h1>
+      </AuthPanel>,
+    );
+    expect(screen.getAllByRole('heading')).toHaveLength(1);
+  });
 });

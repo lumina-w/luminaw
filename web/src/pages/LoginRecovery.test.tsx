@@ -53,7 +53,7 @@ function renderLogin() {
 }
 
 async function openRecovery() {
-  await userEvent.click(screen.getByRole('button', { name: 'Reset' }));
+  await userEvent.click(screen.getByRole('button', { name: 'Forgot your password?' }));
   await screen.findByRole('heading', { name: 'Reset your password' });
   return within(document.querySelector('form')!);
 }
@@ -77,11 +77,13 @@ describe('Password recovery from the sign-in page', () => {
     });
   });
 
-  it('offers recovery under the sign-in button', () => {
+  it('offers recovery next to the sign-in button', () => {
     stubApi({});
     renderLogin();
-    expect(screen.getByText('Forgot your password?')).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Reset' })).toHaveAttribute('data-button', 'ghost');
+    expect(screen.getByRole('button', { name: 'Forgot your password?' })).toHaveAttribute(
+      'data-button',
+      'ghost',
+    );
   });
 
   it('keeps the sign-in email and password in one column', () => {
@@ -139,7 +141,9 @@ describe('Password recovery from the sign-in page', () => {
       reset_token: 'signed',
       new_password: 'Another-Valid-Pass-987',
     });
-    expect(await screen.findByRole('button', { name: 'Reset' })).toBeInTheDocument();
+    expect(
+      await screen.findByRole('button', { name: 'Forgot your password?' }),
+    ).toBeInTheDocument();
   });
 
   it('mails a code, verifies it and then resets the password', async () => {
@@ -154,18 +158,11 @@ describe('Password recovery from the sign-in page', () => {
     await choose(form, /verification/i, 'Code by email');
     expect(form.queryByRole('textbox', { name: /code from the email/i })).not.toBeInTheDocument();
     expect(form.queryByRole('button', { name: 'Verify' })).not.toBeInTheDocument();
-    expect(form.getByRole('button', { name: 'Send code' })).toHaveAttribute(
-      'data-button',
-      'secondary',
-    );
     await userEvent.click(form.getByRole('button', { name: 'Send code' }));
     expect(await toast(/a code is on its way/i)).toBeInTheDocument();
-    expect(form.getByRole('button', { name: 'Send code' })).toHaveAttribute(
-      'aria-disabled',
-      'true',
-    );
+    expect(form.queryByRole('button', { name: 'Send code' })).not.toBeInTheDocument();
     expect(form.getByRole('button', { name: 'Verify' })).toHaveAttribute('data-button', 'primary');
-    expect(form.getByRole('button', { name: 'Resend code' })).toHaveAttribute(
+    expect(form.getByRole('button', { name: /^Resend in/ })).toHaveAttribute(
       'data-button',
       'ghost',
     );
@@ -185,27 +182,25 @@ describe('Password recovery from the sign-in page', () => {
       const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
       const calls = stubApi({ 'POST /api/v1/auth/password-reset/code/': [202, { ok: true }] });
       renderLogin();
-      await user.click(screen.getByRole('button', { name: 'Reset' }));
+      await user.click(screen.getByRole('button', { name: 'Forgot your password?' }));
       await screen.findByRole('heading', { name: 'Reset your password' });
       const form = within(document.querySelector('form')!);
       await user.type(form.getByRole('textbox', { name: /^email/i }), 'dana@luminaw.co');
       await user.click(form.getByRole('combobox', { name: /verification/i }));
       await user.click(await screen.findByRole('option', { name: 'Code by email' }));
       await user.click(form.getByRole('button', { name: 'Send code' }));
-      expect(await form.findByText(/new one in 1:00/)).toBeInTheDocument();
-      expect(form.getByRole('button', { name: 'Resend code' })).toHaveAttribute(
+      expect(await form.findByRole('button', { name: 'Resend in 1:00' })).toHaveAttribute(
         'aria-disabled',
         'true',
       );
       await act(async () => {
         vi.advanceTimersByTime(RESEND_SECONDS * 1000);
       });
-      expect(form.getByText('Did not get it? Ask for a new code.')).toBeInTheDocument();
       await user.click(form.getByRole('button', { name: 'Resend code' }));
       await waitFor(() =>
         expect(calls.filter((call) => call.url.endsWith('/code/'))).toHaveLength(2),
       );
-      expect(await form.findByText(/new one in 1:00/)).toBeInTheDocument();
+      expect(await form.findByRole('button', { name: 'Resend in 1:00' })).toBeInTheDocument();
     } finally {
       vi.useRealTimers();
     }
@@ -225,7 +220,7 @@ describe('Password recovery from the sign-in page', () => {
     await userEvent.type(form.getByRole('textbox', { name: /authenticator app/i }), '123456');
     await userEvent.click(form.getByRole('button', { name: 'Verify' }));
     expect(await toast('The email or the code is not valid.')).toBeInTheDocument();
-    expect(form.getByLabelText(/^new password/i)).toHaveAttribute('aria-disabled', 'true');
+    expect(form.getByRole('progressbar', { name: 'Step 1 of 2' })).toBeInTheDocument();
   });
 
   it('asks the only owner for help in a dialog over the form', async () => {

@@ -213,6 +213,6 @@ describe('People and invitations', () => {
     stubApi({});
     renderWithProviders(<InvitePage />, '/invite/used');
     expect((await screen.findAllByText('Invitation not valid')).length).toBeGreaterThan(0);
-    expect(screen.getByText('Ask the owner for a new invitation.')).toBeInTheDocument();
+    expect(screen.getByText(/Ask the owner for a new invitation\./)).toBeInTheDocument();
   });
 });

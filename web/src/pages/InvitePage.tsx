@@ -1,7 +1,7 @@
 import { ArrowRight } from 'lucide-react';
 import { useEffect, useState, type FormEvent } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import { Button, Field, Input, Notice, Text } from '@luminaw/ui';
+import { Button, Field, Input, Invitation, Notice } from '@luminaw/ui';
 import { Actions } from '@/components/auth/PasswordRecovery';
 import { AuthLayout } from '@/components/layout/AuthLayout';
 import { LoadingPage } from '@/components/layout/LoadingPage';
@@ -16,7 +16,7 @@ type InvitationPreview = { email: string; role: InvitableRole; expires_at: strin
 export function InvitePage() {
   const { token = '' } = useParams();
   const { setAuthState } = useAuth();
-  const { t } = useLanguage();
+  const { locale, t } = useLanguage();
   const i = t.invite;
   const navigate = useNavigate();
 
@@ -71,81 +71,92 @@ export function InvitePage() {
     }
   }
 
-  if (invalid) {
-    return (
-      <AuthLayout title={i.invalidTitle} description={i.invalidDescription}>
-        <Text tone="secondary">{i.askAgain}</Text>
-      </AuthLayout>
-    );
-  }
-  if (!preview) return <LoadingPage />;
+  if (!preview && !invalid) return <LoadingPage />;
 
+  const date = new Intl.DateTimeFormat(locale, { dateStyle: 'long' });
   return (
-    <AuthLayout
-      title={i.title}
-      description={i.description
-        .replace('{email}', preview.email)
-        .replace('{role}', t.profile.roles[preview.role])}
-    >
-      <form onSubmit={handleSubmit} className="grid gap-(--w-space-6)">
-        {error && <Notice tone="danger">{error}</Notice>}
-        <div className="grid gap-(--w-space-4) sm:grid-cols-2">
-          <Field label={i.firstName} placeholder={t.auth.placeholders.firstName} required>
-            {(control) => (
-              <Input
-                {...control}
-                name="first_name"
-                autoComplete="given-name"
-                maxLength={150}
-                value={firstName}
-                onChange={(event) => setFirstName(event.target.value)}
-              />
-            )}
-          </Field>
-          <Field label={i.lastName} placeholder={t.auth.placeholders.lastName} required>
-            {(control) => (
-              <Input
-                {...control}
-                name="last_name"
-                autoComplete="family-name"
-                maxLength={150}
-                value={lastName}
-                onChange={(event) => setLastName(event.target.value)}
-              />
-            )}
-          </Field>
-        </div>
-        <Field
-          label={t.auth.password}
-          helper={i.passwordHint}
-          placeholder={t.auth.recovery.placeholders.password}
-          required
-        >
-          {(control) => (
-            <Input
-              {...control}
-              type="password"
-              name="password"
-              revealLabel={t.auth.showPassword}
-              autoComplete="new-password"
-              value={password}
-              onChange={(event) => setPassword(event.target.value)}
-            />
-          )}
-        </Field>
-        <Actions>
-          <Button
-            type="submit"
-            icon={ArrowRight}
-            disabled={!canSubmit}
-            disabledReason={t.common.completeFields}
-            loading={submitting}
-            loadingReason={i.creating}
+    <AuthLayout>
+      <Invitation
+        status={invalid ? 'invalid' : 'valid'}
+        title={i.title}
+        facts={
+          preview
+            ? [
+                { id: 'email', label: t.auth.email, value: preview.email },
+                { id: 'role', label: t.profile.role, value: t.profile.roles[preview.role] },
+                {
+                  id: 'expires',
+                  label: i.expires,
+                  value: date.format(new Date(preview.expires_at)),
+                },
+              ]
+            : []
+        }
+        unavailable={{
+          title: i.invalidTitle,
+          description: `${i.invalidDescription} ${i.askAgain}`,
+        }}
+      >
+        <form onSubmit={handleSubmit} className="grid gap-(--w-space-6)">
+          {error && <Notice tone="danger">{error}</Notice>}
+          <div className="grid gap-(--w-space-4) sm:grid-cols-2">
+            <Field label={i.firstName} placeholder={t.auth.placeholders.firstName} required>
+              {(control) => (
+                <Input
+                  {...control}
+                  name="first_name"
+                  autoComplete="given-name"
+                  maxLength={150}
+                  value={firstName}
+                  onChange={(event) => setFirstName(event.target.value)}
+                />
+              )}
+            </Field>
+            <Field label={i.lastName} placeholder={t.auth.placeholders.lastName} required>
+              {(control) => (
+                <Input
+                  {...control}
+                  name="last_name"
+                  autoComplete="family-name"
+                  maxLength={150}
+                  value={lastName}
+                  onChange={(event) => setLastName(event.target.value)}
+                />
+              )}
+            </Field>
+          </div>
+          <Field
+            label={t.auth.password}
+            helper={i.passwordHint}
+            placeholder={t.auth.recovery.placeholders.password}
+            required
           >
-            {i.create}
-          </Button>
-        </Actions>
-      </form>
+            {(control) => (
+              <Input
+                {...control}
+                type="password"
+                name="password"
+                revealLabel={t.auth.showPassword}
+                autoComplete="new-password"
+                value={password}
+                onChange={(event) => setPassword(event.target.value)}
+              />
+            )}
+          </Field>
+          <Actions>
+            <Button
+              type="submit"
+              icon={ArrowRight}
+              disabled={!canSubmit}
+              disabledReason={t.common.completeFields}
+              loading={submitting}
+              loadingReason={i.creating}
+            >
+              {i.create}
+            </Button>
+          </Actions>
+        </form>
+      </Invitation>
     </AuthLayout>
   );
 }

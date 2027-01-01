@@ -1,18 +1,25 @@
-import { ArrowLeft, Check, Send, ShieldCheck, X } from 'lucide-react';
+import { Send, X } from 'lucide-react';
 import { Children, useEffect, useState, type FormEvent, type ReactNode } from 'react';
-import { Button, Dialog, Field, Input, Select, Stepper, Text, Textarea } from '@luminaw/ui';
+import {
+  Button,
+  Dialog,
+  Field,
+  Input,
+  PasswordRecovery,
+  Select,
+  Text,
+  Textarea,
+  type RecoveryVerification,
+} from '@luminaw/ui';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useToast } from '@/contexts/ToastContext';
 import { ApiError, apiRequest } from '@/lib/api';
-import { otpDigits } from '@/lib/otp';
 import {
-  CODE_PATTERN,
   EMAIL_PATTERN,
   errorMessage,
   onlyNameCharacters,
 } from '@/components/profile/profileFields';
 
-type Method = 'email' | 'authenticator';
 type Reason = 'email' | 'authenticator' | 'password';
 type Owner = { id: number; name: string };
 
@@ -33,83 +40,25 @@ function Title({ children }: { children: ReactNode }) {
 /** Seconds before a mailed code can be sent again; the code itself lives ten minutes. */
 export const RESEND_SECONDS = 60;
 
-/** Shows or hides a block by easing its height and opacity, so the form never jumps. */
-function Reveal({ show, children }: { show: boolean; children: ReactNode }) {
-  return (
-    <div
-      aria-hidden={!show}
-      inert={!show}
-      className={`grid transition-[grid-template-rows,opacity] duration-(--w-duration-moderate) ease-out motion-reduce:transition-none ${
-        show ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
-      }`}
-    >
-      <div className={show ? 'min-h-0' : 'min-h-0 overflow-hidden'}>{children}</div>
-    </div>
-  );
-}
-
-function clock(seconds: number) {
-  return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
-}
-
-/** Counts down to a moment, ticking once a second while there is time left. */
-function useSecondsUntil(moment: number | null) {
-  const [now, setNow] = useState(() => Date.now());
-  useEffect(() => {
-    if (moment === null) return;
-    setNow(Date.now());
-    const timer = setInterval(() => setNow(Date.now()), 1000);
-    return () => clearInterval(timer);
-  }, [moment]);
-  return moment === null ? 0 : Math.max(0, Math.ceil((moment - now) / 1000));
-}
+/** The shortest password the API takes. */
+const MIN_PASSWORD_LENGTH = 12;
 
 /**
- * Two steps in the sign-in card. Step one proves it is the person: with the email written they
- * choose a code mailed to it or one from their authenticator app. The email method shows only the
- * send button until a code is on its way; then the code input and the verify button open, the send
- * button locks and a countdown lets them resend after RESEND_SECONDS. A verified code moves to step
- * two, the new password. Whoever lost the email or the app asks an owner in a dialog over step one.
+ * The library's two-step recovery in the sign-in card, against the API: a code mailed to the person
+ * or one from their authenticator app proves it is them, then they choose the new password. Whoever
+ * lost the email or the app asks an owner in a dialog over it. Every outcome is a toast.
  */
 export function PasswordResetForm({ onBack }: { onBack: () => void }) {
   const { t } = useLanguage();
   const { notify } = useToast();
   const r = t.auth.recovery;
   const p = r.placeholders;
-  const [method, setMethod] = useState<Method | ''>('');
-  const [email, setEmail] = useState('');
-  const [code, setCode] = useState('');
   const [resetToken, setResetToken] = useState('');
-  const [password, setPassword] = useState('');
-  const [confirm, setConfirm] = useState('');
-  const [codeSent, setCodeSent] = useState(false);
-  const [resendAt, setResendAt] = useState<number | null>(null);
+  const [codeSentAt, setCodeSentAt] = useState<number | null>(null);
   const [sendingCode, setSendingCode] = useState(false);
   const [verifying, setVerifying] = useState(false);
   const [saving, setSaving] = useState(false);
   const [asking, setAsking] = useState(false);
-  const secondsLeft = useSecondsUntil(resendAt);
-  const verified = !!resetToken;
-  const validEmail = EMAIL_PATTERN.test(email.trim());
-  const showSend = method === 'email';
-  const showCode = method === 'authenticator' || (method === 'email' && codeSent);
-  const canVerify = !!method && validEmail && showCode && CODE_PATTERN.test(code);
-  const complete = verified && !!password && !!confirm;
-  // A locked verification still says why; so do the password inputs until it is verified.
-  const locked = verified ? { disabled: true, disabledReason: r.alreadyVerified } : {};
-  const waiting = verified ? {} : { disabled: true, disabledReason: r.verifyFirst };
-  // The email comes first; the method opens with it.
-  const methodLock = locked.disabled
-    ? locked
-    : validEmail
-      ? {}
-      : { disabled: true, disabledReason: r.emailFirst };
-
-  function restart() {
-    setCodeSent(false);
-    setResendAt(null);
-    setCode('');
-  }
 
   function failure(err: unknown, fallback: string) {
     const recovery = err instanceof ApiError ? err : null;
@@ -119,17 +68,14 @@ export function PasswordResetForm({ onBack }: { onBack: () => void }) {
     return errorMessage(err, fallback);
   }
 
-  async function sendCode() {
-    if (!validEmail || sendingCode || verified) return;
+  async function sendCode(email: string) {
     setSendingCode(true);
     try {
       await apiRequest('/api/v1/auth/password-reset/code/', {
         method: 'POST',
-        body: JSON.stringify({ email: email.trim() }),
+        body: JSON.stringify({ email }),
       });
-      setCodeSent(true);
-      setCode('');
-      setResendAt(Date.now() + RESEND_SECONDS * 1000);
+      setCodeSentAt(Date.now());
       notify('success', r.successTitle, r.codeSent);
     } catch (err) {
       notify('danger', r.errorTitle, failure(err, r.error));
@@ -138,35 +84,23 @@ export function PasswordResetForm({ onBack }: { onBack: () => void }) {
     }
   }
 
-  async function verify() {
-    if (!canVerify || verifying || verified) return;
+  async function verify({ method, email, code }: RecoveryVerification) {
     setVerifying(true);
     try {
       const answer = await apiRequest<{ reset_token: string }>(
         '/api/v1/auth/password-reset/verify/',
-        {
-          method: 'POST',
-          body: JSON.stringify({ method, email: email.trim(), token: code }),
-        },
+        { method: 'POST', body: JSON.stringify({ method, email, token: code }) },
       );
       setResetToken(answer.reset_token);
-      setResendAt(null);
       notify('success', r.successTitle, r.verified);
     } catch (err) {
       notify('danger', r.errorTitle, failure(err, r.error));
-      setCode('');
     } finally {
       setVerifying(false);
     }
   }
 
-  async function submit(event: FormEvent) {
-    event.preventDefault();
-    if (!complete || saving) return;
-    if (password !== confirm) {
-      notify('danger', r.errorTitle, r.mismatch);
-      return;
-    }
+  async function reset(password: string) {
     setSaving(true);
     try {
       await apiRequest('/api/v1/auth/password-reset/', {
@@ -176,10 +110,9 @@ export function PasswordResetForm({ onBack }: { onBack: () => void }) {
       notify('success', r.successTitle, r.done);
       onBack();
     } catch (err) {
-      const recovery = err instanceof ApiError ? err : null;
-      if (recovery?.code === 'reset_expired') {
+      if (err instanceof ApiError && err.code === 'reset_expired') {
         setResetToken('');
-        restart();
+        setCodeSentAt(null);
       }
       notify('danger', r.errorTitle, failure(err, r.error));
     } finally {
@@ -187,208 +120,59 @@ export function PasswordResetForm({ onBack }: { onBack: () => void }) {
     }
   }
 
-  const step = verified ? 2 : 1;
-
   return (
-    <form className="grid gap-(--w-space-6)" onSubmit={submit} noValidate>
-      <Stepper
-        current={step}
-        steps={[{ label: r.steps.verify }, { label: r.steps.password }]}
-        progressLabel={r.steps.progress.replace('{step}', String(step))}
+    <>
+      <PasswordRecovery
+        labels={{
+          stepVerify: r.steps.verify,
+          stepPassword: r.steps.password,
+          progress: (step) => r.steps.progress.replace('{step}', String(step)),
+          email: t.auth.email,
+          emailPlaceholder: p.email,
+          method: r.method,
+          methodPlaceholder: p.choose,
+          methods: r.methods,
+          noMethods: t.common.noOptions,
+          emailFirst: r.emailFirst,
+          sendCode: r.sendCode,
+          sendingCode: r.sendingCode,
+          resendCode: r.resendCode,
+          resendIn: (time) => r.resendIn.replace('{time}', time),
+          emailCode: r.emailCode,
+          appCode: r.appCode,
+          codePlaceholder: p.code,
+          verify: r.verify,
+          verifying: r.verifying,
+          newPassword: r.newPassword,
+          newPasswordPlaceholder: t.auth.passwordPlaceholder,
+          passwordHelper: () => p.password,
+          confirmPassword: r.confirmPassword,
+          confirmPasswordPlaceholder: t.auth.passwordPlaceholder,
+          revealPassword: t.auth.showPassword,
+          save: r.submit,
+          saving: r.submitting,
+          fillRequired: t.common.completeFields,
+          invalidEmail: t.auth.invalidEmail,
+          passwordTooShort: (length) => r.tooShort.replace('{length}', String(length)),
+          passwordMismatch: r.mismatch,
+          lostAccess: r.askAdmin,
+          cancel: r.backToSignIn,
+        }}
+        step={resetToken ? 'reset' : 'verify'}
+        codeSentAt={codeSentAt}
+        resendSeconds={RESEND_SECONDS}
+        minPasswordLength={MIN_PASSWORD_LENGTH}
+        sending={sendingCode}
+        verifying={verifying}
+        saving={saving}
+        onSendCode={(email) => void sendCode(email)}
+        onVerify={(answer) => void verify(answer)}
+        onReset={(password) => void reset(password)}
+        onLostAccess={() => setAsking(true)}
+        onCancel={onBack}
       />
-      <Reveal show={step === 1}>
-        <div className="grid gap-(--w-space-6)">
-          <div className="grid">
-            <div className="grid gap-(--w-space-4) sm:grid-cols-2">
-              <Field label={t.auth.email} placeholder={p.email} required>
-                {(control) => (
-                  <Input
-                    {...control}
-                    {...locked}
-                    type="email"
-                    name="email"
-                    autoComplete="username"
-                    maxLength={254}
-                    value={email}
-                    onChange={(event) => {
-                      setEmail(event.target.value.replace(/\s/g, ''));
-                      restart();
-                    }}
-                  />
-                )}
-              </Field>
-              <Field label={r.method} required>
-                {(control) => (
-                  <Select
-                    {...control}
-                    {...methodLock}
-                    name="method"
-                    placeholder={p.choose}
-                    options={(['email', 'authenticator'] as const).map((value) => ({
-                      value,
-                      label: r.methods[value],
-                    }))}
-                    emptyText={t.common.noOptions}
-                    value={method}
-                    onValueChange={(next) => {
-                      setMethod(next as Method);
-                      restart();
-                    }}
-                  />
-                )}
-              </Field>
-            </div>
-            <Reveal show={showSend && !codeSent}>
-              <div className="flex justify-end pt-(--w-space-4)">
-                <Button
-                  type="button"
-                  variant="secondary"
-                  icon={Send}
-                  loading={sendingCode}
-                  loadingReason={r.sendingCode}
-                  disabled={verified || !validEmail}
-                  disabledReason={verified ? r.alreadyVerified : r.emailFirst}
-                  onClick={() => void sendCode()}
-                >
-                  {r.sendCode}
-                </Button>
-              </div>
-            </Reveal>
-            <Reveal show={showCode}>
-              <div className="grid gap-(--w-space-4) pt-(--w-space-4) sm:grid-cols-2 sm:items-end">
-                <Field
-                  label={method === 'authenticator' ? r.appCode : r.emailCode}
-                  placeholder={p.code}
-                  required
-                >
-                  {(control) => (
-                    <Input
-                      {...control}
-                      {...locked}
-                      name="token"
-                      inputMode="numeric"
-                      autoComplete="one-time-code"
-                      value={code}
-                      onChange={(event) => setCode(otpDigits(event.target.value))}
-                    />
-                  )}
-                </Field>
-                <div className="flex justify-end sm:justify-start">
-                  <Button
-                    type="button"
-                    variant="primary"
-                    icon={ShieldCheck}
-                    loading={verifying}
-                    loadingReason={r.verifying}
-                    disabled={verified || !canVerify}
-                    disabledReason={verified ? r.alreadyVerified : t.common.completeFields}
-                    onClick={() => void verify()}
-                  >
-                    {r.verify}
-                  </Button>
-                </div>
-              </div>
-            </Reveal>
-            <Reveal show={showSend && codeSent && !verified}>
-              <div className="flex flex-wrap items-center justify-between gap-(--w-space-3) pt-(--w-space-4)">
-                <Text asChild variant="body-sm" tone="secondary">
-                  <span>
-                    {secondsLeft > 0
-                      ? r.resendIn.replace('{time}', clock(secondsLeft))
-                      : r.resendReady}
-                  </span>
-                </Text>
-                <div className="flex flex-nowrap gap-(--w-space-3)">
-                  <Button
-                    type="button"
-                    variant="secondary"
-                    icon={Send}
-                    disabled
-                    disabledReason={r.codeAlreadySent}
-                  >
-                    {r.sendCode}
-                  </Button>
-                  <Button
-                    type="button"
-                    variant="ghost"
-                    loading={sendingCode}
-                    loadingReason={r.sendingCode}
-                    disabled={secondsLeft > 0}
-                    disabledReason={r.resendWait}
-                    onClick={() => void sendCode()}
-                  >
-                    {r.resendCode}
-                  </Button>
-                </div>
-              </div>
-            </Reveal>
-          </div>
-          <Actions>
-            <Button type="button" variant="secondary" icon={ArrowLeft} onClick={onBack}>
-              {r.backToSignIn}
-            </Button>
-          </Actions>
-          <div className="grid justify-items-center gap-(--w-space-1) text-center">
-            <Text asChild variant="body-sm" tone="secondary">
-              <span>{r.lostAccess}</span>
-            </Text>
-            <Button type="button" variant="ghost" onClick={() => setAsking(true)}>
-              {r.askAdmin}
-            </Button>
-          </div>
-        </div>
-      </Reveal>
-      <Reveal show={step === 2}>
-        <div className="grid gap-(--w-space-6)">
-          <div className="grid gap-(--w-space-4) sm:grid-cols-2">
-            <Field label={r.newPassword} placeholder={p.password} required>
-              {(control) => (
-                <Input
-                  {...control}
-                  type="password"
-                  {...waiting}
-                  name="new_password"
-                  autoComplete="new-password"
-                  revealLabel={t.auth.showPassword}
-                  value={password}
-                  onChange={(event) => setPassword(event.target.value)}
-                />
-              )}
-            </Field>
-            <Field label={r.confirmPassword} placeholder={p.password} required>
-              {(control) => (
-                <Input
-                  {...control}
-                  type="password"
-                  {...waiting}
-                  name="confirm_password"
-                  autoComplete="new-password"
-                  revealLabel={t.auth.showPassword}
-                  value={confirm}
-                  onChange={(event) => setConfirm(event.target.value)}
-                />
-              )}
-            </Field>
-          </div>
-          <Actions>
-            <Button type="button" variant="secondary" icon={ArrowLeft} onClick={onBack}>
-              {r.backToSignIn}
-            </Button>
-            <Button
-              type="submit"
-              icon={Check}
-              loading={saving}
-              loadingReason={r.submitting}
-              disabled={!complete}
-              disabledReason={t.common.completeFields}
-            >
-              {r.submit}
-            </Button>
-          </Actions>
-        </div>
-      </Reveal>
       <OwnerRequestDialog open={asking} onClose={() => setAsking(false)} />
-    </form>
+    </>
   );
 }
 

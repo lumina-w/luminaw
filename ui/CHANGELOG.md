@@ -10,6 +10,8 @@ All notable changes to `@lumina-w/w-ui` are documented here, in
 
 ### Changed
 
+- `AuthPanel` takes no `title` when its form brings its own heading, as `Invitation` does.
+- `PasswordRecovery` asks for another code when the person changes the email after one was sent.
 - **Breaking.** `Button` follows the shared component standard: variants `primary`, `secondary`,
   `ghost`, `danger` and `dangerGhost` (replacing `tone` and `tertiary`), `md` (44 px) as the
   default size, `sm` 40 px with a 44 px hit area, a Lucide component in `icon`, `asChild`

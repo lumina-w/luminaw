@@ -138,6 +138,7 @@ export function PasswordRecovery({
   const [code, setCode] = useState('');
   const [password, setPassword] = useState('');
   const [confirm, setConfirm] = useState('');
+  const [sent, setSent] = useState<{ email: string; after: number | null } | null>(null);
   const [checkedEmail, setCheckedEmail] = useState(false);
   const [checkedReset, setCheckedReset] = useState(false);
   const secondsLeft = useSecondsUntil(
@@ -145,7 +146,11 @@ export function PasswordRecovery({
   );
 
   const validEmail = isEmail(email);
-  const codeSent = chosen === 'email' && codeSentAt !== null;
+  // A code belongs to the email it went to: another email starts over.
+  const codeSent =
+    chosen === 'email' &&
+    codeSentAt !== null &&
+    (sent === null || (sent.email === email.trim() && sent.after !== codeSentAt));
   const showCode = chosen === 'authenticator' || codeSent;
   const current = step === 'reset' ? 2 : 1;
   const emailError = checkedEmail && !validEmail ? labels.invalidEmail : undefined;
@@ -163,6 +168,7 @@ export function PasswordRecovery({
     setCheckedEmail(true);
     if (!validEmail) return;
     setCode('');
+    setSent({ email: email.trim(), after: codeSent ? null : codeSentAt });
     onSendCode(email.trim());
   }
 

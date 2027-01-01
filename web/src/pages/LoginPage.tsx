@@ -1,8 +1,7 @@
-import { ArrowRight } from 'lucide-react';
-import { useState, type FormEvent } from 'react';
+import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Button, Field, Input, Text } from '@luminaw/ui';
-import { Actions, PasswordResetForm } from '@/components/auth/PasswordRecovery';
+import { SignInForm, type SignInValues } from '@luminaw/ui';
+import { PasswordResetForm } from '@/components/auth/PasswordRecovery';
 import { AuthLayout } from '@/components/layout/AuthLayout';
 import { LoadingPage } from '@/components/layout/LoadingPage';
 import { useAuth } from '@/contexts/AuthContext';
@@ -16,18 +15,13 @@ export function LoginPage() {
   const navigate = useNavigate();
   const { notify } = useToast();
 
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [view, setView] = useState<'signIn' | 'reset'>('signIn');
-  const canSubmit = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()) && password.length > 0;
 
-  async function handleSubmit(event: FormEvent) {
-    event.preventDefault();
-    if (!canSubmit || submitting) return;
+  async function signIn({ email, password }: SignInValues) {
     setSubmitting(true);
     try {
-      const next = await login(email.trim(), password);
+      const next = await login(email, password);
       if (next.mfa_verified) {
         navigate('/', { replace: true });
       } else if (next.mfa_enrolled) {
@@ -70,54 +64,23 @@ export function LoginPage() {
       description={t.auth.signInSubtitle}
     >
       {submitting && <LoadingPage />}
-      <form onSubmit={handleSubmit} className="grid gap-(--w-space-6)">
-        <Field label={t.auth.email} placeholder={t.auth.recovery.placeholders.email} required>
-          {(control) => (
-            <Input
-              {...control}
-              name="email"
-              type="email"
-              maxLength={254}
-              autoComplete="username"
-              value={email}
-              onChange={(event) => setEmail(event.target.value)}
-            />
-          )}
-        </Field>
-        <Field label={t.auth.password} placeholder={t.auth.passwordPlaceholder} required>
-          {(control) => (
-            <Input
-              {...control}
-              type="password"
-              name="password"
-              autoComplete="current-password"
-              revealLabel={t.auth.showPassword}
-              value={password}
-              onChange={(event) => setPassword(event.target.value)}
-            />
-          )}
-        </Field>
-        <Actions>
-          <Button
-            type="submit"
-            icon={ArrowRight}
-            loading={submitting}
-            disabled={!canSubmit}
-            disabledReason={t.common.completeFields}
-            loadingReason={t.auth.signingIn}
-          >
-            {t.auth.signIn}
-          </Button>
-        </Actions>
-        <div className="flex flex-wrap items-center justify-center gap-(--w-space-2)">
-          <Text asChild variant="body-sm" tone="secondary">
-            <span>{t.auth.forgotPassword}</span>
-          </Text>
-          <Button type="button" variant="ghost" onClick={() => setView('reset')}>
-            {t.auth.recoverPassword}
-          </Button>
-        </div>
-      </form>
+      <SignInForm
+        labels={{
+          email: t.auth.email,
+          emailPlaceholder: t.auth.recovery.placeholders.email,
+          password: t.auth.password,
+          passwordPlaceholder: t.auth.passwordPlaceholder,
+          revealPassword: t.auth.showPassword,
+          submit: t.auth.signIn,
+          pending: t.auth.signingIn,
+          fillRequired: t.common.completeFields,
+          invalidEmail: t.auth.invalidEmail,
+          forgotPassword: t.auth.forgotPassword,
+        }}
+        pending={submitting}
+        onSubmit={(values) => void signIn(values)}
+        onForgotPassword={() => setView('reset')}
+      />
     </AuthLayout>
   );
 }

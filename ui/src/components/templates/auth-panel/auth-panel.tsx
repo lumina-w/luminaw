@@ -13,8 +13,8 @@ export interface AuthPanelProps extends Omit<ComponentProps<'section'>, 'title'>
   footer?: ReactNode;
   /** The logo at the start and the language and the theme at the end. */
   header?: ReactNode;
-  /** The only level 1 heading of the page. */
-  title: ReactNode;
+  /** The only level 1 heading of the page; left out when the form brings it, as Invitation does. */
+  title?: ReactNode;
   /** `regular` for a short form and `compact`, wider, for one with two columns or a code. */
   width?: 'regular' | 'compact';
 }
@@ -54,12 +54,16 @@ export function AuthPanel({
             {header}
           </div>
         )}
-        <div className="grid gap-(--w-gap-xs)">
-          <Heading level={1} variant="heading-md">
-            {title}
-          </Heading>
-          {description && <Text tone="secondary">{description}</Text>}
-        </div>
+        {(title || description) && (
+          <div className="grid gap-(--w-gap-xs)">
+            {title && (
+              <Heading level={1} variant="heading-md">
+                {title}
+              </Heading>
+            )}
+            {description && <Text tone="secondary">{description}</Text>}
+          </div>
+        )}
         {children}
         {footer && (
           <div data-part="footer" className="border-t border-border pt-(--w-inset-lg)">

@@ -93,7 +93,7 @@ export const translations = {
       passwordPlaceholder: 'Your password',
       placeholders: { firstName: 'Ana', lastName: 'Gómez' },
       forgotPassword: 'Forgot your password?',
-      recoverPassword: 'Reset',
+      invalidEmail: 'Enter a complete email, such as name@luminaw.co.',
       recovery: {
         title: 'Reset your password',
         description:
@@ -112,14 +112,9 @@ export const translations = {
         verify: 'Verify',
         verifying: 'Verifying',
         verified: 'Verified. Choose your new password.',
-        alreadyVerified: 'Already verified.',
-        verifyFirst: 'Verify the code first.',
         emailFirst: 'Enter the email of your account first.',
         resendCode: 'Resend code',
-        resendIn: 'Code sent. You can ask for a new one in {time}.',
-        resendReady: 'Did not get it? Ask for a new code.',
-        resendWait: 'Wait for the countdown to end.',
-        codeAlreadySent: 'The code is on its way. Resend it when the countdown ends.',
+        resendIn: 'Resend in {time}',
         expired: 'The verification expired. Verify a new code.',
         sendingCode: 'Sending code',
         codeSent: 'If the email has an account, a code is on its way. It expires in 10 minutes.',
@@ -142,9 +137,9 @@ export const translations = {
         done: 'Password updated. Sign in with the new one.',
         invalid: 'The email or the code is not valid.',
         mismatch: 'The passwords do not match.',
+        tooShort: 'Use at least {length} characters.',
         error: 'The password could not be updated. Try again.',
         throttled: 'Too many attempts. Wait a while and try again.',
-        lostAccess: 'Lost your email or your authenticator app?',
         askAdmin: 'Ask an owner',
         requestTitle: 'Ask an owner for help',
         requestDescription:
@@ -180,6 +175,8 @@ export const translations = {
       mfaSetupSubtitle:
         'Scan this QR code with your authenticator app, then enter the 6-digit code.',
       mfaManualKey: 'Manual key',
+      mfaCopyKey: 'Copy key',
+      mfaKeyCopied: 'Key copied',
       mfaQrAlt: 'QR code for your authenticator app',
       mfaSetupError: 'Unable to load two-step verification. Reload the page to try again.',
       mfaVerifyTitle: 'Two-step verification',
@@ -307,7 +304,7 @@ export const translations = {
     },
     invite: {
       title: 'Join Lúmina W OS',
-      description: 'Create the account for {email} ({role}).',
+      expires: 'Valid until',
       firstName: 'First name',
       lastName: 'Last name',
       passwordHint: 'At least 12 characters, not a common password.',
@@ -1917,7 +1914,7 @@ export const translations = {
       passwordPlaceholder: 'Tu contraseña',
       placeholders: { firstName: 'Ana', lastName: 'Gómez' },
       forgotPassword: '¿Olvidaste tu contraseña?',
-      recoverPassword: 'Restablecer',
+      invalidEmail: 'Escribe un correo completo, como nombre@luminaw.co.',
       recovery: {
         title: 'Restablece tu contraseña',
         description:
@@ -1936,14 +1933,9 @@ export const translations = {
         verify: 'Verificar',
         verifying: 'Verificando',
         verified: 'Verificado. Elige tu contraseña nueva.',
-        alreadyVerified: 'Ya está verificado.',
-        verifyFirst: 'Primero verifica el código.',
         emailFirst: 'Primero escribe el correo de tu cuenta.',
         resendCode: 'Reenviar código',
-        resendIn: 'Código enviado. Puedes pedir otro en {time}.',
-        resendReady: '¿No te llegó? Pide un código nuevo.',
-        resendWait: 'Espera a que termine la cuenta regresiva.',
-        codeAlreadySent: 'El código va en camino. Reenvíalo cuando termine la cuenta regresiva.',
+        resendIn: 'Reenviar en {time}',
         expired: 'La verificación venció. Verifica un código nuevo.',
         sendingCode: 'Enviando código',
         codeSent: 'Si el correo tiene una cuenta, el código va en camino. Vence en 10 minutos.',
@@ -1966,9 +1958,9 @@ export const translations = {
         done: 'Contraseña actualizada. Inicia sesión con la nueva.',
         invalid: 'El correo o el código no son válidos.',
         mismatch: 'Las contraseñas no coinciden.',
+        tooShort: 'Usa al menos {length} caracteres.',
         error: 'No se pudo actualizar la contraseña. Inténtalo de nuevo.',
         throttled: 'Demasiados intentos. Espera un rato e inténtalo de nuevo.',
-        lostAccess: '¿Perdiste tu correo o tu app de autenticación?',
         askAdmin: 'Pedir ayuda a una propietaria',
         requestTitle: 'Pide ayuda a una propietaria',
         requestDescription:
@@ -2004,6 +1996,8 @@ export const translations = {
       mfaSetupSubtitle:
         'Escanea este código QR con tu app autenticadora e ingresa el código de 6 dígitos.',
       mfaManualKey: 'Clave manual',
+      mfaCopyKey: 'Copiar clave',
+      mfaKeyCopied: 'Clave copiada',
       mfaQrAlt: 'Código QR para tu app de autenticación',
       mfaSetupError:
         'No se pudo cargar la verificación en dos pasos. Recarga la página para reintentar.',
@@ -2134,7 +2128,7 @@ export const translations = {
     },
     invite: {
       title: 'Únete a Lúmina W OS',
-      description: 'Crea la cuenta de {email} ({role}).',
+      expires: 'Vigente hasta',
       firstName: 'Nombre',
       lastName: 'Apellido',
       passwordHint: 'Al menos 12 caracteres y que no sea una contraseña común.',

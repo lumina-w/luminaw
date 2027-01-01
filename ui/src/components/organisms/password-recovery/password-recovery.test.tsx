@@ -63,6 +63,19 @@ describe('PasswordRecovery', () => {
     );
   });
 
+  it('asks for another code when the email changes', async () => {
+    const methods = ['email' as const];
+    const { rerender } = render(<PasswordRecovery {...props} methods={methods} />);
+    const email = screen.getByLabelText(/^Email/);
+    await userEvent.type(email, 'ana@example.com');
+    await userEvent.click(screen.getByRole('button', { name: 'Send code' }));
+    rerender(<PasswordRecovery {...props} methods={methods} codeSentAt={Date.now()} />);
+    expect(screen.queryByRole('button', { name: 'Send code' })).not.toBeInTheDocument();
+    await userEvent.type(email, '.co');
+    expect(screen.getByRole('button', { name: 'Send code' })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Verify' })).not.toBeInTheDocument();
+  });
+
   it('says what is wrong before it saves the new password (WCAG 3.3.1)', async () => {
     const onReset = vi.fn();
     render(

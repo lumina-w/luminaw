@@ -1,43 +1,35 @@
-import { ArrowRight } from 'lucide-react';
-import { useState, type FormEvent } from 'react';
+import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Button, Field, Input, Notice } from '@luminaw/ui';
+import { Button, CodeVerification } from '@luminaw/ui';
 import { AuthLayout } from '@/components/layout/AuthLayout';
 import { useAuth } from '@/contexts/AuthContext';
 import { useLanguage } from '@/contexts/LanguageContext';
+import { useToast } from '@/contexts/ToastContext';
 import { ApiError, apiRequest } from '@/lib/api';
 import type { AuthState } from '@/types/api';
-import { otpDigits } from '@/lib/otp';
 
 export function MfaVerifyPage() {
   const { logout, setAuthState } = useAuth();
   const { t } = useLanguage();
   const navigate = useNavigate();
+  const { notify } = useToast();
 
-  const [token, setToken] = useState('');
-  const [error, setError] = useState<'invalidCode' | 'verifyError' | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [signingOut, setSigningOut] = useState(false);
-  const [signOutFailed, setSignOutFailed] = useState(false);
-  const validCode = /^[0-9]{6}$/.test(token);
 
   async function handleSignOut() {
     setSigningOut(true);
-    setSignOutFailed(false);
     try {
       await logout();
       navigate('/login', { replace: true });
     } catch {
-      setSignOutFailed(true);
+      notify('danger', t.profile.signOutError);
     } finally {
       setSigningOut(false);
     }
   }
 
-  async function handleSubmit(event: FormEvent) {
-    event.preventDefault();
-    if (!validCode || submitting) return;
-    setError(null);
+  async function verify(token: string) {
     setSubmitting(true);
     try {
       const next = await apiRequest<AuthState>('/api/v1/auth/mfa/verify/', {
@@ -47,7 +39,8 @@ export function MfaVerifyPage() {
       setAuthState(next);
       navigate('/', { replace: true });
     } catch (err) {
-      setError(err instanceof ApiError && err.status === 400 ? 'invalidCode' : 'verifyError');
+      const reason = err instanceof ApiError && err.status === 400 ? 'invalidCode' : 'verifyError';
+      notify('danger', t.auth.recovery.errorTitle, t.auth[reason]);
     } finally {
       setSubmitting(false);
     }
@@ -55,39 +48,17 @@ export function MfaVerifyPage() {
 
   return (
     <AuthLayout title={t.auth.mfaVerifyTitle} description={t.auth.mfaVerifySubtitle}>
-      <form className="mfa-code-form" onSubmit={handleSubmit}>
-        <Field
-          label={t.auth.codeLabel}
-          placeholder={t.auth.recovery.placeholders.code}
-          error={error ? t.auth[error] : undefined}
-          required
-        >
-          {(control) => (
-            <div className="mfa-code-form__row">
-              <Input
-                {...control}
-                name="token"
-                inputMode="numeric"
-                autoComplete="one-time-code"
-                pattern="[0-9]{6}"
-                value={token}
-                onChange={(event) => setToken(otpDigits(event.target.value))}
-              />
-              <Button
-                type="submit"
-                icon={ArrowRight}
-                loading={submitting}
-                disabled={!validCode}
-                disabledReason={t.common.completeCode}
-                loadingReason={t.auth.verifying}
-              >
-                {t.auth.verify}
-              </Button>
-            </div>
-          )}
-        </Field>
-      </form>
-      {signOutFailed && <Notice tone="danger">{t.profile.signOutError}</Notice>}
+      <CodeVerification
+        labels={{
+          code: t.auth.codeLabel,
+          codePlaceholder: t.auth.recovery.placeholders.code,
+          submit: t.auth.verify,
+          pending: t.auth.verifying,
+          fillRequired: t.common.completeCode,
+        }}
+        pending={submitting}
+        onSubmit={(code) => void verify(code)}
+      />
       <Button
         type="button"
         variant="ghost"
