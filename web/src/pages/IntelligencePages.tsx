@@ -13,7 +13,6 @@ import {
   Text,
   type StatusTone,
 } from '@luminaw/ui';
-import { LoadingPage } from '@/components/layout/LoadingPage';
 import { PageState } from '@/components/layout/PageState';
 import { RecordCards } from '@/components/platform/RecordCards';
 import { Moves, choices, useDates } from '@/components/platform/shared';
@@ -94,7 +93,7 @@ export function ProductIntelligencePage() {
         <ProductPicker rows={rows} value={selected} onChange={setChosen} />
       </div>
       {intel.loading || !data ? (
-        <LoadingPage />
+        <PageState loading={!intel.failed} />
       ) : (
         <div className="grid gap-(--w-space-4) lg:grid-cols-2">
           <SectionCard title={p.users} className="wrap-anywhere">

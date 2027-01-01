@@ -111,7 +111,7 @@ Pending, in order:
     `ModulePage`, `DashboardPage` and `AuthPanel`, `ResponsiveTabs` in place of its own,
     `StatGrid` for its groups of figures, `DetailList` for its named facts, `SectionCard` for its
     titled cards, `Conversation` for its chats, `Timeline` for task and incident history,
-    `StageBoard` for the sprint board, `ProcessGuide` for the steps of an onboarding, `LineChart` for
+    `StageBoard` for the sprint board and the sales pipeline, `ApprovalItem` for the approvals, `ProcessGuide` for the steps of an onboarding, `LineChart` for
     the activity of a product, `DataState` for the wait, failure and lack of data of its pages, `RecordList` for
     its lists with buttons, the sign-in forms (`SignInForm`, `PasswordRecovery`,
     `TwoFactorSetup`, `CodeVerification`, `Invitation`), and its forms no longer use `w-form-layout`.

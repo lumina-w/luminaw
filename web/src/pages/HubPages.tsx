@@ -17,7 +17,6 @@ import {
   Textarea,
   type StatusTone,
 } from '@luminaw/ui';
-import { LoadingPage } from '@/components/layout/LoadingPage';
 import { PageState } from '@/components/layout/PageState';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { apiRequest } from '@/lib/api';
@@ -442,7 +441,7 @@ export function RepositoriesPage({ productId }: { productId?: number }) {
         onClose={() => setOpenId(null)}
       >
         {detail.loading || !detail.data ? (
-          <LoadingPage />
+          <PageState loading={!detail.failed} error={h.loadError} />
         ) : (
           <div className="grid min-w-0 gap-(--w-space-4) pt-(--w-space-4) wrap-anywhere">
             <section className="grid gap-(--w-space-2)">

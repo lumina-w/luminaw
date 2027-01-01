@@ -17,6 +17,7 @@ import {
   Textarea,
 } from '@luminaw/ui';
 import { LoadingPage } from '@/components/layout/LoadingPage';
+import { PageState } from '@/components/layout/PageState';
 import { OfficeScene } from '@/components/office/OfficeScene';
 import { SceneBoundary } from '@/components/office/SceneBoundary';
 import { canRender3d } from '@/components/office/webgl';
@@ -78,7 +79,7 @@ export function OfficeFloorPage() {
   const { data, failed, reload } = usePolling<OfficeFloor>('/api/v1/office/floor/');
   const [selected, setSelected] = useState<number | null>(null);
 
-  if (!data) return failed ? <Notice tone="danger">{t.office.loadError}</Notice> : <LoadingPage />;
+  if (!data) return <PageState loading={!failed} error={t.office.loadError} />;
 
   const say = (message: AgentMessage) =>
     message.kind === 'text'

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import { Badge, Card, Field, Heading, Notice, Select, Text } from '@luminaw/ui';
-import { LoadingPage } from '@/components/layout/LoadingPage';
+import { Badge, Card, Field, Heading, Select, StageBoard, Text } from '@luminaw/ui';
+import { PageState } from '@/components/layout/PageState';
 import { RecordCards } from '@/components/platform/RecordCards';
 import { useAuth } from '@/contexts/AuthContext';
 import { useLanguage } from '@/contexts/LanguageContext';
@@ -98,7 +98,7 @@ export function PipelinePage() {
     return () => request.abort();
   }, [mine]);
 
-  if (failed) return <Notice tone="danger">{t.work.loadError}</Notice>;
+  if (failed) return <PageState loading={false} />;
 
   const totals = (list: Opportunity[]) => {
     const sums: Record<string, number> = {};
@@ -131,51 +131,42 @@ export function PipelinePage() {
         </Field>
       </div>
       {items === null ? (
-        <LoadingPage />
+        <PageState loading />
       ) : (
-        <div className="grid gap-(--w-space-4) md:grid-cols-2 xl:grid-cols-5">
-          {STAGES.map((stage) => {
+        <StageBoard
+          label={t.nav.sales}
+          columns={STAGES.map((stage) => {
             const column = items.filter((item) => item.stage === stage);
-            return (
-              <section key={stage} className="grid content-start gap-(--w-space-3)">
-                <div className="grid gap-(--w-space-1)">
-                  <Heading level={2} variant="heading-xs">
-                    {s.stages[stage]}
-                  </Heading>
-                  <Text variant="caption" tone="secondary">
-                    {s.stageTotal
-                      .replace('{count}', String(column.length))
-                      .replace('{totals}', totals(column) || '-')}
-                  </Text>
-                </div>
-                {column.length === 0 ? (
-                  <Text variant="caption" tone="secondary">
-                    {s.pipelineEmpty}
-                  </Text>
-                ) : (
-                  column.map((item) => (
-                    <Card key={item.id} className="grid min-w-0 gap-(--w-space-2) wrap-anywhere">
-                      <Text variant="label-md">{item.party_name}</Text>
-                      <div className="flex flex-wrap gap-(--w-space-2)">
-                        <Badge>{item.interest_name}</Badge>
-                        {item.amount && <Badge>{`${item.amount} ${item.currency}`}</Badge>}
-                      </div>
-                      <Text variant="caption" tone="secondary">
-                        {[
-                          item.owner_name,
-                          item.expected_close_date &&
-                            `${s.expectedClose}: ${dates.format(new Date(`${item.expected_close_date}T00:00:00`))}`,
-                        ]
-                          .filter(Boolean)
-                          .join(' · ')}
-                      </Text>
-                    </Card>
-                  ))
-                )}
-              </section>
-            );
+            return {
+              id: stage,
+              title: s.stages[stage],
+              summary: totals(column),
+              empty: s.pipelineEmpty,
+              cards: column.map((item) => ({
+                id: String(item.id),
+                name: item.party_name,
+                content: (
+                  <div className="grid gap-(--w-space-2) wrap-anywhere">
+                    <Text variant="label-md">{item.party_name}</Text>
+                    <div className="flex flex-wrap gap-(--w-space-2)">
+                      <Badge>{item.interest_name}</Badge>
+                      {item.amount && <Badge>{`${item.amount} ${item.currency}`}</Badge>}
+                    </div>
+                    <Text variant="caption" tone="secondary">
+                      {[
+                        item.owner_name,
+                        item.expected_close_date &&
+                          `${s.expectedClose}: ${dates.format(new Date(`${item.expected_close_date}T00:00:00`))}`,
+                      ]
+                        .filter(Boolean)
+                        .join(' · ')}
+                    </Text>
+                  </div>
+                ),
+              })),
+            };
           })}
-        </div>
+        />
       )}
     </div>
   );
@@ -196,8 +187,7 @@ export function RolesMatrixPage() {
       .catch(() => setFailed(true));
   }, []);
 
-  if (failed) return <Notice tone="danger">{t.work.loadError}</Notice>;
-  if (!data) return <LoadingPage />;
+  if (failed || !data) return <PageState loading={!failed} />;
   const names = t.people.sectionNames as Record<string, string>;
   const roles = t.profile.roles as Record<string, string>;
 

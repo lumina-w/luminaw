@@ -17,7 +17,6 @@ import {
   Link,
   type StatusTone,
 } from '@luminaw/ui';
-import { LoadingPage } from '@/components/layout/LoadingPage';
 import { PageState } from '@/components/layout/PageState';
 import { RecordCards, type FieldSpec } from '@/components/platform/RecordCards';
 import {
@@ -135,10 +134,8 @@ export function MarketingOverviewPage() {
             {t.phase5.apply}
           </Button>
         </form>
-        {attribution.failed ? (
-          <Notice tone="danger">{t.work.loadError}</Notice>
-        ) : !data ? (
-          <LoadingPage />
+        {attribution.failed || !data ? (
+          <PageState loading={!attribution.failed} />
         ) : (
           <>
             <Heading level={3} variant="heading-xs">

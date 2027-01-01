@@ -397,10 +397,8 @@ export function DependencyPolicyPage() {
         <Heading level={2} variant="heading-sm">
           {s.violationsTitle}
         </Heading>
-        {violations.loading ? (
-          <LoadingPage />
-        ) : rows.length === 0 ? (
-          <EmptyState title={s.noViolations} />
+        {violations.loading || rows.length === 0 ? (
+          <PageState loading={violations.loading} empty={s.noViolations} />
         ) : (
           <div className="grid gap-(--w-space-4) lg:grid-cols-2">
             {rows.map((row) => (

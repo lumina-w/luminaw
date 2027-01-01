@@ -190,6 +190,7 @@ export const translations = {
     common: {
       notifications: 'Notifications',
       loading: 'Loading...',
+      clearSearch: 'Clear search',
       noOptions: 'No options available.',
       completeFields: 'Complete the required fields.',
       completeCode: 'Enter a six-digit code.',
@@ -1137,7 +1138,6 @@ export const translations = {
       onlyMine: 'Only mine',
       everyone: 'Everyone',
       pipelineEmpty: 'No opportunities in this stage.',
-      stageTotal: '{count} · {totals}',
       addContact: 'Add contact',
       personName: 'Name',
       contactRole: 'Role',
@@ -2013,6 +2013,7 @@ export const translations = {
     common: {
       notifications: 'Notificaciones',
       loading: 'Cargando...',
+      clearSearch: 'Borrar la búsqueda',
       noOptions: 'No hay opciones disponibles.',
       completeFields: 'Completa los campos obligatorios.',
       completeCode: 'Ingresa un código de seis dígitos.',
@@ -2966,7 +2967,6 @@ export const translations = {
       onlyMine: 'Solo las mías',
       everyone: 'Todas',
       pipelineEmpty: 'No hay oportunidades en esta etapa.',
-      stageTotal: '{count} · {totals}',
       addContact: 'Agregar contacto',
       personName: 'Nombre',
       contactRole: 'Cargo',

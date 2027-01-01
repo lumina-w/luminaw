@@ -22,7 +22,7 @@ import { useLanguage } from '@/contexts/LanguageContext';
 import { apiRequest } from '@/lib/api';
 import { RUN_TONES, TASK_TONES, apiMessage } from '@/lib/work';
 import type { TaskDetail } from '@/types/api';
-import { LoadingPage } from '@/components/layout/LoadingPage';
+import { PageState } from '@/components/layout/PageState';
 
 type Move = 'start' | 'block' | 'cancel' | 'retry';
 
@@ -131,10 +131,8 @@ export function TaskDetailDialog({
       }
       onClose={onClose}
     >
-      {loadFailed ? (
-        <Notice tone="danger">{w.loadError}</Notice>
-      ) : !task ? (
-        <LoadingPage />
+      {loadFailed || !task ? (
+        <PageState loading={!loadFailed} error={w.loadError} />
       ) : (
         <div className="grid min-w-0 gap-(--w-space-4) pt-(--w-space-4) wrap-anywhere">
           {error && <Notice tone="danger">{error}</Notice>}

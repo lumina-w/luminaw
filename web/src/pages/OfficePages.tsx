@@ -15,7 +15,7 @@ import {
   StatusDot,
   Text,
 } from '@luminaw/ui';
-import { LoadingPage } from '@/components/layout/LoadingPage';
+import { PageState } from '@/components/layout/PageState';
 import { RunDetailDialog } from '@/components/work/RunDetailDialog';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { apiRequest } from '@/lib/api';
@@ -62,7 +62,7 @@ export function OfficeLivePage() {
   const { data, failed, reload } = useOffice();
   const [openRun, setOpenRun] = useState<number | null>(null);
 
-  if (!data) return failed ? <Notice tone="danger">{o.loadError}</Notice> : <LoadingPage />;
+  if (!data) return <PageState loading={!failed} error={o.loadError} />;
 
   const counters = [
     { label: o.activeAgents, value: data.counters.active_agents },
@@ -164,7 +164,7 @@ export function DepartmentsPage() {
   const o = t.office;
   const { data, failed } = useOffice();
 
-  if (!data) return failed ? <Notice tone="danger">{o.loadError}</Notice> : <LoadingPage />;
+  if (!data) return <PageState loading={!failed} error={o.loadError} />;
 
   return (
     <div className="grid gap-(--w-space-4) md:grid-cols-2 xl:grid-cols-4">
@@ -310,8 +310,7 @@ export function CompanySettingsPage() {
     }
   }
 
-  if (failed) return <Notice tone="danger">{t.work.loadError}</Notice>;
-  if (!company) return <LoadingPage />;
+  if (failed || !company) return <PageState loading={!failed} />;
 
   return (
     <Card asChild>

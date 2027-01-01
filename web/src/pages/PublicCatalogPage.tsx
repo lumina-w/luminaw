@@ -1,11 +1,10 @@
-import { LoadingPage } from '@/components/layout/LoadingPage';
+import { PageState } from '@/components/layout/PageState';
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   Card,
   Code,
   EmptyState,
-  Notice,
   Row,
   SectionCard,
   SectionHeader,
@@ -56,10 +55,8 @@ export function PublicCatalogPage() {
     <div className="grid gap-(--w-space-6)">
       <Text tone="secondary">{t.publicCatalog.subtitle}</Text>
 
-      {failed ? (
-        <Notice tone="danger">{t.publicCatalog.loadError}</Notice>
-      ) : !data ? (
-        <LoadingPage />
+      {failed || !data ? (
+        <PageState loading={!failed} error={t.publicCatalog.loadError} />
       ) : (
         <>
           <SectionCard title={t.publicCatalog.endpoints}>

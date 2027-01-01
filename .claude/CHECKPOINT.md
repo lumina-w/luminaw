@@ -13,6 +13,7 @@
 - The office and WhatsApp chats use `Conversation` (which now follows the last message), the history of tasks and incidents `Timeline`, and the sprint board `StageBoard`, read only.
 - Onboarding steps use `ProcessGuide` (its `title` is optional now) and product activity `LineChart` (many categories show about six labels).
 - Pages that load a list or a report show the wait, the failure and the lack of data through `PageState` (`web/src/components/layout`), which wraps `DataState`. Clients, agent tokens, client contacts and the inbox use `RecordList`, and the profile activity `Timeline`.
+- The sales pipeline uses `StageBoard`, the approvals `ApprovalItem` and the two searches `SearchField`; the dialogs and reports that were left show their wait and failure through `PageState` too.
 - The library has a new `DetailList` for named facts, and `StatGrid` figures take `href`. The app uses both: profile, products, clients, sales, integrations and the dashboard.
 - The sign-in screens use the library's `SignInForm`, `PasswordRecovery`, `TwoFactorSetup`, `CodeVerification` and `Invitation`; their tests changed with them.
 - In the library, `AuthPanel` takes no `title` when its form brings one, and `PasswordRecovery` asks for another code when the email changes.

@@ -18,7 +18,7 @@ import { useLanguage } from '@/contexts/LanguageContext';
 import { apiRequest } from '@/lib/api';
 import { RUN_TONES, apiMessage } from '@/lib/work';
 import type { Run } from '@/types/api';
-import { LoadingPage } from '@/components/layout/LoadingPage';
+import { PageState } from '@/components/layout/PageState';
 
 const FINISHED = ['succeeded', 'failed', 'cancelled'];
 
@@ -98,10 +98,8 @@ export function RunDetailDialog({
       }
       onClose={onClose}
     >
-      {loadFailed ? (
-        <Notice tone="danger">{w.loadError}</Notice>
-      ) : !run ? (
-        <LoadingPage />
+      {loadFailed || !run ? (
+        <PageState loading={!loadFailed} error={w.loadError} />
       ) : (
         <div className="grid min-w-0 gap-(--w-space-4) pt-(--w-space-4) wrap-anywhere">
           {error && <Notice tone="danger">{error}</Notice>}

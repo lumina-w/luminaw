@@ -1,5 +1,5 @@
 import { localizeSeededText } from '@/i18n/translations';
-import { LoadingPage } from '@/components/layout/LoadingPage';
+import { PageState } from '@/components/layout/PageState';
 import { useEffect, useState, type MouseEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import {
@@ -7,7 +7,6 @@ import {
   Card,
   DashboardPage as DashboardPageTemplate,
   EmptyState,
-  Notice,
   Row,
   SectionCard,
   StatGrid,
@@ -54,12 +53,7 @@ export function DashboardPage() {
     }
   }
 
-  if (failed) {
-    return <Notice tone="danger">{t.dashboard.loadError}</Notice>;
-  }
-  if (!data) {
-    return <LoadingPage />;
-  }
+  if (failed || !data) return <PageState loading={!failed} error={t.dashboard.loadError} />;
 
   const numbers = new Intl.NumberFormat(locale);
   const dates = new Intl.DateTimeFormat(locale, { dateStyle: 'medium' });

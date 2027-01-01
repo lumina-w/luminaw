@@ -15,7 +15,6 @@ import {
   Text,
   type StatusTone,
 } from '@luminaw/ui';
-import { LoadingPage } from '@/components/layout/LoadingPage';
 import { PageState } from '@/components/layout/PageState';
 import { RecordCards, type FieldSpec } from '@/components/platform/RecordCards';
 import { Moves, choices, useDates, useProductChoices } from '@/components/platform/shared';
@@ -507,10 +506,8 @@ export function AICostsPage() {
           {a.apply}
         </Button>
       </form>
-      {report.failed ? (
-        <Notice tone="danger">{t.work.loadError}</Notice>
-      ) : !data ? (
-        <LoadingPage />
+      {report.failed || !data ? (
+        <PageState loading={!report.failed} />
       ) : (
         <>
           <StatGrid

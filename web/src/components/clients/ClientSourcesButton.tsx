@@ -6,9 +6,9 @@ import {
   Dialog,
   Field,
   Heading,
-  Input,
   Notice,
   RecordList,
+  SearchField,
   Text,
   Link,
 } from '@luminaw/ui';
@@ -197,12 +197,12 @@ function ClientSourcesPanel({ clientId, readOnly }: { clientId: number; readOnly
             <form className="flex flex-wrap items-end gap-(--w-space-2)" onSubmit={submit}>
               <Field label={copy.search}>
                 {(control) => (
-                  <Input
+                  <SearchField
                     {...control}
-                    type="search"
+                    clearLabel={t.common.clearSearch}
                     maxLength={255}
                     value={search}
-                    onChange={(event) => setSearch(event.target.value)}
+                    onValueChange={setSearch}
                   />
                 )}
               </Field>

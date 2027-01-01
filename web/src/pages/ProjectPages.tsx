@@ -16,7 +16,6 @@ import {
   Text,
   type StatusTone,
 } from '@luminaw/ui';
-import { LoadingPage } from '@/components/layout/LoadingPage';
 import { PageState } from '@/components/layout/PageState';
 import { RecordCards, RecordForm } from '@/components/platform/RecordCards';
 import { useAuth } from '@/contexts/AuthContext';
@@ -394,8 +393,8 @@ const COLUMNS: (keyof SprintBoard)[] = ['todo', 'in_progress', 'blocked', 'done'
 function Board({ sprint }: { sprint: Sprint }) {
   const { t } = useLanguage();
   const p = t.projects;
-  const { data, loading } = useFetch<SprintBoard>(`/api/v1/project-sprints/${sprint.id}/board/`);
-  if (loading || !data || !data.todo) return <LoadingPage />;
+  const { data, loading, failed } = useFetch<SprintBoard>(`/api/v1/project-sprints/${sprint.id}/board/`);
+  if (loading || !data || !data.todo) return <PageState loading={!failed} />;
   return (
     <StageBoard
       label={p.sprintName.replace('{number}', String(sprint.number))}

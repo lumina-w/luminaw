@@ -1,5 +1,5 @@
 import { localizeSeededText } from '@/i18n/translations';
-import { LoadingPage } from '@/components/layout/LoadingPage';
+import { PageState } from '@/components/layout/PageState';
 import { useEffect, useState } from 'react';
 import {
   Badge,
@@ -8,7 +8,6 @@ import {
   DetailList,
   EmptyState,
   Heading,
-  Notice,
   Row,
   SectionCard,
   SectionHeader,
@@ -53,10 +52,8 @@ export function IntegrationsPage() {
     <div className="grid gap-(--w-space-6)">
       <Text tone="secondary">{t.integrations.subtitle}</Text>
       {auth.user?.role === 'owner' && <CompanyConnections />}
-      {error ? (
-        <Notice tone="danger">{t.integrations[error]}</Notice>
-      ) : !data ? (
-        <LoadingPage />
+      {error || !data ? (
+        <PageState loading={!error} error={error ? t.integrations[error] : undefined} />
       ) : (
         <>
           <section className="grid gap-(--w-space-4)">

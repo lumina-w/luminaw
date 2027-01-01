@@ -16,7 +16,6 @@ import {
   Link,
   type StatusTone,
 } from '@luminaw/ui';
-import { LoadingPage } from '@/components/layout/LoadingPage';
 import { PageState } from '@/components/layout/PageState';
 import { RecordCards, type FieldSpec } from '@/components/platform/RecordCards';
 import { useAuth } from '@/contexts/AuthContext';
@@ -739,8 +738,7 @@ export function CostSummaryPage() {
   const { t } = useLanguage();
   const p = t.platform;
   const { data, failed } = useCosts();
-  if (failed) return <Notice tone="danger">{t.work.loadError}</Notice>;
-  if (!data) return <LoadingPage />;
+  if (failed || !data) return <PageState loading={!failed} />;
   return (
     <div className="grid gap-(--w-space-6)">
       <StatGrid
@@ -777,9 +775,9 @@ export function AiCostPage() {
   const { t } = useLanguage();
   const p = t.platform;
   const { data, failed } = useCosts();
-  if (failed) return <Notice tone="danger">{t.work.loadError}</Notice>;
-  if (!data) return <LoadingPage />;
-  if (data.ai_by_agent.length === 0) return <EmptyState title={p.emptyAiCost} />;
+  if (failed || !data) return <PageState loading={!failed} />;
+  if (data.ai_by_agent.length === 0)
+    return <PageState loading={false} empty={p.emptyAiCost} />;
   return (
     <Card asChild>
       <section>

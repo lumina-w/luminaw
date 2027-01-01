@@ -7,13 +7,13 @@ import {
   EmptyState,
   Field,
   Heading,
-  Input,
   Notice,
   Row,
+  SearchField,
   SectionCard,
   Text,
 } from '@luminaw/ui';
-import { LoadingPage } from '@/components/layout/LoadingPage';
+import { PageState } from '@/components/layout/PageState';
 import { useAuth } from '@/contexts/AuthContext';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { apiRequest } from '@/lib/api';
@@ -261,20 +261,19 @@ export function KnowledgePage() {
     }
   }
 
-  if (failed) return <Notice tone="danger">{t.work.loadError}</Notice>;
-  if (!sources) return <LoadingPage />;
+  if (failed || !sources) return <PageState loading={!failed} />;
 
   return (
     <div className="grid gap-(--w-space-6)">
       <form className="flex flex-wrap items-end gap-(--w-space-3)" onSubmit={search}>
         <Field label={o.knowledgeSearch}>
           {(control) => (
-            <Input
+            <SearchField
               {...control}
               name="q"
-              type="search"
+              clearLabel={t.common.clearSearch}
               value={query}
-              onChange={(event) => setQuery(event.target.value)}
+              onValueChange={setQuery}
             />
           )}
         </Field>

@@ -1,12 +1,11 @@
 import { Check, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import {
+  ApprovalItem,
   Badge,
   Button,
-  Card,
   Dialog,
   Field,
-  Heading,
   Notice,
   Row,
   StatusBadge,
@@ -162,26 +161,33 @@ export function ApprovalsPage({ view }: { view: ApprovalsView }) {
       {items.map((approval) => {
         const fieldChanges = changes(approval);
         return (
-          <Card key={approval.id} className="grid min-w-0 gap-(--w-space-3) wrap-anywhere">
-            <div className="flex flex-wrap items-center justify-between gap-(--w-space-2)">
-              <Heading level={2} variant="heading-xs">
-                {a.title
-                  .replace('{action}', a.actions[approval.action])
-                  .replace('{resource}', a.resources[approval.resource] ?? approval.resource)}
-              </Heading>
+          <ApprovalItem
+            key={approval.id}
+            className="min-w-0 wrap-anywhere"
+            level={2}
+            title={a.title
+              .replace('{action}', a.actions[approval.action])
+              .replace('{resource}', a.resources[approval.resource] ?? approval.resource)}
+            status={
               <StatusBadge tone={STATUS_TONES[approval.status]}>
                 {a.statuses[approval.status]}
               </StatusBadge>
-            </div>
-            <div className="flex flex-wrap items-center gap-(--w-space-2)">
-              {approval.object_label && <Text variant="body-sm">{approval.object_label}</Text>}
-              {approval.product_name && <Badge>{approval.product_name}</Badge>}
-            </div>
-            <Text variant="caption" tone="secondary">
-              {a.requestedBy
-                .replace('{name}', approval.requested_by_name ?? '-')
-                .replace('{date}', dates.format(new Date(approval.created_at)))}
-            </Text>
+            }
+            requester={
+              <Text variant="caption" tone="secondary">
+                {a.requestedBy
+                  .replace('{name}', approval.requested_by_name ?? '-')
+                  .replace('{date}', dates.format(new Date(approval.created_at)))}
+              </Text>
+            }
+            summary={approval.object_label}
+            meta={approval.product_name && <Badge>{approval.product_name}</Badge>}
+            pending={isOwner && approval.status === 'pending'}
+            approveLabel={a.approve}
+            rejectLabel={a.reject}
+            onApprove={() => open(approval, 'approve')}
+            onReject={() => open(approval, 'reject')}
+          >
             {approval.action === 'delete' ? (
               <Text variant="body-sm">{a.deletes}</Text>
             ) : fieldChanges.length === 0 ? (
@@ -214,26 +220,7 @@ export function ApprovalsPage({ view }: { view: ApprovalsView }) {
                 {approval.decision_note && `: ${approval.decision_note}`}
               </Text>
             )}
-            {isOwner && approval.status === 'pending' && (
-              <div
-                className="flex flex-wrap gap-(--w-space-2)"
-                role="group"
-                aria-label={t.common.actions}
-              >
-                <Button type="button" icon={Check} onClick={() => open(approval, 'approve')}>
-                  {a.approve}
-                </Button>
-                <Button
-                  type="button"
-                  variant="secondary"
-                  icon={X}
-                  onClick={() => open(approval, 'reject')}
-                >
-                  {a.reject}
-                </Button>
-              </div>
-            )}
-          </Card>
+          </ApprovalItem>
         );
       })}
     </div>
