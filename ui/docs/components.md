@@ -31,6 +31,7 @@ light and a dark surface side by side, with the same guidance.
 - [Tooltip](#tooltip)
 - [Skeleton](#skeleton)
 - [Logo](#logo)
+- [Checkbox group](#checkbox-group)
 - [Detail list](#detail-list)
 - [Meta](#meta)
 - [Quote](#quote)
@@ -409,6 +410,11 @@ in `src/components/molecules/` and in Storybook under Molecules.
 Mark plus wordmark for headers and footers. Pass the mark URL
 (`@luminaw/ui/brands/<brand>/icon-192.png`); `product` adds "Blog" or "OS" after a divider.
 
+## Checkbox group
+
+`CheckboxGroup` asks one question with several answers: a `fieldset` named by its `legend` with a
+`Checkbox` per option, in one or two `columns`. `hint` or `error` describes the group.
+
 ## Detail list
 
 `DetailList` shows the facts of one record, each with its name over it: `columns` (up to three, by
@@ -681,7 +687,8 @@ Everything still pending is in [roadmap.md](/docs/roadmap.md).
 ## Composer and approval item
 
 - `Composer`: a message field with a send icon button. Enter sends, Shift+Enter starts a new
-  line; `emptyReason` explains why sending waits, `loading` with `loadingReason` blocks it.
+  line; `emptyReason` explains why sending waits, `loading` with `loadingReason` blocks it. When
+  `onSend` returns a promise, the text stays until it resolves, and stays if it fails.
 - `ApprovalItem`: a pending request in a `Card` with approve (`check`) and reject (secondary
   danger `x`) buttons, `deciding` while the answer travels and the decided `status` afterwards.
 
@@ -886,7 +893,7 @@ turning it into elements; w-ui never injects HTML strings.
 | `Statement`      | a large sentence with its development: manifesto, agitation; `inverse` and `center`                                                                                                     |
 | `ProcessSteps`   | numbered steps with duration and copy, in a row from `lg`                                                                                                                               |
 | `Agenda`         | follow-ups grouped by day, each with time, tone, status badge, meta and actions                                                                                                         |
-| `ProcessGuide`   | a process as a checklist with the progress on top and instructions per step in a `Disclosure`; done or not, or four statuses (`onStatusChange`, `statusLabels`) with a link and actions |
+| `ProcessGuide`   | a process as a checklist with the progress on top and instructions per step in a `Disclosure`; done or not, or four statuses (`onStatusChange`, `statusLabels`) with a link and actions; only numbered steps to read without `progressLabel` |
 
 Images in `Hero`, `ProductFeature`, `CaseStudy` and `ProjectGrid` show whole (`object-fit:
 contain`), never cropped, on the frame's subtle background.

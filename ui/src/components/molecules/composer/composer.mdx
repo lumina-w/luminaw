@@ -207,7 +207,7 @@ Nothing changes.
   }}
 />
 
-Every attribute of the native `form` passes through, except `onSubmit`.
+Every attribute of the native `form` passes through, except `onSubmit`. When `onSend` returns a promise, the field keeps the text until it resolves, and after it when it fails or resolves to `false`.
 
 ## Accessibility
 

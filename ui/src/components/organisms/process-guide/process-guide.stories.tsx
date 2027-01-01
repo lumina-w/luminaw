@@ -95,6 +95,18 @@ export const StatusesReadOnly: Story = {
   tags: ['!dev'],
   args: { ...course, onStatusChange: undefined },
 };
+export const Instructions: Story = {
+  tags: ['!dev'],
+  args: {
+    onToggle: undefined,
+    progressLabel: undefined,
+    steps: [
+      { id: '1', name: 'Write the offer', title: 'Write the offer with the template.' },
+      { id: '2', name: 'Send it', title: 'Send it to the client.', meta: 'Needs approval' },
+      { id: '3', name: 'File it', title: 'File the answer in the folder of the client.' },
+    ],
+  },
+};
 export const ReadOnly: Story = {
   tags: ['!dev'],
   args: { onToggle: undefined, readOnlyReason: 'Only the owner marks the steps' },

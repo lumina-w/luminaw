@@ -1,4 +1,4 @@
-import { Checkbox, Field, Select, Text } from '@luminaw/ui';
+import { Checkbox, CheckboxGroup, Field, Select } from '@luminaw/ui';
 import { useLanguage } from '@/contexts/LanguageContext';
 import type { Grants, InvitableRole, Product, Section } from '@/types/api';
 
@@ -34,10 +34,6 @@ export function GrantsFields({ value, products, onChange }: GrantsFieldsProps) {
     });
   }
 
-  function toggle<T>(list: T[], item: T, on: boolean) {
-    return on ? [...list.filter((entry) => entry !== item), item] : list.filter((e) => e !== item);
-  }
-
   return (
     <div className="grid gap-(--w-space-4)">
       <Field label={p.role} required>
@@ -55,60 +51,26 @@ export function GrantsFields({ value, products, onChange }: GrantsFieldsProps) {
           />
         )}
       </Field>
-      <fieldset className="grid gap-(--w-space-2)">
-        <legend>
-          <Text asChild variant="label-md">
-            <span>{p.sections}</span>
-          </Text>
-        </legend>
-        <div className="flex flex-wrap gap-(--w-space-4)">
-          {ROLE_SECTIONS[value.role].map((section) => (
-            <Checkbox
-              key={section}
-              name={`section-${section}`}
-              checked={value.sections.includes(section)}
-              onChange={(event) =>
-                onChange({
-                  ...value,
-                  sections: toggle(value.sections, section, event.target.checked),
-                })
-              }
-            >
-              {p.sectionNames[section]}
-            </Checkbox>
-          ))}
-        </div>
-      </fieldset>
-      <fieldset className="grid gap-(--w-space-2)">
-        <legend>
-          <Text asChild variant="label-md">
-            <span>{p.products}</span>
-          </Text>
-        </legend>
-        {products.length === 0 ? (
-          <Text variant="body-sm" tone="secondary">
-            {t.common.noOptions}
-          </Text>
-        ) : (
-          <div className="flex flex-wrap gap-(--w-space-4)">
-            {products.map((product) => (
-              <Checkbox
-                key={product.id}
-                name={`product-${product.id}`}
-                checked={value.products.includes(product.id)}
-                onChange={(event) =>
-                  onChange({
-                    ...value,
-                    products: toggle(value.products, product.id, event.target.checked),
-                  })
-                }
-              >
-                {product.name}
-              </Checkbox>
-            ))}
-          </div>
-        )}
-      </fieldset>
+      <CheckboxGroup
+        legend={p.sections}
+        name="sections"
+        columns={2}
+        options={ROLE_SECTIONS[value.role].map((section) => ({
+          value: section,
+          label: p.sectionNames[section],
+        }))}
+        value={value.sections}
+        onValueChange={(sections) => onChange({ ...value, sections: sections as Section[] })}
+      />
+      <CheckboxGroup
+        legend={p.products}
+        name="products"
+        columns={2}
+        hint={products.length === 0 ? t.common.noOptions : undefined}
+        options={products.map((product) => ({ value: String(product.id), label: product.name }))}
+        value={value.products.map(String)}
+        onValueChange={(ids) => onChange({ ...value, products: ids.map(Number) })}
+      />
       {CAN_REQUEST.includes(value.role) && (
         <Checkbox
           name="can_request_changes"

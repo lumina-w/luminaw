@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import { Composer, type ComposerProps } from '@/components/molecules/composer';
@@ -47,6 +47,23 @@ describe('Composer', () => {
     await userEvent.type(field, 'Hello{Enter}');
     expect(onSend).not.toHaveBeenCalled();
     expect(button).toHaveAccessibleDescription('Sending');
+  });
+
+  it('keeps the text until a promise resolves, and when it fails', async () => {
+    const onSend = vi
+      .fn()
+      .mockResolvedValueOnce(false)
+      .mockRejectedValueOnce(new Error('offline'))
+      .mockResolvedValueOnce(undefined);
+    render(<Composer {...base} onSend={onSend} />);
+    const field = screen.getByRole('textbox', { name: 'Message' });
+    await userEvent.type(field, 'Hello{Enter}');
+    expect(field).toHaveValue('Hello');
+    await userEvent.type(field, '{Enter}');
+    expect(field).toHaveValue('Hello');
+    await userEvent.type(field, '{Enter}');
+    await waitFor(() => expect(field).toHaveValue(''));
+    expect(onSend).toHaveBeenCalledTimes(3);
   });
 
   it('says why nobody can write', () => {

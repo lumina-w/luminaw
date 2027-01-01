@@ -1,4 +1,4 @@
-import { Checkbox, Field, Input, Select, Text, Textarea } from '@luminaw/ui';
+import { CheckboxGroup, Field, Input, Select, Textarea } from '@luminaw/ui';
 import { useLanguage } from '@/contexts/LanguageContext';
 import type { AgentRuntime, AgentSpec, WorkCatalog } from '@/types/api';
 
@@ -42,8 +42,6 @@ export function AgentSpecFields({
   const { t } = useLanguage();
   const g = t.agents;
   const set = (patch: Partial<AgentSpec>) => onChange({ ...value, ...patch });
-  const toggle = (list: string[], name: string, on: boolean) =>
-    on ? [...list.filter((item) => item !== name), name] : list.filter((item) => item !== name);
   const actions = catalog?.actions ?? [];
 
   return (
@@ -235,46 +233,27 @@ export function AgentSpecFields({
         )}
       </Field>
       {actions.length > 0 && (
-        <fieldset className="grid gap-(--w-space-2)">
-          <legend>
-            <Text asChild variant="label-md">
-              <span>{g.tools}</span>
-            </Text>
-          </legend>
-          {actions.map((item) => (
-            <Checkbox
-              key={item.name}
-              name={`tool-${item.name}`}
-              checked={value.tools.includes(item.name)}
-              onChange={(event) =>
-                set({ tools: toggle(value.tools, item.name, event.target.checked) })
-              }
-            >
-              {t.work.actions[item.name] ?? item.label}
-            </Checkbox>
-          ))}
-        </fieldset>
+        <CheckboxGroup
+          legend={g.tools}
+          name="tools"
+          columns={2}
+          options={actions.map((item) => ({
+            value: item.name,
+            label: t.work.actions[item.name] ?? item.label,
+          }))}
+          value={value.tools}
+          onValueChange={(tools) => set({ tools })}
+        />
       )}
       {value.tools.length > 0 && (
-        <fieldset className="grid gap-(--w-space-2)">
-          <legend>
-            <Text asChild variant="label-md">
-              <span>{g.approvalRules}</span>
-            </Text>
-          </legend>
-          {value.tools.map((name) => (
-            <Checkbox
-              key={name}
-              name={`approval-${name}`}
-              checked={value.approval_rules.includes(name)}
-              onChange={(event) =>
-                set({ approval_rules: toggle(value.approval_rules, name, event.target.checked) })
-              }
-            >
-              {t.work.actions[name] ?? name}
-            </Checkbox>
-          ))}
-        </fieldset>
+        <CheckboxGroup
+          legend={g.approvalRules}
+          name="approval_rules"
+          columns={2}
+          options={value.tools.map((name) => ({ value: name, label: t.work.actions[name] ?? name }))}
+          value={value.approval_rules}
+          onValueChange={(rules) => set({ approval_rules: rules })}
+        />
       )}
     </>
   );

@@ -1,0 +1,348 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import * as CheckboxGroupStories from './checkbox-group.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
+import {
+  ComponentTokens,
+  DesktopPreview,
+  PracticeExample,
+  PropsTable,
+  ThemePreview,
+} from '@/foundations/blocks';
+
+<Meta of={CheckboxGroupStories} />
+
+# CheckboxGroup
+
+## Overview
+
+**Status:** `beta`
+
+A checkbox group asks one question with several answers: the sections a person can open, the tools of an agent. Each option is a [Checkbox](?path=/docs/atoms-checkbox--docs) and the legend a [Text](?path=/docs/atoms-text--docs), or a [VisuallyHidden](?path=/docs/atoms-visuallyhidden--docs) when a title already asks. Its message is a [HelperText](?path=/docs/atoms-helpertext--docs) or an [ErrorText](?path=/docs/atoms-errortext--docs).
+
+## When to use
+
+- **Several answers to one question:** the person may check none, some or all.
+- **Only one answer:** Use [Radio](?path=/docs/atoms-radio--docs) instead.
+- **A single yes or no:** Use [Checkbox](?path=/docs/atoms-checkbox--docs) instead.
+- **Answers the person types:** Use [TagInput](?path=/docs/molecules-taginput--docs) instead.
+
+## Anatomy
+
+1. **Legend:** the question; it names the group.
+2. **Options:** a checkbox each, with its text.
+3. **Message (optional):** a hint, or the error in its place.
+
+<ThemePreview of={CheckboxGroupStories.Playground} layout="light" />
+
+## Variants
+
+### Plain
+
+The legend and its options.
+
+**When to use:** the question explains itself.
+
+**When not to use:** the person needs to know something first; add a hint.
+
+<ThemePreview of={CheckboxGroupStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Legend', component: 'Atoms/Text', value: 'label-md' },
+    { part: 'Option', component: 'Atoms/Checkbox' },
+  ]}
+/>
+
+### With a hint
+
+`hint` says what the person needs before choosing.
+
+**When to use:** the choice has a consequence or can change later.
+
+**When not to use:** repeating the legend in other words.
+
+<ThemePreview of={CheckboxGroupStories.WithHint} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Hint', component: 'Atoms/HelperText' },
+    { part: 'Gap', token: '--w-gap-xs' },
+  ]}
+/>
+
+## Sizes
+
+`columns` sets the most columns.
+
+### One column
+
+`columns={1}`, the default.
+
+**When to use:** up to five options, or long texts.
+
+**When not to use:** many short options; the group grows too tall.
+
+<ThemePreview of={CheckboxGroupStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Columns', value: '1' },
+  ]}
+/>
+
+### Two columns
+
+`columns={2}`.
+
+**When to use:** six short options or more, in a wide container.
+
+**When not to use:** texts that need a whole line.
+
+<DesktopPreview of={CheckboxGroupStories.Desktop} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Columns', value: 'up to 2' },
+    { part: 'Gap between columns', token: '--w-gap-lg' },
+  ]}
+/>
+
+## States
+
+Each option has the states of Checkbox.
+
+### Focus
+
+An option has keyboard focus.
+
+**When to use:** shown by the browser.
+
+**When not to use:** never removed or restyled.
+
+<ThemePreview of={CheckboxGroupStories.Focus} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Focus outline width', token: '--w-focus-ring-width' },
+    { part: 'Focus outline offset', token: '--w-focus-ring-offset' },
+    { part: 'Focus outline colour', token: '--w-color-focus-ring', utility: 'outline-focus' },
+  ]}
+/>
+
+### Invalid
+
+`error` takes the place of the hint and marks every option.
+
+**When to use:** the answer is required and nothing is checked.
+
+**When not to use:** before the person had a chance to answer.
+
+<ThemePreview of={CheckboxGroupStories.Invalid} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Border', component: 'Atoms/Checkbox', token: '--w-color-status-danger' },
+    { part: 'Error', component: 'Atoms/ErrorText' },
+  ]}
+/>
+
+### Disabled
+
+Every option keeps the focus and says why it cannot change.
+
+**When to use:** the answer is being saved.
+
+**When not to use:** hiding what the person may not see; leave the group out.
+
+<ThemePreview of={CheckboxGroupStories.Disabled} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Opacity', component: 'Atoms/Checkbox', token: '--w-opacity-disabled' },
+  ]}
+/>
+
+## Responsive
+
+The columns follow the width of the container, not of the window.
+
+### Phone
+
+One option under another.
+
+**Applies:** container below 448 px.
+
+**Behaviour:** `stack`.
+
+<ThemePreview of={CheckboxGroupStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Columns at phone', value: '1' },
+  ]}
+/>
+
+### Tablet
+
+Two columns when asked.
+
+**Applies:** container from 448 to 1023 px.
+
+**Behaviour:** `fluid`.
+
+<DesktopPreview of={CheckboxGroupStories.Desktop} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Columns at tablet', value: 'up to 2' },
+  ]}
+/>
+
+### Desktop
+
+Two columns when asked.
+
+**Applies:** container from 1024 px.
+
+**Behaviour:** `fluid`.
+
+<DesktopPreview of={CheckboxGroupStories.Desktop} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Columns at desktop', value: 'up to 2' },
+  ]}
+/>
+
+## Shared tokens
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Gap', token: '--w-gap-xs' },
+    { part: 'Legend', component: 'Atoms/Text', value: 'label-md' },
+  ]}
+/>
+
+## Props
+
+<PropsTable
+  of={CheckboxGroupStories}
+  requiredWhen={{ disabledReason: 'When disabled is true' }}
+/>
+
+Every attribute of the native `fieldset` passes through. Each option takes `label` and `value`.
+
+## Accessibility
+
+- [1.3.1 Info and Relationships](https://www.w3.org/TR/WCAG22/#info-and-relationships). Structure shown visually is also in the markup. It is a `fieldset` named by its `legend`.
+- [2.1.1 Keyboard](https://www.w3.org/TR/WCAG22/#keyboard). Every function works from a keyboard. Each option is reached and checked with it.
+- [3.3.1 Error Identification](https://www.w3.org/TR/WCAG22/#error-identification). An error is described in text. The error describes the group and marks it invalid.
+- [3.3.2 Labels or Instructions](https://www.w3.org/TR/WCAG22/#labels-or-instructions). A field that needs input has a label or instructions. The hint describes the group.
+- [4.1.2 Name, Role, Value](https://www.w3.org/TR/WCAG22/#name-role-value). Controls expose their name, role and state. A disabled option stays reachable and says why.
+
+<table>
+  <thead>
+    <tr>
+      <th>Key</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <kbd>Tab</kbd>
+      </td>
+      <td>Moves to the next option.</td>
+    </tr>
+    <tr>
+      <td>
+        <kbd>Space</kbd>
+      </td>
+      <td>Checks the option, or unchecks it.</td>
+    </tr>
+  </tbody>
+</table>
+
+## Content
+
+- **Legend:** the question, or what the options are, in sentence case and with no colon.
+- **Options:** one to three words each, all written the same way.
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Ask with the legend.
+        <PracticeExample>
+          <code>{'legend="Sections they can open"'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Name the group with one word nobody asked for.
+        <PracticeExample>
+          <code>{'legend="Options"'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Name each option in one to three words.
+        <PracticeExample>
+          <code>{`label: 'Sales'`}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Write a sentence in each option.
+        <PracticeExample>
+          <code>{`label: 'They will be able to open the sales pages'`}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Keep the same order every time.
+        <PracticeExample>
+          <code>{'options={sections}'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Move the checked options to the top.
+        <PracticeExample>
+          <code>{'options={checkedFirst}'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Say what is missing in the error.
+        <PracticeExample>
+          <code>{'error="Choose at least one section."'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Say only that it is wrong.
+        <PracticeExample>
+          <code>{'error="Invalid"'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>

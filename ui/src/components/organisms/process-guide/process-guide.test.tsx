@@ -37,6 +37,18 @@ describe('ProcessGuide', () => {
     expect(screen.getByRole('region', { name: 'Course' })).toBeInTheDocument();
   });
 
+  it('is a plain ordered list of instructions with no progress (WCAG 1.3.1)', () => {
+    const steps = [
+      { id: 'a', name: 'Write', title: 'Write the offer' },
+      { id: 'b', name: 'Send', title: 'Send it', meta: 'Needs approval' },
+    ];
+    render(<ProcessGuide steps={steps} aria-label="Steps" />);
+    expect(screen.getByText('Needs approval')).toBeVisible();
+    expect(within(screen.getByRole('list')).getAllByRole('listitem')).toHaveLength(2);
+    expect(screen.queryByRole('progressbar')).not.toBeInTheDocument();
+    expect(screen.queryByRole('checkbox')).not.toBeInTheDocument();
+  });
+
   it('keeps `done` as short for a done status, and lets `status` win', () => {
     render(
       <ProcessGuide

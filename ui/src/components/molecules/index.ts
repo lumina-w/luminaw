@@ -13,6 +13,12 @@ export { CodeBlock } from '@/components/molecules/code-block';
 export type { CodeBlockProps } from '@/components/molecules/code-block';
 export { Logo, brandNames } from '@/components/molecules/logo';
 export type { LogoProps, LogoSize } from '@/components/molecules/logo';
+export { CheckboxGroup } from '@/components/molecules/checkbox-group';
+export type {
+  CheckboxGroupColumns,
+  CheckboxGroupOption,
+  CheckboxGroupProps,
+} from '@/components/molecules/checkbox-group';
 export { DetailList } from '@/components/molecules/detail-list';
 export type {
   DetailListColumns,

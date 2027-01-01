@@ -1,9 +1,8 @@
-import { Send } from 'lucide-react';
-import { lazy, Suspense, useCallback, useEffect, useState, type FormEvent } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
 import {
   Avatar,
-  Button,
   Card,
+  Composer,
   Conversation,
   EmptyState,
   Field,
@@ -14,7 +13,6 @@ import {
   StatusBadge,
   Text,
   Link,
-  Textarea,
 } from '@luminaw/ui';
 import { LoadingPage } from '@/components/layout/LoadingPage';
 import { PageState } from '@/components/layout/PageState';
@@ -217,7 +215,6 @@ function AgentChat({
   const { auth } = useAuth();
   const owner = auth.user?.role === 'owner';
   const thread = usePolling<AgentMessage[]>(`/api/v1/office/agents/${agent.id}/messages/`);
-  const [text, setText] = useState('');
   const [repository, setRepository] = useState(agent.default_repository);
   const [sending, setSending] = useState(false);
   const [error, setError] = useState('');
@@ -235,9 +232,8 @@ function AgentChat({
     ...repositories.map((name) => ({ value: name, label: name })),
   ];
 
-  const submit = async (event: FormEvent) => {
-    event.preventDefault();
-    if (!text.trim()) return;
+  // The composer keeps the text when this answers false.
+  const send = async (text: string) => {
     setSending(true);
     setError('');
     try {
@@ -245,11 +241,12 @@ function AgentChat({
         method: 'POST',
         body: JSON.stringify({ text, repository }),
       });
-      setText('');
       thread.reload();
       onSent();
+      return true;
     } catch (err) {
       setError(apiMessage(err, f.sendError));
+      return false;
     } finally {
       setSending(false);
     }
@@ -293,7 +290,7 @@ function AgentChat({
           <LoadingPage />
         )}
         {owner ? (
-          <form className="grid gap-(--w-space-3)" onSubmit={submit}>
+          <div className="grid gap-(--w-space-3)">
             {error && <Notice tone="danger">{error}</Notice>}
             {pickRepository && (
               <Field
@@ -313,27 +310,23 @@ function AgentChat({
                 )}
               </Field>
             )}
-            <Field label={f.message} helper={agent.run ? f.messageHelper : undefined}>
-              {(control) => (
-                <Textarea
-                  {...control}
-                  rows={3}
-                  value={text}
-                  onChange={(event) => setText(event.target.value)}
-                />
-              )}
-            </Field>
-            <Button
-              type="submit"
-              icon={Send}
+            <Composer
+              label={f.message}
+              placeholder={fill(f.talkTo, { name: agent.name })}
+              sendLabel={f.send}
+              emptyReason={t.common.completeFields}
+              disabled={needsRepository && !repository}
+              disabledReason={f.repositoryPlaceholder}
               loading={sending}
               loadingReason={f.sending}
-              disabled={!text.trim() || (needsRepository && !repository)}
-              disabledReason={t.common.completeFields}
-            >
-              {f.send}
-            </Button>
-          </form>
+              onSend={send}
+            />
+            {agent.run && (
+              <Text variant="caption" tone="secondary">
+                {f.messageHelper}
+              </Text>
+            )}
+          </div>
         ) : (
           <Text variant="caption" tone="secondary">
             {f.onlyOwner}

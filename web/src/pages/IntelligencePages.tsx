@@ -175,23 +175,28 @@ export function ProductIntelligencePage() {
               ))
             )}
           </SectionCard>
-          <SectionCard title={p.retention} className="wrap-anywhere">
-            <Text variant="caption" tone="secondary">
-              {p.retentionHelp}
-            </Text>
-            {data.retention.map((cohort) => (
-              <Row key={cohort.month} label={cohort.month.slice(0, 7)}>
-                <Text variant="body-sm">
-                  {cohort.accounts === 0
+          <Card className="grid min-w-0 content-start gap-(--w-space-3)">
+            <CohortGrid
+              label={p.retention}
+              cohortLabel={p.cohortMonth}
+              sizeLabel={p.cohortActive}
+              periods={[p.cohortRate]}
+              formatValue={(value) => percent(value, p.noData)}
+              rows={data.retention.map((cohort) => ({
+                label: cohort.month.slice(0, 7),
+                size:
+                  cohort.accounts === 0
                     ? p.noSignups
                     : p.cohortRow
                         .replace('{retained}', String(cohort.retained))
-                        .replace('{accounts}', String(cohort.accounts))
-                        .replace('{rate}', percent(cohort.rate, p.noData))}
-                </Text>
-              </Row>
-            ))}
-          </SectionCard>
+                        .replace('{accounts}', String(cohort.accounts)),
+                values: [cohort.rate],
+              }))}
+            />
+            <Text variant="caption" tone="secondary">
+              {p.retentionHelp}
+            </Text>
+          </Card>
           <SectionCard title={p.versions} className="wrap-anywhere">
             {Object.entries(data.versions.releases).map(([repo, release]) => (
               <Row key={repo} label={repo}>

@@ -16,7 +16,6 @@ import {
   internalNavigation,
 } from '@luminaw/ui';
 import { useNavigate, useParams } from 'react-router-dom';
-import { LoadingPage } from '@/components/layout/LoadingPage';
 import { PageState } from '@/components/layout/PageState';
 import { DeleteRecordDialog } from '@/components/records/DeleteRecordDialog';
 import { useAuth } from '@/contexts/AuthContext';
@@ -307,12 +306,10 @@ export function HandbookPage() {
               description={isOwner ? h.emptyOwner : h.emptyDescription}
               level={2}
             />
-          ) : articleState === 'loading' ? (
-            <LoadingPage />
           ) : articleState === 'missing' ? (
             <Notice tone="warning">{h.notFound}</Notice>
-          ) : articleState === 'failed' || !article ? (
-            <Notice tone="danger">{h.loadError}</Notice>
+          ) : articleState === 'loading' || articleState === 'failed' || !article ? (
+            <PageState loading={articleState === 'loading'} error={h.loadError} />
           ) : (
             <Card asChild className="grid min-w-0 gap-(--w-space-4) wrap-anywhere">
               <article>

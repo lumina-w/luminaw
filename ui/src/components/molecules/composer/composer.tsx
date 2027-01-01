@@ -1,7 +1,7 @@
 'use client';
 
 import { Send } from 'lucide-react';
-import { type ComponentProps, type KeyboardEvent, useState } from 'react';
+import { type ComponentProps, type KeyboardEvent, useRef, useState } from 'react';
 import { IconButton } from '@/components/atoms/icon-button/icon-button';
 import { Textarea } from '@/components/atoms/textarea/textarea';
 import { cn } from '@/lib/cn';
@@ -29,8 +29,11 @@ export type ComposerProps = Omit<ComponentProps<'form'>, 'children' | 'onSubmit'
     emptyReason: string;
     /** The name of the field, such as "Message". */
     label: string;
-    /** Called with the text, with no spaces around it; the field then empties. */
-    onSend: (text: string) => void;
+    /**
+     * Called with the text, with no spaces around it; the field then empties. When it returns a
+     * promise the field waits for it, and keeps the text if it fails or resolves to `false`.
+     */
+    onSend: (text: string) => void | Promise<boolean | void>;
     /** An example of what to write; it never takes the place of the label. */
     placeholder?: string;
     /** The name of the button, an icon with no text. */
@@ -52,19 +55,32 @@ export function Composer({
   ...props
 }: ComposerProps) {
   const [text, setText] = useState('');
+  const waiting = useRef(false);
   const message = text.trim();
 
-  const send = () => {
-    if (message === '' || disabled || loading) return;
-    onSend(message);
-    setText('');
+  const send = async () => {
+    if (message === '' || disabled || loading || waiting.current) return;
+    const result = onSend(message);
+    if (!(result instanceof Promise)) {
+      setText('');
+      return;
+    }
+    waiting.current = true;
+    try {
+      // What the person wrote meanwhile stays.
+      if ((await result) !== false) setText((current) => (current === text ? '' : current));
+    } catch {
+      // The product says what went wrong; the text stays to try again.
+    } finally {
+      waiting.current = false;
+    }
   };
 
   const onKeyDown = (event: KeyboardEvent<HTMLTextAreaElement>) => {
     // Enter also accepts a suggestion of the keyboard, which must not send.
     if (event.key !== 'Enter' || event.shiftKey || event.nativeEvent.isComposing) return;
     event.preventDefault();
-    send();
+    void send();
   };
 
   return (
@@ -73,7 +89,7 @@ export function Composer({
       className={cn('flex items-end gap-2', className)}
       onSubmit={(event) => {
         event.preventDefault();
-        send();
+        void send();
       }}
       {...props}
     >

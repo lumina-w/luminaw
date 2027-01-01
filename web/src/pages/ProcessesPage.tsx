@@ -5,12 +5,11 @@ import {
   Button,
   Card,
   Dialog,
-  Code,
   Field,
   Heading,
   Input,
   Notice,
-  Row,
+  ProcessGuide as ProcessGuideSteps,
   StatusBadge,
   Text,
   Textarea,
@@ -224,25 +223,17 @@ export function ProcessesPage() {
                 </Text>
               </div>
               {guide.steps.length > 0 && (
-                <ol aria-label={t.processes.steps}>
-                  {guide.steps.map((step) => (
-                    <li key={step.position}>
-                      <Row
-                        className="flex-wrap wrap-anywhere"
-                        label={<Code>{step.position}.</Code>}
-                        actions={
-                          step.requires_confirmation ? (
-                            <StatusBadge tone="warning">
-                              {t.processes.confirmationRequired}
-                            </StatusBadge>
-                          ) : undefined
-                        }
-                      >
-                        <Text variant="body-sm">{step.content}</Text>
-                      </Row>
-                    </li>
-                  ))}
-                </ol>
+                <ProcessGuideSteps
+                  aria-label={t.processes.steps}
+                  steps={guide.steps.map((step) => ({
+                    id: String(step.position),
+                    name: step.content,
+                    title: step.content,
+                    meta: step.requires_confirmation ? (
+                      <StatusBadge tone="warning">{t.processes.confirmationRequired}</StatusBadge>
+                    ) : undefined,
+                  }))}
+                />
               )}
               {canEdit && (
                 <div className="flex gap-(--w-space-2)" role="group" aria-label={t.common.actions}>

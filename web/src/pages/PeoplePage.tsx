@@ -4,7 +4,7 @@ import {
   Badge,
   Button,
   Card,
-  Checkbox,
+  CheckboxGroup,
   Dialog,
   EmptyState,
   Field,
@@ -205,31 +205,17 @@ export function PeoplePage() {
                   )}
                 </Field>
               </div>
-              <fieldset className="grid gap-(--w-space-2)">
-                <legend>
-                  <Text asChild variant="label-md">
-                    <span>{t.profile.departments}</span>
-                  </Text>
-                </legend>
-                <div className="flex flex-wrap gap-(--w-space-4)">
-                  {(catalog?.departments ?? []).map((item) => (
-                    <Checkbox
-                      key={item.value}
-                      name={`department-${item.value}`}
-                      checked={departments.includes(item.value)}
-                      onChange={(event) =>
-                        setDepartments(
-                          event.target.checked
-                            ? [...departments, item.value]
-                            : departments.filter((value) => value !== item.value),
-                        )
-                      }
-                    >
-                      {t.work.departments[item.value] ?? item.label}
-                    </Checkbox>
-                  ))}
-                </div>
-              </fieldset>
+              <CheckboxGroup
+                legend={t.profile.departments}
+                name="departments"
+                columns={2}
+                options={(catalog?.departments ?? []).map((item) => ({
+                  value: item.value,
+                  label: t.work.departments[item.value] ?? item.label,
+                }))}
+                value={departments}
+                onValueChange={setDepartments}
+              />
               <GrantsFields value={grants} products={products} onChange={setGrants} />
             </div>
             <div className="flex flex-wrap justify-end gap-(--w-space-3)">

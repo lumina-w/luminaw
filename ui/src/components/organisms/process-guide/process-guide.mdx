@@ -32,7 +32,7 @@ A process guide is a checklist that explains itself: the steps of a process in o
 
 ## Variants
 
-A step is done or not, or it has one of four statuses.
+A step is done or not, has one of four statuses, or is only read.
 
 ### Checkboxes
 
@@ -72,6 +72,21 @@ A step is done or not, or it has one of four statuses.
   ]}
 />
 
+### Instructions
+
+With no `progressLabel`, no handler and no `statusLabels`, the steps are numbered and nobody marks them.
+
+**When to use:** how a process is done, kept to read it again.
+
+**When not to use:** someone follows the process now; let them mark the steps.
+
+<ThemePreview of={ProcessGuideStories.Instructions} layout="rows" />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Step', utility: 'text-body-sm', value: 'body-sm' }]}
+/>
+
 ## Sizes
 
 ProcessGuide has one size.
@@ -104,7 +119,7 @@ No handler: the checkboxes are disabled and `readOnlyReason` says why.
 
 **When to use:** the person can follow the process but not mark it.
 
-**When not to use:** nobody will ever mark it; use ProcessSteps.
+**When not to use:** nobody will ever mark it; use the instructions.
 
 <ThemePreview of={ProcessGuideStories.ReadOnly} layout="rows" />
 

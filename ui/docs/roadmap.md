@@ -104,17 +104,20 @@ Pending, in order:
     `ProjectCard`, `ActionBar`, `AvatarUpload`, `FileUpload`, `Composer`, `CookieConsent`,
     `CookiePreferences`, `DataState`, `PageLoader`, `Dialog`, `ConfirmDialog`, `Money`,
     `MoneyInput`, `TagInput`, `Toast`, `ToastRegion`,
-    `DateInput`, `TimeInput`, `Stat`, `DetailList`.
+    `DateInput`, `TimeInput`, `Stat`, `DetailList`, `CheckboxGroup`.
     Every organism and every template is done too, so the `legacyPages` list of
     `tests/docs-rules.ts` is empty.
   - In progress: the app adopts the rebuilt components. Done: the templates `AppShell`,
     `ModulePage`, `DashboardPage` and `AuthPanel`, `ResponsiveTabs` in place of its own,
     `StatGrid` for its groups of figures, `DetailList` for its named facts, `SectionCard` for its
     titled cards, `Conversation` for its chats, `Timeline` for task and incident history,
-    `StageBoard` for the sprint board and the sales pipeline, `ApprovalItem` for the approvals, `ProcessGuide` for the steps of an onboarding, `LineChart` for
-    the activity of a product, `DataState` for the wait, failure and lack of data of its pages, `RecordList` for
-    its lists with buttons, the sign-in forms (`SignInForm`, `PasswordRecovery`,
-    `TwoFactorSetup`, `CodeVerification`, `Invitation`), and its forms no longer use `w-form-layout`.
+    `StageBoard` for the sprint board and the sales pipeline, `ApprovalItem` for the approvals,
+    `ProcessGuide` for the steps of an onboarding and the process guides, `CheckboxGroup` for its
+    groups of checkboxes, `Composer` for the message to an agent, `CohortGrid` for retention,
+    `LineChart` for the activity of a product, `DataState` for the wait, failure and lack of data
+    of its pages, `RecordList` for its lists with buttons, the sign-in forms (`SignInForm`,
+    `PasswordRecovery`, `TwoFactorSetup`, `CodeVerification`, `Invitation`), and its forms no
+    longer use `w-form-layout`.
 - A Docs page (MDX) for each component (section 6), and each component moved to `beta` and
   then `stable` as it meets the criteria (section 7). The owner approved on 2026-12-14 that
   the products keep using the components while they are `experimental`.

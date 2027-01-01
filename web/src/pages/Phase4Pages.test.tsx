@@ -164,8 +164,8 @@ describe('Phase 4 screens', () => {
     renderWith(<ProductIntelligencePage />);
     expect(await screen.findByText('120 (60%)')).toBeInTheDocument();
     expect(screen.getByText('25%')).toBeInTheDocument();
-    expect(screen.getByText('50%')).toBeInTheDocument();
-    expect(screen.getByText('2 of 4 (50%)')).toBeInTheDocument();
+    expect(screen.getAllByText('50%')).toHaveLength(2);
+    expect(screen.getByText('2 of 4')).toBeInTheDocument();
   });
 
   it('marks each KPI on or off track and lists open alerts', async () => {

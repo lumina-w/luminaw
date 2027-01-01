@@ -10,6 +10,9 @@ All notable changes to `@lumina-w/w-ui` are documented here, in
 
 ### Changed
 
+- New `CheckboxGroup` molecule: several answers to one question, with its hint or its error.
+- `Composer` keeps the text when `onSend` returns a promise that fails or resolves to `false`.
+- `ProcessGuide` takes no `progressLabel` when its steps are only read.
 - `Marquee` has a button that stops its words, named by `pauseLabel` and `playLabel`.
 - Deprecation rule: `warnDeprecated`, the `no-deprecated` lint rule and a test of each Docs page.
 - `ProcessGuide` takes no `title` when the card around it names the process.

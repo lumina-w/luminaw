@@ -61,8 +61,11 @@ export interface ProcessGuideProps extends Omit<
   onStatusChange?: (stepId: string, status: ProcessGuideStatus) => void;
   /** The four statuses in the language of the product; they turn the checkboxes into statuses. */
   statusLabels?: Record<ProcessGuideStatus, string>;
-  /** The progress in words from the done steps and all of them ("3 of 7 done"). */
-  progressLabel: (done: number, total: number) => string;
+  /**
+   * The progress in words from the done steps and all of them ("3 of 7 done"). Without it there is
+   * no progress; with no handler or `statusLabels` either, the steps are instructions to read.
+   */
+  progressLabel?: (done: number, total: number) => string;
   /** Why the checkboxes are read-only, when nothing can change them. */
   readOnlyReason?: string;
   /** Extra classes for layout; never a colour or a size. */
@@ -98,9 +101,11 @@ export function ProcessGuide({
   ...props
 }: ProcessGuideProps) {
   const done = steps.filter((step) => statusOf(step) === 'done').length;
-  const label = progressLabel(done, steps.length);
+  const label = progressLabel?.(done, steps.length);
   // A guide that only toggles keeps its checkboxes even when it knows the names of the statuses.
   const labels = onToggle && !onStatusChange ? undefined : statusLabels;
+  const instructions = !progressLabel && !onToggle && !onStatusChange && !labels;
+  const titleStyle = instructions ? 'font-body text-body-sm' : titleClasses;
   const toggle = (stepId: string, checked: boolean) => {
     onToggle?.(stepId, checked);
     onStatusChange?.(stepId, checked ? 'done' : 'pending');
@@ -108,24 +113,31 @@ export function ProcessGuide({
 
   return (
     <section {...props} className={cn('@container grid min-w-0 gap-(--w-gap-xl)', className)}>
-      <header className="grid gap-(--w-gap-md) *:m-0">
-        {title != null ? (
-          <Heading level={2} variant="heading-md">
-            {title}
-          </Heading>
-        ) : undefined}
-        {description != null ? (
-          <Text asChild tone="secondary">
-            <div>{description}</div>
-          </Text>
-        ) : undefined}
-        <div className="grid gap-(--w-gap-xs)">
-          <Text asChild variant="caption" tone="secondary">
-            <span>{label}</span>
-          </Text>
-          <ProgressBar value={steps.length === 0 ? 0 : (done / steps.length) * 100} label={label} />
-        </div>
-      </header>
+      {(title != null || description != null || label != null) && (
+        <header className="grid gap-(--w-gap-md) *:m-0">
+          {title != null ? (
+            <Heading level={2} variant="heading-md">
+              {title}
+            </Heading>
+          ) : undefined}
+          {description != null ? (
+            <Text asChild tone="secondary">
+              <div>{description}</div>
+            </Text>
+          ) : undefined}
+          {label != null ? (
+            <div className="grid gap-(--w-gap-xs)">
+              <Text asChild variant="caption" tone="secondary">
+                <span>{label}</span>
+              </Text>
+              <ProgressBar
+                value={steps.length === 0 ? 0 : (done / steps.length) * 100}
+                label={label}
+              />
+            </div>
+          ) : undefined}
+        </header>
+      )}
       <ol className="m-0 grid list-none p-0">
         {steps.map((step, position) => {
           const status = statusOf(step);
@@ -134,12 +146,13 @@ export function ProcessGuide({
               key={step.id}
               aria-current={status === 'in_progress' ? 'step' : undefined}
               className={cn(
-                'grid grid-cols-[auto_minmax(0,1fr)] items-start gap-(--w-gap-md) border-b border-border first:border-t',
+                'grid items-start gap-(--w-gap-md) border-b border-border first:border-t',
+                !instructions && 'grid-cols-[auto_minmax(0,1fr)]',
                 labels && '@lg:grid-cols-[auto_minmax(0,1fr)_auto]',
               )}
-              data-status={status}
+              data-status={instructions ? undefined : status}
             >
-              {labels ? (
+              {instructions ? undefined : labels ? (
                 <span className="py-(--w-inset-lg)">
                   <Icon className={marks[status].className} icon={marks[status].icon} />
                 </span>
@@ -161,7 +174,7 @@ export function ProcessGuide({
                     summary={
                       <span
                         className={cn(
-                          titleClasses,
+                          titleStyle,
                           status === 'done' ? 'text-fg-muted line-through' : 'text-fg',
                         )}
                       >
@@ -177,7 +190,7 @@ export function ProcessGuide({
                   <div className="flex min-h-touch flex-wrap items-center justify-between gap-x-(--w-gap-md) gap-y-(--w-gap-3xs) py-(--w-inset-lg)">
                     <span
                       className={cn(
-                        titleClasses,
+                        titleStyle,
                         status === 'done' ? 'text-fg-muted line-through' : 'text-fg',
                       )}
                     >
