@@ -221,8 +221,8 @@ export function AgentsPage() {
         }
         onClose={() => setEditing(null)}
       >
-        <form className="w-form-layout mt-(--w-space-4)" onSubmit={saveSpec}>
-          <div className="w-form-layout__fields">
+        <form className="mt-(--w-space-4) grid gap-(--w-gap-2xl)" onSubmit={saveSpec}>
+          <div className="grid gap-(--w-gap-md)">
             {editError && <Notice tone="danger">{editError}</Notice>}
             <AgentSpecFields value={editSpec} onChange={setEditSpec} catalog={catalog} />
           </div>
@@ -254,8 +254,8 @@ export function AgentsPage() {
         }
         onClose={() => setShowForm(false)}
       >
-        <form className="w-form-layout mt-(--w-space-4)" onSubmit={create}>
-          <div className="w-form-layout__fields">
+        <form className="mt-(--w-space-4) grid gap-(--w-gap-2xl)" onSubmit={create}>
+          <div className="grid gap-(--w-gap-md)">
             {formError && <Notice tone="danger">{formError}</Notice>}
             <Field label={g.name} required>
               {(control) => (
@@ -309,8 +309,8 @@ export function AgentsPage() {
         }
         onClose={() => setTokenFor(null)}
       >
-        <form className="w-form-layout mt-(--w-space-4)" onSubmit={issue}>
-          <div className="w-form-layout__fields">
+        <form className="mt-(--w-space-4) grid gap-(--w-gap-2xl)" onSubmit={issue}>
+          <div className="grid gap-(--w-gap-md)">
             <Field label={g.tokenLabel} required>
               {(control) => (
                 <Input

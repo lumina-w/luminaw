@@ -156,9 +156,9 @@ export function InvitationsPage() {
         }
         onClose={() => setShowForm(false)}
       >
-        <form className="w-form-layout mt-(--w-space-4)" onSubmit={handleSubmit}>
+        <form className="mt-(--w-space-4) grid gap-(--w-gap-2xl)" onSubmit={handleSubmit}>
           <Text tone="secondary">{p.inviteDescription}</Text>
-          <div className="w-form-layout__fields">
+          <div className="grid gap-(--w-gap-md)">
             {error && <Notice tone="danger">{error}</Notice>}
             <div className="grid gap-(--w-space-4) sm:grid-cols-2">
               <Field label={t.auth.email} required>

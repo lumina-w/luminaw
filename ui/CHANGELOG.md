@@ -123,7 +123,8 @@ All notable changes to `@lumina-w/w-ui` are documented here, in
 - **Breaking.** The `w-byline`, `w-meta`, `w-quote`, `w-bento`, `w-row`, `w-floating-actions`,
   `w-project-brief` and `w-logo` classes.
 - **Breaking.** The `w-app-shell`, `w-page`, `w-dashboard-page`, `w-list-detail-page`,
-  `w-article-page`, `w-listing-page`, `w-profile-page`, `w-legal-page` and `w-auth-panel` classes.
+  `w-article-page`, `w-listing-page`, `w-profile-page`, `w-legal-page`, `w-auth-panel`
+  and `w-form-layout` classes.
 - **Breaking.** The `w-input`, `w-password-input`, `w-textarea`, `w-check`, `w-switch`, `w-slider` and `w-select` classes.
 - **Breaking.** The `w-label`, `w-helper-text` and `w-error-text` classes, and the `FieldTextProps` type.
 - **Breaking.** The `w-language-toggle` class.

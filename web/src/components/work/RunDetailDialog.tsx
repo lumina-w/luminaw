@@ -192,8 +192,8 @@ export function RunDetailDialog({
             </section>
           )}
           {open && (
-            <form className="w-form-layout" onSubmit={intervene}>
-              <div className="w-form-layout__fields">
+            <form className="grid gap-(--w-gap-2xl)" onSubmit={intervene}>
+              <div className="grid gap-(--w-gap-md)">
                 <Field label={g.interventionText}>
                   {(control) => (
                     <Textarea

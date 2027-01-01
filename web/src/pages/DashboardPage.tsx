@@ -5,6 +5,7 @@ import { Link } from 'react-router-dom';
 import {
   Badge,
   Card,
+  DashboardPage as DashboardPageTemplate,
   EmptyState,
   Notice,
   Row,
@@ -71,76 +72,80 @@ export function DashboardPage() {
   ];
 
   return (
-    <div className="grid gap-(--w-space-6)">
-      <AttentionPanel limit={8} />
-      {executive && <ExecutiveSummaryPanel />}
-      {executive && <BriefingPanel />}
-      <div className="grid gap-(--w-space-4) sm:grid-cols-2 xl:grid-cols-4">
-        {kpis.map(({ label, value, to }) => (
-          <Link key={to} to={to} className="grid min-w-0">
-            <Card asChild>
-              <div>
-                <Stat
-                  label={
-                    <Text asChild tone="link" variant="caption">
-                      <span>{label}</span>
-                    </Text>
-                  }
-                  value={numbers.format(value)}
-                />
-              </div>
-            </Card>
-          </Link>
-        ))}
-      </div>
-
-      <div className="grid gap-(--w-space-6) xl:grid-cols-2">
-        {followups.map(({ kind, title, items }) => (
-          <Card asChild key={kind} className="grid content-start gap-(--w-space-3)">
-            <section>
-              <div className="flex flex-wrap items-center justify-between gap-(--w-space-2)">
-                <SectionHeader title={title} variant="heading-xs" />
-                {kind === 'overdue' && items.length > 0 ? (
-                  <StatusBadge tone="danger">{numbers.format(items.length)}</StatusBadge>
-                ) : (
-                  <Badge>{numbers.format(items.length)}</Badge>
-                )}
-              </div>
-              {items.length === 0 ? (
-                <EmptyState title={t.dashboard.noFollowups} level={3} />
+    <DashboardPageTemplate
+      header={
+        <>
+          <AttentionPanel limit={8} />
+          {executive && <ExecutiveSummaryPanel />}
+          {executive && <BriefingPanel />}
+        </>
+      }
+      stats={
+        <div className="grid gap-(--w-space-4) sm:grid-cols-2 xl:grid-cols-4">
+          {kpis.map(({ label, value, to }) => (
+            <Link key={to} to={to} className="grid min-w-0">
+              <Card asChild>
+                <div>
+                  <Stat
+                    label={
+                      <Text asChild tone="link" variant="caption">
+                        <span>{label}</span>
+                      </Text>
+                    }
+                    value={numbers.format(value)}
+                  />
+                </div>
+              </Card>
+            </Link>
+          ))}
+        </div>
+      }
+    >
+      {followups.map(({ kind, title, items }) => (
+        <Card asChild key={kind} className="grid content-start gap-(--w-space-3)">
+          <section>
+            <div className="flex flex-wrap items-center justify-between gap-(--w-space-2)">
+              <SectionHeader title={title} variant="heading-xs" />
+              {kind === 'overdue' && items.length > 0 ? (
+                <StatusBadge tone="danger">{numbers.format(items.length)}</StatusBadge>
               ) : (
-                <ul>
-                  {items.map((opportunity) => (
-                    <li key={opportunity.id}>
-                      <Row
-                        label={opportunity.party_name}
-                        className="flex-wrap wrap-anywhere"
-                        actions={
-                          kind === 'overdue' ? (
-                            <StatusBadge tone="danger">
-                              <time dateTime={opportunity.follow_up_date}>
-                                {dates.format(new Date(`${opportunity.follow_up_date}T00:00:00`))}
-                              </time>
-                            </StatusBadge>
-                          ) : (
-                            <StatusBadge tone="info">
-                              {t.sales.stages[opportunity.stage] ?? opportunity.stage}
-                            </StatusBadge>
-                          )
-                        }
-                      >
-                        <Text variant="body-sm">{opportunity.next_action}</Text>
-                      </Row>
-                    </li>
-                  ))}
-                </ul>
+                <Badge>{numbers.format(items.length)}</Badge>
               )}
-            </section>
-          </Card>
-        ))}
-      </div>
+            </div>
+            {items.length === 0 ? (
+              <EmptyState title={t.dashboard.noFollowups} level={3} />
+            ) : (
+              <ul>
+                {items.map((opportunity) => (
+                  <li key={opportunity.id}>
+                    <Row
+                      label={opportunity.party_name}
+                      className="flex-wrap wrap-anywhere"
+                      actions={
+                        kind === 'overdue' ? (
+                          <StatusBadge tone="danger">
+                            <time dateTime={opportunity.follow_up_date}>
+                              {dates.format(new Date(`${opportunity.follow_up_date}T00:00:00`))}
+                            </time>
+                          </StatusBadge>
+                        ) : (
+                          <StatusBadge tone="info">
+                            {t.sales.stages[opportunity.stage] ?? opportunity.stage}
+                          </StatusBadge>
+                        )
+                      }
+                    >
+                      <Text variant="body-sm">{opportunity.next_action}</Text>
+                    </Row>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+        </Card>
+      ))}
 
-      <Card asChild className="grid gap-(--w-space-3)">
+      <Card asChild className="col-span-full grid gap-(--w-space-3)">
         <section>
           <SectionHeader title={t.dashboard.activeProducts} variant="heading-xs" />
           {data.active_products.length === 0 ? (
@@ -175,6 +180,6 @@ export function DashboardPage() {
           )}
         </section>
       </Card>
-    </div>
+    </DashboardPageTemplate>
   );
 }

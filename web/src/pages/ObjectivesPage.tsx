@@ -145,8 +145,8 @@ export function ObjectivesPage() {
         }
         onClose={() => setShowForm(false)}
       >
-        <form className="w-form-layout mt-(--w-space-4)" onSubmit={create}>
-          <div className="w-form-layout__fields">
+        <form className="mt-(--w-space-4) grid gap-(--w-gap-2xl)" onSubmit={create}>
+          <div className="grid gap-(--w-gap-md)">
             {formError && <Notice tone="danger">{formError}</Notice>}
             <Field label={w.title} required>
               {(control) => (

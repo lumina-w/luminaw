@@ -189,8 +189,8 @@ export function HubIntegrationsPage() {
         }
         onClose={() => setOpen(false)}
       >
-        <form className="w-form-layout mt-(--w-space-4)" onSubmit={create}>
-          <div className="w-form-layout__fields">
+        <form className="mt-(--w-space-4) grid gap-(--w-gap-2xl)" onSubmit={create}>
+          <div className="grid gap-(--w-gap-md)">
             {error && <Notice tone="danger">{error}</Notice>}
             <Field label={h.name} required>
               {(control) => (

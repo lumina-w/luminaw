@@ -1,4 +1,12 @@
-import { Card, EmptyState, StatusBadge, Tabs, Link, type TabItem } from '@luminaw/ui';
+import {
+  Card,
+  EmptyState,
+  Link,
+  ModulePage as ModulePageTemplate,
+  StatusBadge,
+  Tabs,
+  type TabItem,
+} from '@luminaw/ui';
 import { useEffect, useState, type ReactNode } from 'react';
 import { Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
@@ -110,22 +118,25 @@ function WithHelp({ help, children }: { help: HandbookArticleSummary[]; children
   const navigate = useNavigate();
   if (help.length === 0) return <>{children}</>;
   return (
-    <div className="grid gap-(--w-space-4)">
-      <nav aria-label={t.handbook.help} className="flex flex-wrap justify-end gap-(--w-space-4)">
-        {help.map((article) => (
-          <Link
-            key={article.id}
-            href={`/handbook/${article.slug}`}
-            onClick={(event) => {
-              event.preventDefault();
-              navigate(`/handbook/${article.slug}`);
-            }}
-          >
-            {`${t.handbook.help}: ${locale === 'es' ? article.title_es : article.title_en}`}
-          </Link>
-        ))}
-      </nav>
+    <ModulePageTemplate
+      header={
+        <nav aria-label={t.handbook.help} className="flex flex-wrap justify-end gap-(--w-space-4)">
+          {help.map((article) => (
+            <Link
+              key={article.id}
+              href={`/handbook/${article.slug}`}
+              onClick={(event) => {
+                event.preventDefault();
+                navigate(`/handbook/${article.slug}`);
+              }}
+            >
+              {`${t.handbook.help}: ${locale === 'es' ? article.title_es : article.title_en}`}
+            </Link>
+          ))}
+        </nav>
+      }
+    >
       {children}
-    </div>
+    </ModulePageTemplate>
   );
 }

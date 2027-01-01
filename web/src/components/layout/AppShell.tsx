@@ -1,5 +1,6 @@
 import { LogOut } from 'lucide-react';
 import {
+  AppShell as AppShellTemplate,
   Breadcrumbs,
   ConfirmDialog,
   Logo,
@@ -227,90 +228,91 @@ export function AppShell() {
   );
 
   return (
-    <div className="flex min-h-screen bg-canvas text-fg">
+    <>
       <LoadingPage active={changingPreference} />
-      <div
-        className="hidden shrink-0 lg:sticky lg:top-0 lg:block lg:max-h-dvh lg:overflow-y-auto"
-        onClick={handleNavClick}
-      >
-        <Sidebar
-          label={t.nav.sidebar}
-          groups={groups}
-          brand={brand}
-          collapseLabel={t.nav.collapseSidebar}
-          expandLabel={t.nav.expandSidebar}
-        />
-      </div>
-
-      <div className="flex min-w-0 flex-1 flex-col">
-        <div className="sticky top-0 z-(--w-z-index-header)" onClick={handleNavClick}>
-          <Navbar
-            brand={<div className="lg:hidden">{brand}</div>}
-            links={navbarLinks}
-            label={t.topbar.navigation}
-            openLabel={t.topbar.openMenu}
-            closeLabel={t.topbar.closeMenu}
-            account={{
-              label: t.topbar.accountMenu,
-              ...(user && {
-                identity: {
-                  name: user.full_name || user.username,
-                  detail: t.profile.roles[user.role ?? 'user'],
-                  src: user.photo_url ?? undefined,
-                },
-              }),
-              items: [
-                { label: t.nav.profile, href: '/profile' },
-                { label: t.nav.signOut, danger: true, onSelect: requestSignOut },
-              ],
-            }}
-            status={<SyncStatus />}
-            search={
-              <ModuleSearch
-                items={searchItems}
-                label={search.label}
-                placeholder={search.placeholder}
-                resultsLabel={search.results}
-                emptyTitle={(query) => search.empty.replace('{query}', query)}
-                emptyDescription={search.emptyHint}
-              />
-            }
-            language={{ ...t.topbar.targetLanguage, onClick: () => changePreference(toggleLocale) }}
-            theme={{
-              value: theme,
-              label: t.topbar.toggleTheme,
-              onChange: () => changePreference(toggleTheme),
-            }}
-          />
-        </div>
-
-        <main className="mx-auto w-full max-w-(--w-layout-container) flex-1 px-(--w-space-4) py-(--w-space-6) md:px-(--w-space-8)">
-          <div className="mb-(--w-space-4) empty:hidden">
-            <ConnectionNotice />
+      <AppShellTemplate
+        sidebar={
+          <div onClick={handleNavClick}>
+            <Sidebar
+              label={t.nav.sidebar}
+              groups={groups}
+              brand={brand}
+              collapseLabel={t.nav.collapseSidebar}
+              expandLabel={t.nav.expandSidebar}
+            />
           </div>
-          <div className="mb-(--w-space-4)" onClick={handleNavClick}>
+        }
+        header={
+          <div onClick={handleNavClick}>
+            <Navbar
+              brand={<div className="lg:hidden">{brand}</div>}
+              links={navbarLinks}
+              label={t.topbar.navigation}
+              openLabel={t.topbar.openMenu}
+              closeLabel={t.topbar.closeMenu}
+              account={{
+                label: t.topbar.accountMenu,
+                ...(user && {
+                  identity: {
+                    name: user.full_name || user.username,
+                    detail: t.profile.roles[user.role ?? 'user'],
+                    src: user.photo_url ?? undefined,
+                  },
+                }),
+                items: [
+                  { label: t.nav.profile, href: '/profile' },
+                  { label: t.nav.signOut, danger: true, onSelect: requestSignOut },
+                ],
+              }}
+              status={<SyncStatus />}
+              search={
+                <ModuleSearch
+                  items={searchItems}
+                  label={search.label}
+                  placeholder={search.placeholder}
+                  resultsLabel={search.results}
+                  emptyTitle={(query) => search.empty.replace('{query}', query)}
+                  emptyDescription={search.emptyHint}
+                />
+              }
+              language={{
+                ...t.topbar.targetLanguage,
+                onClick: () => changePreference(toggleLocale),
+              }}
+              theme={{
+                value: theme,
+                label: t.topbar.toggleTheme,
+                onChange: () => changePreference(toggleTheme),
+              }}
+            />
+          </div>
+        }
+        notices={<ConnectionNotice />}
+        breadcrumbs={
+          <div onClick={handleNavClick}>
             <Breadcrumbs items={breadcrumbs} label={t.nav.breadcrumbs} />
           </div>
-          <h1 className="w-sr-only">{breadcrumbs[breadcrumbs.length - 1].label}</h1>
-          <Outlet />
-        </main>
-        <ConfirmDialog
-          className="m-auto"
-          open={confirmingSignOut}
-          title={t.offline.status.signOutTitle}
-          tone="danger"
-          confirmIcon={LogOut}
-          confirmLabel={t.offline.status.signOutConfirm}
-          cancelLabel={t.offline.status.signOutCancel}
-          onConfirm={() => {
-            clearOutbox();
-            void signOut();
-          }}
-          onClose={() => setConfirmingSignOut(false)}
-        >
-          {t.offline.status.signOutBody.replace('{count}', String(pending.length))}
-        </ConfirmDialog>
-      </div>
-    </div>
+        }
+      >
+        <h1 className="w-sr-only">{breadcrumbs[breadcrumbs.length - 1].label}</h1>
+        <Outlet />
+      </AppShellTemplate>
+      <ConfirmDialog
+        className="m-auto"
+        open={confirmingSignOut}
+        title={t.offline.status.signOutTitle}
+        tone="danger"
+        confirmIcon={LogOut}
+        confirmLabel={t.offline.status.signOutConfirm}
+        cancelLabel={t.offline.status.signOutCancel}
+        onConfirm={() => {
+          clearOutbox();
+          void signOut();
+        }}
+        onClose={() => setConfirmingSignOut(false)}
+      >
+        {t.offline.status.signOutBody.replace('{count}', String(pending.length))}
+      </ConfirmDialog>
+    </>
   );
 }

@@ -150,9 +150,9 @@ export function ToolsPage() {
           }
           onClose={() => setShowForm(false)}
         >
-          <form className="w-form-layout mt-(--w-space-4)" onSubmit={handleSubmit}>
+          <form className="mt-(--w-space-4) grid gap-(--w-gap-2xl)" onSubmit={handleSubmit}>
             {!editing && <Text tone="secondary">{t.tools.addDescription}</Text>}
-            <div className="w-form-layout__fields">
+            <div className="grid gap-(--w-gap-md)">
               {error && <Notice tone="danger">{t.tools[error]}</Notice>}
               <div className="grid gap-(--w-space-4) sm:grid-cols-2">
                 <Field label={t.tools.name} required>

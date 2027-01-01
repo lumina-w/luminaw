@@ -337,8 +337,8 @@ export function TaskDetailDialog({
           )}
 
           {completing ? (
-            <form className="w-form-layout" onSubmit={complete}>
-              <div className="w-form-layout__fields">
+            <form className="grid gap-(--w-gap-2xl)" onSubmit={complete}>
+              <div className="grid gap-(--w-gap-md)">
                 <Field label={w.evidenceLabel}>
                   {(control) => (
                     <Input

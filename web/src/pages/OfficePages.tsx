@@ -339,8 +339,8 @@ export function CompanySettingsPage() {
   return (
     <Card asChild>
       <section>
-        <form className="w-form-layout" onSubmit={save}>
-          <div className="w-form-layout__fields">
+        <form className="grid gap-(--w-gap-2xl)" onSubmit={save}>
+          <div className="grid gap-(--w-gap-md)">
             {message && <Notice tone={message.tone}>{message.text}</Notice>}
             {COMPANY_FIELDS.map(([field, label, max]) => (
               <Field key={field} label={c[label]}>

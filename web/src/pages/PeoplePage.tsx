@@ -154,8 +154,8 @@ export function PeoplePage() {
         onClose={() => setEditing(null)}
       >
         {grants && (
-          <div className="w-form-layout mt-(--w-space-4)">
-            <div className="w-form-layout__fields">
+          <div className="mt-(--w-space-4) grid gap-(--w-gap-2xl)">
+            <div className="grid gap-(--w-gap-md)">
               <div className="grid gap-(--w-space-4) sm:grid-cols-2">
                 <Field label={t.profile.fullName} required>
                   {(control) => (

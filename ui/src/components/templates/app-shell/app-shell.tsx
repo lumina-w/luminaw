@@ -78,7 +78,11 @@ export function AppShell({
             paddingClasses[layout],
           )}
         >
-          {notices && <div data-part="notices">{notices}</div>}
+          {notices && (
+            <div data-part="notices" className="empty:hidden">
+              {notices}
+            </div>
+          )}
           {breadcrumbs && <div data-part="breadcrumbs">{breadcrumbs}</div>}
           {children}
         </main>

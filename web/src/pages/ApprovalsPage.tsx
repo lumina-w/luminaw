@@ -126,8 +126,8 @@ export function ApprovalsPage({ view }: { view: ApprovalsView }) {
           }
           onClose={() => setDecision(null)}
         >
-          <div className="w-form-layout mt-(--w-space-4)">
-            <div className="w-form-layout__fields">
+          <div className="mt-(--w-space-4) grid gap-(--w-gap-2xl)">
+            <div className="grid gap-(--w-gap-md)">
               {error && <Notice tone="danger">{a[error]}</Notice>}
               <Field label={a.note}>
                 {(control) => (

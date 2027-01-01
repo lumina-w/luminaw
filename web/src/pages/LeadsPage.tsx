@@ -274,7 +274,7 @@ export function LeadsPage() {
         </Card>
       ))}
       <Dialog open={Boolean(selected)} title={t.leads.convert} onClose={() => setSelected(null)}>
-        <form className="w-form-layout" onSubmit={convert}>
+        <form className="grid gap-(--w-gap-2xl)" onSubmit={convert}>
           {error && <Notice tone="danger">{t.leads.error}</Notice>}
           <Field label={t.leads.client}>
             {(control) => (

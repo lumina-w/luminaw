@@ -127,9 +127,9 @@ export function ProductsPage() {
           }
           onClose={() => setShowForm(false)}
         >
-          <form className="w-form-layout mt-(--w-space-4)" onSubmit={handleSubmit}>
+          <form className="mt-(--w-space-4) grid gap-(--w-gap-2xl)" onSubmit={handleSubmit}>
             {!editing && <Text tone="secondary">{t.products.addDescription}</Text>}
-            <div className="w-form-layout__fields">
+            <div className="grid gap-(--w-gap-md)">
               {error && <Notice tone="danger">{t.products[error]}</Notice>}
               <Field label={t.products.name} required>
                 {(control) => (

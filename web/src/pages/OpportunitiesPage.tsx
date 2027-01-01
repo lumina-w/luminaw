@@ -261,9 +261,9 @@ export function OpportunitiesPage() {
           }
           onClose={() => setShowCreate(false)}
         >
-          <form className="w-form-layout mt-(--w-space-4)" onSubmit={handleSubmit}>
+          <form className="mt-(--w-space-4) grid gap-(--w-gap-2xl)" onSubmit={handleSubmit}>
             {!editing && <Text tone="secondary">{t.sales.addDescription}</Text>}
-            <div className="w-form-layout__fields">
+            <div className="grid gap-(--w-gap-md)">
               {createError && <Notice tone="danger">{t.sales[createError]}</Notice>}
               <div className="grid gap-(--w-space-4) sm:grid-cols-2">
                 <Field label={t.sales.party} required>
@@ -413,8 +413,8 @@ export function OpportunitiesPage() {
           className="m-auto wrap-anywhere"
         >
           {winning && (
-            <form className="w-form-layout mt-(--w-space-4)" onSubmit={handleWin}>
-              <div className="w-form-layout__fields">
+            <form className="mt-(--w-space-4) grid gap-(--w-gap-2xl)" onSubmit={handleWin}>
+              <div className="grid gap-(--w-gap-md)">
                 {winError && <Notice tone="danger">{t.sales[winError]}</Notice>}
                 <Field label={t.sales.newClientName}>
                   {(control) => (

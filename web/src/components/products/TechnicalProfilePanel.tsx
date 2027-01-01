@@ -144,8 +144,8 @@ function RowDialog({
       }
       onClose={onClose}
     >
-      <form className="w-form-layout mt-(--w-space-4)" onSubmit={submit}>
-        <div className="w-form-layout__fields">
+      <form className="mt-(--w-space-4) grid gap-(--w-gap-2xl)" onSubmit={submit}>
+        <div className="grid gap-(--w-gap-md)">
           {error && <Notice tone="danger">{error}</Notice>}
           {fields.map((field) => (
             <Field

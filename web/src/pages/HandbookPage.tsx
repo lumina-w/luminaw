@@ -382,8 +382,8 @@ export function HandbookPage() {
           onClose={() => setSectionForm(null)}
         >
           {sectionForm && (
-            <form className="w-form-layout mt-(--w-space-4)" onSubmit={submitSection}>
-              <div className="w-form-layout__fields">
+            <form className="mt-(--w-space-4) grid gap-(--w-gap-2xl)" onSubmit={submitSection}>
+              <div className="grid gap-(--w-gap-md)">
                 {formError && <Notice tone="danger">{h[formError]}</Notice>}
                 <Field label={h.titleEn} required>
                   {(control) => (
@@ -453,8 +453,8 @@ export function HandbookPage() {
           onClose={() => setArticleForm(null)}
         >
           {articleForm && (
-            <form className="w-form-layout mt-(--w-space-4)" onSubmit={submitArticle}>
-              <div className="w-form-layout__fields">
+            <form className="mt-(--w-space-4) grid gap-(--w-gap-2xl)" onSubmit={submitArticle}>
+              <div className="grid gap-(--w-gap-md)">
                 {formError && <Notice tone="danger">{h[formError]}</Notice>}
                 <Field label={h.section} required>
                   {(control) => (

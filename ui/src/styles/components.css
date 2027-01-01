@@ -240,23 +240,3 @@
     }
   }
 }
-
-.w-form-layout {
-  display: grid;
-  gap: var(--w-gap-2xl);
-}
-
-.w-form-layout__header,
-.w-form-layout__fields {
-  display: grid;
-  gap: var(--w-gap-md);
-}
-
-.w-form-layout__actions {
-  display: flex;
-  /* Right to left by variant: the primary, last in the source, is rightmost and keeps the top line. */
-  flex-wrap: wrap-reverse;
-  justify-content: flex-end;
-  align-items: center;
-  gap: var(--w-gap-md);
-}

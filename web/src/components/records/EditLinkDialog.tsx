@@ -65,8 +65,8 @@ export function EditLinkDialog({ link, onClose, onSaved, onRequested }: EditLink
       }
       onClose={onClose}
     >
-      <form className="w-form-layout mt-(--w-space-4)" onSubmit={handleSubmit}>
-        <div className="w-form-layout__fields">
+      <form className="mt-(--w-space-4) grid gap-(--w-gap-2xl)" onSubmit={handleSubmit}>
+        <div className="grid gap-(--w-gap-md)">
           {error && <Notice tone="danger">{t.products[error]}</Notice>}
           <Field label={t.products.name} required>
             {(control) => (

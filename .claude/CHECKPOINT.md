@@ -1,20 +1,21 @@
 # Checkpoint
 
 ## Current state
-- Branch `feature/app-improvements`, pushed without a PR at the owner's request. A PR into `dev` needs the owner's explicit answer, because it merges by itself once green.
+- Branch `feature/app-improvements`, worked on without a PR at the owner's request. A PR into `dev` needs the owner's explicit answer, because it merges by itself once green.
 - Component library (`ui/`): the Guides, the Foundations pages and every atom, molecule, organism and template follow the component docs standard: Tailwind utilities, a Docs page, stories per state, its own test file, `ref` and native attributes.
 - `legacyPages` in `ui/tests/docs-rules.ts` is empty. Plan and status: `ui/docs/roadmap.md`.
 
 ## What the last change did
-- Rebuilt the nine templates and removed their `w-*` classes. `AppShell` gained `layout` and `mainId`; `DashboardPage`, `ListDetailPage`, `ArticlePage` and `ProfilePage` split by their own width.
-- Updated `ui/CHANGELOG.md`, `ui/docs/components.md` and `ui/docs/roadmap.md`.
+- The app (`web/`) uses the library templates: `AppShell`, `ModulePage` (help links), `DashboardPage` and `AuthPanel` (through `AuthLayout`, so the title of each sign-in screen is now in view and its breadcrumb is gone).
+- The app's forms use utilities instead of `w-form-layout`, and that class left the library.
+- The reference images of the nine templates were retaken.
 
 ## Verified
-- Types, lint and 1326 unit tests (the docs rules and the templates; not the full suite).
-- Browser checks (accessibility and overflow) of `AppShell`, `ModulePage`, `DashboardPage`, `ListDetailPage` and `ArticlePage`. The `AppShell` example changed after that run.
+- Library, before this change: types and lint; the nine templates in the browser (66 passed, 2 of them after a retry); 94 reference images; full unit suite, 2102 passed and 1 failed (`FaqSection`, "has a heading per question", cause not looked into).
 
 ## Pending
-- Browser checks of `ListingPage`, `ProfilePage`, `LegalPage` and `AuthPanel`, and a look at their pages.
-- The full unit and browser suites, the reference images of the templates (`pnpm run test:visual:update`) and the `web` checks with the new library.
-- Next stage: the app adopts the rebuilt components.
+- Nothing of the app change was run, at the owner's request: types, lint, format, tests, build and a look at the screens.
+- `FaqSection`: run its test alone and find out why it failed.
+- The full browser suite of the library (stopped before it started).
+- The app's own `ResponsiveTabs` still has to move to the library's; its narrow-screen test changes with it.
 - Meta Lead Ads, from an earlier change: configure the app secret, verify token, Page ID, Page access token and form-to-product mapping in HTTPS staging, subscribe the Page to `leadgen` and verify a provider test lead. Its tests were not run.
