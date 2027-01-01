@@ -5,6 +5,7 @@ import {
   Badge,
   Card,
   Code,
+  DetailList,
   EmptyState,
   Heading,
   Notice,
@@ -130,36 +131,25 @@ export function IntegrationsPage() {
                         </StatusBadge>
                       }
                     >
-                      <dl className="flex flex-wrap gap-x-(--w-space-6) gap-y-(--w-space-2)">
-                        <div>
-                          <dt>
-                            <Text asChild variant="caption" tone="secondary">
-                              <span>{t.integrations.kind}</span>
-                            </Text>
-                          </dt>
-                          <dd>
-                            <Text asChild variant="body-sm">
-                              <span>{kindLabels[run.kind] ?? run.kind}</span>
-                            </Text>
-                          </dd>
-                        </div>
-                        <div>
-                          <dt>
-                            <Text asChild variant="caption" tone="secondary">
-                              <span>{t.integrations.startedAt}</span>
-                            </Text>
-                          </dt>
-                          <dd>
-                            <Text asChild variant="body-sm">
-                              <span>
-                                <time dateTime={run.started_at}>
-                                  {dates.format(new Date(run.started_at))}
-                                </time>
-                              </span>
-                            </Text>
-                          </dd>
-                        </div>
-                      </dl>
+                      <DetailList
+                        layout="inline"
+                        items={[
+                          {
+                            id: 'kind',
+                            label: t.integrations.kind,
+                            value: kindLabels[run.kind] ?? run.kind,
+                          },
+                          {
+                            id: 'started',
+                            label: t.integrations.startedAt,
+                            value: (
+                              <time dateTime={run.started_at}>
+                                {dates.format(new Date(run.started_at))}
+                              </time>
+                            ),
+                          },
+                        ]}
+                      />
                     </Row>
                   </li>
                 ))}

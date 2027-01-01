@@ -13,6 +13,13 @@ export { CodeBlock } from '@/components/molecules/code-block';
 export type { CodeBlockProps } from '@/components/molecules/code-block';
 export { Logo, brandNames } from '@/components/molecules/logo';
 export type { LogoProps, LogoSize } from '@/components/molecules/logo';
+export { DetailList } from '@/components/molecules/detail-list';
+export type {
+  DetailListColumns,
+  DetailListItem,
+  DetailListLayout,
+  DetailListProps,
+} from '@/components/molecules/detail-list';
 export { Meta } from '@/components/molecules/meta';
 export type { MetaItem, MetaProps } from '@/components/molecules/meta';
 export { Notice } from '@/components/molecules/notice';

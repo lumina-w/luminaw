@@ -45,6 +45,7 @@ const stories = [
   'atoms-tooltip--playground',
   'atoms-visuallyhidden--playground',
   'molecules-logo--playground',
+  'molecules-detaillist--playground',
   'molecules-meta--playground',
   'molecules-quote--playground',
   'molecules-figure--playground',

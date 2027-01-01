@@ -8,6 +8,7 @@ import {
   Button,
   Card,
   Code,
+  DetailList,
   EmptyState,
   Heading,
   Notice,
@@ -152,22 +153,14 @@ export function ProductDetailPage() {
       content: (
         <Card className="grid gap-(--w-space-4) wrap-anywhere">
           <Text>{localizeSeededText(product.description, locale)}</Text>
-          <dl className="grid gap-(--w-space-4) sm:grid-cols-3">
-            {overviewFields.map(({ label, value }) => (
-              <div key={label}>
-                <dt>
-                  <Text asChild variant="caption" tone="secondary">
-                    <span>{label}</span>
-                  </Text>
-                </dt>
-                <dd>
-                  <Text asChild variant="body-sm">
-                    <span>{value || t.common.empty}</span>
-                  </Text>
-                </dd>
-              </div>
-            ))}
-          </dl>
+          <DetailList
+            columns={3}
+            items={overviewFields.map(({ label, value }) => ({
+              id: label,
+              label,
+              value: value || t.common.empty,
+            }))}
+          />
         </Card>
       ),
     },
@@ -218,33 +211,33 @@ export function ProductDetailPage() {
               <Text variant="caption" tone="secondary">
                 {p.source}
               </Text>
-              <dl className="grid gap-(--w-space-4) sm:grid-cols-3">
-                {[
+              <DetailList
+                columns={3}
+                items={[
                   {
+                    id: 'status',
                     label: p.status,
-                    value: profile.commercial_status ? p.statuses[profile.commercial_status] : null,
+                    value: profile.commercial_status
+                      ? p.statuses[profile.commercial_status]
+                      : t.common.empty,
                   },
                   {
+                    id: 'production',
                     label: p.inProduction,
                     value:
-                      profile.in_production === null ? null : profile.in_production ? p.yes : p.no,
+                      profile.in_production === null
+                        ? t.common.empty
+                        : profile.in_production
+                          ? p.yes
+                          : p.no,
                   },
-                  { label: p.launchedOn, value: profile.launched_on },
-                ].map(({ label, value }) => (
-                  <div key={label}>
-                    <dt>
-                      <Text asChild variant="caption" tone="secondary">
-                        <span>{label}</span>
-                      </Text>
-                    </dt>
-                    <dd>
-                      <Text asChild variant="body-sm">
-                        <span>{value ?? t.common.empty}</span>
-                      </Text>
-                    </dd>
-                  </div>
-                ))}
-              </dl>
+                  {
+                    id: 'launched',
+                    label: p.launchedOn,
+                    value: profile.launched_on ?? t.common.empty,
+                  },
+                ]}
+              />
               {[
                 { title: p.summary, body: profile.summary },
                 { title: p.valueProposition, body: profile.value_proposition },

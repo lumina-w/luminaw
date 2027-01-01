@@ -27,6 +27,21 @@ describe('StatGrid', () => {
     expect(container.querySelectorAll('[data-card]')).toHaveLength(0);
   });
 
+  it('names the link of a figure with its label alone (WCAG 2.4.4)', () => {
+    render(
+      <StatGrid
+        items={[
+          { value: '38', label: 'Prospects', href: '/prospects' },
+          { value: '6', label: 'Launches' },
+        ]}
+      />,
+    );
+    expect(screen.getAllByRole('link')).toHaveLength(1);
+    const link = screen.getByRole('link', { name: 'Prospects' });
+    expect(link).toHaveAttribute('href', '/prospects');
+    expect(link.closest('[data-card]')).toHaveClass('relative');
+  });
+
   it('takes ref and native attributes', () => {
     const ref = vi.fn();
     const { container } = render(

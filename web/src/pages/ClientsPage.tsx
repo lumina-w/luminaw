@@ -5,6 +5,7 @@ import {
   Badge,
   Button,
   Card,
+  DetailList,
   Dialog,
   EmptyState,
   Field,
@@ -257,42 +258,18 @@ export function ClientsPage() {
                     </Heading>
                   }
                 >
-                  <dl className="flex flex-wrap gap-x-(--w-space-6) gap-y-(--w-space-2)">
-                    <div>
-                      <dt>
-                        <Text asChild variant="caption" tone="secondary">
-                          <span>{t.clients.contact}</span>
-                        </Text>
-                      </dt>
-                      <dd>
-                        <Text asChild variant="body-sm">
-                          <span>{client.contact_name}</span>
-                        </Text>
-                      </dd>
-                    </div>
-                    <div>
-                      <dt>
-                        <Text asChild variant="caption" tone="secondary">
-                          <span>{t.clients.email}</span>
-                        </Text>
-                      </dt>
-                      <dd>
-                        <Text asChild variant="body-sm">
-                          <span>{client.email}</span>
-                        </Text>
-                      </dd>
-                    </div>
-                    <div>
-                      <dt>
-                        <Text asChild variant="caption" tone="secondary">
-                          <span>{t.clients.relationships}</span>
-                        </Text>
-                      </dt>
-                      <dd>
-                        <Badge>{numbers.format(client.relationship_count)}</Badge>
-                      </dd>
-                    </div>
-                  </dl>
+                  <DetailList
+                    layout="inline"
+                    items={[
+                      { id: 'contact', label: t.clients.contact, value: client.contact_name },
+                      { id: 'email', label: t.clients.email, value: client.email },
+                      {
+                        id: 'relationships',
+                        label: t.clients.relationships,
+                        value: <Badge>{numbers.format(client.relationship_count)}</Badge>,
+                      },
+                    ]}
+                  />
                 </Row>
               </li>
             ))}

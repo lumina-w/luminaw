@@ -31,6 +31,7 @@ light and a dark surface side by side, with the same guidance.
 - [Tooltip](#tooltip)
 - [Skeleton](#skeleton)
 - [Logo](#logo)
+- [Detail list](#detail-list)
 - [Meta](#meta)
 - [Quote](#quote)
 - [Figure](#figure)
@@ -396,6 +397,12 @@ in `src/components/molecules/` and in Storybook under Molecules.
 
 Mark plus wordmark for headers and footers. Pass the mark URL
 (`@luminaw/ui/brands/<brand>/icon-192.png`); `product` adds "Blog" or "OS" after a divider.
+
+## Detail list
+
+`DetailList` shows the facts of one record, each with its name over it: `columns` (up to three, by
+the width of its container) in a card, `inline` in a row of a list. `label` names it for screen
+readers.
 
 ## Meta
 
@@ -904,7 +911,7 @@ width (896 px). With less room every region stacks in the order above. `AppShell
 - `PageHeader`: title with optional eyebrow, description, meta, actions, media and stats;
   `size="lg"` for publishing pages.
 - `StatGrid`: a row of `Stat` figures, framed in cards unless `framed={false}`, wrapping from
-  one column on phones.
+  one column on phones. An item with `href` becomes a link named by its label.
 - `SectionCard` (molecule): a `Card` with a title, optional badge, description and actions, and
   a body that stacks whatever it is given.
 

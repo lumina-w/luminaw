@@ -5,6 +5,7 @@ import { useEffect, useState, type FormEvent } from 'react';
 import {
   Button,
   Card,
+  DetailList,
   Dialog,
   EmptyState,
   Field,
@@ -543,116 +544,70 @@ export function OpportunitiesPage() {
                     ) : undefined
                   }
                 >
-                  <dl className="flex flex-wrap gap-x-(--w-space-6) gap-y-(--w-space-2)">
-                    <div>
-                      <dt>
-                        <Text asChild variant="caption" tone="secondary">
-                          <span>{t.sales.interest}</span>
-                        </Text>
-                      </dt>
-                      <dd>
-                        <Text asChild variant="body-sm">
-                          <span>{localizeSeededText(opportunity.interest_name, locale)}</span>
-                        </Text>
-                      </dd>
-                    </div>
-                    <div>
-                      <dt>
-                        <Text asChild variant="caption" tone="secondary">
-                          <span>{t.sales.stage}</span>
-                        </Text>
-                      </dt>
-                      <dd>
-                        <StatusBadge
-                          tone={
-                            opportunity.stage === 'won'
-                              ? 'success'
-                              : opportunity.stage === 'lost'
-                                ? 'danger'
-                                : 'info'
-                          }
-                        >
-                          {t.sales.stages[opportunity.stage]}
-                        </StatusBadge>
-                      </dd>
-                    </div>
-                    <div>
-                      <dt>
-                        <Text asChild variant="caption" tone="secondary">
-                          <span>{t.sales.followUp}</span>
-                        </Text>
-                      </dt>
-                      <dd>
-                        <Text asChild variant="body-sm">
-                          <span>
-                            <time dateTime={opportunity.follow_up_date}>
-                              {dates.format(new Date(`${opportunity.follow_up_date}T00:00:00`))}
-                            </time>
-                          </span>
-                        </Text>
-                      </dd>
-                    </div>
-                    <div>
-                      <dt>
-                        <Text asChild variant="caption" tone="secondary">
-                          <span>{t.sales.nextAction}</span>
-                        </Text>
-                      </dt>
-                      <dd>
-                        <Text asChild variant="body-sm">
-                          <span>{opportunity.next_action}</span>
-                        </Text>
-                      </dd>
-                    </div>
-                    {opportunity.amount && (
-                      <div>
-                        <dt>
-                          <Text asChild variant="caption" tone="secondary">
-                            <span>{t.sales.amount}</span>
-                          </Text>
-                        </dt>
-                        <dd>
-                          <Text asChild variant="body-sm">
-                            <span>{`${opportunity.amount} ${opportunity.currency}`}</span>
-                          </Text>
-                        </dd>
-                      </div>
-                    )}
-                    {opportunity.owner_name && (
-                      <div>
-                        <dt>
-                          <Text asChild variant="caption" tone="secondary">
-                            <span>{t.sales.owner}</span>
-                          </Text>
-                        </dt>
-                        <dd>
-                          <Text asChild variant="body-sm">
-                            <span>{opportunity.owner_name}</span>
-                          </Text>
-                        </dd>
-                      </div>
-                    )}
-                    {opportunity.expected_close_date && (
-                      <div>
-                        <dt>
-                          <Text asChild variant="caption" tone="secondary">
-                            <span>{t.sales.expectedClose}</span>
-                          </Text>
-                        </dt>
-                        <dd>
-                          <Text asChild variant="body-sm">
-                            <span>
-                              <time dateTime={opportunity.expected_close_date}>
-                                {dates.format(
-                                  new Date(`${opportunity.expected_close_date}T00:00:00`),
-                                )}
-                              </time>
-                            </span>
-                          </Text>
-                        </dd>
-                      </div>
-                    )}
-                  </dl>
+                  <DetailList
+                    layout="inline"
+                    items={[
+                      {
+                        id: 'interest',
+                        label: t.sales.interest,
+                        value: localizeSeededText(opportunity.interest_name, locale),
+                      },
+                      {
+                        id: 'stage',
+                        label: t.sales.stage,
+                        value: (
+                          <StatusBadge
+                            tone={
+                              opportunity.stage === 'won'
+                                ? 'success'
+                                : opportunity.stage === 'lost'
+                                  ? 'danger'
+                                  : 'info'
+                            }
+                          >
+                            {t.sales.stages[opportunity.stage]}
+                          </StatusBadge>
+                        ),
+                      },
+                      {
+                        id: 'follow-up',
+                        label: t.sales.followUp,
+                        value: (
+                          <time dateTime={opportunity.follow_up_date}>
+                            {dates.format(new Date(`${opportunity.follow_up_date}T00:00:00`))}
+                          </time>
+                        ),
+                      },
+                      { id: 'next', label: t.sales.nextAction, value: opportunity.next_action },
+                      ...(opportunity.amount
+                        ? [
+                            {
+                              id: 'amount',
+                              label: t.sales.amount,
+                              value: `${opportunity.amount} ${opportunity.currency}`,
+                            },
+                          ]
+                        : []),
+                      ...(opportunity.owner_name
+                        ? [{ id: 'owner', label: t.sales.owner, value: opportunity.owner_name }]
+                        : []),
+                      ...(opportunity.expected_close_date
+                        ? [
+                            {
+                              id: 'close',
+                              label: t.sales.expectedClose,
+                              value: (
+                                <time dateTime={opportunity.expected_close_date}>
+                                  {dates.format(
+                                    new Date(`${opportunity.expected_close_date}T00:00:00`),
+                                  )}
+                                </time>
+                              ),
+                            },
+                          ]
+                        : []),
+                    ]}
+                  />
                 </Row>
               </li>
             ))}

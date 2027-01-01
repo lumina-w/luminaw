@@ -1,11 +1,12 @@
 import { LogOut } from 'lucide-react';
-import { useState, type ReactNode } from 'react';
+import { useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import {
   Avatar,
   Badge,
   Button,
   Card,
+  DetailList,
   Divider,
   Heading,
   Icon,
@@ -14,6 +15,7 @@ import {
   Pagination,
   Tabs,
   Text,
+  type DetailListItem,
 } from '@luminaw/ui';
 import { ProfileEditDialog } from '@/components/profile/ProfileEditDialog';
 import {
@@ -32,30 +34,13 @@ import type {
   Section,
 } from '@/types/api';
 
-function Detail({ label, children }: { label: string; children: ReactNode }) {
-  return (
-    <div>
-      <dt>
-        <Text asChild variant="caption" tone="secondary">
-          <span>{label}</span>
-        </Text>
-      </dt>
-      <dd>
-        <Text asChild variant="body-sm">
-          <div>{children}</div>
-        </Text>
-      </dd>
-    </div>
-  );
-}
-
-function Group({ title, children }: { title: string; children: ReactNode }) {
+function Group({ title, items }: { title: string; items: DetailListItem[] }) {
   return (
     <section className="grid gap-(--w-space-4)">
       <Heading level={3} variant="heading-xs">
         {title}
       </Heading>
-      <dl className="grid gap-(--w-space-4) sm:grid-cols-2">{children}</dl>
+      <DetailList items={items} />
     </section>
   );
 }
@@ -160,85 +145,139 @@ export function ProfilePage() {
 
       <Divider />
 
-      <Group title={p.personalGroup}>
-        <Detail label={p.fullName}>{name}</Detail>
-        <Detail label={p.idDocument}>
-          {info?.id_document
-            ? [info.id_document_type && p.documentTypes[info.id_document_type], info.id_document]
-                .filter(Boolean)
-                .join(' ')
-            : '-'}
-        </Detail>
-        <Detail label={p.birthDate}>
-          {info?.birth_date ? formatBirthDate(info.birth_date, locale) : '-'}
-        </Detail>
-        <Detail label={p.age}>
-          {info?.birth_date ? p.ageYears.replace('{years}', String(ageOn(info.birth_date))) : '-'}
-        </Detail>
-      </Group>
+      <Group
+        title={p.personalGroup}
+        items={[
+          { id: 'name', label: p.fullName, value: name },
+          {
+            id: 'document',
+            label: p.idDocument,
+            value: info?.id_document
+              ? [info.id_document_type && p.documentTypes[info.id_document_type], info.id_document]
+                  .filter(Boolean)
+                  .join(' ')
+              : '-',
+          },
+          {
+            id: 'birth',
+            label: p.birthDate,
+            value: info?.birth_date ? formatBirthDate(info.birth_date, locale) : '-',
+          },
+          {
+            id: 'age',
+            label: p.age,
+            value: info?.birth_date
+              ? p.ageYears.replace('{years}', String(ageOn(info.birth_date)))
+              : '-',
+          },
+        ]}
+      />
 
       <Divider />
 
-      <Group title={p.organizationGroup}>
-        <Detail label={p.role}>
-          {role}
-          <Text asChild variant="caption-sm" tone="secondary" className="block">
-            <em>{p.roleHint}</em>
-          </Text>
-        </Detail>
-        <Detail label={p.username}>{user.username}</Detail>
-        <Detail label={p.jobTitle}>{info?.job_title || '-'}</Detail>
-        <Detail label={p.departments}>
-          <Items
-            items={(info?.departments ?? []).map(
-              (item) => t.work.departments[item.key] ?? item.label,
-            )}
-          />
-        </Detail>
-        <Detail label={p.email}>{user.email || '-'}</Detail>
-        <Detail label={p.phone}>{info?.phone || '-'}</Detail>
-        <Detail label={p.sections}>
-          <Items items={sectionNames(user.sections ?? [])} />
-        </Detail>
-        {(user.requestable_sections ?? []).length > 0 && (
-          <Detail label={p.requestableSections}>
-            <Items items={sectionNames(user.requestable_sections)} />
-          </Detail>
-        )}
-        <Detail label={p.products}>
-          <Items
-            items={(info?.products ?? []).map((product) => product.name)}
-            limit={PRODUCT_LIMIT}
-            more={p.moreProducts}
-          />
-        </Detail>
-      </Group>
+      <Group
+        title={p.organizationGroup}
+        items={[
+          {
+            id: 'role',
+            label: p.role,
+            value: (
+              <>
+                {role}
+                <Text asChild variant="caption-sm" tone="secondary" className="block">
+                  <em>{p.roleHint}</em>
+                </Text>
+              </>
+            ),
+          },
+          { id: 'username', label: p.username, value: user.username },
+          { id: 'job', label: p.jobTitle, value: info?.job_title || '-' },
+          {
+            id: 'departments',
+            label: p.departments,
+            value: (
+              <Items
+                items={(info?.departments ?? []).map(
+                  (item) => t.work.departments[item.key] ?? item.label,
+                )}
+              />
+            ),
+          },
+          { id: 'email', label: p.email, value: user.email || '-' },
+          { id: 'phone', label: p.phone, value: info?.phone || '-' },
+          {
+            id: 'sections',
+            label: p.sections,
+            value: <Items items={sectionNames(user.sections ?? [])} />,
+          },
+          ...((user.requestable_sections ?? []).length > 0
+            ? [
+                {
+                  id: 'requestable',
+                  label: p.requestableSections,
+                  value: <Items items={sectionNames(user.requestable_sections)} />,
+                },
+              ]
+            : []),
+          {
+            id: 'products',
+            label: p.products,
+            value: (
+              <Items
+                items={(info?.products ?? []).map((product) => product.name)}
+                limit={PRODUCT_LIMIT}
+                more={p.moreProducts}
+              />
+            ),
+          },
+        ]}
+      />
     </Card>
   );
 
   const accountTab = (
     <Card className="grid gap-(--w-space-6) wrap-anywhere">
-      <Group title={p.accountInfoGroup}>
-        <Detail label={p.accountStatus}>
-          {/* The owner's account is always active; "owner" is a role, not a status. */}
-          {user.account_status
-            ? p.statuses[user.account_status === 'owner' ? 'active' : user.account_status]
-            : '-'}
-        </Detail>
-        <Detail label={p.memberSince}>{when(user.date_joined)}</Detail>
-        <Detail label={p.lastLogin}>{when(user.last_login, p.never)}</Detail>
-        <Detail label={p.timezone}>{user.timezone || '-'}</Detail>
-        {info?.invited_by && <Detail label={p.invitedBy}>{info.invited_by}</Detail>}
-        {info?.approved_at && <Detail label={p.approvedAt}>{when(info.approved_at)}</Detail>}
-      </Group>
+      <Group
+        title={p.accountInfoGroup}
+        items={[
+          {
+            id: 'status',
+            label: p.accountStatus,
+            // The owner's account is always active; "owner" is a role, not a status.
+            value: user.account_status
+              ? p.statuses[user.account_status === 'owner' ? 'active' : user.account_status]
+              : '-',
+          },
+          { id: 'since', label: p.memberSince, value: when(user.date_joined) },
+          { id: 'login', label: p.lastLogin, value: when(user.last_login, p.never) },
+          { id: 'timezone', label: p.timezone, value: user.timezone || '-' },
+          ...(info?.invited_by
+            ? [{ id: 'inviter', label: p.invitedBy, value: info.invited_by }]
+            : []),
+          ...(info?.approved_at
+            ? [{ id: 'approved', label: p.approvedAt, value: when(info.approved_at) }]
+            : []),
+        ]}
+      />
 
       <Divider />
 
-      <Group title={p.securityGroup}>
-        <Detail label={p.twoFactor}>{auth.mfa_enrolled ? p.twoFactorOn : '-'}</Detail>
-        <Detail label={p.mfaSince}>{when(info?.mfa_since)}</Detail>
-        <Detail label={p.passwordChangedAt}>{when(info?.password_changed_at)}</Detail>
-      </Group>
+      <Group
+        title={p.securityGroup}
+        items={[
+          {
+            id: 'two-factor',
+            label: p.twoFactor,
+            value: auth.mfa_enrolled ? p.twoFactorOn : '-',
+          },
+          { id: 'mfa', label: p.mfaSince, value: when(info?.mfa_since) },
+          {
+            id: 'password',
+            label: p.passwordChangedAt,
+            value: when(info?.password_changed_at),
+          },
+        ]}
+      />
     </Card>
   );
 

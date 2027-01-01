@@ -3,6 +3,7 @@ import {
   Badge,
   Card,
   Code,
+  DetailList,
   EmptyState,
   Heading,
   Row,
@@ -52,23 +53,6 @@ const PLAN_TONES: Record<string, StatusTone> = {
   draft: 'warning',
   archived: 'neutral',
 };
-
-function Field({ label, children }: { label: string; children: ReactNode }) {
-  return (
-    <div>
-      <dt>
-        <Text asChild variant="caption" tone="secondary">
-          <span>{label}</span>
-        </Text>
-      </dt>
-      <dd>
-        <Text asChild variant="body-sm">
-          <span>{children}</span>
-        </Text>
-      </dd>
-    </div>
-  );
-}
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -158,59 +142,77 @@ export function producerTabs({ snapshot, t, locale }: ProducerTabsInput): TabIte
               </Text>
             </div>
           )}
-          <dl className="grid gap-(--w-space-4) sm:grid-cols-3">
-            <Field label={c.availability}>
-              {product ? (
-                <StatusBadge tone={AVAILABILITY_TONES[product.availability]}>
-                  {c.availabilities[product.availability]}
-                </StatusBadge>
-              ) : (
-                empty
-              )}
-            </Field>
-            <Field label={p.status}>
-              {profile?.commercial_status ? p.statuses[profile.commercial_status] : empty}
-            </Field>
-            <Field label={p.inProduction}>
-              {profile?.in_production == null ? empty : profile.in_production ? p.yes : p.no}
-            </Field>
-            <Field label={p.launchedOn}>
-              {profile?.launched_on ? day(profile.launched_on) : empty}
-            </Field>
-            <Field label={c.app}>
-              {product ? (
-                <Link href={product.app_url} externalLabel={t.common.newTab}>
-                  {product.app_url}
-                </Link>
-              ) : (
-                empty
-              )}
-            </Field>
-            <Field label={c.docs}>
-              {product ? (
-                <Link href={product.docs_url} externalLabel={t.common.newTab}>
-                  {product.docs_url}
-                </Link>
-              ) : (
-                empty
-              )}
-            </Field>
-            <Field label={c.supportEmail}>
-              {product ? (
-                <Link href={`mailto:${product.support_email}`}>
-                  {product.support_email}
-                </Link>
-              ) : (
-                empty
-              )}
-            </Field>
-            <Field label={c.whatsapp}>{product?.contact_whatsapp ?? empty}</Field>
-            <Field label={c.languages}>
-              {product?.supported_locales.length
-                ? product.supported_locales.map((code) => code.toUpperCase()).join(', ')
-                : empty}
-            </Field>
-          </dl>
+          <DetailList
+            columns={3}
+            items={[
+              {
+                id: 'availability',
+                label: c.availability,
+                value: product ? (
+                  <StatusBadge tone={AVAILABILITY_TONES[product.availability]}>
+                    {c.availabilities[product.availability]}
+                  </StatusBadge>
+                ) : (
+                  empty
+                ),
+              },
+              {
+                id: 'status',
+                label: p.status,
+                value: profile?.commercial_status ? p.statuses[profile.commercial_status] : empty,
+              },
+              {
+                id: 'production',
+                label: p.inProduction,
+                value:
+                  profile?.in_production == null ? empty : profile.in_production ? p.yes : p.no,
+              },
+              {
+                id: 'launched',
+                label: p.launchedOn,
+                value: profile?.launched_on ? day(profile.launched_on) : empty,
+              },
+              {
+                id: 'app',
+                label: c.app,
+                value: product ? (
+                  <Link href={product.app_url} externalLabel={t.common.newTab}>
+                    {product.app_url}
+                  </Link>
+                ) : (
+                  empty
+                ),
+              },
+              {
+                id: 'docs',
+                label: c.docs,
+                value: product ? (
+                  <Link href={product.docs_url} externalLabel={t.common.newTab}>
+                    {product.docs_url}
+                  </Link>
+                ) : (
+                  empty
+                ),
+              },
+              {
+                id: 'support',
+                label: c.supportEmail,
+                value: product ? (
+                  <Link href={`mailto:${product.support_email}`}>{product.support_email}</Link>
+                ) : (
+                  empty
+                ),
+              },
+              { id: 'whatsapp', label: c.whatsapp, value: product?.contact_whatsapp ?? empty },
+              {
+                id: 'languages',
+                label: c.languages,
+                value: product?.supported_locales.length
+                  ? product.supported_locales.map((code) => code.toUpperCase()).join(', ')
+                  : empty,
+              },
+            ]}
+          />
           <Section title={p.summary}>
             <Text variant="body-sm">{profile?.summary ?? empty}</Text>
           </Section>
@@ -340,13 +342,14 @@ export function producerTabs({ snapshot, t, locale }: ProducerTabsInput): TabIte
                   <Badge>{c.pricingModes[plan.pricing_mode]}</Badge>
                   {price(plan)}
                   {plan.limits.length > 0 && (
-                    <dl className="grid gap-(--w-space-2) sm:grid-cols-2" aria-label={c.limits}>
-                      {plan.limits.map((limit) => (
-                        <Field key={limit.key} label={limit.label[locale]}>
-                          {limitValue(limit)}
-                        </Field>
-                      ))}
-                    </dl>
+                    <DetailList
+                      label={c.limits}
+                      items={plan.limits.map((limit) => ({
+                        id: limit.key,
+                        label: limit.label[locale],
+                        value: limitValue(limit),
+                      }))}
+                    />
                   )}
                   {plan.feature_codes.length > 0 && (
                     <Text variant="caption" tone="secondary">
@@ -566,11 +569,22 @@ export function producerTabs({ snapshot, t, locale }: ProducerTabsInput): TabIte
                     <Heading level={2} variant="label-md">
                       {language === 'es' ? t.products.spanish : t.products.english}
                     </Heading>
-                    <Field label={c.tagline}>{product.tagline[language]}</Field>
-                    <Field label={c.headline}>{product.value_proposition.headline[language]}</Field>
-                    <Field label={c.subheadline}>
-                      {product.value_proposition.subheadline[language]}
-                    </Field>
+                    <DetailList
+                      columns={1}
+                      items={[
+                        { id: 'tagline', label: c.tagline, value: product.tagline[language] },
+                        {
+                          id: 'headline',
+                          label: c.headline,
+                          value: product.value_proposition.headline[language],
+                        },
+                        {
+                          id: 'subheadline',
+                          label: c.subheadline,
+                          value: product.value_proposition.subheadline[language],
+                        },
+                      ]}
+                    />
                     <Text variant="body-sm" tone="secondary">
                       {product.summary[language]}
                     </Text>
@@ -600,11 +614,20 @@ export function producerTabs({ snapshot, t, locale }: ProducerTabsInput): TabIte
                 </Section>
               ))}
               {product.waitlist_url && (
-                <Field label={c.waitlist}>
-                  <Link href={product.waitlist_url} externalLabel={t.common.newTab}>
-                    {product.waitlist_url}
-                  </Link>
-                </Field>
+                <DetailList
+                  columns={1}
+                  items={[
+                    {
+                      id: 'waitlist',
+                      label: c.waitlist,
+                      value: (
+                        <Link href={product.waitlist_url} externalLabel={t.common.newTab}>
+                          {product.waitlist_url}
+                        </Link>
+                      ),
+                    },
+                  ]}
+                />
               )}
             </>
           )}

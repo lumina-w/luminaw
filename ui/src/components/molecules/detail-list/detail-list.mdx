@@ -1,0 +1,306 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { DetailList } from '@/components/molecules/detail-list';
+import * as DetailListStories from './detail-list.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
+import {
+  ComponentTokens,
+  DesktopPreview,
+  PracticeExample,
+  PropsTable,
+  ThemePreview,
+} from '@/foundations/blocks';
+
+<Meta of={DetailListStories} />
+
+# DetailList
+
+## Overview
+
+**Status:** `beta`
+
+A detail list shows the facts of one record, each with its name over it: the email, the role and the dates of an account. It is a real `dl`, and its texts are a [Text](?path=/docs/atoms-text--docs).
+
+## When to use
+
+- **The facts of one record:** a profile, a client, a product.
+- **Facts that need no name:** Use [Meta](?path=/docs/molecules-meta--docs) instead.
+- **A project told in parts:** Use [ProjectBrief](?path=/docs/molecules-projectbrief--docs) instead.
+- **Figures that matter:** Use [StatGrid](?path=/docs/organisms-statgrid--docs) instead.
+
+## Anatomy
+
+1. **Name:** what the fact is, in a smaller secondary text.
+2. **Fact:** a text, a link, a badge or a short list, under its name.
+
+<ThemePreview of={DetailListStories.Playground} layout="light" />
+
+## Variants
+
+`layout` places the facts.
+
+### Columns
+
+`columns`, the default.
+
+**When to use:** a card or a page about one record.
+
+**When not to use:** inside a row of a list; it takes too much height.
+
+<ThemePreview of={DetailListStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Name', component: 'Atoms/Text', token: '--w-color-text-secondary', value: 'caption' },
+    { part: 'Fact', component: 'Atoms/Text', value: 'body-sm' },
+    { part: 'Gap', token: '--w-space-4' },
+  ]}
+/>
+
+### Inline
+
+`inline`.
+
+**When to use:** inside a row of a list, with two to seven short facts.
+
+**When not to use:** long texts; they break the line of the others.
+
+<ThemePreview of={DetailListStories.Inline} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Gap between facts', token: '--w-space-6' },
+    { part: 'Gap between lines', token: '--w-space-2' },
+  ]}
+/>
+
+## Sizes
+
+`columns` sets the most columns, up to three.
+
+### One column
+
+`columns={1}`.
+
+**When to use:** facts with long texts.
+
+**When not to use:** many short facts; the list grows too tall.
+
+<ThemePreview of={DetailListStories.OneColumn} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Columns', value: '1' },
+  ]}
+/>
+
+### Two columns
+
+`columns={2}`, the default.
+
+**When to use:** most records.
+
+**When not to use:** a narrow panel; it shows one anyway.
+
+<DesktopPreview of={DetailListStories.Desktop} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Columns', value: 'up to 2' },
+  ]}
+/>
+
+### Three columns
+
+`columns={3}`.
+
+**When to use:** many short facts across a page.
+
+**When not to use:** facts with links or long texts.
+
+<DesktopPreview of={DetailListStories.DesktopThree} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Columns', value: 'up to 3' },
+  ]}
+/>
+
+## States
+
+DetailList is static; a link inside a fact has its own states.
+
+### Default
+
+The only state.
+
+**When to use:** the facts are ready.
+
+**When not to use:** a fact is missing; write a dash or leave it out.
+
+<ThemePreview of={DetailListStories.Playground} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Gap', token: '--w-space-4' },
+  ]}
+/>
+
+## Responsive
+
+The columns follow the width of the container, not of the window.
+
+### Phone
+
+One fact under another; a long text wraps.
+
+**Applies:** container below 448 px.
+
+**Behaviour:** `stack`.
+
+<ThemePreview of={DetailListStories.LongText} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Columns at phone', value: '1' },
+  ]}
+/>
+
+### Tablet
+
+Two columns.
+
+**Applies:** container from 448 to 671 px.
+
+**Behaviour:** `fluid`.
+
+<DesktopPreview of={DetailListStories.Desktop} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Columns at tablet', value: 'up to 2' },
+  ]}
+/>
+
+### Desktop
+
+Three columns when asked.
+
+**Applies:** container from 672 px.
+
+**Behaviour:** `fluid`.
+
+<DesktopPreview of={DetailListStories.DesktopThree} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Columns at desktop', value: 'up to 3' },
+  ]}
+/>
+
+## Shared tokens
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Name', component: 'Atoms/Text', token: '--w-color-text-secondary', value: 'caption' },
+    { part: 'Fact', component: 'Atoms/Text', value: 'body-sm' },
+  ]}
+/>
+
+## Props
+
+<PropsTable of={DetailListStories} />
+
+Every attribute of the native `div` passes through. Each item takes `id`, `label` and `value`.
+
+## Accessibility
+
+- [1.3.1 Info and Relationships](https://www.w3.org/TR/WCAG22/#info-and-relationships). Structure shown visually is also in the markup. Each name is a `dt` and each fact its `dd`; with a `label` the list is a group with that name.
+- [1.3.2 Meaningful Sequence](https://www.w3.org/TR/WCAG22/#meaningful-sequence). The reading order keeps the meaning. The facts are read in the order of `items`, each name before its fact.
+- [1.4.10 Reflow](https://www.w3.org/TR/WCAG22/#reflow). Content fits 320 px with no sideways scroll. The columns stack and a long fact wraps.
+
+DetailList has no keyboard interaction of its own.
+
+## Content
+
+- **Name:** one to three words, in sentence case and with no colon.
+- **Order:** what identifies the record goes first, its dates last.
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Name each fact in a few words.
+        <PracticeExample>
+          <DetailList items={[{ id: 'a', label: 'Email', value: 'ana@example.com' }]} />
+        </PracticeExample>
+      </td>
+      <td>
+        Write the name as a sentence.
+        <PracticeExample>
+          <DetailList
+            items={[{ id: 'a', label: 'This is the email we use', value: 'ana@example.com' }]}
+          />
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Leave the colon out.
+        <PracticeExample>
+          <code>{`label: 'Role'`}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Type a colon after the name.
+        <PracticeExample>
+          <code>{`label: 'Role:'`}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Write a dash when a fact is missing.
+        <PracticeExample>
+          <DetailList items={[{ id: 'a', label: 'Phone', value: '-' }]} />
+        </PracticeExample>
+      </td>
+      <td>
+        Leave the fact empty.
+        <PracticeExample>
+          <DetailList items={[{ id: 'a', label: 'Phone', value: '' }]} />
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Use the inline layout in a list.
+        <PracticeExample>
+          <code>{'layout="inline"'}</code>
+        </PracticeExample>
+      </td>
+      <td>
+        Put three columns in each row of a list.
+        <PracticeExample>
+          <code>{'columns={3}'}</code>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>

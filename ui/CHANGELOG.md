@@ -10,6 +10,8 @@ All notable changes to `@lumina-w/w-ui` are documented here, in
 
 ### Changed
 
+- New `DetailList` molecule: the facts of one record, each with its name, in columns or in a row.
+- A `StatGrid` item takes `href`: its label becomes the link and the whole box opens it.
 - `AuthPanel` takes no `title` when its form brings its own heading, as `Invitation` does.
 - `PasswordRecovery` asks for another code when the person changes the email after one was sent.
 - **Breaking.** `Button` follows the shared component standard: variants `primary`, `secondary`,

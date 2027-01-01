@@ -1,7 +1,7 @@
 import { localizeSeededText } from '@/i18n/translations';
 import { LoadingPage } from '@/components/layout/LoadingPage';
-import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { useEffect, useState, type MouseEvent } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 import {
   Badge,
   Card,
@@ -10,9 +10,10 @@ import {
   Notice,
   Row,
   SectionCard,
-  Stat,
+  StatGrid,
   StatusBadge,
   Text,
+  internalNavigation,
 } from '@luminaw/ui';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { apiRequest } from '@/lib/api';
@@ -25,6 +26,7 @@ import { BriefingPanel } from '@/pages/OrchestrationPages';
 export function DashboardPage() {
   const { locale, t } = useLanguage();
   const { auth } = useAuth();
+  const navigate = useNavigate();
   const executive = auth.user?.role === 'owner' || auth.user?.role === 'read_only';
   const [data, setData] = useState<DashboardPayload | null>(null);
   const [failed, setFailed] = useState(false);
@@ -42,6 +44,15 @@ export function DashboardPage() {
       active = false;
     };
   }, []);
+
+  // The figures are plain links of the library; the router opens them without a reload.
+  function handleFigureClick(event: MouseEvent) {
+    const destination = internalNavigation(event);
+    if (destination) {
+      event.preventDefault();
+      navigate(destination.pathname);
+    }
+  }
 
   if (failed) {
     return <Notice tone="danger">{t.dashboard.loadError}</Notice>;
@@ -81,23 +92,15 @@ export function DashboardPage() {
         </>
       }
       stats={
-        <div className="grid gap-(--w-space-4) sm:grid-cols-2 xl:grid-cols-4">
-          {kpis.map(({ label, value, to }) => (
-            <Link key={to} to={to} className="grid min-w-0">
-              <Card asChild>
-                <div>
-                  <Stat
-                    label={
-                      <Text asChild tone="link" variant="caption">
-                        <span>{label}</span>
-                      </Text>
-                    }
-                    value={numbers.format(value)}
-                  />
-                </div>
-              </Card>
-            </Link>
-          ))}
+        <div onClick={handleFigureClick}>
+          <StatGrid
+            items={kpis.map(({ label, value, to }) => ({
+              id: to,
+              label,
+              value: numbers.format(value),
+              href: to,
+            }))}
+          />
         </div>
       }
     >

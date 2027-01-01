@@ -29,6 +29,15 @@ type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
 
+export const Linked: Story = {
+  tags: ['!dev'],
+  args: {
+    items: [
+      { value: '38', label: 'Active prospects', href: '#prospects' },
+      { value: '6', label: 'Launches in progress', href: '#launches' },
+    ],
+  },
+};
 export const Plain: Story = { tags: ['!dev'], args: { framed: false } };
 export const Desktop: Story = { tags: ['!dev'], parameters: { desktop: true } };
 export const DesktopPlain: Story = {

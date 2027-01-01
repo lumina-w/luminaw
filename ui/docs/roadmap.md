@@ -104,12 +104,12 @@ Pending, in order:
     `ProjectCard`, `ActionBar`, `AvatarUpload`, `FileUpload`, `Composer`, `CookieConsent`,
     `CookiePreferences`, `DataState`, `PageLoader`, `Dialog`, `ConfirmDialog`, `Money`,
     `MoneyInput`, `TagInput`, `Toast`, `ToastRegion`,
-    `DateInput`, `TimeInput`, `Stat`.
+    `DateInput`, `TimeInput`, `Stat`, `DetailList`.
     Every organism and every template is done too, so the `legacyPages` list of
     `tests/docs-rules.ts` is empty.
   - In progress: the app adopts the rebuilt components. Done: the templates `AppShell`,
     `ModulePage`, `DashboardPage` and `AuthPanel`, `ResponsiveTabs` in place of its own,
-    `StatGrid` for its groups of figures and `SectionCard` for its titled cards, the sign-in
+    `StatGrid` for its groups of figures, `DetailList` for its named facts, `SectionCard` for its titled cards, the sign-in
     forms (`SignInForm`, `PasswordRecovery`, `TwoFactorSetup`, `CodeVerification`, `Invitation`),
     and its forms no longer use `w-form-layout`.
   - `Marquee` has no pause control (WCAG 2.2.2), and parts of the Lúmina W mark are under 3:1.
