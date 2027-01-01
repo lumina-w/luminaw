@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from '@testing-library/react';
+import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -146,7 +146,8 @@ describe('Client projects', () => {
     expect(await screen.findByText('Sprint 1')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Sprint review' })).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Board' }));
-    expect(await screen.findByText('Done (1)')).toBeInTheDocument();
+    const done = await screen.findByRole('region', { name: 'Done' });
+    expect(within(done).getAllByRole('listitem')).toHaveLength(1);
     expect(screen.getByText('Register a harvest')).toBeInTheDocument();
   });
 });

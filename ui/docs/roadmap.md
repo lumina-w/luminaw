@@ -109,9 +109,10 @@ Pending, in order:
     `tests/docs-rules.ts` is empty.
   - In progress: the app adopts the rebuilt components. Done: the templates `AppShell`,
     `ModulePage`, `DashboardPage` and `AuthPanel`, `ResponsiveTabs` in place of its own,
-    `StatGrid` for its groups of figures, `DetailList` for its named facts, `SectionCard` for its titled cards, the sign-in
-    forms (`SignInForm`, `PasswordRecovery`, `TwoFactorSetup`, `CodeVerification`, `Invitation`),
-    and its forms no longer use `w-form-layout`.
+    `StatGrid` for its groups of figures, `DetailList` for its named facts, `SectionCard` for its
+    titled cards, `Conversation` for its chats, `Timeline` for task and incident history,
+    `StageBoard` for the sprint board, the sign-in forms (`SignInForm`, `PasswordRecovery`,
+    `TwoFactorSetup`, `CodeVerification`, `Invitation`), and its forms no longer use `w-form-layout`.
   - `Marquee` has no pause control (WCAG 2.2.2), and parts of the Lúmina W mark are under 3:1.
 - A Docs page (MDX) for each component (section 6), and each component moved to `beta` and
   then `stable` as it meets the criteria (section 7). The owner approved on 2026-12-14 that

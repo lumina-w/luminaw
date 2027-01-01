@@ -12,6 +12,7 @@ import {
   Notice,
   Row,
   Select,
+  StageBoard,
   StatusBadge,
   Text,
   type StatusTone,
@@ -395,12 +396,16 @@ function Board({ sprint }: { sprint: Sprint }) {
   const { data, loading } = useFetch<SprintBoard>(`/api/v1/project-sprints/${sprint.id}/board/`);
   if (loading || !data || !data.todo) return <LoadingPage />;
   return (
-    <div className="grid gap-(--w-space-3) md:grid-cols-2 xl:grid-cols-4">
-      {COLUMNS.map((column) => (
-        <section key={column} className="grid content-start gap-(--w-space-2)">
-          <Text variant="label-md">{`${p.columns[column]} (${data[column].length})`}</Text>
-          {data[column].map((story) => (
-            <Card key={story.id} className="grid gap-(--w-space-1) wrap-anywhere">
+    <StageBoard
+      label={p.sprintName.replace('{number}', String(sprint.number))}
+      columns={COLUMNS.map((column) => ({
+        id: column,
+        title: p.columns[column],
+        cards: data[column].map((story) => ({
+          id: String(story.id),
+          name: story.title,
+          content: (
+            <>
               <Text variant="body-sm">{story.title}</Text>
               <Text variant="caption" tone="secondary">
                 {[
@@ -412,11 +417,11 @@ function Board({ sprint }: { sprint: Sprint }) {
                   .filter(Boolean)
                   .join(' · ')}
               </Text>
-            </Card>
-          ))}
-        </section>
-      ))}
-    </div>
+            </>
+          ),
+        })),
+      }))}
+    />
   );
 }
 

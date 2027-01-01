@@ -10,6 +10,7 @@
 - The app's forms use utilities instead of `w-form-layout`, and that class left the library.
 - The app uses the library's `ResponsiveTabs` (product detail and technical profile) and its own copy is gone; the select now follows the width of the page, and the narrow-screen test changed with it.
 - The groups of figures of the app use `StatGrid` and its titled cards `SectionCard`.
+- The office and WhatsApp chats use `Conversation` (which now follows the last message), the history of tasks and incidents `Timeline`, and the sprint board `StageBoard`, read only.
 - The library has a new `DetailList` for named facts, and `StatGrid` figures take `href`. The app uses both: profile, products, clients, sales, integrations and the dashboard.
 - The sign-in screens use the library's `SignInForm`, `PasswordRecovery`, `TwoFactorSetup`, `CodeVerification` and `Invitation`; their tests changed with them.
 - In the library, `AuthPanel` takes no `title` when its form brings one, and `PasswordRecovery` asks for another code when the email changes.

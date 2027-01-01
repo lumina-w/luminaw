@@ -18,6 +18,7 @@ import {
   Text,
   Link,
   Textarea,
+  Timeline,
   type StatusTone,
 } from '@luminaw/ui';
 import { LoadingPage } from '@/components/layout/LoadingPage';
@@ -800,6 +801,8 @@ export function PrivacyPage() {
   );
 }
 
+const EVENT_TONES = { status: 'info', action: 'success', note: 'neutral' } as const;
+
 /** An incident's timeline, status and postmortem, in a dialog. */
 export function IncidentTimeline({
   incident,
@@ -871,18 +874,18 @@ export function IncidentTimeline({
           {events.loading ? (
             <LoadingPage />
           ) : (
-            <div className="grid gap-(--w-space-2)">
-              {(Array.isArray(events.data) ? events.data : []).map((event) => (
-                <div key={event.id} className="grid gap-(--w-space-1)">
-                  <Text variant="caption" tone="secondary">
-                    {[dates.when(event.at), s.eventKinds[event.kind], event.author_name]
-                      .filter(Boolean)
-                      .join(' · ')}
-                  </Text>
-                  <Text variant="body-sm">{event.text}</Text>
-                </div>
-              ))}
-            </div>
+            <Timeline
+              label={s.timeline}
+              items={(Array.isArray(events.data) ? events.data : []).map((event) => ({
+                id: String(event.id),
+                title: s.eventKinds[event.kind],
+                tone: EVENT_TONES[event.kind],
+                dateTime: event.at,
+                time: dates.when(event.at),
+                actor: event.author_name,
+                description: event.text,
+              }))}
+            />
           )}
           {owner && (
             <form

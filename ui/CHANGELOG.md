@@ -10,6 +10,7 @@ All notable changes to `@lumina-w/w-ui` are documented here, in
 
 ### Changed
 
+- `Conversation` opens on its last message and goes to each new one.
 - New `DetailList` molecule: the facts of one record, each with its name, in columns or in a row.
 - A `StatGrid` item takes `href`: its label becomes the link and the whole box opens it.
 - `AuthPanel` takes no `title` when its form brings its own heading, as `Invitation` does.

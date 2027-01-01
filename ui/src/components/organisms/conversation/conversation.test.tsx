@@ -34,6 +34,22 @@ describe('Conversation', () => {
     expect(log).toHaveTextContent('Great');
   });
 
+  it('keeps the last message in view', () => {
+    const { rerender } = render(<Conversation label="Chat" messages={messages} />);
+    const log = screen.getByRole('log');
+    Object.defineProperty(log, 'scrollHeight', { configurable: true, value: 500 });
+    log.scrollTop = 0;
+    rerender(<Conversation label="Chat" messages={[...messages]} />);
+    expect(log.scrollTop).toBe(0);
+    rerender(
+      <Conversation
+        label="Chat"
+        messages={[...messages, { id: '3', author: 'Luis', time: '10:06', body: 'Great' }]}
+      />,
+    );
+    expect(log.scrollTop).toBe(500);
+  });
+
   it('shows the field, and what goes with no messages', () => {
     render(<Conversation label="Chat" messages={[]} empty={<p>None</p>} composer={<p>Field</p>} />);
     expect(screen.getByText('None')).toBeVisible();

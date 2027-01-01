@@ -1,4 +1,6 @@
-import type { ComponentProps, ReactNode } from 'react';
+'use client';
+
+import { type ComponentProps, type ReactNode, useEffect, useRef } from 'react';
 import { Avatar } from '@/components/atoms/avatar/avatar';
 import { Text } from '@/components/atoms/text/text';
 import { cn } from '@/lib/cn';
@@ -45,6 +47,14 @@ export function Conversation({
   typing,
   ...props
 }: ConversationProps) {
+  const log = useRef<HTMLDivElement>(null);
+  const last = messages.at(-1)?.id;
+
+  // A new message shows at the end. Only the log scrolls, never the page.
+  useEffect(() => {
+    if (log.current) log.current.scrollTop = log.current.scrollHeight;
+  }, [last]);
+
   return (
     <section
       aria-label={label}
@@ -55,6 +65,7 @@ export function Conversation({
       {...props}
     >
       <div
+        ref={log}
         role="log"
         aria-label={label}
         // It takes the focus, so the arrow keys scroll a long conversation.

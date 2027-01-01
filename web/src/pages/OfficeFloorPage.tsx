@@ -1,9 +1,10 @@
 import { Send } from 'lucide-react';
-import { lazy, Suspense, useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useState, type FormEvent } from 'react';
 import {
   Avatar,
   Button,
   Card,
+  Conversation,
   EmptyState,
   Field,
   Heading,
@@ -141,51 +142,40 @@ function FloorScene(props: SceneProps) {
 }
 
 function MessageList({
+  label,
   messages,
   say,
   empty,
 }: {
+  label: string;
   messages: AgentMessage[];
   say: (message: AgentMessage) => string;
   empty: string;
 }) {
   const { locale, t } = useLanguage();
   const times = new Intl.DateTimeFormat(locale, { timeStyle: 'short' });
-  const end = useRef<HTMLLIElement>(null);
-  const last = messages.at(-1)?.id;
-
-  useEffect(() => end.current?.scrollIntoView?.({ block: 'nearest' }), [last]);
-
-  if (messages.length === 0) return <Text tone="secondary">{empty}</Text>;
   return (
-    <ul className="grid max-h-[28rem] gap-(--w-space-3) overflow-y-auto" aria-live="polite">
-      {messages.map((message) => {
-        const mine = message.direction === 'to_agent';
-        const who = mine ? (message.author ?? t.office.floor.you) : message.agent_name;
-        return (
-          <li
-            key={message.id}
-            className={`flex gap-(--w-space-2) ${mine ? 'flex-row-reverse' : ''}`}
-          >
-            <Avatar name={who} size="sm" />
-            <div className="grid gap-(--w-space-0-5) rounded-(--w-radius-surface) border border-(--w-color-border-default) bg-(--w-color-bg-surface) px-(--w-space-3) py-(--w-space-2)">
-              <Text variant="caption" tone="secondary">
-                {who} · {times.format(new Date(message.created_at))}
-              </Text>
-              <Text variant="body-sm" className="wrap-anywhere whitespace-pre-line">
-                {say(message)}
-              </Text>
-              {message.url && (
-                <Link href={message.url} externalLabel={t.common.newTab}>
-                  {t.office.floor.openOnGitHub}
-                </Link>
-              )}
-            </div>
-          </li>
-        );
+    <Conversation
+      label={label}
+      className="max-h-[28rem]"
+      empty={<Text tone="secondary">{empty}</Text>}
+      messages={messages.map((message) => {
+        const own = message.direction === 'to_agent';
+        return {
+          id: String(message.id),
+          author: own ? (message.author ?? t.office.floor.you) : message.agent_name,
+          own,
+          dateTime: message.created_at,
+          time: times.format(new Date(message.created_at)),
+          body: say(message),
+          status: message.url ? (
+            <Link href={message.url} externalLabel={t.common.newTab}>
+              {t.office.floor.openOnGitHub}
+            </Link>
+          ) : undefined,
+        };
       })}
-      <li ref={end} aria-hidden="true" />
-    </ul>
+    />
   );
 }
 
@@ -201,6 +191,7 @@ function Channel({
   return (
     <SectionCard title={t.office.floor.channel}>
       <MessageList
+        label={t.office.floor.channel}
         messages={[...messages].reverse()}
         say={say}
         empty={t.office.floor.channelEmpty}
@@ -291,7 +282,12 @@ function AgentChat({
           </Text>
         )}
         {thread.data ? (
-          <MessageList messages={thread.data} say={say} empty={f.threadEmpty} />
+          <MessageList
+            label={fill(f.chatTitle, { name: agent.name })}
+            messages={thread.data}
+            say={say}
+            empty={f.threadEmpty}
+          />
         ) : (
           <LoadingPage />
         )}

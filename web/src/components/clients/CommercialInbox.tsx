@@ -4,6 +4,7 @@ import {
   Badge,
   Button,
   Card,
+  Conversation,
   Dialog,
   Field,
   Heading,
@@ -207,7 +208,7 @@ function Inbox({
                 )}
               </div>
               {conversation?.id === row.id && row.channel === 'whatsapp' && (
-                <Conversation key={row.id} id={row.id} />
+                <WhatsAppMessages key={row.id} id={row.id} label={row.contact || row.title} />
               )}
               {editor?.id === row.id && editor.channel === row.channel && (
                 <ReviewForm
@@ -229,8 +230,8 @@ function Inbox({
   );
 }
 
-function Conversation({ id }: { id: string }) {
-  const { t } = useLanguage();
+function WhatsAppMessages({ id, label }: { id: string; label: string }) {
+  const { locale, t } = useLanguage();
   const [messages, setMessages] = useState<Message[]>();
   const [failed, setFailed] = useState(false);
   useEffect(() => {
@@ -250,15 +251,19 @@ function Conversation({ id }: { id: string }) {
   if (failed) return <Notice tone="danger">{t.commercialInbox.errors.generic}</Notice>;
   if (!messages) return <Text role="status">{t.commercialInbox.loading}</Text>;
   if (!messages.length) return <Text>{t.commercialInbox.empty}</Text>;
+  const dates = new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeStyle: 'short' });
   return (
-    <ul className="grid gap-(--w-space-2)">
-      {messages.map((message) => (
-        <li key={message.id}>
-          <Text tone="secondary">{t.commercialInbox[message.direction]}</Text>
-          <Text>{message.text}</Text>
-        </li>
-      ))}
-    </ul>
+    <Conversation
+      label={label}
+      messages={messages.map((message) => ({
+        id: String(message.id),
+        author: t.commercialInbox[message.direction],
+        own: message.direction === 'outbound',
+        dateTime: message.created_at,
+        time: dates.format(new Date(message.created_at)),
+        body: message.text,
+      }))}
+    />
   );
 }
 

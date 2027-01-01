@@ -15,6 +15,7 @@ import {
   Text,
   Link,
   Textarea,
+  Timeline,
 } from '@luminaw/ui';
 import { useAuth } from '@/contexts/AuthContext';
 import { useLanguage } from '@/contexts/LanguageContext';
@@ -313,26 +314,20 @@ export function TaskDetailDialog({
               <Heading level={3} variant="heading-xs">
                 {w.history}
               </Heading>
-              <ul>
-                {task.history.map((entry) => (
-                  <li key={entry.id}>
-                    <Row label={dates.format(new Date(entry.created_at))} className="flex-wrap">
-                      <Text variant="caption">
-                        {[
-                          entry.actor_label,
-                          entry.changes.status
-                            ? (w.statuses[String(entry.changes.status.after)] ??
-                              String(entry.changes.status.after))
-                            : t.audit.actions[entry.action],
-                          entry.note,
-                        ]
-                          .filter(Boolean)
-                          .join(' · ')}
-                      </Text>
-                    </Row>
-                  </li>
-                ))}
-              </ul>
+              <Timeline
+                label={w.history}
+                items={task.history.map((entry) => ({
+                  id: String(entry.id),
+                  title: entry.changes.status
+                    ? (w.statuses[String(entry.changes.status.after)] ??
+                      String(entry.changes.status.after))
+                    : t.audit.actions[entry.action],
+                  dateTime: entry.created_at,
+                  time: dates.format(new Date(entry.created_at)),
+                  actor: entry.actor_label,
+                  description: entry.note,
+                }))}
+              />
             </section>
           )}
 
