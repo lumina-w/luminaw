@@ -1,6 +1,6 @@
 'use client';
 
-import { useId, type FormEvent, type FormHTMLAttributes, type ReactNode, type Ref } from 'react';
+import { useId, type SubmitEvent, type FormHTMLAttributes, type ReactNode, type Ref } from 'react';
 import { Checkbox } from '@/components/atoms/checkbox';
 import { ErrorText } from '@/components/atoms/error-text';
 import { HelperText } from '@/components/atoms/helper-text';
@@ -133,7 +133,7 @@ export function SchemaForm({
 }: SchemaFormProps) {
   const set = (name: string, value: SchemaValue) => onChange({ ...values, [name]: value });
 
-  function submit(event: FormEvent<HTMLFormElement>) {
+  function submit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
     onSubmit(values);
   }

@@ -384,3 +384,35 @@ export function citationProblems(docs: string, tests: string, allowNotYet = fals
 export function wcagCitationProblems(docs: string, tests: string): string[] {
   return citationProblems(docs, tests);
 }
+
+/**
+ * Design system standard, section 9: the status of a page is the tag of its stories, and whatever is
+ * deprecated says so everywhere a person meets it. A deprecated component names its replacement and
+ * the major version that removes it on its page; every `@deprecated` names that version, and its
+ * component warns in development through `warnDeprecated`.
+ */
+export function deprecationProblems(docs: string, stories: string, source: string): string[] {
+  const problems: string[] = [];
+  const meta = stories.slice(
+    stories.indexOf('const meta = '),
+    stories.indexOf('export default meta'),
+  );
+  const tag = /tags: \[[^\]]*'(experimental|beta|stable|deprecated)'/.exec(meta)?.[1];
+  const status = /\*\*Status:\*\* `([a-z]+)`/.exec(docs)?.[1];
+  if (status !== tag) problems.push(`the page says ${status} and the stories say ${tag}`);
+
+  const notes = [...source.matchAll(/\/\*\*(?:(?!\*\/)[\s\S])*?@deprecated([\s\S]*?)\*\//g)];
+  if (status === 'deprecated') {
+    if (!/\*\*Replaced by:\*\* \[[^\]]+\]\(\?path=\/docs\//.test(docs))
+      problems.push('the page does not link its replacement in "**Replaced by:**"');
+    if (!/\*\*Removed in:\*\* `\d+\.0\.0`/.test(docs))
+      problems.push('the page does not name a major version in "**Removed in:**"');
+    if (notes.length === 0) problems.push('the component has no @deprecated');
+  }
+  for (const [, note = ''] of notes)
+    if (!/\b\d+\.0\.0\b/.test(note))
+      problems.push(`@deprecated names no major version:${note.replace(/\s*\*?\s+/g, ' ')}`);
+  if (notes.length > 0 && !source.includes('warnDeprecated('))
+    problems.push('the component does not call warnDeprecated');
+  return problems;
+}

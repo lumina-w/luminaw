@@ -1,7 +1,7 @@
 'use client';
 
 import { ArrowRight, UserPlus } from 'lucide-react';
-import { type ComponentProps, type FormEvent, useState } from 'react';
+import { type ComponentProps, type SubmitEvent, useState } from 'react';
 import { Button } from '@/components/atoms/button';
 import { Input } from '@/components/atoms/input';
 import { Field } from '@/components/molecules/field/field';
@@ -83,7 +83,7 @@ export function SignInForm({
   const filled = Boolean(email.trim() && password);
   const emailError = checked && !isEmail(email) ? labels.invalidEmail : undefined;
 
-  function submit(event: FormEvent<HTMLFormElement>) {
+  function submit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!filled || pending) return;
     setChecked(true);

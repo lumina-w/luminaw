@@ -7,6 +7,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
   blockAlignmentProblems,
+  deprecationProblems,
   desktopProblems,
   mdxTableAlignmentProblems,
   storyProblems,
@@ -97,6 +98,19 @@ describe('component docs', () => {
         `?path=/docs/${layer}-${name?.replaceAll('-', '')}--docs`,
       );
     }
+  });
+
+  // Design system standard, sections 7 and 9: one status everywhere, and a deprecated component or
+  // prop names its replacement, the version that removes it and warns in development.
+  it.each(components)('%s says its status and what it retires', (base) => {
+    const folder = base.slice(0, base.lastIndexOf('/'));
+    const sources = readdirSync(folder)
+      .filter((file) => /\.tsx?$/.test(file) && !/\.(test|stories)\.tsx?$/.test(file))
+      .map((file) => readFileSync(join(folder, file), 'utf8'))
+      .join('\n');
+    const docs = readFileSync(`${base}.mdx`, 'utf8');
+    const stories = readFileSync(`${base}.stories.tsx`, 'utf8');
+    expect(deprecationProblems(docs, stories, sources)).toEqual([]);
   });
 
   // The owner's rule for docs tables: everything in them is centered both ways, set once in the

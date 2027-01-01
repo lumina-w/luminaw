@@ -1,7 +1,7 @@
 'use client';
 
 import { UserPlus } from 'lucide-react';
-import { type ComponentProps, type FormEvent, type ReactNode, useState } from 'react';
+import { type ComponentProps, type SubmitEvent, type ReactNode, useState } from 'react';
 import { Button } from '@/components/atoms/button';
 import { Checkbox } from '@/components/atoms/checkbox';
 import { Input } from '@/components/atoms/input';
@@ -100,7 +100,7 @@ export function SignUpForm({
   };
   const shown = (key: keyof typeof errors) => (checked ? errors[key] : undefined);
 
-  function submit(event: FormEvent<HTMLFormElement>) {
+  function submit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!filled || pending) return;
     setChecked(true);

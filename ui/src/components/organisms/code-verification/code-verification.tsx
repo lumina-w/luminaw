@@ -1,7 +1,7 @@
 'use client';
 
 import { RefreshCw, ShieldCheck } from 'lucide-react';
-import { useState, type FormEvent, type FormHTMLAttributes, type Ref } from 'react';
+import { useState, type SubmitEvent, type FormHTMLAttributes, type Ref } from 'react';
 import { Button } from '@/components/atoms/button';
 import { Input } from '@/components/atoms/input';
 import { Field } from '@/components/molecules/field/field';
@@ -90,7 +90,7 @@ export function CodeVerification({
     resendLocked && labels.resendIn ? labels.resendIn(clock(secondsLeft)) : (labels.resend ?? '');
   const filled = isCode(code, format);
 
-  function submit(event: FormEvent<HTMLFormElement>) {
+  function submit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!filled || pending) return;
     onSubmit(code);

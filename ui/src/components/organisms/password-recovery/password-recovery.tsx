@@ -1,7 +1,7 @@
 'use client';
 
 import { Check, Send, ShieldCheck, User } from 'lucide-react';
-import { type ComponentProps, type FormEvent, useState } from 'react';
+import { type ComponentProps, type SubmitEvent, useState } from 'react';
 import { Button } from '@/components/atoms/button';
 import { Input } from '@/components/atoms/input';
 import { Select } from '@/components/atoms/select';
@@ -172,7 +172,7 @@ export function PasswordRecovery({
     onSendCode(email.trim());
   }
 
-  function submit(event: FormEvent<HTMLFormElement>) {
+  function submit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
     if (step === 'verify') {
       if (!showCode) {

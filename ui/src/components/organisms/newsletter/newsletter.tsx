@@ -1,7 +1,7 @@
 'use client';
 
 import { Mail } from 'lucide-react';
-import { type ComponentProps, type FormEvent, type ReactNode, useState } from 'react';
+import { type ComponentProps, type SubmitEvent, type ReactNode, useState } from 'react';
 import { Button } from '@/components/atoms/button/button';
 import { Heading } from '@/components/atoms/heading/heading';
 import { Input } from '@/components/atoms/input/input';
@@ -59,7 +59,7 @@ export function Newsletter({
   const [email, setEmail] = useState('');
   const [invalid, setInvalid] = useState(false);
 
-  const submit = (event: FormEvent) => {
+  const submit = (event: SubmitEvent) => {
     event.preventDefault();
     const value = email.trim();
     const valid = emailPattern.test(value);

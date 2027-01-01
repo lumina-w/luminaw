@@ -115,11 +115,9 @@ Pending, in order:
     the activity of a product, `DataState` for the wait, failure and lack of data of its pages, `RecordList` for
     its lists with buttons, the sign-in forms (`SignInForm`, `PasswordRecovery`,
     `TwoFactorSetup`, `CodeVerification`, `Invitation`), and its forms no longer use `w-form-layout`.
-  - `Marquee` has no pause control (WCAG 2.2.2), and parts of the Lúmina W mark are under 3:1.
 - A Docs page (MDX) for each component (section 6), and each component moved to `beta` and
   then `stable` as it meets the criteria (section 7). The owner approved on 2026-12-14 that
   the products keep using the components while they are `experimental`.
-- Deprecation rules in lint and docs (section 9).
 
 No Figma library exists, so section 10 does not apply yet; the token source is ready to be
 exported as Figma variables.

@@ -22,6 +22,8 @@ export default tseslint.config(
     files: ['**/*.{ts,tsx}'],
     languageOptions: {
       globals: { ...globals.browser },
+      // `no-deprecated` reads the types.
+      parserOptions: { projectService: true, tsconfigRootDir: import.meta.dirname },
     },
     plugins: {
       'react-hooks': reactHooks,
@@ -30,6 +32,8 @@ export default tseslint.config(
     rules: {
       ...reactHooks.configs.recommended.rules,
       'no-console': 'error',
+      // Design system standard, section 9: nothing deprecated is used inside the library.
+      '@typescript-eslint/no-deprecated': 'error',
       // Path standard: import through the @/ alias, never a relative specifier.
       'no-restricted-imports': [
         'error',

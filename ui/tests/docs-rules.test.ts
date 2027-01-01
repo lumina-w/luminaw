@@ -4,6 +4,7 @@ import { createElement } from 'react';
 import { describe, expect, it } from 'vitest';
 import {
   blockAlignmentProblems,
+  deprecationProblems,
   desktopProblems,
   mdxTableAlignmentProblems,
   storyProblems,
@@ -25,6 +26,29 @@ const preview = (block: string) => `<${block} of={GoodStories.Desktop} />`;
 // Proves the rules of tests/component-docs.test.ts catch a bad page, so a page that passes them
 // passes because it is right, not because the check reads nothing.
 describe('docs rules', () => {
+  const tagged = (tag: string) =>
+    `const meta = {\n  tags: ['${tag}'],\n} satisfies Meta;\nexport default meta;`;
+
+  it('accept a deprecated component that names its way out', () => {
+    const docs =
+      '**Status:** `deprecated`\n\n**Replaced by:** [Notice](?path=/docs/molecules-notice--docs)\n\n**Removed in:** `5.0.0`';
+    const source =
+      "/** @deprecated Use Notice; it goes in 5.0.0. */\nwarnDeprecated('Banner', {});";
+    expect(deprecationProblems(docs, tagged('deprecated'), source)).toEqual([]);
+    expect(deprecationProblems('**Status:** `beta`', tagged('beta'), '')).toEqual([]);
+  });
+
+  it('reject a status that differs and a deprecation nobody is told about', () => {
+    expect(deprecationProblems('**Status:** `beta`', tagged('stable'), '')).toEqual([
+      'the page says beta and the stories say stable',
+    ]);
+    expect(deprecationProblems('**Status:** `deprecated`', tagged('deprecated'), '')).toHaveLength(
+      3,
+    );
+    const prop = '/** The width. */\n/** @deprecated It is ignored. */';
+    expect(deprecationProblems('**Status:** `beta`', tagged('beta'), prop)).toHaveLength(2);
+  });
+
   it('accept a desktop layout in a full-width row of its own', () => {
     expect(desktopProblems(preview('DesktopPreview'), new Set(['Desktop']))).toEqual([]);
   });

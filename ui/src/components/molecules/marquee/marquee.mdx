@@ -12,7 +12,7 @@ import { ComponentTokens, PracticeExample, PropsTable, ThemePreview } from '@/fo
 
 A marquee moves a few words across the page without end.
 
-Marquee renders no other component.
+Marquee renders [IconButton](?path=/docs/atoms-iconbutton--docs).
 
 ## When to use
 
@@ -23,6 +23,7 @@ Marquee renders no other component.
 
 1. **Band:** a named group that hides what leaves it.
 2. **Words:** a list; its second copy is hidden from assistive technology.
+3. **Button:** an IconButton that stops the words and moves them again.
 
 <ThemePreview of={MarqueeStories.Playground} layout="light" />
 
@@ -82,11 +83,11 @@ The type is the one around it.
 
 ## States
 
-Marquee is static: it has no hover, focus or pressed state.
+The words have no state of their own; the button has those of IconButton.
 
-### Default
+### Moving
 
-The only state.
+The state it starts in.
 
 **When to use:** always.
 
@@ -98,8 +99,27 @@ The only state.
   componentColumn
   rows={[
     { part: 'Loop', utility: 'w-marquee', value: '24 s' },
-    { part: 'Reduced motion', utility: 'motion-reduce:hidden', value: 'one copy, still' },
+    {
+      part: 'Reduced motion',
+      utility: 'motion-reduce:hidden',
+      value: 'one copy, still, no button',
+    },
   ]}
+/>
+
+### Paused
+
+The words stop where they are, and the button offers to move them again.
+
+**When to use:** the person presses the button.
+
+**When not to use:** a list that never moves; use ChipList.
+
+<ThemePreview of={MarqueeStories.Paused} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Loop', utility: '[animation-play-state:paused]', value: 'paused' }]}
 />
 
 ## Responsive
@@ -153,7 +173,10 @@ Nothing changes.
 
 <ComponentTokens
   componentColumn
-  rows={[{ part: 'Overflow', utility: 'overflow-hidden', value: 'hidden' }]}
+  rows={[
+    { part: 'Overflow', utility: 'overflow-hidden', value: 'hidden' },
+    { part: 'Space before the button', token: '--w-gap-md', utility: 'gap-(--w-gap-md)' },
+  ]}
 />
 
 ## Props
@@ -165,14 +188,38 @@ Every attribute of the native `div` passes through.
 ## Accessibility
 
 - [1.3.1 Info and Relationships](https://www.w3.org/TR/WCAG22/#info-and-relationships). Structure shown visually is also in the markup. It is a named group with a list, read once.
-- [2.3.3 Animation from Interactions](https://www.w3.org/TR/WCAG22/#animation-from-interactions). Motion can be turned off. Under reduced motion the words stand still and wrap.
+- [2.1.1 Keyboard](https://www.w3.org/TR/WCAG22/#keyboard). Every function works from a keyboard. The button stops the words and moves them again.
+- [2.2.2 Pause, Stop, Hide](https://www.w3.org/TR/WCAG22/#pause-stop-hide). Movement that lasts more than five seconds can be stopped. The button stops the words.
+- [2.3.3 Animation from Interactions](https://www.w3.org/TR/WCAG22/#animation-from-interactions). Motion can be turned off. Under reduced motion the words stand still and wrap, and the button goes.
 
-Marquee has no keyboard interaction.
+<table>
+  <thead>
+    <tr>
+      <th>Key</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <kbd>Tab</kbd>
+      </td>
+      <td>Moves to the button.</td>
+    </tr>
+    <tr>
+      <td>
+        <kbd>Enter</kbd> or <kbd>Space</kbd>
+      </td>
+      <td>Stops the words, or moves them again.</td>
+    </tr>
+  </tbody>
+</table>
 
 ## Content
 
 - **Words:** one or two each, in sentence case.
 - **Name:** what the words are: What we do.
+- **Button:** what it does now, in the language of the page: Pause the moving text.
 
 ## Do and don't
 

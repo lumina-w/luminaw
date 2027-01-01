@@ -25,6 +25,12 @@ export const Few: Story = {
   tags: ['!dev'],
   args: { items: ['Design', 'Code'] },
 };
+export const Paused: Story = {
+  tags: ['!dev'],
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Pause the moving text' }));
+  },
+};
 export const Narrow: Story = {
   tags: ['!dev'],
   decorators: [

@@ -26,7 +26,7 @@ export default defineConfig({
       formats: ['es'],
       cssFileName: 'styles',
     },
-    rollupOptions: {
+    rolldownOptions: {
       external: [
         'react',
         'react-dom',

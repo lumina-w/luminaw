@@ -54,7 +54,7 @@ export function DetailList({
           'm-0',
           inline
             ? 'flex flex-wrap gap-x-(--w-space-6) gap-y-(--w-space-2)'
-            : ['grid gap-(--w-space-4)', columnClasses[columns]],
+            : cn('grid gap-(--w-space-4)', columnClasses[columns]),
         )}
       >
         {items.map((item) => (

@@ -252,9 +252,9 @@ describe('section pieces', () => {
 });
 
 describe('interactive molecules', () => {
-  it('exposes marquee items once and has no pause control', () => {
+  it('exposes marquee items once and has a pause control', () => {
     render(<Marquee items={['Design', 'Code']} label="Topics" />);
     expect(screen.getAllByRole('listitem')).toHaveLength(2);
-    expect(screen.queryByRole('button')).toBeNull();
+    expect(screen.getByRole('button', { name: 'Pause the moving text' })).toBeInTheDocument();
   });
 });

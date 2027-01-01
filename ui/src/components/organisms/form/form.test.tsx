@@ -1,5 +1,5 @@
 import { fireEvent, render, screen } from '@testing-library/react';
-import type { FormEvent } from 'react';
+import type { SubmitEvent } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { Form } from '@/components/organisms/form';
 
@@ -33,7 +33,7 @@ describe('Form', () => {
   });
 
   it('sends with its button', () => {
-    const onSubmit = vi.fn((event: FormEvent) => event.preventDefault());
+    const onSubmit = vi.fn((event: SubmitEvent) => event.preventDefault());
     render(
       <Form submitLabel="Save" onSubmit={onSubmit}>
         <p>Fields</p>

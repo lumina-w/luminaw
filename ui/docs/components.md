@@ -89,6 +89,17 @@ Every component starts as `experimental`: each one moves to `beta` when its laye
 ([roadmap](/docs/roadmap.md#design-system-standard)). A component moves up only when it meets
 every criterion of the next status.
 
+To deprecate a component, or one of its props, in a minor release:
+
+- Add `@deprecated` to its JSDoc with the replacement and the major version that removes it, so
+  editors and `@typescript-eslint/no-deprecated` flag it.
+- Call `warnDeprecated` (`src/lib/deprecated.ts`) from the component; it warns once, in development.
+- For a whole component, tag its stories `deprecated`, set the status of its page to
+  `deprecated`, and add the lines `**Replaced by:**` (a link) and `**Removed in:**` (the version).
+- Write it under `### Deprecated` in the changelog, and remove it only in that major version.
+
+`tests/component-docs.test.ts` fails when one of the first three is missing.
+
 ## Rules for every component
 
 - In consuming products, compose with existing w-ui components; do not create product-specific
@@ -633,8 +644,9 @@ in a responsive grid.
 
 ## Marquee
 
-`Marquee` repeats a list of text continuously, with no pause control, and stands still when
-reduced motion is requested. Keep it decorative: never put information or links in it.
+`Marquee` repeats a list of text continuously, with a button that stops it (`pauseLabel` and
+`playLabel` name it in the language of the page), and stands still when reduced
+motion is requested. Keep it decorative: never put information or links in it.
 
 ## Cookie consent
 

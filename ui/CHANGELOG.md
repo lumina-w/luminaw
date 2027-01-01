@@ -10,6 +10,8 @@ All notable changes to `@lumina-w/w-ui` are documented here, in
 
 ### Changed
 
+- `Marquee` has a button that stops its words, named by `pauseLabel` and `playLabel`.
+- Deprecation rule: `warnDeprecated`, the `no-deprecated` lint rule and a test of each Docs page.
 - `ProcessGuide` takes no `title` when the card around it names the process.
 - Charts with more than twelve categories show about six labels; their data table keeps them all.
 - `Conversation` opens on its last message and goes to each new one.

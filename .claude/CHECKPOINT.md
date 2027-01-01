@@ -14,6 +14,7 @@
 - Onboarding steps use `ProcessGuide` (its `title` is optional now) and product activity `LineChart` (many categories show about six labels).
 - Pages that load a list or a report show the wait, the failure and the lack of data through `PageState` (`web/src/components/layout`), which wraps `DataState`. Clients, agent tokens, client contacts and the inbox use `RecordList`, and the profile activity `Timeline`.
 - The sales pipeline uses `StageBoard`, the approvals `ApprovalItem` and the two searches `SearchField`; the dialogs and reports that were left show their wait and failure through `PageState` too.
+- In the library, `Marquee` has a pause button and there is a deprecation rule: `warnDeprecated` (`ui/src/lib/deprecated.ts`), the `no-deprecated` lint rule and a test of each Docs page. React's retired `FormEvent` and Vite's `rollupOptions` were replaced. The contrast of the Lúmina W mark is settled in the Brand page: its main blue keeps 3:1 and the artwork does not change.
 - The library has a new `DetailList` for named facts, and `StatGrid` figures take `href`. The app uses both: profile, products, clients, sales, integrations and the dashboard.
 - The sign-in screens use the library's `SignInForm`, `PasswordRecovery`, `TwoFactorSetup`, `CodeVerification` and `Invitation`; their tests changed with them.
 - In the library, `AuthPanel` takes no `title` when its form brings one, and `PasswordRecovery` asks for another code when the email changes.
@@ -24,6 +25,7 @@
 
 ## Pending
 - Nothing of the app change was run, at the owner's request: types, lint, format, tests, build and a look at the screens.
-- `FaqSection`: run its test alone and find out why it failed.
+- `FaqSection`: its test passes alone (4 of 4), so the component is not at fault; the cause of its one failure in the full suite is not confirmed. Look at it in the next full run.
+- The library after the marquee and deprecation change: the tests of what changed passed, except `tests/foundations.test.ts`, which did not start because a folder was missing from the container. Types, lint and build were not repeated after the last fixes, and `Marquee` needs new reference images.
 - The full browser suite of the library (stopped before it started).
 - Meta Lead Ads, from an earlier change: configure the app secret, verify token, Page ID, Page access token and form-to-product mapping in HTTPS staging, subscribe the Page to `leadgen` and verify a provider test lead. Its tests were not run.
