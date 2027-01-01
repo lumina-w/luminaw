@@ -46,8 +46,8 @@ export interface ProcessGuideProps extends Omit<
   HTMLAttributes<HTMLElement>,
   'children' | 'onToggle' | 'title'
 > {
-  /** The name of the process. */
-  title: ReactNode;
+  /** The name of the process; left out when the card or the page around it says it. */
+  title?: ReactNode;
   /** One line under the title: what the process takes you to. */
   description?: ReactNode;
   /** The steps, in order. */
@@ -109,9 +109,11 @@ export function ProcessGuide({
   return (
     <section {...props} className={cn('@container grid min-w-0 gap-(--w-gap-xl)', className)}>
       <header className="grid gap-(--w-gap-md) *:m-0">
-        <Heading level={2} variant="heading-md">
-          {title}
-        </Heading>
+        {title != null ? (
+          <Heading level={2} variant="heading-md">
+            {title}
+          </Heading>
+        ) : undefined}
         {description != null ? (
           <Text asChild tone="secondary">
             <div>{description}</div>

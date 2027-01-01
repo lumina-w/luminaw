@@ -6,6 +6,7 @@ import {
   DetailList,
   EmptyState,
   Heading,
+  LineChart,
   Row,
   StatGrid,
   StatusBadge,
@@ -122,6 +123,12 @@ export function producerTabs({ snapshot, t, locale }: ProducerTabsInput): TabIte
   );
   const activity = snapshot.activity;
   const trend = snapshot.activity_trend ?? [];
+  const shortDay = new Intl.DateTimeFormat(locale, {
+    day: 'numeric',
+    month: 'short',
+    timeZone: 'UTC',
+  });
+  const trendDays = trend.map((row) => shortDay.format(new Date(`${row.date}T00:00:00Z`)));
 
   return [
     {
@@ -295,19 +302,35 @@ export function producerTabs({ snapshot, t, locale }: ProducerTabsInput): TabIte
             )}
           </Section>
           {trend.length > 1 && (
-            <Section title={c.trend}>
-              <ul aria-label={c.trend}>
-                {[...trend].reverse().map((row) => (
-                  <li key={row.date}>
-                    <Row label={day(row.date)} className="flex-wrap wrap-anywhere">
-                      <Text variant="body-sm" tone="secondary">
-                        {`${c.activeDay}: ${numbers.format(row.active_users_1d)} · ${c.newUsers}: ${numbers.format(row.new_users)} · ${c.registeredUsers}: ${numbers.format(row.registered_users)}`}
-                      </Text>
-                    </Row>
-                  </li>
-                ))}
-              </ul>
-            </Section>
+            <>
+              <LineChart
+                label={c.trend}
+                categoryLabel={c.trendDay}
+                categories={trendDays}
+                formatValue={(value) => numbers.format(value)}
+                series={[
+                  {
+                    id: 'active',
+                    label: c.activeDay,
+                    values: trend.map((row) => row.active_users_1d),
+                  },
+                  { id: 'new', label: c.newUsers, values: trend.map((row) => row.new_users) },
+                ]}
+              />
+              <LineChart
+                label={c.registeredUsers}
+                categoryLabel={c.trendDay}
+                categories={trendDays}
+                formatValue={(value) => numbers.format(value)}
+                series={[
+                  {
+                    id: 'registered',
+                    label: c.registeredUsers,
+                    values: trend.map((row) => row.registered_users),
+                  },
+                ]}
+              />
+            </>
           )}
         </Card>
       ),

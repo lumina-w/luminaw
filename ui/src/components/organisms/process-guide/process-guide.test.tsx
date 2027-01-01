@@ -30,6 +30,13 @@ describe('ProcessGuide', () => {
     expect(screen.getByRole('progressbar', { name: '1 of 4' })).toBeInTheDocument();
   });
 
+  it('leaves the title to the card around it', () => {
+    const { title, ...untitled } = props;
+    render(<ProcessGuide {...untitled} aria-label={String(title)} />);
+    expect(screen.queryByRole('heading')).not.toBeInTheDocument();
+    expect(screen.getByRole('region', { name: 'Course' })).toBeInTheDocument();
+  });
+
   it('keeps `done` as short for a done status, and lets `status` win', () => {
     render(
       <ProcessGuide

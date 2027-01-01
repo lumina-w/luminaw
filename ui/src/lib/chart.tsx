@@ -91,6 +91,8 @@ export function ChartFrame({
   children?: ReactNode;
 }) {
   const ticks = [max, (max + min) / 2, min];
+  // Past a year of months the labels no longer fit: about six stay and the table keeps them all.
+  const every = categories.length > 12 ? Math.ceil(categories.length / 6) : 1;
   return (
     <figure {...rootProps} className={cn('m-0 grid min-w-0 gap-(--w-gap-md)', className)}>
       <figcaption className="grid gap-(--w-gap-3xs)">
@@ -136,9 +138,12 @@ export function ChartFrame({
             className="col-start-2 grid text-center text-caption text-fg-muted"
             style={{ gridTemplateColumns: `repeat(${categories.length}, minmax(0, 1fr))` }}
           >
-            {categories.map((category) => (
-              <span key={category} className="truncate">
-                {category}
+            {categories.map((category, index) => (
+              <span
+                key={category}
+                className={every === 1 ? 'truncate' : 'flex justify-center whitespace-nowrap'}
+              >
+                {index % every === 0 && category}
               </span>
             ))}
           </div>

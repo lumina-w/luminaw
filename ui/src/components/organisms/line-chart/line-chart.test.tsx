@@ -46,4 +46,21 @@ describe('LineChart', () => {
     expect(ref).toHaveBeenCalledWith(container.firstElementChild);
     expect(screen.getByTestId('root')).toHaveClass('extra');
   });
+
+  it('thins the labels of many categories and keeps them all in the table (WCAG 1.1.1)', () => {
+    const days = Array.from({ length: 30 }, (_, index) => `Day ${index + 1}`);
+    const { container } = render(
+      <LineChart
+        label="Active users"
+        categoryLabel="Day"
+        categories={days}
+        series={[{ id: 'users', label: 'Users', values: days.map((_, index) => index) }]}
+      />,
+    );
+    const shown = [...container.querySelectorAll('[aria-hidden="true"] span')].filter((label) =>
+      label.textContent?.startsWith('Day '),
+    );
+    expect(shown).toHaveLength(6);
+    expect(screen.getAllByRole('rowheader')).toHaveLength(30);
+  });
 });

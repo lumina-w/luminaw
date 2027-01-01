@@ -10,6 +10,8 @@ All notable changes to `@lumina-w/w-ui` are documented here, in
 
 ### Changed
 
+- `ProcessGuide` takes no `title` when the card around it names the process.
+- Charts with more than twelve categories show about six labels; their data table keeps them all.
 - `Conversation` opens on its last message and goes to each new one.
 - New `DetailList` molecule: the facts of one record, each with its name, in columns or in a row.
 - A `StatGrid` item takes `href`: its label becomes the link and the whole box opens it.

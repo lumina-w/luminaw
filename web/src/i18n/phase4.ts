@@ -28,7 +28,8 @@ const en = {
     versions: 'Versions and environments',
     noVersions: 'No releases or deployments of its repositories yet.',
     trend: 'Activity trend, weekly',
-    trendRow: '{mau} monthly · {dau} daily · {new} new',
+    trendDay: 'Day',
+    trendSeries: { mau: 'Monthly active', dau: 'Daily active', new: 'New' },
     status: 'Status',
     roadmapStatus: {
       idea: 'Idea',
@@ -205,7 +206,8 @@ const es: typeof en = {
     versions: 'Versiones y entornos',
     noVersions: 'Aún no hay versiones ni despliegues de sus repositorios.',
     trend: 'Tendencia de actividad, semanal',
-    trendRow: '{mau} mensuales · {dau} diarios · {new} nuevos',
+    trendDay: 'Día',
+    trendSeries: { mau: 'Activos al mes', dau: 'Activos al día', new: 'Nuevos' },
     status: 'Estado',
     roadmapStatus: {
       idea: 'Idea',

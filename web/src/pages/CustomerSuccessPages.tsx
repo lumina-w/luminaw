@@ -19,6 +19,7 @@ import {
   Heading,
   Input,
   Notice,
+  ProcessGuide as ProcessGuideSteps,
   Row,
   StatGrid,
   StatusBadge,
@@ -426,6 +427,59 @@ export function SupportPolicyPage() {
   );
 }
 
+/** The steps of one onboarding as a checklist; marking one saves it at once. */
+function OnboardingSteps({
+  onboarding,
+  onChanged,
+}: {
+  onboarding: OnboardingRecord;
+  onChanged: () => void;
+}) {
+  const { t } = useLanguage();
+  const s = t.phase5.support;
+  const dates = useDates();
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  async function mark(step: string, done: boolean) {
+    if (saving) return;
+    setSaving(true);
+    setError(null);
+    try {
+      await apiRequest(`/api/v1/support/onboardings/${onboarding.id}/step/`, {
+        method: 'POST',
+        body: JSON.stringify({ step: Number(step), done }),
+      });
+      onChanged();
+    } catch (err) {
+      setError(apiMessage(err, t.work.actionError));
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  if (onboarding.steps.length === 0) return null;
+  return (
+    <>
+      {error && <Notice tone="danger">{error}</Notice>}
+      <ProcessGuideSteps
+        aria-label={onboarding.customer}
+        progressLabel={(done, total) =>
+          s.progress.replace('{done}', String(done)).replace('{total}', String(total))
+        }
+        steps={onboarding.steps.map((step) => ({
+          id: String(step.id),
+          name: step.title,
+          title: step.title,
+          done: Boolean(step.done_at),
+          meta: step.due_on ? dates.day(step.due_on) : undefined,
+        }))}
+        onToggle={(step, done) => void mark(step, done)}
+      />
+    </>
+  );
+}
+
 export function OnboardingPage() {
   const { t } = useLanguage();
   const s = t.phase5.support;
@@ -483,35 +537,11 @@ export function OnboardingPage() {
                 onboarding.owner_name,
                 dates.day(onboarding.started_on),
                 onboarding.target_on && `${s.targetOn}: ${dates.day(onboarding.target_on)}`,
-                s.progress
-                  .replace('{done}', String(onboarding.progress.done))
-                  .replace('{total}', String(onboarding.progress.total)),
               ]
                 .filter(Boolean)
                 .join(' · ')}
             </Text>
-            {onboarding.steps.map((step) => (
-              <div
-                key={step.id}
-                className="flex flex-wrap items-center justify-between gap-(--w-space-2)"
-              >
-                <Text variant="body-sm" tone={step.done_at ? 'secondary' : undefined}>
-                  {`${step.position}. ${step.title}`}
-                </Text>
-                <Moves
-                  onDone={reload}
-                  moves={[
-                    {
-                      key: `step-${step.id}`,
-                      label: step.done_at ? s.undo : s.markDone,
-                      url: `/api/v1/support/onboardings/${onboarding.id}/step/`,
-                      icon: step.done_at ? ArrowLeft : Check,
-                      body: { step: step.id, done: !step.done_at },
-                    },
-                  ]}
-                />
-              </div>
-            ))}
+            <OnboardingSteps onboarding={onboarding} onChanged={reload} />
           </>
         ),
       })}

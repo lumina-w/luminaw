@@ -1,8 +1,10 @@
 import { useState } from 'react';
 import {
   Badge,
+  Card,
   EmptyState,
   Field,
+  LineChart,
   Notice,
   ProgressBar,
   Row,
@@ -61,7 +63,7 @@ function ProductPicker({
 
 /** One product: users, accounts, feature adoption, retention cohorts, versions and roadmap. */
 export function ProductIntelligencePage() {
-  const { t } = useLanguage();
+  const { locale, t } = useLanguage();
   const p = t.phase4.product;
   const percent = usePercent();
   const dates = useDates();
@@ -77,6 +79,12 @@ export function ProductIntelligencePage() {
   if (portfolio.failed) return <Notice tone="danger">{t.work.loadError}</Notice>;
   if (rows.length === 0) return <EmptyState title={p.noProducts} />;
   const data = intel.data;
+  const numbers = new Intl.NumberFormat(locale, { maximumFractionDigits: 1 });
+  const shortDay = new Intl.DateTimeFormat(locale, {
+    day: 'numeric',
+    month: 'short',
+    timeZone: 'UTC',
+  });
   const weekly = data
     ? data.trend.filter((_, index, all) => (all.length - 1 - index) % 7 === 0)
     : [];
@@ -207,24 +215,27 @@ export function ProductIntelligencePage() {
                 </Text>
               )}
           </SectionCard>
-          <SectionCard title={p.trend} className="wrap-anywhere">
-            {weekly.length === 0 ? (
+          {weekly.length === 0 ? (
+            <SectionCard title={p.trend}>
               <Text variant="body-sm" tone="secondary">
                 {p.noData}
               </Text>
-            ) : (
-              weekly.map((day) => (
-                <Row key={day.date} label={dates.day(day.date)}>
-                  <Text variant="caption">
-                    {p.trendRow
-                      .replace('{mau}', String(day.mau))
-                      .replace('{dau}', String(day.dau))
-                      .replace('{new}', String(day.new))}
-                  </Text>
-                </Row>
-              ))
-            )}
-          </SectionCard>
+            </SectionCard>
+          ) : (
+            <Card>
+              <LineChart
+                label={p.trend}
+                categoryLabel={p.trendDay}
+                categories={weekly.map((day) => shortDay.format(new Date(`${day.date}T00:00:00Z`)))}
+                formatValue={(value) => numbers.format(value)}
+                series={(['mau', 'dau', 'new'] as const).map((key) => ({
+                  id: key,
+                  label: p.trendSeries[key],
+                  values: weekly.map((day) => day[key]),
+                }))}
+              />
+            </Card>
+          )}
         </div>
       )}
     </div>

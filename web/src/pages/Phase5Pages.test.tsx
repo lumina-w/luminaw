@@ -260,7 +260,7 @@ describe('Phase 5 screens', () => {
     const user = userEvent.setup();
     renderWith(<OnboardingPage />);
     expect(await screen.findByText('0 of 1 steps', { exact: false })).toBeInTheDocument();
-    await user.click(screen.getByRole('button', { name: 'Done' }));
+    await user.click(screen.getByRole('checkbox', { name: 'Crear la finca' }));
     await waitFor(() => {
       const call = calls.find((item) => item.url === '/api/v1/support/onboardings/4/step/');
       expect(call?.body).toEqual({ step: 11, done: true });
