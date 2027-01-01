@@ -1,0 +1,280 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import * as ListingPageStories from './listing-page.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
+import {
+  ComponentTokens,
+  DesktopPreview,
+  PracticeExample,
+  PropsTable,
+  ThemePreview,
+} from '@/foundations/blocks';
+
+<Meta of={ListingPageStories} />
+
+# ListingPage
+
+## Overview
+
+**Status:** `beta`
+
+A listing page lets people look through items. It puts a [PageHeader](?path=/docs/organisms-pageheader--docs) first, one item to highlight, a [FilterBar](?path=/docs/molecules-filterbar--docs), the items and a [Pagination](?path=/docs/molecules-pagination--docs).
+
+## When to use
+
+- **A blog, a category or a search:** with cards or rows.
+- **Records of an app:** Use [ListDetailPage](?path=/docs/templates-listdetailpage--docs) instead.
+- **Three or four items:** put them in a section of a page.
+
+## Anatomy
+
+1. **Title (optional):** the name of the list.
+2. **Highlight (optional):** a [FeaturedPost](?path=/docs/organisms-featuredpost--docs).
+3. **Filters (optional):** by topic or by order.
+4. **Items:** the most recent first.
+5. **Pages (optional):** under the items.
+6. **What follows (optional):** a [Newsletter](?path=/docs/organisms-newsletter--docs).
+
+<ThemePreview of={ListingPageStories.Playground} layout="light" />
+
+## Variants
+
+### With filters
+
+`toolbar`.
+
+**When to use:** there are many topics.
+
+**When not to use:** there are six items.
+
+<ThemePreview of={ListingPageStories.Playground} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Filters', component: 'Molecules/FilterBar' }]} />
+
+### With a highlight
+
+`featured`.
+
+**When to use:** one item matters more.
+
+**When not to use:** the filters are on.
+
+<ThemePreview of={ListingPageStories.WithFeatured} layout="rows" />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Highlight', component: 'Molecules/SectionCard' }]}
+/>
+
+### Only the items
+
+With no `header` and no `toolbar`.
+
+**When to use:** the list goes inside a page.
+
+**When not to use:** it is the whole page.
+
+<ThemePreview of={ListingPageStories.ItemsOnly} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap', token: '--w-gap-2xl' }]} />
+
+## Sizes
+
+### Default
+
+It takes the width it is given.
+
+**When to use:** always.
+
+**When not to use:** a side column.
+
+<ThemePreview of={ListingPageStories.Playground} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap between parts', token: '--w-gap-2xl' }]} />
+
+## States
+
+### Default
+
+The filters move with the page.
+
+**When to use:** a short list.
+
+**When not to use:** a long one.
+
+<ThemePreview of={ListingPageStories.Playground} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap between parts', token: '--w-gap-2xl' }]} />
+
+### Filters in view
+
+`stickyToolbar` keeps them under the bar of the site.
+
+**When to use:** a long list.
+
+**When not to use:** the filters take two lines on a phone.
+
+<ThemePreview of={ListingPageStories.StickyFilters} layout="rows" />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Background', token: '--w-color-bg-canvas', utility: 'bg-canvas' },
+    { part: 'Distance to the top', token: '--w-layout-header-height' },
+  ]}
+/>
+
+### With pages
+
+`pagination` in the centre.
+
+**When to use:** there is more than one page.
+
+**When not to use:** everything fits.
+
+<ThemePreview of={ListingPageStories.WithPages} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Pages', component: 'Molecules/Pagination' }]} />
+
+### With what follows
+
+`after`, with more space.
+
+**When to use:** there is one thing to ask.
+
+**When not to use:** the page already asks for it.
+
+<ThemePreview of={ListingPageStories.WithAfter} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap', token: '--w-layout-section-compact' }]} />
+
+## Responsive
+
+One column at every width; the items follow their own width.
+
+### Phone
+
+The filters wrap.
+
+**Applies:** window below 768 px.
+
+**Behaviour:** `stack`.
+
+<ThemePreview of={ListingPageStories.Playground} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap', token: '--w-gap-2xl' }]} />
+
+### Tablet
+
+The filters fit in one line.
+
+**Applies:** window from 768 to 1023 px.
+
+**Behaviour:** `stack`.
+
+<ThemePreview of={ListingPageStories.WithFeatured} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap', token: '--w-gap-2xl' }]} />
+
+### Desktop
+
+The same.
+
+**Applies:** window from 1024 px.
+
+**Behaviour:** `stack`.
+
+<DesktopPreview of={ListingPageStories.Desktop} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap', token: '--w-gap-2xl' }]} />
+
+## Shared tokens
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Layer of the filters', token: '--w-z-index-raised' }]}
+/>
+
+## Props
+
+<PropsTable of={ListingPageStories} />
+
+The product filters and turns the pages. A part that is not given leaves no space.
+
+## Accessibility
+
+- [1.3.2 Meaningful Sequence](https://www.w3.org/TR/WCAG22/#meaningful-sequence). The reading order keeps the meaning. The order is the one on screen: title, highlight, filters, items and pages.
+
+ListingPage has no keyboard interaction.
+
+## Content
+
+- **Title:** the name of the list: Blog.
+- **Filters:** one or two words: Security.
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Highlight one item.
+        <PracticeExample>
+          <span>This week</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Highlight three.
+        <PracticeExample>
+          <span>Three large cards</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Show the most recent first.
+        <PracticeExample>
+          <span>9 December</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Mix them.
+        <PracticeExample>
+          <span>2023, 2026, 2024</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Say when nothing matches.
+        <PracticeExample>
+          <span>No articles on this topic</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Leave a gap.
+        <PracticeExample>
+          <span>An empty page</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Use pages.
+        <PracticeExample>
+          <span>Page 1 of 3</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Load with no end.
+        <PracticeExample>
+          <span>A footer nobody reaches</span>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>

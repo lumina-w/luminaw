@@ -1,32 +1,42 @@
-import type { ReactNode } from 'react';
+import type { ComponentProps, ReactNode } from 'react';
 import { cn } from '@/lib/cn';
 
-export interface DashboardPageProps {
-  /** Usually a `PageHeader`. */
-  header?: ReactNode;
-  /** Usually a `StatGrid` with the KPIs. */
-  stats?: ReactNode;
-  /** The panels (`SectionCard`s), in the order the product chooses. */
+export interface DashboardPageProps extends ComponentProps<'div'> {
+  /** The panels, usually SectionCards, in order. */
   children?: ReactNode;
-  /** `1` stacks the panels; `2` sets them in two columns from the large breakpoint. */
+  /** Whether the panels go in one or in two columns when there is room. */
   columns?: 1 | 2;
-  className?: string;
+  /** The title, usually a PageHeader. */
+  header?: ReactNode;
+  /** The main figures, usually a StatGrid. */
+  stats?: ReactNode;
 }
 
-/** A dashboard: header, KPIs and panels. Every region is optional; the product picks and orders them. */
+/** The first page of an app: figures and panels; every part is optional. */
 export function DashboardPage({
+  children,
+  className,
+  columns = 2,
   header,
   stats,
-  children,
-  columns = 2,
-  className,
+  ...props
 }: DashboardPageProps) {
   return (
-    <div className={cn('w-page', 'w-dashboard-page', className)}>
+    <div
+      className={cn('@container grid min-w-0 grid-cols-1 gap-(--w-gap-2xl)', className)}
+      {...props}
+    >
       {header}
-      {stats && <div className="w-dashboard-page__stats">{stats}</div>}
+      {stats && <div data-part="stats">{stats}</div>}
       {children && (
-        <div className={cn('w-dashboard-page__panels', `w-dashboard-page__panels--${columns}`)}>
+        <div
+          data-part="panels"
+          data-columns={columns}
+          className={cn(
+            'grid grid-cols-1 items-start gap-(--w-gap-lg)',
+            columns === 2 && '@4xl:grid-cols-2',
+          )}
+        >
           {children}
         </div>
       )}

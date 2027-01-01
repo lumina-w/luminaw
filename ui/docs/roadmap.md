@@ -83,7 +83,7 @@ Pending, in order:
   counted 148 exported components:
   - Native element contract (`ref`, native attributes, `className` on one root): done for
     every atom (`tests/native-contract.test.tsx`); done for every
-    organism (its own test file); pending for the 9 templates.
+    organism and template (each in its own test file).
   - Radix primitives under the widgets with focus management: `Tooltip` and `Select` are on
     them; `Dialog`, `DropdownMenu`, `DateInput`, `Tabs` and `ModuleSearch` are still
     hand-built.
@@ -105,9 +105,10 @@ Pending, in order:
     `CookiePreferences`, `DataState`, `PageLoader`, `Dialog`, `ConfirmDialog`, `Money`,
     `MoneyInput`, `TagInput`, `Toast`, `ToastRegion`,
     `DateInput`, `TimeInput`, `Stat`.
-    Every organism is done too.
-  - Next: the templates. The folders left are the `legacyPages` list of `tests/docs-rules.ts`:
-    0 organisms and 9 templates; a folder leaves the list when it migrates.
+    Every organism and every template is done too, so the `legacyPages` list of
+    `tests/docs-rules.ts` is empty.
+  - Next: the app adopts the rebuilt components.
+  - Pending for the templates: their reference images (`test:visual:update`).
   - `Marquee` has no pause control (WCAG 2.2.2), and parts of the Lúmina W mark are under 3:1.
 - A Docs page (MDX) for each component (section 6), and each component moved to `beta` and
   then `stable` as it meets the criteria (section 7). The owner approved on 2026-12-14 that

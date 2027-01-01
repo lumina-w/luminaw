@@ -1,0 +1,261 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import * as ArticlePageStories from './article-page.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
+import {
+  ComponentTokens,
+  DesktopPreview,
+  PracticeExample,
+  PropsTable,
+  ThemePreview,
+} from '@/foundations/blocks';
+
+<Meta of={ArticlePageStories} />
+
+# ArticlePage
+
+## Overview
+
+**Status:** `beta`
+
+An article page is for a long read. It puts the title first, a [TableOfContents](?path=/docs/organisms-tableofcontents--docs) and the author at the sides, the text in a [Prose](?path=/docs/organisms-prose--docs) and what follows under it.
+
+## When to use
+
+- **Articles and guides:** more than three minutes of reading.
+- **Terms and policies:** Use [LegalPage](?path=/docs/templates-legalpage--docs) instead.
+- **A case of a client:** Use [CaseStudy](?path=/docs/organisms-casestudy--docs) instead.
+
+## Anatomy
+
+1. **Progress (optional):** a [ReadingProgress](?path=/docs/organisms-readingprogress--docs) at the top of the window.
+2. **Title:** an [ArticleHeader](?path=/docs/organisms-articleheader--docs) or a [PageHeader](?path=/docs/organisms-pageheader--docs).
+3. **Image (optional):** in the whole width.
+4. **Contents (optional):** before the text.
+5. **Text:** up to 760 px wide.
+6. **Side (optional):** an [AuthorCard](?path=/docs/organisms-authorcard--docs).
+7. **What follows (optional):** comments and more posts.
+
+<ThemePreview of={ArticlePageStories.Playground} layout="light" />
+
+## Variants
+
+### With both sides
+
+`toc` and `aside`.
+
+**When to use:** a long article.
+
+**When not to use:** a short one.
+
+<DesktopPreview of={ArticlePageStories.Desktop} />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Width of each side', token: '--w-layout-rail' },
+    { part: 'Width of the text', token: '--w-layout-reading' },
+  ]}
+/>
+
+### Only the text
+
+With no `toc` and no `aside`.
+
+**When to use:** a short article.
+
+**When not to use:** more than four headings.
+
+<DesktopPreview of={ArticlePageStories.DesktopBody} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Width of the text', token: '--w-layout-reading' }]}
+/>
+
+### With what follows
+
+`after`.
+
+**When to use:** there is more to read.
+
+**When not to use:** the end asks for one thing; use a [ContactBand](?path=/docs/organisms-contactband--docs).
+
+<ThemePreview of={ArticlePageStories.WithMore} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap', token: '--w-layout-section-compact' }]} />
+
+## Sizes
+
+### Width of the text
+
+It stops at 760 px, so lines stay short.
+
+**When to use:** always.
+
+**When not to use:** a wide table; it scrolls inside its box.
+
+<DesktopPreview of={ArticlePageStories.DesktopBody} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Widest', token: '--w-layout-reading' }]} />
+
+## States
+
+### Default
+
+At the start of the page.
+
+**When to use:** always.
+
+**When not to use:** it is loading; show a Skeleton.
+
+<ThemePreview of={ArticlePageStories.Playground} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap', token: '--w-gap-2xl' }]} />
+
+### Reading
+
+The bar at the top fills.
+
+**When to use:** the article is long.
+
+**When not to use:** a page of an app.
+
+<ThemePreview of={ArticlePageStories.WithProgress} layout="rows" />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Bar', component: 'Organisms/ReadingProgress' },
+    { part: 'Layer', token: '--w-z-index-floating' },
+  ]}
+/>
+
+## Responsive
+
+The sides follow the width of the text and them.
+
+### Phone
+
+The contents go before the text and the author after it.
+
+**Applies:** container below 896 px.
+
+**Behaviour:** `stack`.
+
+<ThemePreview of={ArticlePageStories.WithContents} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap', token: '--w-gap-3xl' }]} />
+
+### Tablet
+
+The same, with more room.
+
+**Applies:** container below 896 px.
+
+**Behaviour:** `stack`.
+
+<ThemePreview of={ArticlePageStories.WithAuthor} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap', token: '--w-gap-3xl' }]} />
+
+### Desktop
+
+The sides go beside the text and stay in view.
+
+**Applies:** container from 896 px.
+
+**Behaviour:** `split`.
+
+<DesktopPreview of={ArticlePageStories.Desktop} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap', token: '--w-gap-3xl' }]} />
+
+## Shared tokens
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap between parts', token: '--w-gap-2xl' }]} />
+
+## Props
+
+<PropsTable of={ArticlePageStories} />
+
+The title and the text are required. A part that is not given leaves no space.
+
+## Accessibility
+
+- [1.3.1 Info and Relationships](https://www.w3.org/TR/WCAG22/#info-and-relationships). Structure shown visually is also in the markup. It is an article, and what goes beside it is a complementary region.
+- [1.3.2 Meaningful Sequence](https://www.w3.org/TR/WCAG22/#meaningful-sequence). The reading order keeps the meaning. The order is title, contents, text, side and what follows, at every width.
+
+ArticlePage has no keyboard interaction.
+
+## Content
+
+- **Title:** what the person learns.
+- **Contents:** the same words as the headings.
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Keep the lines short.
+        <PracticeExample>
+          <span>760 px</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Fill the screen.
+        <PracticeExample>
+          <span>Lines of 200 letters</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Show the contents of a long text.
+        <PracticeExample>
+          <span>Four headings</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Show them for a short one.
+        <PracticeExample>
+          <span>One heading</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Say who wrote it.
+        <PracticeExample>
+          <span>Ana Torres</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Hide it.
+        <PracticeExample>
+          <span>Written by admin</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Give one way on.
+        <PracticeExample>
+          <span>Keep reading</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Give ten.
+        <PracticeExample>
+          <span>Ten related posts</span>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>

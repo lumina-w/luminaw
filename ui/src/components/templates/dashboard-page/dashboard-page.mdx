@@ -1,0 +1,229 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import * as DashboardPageStories from './dashboard-page.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
+import {
+  ComponentTokens,
+  DesktopPreview,
+  PracticeExample,
+  PropsTable,
+  ThemePreview,
+} from '@/foundations/blocks';
+
+<Meta of={DashboardPageStories} />
+
+# DashboardPage
+
+## Overview
+
+**Status:** `beta`
+
+A dashboard page says what happens today. It puts a [PageHeader](?path=/docs/organisms-pageheader--docs) first, the main figures in a [StatGrid](?path=/docs/organisms-statgrid--docs) and the panels in [SectionCard](?path=/docs/molecules-sectioncard--docs)s.
+
+## When to use
+
+- **The first page of an app:** what needs attention today.
+- **One module:** Use [ModulePage](?path=/docs/templates-modulepage--docs) instead.
+- **A report to print:** make a document; people read it once.
+
+## Anatomy
+
+1. **Title (optional):** the name of the page.
+2. **Figures (optional):** up to four.
+3. **Panels (optional):** in the order of the product.
+
+<ThemePreview of={DashboardPageStories.Playground} layout="light" />
+
+## Variants
+
+### Two columns
+
+`columns={2}`, the default.
+
+**When to use:** short panels.
+
+**When not to use:** wide tables.
+
+<DesktopPreview of={DashboardPageStories.Desktop} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap', token: '--w-gap-lg' }]} />
+
+### One column
+
+`columns={1}`.
+
+**When to use:** wide panels.
+
+**When not to use:** six short panels; the page gets too long.
+
+<DesktopPreview of={DashboardPageStories.DesktopOneColumn} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap', token: '--w-gap-lg' }]} />
+
+### Only the panels
+
+With no `header` and no `stats`.
+
+**When to use:** the panels go inside another page.
+
+**When not to use:** it is the first page.
+
+<ThemePreview of={DashboardPageStories.PanelsOnly} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Panel', component: 'Molecules/SectionCard' }]} />
+
+## Sizes
+
+### Default
+
+It takes the width it is given.
+
+**When to use:** always.
+
+**When not to use:** a panel.
+
+<ThemePreview of={DashboardPageStories.Playground} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap between parts', token: '--w-gap-2xl' }]} />
+
+## States
+
+### Default
+
+With its figures.
+
+**When to use:** always.
+
+**When not to use:** it is loading; show a Skeleton in each panel.
+
+<ThemePreview of={DashboardPageStories.Playground} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Figures', component: 'Organisms/StatGrid' }]} />
+
+## Responsive
+
+The panels follow the width of the page.
+
+### Phone
+
+The panels go in one column.
+
+**Applies:** container below 896 px.
+
+**Behaviour:** `stack`.
+
+<ThemePreview of={DashboardPageStories.Playground} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap', token: '--w-gap-lg' }]} />
+
+### Tablet
+
+The same, with more room.
+
+**Applies:** container below 896 px.
+
+**Behaviour:** `stack`.
+
+<ThemePreview of={DashboardPageStories.OneColumn} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap', token: '--w-gap-lg' }]} />
+
+### Desktop
+
+The panels go in two columns.
+
+**Applies:** container from 896 px.
+
+**Behaviour:** `split`.
+
+<DesktopPreview of={DashboardPageStories.Desktop} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap', token: '--w-gap-lg' }]} />
+
+## Shared tokens
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap between parts', token: '--w-gap-2xl' }]} />
+
+## Props
+
+<PropsTable of={DashboardPageStories} />
+
+The product chooses the panels and their order. A part that is not given leaves no space.
+
+## Accessibility
+
+- [1.3.2 Meaningful Sequence](https://www.w3.org/TR/WCAG22/#meaningful-sequence). The reading order keeps the meaning. The order is the one on screen, by rows.
+
+DashboardPage has no keyboard interaction.
+
+## Content
+
+- **Panel:** what it shows: Calls of today.
+- **Figure:** a number and one or two words.
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Put first what is urgent.
+        <PracticeExample>
+          <span>Calls of today</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Order by the alphabet.
+        <PracticeExample>
+          <span>Archive, Billing, Calls</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Show up to four figures.
+        <PracticeExample>
+          <span>Income, Clients</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Show them all.
+        <PracticeExample>
+          <span>Fourteen numbers</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Name each panel.
+        <PracticeExample>
+          <span>Projects</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Leave it with no title.
+        <PracticeExample>
+          <span>A table alone</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Give each panel a way on.
+        <PracticeExample>
+          <span>See the calls</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Leave it closed.
+        <PracticeExample>
+          <span>38 with no link</span>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>

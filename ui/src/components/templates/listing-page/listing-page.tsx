@@ -1,51 +1,65 @@
-import type { ReactNode } from 'react';
+import type { ComponentProps, ReactNode } from 'react';
 import { cn } from '@/lib/cn';
 
-export interface ListingPageProps {
-  /** Usually a `PageHeader` (`size="lg"` on a home page). */
-  header?: ReactNode;
-  /** A highlighted item above the list. */
-  featured?: ReactNode;
-  /** Filters, sort and view toggles; `stickyToolbar` keeps them under the site header. */
-  toolbar?: ReactNode;
-  stickyToolbar?: boolean;
-  /** The items: cards or rows. */
-  children: ReactNode;
-  /** Usually `Pagination`. */
-  pagination?: ReactNode;
-  /** Full-width bands after the list: newsletter, call to action. */
+export interface ListingPageProps extends ComponentProps<'div'> {
+  /** What follows the list, in the whole width: a Newsletter or a ContactBand. */
   after?: ReactNode;
-  className?: string;
+  /** The cards or the rows. */
+  children: ReactNode;
+  /** One item to highlight over the list. */
+  featured?: ReactNode;
+  /** The title, usually a PageHeader. */
+  header?: ReactNode;
+  /** The pages of the list, usually a Pagination. */
+  pagination?: ReactNode;
+  /** Keeps the filters in view under the bar of the site. */
+  stickyToolbar?: boolean;
+  /** The filters and the order. */
+  toolbar?: ReactNode;
 }
 
-/** A feed of items: home, category and search pages. Only the items are required. */
+/** Items to look through: a home page, a category or a search. */
 export function ListingPage({
-  header,
-  featured,
-  toolbar,
-  stickyToolbar = false,
-  children,
-  pagination,
   after,
+  children,
   className,
+  featured,
+  header,
+  pagination,
+  stickyToolbar = false,
+  toolbar,
+  ...props
 }: ListingPageProps) {
   return (
-    <div className={cn('w-page', 'w-listing-page', className)}>
+    <div className={cn('grid min-w-0 grid-cols-1 gap-(--w-gap-2xl)', className)} {...props}>
       {header}
-      {featured && <div className="w-listing-page__featured">{featured}</div>}
+      {featured && <div data-part="featured">{featured}</div>}
       {toolbar && (
         <div
+          data-part="toolbar"
+          data-sticky={stickyToolbar || undefined}
           className={cn(
-            'w-listing-page__toolbar',
-            stickyToolbar && 'w-listing-page__toolbar--sticky',
+            'min-w-0',
+            stickyToolbar &&
+              'sticky top-(--w-layout-header-height) z-(--w-z-index-raised) bg-canvas py-(--w-inset-md)',
           )}
         >
           {toolbar}
         </div>
       )}
-      <div className="w-listing-page__items">{children}</div>
-      {pagination && <div className="w-listing-page__pagination">{pagination}</div>}
-      {after && <div className="w-listing-page__after">{after}</div>}
+      <div data-part="items" className="grid grid-cols-1 gap-(--w-gap-2xl)">
+        {children}
+      </div>
+      {pagination && (
+        <div data-part="pagination" className="flex justify-center">
+          {pagination}
+        </div>
+      )}
+      {after && (
+        <div data-part="after" className="grid grid-cols-1 gap-(--w-layout-section-compact)">
+          {after}
+        </div>
+      )}
     </div>
   );
 }

@@ -1,0 +1,224 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import * as ProfilePageStories from './profile-page.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
+import {
+  ComponentTokens,
+  DesktopPreview,
+  PracticeExample,
+  PropsTable,
+  ThemePreview,
+} from '@/foundations/blocks';
+
+<Meta of={ProfilePageStories} />
+
+# ProfilePage
+
+## Overview
+
+**Status:** `beta`
+
+A profile page shows a person or a company. It puts a [PageHeader](?path=/docs/organisms-pageheader--docs) with an [Avatar](?path=/docs/atoms-avatar--docs) and the figures first, then what they did and a side column.
+
+## When to use
+
+- **An author, a client or a team:** what they did.
+- **The settings of the account:** Use [ModulePage](?path=/docs/templates-modulepage--docs) instead.
+- **A few facts about a person:** Use [AuthorCard](?path=/docs/organisms-authorcard--docs) instead.
+
+## Anatomy
+
+1. **Title:** the photo, the name and the figures.
+2. **Content:** posts, projects or activity.
+3. **Side (optional):** facts and links.
+
+<ThemePreview of={ProfilePageStories.Playground} layout="light" />
+
+## Variants
+
+### With a side
+
+`aside`.
+
+**When to use:** there are facts to show.
+
+**When not to use:** there are two; put them in the title.
+
+<DesktopPreview of={ProfilePageStories.Desktop} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Width of the side', token: '--w-layout-rail' }]} />
+
+### Only the content
+
+With no `aside`.
+
+**When to use:** the title says it all.
+
+**When not to use:** the facts are needed to understand the content.
+
+<DesktopPreview of={ProfilePageStories.DesktopAlone} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Content', component: 'Molecules/SectionCard' }]} />
+
+## Sizes
+
+### Default
+
+It takes the width it is given.
+
+**When to use:** always.
+
+**When not to use:** a panel.
+
+<ThemePreview of={ProfilePageStories.Playground} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap between parts', token: '--w-gap-2xl' }]} />
+
+## States
+
+### Default
+
+With content.
+
+**When to use:** always.
+
+**When not to use:** there is none; show an [EmptyState](?path=/docs/molecules-emptystate--docs) in its place.
+
+<ThemePreview of={ProfilePageStories.Playground} layout="rows" />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Photo', component: 'Atoms/Avatar' },
+    { part: 'Figures', component: 'Organisms/StatGrid' },
+  ]}
+/>
+
+## Responsive
+
+The side follows the width of the page.
+
+### Phone
+
+The side goes after the content.
+
+**Applies:** container below 896 px.
+
+**Behaviour:** `stack`.
+
+<ThemePreview of={ProfilePageStories.Playground} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap', token: '--w-gap-2xl' }]} />
+
+### Tablet
+
+The same, with more room.
+
+**Applies:** container below 896 px.
+
+**Behaviour:** `stack`.
+
+<ThemePreview of={ProfilePageStories.WithAside} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap', token: '--w-gap-2xl' }]} />
+
+### Desktop
+
+The side goes beside the content.
+
+**Applies:** container from 896 px.
+
+**Behaviour:** `split`.
+
+<DesktopPreview of={ProfilePageStories.Desktop} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap', token: '--w-gap-2xl' }]} />
+
+## Shared tokens
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap between parts', token: '--w-gap-2xl' }]} />
+
+## Props
+
+<PropsTable of={ProfilePageStories} />
+
+The title and the content are required. With no `aside` the content takes the whole width.
+
+## Accessibility
+
+- [1.3.1 Info and Relationships](https://www.w3.org/TR/WCAG22/#info-and-relationships). Structure shown visually is also in the markup. What goes beside the content is a complementary region.
+- [1.3.2 Meaningful Sequence](https://www.w3.org/TR/WCAG22/#meaningful-sequence). The reading order keeps the meaning. The order is title, content and side, at every width.
+
+ProfilePage has no keyboard interaction.
+
+## Content
+
+- **Title:** the name of the person.
+- **Description:** what they do, in one line.
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Put the name first.
+        <PracticeExample>
+          <span>Ana Torres</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Put the user.
+        <PracticeExample>
+          <span>@atorres_88</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Show what they did.
+        <PracticeExample>
+          <span>24 articles</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Show only facts.
+        <PracticeExample>
+          <span>Joined in 2024</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Keep the side short.
+        <PracticeExample>
+          <span>City and year</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Tell their life.
+        <PracticeExample>
+          <span>Four paragraphs</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Say when there is nothing.
+        <PracticeExample>
+          <span>No articles yet</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Hide the section.
+        <PracticeExample>
+          <span>An empty page</span>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>

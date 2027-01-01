@@ -884,7 +884,7 @@ is an optional slot except the main content, so each product chooses which cards
 actions a screen shows, and in which order, by passing w-ui components into the slots. A region
 that is not passed renders nothing. No template carries copy, data or behaviour of its own.
 
-| Template         | Regions (all optional but `children`)                                         | From `lg` (1024px)                       |
+| Template         | Regions (all optional but `children`)                                         | With room                                |
 | ---------------- | ----------------------------------------------------------------------------- | ---------------------------------------- |
 | `AppShell`       | `sidebar`, `header`, `notices`, `breadcrumbs`, `children`, `footer`           | sidebar shown and sticky; below, hidden  |
 | `ModulePage`     | `header`, `notices`, `children`, `footer`                                     | one column                               |
@@ -896,7 +896,10 @@ that is not passed renders nothing. No template carries copy, data or behaviour 
 | `LegalPage`      | `header`, `children`, `footer`                                                | text capped at `--w-layout-reading`      |
 | `AuthPanel`      | see [Authentication](#authentication)                                         | centred card                             |
 
-Below `lg` every region stacks in the order above. The pieces that usually fill them:
+`AppShell` follows the window (1024 px), or its `layout`; the other templates follow their own
+width (896 px). With less room every region stacks in the order above. `AppShell` gives its
+`<main>` an id (`mainId`, `main` by default), where a skip link goes. Each template takes `ref`,
+`className` and native attributes. The pieces that usually fill them:
 
 - `PageHeader`: title with optional eyebrow, description, meta, actions, media and stats;
   `size="lg"` for publishing pages.

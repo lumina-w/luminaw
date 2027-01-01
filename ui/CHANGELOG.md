@@ -40,6 +40,10 @@ All notable changes to `@lumina-w/w-ui` are documented here, in
 - **Breaking.** `PasswordInput` is now `Input` with `type="password"` and `revealLabel`; `Input` takes `trailing` and `readOnlyReason`.
 - **Breaking.** `CheckProps` is now `CheckboxProps`. A disabled `Input`, `Textarea`, `Checkbox`, `Radio`, `Switch`, `Slider` or `Select` sets `aria-disabled` and keeps its focus, so a form still sends its value (`Select` does not).
 - `Textarea` takes `readOnlyReason`.
+- The nine templates are styled with Tailwind utilities and take `ref` and native attributes.
+  `AppShell` also takes `layout` and `mainId`. `DashboardPage`, `ListDetailPage`, `ArticlePage` and
+  `ProfilePage` split by their own width (896 px) instead of the width of the window. The table of
+  contents of `ArticlePage` is no longer inside a second, unnamed navigation region.
 - `DateInput`, `Stat`, `SchemaForm`, `ProcessGuide`, `BarChart`, `Sidebar` and `CodeVerification` are
   styled with Tailwind utilities. Their `w-*` classes are gone, so a selector on one of them stops
   matching.
@@ -118,6 +122,8 @@ All notable changes to `@lumina-w/w-ui` are documented here, in
   `w-chip-list` classes, and the `w-marquee__*` parts.
 - **Breaking.** The `w-byline`, `w-meta`, `w-quote`, `w-bento`, `w-row`, `w-floating-actions`,
   `w-project-brief` and `w-logo` classes.
+- **Breaking.** The `w-app-shell`, `w-page`, `w-dashboard-page`, `w-list-detail-page`,
+  `w-article-page`, `w-listing-page`, `w-profile-page`, `w-legal-page` and `w-auth-panel` classes.
 - **Breaking.** The `w-input`, `w-password-input`, `w-textarea`, `w-check`, `w-switch`, `w-slider` and `w-select` classes.
 - **Breaking.** The `w-label`, `w-helper-text` and `w-error-text` classes, and the `FieldTextProps` type.
 - **Breaking.** The `w-language-toggle` class.

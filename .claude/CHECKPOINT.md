@@ -1,20 +1,20 @@
 # Checkpoint
 
 ## Current state
-- Branch `feature/meta-lead-ads`, based on the published `feature/commercial-inbox` work, on the repository's `dev` flow.
-- The Meta Lead Ads webhook, durable queue event, Graph API worker, deduplication record and Owner inbox channel are implemented. Configuration remains empty by default.
-- No Meta credentials or test Page are configured. End-to-end provider verification remains pending.
-- The owner requested publishing without a PR and asked not to run tests.
+- Branch `feature/app-improvements`, pushed without a PR at the owner's request. A PR into `dev` needs the owner's explicit answer, because it merges by itself once green.
+- Component library (`ui/`): the Guides, the Foundations pages and every atom, molecule, organism and template follow the component docs standard: Tailwind utilities, a Docs page, stories per state, its own test file, `ref` and native attributes.
+- `legacyPages` in `ui/tests/docs-rules.ts` is empty. Plan and status: `ui/docs/roadmap.md`.
 
-## What this change did
-- Verifies Meta webhook setup requests and SHA-256 event signatures.
-- Accepts one configured Page and allowlisted form-to-product mappings. Stores only provider identifiers and attribution metadata, not webhook payloads.
-- Queues imports for the existing worker, fetches fields from the fixed Graph API host and deduplicates on Page and provider lead ID.
-- Leaves marketing consent empty and does not queue automated outreach.
-- Adds Meta Lead Ads to the commercial inbox and records the ad ID for review.
-- Adds empty configuration placeholders to `.env.example` and updates architecture and API guidance.
-- Updates Stage 2.1 in `api/docs/business-os-roadmap.md` with the implementation and its remaining pilot checks.
+## What the last change did
+- Rebuilt the nine templates and removed their `w-*` classes. `AppShell` gained `layout` and `mainId`; `DashboardPage`, `ListDetailPage`, `ArticlePage` and `ProfilePage` split by their own width.
+- Updated `ui/CHANGELOG.md`, `ui/docs/components.md` and `ui/docs/roadmap.md`.
+
+## Verified
+- Types, lint and 1326 unit tests (the docs rules and the templates; not the full suite).
+- Browser checks (accessibility and overflow) of `AppShell`, `ModulePage`, `DashboardPage`, `ListDetailPage` and `ArticlePage`. The `AppShell` example changed after that run.
 
 ## Pending
-- Configure the Meta app secret, verify token, Page ID, Page access token and form-to-product mapping in HTTPS staging. Subscribe the Page to the `leadgen` webhook field and verify a provider test lead, replay, retry and consent state.
-- Tests were not run at the owner's request.
+- Browser checks of `ListingPage`, `ProfilePage`, `LegalPage` and `AuthPanel`, and a look at their pages.
+- The full unit and browser suites, the reference images of the templates (`pnpm run test:visual:update`) and the `web` checks with the new library.
+- Next stage: the app adopts the rebuilt components.
+- Meta Lead Ads, from an earlier change: configure the app secret, verify token, Page ID, Page access token and form-to-product mapping in HTTPS staging, subscribe the Page to `leadgen` and verify a provider test lead. Its tests were not run.

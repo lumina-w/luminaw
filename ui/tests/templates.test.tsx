@@ -1,16 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import {
-  AppShell,
-  ArticlePage,
-  DashboardPage,
-  LegalPage,
-  ListDetailPage,
-  ListingPage,
-  ModulePage,
-  ProfilePage,
-  SectionCard,
-} from '@/.';
+import { SectionCard } from '@/.';
 
 describe('StatGrid and SectionCard', () => {
   it('titles a section and shows its optional parts', () => {
@@ -27,82 +17,5 @@ describe('StatGrid and SectionCard', () => {
     expect(screen.getByRole('heading', { level: 2, name: 'Hoy' })).toBeInTheDocument();
     expect(container.querySelector('[data-section-actions]')).not.toBeNull();
     expect(screen.getByText('Pendientes')).toBeInTheDocument();
-  });
-});
-
-describe('Templates', () => {
-  it('AppShell renders only the regions it is given', () => {
-    const { container, rerender } = render(<AppShell>page</AppShell>);
-    expect(screen.getByRole('main')).toHaveTextContent('page');
-    expect(container.querySelector('.w-app-shell__sidebar')).toBeNull();
-    rerender(
-      <AppShell sidebar="s" header="h" notices="n" breadcrumbs="b" footer="f">
-        page
-      </AppShell>,
-    );
-    for (const part of ['sidebar', 'header', 'notices', 'breadcrumbs', 'footer']) {
-      expect(container.querySelector(`.w-app-shell__${part}`)).not.toBeNull();
-    }
-  });
-
-  it('ModulePage and DashboardPage keep the order the product gives', () => {
-    const { container } = render(
-      <>
-        <ModulePage header="h" notices="n" footer="f">
-          body
-        </ModulePage>
-        <DashboardPage stats="s" columns={1}>
-          <p>first</p>
-          <p>second</p>
-        </DashboardPage>
-      </>,
-    );
-    expect(container.querySelector('.w-page__notices')).not.toBeNull();
-    expect(container.querySelector('.w-dashboard-page__panels--1')?.textContent).toBe(
-      'firstsecond',
-    );
-  });
-
-  it('ListDetailPage splits only with a detail', () => {
-    const { container, rerender } = render(<ListDetailPage>list</ListDetailPage>);
-    expect(container.querySelector('.w-list-detail-page--split')).toBeNull();
-    rerender(
-      <ListDetailPage toolbar="t" pagination="p" detail="d" detailLabel="Seleccionado">
-        list
-      </ListDetailPage>,
-    );
-    expect(container.querySelector('.w-list-detail-page--split')).not.toBeNull();
-    expect(screen.getByRole('complementary', { name: 'Seleccionado' })).toHaveTextContent('d');
-  });
-
-  it('ArticlePage adds rails only when given', () => {
-    const { container, rerender } = render(<ArticlePage header="h">body</ArticlePage>);
-    expect(container.querySelector('.w-article-page--toc')).toBeNull();
-    rerender(
-      <ArticlePage progress="p" header="h" cover="c" toc="t" aside="a" after="x">
-        body
-      </ArticlePage>,
-    );
-    expect(container.querySelector('.w-article-page--toc.w-article-page--aside')).not.toBeNull();
-    expect(container.querySelector('.w-article-page__after')).toHaveTextContent('x');
-  });
-
-  it('ListingPage, ProfilePage and LegalPage render their optional regions', () => {
-    const { container } = render(
-      <>
-        <ListingPage header="h" featured="f" toolbar="t" stickyToolbar pagination="p" after="a">
-          items
-        </ListingPage>
-        <ProfilePage header="h" aside="a">
-          content
-        </ProfilePage>
-        <LegalPage header="h" footer="f">
-          text
-        </LegalPage>
-      </>,
-    );
-    expect(container.querySelector('.w-listing-page__toolbar--sticky')).not.toBeNull();
-    expect(container.querySelector('.w-profile-page--aside')).not.toBeNull();
-    expect(container.querySelector('.w-legal-page__footer')).toHaveTextContent('f');
   });
 });

@@ -204,17 +204,7 @@ export const standardSections = [
  * The component folders not yet moved to the standard: no Docs page, and their stories still draw
  * both surfaces. The list only shrinks; every other folder follows standardPageProblems.
  */
-export const legacyPages: ReadonlySet<string> = new Set([
-  'templates/app-shell',
-  'templates/article-page',
-  'templates/auth-panel',
-  'templates/dashboard-page',
-  'templates/legal-page',
-  'templates/list-detail-page',
-  'templates/listing-page',
-  'templates/module-page',
-  'templates/profile-page',
-]);
+export const legacyPages: ReadonlySet<string> = new Set([]);
 
 /** The H3 blocks of a section: each heading with the text up to the next H3. */
 function blocks(body: string): { name: string; text: string }[] {

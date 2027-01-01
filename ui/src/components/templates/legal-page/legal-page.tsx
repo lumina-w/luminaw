@@ -1,23 +1,28 @@
-import type { ReactNode } from 'react';
+import type { ComponentProps, ReactNode } from 'react';
 import { cn } from '@/lib/cn';
 
-export interface LegalPageProps {
-  /** Usually a `PageHeader` with the last update date in `meta`. */
-  header: ReactNode;
-  /** The text, set in one reading column. */
+export interface LegalPageProps extends ComponentProps<'div'> {
+  /** The text, usually a Prose. */
   children: ReactNode;
-  /** Under the text: contact for questions, related documents. */
+  /** Who to ask, or other documents. */
   footer?: ReactNode;
-  className?: string;
+  /** The title and the date, usually a PageHeader. */
+  header: ReactNode;
 }
 
-/** Terms, privacy and other long documents: a header and one reading column. */
-export function LegalPage({ header, children, footer, className }: LegalPageProps) {
+/** A long document, such as the terms or the privacy policy, in one column. */
+export function LegalPage({ children, className, footer, header, ...props }: LegalPageProps) {
   return (
-    <div className={cn('w-page', 'w-legal-page', className)}>
+    <div className={cn('grid min-w-0 grid-cols-1 gap-(--w-gap-2xl)', className)} {...props}>
       {header}
-      <div className="w-legal-page__body">{children}</div>
-      {footer && <div className="w-legal-page__footer">{footer}</div>}
+      <div data-part="body" className="w-full max-w-(--w-layout-reading)">
+        {children}
+      </div>
+      {footer && (
+        <div data-part="footer" className="w-full max-w-(--w-layout-reading)">
+          {footer}
+        </div>
+      )}
     </div>
   );
 }

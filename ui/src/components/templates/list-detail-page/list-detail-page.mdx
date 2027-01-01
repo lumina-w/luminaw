@@ -1,0 +1,256 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import * as ListDetailPageStories from './list-detail-page.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
+import {
+  ComponentTokens,
+  DesktopPreview,
+  PracticeExample,
+  PropsTable,
+  ThemePreview,
+} from '@/foundations/blocks';
+
+<Meta of={ListDetailPageStories} />
+
+# ListDetailPage
+
+## Overview
+
+**Status:** `beta`
+
+A list and detail page shows records and the one chosen beside them. It puts a [PageHeader](?path=/docs/organisms-pageheader--docs) first, the filters, the list and a [Pagination](?path=/docs/molecules-pagination--docs).
+
+## When to use
+
+- **Look through records:** and read one without leaving the list.
+- **Records that need a whole page:** open them in their own page.
+- **Items of a public site:** Use [ListingPage](?path=/docs/templates-listingpage--docs) instead.
+
+## Anatomy
+
+1. **Title (optional):** with the button to create.
+2. **Filters (optional):** the search first.
+3. **List:** a [RecordList](?path=/docs/organisms-recordlist--docs) or a [DataTable](?path=/docs/organisms-datatable--docs).
+4. **Pages (optional):** under the list.
+5. **Detail (optional):** the record chosen.
+
+<ThemePreview of={ListDetailPageStories.Playground} layout="light" />
+
+## Variants
+
+### With a detail
+
+`detail` and `detailLabel`.
+
+**When to use:** people compare records.
+
+**When not to use:** the detail is long.
+
+<DesktopPreview of={ListDetailPageStories.Desktop} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap', token: '--w-gap-lg' }]} />
+
+### Only the list
+
+With no `detail`.
+
+**When to use:** nothing is chosen, or a record opens its page.
+
+**When not to use:** people go back and forth.
+
+<DesktopPreview of={ListDetailPageStories.DesktopList} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap', token: '--w-gap-lg' }]} />
+
+### With no title
+
+With no `header` and no `toolbar`.
+
+**When to use:** the list goes inside a module.
+
+**When not to use:** it is the whole page.
+
+<ThemePreview of={ListDetailPageStories.ListOnly} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'List', component: 'Molecules/SectionCard' }]} />
+
+## Sizes
+
+### Default
+
+It takes the width it is given.
+
+**When to use:** always.
+
+**When not to use:** a panel.
+
+<ThemePreview of={ListDetailPageStories.Playground} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap between parts', token: '--w-gap-2xl' }]} />
+
+## States
+
+### Nothing chosen
+
+The list takes the whole width.
+
+**When to use:** the person has just come.
+
+**When not to use:** one is chosen.
+
+<ThemePreview of={ListDetailPageStories.Playground} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Search', component: 'Molecules/SearchField' }]} />
+
+### One chosen
+
+The detail comes in.
+
+**When to use:** the person chooses one.
+
+**When not to use:** several are chosen; show what can be done with them.
+
+<ThemePreview of={ListDetailPageStories.WithDetail} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Detail', component: 'Molecules/SectionCard' }]} />
+
+### With pages
+
+`pagination` in the centre.
+
+**When to use:** the list has more than one page.
+
+**When not to use:** everything fits.
+
+<ThemePreview of={ListDetailPageStories.WithPages} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Pages', component: 'Molecules/Pagination' }]} />
+
+## Responsive
+
+The detail follows the width of the page.
+
+### Phone
+
+The detail goes under the list.
+
+**Applies:** container below 896 px.
+
+**Behaviour:** `stack`.
+
+<ThemePreview of={ListDetailPageStories.Playground} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap', token: '--w-gap-lg' }]} />
+
+### Tablet
+
+The same, with more room.
+
+**Applies:** container below 896 px.
+
+**Behaviour:** `stack`.
+
+<ThemePreview of={ListDetailPageStories.WithDetail} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap', token: '--w-gap-lg' }]} />
+
+### Desktop
+
+The detail goes beside the list and stays in view.
+
+**Applies:** container from 896 px.
+
+**Behaviour:** `split`.
+
+<DesktopPreview of={ListDetailPageStories.Desktop} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap', token: '--w-gap-lg' }]} />
+
+## Shared tokens
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap between filters', token: '--w-gap-md' }]} />
+
+## Props
+
+<PropsTable of={ListDetailPageStories} />
+
+The product keeps which record is chosen. A part that is not given leaves no space.
+
+## Accessibility
+
+- [1.3.1 Info and Relationships](https://www.w3.org/TR/WCAG22/#info-and-relationships). Structure shown visually is also in the markup. The detail is a region with its own name.
+- [1.3.2 Meaningful Sequence](https://www.w3.org/TR/WCAG22/#meaningful-sequence). The reading order keeps the meaning. The order is the one on screen: filters, list, pages and detail.
+
+ListDetailPage has no keyboard interaction.
+
+## Content
+
+- **Title:** the plural of the records: Clients.
+- **Name of the detail:** what it is: Client chosen.
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Mark the one chosen.
+        <PracticeExample>
+          <span>La Espiga, marked</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Leave the list equal.
+        <PracticeExample>
+          <span>Three equal rows</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Put the search first.
+        <PracticeExample>
+          <span>Name or city</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Hide it.
+        <PracticeExample>
+          <span>Search inside a menu</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Say how many pages there are.
+        <PracticeExample>
+          <span>Page 1 of 3</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Leave only arrows.
+        <PracticeExample>
+          <span>Two arrows</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Name the detail.
+        <PracticeExample>
+          <span>Client chosen</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Leave it with no name.
+        <PracticeExample>
+          <span>Panel</span>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>

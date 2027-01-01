@@ -1,53 +1,71 @@
-import type { ReactNode } from 'react';
-import { Heading } from '@/components/atoms/heading';
-import { Text } from '@/components/atoms/text';
+import type { ComponentProps, ReactNode } from 'react';
+import { Heading } from '@/components/atoms/heading/heading';
+import { Text } from '@/components/atoms/text/text';
 import { Card } from '@/components/molecules/card/card';
 import { cn } from '@/lib/cn';
 
-export interface AuthPanelProps {
-  /** The screen's only level-one heading ("Sign in", "Create your account"). */
-  title: ReactNode;
-  /** One sentence under the title: what this step asks for. */
-  description?: ReactNode;
-  /** Top row: the product's Logo on the left, language and theme toggles on the right. */
-  header?: ReactNode;
-  /** Under the content: legal links, a note, a way back. */
-  footer?: ReactNode;
-  /**
-   * `regular` hugs its form, at least `--w-layout-panel-narrow` wide (sign in, codes);
-   * `compact` is a fixed 1.375 times that width for the longer flows (sign up, recovery).
-   */
-  width?: 'regular' | 'compact';
+export interface AuthPanelProps extends Omit<ComponentProps<'section'>, 'title'> {
+  /** The form of this step. */
   children: ReactNode;
-  className?: string;
+  /** What this step asks for, in one sentence. */
+  description?: ReactNode;
+  /** The legal text or a way back, under a line. */
+  footer?: ReactNode;
+  /** The logo at the start and the language and the theme at the end. */
+  header?: ReactNode;
+  /** The only level 1 heading of the page. */
+  title: ReactNode;
+  /** `regular` for a short form and `compact`, wider, for one with two columns or a code. */
+  width?: 'regular' | 'compact';
 }
 
-/** The card every authentication screen sits in. The page centres it. */
+const widthClasses = {
+  regular: 'w-fit min-w-[min(var(--w-layout-panel-narrow),100%)]',
+  compact: 'w-[min(calc(var(--w-layout-panel-narrow)*1.375),100%)]',
+} as const;
+
+/** The card of every page before signing in; the page puts it in the centre. */
 export function AuthPanel({
-  title,
-  description,
-  header,
-  footer,
-  width = 'regular',
   children,
   className,
+  description,
+  footer,
+  header,
+  title,
+  width = 'regular',
+  ...props
 }: AuthPanelProps) {
   return (
     <Card
       asChild
       padding="spacious"
-      className={cn('w-auth-panel', `w-auth-panel--${width}`, className)}
+      className={cn(
+        'grid max-w-full grid-cols-1 gap-(--w-gap-2xl)',
+        widthClasses[width],
+        className,
+      )}
     >
-      <section>
-        {header && <div className="w-auth-panel__header">{header}</div>}
-        <div className="w-auth-panel__intro">
+      <section data-width={width} {...props}>
+        {header && (
+          <div
+            data-part="header"
+            className="flex flex-wrap items-center justify-between gap-(--w-gap-md)"
+          >
+            {header}
+          </div>
+        )}
+        <div className="grid gap-(--w-gap-xs)">
           <Heading level={1} variant="heading-md">
             {title}
           </Heading>
           {description && <Text tone="secondary">{description}</Text>}
         </div>
         {children}
-        {footer && <div className="w-auth-panel__footer">{footer}</div>}
+        {footer && (
+          <div data-part="footer" className="border-t border-border pt-(--w-inset-lg)">
+            {footer}
+          </div>
+        )}
       </section>
     </Card>
   );

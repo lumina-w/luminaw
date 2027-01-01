@@ -1,0 +1,271 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import * as AuthPanelStories from './auth-panel.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
+import {
+  ComponentTokens,
+  DesktopPreview,
+  PracticeExample,
+  PropsTable,
+  ThemePreview,
+} from '@/foundations/blocks';
+
+<Meta of={AuthPanelStories} />
+
+# AuthPanel
+
+## Overview
+
+**Status:** `beta`
+
+An auth panel is the [Card](?path=/docs/molecules-card--docs) of every page before signing in. It has the logo, a [Heading](?path=/docs/atoms-heading--docs), a sentence in [Text](?path=/docs/atoms-text--docs) and the form of the step.
+
+## When to use
+
+- **Sign in, create an account or recover it:** one step in each panel.
+- **A form after signing in:** Use [Form](?path=/docs/organisms-form--docs) instead.
+- **A question over the page:** Use [Dialog](?path=/docs/molecules-dialog--docs) instead.
+
+## Anatomy
+
+1. **Top (optional):** the logo, and the language and the theme.
+2. **Title:** what this step does.
+3. **Sentence (optional):** what it asks for.
+4. **Form:** one of the library.
+5. **End (optional):** help or the legal text, under a line.
+
+<ThemePreview of={AuthPanelStories.Playground} layout="light" />
+
+## Variants
+
+### With a form
+
+A [SignInForm](?path=/docs/organisms-signinform--docs) or any other.
+
+**When to use:** each step.
+
+**When not to use:** two steps at once.
+
+<ThemePreview of={AuthPanelStories.Playground} layout="rows" />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Card', component: 'Molecules/Card' },
+    { part: 'Title', component: 'Atoms/Heading', value: 'heading-md' },
+  ]}
+/>
+
+### With an end
+
+`footer`.
+
+**When to use:** people may need help.
+
+**When not to use:** the form already has the link.
+
+<ThemePreview of={AuthPanelStories.WithFooter} layout="rows" />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Line', token: '--w-color-border-default', utility: 'border-border' },
+    { part: 'Space over', token: '--w-inset-lg' },
+  ]}
+/>
+
+### Only the form
+
+With no `header` and no `description`.
+
+**When to use:** the page already has the logo.
+
+**When not to use:** nothing says whose page it is.
+
+<ThemePreview of={AuthPanelStories.FormOnly} layout="rows" />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Title', component: 'Atoms/Heading', value: 'heading-md' }]}
+/>
+
+## Sizes
+
+### Regular
+
+`width="regular"`, the default: at least 448 px.
+
+**When to use:** one column.
+
+**When not to use:** a code or two columns.
+
+<DesktopPreview of={AuthPanelStories.Desktop} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Smallest width', token: '--w-layout-panel-narrow' }]}
+/>
+
+### Compact
+
+`width="compact"`: 616 px.
+
+**When to use:** a code or two columns.
+
+**When not to use:** an email and a password.
+
+<DesktopPreview of={AuthPanelStories.DesktopCompact} />
+
+<ComponentTokens
+  componentColumn
+  rows={[{ part: 'Base of the width', token: '--w-layout-panel-narrow' }]}
+/>
+
+## States
+
+### Default
+
+Ready to write.
+
+**When to use:** always.
+
+**When not to use:** the session is loading; show a PageLoader.
+
+<ThemePreview of={AuthPanelStories.Playground} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Sentence', component: 'Atoms/Text' }]} />
+
+## Responsive
+
+It never gets wider than its container.
+
+### Phone
+
+It takes the whole width.
+
+**Applies:** container below 448 px.
+
+**Behaviour:** `fluid`.
+
+<ThemePreview of={AuthPanelStories.FormOnly} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap', token: '--w-gap-2xl' }]} />
+
+### Tablet
+
+It keeps its own width.
+
+**Applies:** container from 448 px.
+
+**Behaviour:** `fixed`.
+
+<ThemePreview of={AuthPanelStories.Compact} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap', token: '--w-gap-2xl' }]} />
+
+### Desktop
+
+The page puts it in the centre.
+
+**Applies:** window from 1024 px.
+
+**Behaviour:** `fixed`.
+
+<DesktopPreview of={AuthPanelStories.Desktop} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap', token: '--w-gap-2xl' }]} />
+
+## Shared tokens
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Gap between the title and the sentence', token: '--w-gap-xs' },
+    { part: 'Gap in the top', token: '--w-gap-md' },
+  ]}
+/>
+
+## Props
+
+<PropsTable of={AuthPanelStories} />
+
+The page puts the panel in the centre. The product changes the form and the title at each step.
+
+## Accessibility
+
+- [1.3.1 Info and Relationships](https://www.w3.org/TR/WCAG22/#info-and-relationships). Structure shown visually is also in the markup. The title is the level 1 heading of the page.
+- [1.3.2 Meaningful Sequence](https://www.w3.org/TR/WCAG22/#meaningful-sequence). The reading order keeps the meaning. The order is the one on screen: logo, title, sentence and form.
+
+AuthPanel has no keyboard interaction.
+
+## Content
+
+- **Title:** what the step does: Sign in.
+- **Sentence:** what to have at hand.
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Ask for one thing.
+        <PracticeExample>
+          <span>The code</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Ask for everything.
+        <PracticeExample>
+          <span>Code, name and address</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Say what the step does.
+        <PracticeExample>
+          <span>Recover your password</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Greet.
+        <PracticeExample>
+          <span>Welcome back</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Show whose page it is.
+        <PracticeExample>
+          <span>The logo</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Leave it blank.
+        <PracticeExample>
+          <span>A form alone</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Give a way back.
+        <PracticeExample>
+          <span>Go to sign in</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Leave people there.
+        <PracticeExample>
+          <span>No links</span>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>

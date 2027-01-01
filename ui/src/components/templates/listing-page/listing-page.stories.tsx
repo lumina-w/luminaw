@@ -1,70 +1,84 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { useState } from 'react';
-import { Row } from '@/components/molecules/row/row';
 import { FilterBar } from '@/components/molecules/filter-bar';
-import { Pagination } from '@/components/molecules/pagination/pagination';
-import { SectionCard } from '@/components/molecules/section-card/section-card';
-import { PageHeader } from '@/components/organisms/page-header/page-header';
-import { Modes } from '@/components/story-kit';
-import { ListingPage } from '@/components/templates/listing-page/listing-page';
+import { Pagination } from '@/components/molecules/pagination';
+import { Row } from '@/components/molecules/row';
+import { SectionCard } from '@/components/molecules/section-card';
+import { PageHeader } from '@/components/organisms/page-header';
+import { deviceFrame } from '@/foundations/desktop-frame';
+import { ListingPage } from '@/components/templates/listing-page';
 
+const featured = <SectionCard title="This week">Five questions before each release</SectionCard>;
+
+const pagination = (
+  <Pagination
+    page={1}
+    pageCount={3}
+    onPageChange={() => undefined}
+    label="Pages"
+    previousLabel="Previous"
+    nextLabel="Next"
+    firstPageReason="This is the first page"
+    lastPageReason="This is the last page"
+    pageLabel={(page) => `Page ${page}`}
+    status="Page 1 of 3"
+  />
+);
+
+// Only Docs and Playground are listed; the other stories are tested and shown by the Docs page.
 const meta = {
   title: 'Templates/ListingPage',
-  tags: ['experimental'],
   component: ListingPage,
-  parameters: { layout: 'fullscreen' },
-  args: { children: null },
+  tags: ['beta'],
+  args: {
+    header: <PageHeader size="lg" title="Blog" description="Notes on backend and security." />,
+    toolbar: (
+      <FilterBar
+        label="Topics"
+        items={[
+          { value: 'security', label: 'Security' },
+          { value: 'backend', label: 'Backend' },
+        ]}
+        selected={['security']}
+        onChange={() => undefined}
+      />
+    ),
+    children: (
+      <SectionCard title="Articles">
+        <Row label="Security">How to check who can use an API</Row>
+        <Row label="Backend">Queues that lose no message</Row>
+      </SectionCard>
+    ),
+  },
+  argTypes: {
+    after: { control: false },
+    children: { control: false },
+    featured: { control: false },
+    header: { control: false },
+    pagination: { control: false },
+    toolbar: { control: false },
+  },
+  decorators: [
+    deviceFrame('relative w-full max-w-sm translate-x-0 p-4', { className: 'p-8', height: 'auto' }),
+  ],
 } satisfies Meta<typeof ListingPage>;
+
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-function Listing() {
-  const [selected, setSelected] = useState<string[]>([]);
-  const [page, setPage] = useState(1);
-  return (
-    <ListingPage
-      header={<PageHeader size="lg" title="Blog" description="Notas de backend y AppSec." />}
-      featured={<SectionCard title="Destacado">Cómo revisar los permisos de una API</SectionCard>}
-      toolbar={
-        <FilterBar
-          label="Categorías"
-          items={[
-            { value: 'security', label: 'Seguridad' },
-            { value: 'backend', label: 'Backend' },
-          ]}
-          selected={selected}
-          onChange={setSelected}
-        />
-      }
-      stickyToolbar
-      pagination={
-        <Pagination
-          page={page}
-          pageCount={3}
-          onPageChange={setPage}
-          label="Páginas"
-          previousLabel="Anterior"
-          nextLabel="Siguiente"
-          firstPageReason="Ya estás en la primera página"
-          lastPageReason="Ya estás en la última página"
-          pageLabel={(number) => `Página ${number}`}
-          status={`Página ${page} de 3`}
-        />
-      }
-    >
-      <SectionCard title="Artículos">
-        <Row label="Seguridad">Cómo revisar los permisos de una API</Row>
-        <Row label="Backend">Colas de trabajo sin perder mensajes</Row>
-      </SectionCard>
-    </ListingPage>
-  );
-}
+export const Playground: Story = {};
 
-/** Header, featured item, sticky filters, items and pagination; only the items are required. */
-export const Default: Story = {
-  render: () => (
-    <Modes stacked>
-      <Listing />
-    </Modes>
-  ),
+export const WithFeatured: Story = { tags: ['!dev'], args: { featured } };
+export const WithPages: Story = { tags: ['!dev'], args: { pagination } };
+export const WithAfter: Story = {
+  tags: ['!dev'],
+  args: {
+    after: <SectionCard title="News by email">One letter a month, with no ads.</SectionCard>,
+  },
+};
+export const StickyFilters: Story = { tags: ['!dev'], args: { stickyToolbar: true } };
+export const ItemsOnly: Story = { tags: ['!dev'], args: { header: undefined, toolbar: undefined } };
+export const Desktop: Story = {
+  tags: ['!dev'],
+  parameters: { desktop: true },
+  args: { featured, pagination },
 };

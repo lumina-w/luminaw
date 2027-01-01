@@ -1,0 +1,248 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import * as ModulePageStories from './module-page.stories'; // allow-parent-path: Storybook's indexer resolves the CSF file of of={} without aliases
+import {
+  ComponentTokens,
+  DesktopPreview,
+  PracticeExample,
+  PropsTable,
+  ThemePreview,
+} from '@/foundations/blocks';
+
+<Meta of={ModulePageStories} />
+
+# ModulePage
+
+## Overview
+
+**Status:** `beta`
+
+A module page shows one module of an app. It puts a [PageHeader](?path=/docs/organisms-pageheader--docs) first, then the messages, the parts in [Tabs](?path=/docs/molecules-tabs--docs) and the links to help.
+
+## When to use
+
+- **A module with several parts:** each one in a tab.
+- **The first page of the app:** Use [DashboardPage](?path=/docs/templates-dashboardpage--docs) instead.
+- **Records with a detail:** Use [ListDetailPage](?path=/docs/templates-listdetailpage--docs) instead.
+
+## Anatomy
+
+1. **Title (optional):** with the main action.
+2. **Messages (optional):** about this module.
+3. **Parts:** what the module is for.
+4. **End (optional):** help and related modules.
+
+<ThemePreview of={ModulePageStories.Playground} layout="light" />
+
+## Variants
+
+### Complete
+
+With `header`.
+
+**When to use:** the page stands alone.
+
+**When not to use:** it goes inside another one with a title.
+
+<ThemePreview of={ModulePageStories.Playground} layout="rows" />
+
+<ComponentTokens
+  componentColumn
+  rows={[
+    { part: 'Title', component: 'Organisms/PageHeader' },
+    { part: 'Parts', component: 'Molecules/Tabs' },
+  ]}
+/>
+
+### Only the parts
+
+With no `header`.
+
+**When to use:** the title is already on the page.
+
+**When not to use:** nothing says where the person is.
+
+<ThemePreview of={ModulePageStories.Alone} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Part', component: 'Molecules/SectionCard' }]} />
+
+## Sizes
+
+### Default
+
+It takes the width it is given.
+
+**When to use:** always.
+
+**When not to use:** a panel; use a [SectionCard](?path=/docs/molecules-sectioncard--docs).
+
+<ThemePreview of={ModulePageStories.Playground} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap between parts', token: '--w-gap-2xl' }]} />
+
+## States
+
+### Default
+
+At rest.
+
+**When to use:** always.
+
+**When not to use:** it is loading; show a [DataState](?path=/docs/molecules-datastate--docs) in the part.
+
+<ThemePreview of={ModulePageStories.Playground} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap between parts', token: '--w-gap-2xl' }]} />
+
+### With a message
+
+`notices` under the title.
+
+**When to use:** something is late or waits.
+
+**When not to use:** the message is about the whole app.
+
+<ThemePreview of={ModulePageStories.WithNotice} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Message', component: 'Molecules/Notice' }]} />
+
+### With help
+
+`footer` under the parts.
+
+**When to use:** people ask how it works.
+
+**When not to use:** the help is about one field.
+
+<ThemePreview of={ModulePageStories.WithHelp} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Link', component: 'Atoms/Link' }]} />
+
+## Responsive
+
+One column at every width; each part follows its own width.
+
+### Phone
+
+The actions go under the title.
+
+**Applies:** window below 768 px.
+
+**Behaviour:** `stack`.
+
+<ThemePreview of={ModulePageStories.Playground} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap', token: '--w-gap-2xl' }]} />
+
+### Tablet
+
+The actions go beside the title.
+
+**Applies:** window from 768 to 1023 px.
+
+**Behaviour:** `stack`.
+
+<ThemePreview of={ModulePageStories.WithNotice} layout="rows" />
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap', token: '--w-gap-2xl' }]} />
+
+### Desktop
+
+The same.
+
+**Applies:** window from 1024 px.
+
+**Behaviour:** `stack`.
+
+<DesktopPreview of={ModulePageStories.Desktop} />
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap', token: '--w-gap-2xl' }]} />
+
+## Shared tokens
+
+<ComponentTokens componentColumn rows={[{ part: 'Gap between messages', token: '--w-gap-md' }]} />
+
+## Props
+
+<PropsTable of={ModulePageStories} />
+
+Each part takes any content. A part that is not given leaves no space.
+
+## Accessibility
+
+- [1.3.2 Meaningful Sequence](https://www.w3.org/TR/WCAG22/#meaningful-sequence). The reading order keeps the meaning. The order is the one on screen: title, messages, parts and help.
+
+ModulePage has no keyboard interaction.
+
+## Content
+
+- **Title:** the name in the menu: Sales.
+- **Help:** what the person will learn.
+
+## Do and don't
+
+<table>
+  <thead>
+    <tr>
+      <th>Do</th>
+      <th>Don't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Use the name of the menu.
+        <PracticeExample>
+          <span>Sales</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Change it.
+        <PracticeExample>
+          <span>Commercial management area</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Put one main action.
+        <PracticeExample>
+          <span>New sale</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Put four.
+        <PracticeExample>
+          <span>New, import, export and share</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Say what is late.
+        <PracticeExample>
+          <span>Two calls are late</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Be vague.
+        <PracticeExample>
+          <span>There are pending things</span>
+        </PracticeExample>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Split a long module.
+        <PracticeExample>
+          <span>Open, Clients</span>
+        </PracticeExample>
+      </td>
+      <td>
+        Leave it in one page.
+        <PracticeExample>
+          <span>Nine sections in a row</span>
+        </PracticeExample>
+      </td>
+    </tr>
+  </tbody>
+</table>

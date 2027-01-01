@@ -1,54 +1,78 @@
-import type { ReactNode } from 'react';
+import type { ComponentProps, ReactNode } from 'react';
 import { cn } from '@/lib/cn';
 
-export interface ArticlePageProps {
-  /** A reading progress bar fixed at the top. */
-  progress?: ReactNode;
-  /** Usually a `PageHeader` with the byline in `meta` and the share actions in `actions`. */
-  header: ReactNode;
-  /** A full-width cover under the header (`Figure`). */
-  cover?: ReactNode;
-  /** The table of contents, a left rail from the large breakpoint, above the body below it. */
-  toc?: ReactNode;
-  /** The article body. */
-  children: ReactNode;
-  /** A right rail from the large breakpoint (author, share, related posts), after the body below it. */
-  aside?: ReactNode;
-  /** Under the article, full width: comments, newsletter, more posts. */
+export interface ArticlePageProps extends ComponentProps<'article'> {
+  /** What follows the article, in the whole width: comments, more posts. */
   after?: ReactNode;
-  className?: string;
+  /** What goes beside the text, or after it when there is no room: the author. */
+  aside?: ReactNode;
+  /** The text, usually a Prose. */
+  children: ReactNode;
+  /** The image under the title, usually a Figure. */
+  cover?: ReactNode;
+  /** The title and the facts, usually an ArticleHeader. */
+  header: ReactNode;
+  /** How much is read, usually a ReadingProgress. */
+  progress?: ReactNode;
+  /** The headings, usually a TableOfContents; it goes before the text when there is no room. */
+  toc?: ReactNode;
 }
 
-/** A long read: header, cover, optional side rails, the body and what follows it. */
+const sticky =
+  '@4xl:sticky @4xl:top-[calc(var(--w-layout-header-height)+var(--w-offset-lg))] @4xl:self-start';
+
+/** A long read, with what helps to follow it at both sides. */
 export function ArticlePage({
-  progress,
-  header,
-  cover,
-  toc,
-  children,
-  aside,
   after,
+  aside,
+  children,
   className,
+  cover,
+  header,
+  progress,
+  toc,
+  ...props
 }: ArticlePageProps) {
   return (
-    <article
-      className={cn(
-        'w-page',
-        'w-article-page',
-        toc != null && toc !== false ? 'w-article-page--toc' : undefined,
-        aside != null && aside !== false ? 'w-article-page--aside' : undefined,
-        className,
+    <article className={cn('grid min-w-0 grid-cols-1 gap-(--w-gap-2xl)', className)} {...props}>
+      {progress && (
+        <div data-part="progress" className="fixed inset-x-0 top-0 z-(--w-z-index-floating)">
+          {progress}
+        </div>
       )}
-    >
-      {progress && <div className="w-article-page__progress">{progress}</div>}
       {header}
-      {cover && <div className="w-article-page__cover">{cover}</div>}
-      <div className="w-article-page__layout">
-        {toc && <nav className="w-article-page__toc">{toc}</nav>}
-        <div className="w-article-page__body">{children}</div>
-        {aside && <aside className="w-article-page__aside">{aside}</aside>}
+      {cover && <div data-part="cover">{cover}</div>}
+      <div className="@container min-w-0">
+        <div
+          data-part="layout"
+          className={cn(
+            'grid grid-cols-1 gap-(--w-gap-3xl) @4xl:justify-center',
+            !aside &&
+              Boolean(toc) &&
+              '@4xl:grid-cols-[var(--w-layout-rail)_minmax(0,var(--w-layout-reading))]',
+            !toc &&
+              Boolean(aside) &&
+              '@4xl:grid-cols-[minmax(0,var(--w-layout-reading))_var(--w-layout-rail)]',
+            Boolean(toc && aside) &&
+              '@4xl:grid-cols-[var(--w-layout-rail)_minmax(0,var(--w-layout-reading))_var(--w-layout-rail)]',
+          )}
+        >
+          {toc && (
+            <div data-part="toc" className={sticky}>
+              {toc}
+            </div>
+          )}
+          <div data-part="body" className="max-w-(--w-layout-reading) min-w-0">
+            {children}
+          </div>
+          {aside && <aside className={cn('min-w-0', sticky)}>{aside}</aside>}
+        </div>
       </div>
-      {after && <div className="w-article-page__after">{after}</div>}
+      {after && (
+        <div data-part="after" className="grid grid-cols-1 gap-(--w-layout-section-compact)">
+          {after}
+        </div>
+      )}
     </article>
   );
 }
