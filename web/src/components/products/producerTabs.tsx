@@ -6,7 +6,7 @@ import {
   EmptyState,
   Heading,
   Row,
-  Stat,
+  StatGrid,
   StatusBadge,
   Text,
   Link,
@@ -252,17 +252,17 @@ export function producerTabs({ snapshot, t, locale }: ProducerTabsInput): TabIte
             </StatusBadge>
           </div>
           {snapshot.accounts && (
-            <div className="grid gap-(--w-space-4) sm:grid-cols-3">
-              <Stat
-                label={t.products.accountsTotal}
-                value={numbers.format(snapshot.accounts.total)}
-              />
-              <Stat
-                label={t.products.accountsActive}
-                value={numbers.format(snapshot.accounts.active)}
-              />
-              <Stat label={c.accountsDeleted} value={numbers.format(snapshot.accounts.deleted)} />
-            </div>
+            <StatGrid
+              framed={false}
+              items={[
+                { label: t.products.accountsTotal, value: numbers.format(snapshot.accounts.total) },
+                {
+                  label: t.products.accountsActive,
+                  value: numbers.format(snapshot.accounts.active),
+                },
+                { label: c.accountsDeleted, value: numbers.format(snapshot.accounts.deleted) },
+              ]}
+            />
           )}
           <Section title={c.activity}>
             {activity ? (
@@ -270,24 +270,23 @@ export function producerTabs({ snapshot, t, locale }: ProducerTabsInput): TabIte
                 <Text variant="caption" tone="secondary">
                   {c.activityAsOf} {day(activity.date)}
                 </Text>
-                <div className="grid gap-(--w-space-4) sm:grid-cols-3">
-                  <Stat
-                    label={c.registeredUsers}
-                    value={numbers.format(activity.registered_users)}
-                  />
-                  <Stat label={c.newUsers} value={numbers.format(activity.new_users)} />
-                  <Stat label={c.activeDay} value={numbers.format(activity.active_users_1d)} />
-                  <Stat label={c.activeWeek} value={numbers.format(activity.active_users_7d)} />
-                  <Stat label={c.activeMonth} value={numbers.format(activity.active_users_30d)} />
-                  <Stat
-                    label={c.activeAccounts}
-                    value={
-                      activity.active_accounts_30d === null
-                        ? empty
-                        : numbers.format(activity.active_accounts_30d)
-                    }
-                  />
-                </div>
+                <StatGrid
+                  framed={false}
+                  items={[
+                    { label: c.registeredUsers, value: numbers.format(activity.registered_users) },
+                    { label: c.newUsers, value: numbers.format(activity.new_users) },
+                    { label: c.activeDay, value: numbers.format(activity.active_users_1d) },
+                    { label: c.activeWeek, value: numbers.format(activity.active_users_7d) },
+                    { label: c.activeMonth, value: numbers.format(activity.active_users_30d) },
+                    {
+                      label: c.activeAccounts,
+                      value:
+                        activity.active_accounts_30d === null
+                          ? empty
+                          : numbers.format(activity.active_accounts_30d),
+                    },
+                  ]}
+                />
               </>
             ) : (
               <Text variant="body-sm">{c.noActivity}</Text>

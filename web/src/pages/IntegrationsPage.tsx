@@ -9,6 +9,7 @@ import {
   Heading,
   Notice,
   Row,
+  SectionCard,
   SectionHeader,
   StatusBadge,
   Text,
@@ -105,69 +106,66 @@ export function IntegrationsPage() {
             )}
           </section>
 
-          <Card asChild className="grid min-w-0 gap-(--w-space-3)">
-            <section>
-              <SectionHeader title={t.integrations.recentRuns} variant="heading-xs" />
-              {data.runs.length === 0 ? (
-                <EmptyState title={t.common.empty} level={3} />
-              ) : (
-                <ul>
-                  {data.runs.map((run) => (
-                    <li key={run.id}>
-                      <Row
-                        className="flex-wrap wrap-anywhere"
-                        label={<Code>{run.source_slug}</Code>}
-                        actions={
-                          <StatusBadge
-                            tone={
-                              run.status === 'succeeded'
-                                ? 'success'
-                                : run.status === 'failed'
-                                  ? 'danger'
-                                  : 'info'
-                            }
-                          >
-                            {statusLabels[run.status] ?? run.status}
-                          </StatusBadge>
-                        }
-                      >
-                        <dl className="flex flex-wrap gap-x-(--w-space-6) gap-y-(--w-space-2)">
-                          <div>
-                            <dt>
-                              <Text asChild variant="caption" tone="secondary">
-                                <span>{t.integrations.kind}</span>
-                              </Text>
-                            </dt>
-                            <dd>
-                              <Text asChild variant="body-sm">
-                                <span>{kindLabels[run.kind] ?? run.kind}</span>
-                              </Text>
-                            </dd>
-                          </div>
-                          <div>
-                            <dt>
-                              <Text asChild variant="caption" tone="secondary">
-                                <span>{t.integrations.startedAt}</span>
-                              </Text>
-                            </dt>
-                            <dd>
-                              <Text asChild variant="body-sm">
-                                <span>
-                                  <time dateTime={run.started_at}>
-                                    {dates.format(new Date(run.started_at))}
-                                  </time>
-                                </span>
-                              </Text>
-                            </dd>
-                          </div>
-                        </dl>
-                      </Row>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </section>
-          </Card>
+          <SectionCard title={t.integrations.recentRuns} className="min-w-0">
+            {data.runs.length === 0 ? (
+              <EmptyState title={t.common.empty} level={3} />
+            ) : (
+              <ul>
+                {data.runs.map((run) => (
+                  <li key={run.id}>
+                    <Row
+                      className="flex-wrap wrap-anywhere"
+                      label={<Code>{run.source_slug}</Code>}
+                      actions={
+                        <StatusBadge
+                          tone={
+                            run.status === 'succeeded'
+                              ? 'success'
+                              : run.status === 'failed'
+                                ? 'danger'
+                                : 'info'
+                          }
+                        >
+                          {statusLabels[run.status] ?? run.status}
+                        </StatusBadge>
+                      }
+                    >
+                      <dl className="flex flex-wrap gap-x-(--w-space-6) gap-y-(--w-space-2)">
+                        <div>
+                          <dt>
+                            <Text asChild variant="caption" tone="secondary">
+                              <span>{t.integrations.kind}</span>
+                            </Text>
+                          </dt>
+                          <dd>
+                            <Text asChild variant="body-sm">
+                              <span>{kindLabels[run.kind] ?? run.kind}</span>
+                            </Text>
+                          </dd>
+                        </div>
+                        <div>
+                          <dt>
+                            <Text asChild variant="caption" tone="secondary">
+                              <span>{t.integrations.startedAt}</span>
+                            </Text>
+                          </dt>
+                          <dd>
+                            <Text asChild variant="body-sm">
+                              <span>
+                                <time dateTime={run.started_at}>
+                                  {dates.format(new Date(run.started_at))}
+                                </time>
+                              </span>
+                            </Text>
+                          </dd>
+                        </div>
+                      </dl>
+                    </Row>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </SectionCard>
         </>
       )}
     </div>

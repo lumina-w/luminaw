@@ -20,7 +20,7 @@ import {
   Input,
   Notice,
   Row,
-  Stat,
+  StatGrid,
   StatusBadge,
   Text,
   type StatusTone,
@@ -89,24 +89,27 @@ function SatisfactionStats({ data }: { data: SatisfactionSummary }) {
   const s = t.phase5.support;
   const none = t.phase5.marketing.notApplicable;
   return (
-    <div className="grid gap-(--w-space-4) sm:grid-cols-3">
-      <Stat
-        label={s.csatShare}
-        value={percent(data.csat_satisfied_share) ?? none}
-        note={s.responses.replace('{count}', String(data.csat_responses))}
-      />
-      <Stat
-        label={s.csatAverage}
-        value={data.csat_average === null ? none : String(data.csat_average)}
-      />
-      <Stat
-        label={s.nps}
-        value={data.nps === null ? none : String(data.nps)}
-        note={s.npsDetail
-          .replace('{promoters}', String(data.promoters))
-          .replace('{detractors}', String(data.detractors))}
-      />
-    </div>
+    <StatGrid
+      framed={false}
+      items={[
+        {
+          label: s.csatShare,
+          value: percent(data.csat_satisfied_share) ?? none,
+          note: s.responses.replace('{count}', String(data.csat_responses)),
+        },
+        {
+          label: s.csatAverage,
+          value: data.csat_average === null ? none : String(data.csat_average),
+        },
+        {
+          label: s.nps,
+          value: data.nps === null ? none : String(data.nps),
+          note: s.npsDetail
+            .replace('{promoters}', String(data.promoters))
+            .replace('{detractors}', String(data.detractors)),
+        },
+      ]}
+    />
   );
 }
 
@@ -119,29 +122,31 @@ export function SupportOverviewPage() {
   if (failed || !data) return <Notice tone="danger">{t.work.loadError}</Notice>;
   return (
     <div className="grid gap-(--w-space-6)">
-      <div className="grid gap-(--w-space-4) sm:grid-cols-2 lg:grid-cols-4">
-        <Stat
-          label={s.openTickets}
-          value={String(data.open)}
-          note={PRIORITIES.filter((key) => data.by_priority[key])
-            .map((key) => `${data.by_priority[key]} ${s.priorities[key].toLowerCase()}`)
-            .join(', ')}
-        />
-        <Stat label={s.missed} value={String(data.breached_open)} />
-        <Stat label={s.created30} value={String(data.created_30d)} />
-        <Stat label={s.resolved30} value={String(data.resolved_30d)} />
-        <Stat
-          label={s.medianResponse}
-          value={
-            data.median_first_response_hours === null
-              ? t.phase5.marketing.notApplicable
-              : s.hours.replace('{hours}', String(data.median_first_response_hours))
-          }
-        />
-        <Stat label={s.onboardingsActive} value={String(data.onboardings_active)} />
-        <Stat label={s.highRisk} value={String(data.churn_risk.high ?? 0)} />
-        <Stat label={s.cancellationsOpen} value={String(data.cancellations_open)} />
-      </div>
+      <StatGrid
+        framed={false}
+        items={[
+          {
+            label: s.openTickets,
+            value: String(data.open),
+            note: PRIORITIES.filter((key) => data.by_priority[key])
+              .map((key) => `${data.by_priority[key]} ${s.priorities[key].toLowerCase()}`)
+              .join(', '),
+          },
+          { label: s.missed, value: String(data.breached_open) },
+          { label: s.created30, value: String(data.created_30d) },
+          { label: s.resolved30, value: String(data.resolved_30d) },
+          {
+            label: s.medianResponse,
+            value:
+              data.median_first_response_hours === null
+                ? t.phase5.marketing.notApplicable
+                : s.hours.replace('{hours}', String(data.median_first_response_hours)),
+          },
+          { label: s.onboardingsActive, value: String(data.onboardings_active) },
+          { label: s.highRisk, value: String(data.churn_risk.high ?? 0) },
+          { label: s.cancellationsOpen, value: String(data.cancellations_open) },
+        ]}
+      />
       <section className="grid gap-(--w-space-3)">
         <Heading level={2} variant="heading-sm">
           {s.satisfaction30}

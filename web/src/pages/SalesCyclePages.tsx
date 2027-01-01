@@ -3,12 +3,11 @@ import { useState } from 'react';
 import {
   Badge,
   Button,
-  Card,
   Dialog,
   Field,
-  Heading,
   Notice,
   Row,
+  SectionCard,
   Select,
   StatusBadge,
   Text,
@@ -129,89 +128,69 @@ export function SalesOverviewPage() {
 
   return (
     <div className="grid gap-(--w-space-4) lg:grid-cols-2">
-      <Card asChild className="grid gap-(--w-space-2) wrap-anywhere">
-        <section>
-          <Heading level={2} variant="heading-xs">
-            {c.pipeline}
-          </Heading>
-          <Row label={c.openOpportunities}>
-            <Text variant="body-sm">{String(data.pipeline.open)}</Text>
-          </Row>
-          <Row label={c.pipelineValue}>
-            <Text variant="body-sm">{perCurrency(locale, data.pipeline.value)}</Text>
-          </Row>
-          <Row label={c.byKind}>
-            <Text variant="body-sm">
-              {Object.entries(data.pipeline.by_kind)
-                .map(([kind, count]) => `${c.kinds[kind as Opportunity['kind']] ?? kind}: ${count}`)
-                .join(' · ') || c.noData}
-            </Text>
-          </Row>
-        </section>
-      </Card>
-      <Card asChild className="grid gap-(--w-space-2) wrap-anywhere">
-        <section>
-          <Heading level={2} variant="heading-xs">
-            {c.conversion}
-          </Heading>
-          <Row label={c.conversionRate}>
-            <Text variant="body-sm">{rate}</Text>
-          </Row>
-          <Row label={c.wonLost}>
-            <Text variant="body-sm">{`${data.conversion_90d.won} / ${data.conversion_90d.lost}`}</Text>
-          </Row>
-          <Row label={c.upcomingDemos}>
-            <Text variant="body-sm">{String(data.demos_upcoming)}</Text>
-          </Row>
-        </section>
-      </Card>
-      <Card asChild className="grid gap-(--w-space-2) wrap-anywhere">
-        <section>
-          <Heading level={2} variant="heading-xs">
-            {c.proposals}
-          </Heading>
-          {Object.keys(data.proposals).length === 0 ? (
-            <Text variant="body-sm" tone="secondary">
-              {c.noData}
-            </Text>
-          ) : (
-            Object.entries(data.proposals).map(([status, count]) => (
-              <Row key={status} label={c.proposalStatus[status as ProposalStatus] ?? status}>
-                <Text variant="body-sm">{String(count)}</Text>
-              </Row>
-            ))
-          )}
-        </section>
-      </Card>
-      <Card asChild className="grid gap-(--w-space-2) wrap-anywhere">
-        <section>
-          <Heading level={2} variant="heading-xs">
-            {c.contracts}
-          </Heading>
-          <Row label={c.activeContracts}>
-            <Text variant="body-sm">{String(data.contracts.active)}</Text>
-          </Row>
-          <Row label={c.contractValue}>
-            <Text variant="body-sm">{perCurrency(locale, data.contracts.value)}</Text>
-          </Row>
-          <Text variant="label-md">{c.renewals60}</Text>
-          {data.contracts.renewals_60d.length === 0 ? (
-            <Text variant="body-sm" tone="secondary">
-              {c.noRenewals}
-            </Text>
-          ) : (
-            <ul className="grid gap-(--w-space-1)">
-              {data.contracts.renewals_60d.map((item) => (
-                <li key={item.id}>
-                  <Text variant="caption">
-                    {`${dates.format(new Date(`${item.renewal_date}T12:00:00`))} · ${item.title} · ${item.client} · ${money(locale, item.value, item.currency)}`}
-                  </Text>
-                </li>
-              ))}
-            </ul>
-          )}
-        </section>
-      </Card>
+      <SectionCard title={c.pipeline} className="wrap-anywhere">
+        <Row label={c.openOpportunities}>
+          <Text variant="body-sm">{String(data.pipeline.open)}</Text>
+        </Row>
+        <Row label={c.pipelineValue}>
+          <Text variant="body-sm">{perCurrency(locale, data.pipeline.value)}</Text>
+        </Row>
+        <Row label={c.byKind}>
+          <Text variant="body-sm">
+            {Object.entries(data.pipeline.by_kind)
+              .map(([kind, count]) => `${c.kinds[kind as Opportunity['kind']] ?? kind}: ${count}`)
+              .join(' · ') || c.noData}
+          </Text>
+        </Row>
+      </SectionCard>
+      <SectionCard title={c.conversion} className="wrap-anywhere">
+        <Row label={c.conversionRate}>
+          <Text variant="body-sm">{rate}</Text>
+        </Row>
+        <Row label={c.wonLost}>
+          <Text variant="body-sm">{`${data.conversion_90d.won} / ${data.conversion_90d.lost}`}</Text>
+        </Row>
+        <Row label={c.upcomingDemos}>
+          <Text variant="body-sm">{String(data.demos_upcoming)}</Text>
+        </Row>
+      </SectionCard>
+      <SectionCard title={c.proposals} className="wrap-anywhere">
+        {Object.keys(data.proposals).length === 0 ? (
+          <Text variant="body-sm" tone="secondary">
+            {c.noData}
+          </Text>
+        ) : (
+          Object.entries(data.proposals).map(([status, count]) => (
+            <Row key={status} label={c.proposalStatus[status as ProposalStatus] ?? status}>
+              <Text variant="body-sm">{String(count)}</Text>
+            </Row>
+          ))
+        )}
+      </SectionCard>
+      <SectionCard title={c.contracts} className="wrap-anywhere">
+        <Row label={c.activeContracts}>
+          <Text variant="body-sm">{String(data.contracts.active)}</Text>
+        </Row>
+        <Row label={c.contractValue}>
+          <Text variant="body-sm">{perCurrency(locale, data.contracts.value)}</Text>
+        </Row>
+        <Text variant="label-md">{c.renewals60}</Text>
+        {data.contracts.renewals_60d.length === 0 ? (
+          <Text variant="body-sm" tone="secondary">
+            {c.noRenewals}
+          </Text>
+        ) : (
+          <ul className="grid gap-(--w-space-1)">
+            {data.contracts.renewals_60d.map((item) => (
+              <li key={item.id}>
+                <Text variant="caption">
+                  {`${dates.format(new Date(`${item.renewal_date}T12:00:00`))} · ${item.title} · ${item.client} · ${money(locale, item.value, item.currency)}`}
+                </Text>
+              </li>
+            ))}
+          </ul>
+        )}
+      </SectionCard>
     </div>
   );
 }

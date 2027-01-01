@@ -10,7 +10,7 @@ import {
   Input,
   Notice,
   Row,
-  Stat,
+  StatGrid,
   StatusBadge,
   Text,
   type StatusTone,
@@ -513,24 +513,25 @@ export function AICostsPage() {
         <LoadingPage />
       ) : (
         <>
-          <div className="grid gap-(--w-space-4) sm:grid-cols-2">
-            <Stat
-              label={a.spend}
-              value={`${data.spend_usd} USD`}
-              note={
-                data.budget_usd
+          <StatGrid
+            framed={false}
+            items={[
+              {
+                label: a.spend,
+                value: `${data.spend_usd} USD`,
+                note: data.budget_usd
                   ? a.ofBudget
                       .replace('{share}', share(data.budget_share) ?? '')
                       .replace('{budget}', data.budget_usd)
-                  : a.noBudget
-              }
-            />
-            <Stat
-              label={a.cacheSaving}
-              value={`${data.cache_saving_usd} USD`}
-              note={a.cacheTokens.replace('{tokens}', String(data.cache_read_tokens))}
-            />
-          </div>
+                  : a.noBudget,
+              },
+              {
+                label: a.cacheSaving,
+                value: `${data.cache_saving_usd} USD`,
+                note: a.cacheTokens.replace('{tokens}', String(data.cache_read_tokens)),
+              },
+            ]}
+          />
           <CompanyBudget
             key={data.budget_usd ?? 'none'}
             value={data.budget_usd}

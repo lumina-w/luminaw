@@ -8,6 +8,7 @@ import {
   Heading,
   Notice,
   Row,
+  SectionCard,
   StatusBadge,
   Text,
   type StatusTone,
@@ -75,79 +76,59 @@ export function FinanceOverviewPage() {
 
   return (
     <div className="grid gap-(--w-space-4) lg:grid-cols-2">
-      <Card asChild className="grid gap-(--w-space-2) wrap-anywhere">
-        <section>
-          <Heading level={2} variant="heading-xs">
-            {f.income}
-          </Heading>
-          <Row label={f.invoices}>
-            <Text variant="body-sm">{totals(data.income.invoices)}</Text>
+      <SectionCard title={f.income} className="wrap-anywhere">
+        <Row label={f.invoices}>
+          <Text variant="body-sm">{totals(data.income.invoices)}</Text>
+        </Row>
+        <Row label={f.subscriptions}>
+          <Text variant="body-sm">{totals(data.income.subscriptions)}</Text>
+        </Row>
+        <Row label={f.totalCop}>
+          <Text variant="label-md">{cop(data.income.cop)}</Text>
+        </Row>
+        <Unconverted value={data.income.invoices} />
+      </SectionCard>
+      <SectionCard title={f.costs} className="wrap-anywhere">
+        <Row label={f.expenses}>
+          <Text variant="body-sm">{totals(data.costs.expenses)}</Text>
+        </Row>
+        <Row label={f.operating}>
+          <Text variant="body-sm">{totals(data.costs.operating)}</Text>
+        </Row>
+        <Row label={f.totalCop}>
+          <Text variant="label-md">{cop(data.costs.cop)}</Text>
+        </Row>
+        <Unconverted value={data.costs.operating} />
+      </SectionCard>
+      <SectionCard title={f.result} className="wrap-anywhere">
+        <Row label={f.net}>
+          <Text variant="label-md">{cop(data.net_cop)}</Text>
+        </Row>
+        <Row label={f.receivable}>
+          <Text variant="body-sm">{cop(data.receivable.cop)}</Text>
+        </Row>
+        <Row label={f.overdue}>
+          <Text variant="body-sm">{cop(data.overdue.cop)}</Text>
+        </Row>
+        <Row label={f.waitingApproval}>
+          <Text variant="body-sm">{String(data.expenses_waiting_approval)}</Text>
+        </Row>
+        <Row label={f.usdRate}>
+          <Text variant="body-sm">{data.usd_rate ? cop(data.usd_rate) : f.noRate}</Text>
+        </Row>
+      </SectionCard>
+      <SectionCard title={f.cashFlow} className="wrap-anywhere">
+        {list(flow.data).map((month) => (
+          <Row key={month.month} label={month.month.slice(0, 7)}>
+            <Text variant="caption">
+              {f.flowRow
+                .replace('{in}', cop(month.in_cop))
+                .replace('{out}', cop(month.out_cop))
+                .replace('{net}', cop(month.net_cop))}
+            </Text>
           </Row>
-          <Row label={f.subscriptions}>
-            <Text variant="body-sm">{totals(data.income.subscriptions)}</Text>
-          </Row>
-          <Row label={f.totalCop}>
-            <Text variant="label-md">{cop(data.income.cop)}</Text>
-          </Row>
-          <Unconverted value={data.income.invoices} />
-        </section>
-      </Card>
-      <Card asChild className="grid gap-(--w-space-2) wrap-anywhere">
-        <section>
-          <Heading level={2} variant="heading-xs">
-            {f.costs}
-          </Heading>
-          <Row label={f.expenses}>
-            <Text variant="body-sm">{totals(data.costs.expenses)}</Text>
-          </Row>
-          <Row label={f.operating}>
-            <Text variant="body-sm">{totals(data.costs.operating)}</Text>
-          </Row>
-          <Row label={f.totalCop}>
-            <Text variant="label-md">{cop(data.costs.cop)}</Text>
-          </Row>
-          <Unconverted value={data.costs.operating} />
-        </section>
-      </Card>
-      <Card asChild className="grid gap-(--w-space-2) wrap-anywhere">
-        <section>
-          <Heading level={2} variant="heading-xs">
-            {f.result}
-          </Heading>
-          <Row label={f.net}>
-            <Text variant="label-md">{cop(data.net_cop)}</Text>
-          </Row>
-          <Row label={f.receivable}>
-            <Text variant="body-sm">{cop(data.receivable.cop)}</Text>
-          </Row>
-          <Row label={f.overdue}>
-            <Text variant="body-sm">{cop(data.overdue.cop)}</Text>
-          </Row>
-          <Row label={f.waitingApproval}>
-            <Text variant="body-sm">{String(data.expenses_waiting_approval)}</Text>
-          </Row>
-          <Row label={f.usdRate}>
-            <Text variant="body-sm">{data.usd_rate ? cop(data.usd_rate) : f.noRate}</Text>
-          </Row>
-        </section>
-      </Card>
-      <Card asChild className="grid gap-(--w-space-2) wrap-anywhere">
-        <section>
-          <Heading level={2} variant="heading-xs">
-            {f.cashFlow}
-          </Heading>
-          {list(flow.data).map((month) => (
-            <Row key={month.month} label={month.month.slice(0, 7)}>
-              <Text variant="caption">
-                {f.flowRow
-                  .replace('{in}', cop(month.in_cop))
-                  .replace('{out}', cop(month.out_cop))
-                  .replace('{net}', cop(month.net_cop))}
-              </Text>
-            </Row>
-          ))}
-        </section>
-      </Card>
+        ))}
+      </SectionCard>
     </div>
   );
 }

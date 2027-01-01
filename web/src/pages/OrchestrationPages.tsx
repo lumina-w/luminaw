@@ -10,6 +10,7 @@ import {
   Input,
   Notice,
   Row,
+  SectionCard,
   Text,
 } from '@luminaw/ui';
 import { LoadingPage } from '@/components/layout/LoadingPage';
@@ -96,61 +97,51 @@ export function ObjectivePlanPanel({
         </div>
       )}
       {objective.status === 'proposed' && objective.plan && (
-        <Card asChild className="grid gap-(--w-space-3) wrap-anywhere">
-          <section>
-            <Heading level={3} variant="heading-xs">
-              {o.plan}
-            </Heading>
-            <Text variant="body-sm">{objective.plan.summary}</Text>
-            <ol className="grid gap-(--w-space-3)">
-              {objective.plan.tasks.map((item) => (
-                <li key={item.key} className="grid gap-(--w-space-1)">
-                  <div className="flex flex-wrap items-center gap-(--w-space-2)">
-                    <Text variant="label-md">{`${item.key}. ${item.title}`}</Text>
-                    <Badge>{t.work.departments[item.department] ?? item.department}</Badge>
-                    <Badge>{item.agent ?? o.forPerson}</Badge>
-                    {item.depends_on.length > 0 && (
-                      <Badge>{o.waitsFor.replace('{keys}', item.depends_on.join(', '))}</Badge>
-                    )}
-                  </div>
-                  {item.description && <Text variant="body-sm">{item.description}</Text>}
-                  <ul className="grid gap-(--w-space-1)">
-                    {item.acceptance_criteria.map((line) => (
-                      <li key={line}>
-                        <Text variant="caption" tone="secondary">{`✓ ${line}`}</Text>
-                      </li>
-                    ))}
-                  </ul>
-                </li>
-              ))}
-            </ol>
-            {owner && (
-              <div>
-                <Button
-                  type="button"
-                  icon={Check}
-                  loading={busy}
-                  loadingReason={o.approving}
-                  onClick={() => void approve()}
-                >
-                  {o.approvePlan}
-                </Button>
-              </div>
-            )}
-          </section>
-        </Card>
+        <SectionCard title={o.plan} level={3} className="wrap-anywhere">
+          <Text variant="body-sm">{objective.plan.summary}</Text>
+          <ol className="grid gap-(--w-space-3)">
+            {objective.plan.tasks.map((item) => (
+              <li key={item.key} className="grid gap-(--w-space-1)">
+                <div className="flex flex-wrap items-center gap-(--w-space-2)">
+                  <Text variant="label-md">{`${item.key}. ${item.title}`}</Text>
+                  <Badge>{t.work.departments[item.department] ?? item.department}</Badge>
+                  <Badge>{item.agent ?? o.forPerson}</Badge>
+                  {item.depends_on.length > 0 && (
+                    <Badge>{o.waitsFor.replace('{keys}', item.depends_on.join(', '))}</Badge>
+                  )}
+                </div>
+                {item.description && <Text variant="body-sm">{item.description}</Text>}
+                <ul className="grid gap-(--w-space-1)">
+                  {item.acceptance_criteria.map((line) => (
+                    <li key={line}>
+                      <Text variant="caption" tone="secondary">{`✓ ${line}`}</Text>
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            ))}
+          </ol>
+          {owner && (
+            <div>
+              <Button
+                type="button"
+                icon={Check}
+                loading={busy}
+                loadingReason={o.approving}
+                onClick={() => void approve()}
+              >
+                {o.approvePlan}
+              </Button>
+            </div>
+          )}
+        </SectionCard>
       )}
       {objective.report && (
-        <Card asChild className="grid gap-(--w-space-2)">
-          <section>
-            <Heading level={3} variant="heading-xs">
-              {o.report}
-            </Heading>
-            <Text variant="body-sm" className="whitespace-pre-wrap">
-              {objective.report}
-            </Text>
-          </section>
-        </Card>
+        <SectionCard title={o.report} level={3}>
+          <Text variant="body-sm" className="whitespace-pre-wrap">
+            {objective.report}
+          </Text>
+        </SectionCard>
       )}
     </div>
   );

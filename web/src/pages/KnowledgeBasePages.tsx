@@ -3,12 +3,11 @@ import { useState, type FormEvent } from 'react';
 import {
   Badge,
   Button,
-  Card,
   EmptyState,
   Field,
-  Heading,
   Input,
   Notice,
+  SectionCard,
   StatusBadge,
   Text,
   Link,
@@ -191,102 +190,92 @@ export function KnowledgeAskPage() {
   return (
     <div className="grid gap-(--w-space-6)">
       {error && <Notice tone="danger">{error}</Notice>}
-      <Card asChild className="grid gap-(--w-space-3)">
-        <section>
-          <Heading level={2} variant="heading-xs">
-            {k.ask}
-          </Heading>
-          <form className="grid gap-(--w-space-3)" onSubmit={ask}>
-            <Field label={k.question} helper={k.askHelp}>
-              {(control) => (
-                <Textarea
-                  {...control}
-                  name="question"
-                  value={question}
-                  onChange={(event) => setQuestion(event.target.value)}
-                />
-              )}
-            </Field>
-            <div>
-              <Button
-                type="submit"
-                icon={Cpu}
-                disabled={!question.trim()}
-                disabledReason={t.common.completeFields}
-                loading={busy === 'ask'}
-                loadingReason={t.work.saving}
-              >
-                {k.askButton}
-              </Button>
-            </div>
-          </form>
-          {answer && (
-            <div className="grid gap-(--w-space-2) wrap-anywhere">
-              {!answer.answered && <Notice tone="info">{k.notCovered}</Notice>}
-              <Text variant="body-sm" className="whitespace-pre-wrap">
-                {answer.answer}
-              </Text>
-              {answer.citations.map((citation) => (
-                <Text key={citation.n} variant="caption" tone="secondary">
-                  {citation.url ? (
-                    <Link href={citation.url} externalLabel={t.common.newTab}>
-                      {`[${citation.n}] ${citation.title}`}
-                    </Link>
-                  ) : (
-                    `[${citation.n}] ${citation.title}`
-                  )}
-                </Text>
-              ))}
-            </div>
-          )}
-        </section>
-      </Card>
-      <Card asChild className="grid gap-(--w-space-3)">
-        <section>
-          <Heading level={2} variant="heading-xs">
-            {k.search}
-          </Heading>
-          <form className="flex flex-wrap items-end gap-(--w-space-3)" onSubmit={search}>
-            <Field label={k.terms}>
-              {(control) => (
-                <Input
-                  {...control}
-                  name="q"
-                  value={query}
-                  onChange={(event) => setQuery(event.target.value)}
-                />
-              )}
-            </Field>
+      <SectionCard title={k.ask}>
+        <form className="grid gap-(--w-space-3)" onSubmit={ask}>
+          <Field label={k.question} helper={k.askHelp}>
+            {(control) => (
+              <Textarea
+                {...control}
+                name="question"
+                value={question}
+                onChange={(event) => setQuestion(event.target.value)}
+              />
+            )}
+          </Field>
+          <div>
             <Button
               type="submit"
-              icon={Search}
-              variant="secondary"
-              disabled={!query.trim()}
+              icon={Cpu}
+              disabled={!question.trim()}
               disabledReason={t.common.completeFields}
-              loading={busy === 'search'}
+              loading={busy === 'ask'}
               loadingReason={t.work.saving}
             >
-              {k.searchButton}
+              {k.askButton}
             </Button>
-          </form>
-          {hits !== null &&
-            (hits.length === 0 ? (
-              <EmptyState title={k.noHits} />
-            ) : (
-              hits.map((hit) => (
-                <div key={hit.chunk} className="grid gap-(--w-space-1) wrap-anywhere">
-                  <div className="flex flex-wrap items-center gap-(--w-space-2)">
-                    <Text variant="label-md">{hit.title}</Text>
-                    <Badge>{k.kinds[hit.kind]}</Badge>
-                  </div>
-                  <Text variant="body-sm" className="whitespace-pre-wrap">
-                    {hit.text}
-                  </Text>
-                </div>
-              ))
+          </div>
+        </form>
+        {answer && (
+          <div className="grid gap-(--w-space-2) wrap-anywhere">
+            {!answer.answered && <Notice tone="info">{k.notCovered}</Notice>}
+            <Text variant="body-sm" className="whitespace-pre-wrap">
+              {answer.answer}
+            </Text>
+            {answer.citations.map((citation) => (
+              <Text key={citation.n} variant="caption" tone="secondary">
+                {citation.url ? (
+                  <Link href={citation.url} externalLabel={t.common.newTab}>
+                    {`[${citation.n}] ${citation.title}`}
+                  </Link>
+                ) : (
+                  `[${citation.n}] ${citation.title}`
+                )}
+              </Text>
             ))}
-        </section>
-      </Card>
+          </div>
+        )}
+      </SectionCard>
+      <SectionCard title={k.search}>
+        <form className="flex flex-wrap items-end gap-(--w-space-3)" onSubmit={search}>
+          <Field label={k.terms}>
+            {(control) => (
+              <Input
+                {...control}
+                name="q"
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
+              />
+            )}
+          </Field>
+          <Button
+            type="submit"
+            icon={Search}
+            variant="secondary"
+            disabled={!query.trim()}
+            disabledReason={t.common.completeFields}
+            loading={busy === 'search'}
+            loadingReason={t.work.saving}
+          >
+            {k.searchButton}
+          </Button>
+        </form>
+        {hits !== null &&
+          (hits.length === 0 ? (
+            <EmptyState title={k.noHits} />
+          ) : (
+            hits.map((hit) => (
+              <div key={hit.chunk} className="grid gap-(--w-space-1) wrap-anywhere">
+                <div className="flex flex-wrap items-center gap-(--w-space-2)">
+                  <Text variant="label-md">{hit.title}</Text>
+                  <Badge>{k.kinds[hit.kind]}</Badge>
+                </div>
+                <Text variant="body-sm" className="whitespace-pre-wrap">
+                  {hit.text}
+                </Text>
+              </div>
+            ))
+          ))}
+      </SectionCard>
     </div>
   );
 }

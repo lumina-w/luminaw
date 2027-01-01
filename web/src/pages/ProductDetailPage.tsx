@@ -13,7 +13,7 @@ import {
   Notice,
   ResponsiveTabs,
   Row,
-  Stat,
+  StatGrid,
   StatusBadge,
   Text,
   Link,
@@ -186,16 +186,19 @@ export function ProductDetailPage() {
                 </StatusBadge>
               </div>
               {snapshot.accounts && (
-                <div className="grid gap-(--w-space-4) sm:grid-cols-2">
-                  <Stat
-                    label={t.products.accountsTotal}
-                    value={numbers.format(snapshot.accounts.total)}
-                  />
-                  <Stat
-                    label={t.products.accountsActive}
-                    value={numbers.format(snapshot.accounts.active)}
-                  />
-                </div>
+                <StatGrid
+                  framed={false}
+                  items={[
+                    {
+                      label: t.products.accountsTotal,
+                      value: numbers.format(snapshot.accounts.total),
+                    },
+                    {
+                      label: t.products.accountsActive,
+                      value: numbers.format(snapshot.accounts.active),
+                    },
+                  ]}
+                />
               )}
             </>
           ) : (

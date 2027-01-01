@@ -8,6 +8,7 @@ import {
   Field,
   Heading,
   Notice,
+  SectionCard,
   Select,
   StatusBadge,
   Text,
@@ -91,26 +92,21 @@ export function OfficeFloorPage() {
       {data.agents_paused && <Notice tone="warning">{t.agents.allPaused}</Notice>}
       {failed && <Notice tone="danger">{t.office.loadError}</Notice>}
       <div className="grid gap-(--w-space-6) xl:grid-cols-3">
-        <Card asChild className="grid content-start gap-(--w-space-3) xl:col-span-2">
-          <section>
-            <Heading level={2} variant="heading-xs">
-              {f.title}
-            </Heading>
-            {data.agents.length === 0 ? (
-              <EmptyState title={f.empty} level={3} />
-            ) : (
-              <FloorScene
-                agents={data.agents}
-                messages={data.messages}
-                now={new Date(data.generated_at).getTime()}
-                selected={selected}
-                onSelect={(item) => setSelected(item.id === selected ? null : item.id)}
-                describe={describe}
-                say={say}
-              />
-            )}
-          </section>
-        </Card>
+        <SectionCard title={f.title} className="xl:col-span-2">
+          {data.agents.length === 0 ? (
+            <EmptyState title={f.empty} level={3} />
+          ) : (
+            <FloorScene
+              agents={data.agents}
+              messages={data.messages}
+              now={new Date(data.generated_at).getTime()}
+              selected={selected}
+              onSelect={(item) => setSelected(item.id === selected ? null : item.id)}
+              describe={describe}
+              say={say}
+            />
+          )}
+        </SectionCard>
         {agent ? (
           <AgentChat
             key={agent.id}
@@ -203,18 +199,13 @@ function Channel({
 }) {
   const { t } = useLanguage();
   return (
-    <Card asChild className="grid content-start gap-(--w-space-3)">
-      <section>
-        <Heading level={2} variant="heading-xs">
-          {t.office.floor.channel}
-        </Heading>
-        <MessageList
-          messages={[...messages].reverse()}
-          say={say}
-          empty={t.office.floor.channelEmpty}
-        />
-      </section>
-    </Card>
+    <SectionCard title={t.office.floor.channel}>
+      <MessageList
+        messages={[...messages].reverse()}
+        say={say}
+        empty={t.office.floor.channelEmpty}
+      />
+    </SectionCard>
   );
 }
 

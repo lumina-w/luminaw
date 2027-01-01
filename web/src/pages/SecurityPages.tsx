@@ -11,8 +11,9 @@ import {
   Input,
   Notice,
   Row,
+  SectionCard,
   Select,
-  Stat,
+  StatGrid,
   StatusBadge,
   Text,
   Link,
@@ -103,19 +104,19 @@ export function SecurityOverviewPage() {
   const severities = ['critical', 'high', 'medium', 'low'] as const;
   return (
     <div className="grid gap-(--w-space-6)">
-      <div className="grid gap-(--w-space-4) sm:grid-cols-2 lg:grid-cols-4">
-        {severities.map((severity) => (
-          <Stat
-            key={severity}
-            label={s.openSeverity.replace('{severity}', s.severities[severity])}
-            value={String(data.open_vulnerabilities[severity] ?? 0)}
-          />
-        ))}
-        <Stat label={s.overdue} value={String(data.overdue_vulnerabilities)} />
-        <Stat label={s.openAudits} value={String(data.open_audits)} />
-        <Stat label={s.violations} value={String(data.policy_violations)} />
-        <Stat label={s.rotationsOpen} value={String(data.rotations_in_progress)} />
-      </div>
+      <StatGrid
+        framed={false}
+        items={[
+          ...severities.map((severity) => ({
+            label: s.openSeverity.replace('{severity}', s.severities[severity]),
+            value: String(data.open_vulnerabilities[severity] ?? 0),
+          })),
+          { label: s.overdue, value: String(data.overdue_vulnerabilities) },
+          { label: s.openAudits, value: String(data.open_audits) },
+          { label: s.violations, value: String(data.policy_violations) },
+          { label: s.rotationsOpen, value: String(data.rotations_in_progress) },
+        ]}
+      />
       <Card asChild className="grid gap-(--w-space-2)">
         <section>
           <Row label={s.lastReview}>
@@ -132,42 +133,37 @@ export function SecurityOverviewPage() {
         </section>
       </Card>
       {policy.data && (
-        <Card asChild className="grid gap-(--w-space-3)">
-          <section>
-            <Heading level={2} variant="heading-xs">
-              {s.policy}
-            </Heading>
-            <Text variant="body-sm" tone="secondary">
-              {s.policyHelp}
-            </Text>
-            {message && <Notice tone={message.tone}>{message.text}</Notice>}
-            <form className="grid gap-(--w-space-3) sm:grid-cols-2 lg:grid-cols-5" onSubmit={save}>
-              {POLICY_FIELDS.map((name) => (
-                <Field key={name} label={s.policyFields[name]}>
-                  {(control) => (
-                    <Input
-                      {...control}
-                      name={name}
-                      type="number"
-                      min={1}
-                      disabled={!owner}
-                      disabledReason={s.ownerOnly}
-                      value={values[name] ?? ''}
-                      onChange={(event) => setValues({ ...values, [name]: event.target.value })}
-                    />
-                  )}
-                </Field>
-              ))}
-              {owner && (
-                <div className="flex items-end">
-                  <Button type="submit" icon={Check} loading={saving} loadingReason={t.work.saving}>
-                    {t.common.save}
-                  </Button>
-                </div>
-              )}
-            </form>
-          </section>
-        </Card>
+        <SectionCard title={s.policy}>
+          <Text variant="body-sm" tone="secondary">
+            {s.policyHelp}
+          </Text>
+          {message && <Notice tone={message.tone}>{message.text}</Notice>}
+          <form className="grid gap-(--w-space-3) sm:grid-cols-2 lg:grid-cols-5" onSubmit={save}>
+            {POLICY_FIELDS.map((name) => (
+              <Field key={name} label={s.policyFields[name]}>
+                {(control) => (
+                  <Input
+                    {...control}
+                    name={name}
+                    type="number"
+                    min={1}
+                    disabled={!owner}
+                    disabledReason={s.ownerOnly}
+                    value={values[name] ?? ''}
+                    onChange={(event) => setValues({ ...values, [name]: event.target.value })}
+                  />
+                )}
+              </Field>
+            ))}
+            {owner && (
+              <div className="flex items-end">
+                <Button type="submit" icon={Check} loading={saving} loadingReason={t.work.saving}>
+                  {t.common.save}
+                </Button>
+              </div>
+            )}
+          </form>
+        </SectionCard>
       )}
     </div>
   );
@@ -512,70 +508,68 @@ export function AccessReviewsPage() {
         </div>
       )}
       {open && (
-        <Card asChild className="grid gap-(--w-space-3) wrap-anywhere">
-          <section>
-            <Heading level={2} variant="heading-xs">
-              {s.openReview.replace('{date}', dates.day(open.started_at))}
-            </Heading>
-            <Text variant="caption" tone="secondary">
-              {s.pending.replace('{count}', String(open.pending))}
-            </Text>
-            {open.items.map((item) => (
-              <div
-                key={item.id}
-                className="grid gap-(--w-space-1) sm:grid-cols-[1fr_12rem] sm:items-center"
+        <SectionCard
+          title={s.openReview.replace('{date}', dates.day(open.started_at))}
+          className="wrap-anywhere"
+        >
+          <Text variant="caption" tone="secondary">
+            {s.pending.replace('{count}', String(open.pending))}
+          </Text>
+          {open.items.map((item) => (
+            <div
+              key={item.id}
+              className="grid gap-(--w-space-1) sm:grid-cols-[1fr_12rem] sm:items-center"
+            >
+              <div className="grid gap-(--w-space-1)">
+                <Text variant="label-md">{`${s.subjects[item.subject]}: ${item.label}`}</Text>
+                <Text variant="caption" tone="secondary">
+                  {[
+                    item.access,
+                    item.last_seen_at &&
+                      s.lastSeen.replace('{date}', dates.day(item.last_seen_at)),
+                  ]
+                    .filter(Boolean)
+                    .join(' · ')}
+                </Text>
+              </div>
+              <Field label={s.decision}>
+                {(control) => (
+                  <Select
+                    {...control}
+                    name={`decision-${item.id}`}
+                    options={choices(s.decisions)}
+                    emptyText={t.common.noOptions}
+                    disabled={!owner || busy}
+                    disabledReason={s.ownerOnly}
+                    value={item.decision}
+                    onValueChange={(next) =>
+                      void call(`/api/v1/security/access-review-items/${item.id}/`, 'PATCH', {
+                        decision: next,
+                      })
+                    }
+                  />
+                )}
+              </Field>
+            </div>
+          ))}
+          {owner && (
+            <div>
+              <Button
+                type="button"
+                icon={Check}
+                disabled={open.pending > 0}
+                disabledReason={s.decideAll}
+                loading={busy}
+                loadingReason={t.work.saving}
+                onClick={() =>
+                  void call(`/api/v1/security/access-reviews/${open.id}/complete/`, 'POST')
+                }
               >
-                <div className="grid gap-(--w-space-1)">
-                  <Text variant="label-md">{`${s.subjects[item.subject]}: ${item.label}`}</Text>
-                  <Text variant="caption" tone="secondary">
-                    {[
-                      item.access,
-                      item.last_seen_at &&
-                        s.lastSeen.replace('{date}', dates.day(item.last_seen_at)),
-                    ]
-                      .filter(Boolean)
-                      .join(' · ')}
-                  </Text>
-                </div>
-                <Field label={s.decision}>
-                  {(control) => (
-                    <Select
-                      {...control}
-                      name={`decision-${item.id}`}
-                      options={choices(s.decisions)}
-                      emptyText={t.common.noOptions}
-                      disabled={!owner || busy}
-                      disabledReason={s.ownerOnly}
-                      value={item.decision}
-                      onValueChange={(next) =>
-                        void call(`/api/v1/security/access-review-items/${item.id}/`, 'PATCH', {
-                          decision: next,
-                        })
-                      }
-                    />
-                  )}
-                </Field>
-              </div>
-            ))}
-            {owner && (
-              <div>
-                <Button
-                  type="button"
-                  icon={Check}
-                  disabled={open.pending > 0}
-                  disabledReason={s.decideAll}
-                  loading={busy}
-                  loadingReason={t.work.saving}
-                  onClick={() =>
-                    void call(`/api/v1/security/access-reviews/${open.id}/complete/`, 'POST')
-                  }
-                >
-                  {s.completeReview}
-                </Button>
-              </div>
-            )}
-          </section>
-        </Card>
+                {s.completeReview}
+              </Button>
+            </div>
+          )}
+        </SectionCard>
       )}
       {done.length === 0 && !open ? (
         <EmptyState title={s.noReviews} />

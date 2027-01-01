@@ -6,11 +6,11 @@ import {
   Card,
   EmptyState,
   Field,
-  Heading,
   Notice,
   Row,
+  SectionCard,
   Select,
-  Stat,
+  StatGrid,
   StatusBadge,
   Text,
   Link,
@@ -743,18 +743,12 @@ export function CostSummaryPage() {
   if (!data) return <LoadingPage />;
   return (
     <div className="grid gap-(--w-space-6)">
-      <div className="grid gap-(--w-space-4) sm:grid-cols-2">
-        <Card asChild>
-          <div>
-            <Stat label={p.monthTotal} value={join(data.subscriptions_monthly)} note={data.month} />
-          </div>
-        </Card>
-        <Card asChild>
-          <div>
-            <Stat label={p.aiCost} value={data.ai_cost_usd} note={data.month} />
-          </div>
-        </Card>
-      </div>
+      <StatGrid
+        items={[
+          { label: p.monthTotal, value: join(data.subscriptions_monthly), note: data.month },
+          { label: p.aiCost, value: data.ai_cost_usd, note: data.month },
+        ]}
+      />
       <div className="grid gap-(--w-space-6) lg:grid-cols-2">
         {(
           [
@@ -762,22 +756,17 @@ export function CostSummaryPage() {
             [p.byProduct, data.by_product],
           ] as const
         ).map(([title, groups]) => (
-          <Card asChild key={title} className="grid gap-(--w-space-3)">
-            <section>
-              <Heading level={2} variant="heading-xs">
-                {title}
-              </Heading>
-              <ul>
-                {Object.entries(groups).map(([name, totals]) => (
-                  <li key={name}>
-                    <Row label={name === 'null' || !name ? p.noProduct : name}>
-                      <Text variant="body-sm">{join(totals)}</Text>
-                    </Row>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          </Card>
+          <SectionCard key={title} title={title}>
+            <ul>
+              {Object.entries(groups).map(([name, totals]) => (
+                <li key={name}>
+                  <Row label={name === 'null' || !name ? p.noProduct : name}>
+                    <Text variant="body-sm">{join(totals)}</Text>
+                  </Row>
+                </li>
+              ))}
+            </ul>
+          </SectionCard>
         ))}
       </div>
     </div>
@@ -885,28 +874,23 @@ export function ProductPlatformPanel({ productId }: { productId: number }) {
   return (
     <div className="grid gap-(--w-space-4) lg:grid-cols-2">
       {sections.map((section) => (
-        <Card asChild key={section.title} className="grid content-start gap-(--w-space-3)">
-          <section>
-            <Heading level={2} variant="heading-xs">
-              {section.title}
-            </Heading>
-            {section.items.length === 0 ? (
-              <Text variant="caption" tone="secondary">
-                {t.common.empty}
-              </Text>
-            ) : (
-              <ul>
-                {section.items.map((item) => (
-                  <li key={item.key}>
-                    <Row label={item.label} className="flex-wrap wrap-anywhere">
-                      {item.value}
-                    </Row>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </section>
-        </Card>
+        <SectionCard key={section.title} title={section.title}>
+          {section.items.length === 0 ? (
+            <Text variant="caption" tone="secondary">
+              {t.common.empty}
+            </Text>
+          ) : (
+            <ul>
+              {section.items.map((item) => (
+                <li key={item.key}>
+                  <Row label={item.label} className="flex-wrap wrap-anywhere">
+                    {item.value}
+                  </Row>
+                </li>
+              ))}
+            </ul>
+          )}
+        </SectionCard>
       ))}
     </div>
   );

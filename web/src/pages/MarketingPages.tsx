@@ -10,7 +10,8 @@ import {
   Input,
   Notice,
   Row,
-  Stat,
+  SectionCard,
+  StatGrid,
   StatusBadge,
   Text,
   Link,
@@ -91,13 +92,16 @@ export function MarketingOverviewPage() {
 
   return (
     <div className="grid gap-(--w-space-6)">
-      <div className="grid gap-(--w-space-4) sm:grid-cols-2 lg:grid-cols-5">
-        <Stat label={m.waitingApproval} value={String(o.waiting_approval)} />
-        <Stat label={m.due7d} value={String(o.due_7d)} />
-        <Stat label={m.published30d} value={String(o.published_30d)} />
-        <Stat label={m.failed} value={String(o.failed)} />
-        <Stat label={m.activeCampaigns} value={String(o.active_campaigns)} />
-      </div>
+      <StatGrid
+        framed={false}
+        items={[
+          { label: m.waitingApproval, value: String(o.waiting_approval) },
+          { label: m.due7d, value: String(o.due_7d) },
+          { label: m.published30d, value: String(o.published_30d) },
+          { label: m.failed, value: String(o.failed) },
+          { label: m.activeCampaigns, value: String(o.active_campaigns) },
+        ]}
+      />
       <Notice tone="info">{o.agent_publishes_alone ? m.autonomyOn : m.autonomyOff}</Notice>
       <section className="grid gap-(--w-space-3)">
         <Heading level={2} variant="heading-sm">
@@ -185,46 +189,36 @@ export function MarketingOverviewPage() {
               </div>
             )}
             <div className="grid gap-(--w-space-4) lg:grid-cols-2">
-              <Card asChild className="grid gap-(--w-space-2)">
-                <section>
-                  <Heading level={3} variant="heading-xs">
-                    {m.byChannel}
-                  </Heading>
-                  {data.channels.length === 0 ? (
-                    <Text variant="body-sm" tone="secondary">
-                      {m.noMetrics}
-                    </Text>
-                  ) : (
-                    data.channels.map((row) => (
-                      <Row key={row.channel} label={m.channels[row.channel]}>
-                        <Text variant="body-sm">
-                          {`${row.leads} ${m.leads.toLowerCase()} · ${money(row.spend_cop)} · ${
-                            row.click_rate ? `${row.click_rate}%` : none
-                          }`}
-                        </Text>
-                      </Row>
-                    ))
-                  )}
-                </section>
-              </Card>
-              <Card asChild className="grid gap-(--w-space-2)">
-                <section>
-                  <Heading level={3} variant="heading-xs">
-                    {m.bySource}
-                  </Heading>
-                  {data.signups_by_source.length === 0 ? (
-                    <Text variant="body-sm" tone="secondary">
-                      {m.noAttribution}
-                    </Text>
-                  ) : (
-                    data.signups_by_source.map((row) => (
-                      <Row key={row.source} label={row.source}>
-                        <Text variant="body-sm">{String(row.signups)}</Text>
-                      </Row>
-                    ))
-                  )}
-                </section>
-              </Card>
+              <SectionCard title={m.byChannel} level={3}>
+                {data.channels.length === 0 ? (
+                  <Text variant="body-sm" tone="secondary">
+                    {m.noMetrics}
+                  </Text>
+                ) : (
+                  data.channels.map((row) => (
+                    <Row key={row.channel} label={m.channels[row.channel]}>
+                      <Text variant="body-sm">
+                        {`${row.leads} ${m.leads.toLowerCase()} · ${money(row.spend_cop)} · ${
+                          row.click_rate ? `${row.click_rate}%` : none
+                        }`}
+                      </Text>
+                    </Row>
+                  ))
+                )}
+              </SectionCard>
+              <SectionCard title={m.bySource} level={3}>
+                {data.signups_by_source.length === 0 ? (
+                  <Text variant="body-sm" tone="secondary">
+                    {m.noAttribution}
+                  </Text>
+                ) : (
+                  data.signups_by_source.map((row) => (
+                    <Row key={row.source} label={row.source}>
+                      <Text variant="body-sm">{String(row.signups)}</Text>
+                    </Row>
+                  ))
+                )}
+              </SectionCard>
             </div>
           </>
         )}

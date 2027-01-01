@@ -6,7 +6,7 @@ import {
   Heading,
   Notice,
   Row,
-  Stat,
+  StatGrid,
   StatusBadge,
   Text,
   type StatusTone,
@@ -55,16 +55,19 @@ export function ExecutiveDashboardPage() {
   if (failed || !data || !data.kpis) return <Notice tone="danger">{t.work.loadError}</Notice>;
   return (
     <div className="grid gap-(--w-space-6)">
-      <div className="grid gap-(--w-space-4) sm:grid-cols-2 lg:grid-cols-4">
-        <Stat label={e.income} value={value(data.finance.income_cop, 'cop')} />
-        <Stat label={e.costs} value={value(data.finance.costs_cop, 'cop')} />
-        <Stat label={e.net} value={value(data.finance.net_cop, 'cop')} />
-        <Stat label={e.overdue} value={value(data.finance.overdue_cop, 'cop')} />
-        <Stat label={e.toDecide} value={String(data.decisions.to_decide)} />
-        <Stat label={e.toReview} value={String(data.decisions.to_review)} />
-        <Stat label={e.approvals} value={String(data.decisions.approvals)} />
-        <Stat label={e.plans} value={String(data.decisions.plans)} />
-      </div>
+      <StatGrid
+        framed={false}
+        items={[
+          { label: e.income, value: value(data.finance.income_cop, 'cop') },
+          { label: e.costs, value: value(data.finance.costs_cop, 'cop') },
+          { label: e.net, value: value(data.finance.net_cop, 'cop') },
+          { label: e.overdue, value: value(data.finance.overdue_cop, 'cop') },
+          { label: e.toDecide, value: String(data.decisions.to_decide) },
+          { label: e.toReview, value: String(data.decisions.to_review) },
+          { label: e.approvals, value: String(data.decisions.approvals) },
+          { label: e.plans, value: String(data.decisions.plans) },
+        ]}
+      />
       <section className="grid gap-(--w-space-3)">
         <Heading level={2} variant="heading-sm">
           {e.kpis}

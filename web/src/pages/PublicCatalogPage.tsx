@@ -7,6 +7,7 @@ import {
   EmptyState,
   Notice,
   Row,
+  SectionCard,
   SectionHeader,
   StatusBadge,
   Text,
@@ -61,18 +62,15 @@ export function PublicCatalogPage() {
         <LoadingPage />
       ) : (
         <>
-          <Card asChild className="grid gap-(--w-space-3)">
-            <section>
-              <SectionHeader title={t.publicCatalog.endpoints} variant="heading-xs" />
-              <ul className="flex flex-wrap gap-(--w-space-2)">
-                {Object.entries(data.endpoints).map(([key, url]) => (
-                  <li key={key} className="min-w-0 wrap-anywhere">
-                    <Code>GET {url}</Code>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          </Card>
+          <SectionCard title={t.publicCatalog.endpoints}>
+            <ul className="flex flex-wrap gap-(--w-space-2)">
+              {Object.entries(data.endpoints).map(([key, url]) => (
+                <li key={key} className="min-w-0 wrap-anywhere">
+                  <Code>GET {url}</Code>
+                </li>
+              ))}
+            </ul>
+          </SectionCard>
 
           <div className="grid gap-(--w-space-6) xl:grid-cols-2">
             {sections.map(({ key, title, items }) => (

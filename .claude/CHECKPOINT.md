@@ -9,6 +9,7 @@
 - The app (`web/`) uses the library templates: `AppShell`, `ModulePage` (help links), `DashboardPage` and `AuthPanel` (through `AuthLayout`, so the title of each sign-in screen is now in view and its breadcrumb is gone).
 - The app's forms use utilities instead of `w-form-layout`, and that class left the library.
 - The app uses the library's `ResponsiveTabs` (product detail and technical profile) and its own copy is gone; the select now follows the width of the page, and the narrow-screen test changed with it.
+- The groups of figures of the app use `StatGrid` and its titled cards `SectionCard`.
 - The reference images of the nine templates were retaken.
 
 ## Verified

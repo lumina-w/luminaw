@@ -9,7 +9,8 @@ import {
   Input,
   Notice,
   Row,
-  Stat,
+  SectionCard,
+  StatGrid,
   StatusBadge,
   StatusDot,
   Text,
@@ -74,102 +75,84 @@ export function OfficeLivePage() {
     <div className="grid gap-(--w-space-6)">
       {data.agents_paused && <Notice tone="warning">{t.agents.allPaused}</Notice>}
       {failed && <Notice tone="danger">{o.loadError}</Notice>}
-      <div className="grid gap-(--w-space-4) sm:grid-cols-2 xl:grid-cols-4">
-        {counters.map((counter) => (
-          <Card asChild key={counter.label}>
-            <div>
-              <Stat label={counter.label} value={numbers.format(counter.value)} />
-            </div>
-          </Card>
-        ))}
-      </div>
+      <StatGrid
+        items={counters.map((counter) => ({
+          label: counter.label,
+          value: numbers.format(counter.value),
+        }))}
+      />
       <Text variant="caption" tone="secondary">
         {o.updated.replace('{date}', times.format(new Date(data.generated_at)))}
       </Text>
       <RunDetailDialog runId={openRun} onClose={() => setOpenRun(null)} onChanged={reload} />
       <div className="grid gap-(--w-space-6) xl:grid-cols-3">
         <div className="grid content-start gap-(--w-space-6) xl:col-span-2">
-          <Card asChild className="grid gap-(--w-space-3)">
-            <section>
-              <Heading level={2} variant="heading-xs">
-                {o.activeRuns}
-              </Heading>
-              {data.active_runs.length === 0 ? (
-                <Text tone="secondary">{o.noActiveRuns}</Text>
-              ) : (
-                <ul>
-                  {data.active_runs.map((run) => (
-                    <li key={run.id}>
-                      <Row
-                        label={`${run.agent_name ?? t.agents.sources[run.source]}: ${run.task_title}`}
-                        className="flex-wrap wrap-anywhere"
-                        actions={
-                          <Button
-                            type="button"
-                            size="sm"
-                            variant="secondary"
-                            icon={ExternalLink}
-                            onClick={() => setOpenRun(run.id)}
-                            aria-label={`${t.work.seeTask} ${run.task_title}`}
-                          >
-                            {t.work.seeTask}
-                          </Button>
-                        }
-                      >
-                        <StatusBadge tone={RUN_TONES[run.status]}>
-                          {t.work.runStatuses[run.status]}
-                        </StatusBadge>
-                      </Row>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </section>
-          </Card>
-          <Card asChild className="grid gap-(--w-space-3)">
-            <section>
-              <Heading level={2} variant="heading-xs">
-                {o.feed}
-              </Heading>
-              {data.feed.length === 0 ? (
-                <Text tone="secondary">{o.feedEmpty}</Text>
-              ) : (
-                <ul>
-                  {data.feed.map((item) => (
-                    <li key={item.id}>
-                      <Row
-                        label={dates.format(new Date(item.at))}
-                        className="flex-wrap wrap-anywhere"
-                      >
-                        <Text variant="body-sm">
-                          {[
-                            t.work.events[item.name] ??
-                              (item.kind === 'run'
-                                ? `${t.work.runs}: ${t.work.runStatuses[item.name.replace('run.', '')] ?? item.name}`
-                                : item.name),
-                            typeof item.payload.title === 'string' ? item.payload.title : null,
-                            item.actor,
-                            item.product,
-                          ]
-                            .filter(Boolean)
-                            .join(' · ')}
-                        </Text>
-                      </Row>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </section>
-          </Card>
+          <SectionCard title={o.activeRuns}>
+            {data.active_runs.length === 0 ? (
+              <Text tone="secondary">{o.noActiveRuns}</Text>
+            ) : (
+              <ul>
+                {data.active_runs.map((run) => (
+                  <li key={run.id}>
+                    <Row
+                      label={`${run.agent_name ?? t.agents.sources[run.source]}: ${run.task_title}`}
+                      className="flex-wrap wrap-anywhere"
+                      actions={
+                        <Button
+                          type="button"
+                          size="sm"
+                          variant="secondary"
+                          icon={ExternalLink}
+                          onClick={() => setOpenRun(run.id)}
+                          aria-label={`${t.work.seeTask} ${run.task_title}`}
+                        >
+                          {t.work.seeTask}
+                        </Button>
+                      }
+                    >
+                      <StatusBadge tone={RUN_TONES[run.status]}>
+                        {t.work.runStatuses[run.status]}
+                      </StatusBadge>
+                    </Row>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </SectionCard>
+          <SectionCard title={o.feed}>
+            {data.feed.length === 0 ? (
+              <Text tone="secondary">{o.feedEmpty}</Text>
+            ) : (
+              <ul>
+                {data.feed.map((item) => (
+                  <li key={item.id}>
+                    <Row
+                      label={dates.format(new Date(item.at))}
+                      className="flex-wrap wrap-anywhere"
+                    >
+                      <Text variant="body-sm">
+                        {[
+                          t.work.events[item.name] ??
+                            (item.kind === 'run'
+                              ? `${t.work.runs}: ${t.work.runStatuses[item.name.replace('run.', '')] ?? item.name}`
+                              : item.name),
+                          typeof item.payload.title === 'string' ? item.payload.title : null,
+                          item.actor,
+                          item.product,
+                        ]
+                          .filter(Boolean)
+                          .join(' · ')}
+                      </Text>
+                    </Row>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </SectionCard>
         </div>
-        <Card asChild className="grid content-start gap-(--w-space-3)">
-          <section>
-            <Heading level={2} variant="heading-xs">
-              {o.approvals}
-            </Heading>
-            <ApprovalsPage view="pending" />
-          </section>
-        </Card>
+        <SectionCard title={o.approvals}>
+          <ApprovalsPage view="pending" />
+        </SectionCard>
       </div>
     </div>
   );
@@ -276,15 +259,9 @@ export function ExecutiveSummaryPanel() {
       <Heading level={2} variant="heading-sm">
         {o.executive}
       </Heading>
-      <div className="grid gap-(--w-space-4) sm:grid-cols-2 xl:grid-cols-4">
-        {tiles.map((tile) => (
-          <Card asChild key={tile.label}>
-            <div>
-              <Stat label={tile.label} value={numbers.format(tile.value)} />
-            </div>
-          </Card>
-        ))}
-      </div>
+      <StatGrid
+        items={tiles.map((tile) => ({ label: tile.label, value: numbers.format(tile.value) }))}
+      />
     </section>
   );
 }
