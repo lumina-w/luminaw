@@ -8,6 +8,7 @@
 ## What the last change did
 - The app (`web/`) uses the library templates: `AppShell`, `ModulePage` (help links), `DashboardPage` and `AuthPanel` (through `AuthLayout`, so the title of each sign-in screen is now in view and its breadcrumb is gone).
 - The app's forms use utilities instead of `w-form-layout`, and that class left the library.
+- The app uses the library's `ResponsiveTabs` (product detail and technical profile) and its own copy is gone; the select now follows the width of the page, and the narrow-screen test changed with it.
 - The reference images of the nine templates were retaken.
 
 ## Verified
@@ -17,5 +18,4 @@
 - Nothing of the app change was run, at the owner's request: types, lint, format, tests, build and a look at the screens.
 - `FaqSection`: run its test alone and find out why it failed.
 - The full browser suite of the library (stopped before it started).
-- The app's own `ResponsiveTabs` still has to move to the library's; its narrow-screen test changes with it.
 - Meta Lead Ads, from an earlier change: configure the app secret, verify token, Page ID, Page access token and form-to-product mapping in HTTPS staging, subscribe the Page to `leadgen` and verify a provider test lead. Its tests were not run.

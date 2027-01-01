@@ -107,9 +107,9 @@ Pending, in order:
     `DateInput`, `TimeInput`, `Stat`.
     Every organism and every template is done too, so the `legacyPages` list of
     `tests/docs-rules.ts` is empty.
-  - In progress: the app adopts the templates. Done: `AppShell`, `ModulePage`, `DashboardPage` and
-    `AuthPanel`, and its forms no longer use `w-form-layout`. Pending: its own `ResponsiveTabs`,
-    which the library already has.
+  - In progress: the app adopts the rebuilt components. Done: the templates `AppShell`,
+    `ModulePage`, `DashboardPage` and `AuthPanel`, `ResponsiveTabs` in place of its own, and its
+    forms no longer use `w-form-layout`.
   - `Marquee` has no pause control (WCAG 2.2.2), and parts of the Lúmina W mark are under 3:1.
 - A Docs page (MDX) for each component (section 6), and each component moved to `beta` and
   then `stable` as it meets the criteria (section 7). The owner approved on 2026-12-14 that

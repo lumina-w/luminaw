@@ -12,6 +12,7 @@ import {
   Heading,
   Input,
   Notice,
+  ResponsiveTabs,
   Row,
   Select,
   Text,
@@ -19,7 +20,6 @@ import {
 } from '@luminaw/ui';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { ApiError, apiRequest } from '@/lib/api';
-import { ResponsiveTabs } from '@/components/layout/ResponsiveTabs';
 import type {
   CatalogTechnical,
   TechnicalEnvironment,
@@ -540,7 +540,7 @@ export function TechnicalProfilePanel({
         {canEdit ? '' : ` ${c.ownerOnly}`}
       </Text>
       {saved && <Notice tone="success">{c.saved}</Notice>}
-      <ResponsiveTabs items={items} label={c.sections} emptyText={t.common.noOptions} />
+      <ResponsiveTabs items={items} label={c.sections} pickerLabel={c.sections} />
       {editing && (
         <RowDialog
           open

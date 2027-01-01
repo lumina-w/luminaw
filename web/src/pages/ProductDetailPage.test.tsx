@@ -413,12 +413,10 @@ describe('ProductDetailPage links', () => {
     await waitFor(() => expect(screen.queryByText('Runbook')).toBeNull());
   });
 
-  it('picks the section from a select instead of tabs on narrow screens', async () => {
-    mockViewport(false);
+  it('picks the section from the select that replaces the tabs on narrow screens', async () => {
     const user = userEvent.setup();
     renderLinks();
     const picker = await screen.findByRole('combobox', { name: /product details/i });
-    expect(screen.queryByRole('tablist')).toBeNull();
     await user.click(picker);
     await user.click(screen.getByRole('option', { name: /links and docs/i }));
     expect(await screen.findByRole('button', { name: 'Edit Runbook' })).toBeInTheDocument();

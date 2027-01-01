@@ -11,6 +11,7 @@ import {
   EmptyState,
   Heading,
   Notice,
+  ResponsiveTabs,
   Row,
   Stat,
   StatusBadge,
@@ -20,7 +21,6 @@ import {
 } from '@luminaw/ui';
 import { DeleteRecordDialog } from '@/components/records/DeleteRecordDialog';
 import { EditLinkDialog } from '@/components/records/EditLinkDialog';
-import { ResponsiveTabs } from '@/components/layout/ResponsiveTabs';
 import { producerTabs } from '@/components/products/producerTabs';
 import { TechnicalProfilePanel } from '@/components/products/TechnicalProfilePanel';
 import { useAuth } from '@/contexts/AuthContext';
@@ -491,6 +491,7 @@ export function ProductDetailPage() {
       <ResponsiveTabs
         key={id}
         label={t.products.detailSections}
+        pickerLabel={t.products.detailSections}
         items={[
           ...(snapshot
             ? [
@@ -528,7 +529,6 @@ export function ProductDetailPage() {
               ]
             : []),
         ]}
-        emptyText={t.common.noOptions}
         className="min-w-0"
       />
       {canEditLinks && !snapshot && (
